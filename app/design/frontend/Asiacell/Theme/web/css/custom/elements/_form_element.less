@@ -1,0 +1,435 @@
+::placeholder {
+  color: #898989;
+  opacity: 1;
+}
+::-webkit-input-placeholder,
+:-ms-input-placeholder,
+::-ms-input-placeholder {
+ color: #898989;
+}
+
+._keyfocus *:focus, 
+input:not([disabled]):focus, 
+textarea:not([disabled]):focus, 
+select:not([disabled]):focus {
+    box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.12);
+}
+._keyfocus .swatch-attribute-options:focus,
+._keyfocus .product-options-wrapper  *:focus {
+    box-shadow: none;
+}
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: rgba(0, 0, 0, 0.12);
+}
+input:-internal-autofill-selected,
+textarea:-internal-autofill-selected,
+select:-internal-autofill-selected {
+    background: #fff !important;
+    box-shadow: 0 0 0 30px #fff inset !important;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #fff inset !important;
+}
+body button:active, 
+body .cart.table-wrapper .actions-toolbar > .action:active, 
+body .action-gift:active {
+    box-shadow: inherit;
+}
+body .form-floating.active label {
+    opacity: 1;
+    transform: scale(1) translateY(-1.2rem) translateX(0.15rem);
+    background: #ffffff;
+    line-height: 15px;
+    height: 22px;
+    padding: 3px 6px;
+    margin-left: 10px;
+}
+
+body {
+    input[type="text"], 
+    input[type="password"], 
+    input[type="url"], 
+    input[type="tel"], 
+    input[type="search"], 
+    input[type="number"], 
+    input[type*="date"], 
+    input[type="email"],
+    .form-floating>.form-control, 
+    .form-floating>.form-select,
+    select.select {
+      border: 1px solid rgba(0,0,0,.12);
+      color: #000;
+      border-radius: 4px;
+      font: normal normal normal 16px/51px @font_family_noto_sans;
+      letter-spacing: .15px;
+      margin-bottom: 5px;
+      height: auto;
+      padding: 0 15px;
+      width: 100%;
+    }
+    select.select {
+        height: 51px;
+    }
+    
+    .form-floating>.form-control:focus, 
+    .form-floating>.form-control:not(:placeholder-shown) {
+      padding: 0 15px;
+    }
+    .form-floating>.form-control:focus~label,
+    .form-floating>.form-control:not(:placeholder-shown)~label, 
+    .form-floating>.form-select~label {
+        opacity: 1;
+        transform: scale(1) translateY(-1.2rem) translateX(.15rem);
+        background: #ffffff;
+        line-height: 15px;
+        height: 22px;
+        padding: 3px 6px;
+        margin-left: 10px;
+    }
+    .form-floating>label {
+      color: #898989;
+      line-height: 53px;
+      height: 53px;
+      padding: 0 15px;
+    }
+    .form-floating.active {
+        label {
+            z-index: 9999;
+            opacity: 1;
+            transform: scale(1) translateY(-1.2rem) translateX(.15rem);
+        }
+    }
+    input.intel_input {
+        &:focus {
+            &::placeholder {
+                color: transparent;
+            }
+        }
+    }
+    ._keyfocus *:focus, 
+    input:not([disabled]):focus, 
+    textarea:not([disabled]):focus, 
+    select:not([disabled]):focus {
+      //box-shadow: 0 0 5px 1px #dedede;
+        box-shadow: inherit;
+    }
+    .fieldset > .field, 
+    .fieldset > .fields > .field {
+        margin: 0 0 29px;
+    }
+    .opc-wrapper .step-title {
+        border: 0;
+        color: #221E20;
+        font: normal normal 600 2.4rem/2.8rem @font_family_rubik;
+        margin-bottom: 3.8rem;
+    }
+    .can-toggle label .can-toggle__switch,
+    .can-toggle input[type=checkbox]:focus ~ label .can-toggle__switch, 
+    .can-toggle input[type=checkbox]:hover ~ label .can-toggle__switch {
+        background: #eeeeef;
+    }
+
+    .can-toggle label .can-toggle__switch:after,
+    .can-toggle label .can-toggle__switch:before,
+    .can-toggle input[type=checkbox]:checked ~ label .can-toggle__switch:before,
+    .can-toggle input[type=checkbox]:checked ~ label .can-toggle__switch:after{
+        color: #000000;
+        font-family: @font_family_noto_sans;
+        font-size: 1.6rem;
+        font-weight: normal;
+        letter-spacing: -0.26px;
+    }
+    [type=button]:not(:disabled), 
+    [type=reset]:not(:disabled), 
+    [type=submit]:not(:disabled), 
+    button:not(:disabled),
+    button {
+        cursor: pointer;
+        font-family: @font_family_rubik;
+        font-size: 1.6rem;
+        font-weight: 500;
+    }
+    .verify-civilid,
+    .verify-manual-kyc,
+    .verify-kyc-rules {
+        width: 200px;
+        height: 44px;
+        line-height: 21px;
+    }
+    .form-control:disabled, 
+    .form-control[readonly] {
+        background-color: #ffffff;
+    }
+}
+
+.input-group-prepend {
+    position: absolute;
+    right: 0;
+}
+.pas {
+    cursor: pointer;
+    display: block;
+    height: 53px;
+    width: 53px;
+    line-height: 53px;
+    text-align: center;
+}
+.pa-eye:before {
+    content: "";
+    background-repeat: no-repeat;
+    background-position: 16px 19px;
+    display: block;
+    height: 53px;
+    width: 53px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-eye' viewBox='0 0 16 16'%3E%3Cpath d='M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z'/%3E%3Cpath d='M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z'/%3E%3C/svg%3E");
+}
+.pa-eye-slash:before {
+    content: "";
+    background-repeat: no-repeat;
+    background-position: 16px 19px;
+    display: block;
+    height: 53px;
+    width: 53px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='currentColor' class='bi bi-eye-slash' viewBox='0 0 16 16'%3E%3Cpath d='M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z'/%3E%3Cpath d='M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z'/%3E%3Cpath d='M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z'/%3E%3C/svg%3E");
+}
+.pass-igt-box {
+    display: block;
+}
+
+.password-field-box {
+    position: relative;
+}
+.text-align-left {
+    text-align: left;
+}
+.text-align-right {
+    text-align: right;
+}
+.text-align-center {
+    text-align: center;
+}
+.white-text-color {
+    color: @white !important;
+}
+.red-text-color {
+    color: @red_color !important;
+}
+.red-bg-color {
+    background: @red_color !important;
+}
+.white-bg-color {
+    background: @white !important;
+}
+.red-border-color,
+button.red-border-color:hover,
+button.login.red-bg-color,
+button.red-bg-color:hover {
+    border: 1px solid @red_color;
+}
+.rounded-button {
+    border-radius: 50rem !important;
+    font-size: 18px;
+    line-height: 38px;
+}
+
+.checkbox-switch {
+    position: relative;
+    display: inline-block;
+    width: 56px;
+    height: 28px;
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+}
+.checkbox-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ed1d25;
+    -webkit-transition: .4s;
+    transition: .4s;
+    &:before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 3px;
+        background-color: #ffffff;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+}
+input {
+    &:checked {
+        &+.checkbox-slider {
+            background-color: #ed1d25;
+            &:before {
+                -webkit-transform: translateX(26px);
+                -ms-transform: translateX(26px);
+                transform: translateX(26px);
+            }
+        }
+    }
+    &:focus {
+        &+.checkbox-slider {
+            box-shadow: 0 0 1px #ed1d25;
+        }
+    }
+}
+.checkbox-slider.checkbox-round {
+    border-radius: 34px;
+    &:before {
+        border-radius: 50%;
+    }
+}
+
+form.form-shipping-address #shipping-new-address-form .field .label {
+    display: block;
+    padding: 0 7px;
+    margin-left: 4px;
+    text-align: left;
+    width: auto;
+}
+form.form-shipping-address #shipping-new-address-form .field .control {
+    display: block;
+    width: 100%;
+}
+
+form.form-shipping-address #shipping-new-address-form .form-login,
+form.form-shipping-address #shipping-new-address-form .form-login .fieldset {
+    margin: 0;
+}
+
+form.form-shipping-address #shipping-new-address-form .field .additional, 
+form.form-shipping-address #shipping-new-address-form .fields > .field .additional {
+    margin-top: 0;
+}
+
+.column:not(.sidebar-main) form .actions-toolbar, 
+.column:not(.sidebar-additional) form .actions-toolbar {
+    margin: 0 !important;
+}
+.checkout-index-index .actions-toolbar > .primary .action, 
+.checkout-index-index .actions-toolbar > .secondary .action,
+.checkout-index-index .actions-toolbar-trigger .cc-cta-btn.cta-mp {
+    width: 200px;
+    height: 44px;
+    line-height: 21px;
+}
+
+.checkout-payment-method .payment-method {
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    padding:20px;
+    margin-bottom:15px
+}
+.checkout-payment-method .payment-method._active {
+    //border: 1px solid #ED1C24;
+    border: 1px solid #000000;
+}
+.checkout-payment-method .payment-method .payment-method-title,
+.checkout-payment-method .payment-method .payment-method-content{
+    padding:0;
+}
+.checkout-payment-method .payment-method + .payment-method .payment-method-title {
+    border:none;
+}
+.payments .table-wrapper {
+    background: #F8F7F7;
+    border-radius: 6px;
+    padding: 10px 10px 3px;
+}
+.payments .table-wrapper .table>:not(caption)>*>* {
+    border:0
+}
+.payments .table-wrapper .table td.amount {
+    font: normal normal 400 18px/22px @font_family_rubik;
+    color: #EA212D;
+    text-align: right;
+}
+.checkout-agreements.fieldset .checkout-agreement button.action.action-show {
+    border: none;
+    background: none;
+    color: #333355;
+    font: normal normal normal 1.6rem/2.2rem @font_family_noto_sans;
+}
+.checkout-container .opc-sidebar .modal-header {
+    border-bottom: none;
+}
+.modal-content {
+    border:none;
+}
+@media (min-width: 768px), print{
+    .checkout-container .opc-wrapper {
+        width: 48%;
+    }
+    .checkout-container .opc-sidebar {
+        width: 41%;
+    }
+    .checkout-agreements.fieldset > .field.choice:before, 
+    .checkout-agreements.fieldset > .field.no-label:before {
+        display:none
+    }
+    .checkout-index-index .checkout-shipping-method .actions-toolbar > .primary {float: inherit;}
+}
+.opc-progress-bar-item .checkout-progress-step {
+    position: relative;
+}
+
+.opc-progress-bar-item .checkout-progress-step .cps-label {
+    color: #898989;
+    font: normal normal 400 1.6rem/1.9rem @font_family_rubik;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: -40px;
+}
+
+.opc-progress-bar-item._active .checkout-progress-step .cps-label,
+.opc-progress-bar-item._complete .checkout-progress-step .cps-label {
+    color: #151D4C;
+    font: normal normal 500 1.6rem/1.9rem @font_family_rubik;
+}
+
+
+body .ui-datepicker {
+    border: #e0e0e0 1px solid;
+    background: #ffffff;
+}    
+body .ui-datepicker .ui-datepicker-next span {
+    border-color: transparent transparent transparent #ed1c24;
+}
+body .ui-datepicker .ui-datepicker-prev span {
+    border-color: transparent #ed1c24 transparent transparent;
+}
+body .ui-datepicker .ui-datepicker-header {
+    width: 250px;
+}
+body .ui-datepicker .ui-datepicker-calendar th {
+    background: #f8f8f8;
+    border: #e0e0e0 1px solid;
+    font-weight: 500;
+    text-align: center;
+}
+body .ui-datepicker .ui-datepicker-calendar .ui-state-disabled {
+    background: #ffffff;
+    border: #e0e0e0 1px solid;
+}
+body .ui-datepicker .ui-datepicker-calendar td a {
+    text-align: center;
+}
+body .ui-datepicker .ui-datepicker-calendar td.ui-datepicker-week-end a {
+    color: #ed1c24;
+}
