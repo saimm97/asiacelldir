@@ -234,7 +234,7 @@ class Createpost extends Action
      * @return \Magento\Framework\Controller\Result\RedirectFactory
      */
     public function execute()
-    { exit;
+    { 
         /**
          * @var \Magento\Framework\Controller\Result\Redirect
          */
@@ -251,6 +251,10 @@ class Createpost extends Action
               $uploader->setAllowRenameFiles(true);
               
               $target = $this->_mediaDirectory->getAbsolutePath($docsUploadDir);
+            if(is_dir($target)) {
+            } else {
+                mkdir($target , 0777);
+            }
               $data['files'] = $files['name'];
               $resultData = $uploader->save($target);
               unset($resultData['tmp_name']);

@@ -228,11 +228,18 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             $('.upload_document_file').bind('change', function() {
                 const size = (this.files[0].size / 1024 / 1024).toFixed(2);
                 if (size > 5) {
-                    $(this).next('.mage-error').text("Sorry!! Max allowed file size is 5MB").show();
+                    if ($(".mage-error").length) {
+                        $(this).next().next().text("Sorry!! Max allowed file size is 5MB").show();
+                    } else {
+                        $(this).next().text("Sorry!! Max allowed file size is 5MB").show();
+                    }
                     $(this).replaceWith($(this).val('').clone(true));
                 } else {
-                    $("#output").html('<b>' +
-                    'This file size is: ' + size + " MB" + '</b>');
+                    if ($(".mage-error").length) {
+                        $(this).next().next('.file-error').hide();
+                    } else {
+                        $(this).next('.file-error').hide();
+                    }
                 }
             });
         }); 
