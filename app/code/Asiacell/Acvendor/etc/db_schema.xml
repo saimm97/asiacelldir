@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="marketplace_userdata" resource="default" engine="innodb" comment="Marketplace Product Table">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" padding="10" identity="true" comment="Entity Id"/>
+        <column xsi:type="int" name="is_seller" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Is Seller?"/>
+        <column xsi:type="int" name="seller_id" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Seller Id"/>
+        <column xsi:type="text" name="payment_source" nullable="true" comment="Seller Payment Source"/>
+        <column xsi:type="varchar" name="twitter_id" length="255" comment="Twitter Id"/>
+        <column xsi:type="varchar" name="facebook_id" length="255" comment="Facebook Id"/>
+        <column xsi:type="varchar" name="gplus_id" length="255" comment="Google Plus Id"/>
+        <column xsi:type="varchar" name="youtube_id" length="255" comment="Youtube Id"/>
+        <column xsi:type="varchar" name="vimeo_id" length="255" comment="Vimeo Id"/>
+        <column xsi:type="varchar" name="instagram_id" length="255" comment="Instagram Id"/>
+        <column xsi:type="varchar" name="pinterest_id" length="255" comment="Pinterest Id"/>
+        <column xsi:type="varchar" name="moleskine_id" length="255" comment="Moleskine Id"/>
+        <column xsi:type="int" name="tw_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Twitter Active Status"/>
+        <column xsi:type="int" name="fb_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Facebook Active Status"/>
+        <column xsi:type="int" name="gplus_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Google+ Active Status"/>
+        <column xsi:type="int" name="youtube_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Youtube Active Status"/>
+        <column xsi:type="int" name="vimeo_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Vimeo Active Status"/>
+        <column xsi:type="int" name="instagram_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Instagram Active Status"/>
+        <column xsi:type="int" name="pinterest_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Pinterest Active Status"/>
+        <column xsi:type="int" name="moleskine_active" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Moleskine Active Status"/>
+        <column xsi:type="text" name="others_info" nullable="true" comment="Others Info"/>
+        <column xsi:type="text" name="banner_pic" nullable="true" comment="Banner Image"/>
+        <column xsi:type="text" name="shop_url" nullable="true" comment="Shop Url"/>
+        <column xsi:type="text" name="shop_title" nullable="true" comment="Shop Title"/>
+        <column xsi:type="text" name="logo_pic" nullable="true" comment="Logo Image"/>
+        <column xsi:type="text" name="company_locality" nullable="true" comment="Company Locality"/>
+        <column xsi:type="text" name="country_pic" nullable="true" comment="Country Flag Image"/>
+        <column xsi:type="text" name="company_description" nullable="true" comment="Company Description"/>
+        <column xsi:type="text" name="meta_keyword" nullable="true" comment="Meta Keyword"/>
+        <column xsi:type="text" name="meta_description" nullable="true" comment="Meta Description"/>
+        <column xsi:type="text" name="background_width" nullable="true" comment="Background Width"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Store Id"/>
+        <column xsi:type="varchar" name="contact_number" length="50" comment="Contact Number"/>
+        <column xsi:type="text" name="return_policy" nullable="true" comment="Return Policy"/>
+        <column xsi:type="text" name="shipping_policy" nullable="true" comment="Shipping Policy"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" comment="Update Time"/>
+        <column xsi:type="smallint" name="admin_notification" unsigned="true" padding="5" nullable="false" default="0" comment="Notification flag for admin"/>
+        <column xsi:type="text" name="privacy_policy" nullable="true" comment="Privacy Policy"/>
+        <column xsi:type="text" name="allowed_categories" nullable="false" comment="Allowed Categories Ids"/>
+        <column xsi:type="text" name="allowed_attributeset_ids" nullable="false" comment="Allowed Categories Ids"/>
+        <column xsi:type="text" name="attachment" nullable="false" comment="Docement Attache" />
+        <column xsi:type="text" name="type_firm" nullable="false" comment="Type of Firm" />
+        <column xsi:type="text" name="location" nullable="false" comment="Location" />
+        <column xsi:type="date" name="validity_registration" comment="Validity of Registration (Date)" />
+        <column xsi:type="text" name="document_ministry" nullable="false" comment="Document From Ministry" />
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+</schema>

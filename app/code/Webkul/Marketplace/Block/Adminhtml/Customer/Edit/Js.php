@@ -16,6 +16,22 @@ class Js extends \Magento\Config\Block\System\Config\Form\Field
     public const JS_TEMPLATE = 'customer/js.phtml';
 
     /**
+     * @param \Magento\Framework\Registry               $registry
+     * @param \Magento\Backend\Block\Widget\Context     $context
+     * @param array                                     $data
+     */
+    public function __construct(
+        \Magento\Framework\Registry $registry,
+        \Magento\Backend\Block\Widget\Context $context,
+        \Webkul\Marketplace\Block\Adminhtml\Customer\Edit $customerEdit,
+        array $data = []
+    ) {
+        $this->_coreRegistry = $registry;
+        $this->customerEdit = $customerEdit;
+        parent::__construct($context, $data);
+    }
+
+    /**
      * Set JS template to itself.
      *
      * @return $this
@@ -28,5 +44,13 @@ class Js extends \Magento\Config\Block\System\Config\Form\Field
         }
 
         return $this;
+    }
+    public function getSellerData(){
+        $partner = $this->customerEdit->getSellerInfoCollection();
+        return $partner;
+    }
+
+    public function getMediaUrl(){
+        return $this->_storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
     }
 }
