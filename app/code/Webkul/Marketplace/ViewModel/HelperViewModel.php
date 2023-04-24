@@ -85,6 +85,7 @@ class HelperViewModel implements \Magento\Framework\View\Element\Block\ArgumentI
         \Magento\Catalog\Helper\Product\Compare $catalogHelperProductCompare,
         \Magento\Catalog\Helper\Category $categoryhelper,
         \Webkul\Marketplace\Helper\Notification $notificationHelper,
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
         \Zend\Uri\Http $zendUri
     ) {
         $this->helperData = $helperData;
@@ -98,6 +99,7 @@ class HelperViewModel implements \Magento\Framework\View\Element\Block\ArgumentI
         $this->catalogHelperProductCompare = $catalogHelperProductCompare;
         $this->categoryhelper = $categoryhelper;
         $this->notificationHelper = $notificationHelper;
+        $this->storeManager = $storeManager;
         $this->zendUri = $zendUri;
     }
     
@@ -219,5 +221,9 @@ class HelperViewModel implements \Magento\Framework\View\Element\Block\ArgumentI
     public function getNotificationHelper()
     {
         return $this->notificationHelper;
+    }
+    public function getStore()
+    {
+        return $this->storeManager->getStore();
     }
 }
