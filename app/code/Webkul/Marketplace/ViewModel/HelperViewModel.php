@@ -226,4 +226,8 @@ class HelperViewModel implements \Magento\Framework\View\Element\Block\ArgumentI
     {
         return $this->storeManager->getStore();
     }
+
+    public function getMediaUrl(){
+        return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
+    }
 }

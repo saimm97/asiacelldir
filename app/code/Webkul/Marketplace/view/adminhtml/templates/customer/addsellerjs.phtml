@@ -18,7 +18,7 @@ if(is_array($attachments) && count($attachments)>0){
         <div class="admin__field ">
             <label class="admin__field-label"><span><?= $block->escapeHtml(__("Documents")); ?></span></label>
             <div class="admin__field-control control">
-            <?php foreach($attachments as $attachment){ ?>
+            <?php foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
                 <a href="<?= $block->getMediaUrl()."documents/".$attachment ?>" target="_blank">
                     <img src="<?= $block->getMediaUrl()."documents/icons/".strtolower($ftype).'.png' ?>" width="30px" height="30px" />
                     <?= $attachment ?>
