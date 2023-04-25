@@ -5,12 +5,100 @@
  * See COPYING.txt for license details.
  */
 -->
+
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
+    <!-- Header -->
         <referenceBlock name="logo">
             <arguments>
                 <argument name="logo_width" xsi:type="number">170</argument>
             </arguments>
         </referenceBlock>
+        <referenceContainer name="header.panel">
+            <block class="Magento\Theme\Block\Html\Header" name="customHeader" template="Magento_Theme::html/customheader_top.phtml" />
+        </referenceContainer>
+        <referenceContainer name="header-wrapper">
+            <block class="Magento\Framework\View\Element\Html\Links" name="header.links">
+                <arguments>
+                    <argument name="css_class" xsi:type="string">header links</argument>
+                </arguments>
+            </block>
+            <container name="custom.top.links" htmlTag="ul" htmlClass="header links">
+                <block class="Magento\Customer\Block\Account\Link" name="my-account-link1">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">My Dashboard</argument>
+                        <argument name="sortOrder" xsi:type="number">110</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Wishlist\Block\Link" name="wish-list-link1">
+                    <arguments>
+                        <argument name="sortOrder" xsi:type="number">120</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Framework\View\Element\Html\Link" name="change_password">
+                    <arguments>
+                        <argument name="label" xsi:type="string" translate="true">Change Password</argument>
+                        <argument name="path" xsi:type="string">customer/account/edit/changepass/1</argument>
+                        <argument name="sortOrder" xsi:type="number">130</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Customer\Block\Account\AuthorizationLink" name="authorization-link1"
+                       template="Magento_Customer::account/link/authorization.phtml">
+                       <arguments>
+                        <argument name="sortOrder" xsi:type="number">140</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="header.links">
+            <block class="Magento\Customer\Block\Account\Customer" name="customer" template="Magento_Customer::account/customer.phtml" before="-"/>
+        </referenceBlock>
+        <referenceBlock name="register-link" remove="true" />
+        <referenceBlock name="catalog.compare.link" remove="true" />
+        <referenceBlock name="invitation_link_top" remove="true" />
+        <referenceBlock name="advanced-search-link" remove="true" />
+        <referenceBlock name="skip_to_content" remove="true" />
+        <referenceBlock name="faq-header-link" remove="true" />
+        <referenceBlock name="header" remove="true" />
+        <referenceBlock name="top.links" remove="true" />
+        <move element="store_language" destination="header.panel" before="-" />
+        <move element="customHeader" destination="header.panel" after="top.search" />
+        <move element="top.search" destination="header.panel" after="minicart" />
+        <move element="minicart" destination="header.panel" after="store_language" />
+        <move element="header.links" destination="header-wrapper" after="-" />
+        <move element="navigation.sections" destination="header-wrapper" after="logo" />
+        <move element="custom.top.links" destination="customer"/>
+        <!-- Header -->
+        <!-- Footer -->
+        <referenceContainer name="footer">
+            <container name="footer_custom_links" as="footer_custom_links" htmlTag="div" htmlClass="footer_custom_links" before="-">
+                <block class="Magento\Cms\Block\Block" name="footer_links_4">
+                    <arguments>
+                        <argument name="block_id" xsi:type="string">footer_custom_links</argument>
+                    </arguments>
+                </block>
+            </container>
+            <container name="footer_copyright_socialmedia" as="footer_copyright_socialmedia" htmlTag="div" htmlClass="footer_copyright_socialmedia" after="footer_custom_links">
+                <container name="footer_copyright_contacts" htmlTag="div" htmlClass="footer_last_left">
+                    <block class="Magento\Cms\Block\Block" name="footer_contacts_links">
+                        <arguments>
+                            <argument name="block_id" xsi:type="string">footer_logo</argument>
+                        </arguments>
+                    </block>
+                </container>
+                <container name="footer_socialmedia_right" htmlTag="div" htmlClass="footer_last_right">
+                    <block class="Magento\Cms\Block\Block" name="footer_socialmedia" after="copyright">
+                        <arguments>
+                            <argument name="block_id" xsi:type="string">footer_social_links</argument>
+                        </arguments>
+                    </block>
+                </container>
+            </container>
+            <referenceBlock name="footer_links" remove="true" />
+            <referenceBlock name="report.bugs" remove="true" />
+        </referenceContainer>
+        <referenceBlock name="form.subscribe" remove="true" />
+        <move element="copyright" destination="footer_copyright_contacts" after="footer_contacts_links" />
+        <!-- Footer -->
     </body>
 </page>

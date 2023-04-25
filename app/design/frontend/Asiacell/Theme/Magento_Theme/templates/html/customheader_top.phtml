@@ -1,0 +1,176 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var \Magento\Theme\Block\Html\Header $block
+ */
+?>
+<div class="site_selection_links">
+    <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_left_links')->toHtml(); ?>
+</div>
+<div class="other_links_right">
+    <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links')->toHtml(); ?>
+</div>
+<script type="text/javascript">
+    require([
+        'jquery'
+    ], function($) {
+        'use strict';
+        var loaderImage = '<?= $block->getViewFileUrl('images/loader-2.gif') ?>';
+        $('body').append('<div id="page_loading" class="loading-mask" data-role="loader" ><div class="loader"><img width="75" alt="Loading..." src="'+loaderImage+'"><p>Please wait...</p></div></div>');
+        $(document).ready(function() {
+           if (window.matchMedia("(max-width: 767px)").matches) {
+                if($(".panel.header").find("#aren").length){
+                    var lang_name = $(".panel.header").find("#aren").text();
+                    var lang_href = $(".panel.header").find("#aren").attr("href");
+                    if(!$(".nav-mobile li.switch_store_mobile").length){
+                        $(".nav-mobile").append('<li class="level0 category-item level-top ext switch_store_mobile"><a class="level-top" href="'+lang_href+'"><span>'+lang_name+'</span></a></li>');
+                    }
+                }
+                if($(".header.links .link.wishlist").length){
+                    var lang_name = $(".header.links .link.wishlist a").text();
+                    var lang_href = $(".header.links .link.wishlist a").attr("href");
+                    if(!$(".nav-mobile li.wishlist_link").length){
+                        $(".nav-mobile").append('<li class="level0 category-item level-top ext wishlist_link"><a class="level-top" href="'+lang_href+'"><span>'+lang_name+'</span></a></li>');
+                    }
+                }
+                if($(".customer-welcome").length){
+                    var lang_name = $(".authorization-link a").text();
+                    var lang_href = $(".authorization-link a").attr("href");
+                    if(!$(".nav-mobile li.sign_out").length){
+                        $(".nav-mobile").append('<li class="level0 category-item level-top ext sign_out"><a class="level-top" href="'+lang_href+'"><span>'+lang_name+'</span></a></li>');
+                    }
+                }
+            }
+			setTimeout(function() {$('#page_loading').remove() }, 3000);
+        });
+		
+		$.QueryString = (function(a) {
+            if (a == "") return {};
+            var b = {};
+            for (var i = 0; i < a.length; ++i)
+            {
+                var p=a[i].split('=');
+                if (p.length != 2) continue;
+                b[p[0]] = decodeURIComponent(p[1].replace(/\+/g, " "));
+            }
+            return b;
+        })(window.location.search.substr(1).split('&'));
+
+        $(document).ready(function() {
+            var isPageforApp = $.QueryString['mobileApp'];
+           if (isPageforApp == 'true') {
+                $('.page-wrapper .page-header, .sections.nav-sections, .ordersuccesspage .actions-toolbar, .page-footer').hide();
+            }
+			
+			$('.mobile-menu-target .collapse').click(function(){
+				$(this).parent('li').toggleClass('hidden');
+			});
+			
+        });
+		var isPageforApp = $.QueryString['mobileApp'];
+		if (isPageforApp == 'true') {
+			$('body').addClass('mobile-app');
+			$('.page-wrapper .page-header, .sections.nav-sections, .ordersuccesspage .actions-toolbar, .page-footer').hide();
+		}
+    });
+</script>
+<style>
+.loading-mask .loader > img {width: 75px;}
+.mobile-app .page-wrapper .page-header, .mobile-app .sections.nav-sections, .mobile-app .ordersuccesspage .actions-toolbar, .mobile-app .page-footer{display:none}
+@media only screen and (max-width: 767px){
+    .sections .nav-sections-item-content > nav.navigation { display:none !important; }
+    body #mobile-menu-target .hidden > .submenu{
+		display: block !important;
+	}
+	/* .navigation.mean-nav.navigation-mobile.menu-init {
+		display: none !important;
+	}
+	body .navigation.mean-nav.navigation-mobile.menu-init.mobile-menu-target {
+		display: block !important;
+	}
+	body #mobile-menu-target .hidden .submenu{
+		display: block !important;
+	} */
+}
+</style>
+<style type="text/css">
+.plan-info-container .plan-info-data ul,
+.checkout-index-index .plan-info-container .plan-info-data ul {
+    list-style: none;
+    padding: 0;
+}
+.plan-info-container .plan-info-data ul li,
+.checkout-index-index .plan-info-container .plan-info-data ul li {
+    line-height: 20px;
+    margin-bottom: 5px;
+}
+/*-----------------*/
+.checkout-cart-index .cart.table-wrapper .product-item-details .item-options dd br,
+.checkout-cart-index .cart.table-wrapper .product-item-details .item-options dd ul br {
+    display: none;
+}
+.checkout-cart-index .cart.table-wrapper .product-item-details .item-options dd ul {
+    list-style: none;
+    padding: 0;
+}
+.checkout-cart-index .cart.table-wrapper .product-item-details .item-options dd ul li {
+    margin-bottom: 5px;
+}
+/*-----------------*/
+.checkout-cart-configure.catalog-product-view .column.main .product-info-main .product-options-bottom .box-tocart .actions {
+    display: flex;
+    gap: 10px;
+}
+@media (max-width: 767px){
+    body .form-floating.sim-id-wrapper label.label span {
+        font-size: 1.5rem;
+    }
+}
+@media (max-width: 319px){
+    body .form-floating.sim-id-wrapper label.label span {
+        display: inline-block;
+        font-size: 1.5rem;
+        margin-top: 6px;
+        line-height: 20px;
+    }
+}
+</style>
+
+<!-- Hot fix -->
+<style type="text/css">
+.products.wrapper.grid.products-grid .product-item-info .product-item-name {
+    height: 45px;
+    text-align: center;
+}    
+body #m-navigation-product-list-wrapper span.price-container.price-final_price.tax.weee {float: left;}
+body #m-navigation-product-list-wrapper .static_price_div .old-price{float: right;}
+body #m-navigation-product-list-wrapper .static_price_div .old-price .price-wrapper .price {margin-right: 0;margin-left: 14px;}
+
+body.catalog-product-view .swatch-attribute .swatch-option.disabled:after  {
+    background: linear-gradient(to left top,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 42%,#fff 43%,#fff 46%,#574f4c 47%,#574f4c 53%,#fff 54%,#fff 57%,rgba(255,255,255,0) 58%,rgba(255,255,255,0) 100%);
+    background: -moz-linear-gradient(to left top,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 42%,#fff 43%,#fff 46%,#574f4c 47%,#574f4c 53%,#fff 54%,#fff 57%,rgba(255,255,255,0) 58%,rgba(255,255,255,0) 100%);
+    background: -ms-linear-gradient(to left top,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 42%,#fff 43%,#fff 46%,#574f4c 47%,#574f4c 53%,#fff 54%,#fff 57%,rgba(255,255,255,0) 58%,rgba(255,255,255,0) 100%);
+    background: -o-linear-gradient(to left top,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 42%,#fff 43%,#fff 46%,#574f4c 47%,#574f4c 53%,#fff 54%,#fff 57%,rgba(255,255,255,0) 58%,rgba(255,255,255,0) 100%);
+    background: -webkit-gradient(linear,left top,right bottom,color-stop(0%,rgba(255,255,255,0)),color-stop(42%,rgba(255,255,255,0)),color-stop(43%,#fff),color-stop(46%,#fff),color-stop(47%,#574f4c),color-stop(53%,#574f4c),color-stop(54%,#fff),color-stop(57%,#fff),color-stop(58%,rgba(255,255,255,0)),color-stop(100%,rgba(255,255,255,0)));
+    content: '';
+    filter: 'progid:DXImageTransform.Microsoft.gradient(startColorstr=#00ffffff, endColorstr=#00ffffff, GradientType=1)';
+}
+body.catalog-product-view.plan_device .column.main .product-info-main .product-options-bottom .product-info-price {
+    gap: 10px;
+    justify-content: flex-start;
+    width: auto;
+}
+body.catalog-product-view.plan_device .column.main .product-info-main .product-options-bottom .product-info-price .price-box.price-final_price {
+    order: 2;
+}
+@media (min-width:1100px){
+   body.catalog-product-view.plan_device .column.main .product-info-main .product-options-bottom .product-info-price {
+      width: 280px;
+   }
+}
+.checkout-cart-index .other_actions .action-towishlist {display: none !important;}
+</style>

@@ -1,0 +1,120 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ *  General template for displaying group of blocks divided into sections
+ */
+
+$group = $block->getGroupName();
+$groupCss = $block->getGroupCss();
+$storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAlt();
+$helper = $this->helper('Ooredoo\Customer\Helper\CustomHelper');
+?>
+<?php if ($detailedInfoGroup = $block->getGroupChildNames($group)):?>
+    <div class="sections <?= $block->escapeHtmlAttr($groupCss) ?>">
+        <?php $layout = $block->getLayout(); ?>
+        <div class="logo-action hidedesktop">
+            <a class="menu-logo" href="<?= $block->escapeUrl($block->getUrl('')) ?>"
+                title="<?= $block->escapeHtmlAttr($storeName) ?>"
+                aria-label="store logo">
+                <img src="<?= $block->escapeUrl($helper->getLogoSrc()) ?>"
+                     title="<?= $block->escapeHtmlAttr($helper->getLogoAlt()) ?>"
+                     alt="<?= $block->escapeHtmlAttr($helper->getLogoAlt()) ?>"
+                        <?= $helper->getLogoWidth() ? 'width="' . $block->escapeHtmlAttr($helper->getLogoWidth()) . '"' : '' ?>
+                        <?= $helper->getLogoHeight() ? 'height="' . $block->escapeHtmlAttr($helper->getLogoHeight()) . '"' : '' ?>
+                />
+            </a>
+            <a href="#" id="close-menu">
+                <span>X</span>
+            </a>
+        </div>
+        <div class="section-items <?= $block->escapeHtmlAttr($groupCss) ?>-items"
+             data-mage-init='{"tabs":{"openedState":"active"}}'>
+            <?php foreach ($detailedInfoGroup as $name):?>
+                <?php
+                    $html = $layout->renderElement($name);
+                if ((!trim($html) && ($block->getUseForce() != true)) || ($name != 'store.menu')) {
+                    continue;
+                }
+                    $alias = $layout->getElementAlias($name);
+                    $label = $block->getChildData($alias, 'title');
+                ?>                
+                <div class="section-item-content <?= $block->escapeHtmlAttr($groupCss) ?>-item-content"
+                     id="<?= $block->escapeHtmlAttr($alias) ?>"
+                     data-role="content">
+                    <?= /* @noEscape */ $html ?>
+                </div>
+            <?php endforeach;?>
+        </div>
+        <div class="switch-section hidedesktop">
+            <div class="content">
+                <a href="#"><span>Switch to Business</span></a>
+                <a href="#"><span>Arabic</span></a>
+            </div>
+        </div>
+    </div>    
+<?php endif; ?>
+
+<script>
+    require([
+        'jquery'        
+    ], function ($) {
+        $(document).ready(function() {
+            $("#close-menu").click(function(){
+                $('html').removeClass('nav-open');
+            });
+
+            $('li.level0 li.parent > a').prepend('<span class="rm-expand close">^</span>');
+
+            $('.navigation .columns-group li.level1.parent > a').click(function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(this).children("span.rm-expand").trigger("click");
+                return false;
+            });
+
+            $('.rm-expand').click(function() {
+
+                $(this).parent().parent().parent().siblings().children('.ui-menu-item').removeClass("lichild_clicked");
+                $(this).parent().parent().parent().siblings().children('.ui-menu-item').children('ul').slideUp();
+                $(this).parent().parent().parent().siblings().children('.ui-menu-item').children('a').children('.rm-expand').removeClass('open').addClass('close');
+
+                if ($(this).hasClass('open')) {
+                 $(this).parent().parent().find('ul:first').slideUp();
+                 $(this).parent().parent().removeClass("lichild_clicked");
+                 $(this).removeClass('open');
+                 $(this).addClass('close');
+                 $(this).html('&#58914;');
+                } else {
+                 $(this).parent().parent().find('ul:first').slideDown();
+                 $(this).addClass('open');
+                 $(this).parent().parent().addClass("lichild_clicked");
+                 $(this).removeClass('close');
+                 $(this).html('&#58913;');
+                }
+                return false;
+            });        
+        });
+    });
+</script>
+<style type="text/css">
+    @media only screen and (min-width: 765px) {
+        .hidedesktop
+        {   
+            display:none;
+        }
+    }
+
+    li.level0 ul {
+     display:none;
+    }
+    li.level0 ul a {
+         position:relative;
+    }
+    .rm-expand {
+         float:right;display:block;font-family: 'icons-blank-theme';font-size:42px;position:absolute;right: 7px;top: -6px;
+    }
+</style>
