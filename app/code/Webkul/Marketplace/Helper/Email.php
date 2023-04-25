@@ -20,6 +20,7 @@ use Magento\Framework\Exception\MailException;
 class Email extends \Magento\Framework\App\Helper\AbstractHelper
 {
     public const XML_PATH_EMAIL_SELLER_APPROVAL = 'marketplace/email/seller_approve_notification_template';
+    public const XML_PATH_EMAIL_SELLER_REJECT = 'marketplace/email/seller_reject_notification_template';
     public const XML_PATH_EMAIL_BECOME_SELLER = 'marketplace/email/becomeseller_request_notification_template';
     public const XML_PATH_EMAIL_SELLER_DISAPPROVE = 'marketplace/email/seller_disapprove_notification_template';
     public const XML_PATH_EMAIL_SELLER_STATE_PROCESSING = 'marketplace/email/seller_process_notification_template';
@@ -547,6 +548,27 @@ class Email extends \Magento\Framework\App\Helper\AbstractHelper
     public function sendSellerFlagMail($emailTemplateVariables, $senderInfo, $receiverInfo)
     {
         $this->_template = $this->getTemplateId(self::XML_PATH_EMAIL_SELLERFLAG);
+        $this->_inlineTranslation->suspend();
+        $this->generateTemplate($emailTemplateVariables, $senderInfo, $receiverInfo);
+        try {
+            $transport = $this->_transportBuilder->getTransport();
+            $transport->sendMessage();
+        } catch (\Exception $e) {
+            $this->_messageManager->addError($e->getMessage());
+        }
+        $this->_inlineTranslation->resume();
+    }
+
+    /**
+     * [sendSellerRejectMail description].
+     *
+     * @param Mixed $emailTemplateVariables
+     * @param Mixed $senderInfo
+     * @param Mixed $receiverInfo
+     */
+    public function sendSellerRejectMail($emailTemplateVariables, $senderInfo, $receiverInfo)
+    {
+        $this->_template = $this->getTemplateId(self::XML_PATH_EMAIL_SELLER_REJECT);
         $this->_inlineTranslation->suspend();
         $this->generateTemplate($emailTemplateVariables, $senderInfo, $receiverInfo);
         try {
