@@ -206,7 +206,8 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
         $customer = $observer->getCustomer();
         $customerid = $customer->getId();
         $postData = $observer->getRequest()->getPostValue();
-        if ($this->isSeller($customerid)) {
+        $sellerStatus = 0;
+        if ($this->isSeller($customerid)<2) {
             list($data, $errors) = $this->validateprofiledata($observer);
             $productIds = isset($postData['sellerassignproid']) ?
             $postData['sellerassignproid'] : '';
@@ -387,9 +388,12 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
 
             if (isset($postData['is_seller_verify'])) { 
                 $isSellerVerify = $postData['is_seller_verify'];
+                $profileurl = $postData['profileurl'];
                 if($isSellerVerify==2){
+                    $sellerStatus = 4;
                     $rejectComment = $postData['reject_comment'];
                 }else{
+                    $sellerStatus = 2;
                     $rejectComment = "";
                 }
             } else {
@@ -412,7 +416,7 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                         __('This Shop URL already Exists.')
                     );
                 } else {
-                    $sellerStatus = $isSellerAdd ? 1 : 0;
+                    $sellerStatus = $isSellerAdd ? 1 : $sellerStatus;
                     if (!empty($sellerProfileIds)) {
                         foreach ($sellerProfileIds as $sellerProfileId) {
                             $collection = $this->mpSeller->create()->load($sellerProfileId);
