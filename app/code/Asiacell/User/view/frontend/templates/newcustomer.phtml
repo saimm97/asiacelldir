@@ -1,0 +1,15 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Customer\Block\Form\Login\Info $block */
+?>
+<?php if ($block->getRegistration()->isAllowed()) : ?>
+<div class="create-customer">
+    <div class="block-content" aria-labelledby="block-new-customer-heading">
+        <p><?= $block->escapeHtml(__("Don't Have an Account?")) ?> <a href="<?= $block->escapeUrl($block->getCreateAccountUrl()) ?>" class="action create_primary"><?= $block->escapeHtml(__('Create an Account')) ?></a></p>
+    </div>
+</div>
+<?php endif; ?>
