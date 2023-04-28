@@ -15,6 +15,25 @@
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links')->toHtml(); ?>
 </div>
 <script type="text/javascript">
+require([
+    'jquery'
+], function($) {
+    'use strict';
+    $(document).ready(function() {
+        $('.block-search .block-title').click(function(){
+            $(this).next('.block-search .block-content').show();
+            $(this).next('.block-search .block-content').addClass('active');
+        });
+        $(document).click(function(event) {
+            if ( $(event.target).closest('.block-search').length == 0) {
+                 $(".block-search .block-content").hide();
+                 $(".block-search .block-content").removeClass('active');
+            }
+        });
+    });
+});
+</script>
+<script type="text/javascript">
     require([
         'jquery'
     ], function($) {

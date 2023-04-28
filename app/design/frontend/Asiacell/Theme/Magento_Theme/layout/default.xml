@@ -60,14 +60,15 @@
         <referenceBlock name="skip_to_content" remove="true" />
         <referenceBlock name="faq-header-link" remove="true" />
         <referenceBlock name="header" remove="true" />
+        <referenceBlock name="header.links" remove="true" />
         <referenceBlock name="top.links" remove="true" />
-        <move element="store_language" destination="header.panel" before="-" />
         <move element="customHeader" destination="header.panel" after="top.search" />
-        <move element="top.search" destination="header.panel" after="minicart" />
-        <move element="minicart" destination="header.panel" after="store_language" />
+        <move element="top.search" destination="header-wrapper" after="minicart" />
+        <move element="minicart" destination="header-wrapper" after="-" />
         <move element="header.links" destination="header-wrapper" after="-" />
         <move element="navigation.sections" destination="header-wrapper" after="logo" />
         <move element="custom.top.links" destination="customer"/>
+        <move element="authorization-link1" destination="header-wrapper" before="minicart" />
         <!-- Header -->
         <!-- Footer -->
         <referenceContainer name="footer">
