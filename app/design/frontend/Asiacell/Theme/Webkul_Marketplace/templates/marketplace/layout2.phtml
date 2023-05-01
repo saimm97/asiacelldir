@@ -1,0 +1,132 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Marketplace
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+$viewModel = $block->getViewModel();
+$helper = $viewModel->getHelper();
+$bannerDisplay      =   $helper->getDisplayBannerLayout2();
+$bannerImage        =   $helper->getBannerImageLayout2();
+$bannerContent      =   $helper->getBannerContentLayout2();
+$marketplacebutton  =   $helper->getBannerButtonLayout2();
+$sellerAccountUrl   =   $block->getUrl(
+    'marketplace/account/becomeseller',
+    ["_secure" => $block->getRequest()->isSecure()]
+);
+if (!$helper->isCustomerLoggedIn()) {
+    $sellerAccountUrl = '#register-as-seller';
+} ?>
+<link rel="stylesheet" type="text/css" href="<?= /* @noEscape */ $block
+->getViewFileUrl('Webkul_Marketplace::css/landingpage_one.css');?>">
+<style type="text/css">
+body.marketplace-index-index .white-box-shadow {
+    background: #ffffff;
+    box-shadow: 0px 0px 6px #d1d1d1;
+    border-radius: 10px;
+}
+body.marketplace-index-index .seller-container {
+    padding: 40px;
+}
+body input[type="text"], 
+body input[type="password"], 
+body input[type="url"], 
+body input[type="tel"], 
+body input[type="search"], 
+body input[type="number"], 
+body input[type*="date"], 
+body input[type="email"], 
+body .form-floating > .form-control, 
+body .form-floating > .form-select, 
+body select.select {
+    margin-bottom: 15px;
+}
+body.marketplace-index-index .seller-container label.label {
+    margin-bottom: 5px;
+}
+#file_div {
+
+}
+input[type=file] {
+    max-width: 100%;
+    color: #444;
+    padding: 5px;
+    background: #ffffff;
+    border-radius: 4px;
+    border: 1px solid #E0E0E0;
+    margin-bottom: 15px;
+    font-size:16px;
+}
+input[type=file]::file-selector-button {
+    margin-right: 20px;
+    background: #ffffff;
+    padding: 8px 20px;
+    border-radius: 3px;
+    border: 1px solid #ED1C24;
+    color: #ED1C24;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+    height:40px;
+    line-height:15px;
+}
+input[type=file]::file-selector-button:hover {
+  background: #ED1C24;
+  color: #ffffff;
+}
+.page-main button,
+.page-main button.btn {
+    background: #E82228;
+    border-radius: 3px;
+    color: #ffffff;
+    padding: 8px 27px;
+}
+.page-main button:hover,
+.page-main button.btn:hover {
+    background: #E82228;
+    border-radius: 3px;
+    color: #ffffff;
+    padding: 8px 27px;
+}
+.page-main a,
+.page-main #wk-vender-login-box a {
+    color: #ED1C24;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 22px;
+    letter-spacing: 0px;
+}
+.seller-account-box.fieldset .field.required .label:before {
+    content: '*';
+    color: #e02b27;
+    font-size: 1.2rem;
+    margin: 0 8px 0 0;
+}
+</style>
+<div class="wk-mp-design wk-mp-landingpage2  wk-mp-landingpage-layout2">
+    
+    <div class="wk-list-container-class white-box-shadow mt-5">
+        <div class="row m-0">
+            <?php if (!$helper->isCustomerLoggedIn()): ?>
+                <div class="container seller-container" id="register-as-seller">
+                    <div class="wk-list-container-feature-label"><?= /* @noEscape */ __('Vendor Registration Form')?></div>
+                    <?= $block->getChildHtml('landing_page_seller_register');?>
+
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+<script>
+    require([
+        "jquery",
+        "mage/mage",
+    ], function($){
+        $('.page-title-wrapper').hide();
+        // $('.wk-mp-landingpage').insertBefore('#maincontent');
+        $('.wk-mp-banner').css('background-image','url("<?= $escaper->escapeUrl($bannerImage) ?>")');
+    });
+</script>
