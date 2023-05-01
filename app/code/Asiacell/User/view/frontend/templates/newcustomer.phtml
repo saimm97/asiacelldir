@@ -21,7 +21,9 @@
             <label for="customer">Public Profile Registraion</label><br>
         </div>
     </div>
-    <input type="hidden" value="<?php echo $block->getCreateAccountUrl();?>" id="accountUrl">
+    <input type="hidden" value="<?php echo $block->getCreateAccountUrl();?>" id="customerRegistrationUrl">
+    <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">
+
 
 <?php endif; ?>
 

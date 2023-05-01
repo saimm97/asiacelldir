@@ -21,7 +21,7 @@
         if($('input[type="radio"]:checked').val() == 'customer') {
         window.location.href =  $('#accountUrl').val() ;
     } else if ($('input[type="radio"]:checked').val() == 'vendor') {
-
+            window.location.href =  $('#vendorRegistrationUrl').val() ;
     } else {
         alert('Please Select a profile type registration') ;
     }
