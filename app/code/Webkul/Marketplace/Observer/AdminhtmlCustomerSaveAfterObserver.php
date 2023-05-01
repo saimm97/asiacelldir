@@ -206,7 +206,8 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
         $customer = $observer->getCustomer();
         $customerid = $customer->getId();
         $postData = $observer->getRequest()->getPostValue();
-        if ($this->isSeller($customerid)) {
+        $sellerStatus = 0;
+        if ($this->isSeller($customerid)<2) {
             list($data, $errors) = $this->validateprofiledata($observer);
             $productIds = isset($postData['sellerassignproid']) ?
             $postData['sellerassignproid'] : '';
@@ -376,6 +377,7 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                 $value->save();
             }
         } else {
+            
             $profileurl = '';
             if (isset($postData['is_seller_add'])) {
                 $isSellerAdd = $postData['is_seller_add'];
@@ -383,6 +385,21 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
             } else {
                 $isSellerAdd = false;
             }
+
+            if (isset($postData['is_seller_verify'])) { 
+                $isSellerVerify = $postData['is_seller_verify'];
+                $profileurl = $postData['profileurl'];
+                if($isSellerVerify==2){
+                    $sellerStatus = 4;
+                    $rejectComment = $postData['reject_comment'];
+                }else{
+                    $sellerStatus = 2;
+                    $rejectComment = "";
+                }
+            } else {
+                $isSellerVerify = false;
+            }
+
             if ($profileurl != '') {
                 $profileurlcount = $this->_collectionFactory->create();
                 $profileurlcount->addFieldToFilter('shop_url', $profileurl);
@@ -399,7 +416,7 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                         __('This Shop URL already Exists.')
                     );
                 } else {
-                    $sellerStatus = $isSellerAdd ? 1 : 0;
+                    $sellerStatus = $isSellerAdd ? 1 : $sellerStatus;
                     if (!empty($sellerProfileIds)) {
                         foreach ($sellerProfileIds as $sellerProfileId) {
                             $collection = $this->mpSeller->create()->load($sellerProfileId);
@@ -408,6 +425,8 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                             $collection->setSellerId($customerid);
                             $collection->setCreatedAt($this->_date->gmtDate());
                             $collection->setUpdatedAt($this->_date->gmtDate());
+                            $collection->setIsVerify($isSellerVerify);
+                            $collection->setRejectComment($rejectComment);
                             $collection->save();
                         }
                     } else {
@@ -419,6 +438,8 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                         $collection->setSellerId($customerid);
                         $collection->setCreatedAt($this->_date->gmtDate());
                         $collection->setUpdatedAt($this->_date->gmtDate());
+                        $collection->setIsVerify($isSellerVerify);
+                        $collection->setRejectComment($rejectComment);
                         $collection->save();
                     }
                     if ($sellerStatus) {
@@ -432,6 +453,31 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
                         $baseUrl = $this->_storeManager->getStore()->getBaseUrl();
                         $emailTempVariables['myvar1'] = $seller->getName();
                         $emailTempVariables['myvar2'] = $baseUrl.'customer/account/login';
+                        $senderInfo = [
+                            'name' => $adminUsername,
+                            'email' => $adminEmail,
+                        ];
+                        $receiverInfo = [
+                            'name' => $seller->getName(),
+                            'email' => $seller->getEmail(),
+                        ];
+                        $this->mpEmailHelper->sendSellerApproveMail(
+                            $emailTempVariables,
+                            $senderInfo,
+                            $receiverInfo
+                        );
+                    }
+                    if($isSellerVerify==2){
+                        $helper = $this->mpHelper;
+                        $adminStoreEmail = $helper->getAdminEmailId();
+                        $adminEmail = $adminStoreEmail ? $adminStoreEmail :
+                        $helper->getDefaultTransEmailId();
+                        $adminUsername = $helper->getAdminName();
+
+                        $seller = $this->customerFactory->create()->load($customerid);
+                        $baseUrl = $this->_storeManager->getStore()->getBaseUrl();
+                        $emailTempVariables['myvar1'] = $seller->getName();
+                        $emailTempVariables['myvar2'] = $postData['reject_comment'];
                         $senderInfo = [
                             'name' => $adminUsername,
                             'email' => $adminEmail,

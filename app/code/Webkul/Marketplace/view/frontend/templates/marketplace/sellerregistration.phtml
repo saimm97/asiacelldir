@@ -126,7 +126,10 @@ if ($helper->getPageLayout() == 2) {
                        autocomplete="off">
             </div>
         </div>
-        <div>
+        <div class="field confirmation required">
+            <label for="attachemnts" class="label">
+                <span><?= $escaper->escapeHtml(__('5 Attachments (2 mandatory)')) ?></span>
+            </label>
             <div id="file_div">
                 <div>
                     <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
@@ -201,12 +204,12 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
     require(['jquery', 'jquery/ui'], function($){
         $(document).ready(function(){
             var i=1;
-            var maxField = 5;
+            var maxField = 4;
             var minField = 1;
             $('#add').click(function(){
                 if(i < maxField){ 
                     i++;
-                    $("#file_div").append("<div><input required='' class='required-entry' type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
+                    $("#file_div").append("<div><input type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
                     $('.btn_remove').show();
                 }
             });

@@ -47,6 +47,8 @@
         <column xsi:type="text" name="location" nullable="false" comment="Location" />
         <column xsi:type="date" name="validity_registration" comment="Validity of Registration (Date)" />
         <column xsi:type="text" name="document_ministry" nullable="false" comment="Document From Ministry" />
+        <column xsi:type="text" name="reject_comment" nullable="true" comment="Rejected Vendor Comment"/>
+        <column xsi:type="int" name="is_verify" unsigned="true" nullable="false" identity="false" padding="10" default="0" comment="Is Verify?"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="entity_id"/>
         </constraint>
