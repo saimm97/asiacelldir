@@ -19,7 +19,7 @@
         class: '',
         click: function () {
         if($('input[type="radio"]:checked').val() == 'customer') {
-        window.location.href =  $('#accountUrl').val() ;
+        window.location.href =  $('#customerRegistrationUrl').val() ;
     } else if ($('input[type="radio"]:checked').val() == 'vendor') {
             window.location.href =  $('#vendorRegistrationUrl').val() ;
     } else {
