@@ -71,6 +71,17 @@
         <move element="authorization-link1" destination="header-wrapper" before="minicart" />
         <!-- Header -->
         <!-- Footer -->
+        <referenceContainer name="footer-container"> 
+            <container name="footer_newsletter_appdownload" as="footer_newsletter_appdownload" htmlTag="div" htmlClass="footer_newsletter_appdownload" before="-">
+                <container name="footer_newsletter_appdownload_container" htmlTag="div" htmlClass="container" before="-"> 
+                    <block class="Magento\Cms\Block\Block" name="footer_appdownload">
+                        <arguments> 
+                            <argument name="block_id" xsi:type="string">footer_appdownload_links</argument>
+                        </arguments> 
+                    </block> 
+                </container> 
+            </container>
+        </referenceContainer>
         <referenceContainer name="footer">
             <container name="footer_custom_links" as="footer_custom_links" htmlTag="div" htmlClass="footer_custom_links" before="-">
                 <block class="Magento\Cms\Block\Block" name="footer_links_4">
@@ -98,7 +109,8 @@
             <referenceBlock name="footer_links" remove="true" />
             <referenceBlock name="report.bugs" remove="true" />
         </referenceContainer>
-        <referenceBlock name="form.subscribe" remove="true" />
+        <move element="form.subscribe" destination="footer_newsletter_appdownload_container" before="-" />
+<!--        <referenceBlock name="form.subscribe" remove="true" />-->
         <move element="copyright" destination="footer_copyright_contacts" after="footer_contacts_links" />
         <!-- Footer -->
     </body>

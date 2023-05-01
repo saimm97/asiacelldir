@@ -27,6 +27,7 @@ a {transition: .5s all ease;}
         float: left;
         width: 90%;
         margin: 0;
+        max-width: 50%;
         .form.subscribe {
             width: 100%;
             position: relative;
@@ -55,7 +56,7 @@ a {transition: .5s all ease;}
                 }
                 #newsletter {
                     margin: 0;
-                    border-radius: 30px;
+                    border-radius: 0;
                     border: none;
                     padding: 10px 0 10px 10px;
                     height: auto;
@@ -69,11 +70,13 @@ a {transition: .5s all ease;}
                 button {
                     background: #ED1C24;
                     border: none;
-                    border-radius: 30px;
+                    border-radius: 0px;
                     font-weight: normal;
                     width: 110px;
                     font-family: @font_family_rubik;
                     font-weight: 400;
+                    position: relative;
+                    top: -1px;
                 }
             }
         }
@@ -216,7 +219,8 @@ a {transition: .5s all ease;}
 }
 .item-box-footer .acc_title .fa {display: none;}
 .footer_last_left figure {margin: 0;}
-
+.footer_apps {display: flex; float: right; padding-top: 10px;}
+.footer_apps span {margin-right: 10px;}
 
 @media (min-width: 767px) {
     .acc_content{ display:block !important;} 
