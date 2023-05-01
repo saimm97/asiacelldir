@@ -1,0 +1,96 @@
+<?php $subcats = $block->getSimPurchaseSubCats(); 
+$spBanner = $block->getSPBanner(); 
+/* echo "<pre>";
+var_dump($subcats); */
+?>
+<div class="simpurchase_main">
+    <?php if($spBanner != '') { ?>
+        <div class="simpurchase_banner">
+            <img src = "<?= $block->escapeHtmlAttr(__($spBanner)) ?>" class="spbanner_img" />
+        </div>
+    <?php } ?>
+    <?php if(count($subcats)){ ?>
+        <div class="subcats_tab_list">
+            <ul class="spCat_tab_titles">
+                <?php $j=0; foreach($subcats as $sCategory){ 
+                    $activeCls = $j==0 ? ' active' : '';
+                ?>
+                    <li class="spcat_title<?= $activeCls; ?>" id="sp_<?= $sCategory['id'] ?>">
+                        <span class="spName"><?= $sCategory['name'] ?></span>
+                    </li>
+                <?php $j++; } ?>
+            </ul>
+        </div>
+        <div class="subcats_tab_contents">
+            <?php $i=0; foreach($subcats as $sCategory){ 
+                $activeCls = $i==0 ? ' active' : '';
+            ?>
+                <div class="spcat_content<?= $activeCls; ?>" id="sp_content_<?= $sCategory['id'] ?>">
+                    <div class = "spcategory_details">
+                        <span class="spcat_content_title"><?= $sCategory['name'].' '.$block->escapeHtml(__('details')); ?></span>
+                        <div class="sp_img_desc">
+                            <?php if($sCategory['imageurl'] != '') { ?>
+                                <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
+                            <?php } ?>
+                            <div class="spcat_desc">
+                                <?= $sCategory['description'] ?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php if(isset($sCategory['productData'])){ ?>
+                        <div class = "spproduct_details">
+                            <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
+                            <span class="spproduct_title"><?= $sCategory['productData']['name']; ?></span>
+                            <div class="spproduct_short_desc">
+                                <?= $sCategory['productData']['shortdescription']; ?>
+                            </div>
+                            <div class="spproduct_more_details">
+                                <a href="javascript:void(0);" class="see_plan_details"><?= $block->escapeHtml(__('See plan details')); ?></a>
+                                <div class="spDetail_desc" style="display:none;"><?= $sCategory['productData']['description']; ?></div>
+                            </div>
+                            <div class="spextra_details_price">
+                                <div class="sp_extra">
+                                    
+                                </div>
+                                <div class="priceDiv">
+                                    <?= $sCategory['productData']['price']; ?>
+                                </div>
+                            </div>
+                            <div class="sp_select_addtobag">
+                                <button type="button" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></button>
+                                <button type="button" class="spadd_to_bag"><?= $block->escapeHtml(__('Add to bag')) ?></button>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>
+            <?php $i++; } ?>
+        </div>
+    <?php } else { ?>
+        <div class="sp_no_data">
+            <?= $block->escapeHtml(__('No Data found.')) ?>
+        </div>
+    <?php } ?>
+</div>
+<style>
+.spcat_content {display:none;}
+.spcat_content.active {display:block;}
+</style>
+<script type="text/javascript">
+     require([
+        'jquery',
+        'mage/mage'
+    ], function($) {
+        'use strict';
+        $(document).ready(function() {
+            $(document).on('click','.spcat_title',function(){
+                console.log("test");
+                $('.spcat_title').removeClass('active');
+                $(this).addClass('active');
+                var curId = $(this).attr('id');
+                var splt_id = curId.split('_');
+                $('.spcat_content').removeClass('active');
+                $('#sp_content_'+splt_id[1]).addClass('active');
+            });
+        });
+    });
+</script>
