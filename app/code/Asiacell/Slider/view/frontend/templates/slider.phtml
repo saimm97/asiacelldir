@@ -1,0 +1,43 @@
+<?php 
+$collection = $block->getSlider();
+if($collection->getSize() > 0) { ?>
+    <div class="homepagemainslider owlCarousel">
+        <?php foreach ($collection as $data) { ?>
+            <div class="list">
+                <picture>
+                   <source media="(max-width: 650px)" srcset="<?= $block->getMediaUrl().$data['mobile_image']; ?>">
+                   <img src="<?= $block->getMediaUrl().$data['image']; ?>" alt="">
+                </picture>
+            </div>
+        <?php } ?>
+    </div>
+<?php } ?>
+<script type="text/javascript">
+require([
+    "jquery",
+    "owl-carousel"
+    ], function($){
+     $(document).ready(function($){
+        $('.homepagemainslider').owlCarousel({
+            loop:true,
+            margin:0,
+            nav:false,
+            rtl:true,
+            dots:true,
+            autoplay:false,
+            autoplayHoverPause:true,
+            responsive:{
+                0:{
+                    items:1
+                },
+                600:{
+                    items:1
+                },
+                1000:{
+                    items:1
+                }
+            }
+        });
+     });
+    });
+</script>
