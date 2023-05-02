@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Magento/Backend/etc/menu.xsd">
+    <menu>
+        <add id="Asiacell_Slider::parent" title="Asiacell Slider" module="Asiacell_Slider" sortOrder="60" resource="Asiacell_Slider::parent"/>
+		<add id="Asiacell_Slider::slider" title="Home Slider" module="Asiacell_Slider" sortOrder="20" parent="Asiacell_Slider::parent" action="slider/slider" resource="Asiacell_Slider::slider"/>        
+    </menu>
+</config>
