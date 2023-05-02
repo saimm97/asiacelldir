@@ -7,7 +7,7 @@ require(["jquery","jquery/ui"],function($){
 
     $('#registerBtn').click(function (e) {
         IsEmail('email',e);
-        passwordCheck($('#password').val(),$('#confirmPassword').val()) ;
+        passwordCheck($('#password').val(),$('#confirmPassword').val(),e) ;
         emptyCheck('email',e);
         emptyCheck('password',e);
         emptyCheck('confirmPassword',e);
@@ -29,17 +29,26 @@ require(["jquery","jquery/ui"],function($){
             return true;
         }
     }
-    function passwordCheck(password,confirmPassword) {
-        if (password != confirmPassword) {
-            $(`#confirmPassword`).after("<p id='pswrdError' style='color: red;'> Passwords don't match! </p>")
+    function passwordCheck(password,confirmPassword,e) {
+
+        $(`#passwordError`).hide();
+        $(`#confirmPasswordError`).hide();
+        if (password.length < 8) {
+            $(`#password`).after("<p id='passwordError' style='color: red;'> Password length should be atleast 8 including alphabets and symbols as well </p>");
+            e.preventDefault();
+        }
+        else if (password != confirmPassword) {
+            $(`#confirmPassword`).after("<p id='confirmPasswordError' style='color: red;'> Passwords don't match! </p>")
+            e.preventDefault();
             return false;
         }
         else {
-            $(`#pswrdError`).hide();
+            $(`#confirmPasswordError`).hide();
         }
     }
 
     function emptyCheck(thisptr,e) {
+        $(`.${thisptr}error`).hide();
         if(!$(`#${thisptr}`).val()) {
             $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: red;'>This field can't be blank</p>`);
             e.preventDefault();

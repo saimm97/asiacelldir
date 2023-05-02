@@ -1,0 +1,265 @@
+<?php $subcats = $block->getSimPurchaseSubCats(); 
+$spBanner = $block->getSPBanner(); 
+/* echo "<pre>";
+var_dump($subcats); */
+?>
+<div class="simpurchase_main">
+    <?php if($spBanner != '') { ?>
+        <div class="simpurchase_banner">
+            <img src = "<?= $block->escapeHtmlAttr(__($spBanner)) ?>" class="spbanner_img" />
+        </div>
+    <?php } ?>
+    <?php if(count($subcats)){ ?>
+        <div class="subcats_tab_list">
+            <ul class="spCat_tab_titles">
+                <?php $j=0; foreach($subcats as $sCategory){ 
+                    $activeCls = $j==0 ? ' active' : '';
+                ?>
+                    <li class="spcat_title<?= $activeCls; ?>" id="sp_<?= $sCategory['id'] ?>">
+                        <span class="spName"><?= $sCategory['name'] ?></span>
+                    </li>
+                <?php $j++; } ?>
+            </ul>
+        </div>
+        <div class="subcats_tab_contents">
+            <?php $i=0; foreach($subcats as $sCategory){ 
+                $activeCls = $i==0 ? ' active' : '';
+            ?>
+                <div class="spcat_content<?= $activeCls; ?>" id="sp_content_<?= $sCategory['id'] ?>">
+                    <div class = "spcategory_details">
+                        <span class="spcat_content_title"><?= $sCategory['name'].' '.$block->escapeHtml(__('details')); ?></span>
+                        <div class="sp_img_desc">
+                            <?php if($sCategory['imageurl'] != '') { ?>
+                                <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
+                            <?php } ?>
+                            <div class="spcat_desc">
+                                <?= $sCategory['description'] ?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php if(isset($sCategory['productData'])){ ?>
+                        <div class = "spproduct_details">
+                            <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
+                            <span class="spproduct_title"><?= $sCategory['productData']['name']; ?></span>
+                            <div class="spproduct_short_desc">
+                                <?= $sCategory['productData']['shortdescription']; ?>
+                            </div>
+                            <div class="spproduct_more_details">
+                                <a href="javascript:void(0);" class="see_plan_details"><?= $block->escapeHtml(__('See plan details')); ?></a>
+                                <div class="spDetail_desc" style="display:none;"><?= $sCategory['productData']['description']; ?></div>
+                            </div>
+                            <div class="spextra_details_price">
+                                <div class="sp_extra">
+                                    
+                                </div>
+                                <div class="price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
+                                    <span class="price-container price-final_price tax weee">
+                                        <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                            <span class="price"><?= $sCategory['productData']['price']; ?><?= $block->getCurrentCurrency(); ?></span>
+                                                <span class="months_label"><?= __('Per Month'); ?></span>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="sp_select_addtobag">
+                                <button type="button" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></button>
+                                <button type="button" class="spadd_to_bag"><?= $block->escapeHtml(__('Add to bag')) ?></button>
+                            </div>
+                        </div>
+                    <?php } ?>
+                    <div class="select_number_container" style="display:none;">
+                        <div class="choose_number_type_container">
+                            <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
+                            <div class="number_options_buttons">
+                                <button type="button" class="create_own_no"><?= $block->escapeHtml(__('Create my own')) ?></button>
+                                <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
+                            </div>
+                        </div>
+                        <div class="create_own_number_container" style="display:none;">
+                            <div class="number-search-container row mb-5">
+                                <div class="col-9 field search number-search">
+                                    <div class="form-floating control">
+                                        <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                        <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter a minimum 3 digits to search')); ?></div>
+                                        <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')); ?></label>
+                                    </div>
+                                </div>
+                                <div class="col-3 actions">
+                                    <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
+                                        <span><?= $block->escapeHtml(__('Search')); ?></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="numbers-list-block d-none">
+                                <div class="numbers-list-container owl-carousel style-opts">
+                                    <div class="item">
+                                        <h1>Start</h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="elite_regular_container" style="display:none;">
+                            <?= $block->escapeHtml(__('ELite Regular div')); ?>
+                        </div>
+                    </div>
+                </div>
+            <?php $i++; } ?>
+        </div>
+    <?php } else { ?>
+        <div class="sp_no_data">
+            <?= $block->escapeHtml(__('No Data found.')) ?>
+        </div>
+    <?php } ?>
+</div>
+<style>
+.spcat_content,.d-none {display:none;}
+.spcat_content.active {display:block;}
+.hide_content .sp_img_desc {display:none;}
+</style>
+<script type="text/javascript">
+     require([
+        'jquery',        
+        'mage/url',
+        'mage/mage',
+        'owl-carousel'
+    ], function($,urlBuilder) {
+        'use strict';
+        $(document).ready(function() {
+            $(document).on('click','.spcat_title',function(){
+                $('.spcat_title').removeClass('active');
+                $(this).addClass('active');
+                var curId = $(this).attr('id');
+                var splt_id = curId.split('_');
+                $('.spcat_content').removeClass('active');
+                $('#sp_content_'+splt_id[1]).addClass('active');
+            });
+            $(document).on('click','.spselect_number',function(){
+                $(this).closest('.spcat_content').find('.spcategory_details').addClass('hide_content');
+                $(this).closest('.spcat_content').find('.spproduct_details').hide();
+                $(this).closest('.spcat_content').find('.select_number_container').show();
+            });
+            $(document).on('click','.create_own_no',function(){
+                $(this).closest('.spcat_content').find('.create_own_number_container').show();
+                $(this).closest('.spcat_content').find('.select_number_container .choose_number_type_container').hide();
+                var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
+                getNumbers('free',pid);
+            });
+        });
+        var numbersResponse = null;
+        var mediaQuery = '(max-width: 360px)';
+        var numberCarouselDotTodisplay = 5;
+        var numberCarousel = $('.numbers-list-container');
+        function getNumbers(number_type = 'free', productId, number_search = '') {
+            $('.number-selected').val(0);
+            $('.numbers-list-container').html('');
+            var postData = [];
+            postData.push({
+                name: 'number_type',
+                value: number_type
+            });
+            postData.push({
+                name: 'number_search',
+                value: number_search
+            });
+            postData.push({
+                name: 'product_id',
+                value: productId
+            });
+            $.ajax({
+                url: urlBuilder.build('simpurchase/index/getnumbers'),
+                type: 'POST',
+                data: postData,
+                dataType: 'json',
+                showLoader: true,
+                success: function (data) {
+                    if (data.success && typeof data.message == 'object') {
+                        numbersResponse = data;
+                        var itemToCombine = 9;
+                        if (window.matchMedia(mediaQuery).matches) {
+                            itemToCombine = 10;
+                            numberCarouselDotTodisplay = 3;
+                        }
+                        updateNumberCarousel(numbersResponse, itemToCombine, numberCarouselDotTodisplay);
+                    }
+                },
+                error: function (data) {
+                    $('.numbers-list-container').html('');
+                }
+            });
+        }
+
+        function updateNumberCarousel(data, itemToCombine, dotTodisplay) {
+            if (data) {
+                var totalCount = data.message.length,
+                    checkedAttr = '',
+                    selectedClass = '',
+                    numberListHtml = '',
+                    firstNumber = '';
+                var n = 1, optStrs = '', numberData = '';
+                for (var i = 0; i < totalCount; i++) {
+                    numberData = data.message[i];
+                    checkedAttr = '';
+                    selectedClass = '';
+                    if (i == 0) {
+                        checkedAttr = 'checked';
+                        selectedClass = ' selected-number';
+                        $('.number-selected').val(1);
+                        firstNumber = numberData.msisdn;
+                    }
+                    if(n%itemToCombine == 1){optStrs +='<div class="item">';}
+                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
+                    if(n%itemToCombine == 0){optStrs +='</div>';}
+                    if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
+                    n++;
+                }
+                $('.user-selected-number').text(firstNumber);
+                numberCarousel.trigger('destroy.owl.carousel');
+                numberCarousel.html(optStrs);
+                numberCarousel.owlCarousel({
+                    items: 1,
+                    loop: false,
+                    nav: true,
+                    dots: true,
+                    margin: 10
+                });
+                $('.numbers-list-container .owl-dots').addClass('d-none');
+                var j = 1;
+                $('.numbers-list-container .owl-dot').each(function() {
+                    $(this).text(j);
+                    j++;
+                });
+                var curIndex = 0;
+                var calcIndex = 0;
+                var totalLength = $('.numbers-list-container .owl-dot').length;
+                var owlCarouselInterval;
+                owlCarouselInterval = setInterval(function() {
+                    if (totalLength > 0) {
+                        calcIndex = dotTodisplay + curIndex;
+                        $('.numbers-list-container .owl-dot').each(function(i, el) {
+                            if (calcIndex <= totalLength) {
+                                if (i >= curIndex && i < calcIndex) {
+                                    $(el).removeClass('d-none');
+                                } else {
+                                    $(el).addClass('d-none');
+                                }
+                            } else {
+                                if (i >= (totalLength - dotTodisplay) && i <= totalLength) {
+                                    $(el).removeClass('d-none');
+                                } else {
+                                    $(el).addClass('d-none');
+                                }
+                            }
+                        });
+                        clearInterval(owlCarouselInterval);
+                    }
+                }, 100);
+                $('.numbers-list-container .owl-dots').removeClass('d-none');
+                $('.numbers-list-block').removeClass('d-none');
+                $('.step-1_1').addClass('d-none');
+                $('.step-1_2').removeClass('d-none');
+                $('.step-1_3').addClass('d-none');
+                $('.number-item-container.selected-number .toggle-number-select').trigger('click');
+            }
+        }
+    });
+</script>
