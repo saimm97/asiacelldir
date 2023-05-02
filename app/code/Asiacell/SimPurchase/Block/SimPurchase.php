@@ -42,6 +42,11 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $this->helperData->getSPCatId();
     }
     
+    public function getCurrentCurrency()
+    {
+        return $this->helperData->getCurrentCurrency();
+    }
+    
     public function getSPBanner()
     {
         $catId = $this->getSPcatId();

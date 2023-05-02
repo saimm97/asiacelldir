@@ -4,6 +4,7 @@ namespace Asiacell\SimPurchase\Helper;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Pricing\PriceCurrencyInterface;
 
 class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
 {   
@@ -12,13 +13,17 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     protected $storeManager;
 
     protected $scopeConfig;
+    
+    protected $_priceCurrency;
 
     public function __construct(
         StoreManagerInterface $storeManager,
-        ScopeConfigInterface $scopeConfig
+        ScopeConfigInterface $scopeConfig,
+        PriceCurrencyInterface $priceCurrency
     ) {
         $this->storeManager = $storeManager;
         $this->scopeConfig = $scopeConfig;
+        $this->priceCurrency = $priceCurrency;
     }     
     
     public function getSPCatId()
@@ -33,5 +38,10 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     public function getBaseUrl()
     {
         return $this->storeManager->getStore()->getBaseUrl();
+    }
+    
+    public function getCurrentCurrency()
+    {
+        return $this->priceCurrency->getCurrency()->getCurrencySymbol();
     }
 }
