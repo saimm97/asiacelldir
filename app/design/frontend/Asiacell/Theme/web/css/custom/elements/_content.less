@@ -148,3 +148,43 @@ figure {
         }
     }
 }
+.cms-home {
+    .page-main {
+        width: 100%;
+        max-width: 100% !important;
+        padding: 0;
+        .page-title-wrapper {
+            display: none;
+        }
+    }
+}
+.tab-menu.toptabcount ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-family: @font_family_rubik;
+}
+
+.tab-menu.toptabcount li {
+    margin: 0;
+    width: 50%;
+    text-align: center;
+}
+
+.tab-menu.toptabcount li a {
+    color: #221E20;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    padding: 15px 0;
+    display: block;
+    border-right: solid 1px #ddd !important;
+    border-bottom: 2px transparent;
+    &:last-child {
+        border-right: none;
+    }
+    &.active-a {
+        border-bottom: solid 2px #e82228;
+    }
+}
