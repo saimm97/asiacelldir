@@ -1,109 +1,119 @@
-<?php $subcats = $block->getSimPurchaseSubCats(); 
-$spBanner = $block->getSPBanner(); 
+<?php $subcats = $block->getSimPurchaseSubCats();
 /* echo "<pre>";
 var_dump($subcats); */
 ?>
-<div class="simpurchase_main">
-    <?php if($spBanner != '') { ?>
-        <div class="simpurchase_banner">
-            <img src = "<?= $block->escapeHtmlAttr(__($spBanner)) ?>" class="spbanner_img" />
-        </div>
-    <?php } ?>
+<div class="tab-container asiamalltabing tab-active" id="buysim">
     <?php if(count($subcats)){ ?>
-        <div class="subcats_tab_list">
-            <ul class="spCat_tab_titles">
+        <div class="tabouter">
+            <div class="tab-menu container">
+              <ul>
                 <?php $j=0; foreach($subcats as $sCategory){ 
-                    $activeCls = $j==0 ? ' active' : '';
+                    $activeCls = $j==0 ? ' active-a' : '';
                 ?>
-                    <li class="spcat_title<?= $activeCls; ?>" id="sp_<?= $sCategory['id'] ?>">
-                        <span class="spName"><?= $sCategory['name'] ?></span>
+                    <li class="spcat_title">
+                        <a href="JavaScript:void(0)"  id="tab<?= $sCategory['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $sCategory['name'] ?></a>
                     </li>
                 <?php $j++; } ?>
-            </ul>
+              </ul>
+           </div>
         </div>
-        <div class="subcats_tab_contents">
-            <?php $i=0; foreach($subcats as $sCategory){ 
-                $activeCls = $i==0 ? ' active' : '';
-            ?>
-                <div class="spcat_content<?= $activeCls; ?>" id="sp_content_<?= $sCategory['id'] ?>">
-                    <div class = "spcategory_details">
-                        <span class="spcat_content_title"><?= $sCategory['name'].' '.$block->escapeHtml(__('details')); ?></span>
-                        <div class="sp_img_desc">
-                            <?php if($sCategory['imageurl'] != '') { ?>
-                                <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
-                            <?php } ?>
-                            <div class="spcat_desc">
-                                <?= $sCategory['description'] ?>
-                            </div>
-                        </div>
-                    </div>
-                    <?php if(isset($sCategory['productData'])){ ?>
-                        <div class = "spproduct_details">
-                            <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
-                            <span class="spproduct_title"><?= $sCategory['productData']['name']; ?></span>
-                            <div class="spproduct_short_desc">
-                                <?= $sCategory['productData']['shortdescription']; ?>
-                            </div>
-                            <div class="spproduct_more_details">
-                                <a href="javascript:void(0);" class="see_plan_details"><?= $block->escapeHtml(__('See plan details')); ?></a>
-                                <div class="spDetail_desc" style="display:none;"><?= $sCategory['productData']['description']; ?></div>
-                            </div>
-                            <div class="spextra_details_price">
-                                <div class="sp_extra">
-                                    
-                                </div>
-                                <div class="price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
-                                    <span class="price-container price-final_price tax weee">
-                                        <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                            <span class="price"><?= $sCategory['productData']['price']; ?><?= $block->getCurrentCurrency(); ?></span>
-                                                <span class="months_label"><?= __('Per Month'); ?></span>
-                                        </span>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="sp_select_addtobag">
-                                <button type="button" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></button>
-                                <button type="button" class="spadd_to_bag"><?= $block->escapeHtml(__('Add to bag')) ?></button>
-                            </div>
-                        </div>
-                    <?php } ?>
-                    <div class="select_number_container" style="display:none;">
-                        <div class="choose_number_type_container">
-                            <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
-                            <div class="number_options_buttons">
-                                <button type="button" class="create_own_no"><?= $block->escapeHtml(__('Create my own')) ?></button>
-                                <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
-                            </div>
-                        </div>
-                        <div class="create_own_number_container" style="display:none;">
-                            <div class="number-search-container row mb-5">
-                                <div class="col-9 field search number-search">
-                                    <div class="form-floating control">
-                                        <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
-                                        <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter a minimum 3 digits to search')); ?></div>
-                                        <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')); ?></label>
+        <div class="subcats_tab_contents asiamalltabouter">
+            <div class="container">
+                <?php $i=0; foreach($subcats as $sCategory){ 
+                    $activeCls = $i==0 ? ' tab-active' : '';
+                ?>
+                    <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
+                        <div class="row col-xl-10 mx-auto justify-content-between">
+                            <div class = "spcategory_details col-xl-7 leftsectiondata">
+                                <span class="spcat_content_title"><?= $sCategory['name'].' '.$block->escapeHtml(__('details')); ?></span>
+                                <div class="sp_img_desc">
+                                    <?php if($sCategory['imageurl'] != '') { ?>
+                                        <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
+                                    <?php } ?>
+                                    <div class="spcat_desc">
+                                        <?= $sCategory['description'] ?>
                                     </div>
                                 </div>
-                                <div class="col-3 actions">
-                                    <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
-                                        <span><?= $block->escapeHtml(__('Search')); ?></span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="numbers-list-block d-none">
-                                <div class="numbers-list-container owl-carousel style-opts">
-                                    <div class="item">
-                                        <h1>Start</h1>
+                                <div class="select_number_container" style="display:none;">
+                                    <div class="choose_number_type_container">
+                                        <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
+                                        <div class="number_options_buttons">
+                                            <button type="button" class="create_own_no"><?= $block->escapeHtml(__('Create my own')) ?></button>
+                                            <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
+                                        </div>
+                                    </div>
+                                    <div class="create_own_number_container" style="display:none;">
+                                        <div class="number-search-container row mb-5">
+                                            <div class="col-9 field search number-search">
+                                                <div class="form-floating control">
+                                                    <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                    <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter a minimum 3 digits to search')); ?></div>
+                                                    <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')); ?></label>
+                                                </div>
+                                            </div>
+                                            <div class="col-3 actions">
+                                                <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
+                                                    <span><?= $block->escapeHtml(__('Search')); ?></span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="numbers-list-block d-none">
+                                            <div class="numbers-list-container owl-carousel style-opts">
+                                                <div class="item">
+                                                    <h1>Start</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="elite_regular_container" style="display:none;">
+                                        <?= $block->escapeHtml(__('ELite Regular div')); ?>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="elite_regular_container" style="display:none;">
-                            <?= $block->escapeHtml(__('ELite Regular div')); ?>
+                            <div class = "col-xl-5 prepaidsim">
+                                <?php if(isset($sCategory['productData'])){ ?>
+                                    <div class = "innersection">
+                                        <div class="spproduct_details">
+                                            <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
+                                            <h2 class="spproduct_title"><?= $sCategory['productData']['name']; ?></h2>
+                                            <div class="spproduct_short_desc">
+                                                <?= $sCategory['productData']['shortdescription']; ?>
+                                            </div>
+                                            <div class="cta spproduct_more_details">
+                                                <a href="javascript:void(0);" class="see_plan_details"><?= $block->escapeHtml(__('See plan details')); ?></a>
+                                                <div class="spDetail_desc" style="display:none;"><?= $sCategory['productData']['description']; ?></div>
+                                            </div>
+                                            <div class="spextra_details_price pricebox">
+                                                <div class="leftbox">
+                                                    <div class="icon">Placeholder</div>
+                                                    <div class="icon">Placeholder</div>
+                                                </div>
+                                                <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
+                                                    <span class="price-container price-final_price tax weee">
+                                                        <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                            <span class="price"><?= $sCategory['productData']['price']; ?><?= $block->getCurrentCurrency(); ?></span>/
+                                                            <span class="months_label"><?= __('Per Month'); ?></span>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="sp_select_addtobag buttonbox">
+                                                <a href="javascript:void(0);" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></a>
+                                                <a href="javascript:void(0);" class="spadd_to_bag addtocart"><?= $block->escapeHtml(__('Add to bag')) ?></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                                <div class="sp_order_summary" style="display:none;">
+                                    <div class = "innersection">
+                                        <?= "Order summary" ?>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            <?php $i++; } ?>
+                <?php $i++; } ?>
+            </div>
         </div>
     <?php } else { ?>
         <div class="sp_no_data">
@@ -111,9 +121,12 @@ var_dump($subcats); */
         </div>
     <?php } ?>
 </div>
+<div class="tab-container asiamalltabing" id="devices">
+    <?= $block->escapeHtml(__('device tab content')) ?>
+</div>
 <style>
-.spcat_content,.d-none {display:none;}
-.spcat_content.active {display:block;}
+.d-none,.asiamalltabing {display:none;}
+.asiamalltabing.tab-active {display:block;}
 .hide_content .sp_img_desc {display:none;}
 </style>
 <script type="text/javascript">
@@ -125,18 +138,27 @@ var_dump($subcats); */
     ], function($,urlBuilder) {
         'use strict';
         $(document).ready(function() {
-            $(document).on('click','.spcat_title',function(){
-                $('.spcat_title').removeClass('active');
-                $(this).addClass('active');
+            $(document).on('click','.toptabcount.sim-device a',function(){
+                $('.toptabcount.sim-device a').removeClass('active-a');
+                $(this).addClass('active-a');
+                var curId = $(this).attr('data-id');
+                console.log(curId);                
+                $('.asiamalltabing').removeClass('tab-active');
+                $("#"+curId).addClass("tab-active");
+                console.log($("#"+curId).attr('class'));
+            });
+            $(document).on('click','.spcat_title a',function(){
+                $('.spcat_title a').removeClass('active-a');
+                $(this).addClass('active-a');
                 var curId = $(this).attr('id');
-                var splt_id = curId.split('_');
-                $('.spcat_content').removeClass('active');
-                $('#sp_content_'+splt_id[1]).addClass('active');
+                $('.spcat_content').removeClass('tab-active');
+                $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
             });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content').find('.spcategory_details').addClass('hide_content');
                 $(this).closest('.spcat_content').find('.spproduct_details').hide();
                 $(this).closest('.spcat_content').find('.select_number_container').show();
+                $(this).closest('.spcat_content').find('.sp_order_summary').show();
             });
             $(document).on('click','.create_own_no',function(){
                 $(this).closest('.spcat_content').find('.create_own_number_container').show();
