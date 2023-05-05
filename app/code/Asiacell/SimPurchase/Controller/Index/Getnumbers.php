@@ -88,6 +88,9 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
         if (trim($data['product_id']) === '') {
             $validate = false;
         }
+        if (trim($data['number_search']) === '') {
+            $validate = false;
+        }
         return $validate;
     }
     public function getAvailableNumbers($params = [])
@@ -102,7 +105,14 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
             $logger->info(print_r($params, true));
             $apiUrl = '';
             $xml_post_string = '';
-
+            /* if (isset($params['number_search']) && trim($params['number_search']) != '') {
+                $queryParam = "MNM_MOBILE_NUMBER LIKE '%".$params['number_search']."%'";
+                $xml = new \SimpleXMLElement($xml_post_string);
+                $nmOpts = $xml->getNamespaces(true);
+                $xml->registerXPathNamespace('ser', $nmOpts['ser']);
+                $child = $xml->xpath('//ser:getAvailableNumbersBeanIn')[0]->addChild('ser:QUERY_PATTERN', $queryParam);
+                $xml_post_string = $xml->asXML();
+            } */
             try {
                 $response = '';
                 $logger->info('apiUrl');
