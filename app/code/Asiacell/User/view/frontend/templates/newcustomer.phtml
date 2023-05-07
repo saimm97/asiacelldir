@@ -7,13 +7,13 @@
 /** @var \Magento\Customer\Block\Form\Login\Info $block */
 ?>
 <?php if ($block->getRegistration()->isAllowed()) : ?>
-    <div class="create-customer">
+    <div class="create-customer registration-box">
         <div class="block-content" aria-labelledby="block-new-customer-heading">
-            <p><?= $block->escapeHtml(__("Don't Have an Account?")) ?> <a  class="action create_primary" id="createAccount"><?= $block->escapeHtml(__('Create an Account')) ?></a></p>
+            <p class="t-center"><?= $block->escapeHtml(__("Don't Have an Account?")) ?> <a  class="action create_primary" id="createAccount"><?= $block->escapeHtml(__('Register Here')) ?></a></p>
         </div>
     </div>
 
-    <div id="modal">
+    <div id="modal" class="registration-type">
         <div class="modal-body-content">
             <input type="radio" id="vendor" name="fav_language" value="vendor">
             <label for="vendor">Vendor Profile Registration</label><br>
