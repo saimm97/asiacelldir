@@ -1,36 +1,257 @@
 define([
     "jquery",
-    "jquery/ui"
-], function($){
+    'Magento_Ui/js/modal/modal',
+    'mage/url'
+], function($,modal,url){
     "use strict";
      
     function main(config, element) {
         var $element = $(element);
         var AjaxUrl = config.AjaxUrl;
-    $(document).on('input','#email',function(e){
-      var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(this.value);
-        console.log(this.value);
-        if(!re) {
-            $('#error').show();
-        } else {
-            checkEmail(this.value);
-        }
-    });
-    var emailCheckUrl = "<?php echo $this->getUrl().'user/index/check/'?>";
-        function checkEmail(emailInput){
+        url.setBaseUrl(BASE_URL);
+        var interval  = null;
+        let $myModal = $('#popup-modal');
+        let options = {
+        type: 'popup',
+        responsive: true,
+        //innerScroll: true,
+        //title: 'Verification PIN sent to :',
+        modalClass: 'custom-modal',
+/*        buttons: [{
+            //text: $.mage.__('Continue'),
+            class: '',
+            click: function () {
+                this.closeModal();
+            }
+        }]*/
+    };
+        let popup = modal(options, $myModal);
+
+    $(document).on("input", "#email", function(event) {
+            event.preventDefault();
+            let inputValue = $(this).val();
+            if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
+             console.log("email");    
+                var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
+                if(!re) {
+                    $('#error').show();
+                } else {
+                    checkCustomer(inputValue);
+                }
+
+            } else {
+                var mob = /^(\+\d{1,2}\s?)?1?\-?\.?\s?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/gm.test(inputValue);
+                if(!mob) {
+                    $(".otp-send").hide();
+                } else { $(".error").html(""); 
+                    var mob=this.value;
+                    $('#mobile').val(mob);$("#error").hide();$(".display").hide();$(".otp-send").show(); 
+                    $("#otp-send").click(function() {
+
+                    var mobileCheckUrl =url.build('user/index/check/');    
+                        $.ajax({
+                                method:"POST",
+                                url: mobileCheckUrl,
+                                type: 'POST',
+                                data:{mobile:inputValue},
+                                success: function(data){
+                                    //console.log(data);
+                                if (data.customer== true) {
+                                    $('.error').html(''); 
+                                    $('.user_number').text(mob);
+                                    $myModal.modal('openModal');
+                                    var otpapiresponce = otpapisend();
+                                }else{ 
+                                    $(".otp-send").hide();
+                                    $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);   
+                                    return false;
+                                } 
+
+                                }
+                              });
+                    });
+                }
+             console.log("mobile");
+            }
+    });    
+    var emailCheckUrl =url.build('user/index/check/');
+    function checkCustomer(inputValue){
            $.ajax({
             method:"POST",
             url: AjaxUrl,
             type: 'POST',
-            data:{emailId:emailInput},
+            data:{emailId:inputValue},
             success: function(data){
                 //console.log(data);
                 if (data.customer== true) {
-                   $(".display").show(); $("#error").hide();
-                }else{ $(".display").hide(); $("#error").show(); }
+                    $(".display").show(); $(".error").html(""); 
+                }else{ 
+                    $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
+                } 
+
             }
-          });
+          }); 
+    }
+        $('.check_otp1').click(function(e) {
+            $(".error").remove();
+            $("#nameresponce6").html('');
+            var otp1 = $('#myinputs1').val();
+            var otp2 = $('#myinputs2').val();
+            var otp3 = $('#myinputs3').val();
+            var otp4 = $('#myinputs4').val();
+
+            if (otp1 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp2 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp3 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp4 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            var otp = otp1 + otp2 + otp3 + otp4;
+            if ($('#otp_timers').text() == 'EXPIRED') {
+                $('.resend_otps').removeClass('disabled');
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            } else {
+                if (otp != "" && $.isNumeric(otp) && otp > 0) {
+                    validatesOtp(otp);
+                } else {
+                    $('.otp-fields-box').after('<span class="error">Please enter a valid number</span>');
+                }
+            }
+
+        });
+        $(".resend_otps").click(function(e) {
+            if (!$('.resend_otps').hasClass('disabled')) {
+                otpapisend(1);
+            }
+        });
+        function otpapisend(resendFlag = 0) {
+            if (ajaxRequest && ajaxRequest.readyState != 4) {
+                ajaxRequest.abort();
+            }
+            $(".error").remove();
+            $("#nameresponce6").html(''); 
+            clearInterval(interval); 
+            document.getElementById("otp_timers").innerHTML = "";
+            $('.resend_otps').addClass('disabled');
+            var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
+            var countrycode = '';
+            var cmobilenumber = mobilenumber;
+            $('.myinputs').val('');
+            $('.check_otp1').prop('disabled', true);
+            $("#nameresponce6").html('<p class="success message">Sending the OTP to your Mobile Number</p>');
+             var siteurl = url.build('user/account/generateotp');
+            var ajaxRequest = jQuery.ajax({
+                type: 'POST',
+                url: siteurl,
+                data: {
+                    countrycode: countrycode,
+                    cmobilenumber: cmobilenumber,
+                    resend: resendFlag
+                },
+                async: true,
+                dataType: 'json',
+                success: function(response) {
+                    console.log(response);
+                    $('.check_otp1').prop('disabled', false);
+                    if (response.status == 'success') {
+                        $("#nameresponce6").html('<p class="success message">' + response.message + '</p>');
+                        SetOTPTimer();
+                    } else {
+                        $("#nameresponce6").html('<p class="error message">' + response.message + '</p>');
+                    }
+                },
+                error: function(result) {
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                    $('.check_otp1').removeProp('disabled');
+                }
+            });
+
+    }
+
+    function SetOTPTimer() {
+        // Set the date we're counting down to
+        var currentDate = new Date();
+        var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
+
+        // Update the count down every 1 second
+        interval = setInterval(function() {
+
+            // Get today's date and time
+            var now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            var distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the element with id="otp_timer"
+            // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
+            document.getElementById("otp_timers").innerHTML = seconds + ' seconds';
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("otp_timers").innerHTML = "EXPIRED";
+                $('.resend_otps').removeClass('disabled');
+            }
+
+        }, 1000);
+    }
+    function validatesOtp(otps) {
+        if (ajaxValidate && ajaxValidate.readyState != 4) {
+            ajaxValidate.abort();
         }
+        $('.check_otp1').prop('disabled', true);
+        $("#nameresponce6").html('');
+        $(".error").remove();
+
+        var country_code = '';//$('#country_code').val();
+        var mobile_number = $('#mobile').val();
+        var siteurl = url.build('user/account/validateotp');
+        var ajaxValidate = jQuery.ajax({
+            url: siteurl,
+            data: {
+                'mobile_number': mobile_number,
+                'user_otp': otps,
+                'country_code': country_code
+            },
+            async: true,
+            type: 'POST',
+            dataType: 'json',
+            success: function(result) {
+                console.log(result);
+                $('.check_otp1').prop('disabled', true);
+                if (!result.error) {
+                    $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
+                    setTimeout(function() {
+                        location.reload(true);
+                    }, 1000);
+
+                } else {
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                }
+            },
+            error: function(result) {
+                $('.check_otp1').removeProp('disabled');
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+            }
+        });
+    }    
          
 
     };
