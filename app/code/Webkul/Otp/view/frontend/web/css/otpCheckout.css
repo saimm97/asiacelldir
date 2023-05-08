@@ -1,0 +1,131 @@
+.wk-otp-loading-mask {
+    background: none repeat scroll 0 0 rgba(255, 255, 255, 0.62);
+    height: 100%;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+}
+.wk-otp-loader {
+    background: url("../images/ajax-loader.gif") repeat scroll 0 0 rgba(0, 0, 0, 0);
+    height: 32px;
+    left: 50%;
+    margin-left: -16px;
+    margin-top: -16px;
+    position: absolute;
+    top: 50%;
+    width: 32px;
+}
+.wk-otp-display-none {
+    display: none;
+}
+.otp_modal_popup {
+    width: 500px;
+    text-align: center;
+    margin: 5rem auto;
+}
+.otp_modal_popup .otp_control {
+    position: fixed;
+    top: 10000px;
+}
+.otp_modal_popup .error {
+    color: red;
+    background-color: yellow;
+}
+.otp_modal_popup .success {
+    color: green;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 5px;
+    margin: 5px;
+}
+.otp_modal_popup .validate_error {
+    color: red;
+    background-color: yellow;
+}
+.user_otp {
+    height: 25px;
+    margin: 1px;
+}
+.otp_modal_popup .footer-modal {
+    text-align: center;
+}
+input#user_otp_checkout {
+    width: 65%;
+}
+.hide {
+    display : none;
+}
+
+
+@media screen and (min-width: 1024px) {
+    .checkout-index-index .modal-popup.otp_modal_popup .modal-inner-wrap {
+        left: 0;
+        width: 500px;
+        margin: 5rem auto;
+        max-height: 325px;
+    }
+}
+@media screen and (max-width: 767px) {
+    .checkout-index-index .modal-popup.otp_modal_popup {
+        left: 0;
+        margin: 5rem auto;
+    }
+}
+@media screen and (max-width: 600px) {
+    .checkout-index-index .modal-popup.otp_modal_popup .modal-inner-wrap {
+        width: 400px;
+        left: 0;
+        max-height: 325px;
+    }
+    .otp_modal_popup {
+        width: 400px;
+        text-align: center;
+        margin: 5rem auto;
+    }
+}
+@media screen and (max-width: 450px) {
+    .checkout-index-index .modal-popup.otp_modal_popup .modal-inner-wrap {
+        width: 325px;
+        left: 0;
+        max-height: 325px;
+    }
+    .otp_modal_popup {
+        width: 325px;
+        text-align: center;
+        margin: 5rem auto;
+    }
+}
+@media screen and (max-width: 350px) {
+    .checkout-index-index .modal-popup.otp_modal_popup .modal-inner-wrap {
+        width: 275px;
+        left: 0;
+        max-height: 325px;
+    }
+    .user_otp {
+        height: 25px;
+        margin: 1rem;
+    }
+    .otp_modal_popup {
+        width: 275px;
+        text-align: center;
+        margin: 5rem auto;
+    }
+}
+@media screen and (max-width: 300px) {
+    .checkout-index-index .modal-popup.otp_modal_popup .modal-inner-wrap {
+        width: 225px;
+        left: 0;
+        max-height: unset;
+    }
+    .user_otp {
+        height: 25px;
+        margin: 1rem;
+    }
+    .otp_modal_popup {
+        width: 225px;
+        text-align: center;
+        margin: 5rem auto;
+    }
+}

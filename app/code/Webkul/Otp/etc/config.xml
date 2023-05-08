@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- 
+/**
+ * Webkul Software
+ *
+ * @category  Webkul
+ * @package   Webkul_Otp
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <otp>
+            <enable>
+                <otp_enable>1</otp_enable>
+                <otp_enable_registration>1</otp_enable_registration>
+                <otp_enable_checkout>0</otp_enable_checkout>
+            </enable>
+            <emailsettings>
+                <otp_notification>otp_emailsettings_otp_notification</otp_notification>
+            </emailsettings>
+            <smsapisettings>
+                <message>Your One Time Password is {otp}.</message>
+            </smsapisettings>
+        </otp>
+    </default>
+</config>

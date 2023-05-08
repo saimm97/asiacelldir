@@ -1,0 +1,27 @@
+<!-- /**
+ * Webkul Software
+ *
+ * @category  Webkul
+ * @package   Webkul_Otp
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Webkul\Otp\Api\Data\OtpInterface" type="Webkul\Otp\Model\Otp" />
+    <preference for="Webkul\Otp\Api\OtpRepositoryInterface" type="Webkul\Otp\Model\OtpRepository" />
+    <virtualType name="Webkul\Otp\Model\ResourceModel\Otp\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">wk_otp</argument>
+            <argument name="resourceModel" xsi:type="string">Webkul\Otp\Model\ResourceModel\Otp</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="webkul_otp_grid_list_data_source" xsi:type="string">Webkul\Otp\Model\ResourceModel\Otp\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

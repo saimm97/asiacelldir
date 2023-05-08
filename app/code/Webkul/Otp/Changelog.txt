@@ -1,0 +1,19 @@
+Legend
+
++ Features
+- Bugs
+
+-------------------------------- Version 2.0.1 --------------------------------------
+
+	+ Compatible for Magento 2.2.x.
+	+ OTP verification feature on mobile at customer registration.
+	+ OTP verification feature on mobile at checkout.
+	+ Admin can Enable/Disable feature at backend configuration.
+	
+-------------------------------- Version 2.0.0 --------------------------------------
+	
+	+ Admin can enable/disable OTP module from admin configuration.
+	+ Admin can enable/disable OTP verification of the customers at the time of registration.
+	+ Admin can enable/disable OTP verification of the customers at the time of placing an order.
+	+ Admin can choose payment options, for which the customers has to varify OTP.
+ 	+ Admin can select Email templates from the system to be used for OTP verification notifications.
