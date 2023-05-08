@@ -1,0 +1,80 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Customer\Block\Form\Register $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+/** @var Magento\Customer\Helper\Address $addressHelper */
+
+use Magento\Customer\ViewModel\Address\RegionProvider;
+use Magento\Customer\ViewModel\CreateAccountButton;
+
+$addressHelper = $block->getData('addressHelper');
+/** @var \Magento\Directory\Helper\Data $directoryHelper */
+$directoryHelper = $block->getData('directoryHelper');
+/** @var RegionProvider $regionProvider */
+$regionProvider = $block->getRegionProvider();
+$formData = $block->getFormData();
+/** @var CreateAccountButton $createAccountButtonViewModel */
+$createAccountButtonViewModel = $block->getData('create_account_button_view_model');
+?>
+<?php $displayAll = $block->getConfig('general/region/display_all'); ?>
+<?= $block->getChildHtml('form_fields_before') ?>
+<?php /* Extensions placeholder */ ?>
+<?= $block->getChildHtml('customer.form.register.extra') ?>
+
+<style type="text/css">
+.page-title-wrapper {
+    display: none;
+}
+</style>
+
+<section class="new-customer-account">
+    <div class="block block-customer-register white-box-shadow">
+        <h2 class="title-txt"><?= __('Profile Information') ?></h2>
+
+        <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>" method="post" class="fieldset register-fieldset">
+
+            <div class="field">
+                <label class="labels d-block" for="hello"><?= __('NAME') ?></label>
+                <input type="text" id="name" name="firstname"  class="input-text mb-0" />
+            </div>
+            <div class="field">
+                <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
+                <input type="email" id="email" name="email"  class="input-text mb-0" />
+            </div>
+            <div class="field">
+                <label class="labels d-block" for="form3Example4cg"><?= __('PASSWORD') ?></label>
+                <input type="text" id="password" name="password"  class="input-text mb-0" />
+            </div>
+            <div class="field mb-5">
+                <label class="labels d-block" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
+                <input type="text" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" />
+            </div>
+            <div class="form-check justify-content-center mb-5">
+                <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
+                <label class="form-check-label" for="privacyStatement">
+                    <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms of Services') ?></a>
+                </label>
+            </div>
+
+            <input type="hidden" id="name" name="lastname" value="test"  class="input-text mb-0" />
+
+            <div class="d-flex justify-content-center">
+                <button type="submit" id="registerBtn" class="action register-btn primary d-block"><?= __('Register') ?></button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script type="text/x-magento-init">
+ {
+        "*": {
+            "AsiaCell_Registration/js/registration": {}
+        }
+ }
+</script>

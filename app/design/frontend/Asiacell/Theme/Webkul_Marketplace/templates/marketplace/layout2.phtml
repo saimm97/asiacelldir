@@ -1,0 +1,47 @@
+<?php
+/**
+ * Webkul Software.
+ *
+ * @category  Webkul
+ * @package   Webkul_Marketplace
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+$viewModel = $block->getViewModel();
+$helper = $viewModel->getHelper();
+$bannerDisplay      =   $helper->getDisplayBannerLayout2();
+$bannerImage        =   $helper->getBannerImageLayout2();
+$bannerContent      =   $helper->getBannerContentLayout2();
+$marketplacebutton  =   $helper->getBannerButtonLayout2();
+$sellerAccountUrl   =   $block->getUrl(
+    'marketplace/account/becomeseller',
+    ["_secure" => $block->getRequest()->isSecure()]
+);
+if (!$helper->isCustomerLoggedIn()) {
+    $sellerAccountUrl = '#register-as-seller';
+} ?>
+<link rel="stylesheet" type="text/css" href="<?= /* @noEscape */ $block
+->getViewFileUrl('Webkul_Marketplace::css/landingpage_one.css');?>">
+<div class="wk-mp-design wk-mp-landingpage2  wk-mp-landingpage-layout2">
+    <div class="wk-list-container-class white-box-shadow mt-5">
+        <div class="row m-0">
+            <?php if (!$helper->isCustomerLoggedIn()): ?>
+                <div class="container seller-container" id="register-as-seller">
+                    <div class="wk-list-container-feature-label"><?= /* @noEscape */ __('Vendor Registration Form')?></div>
+                    <?= $block->getChildHtml('landing_page_seller_register');?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+<script>
+    require([
+        "jquery",
+        "mage/mage",
+    ], function($){
+        $('.page-title-wrapper').hide();
+        // $('.wk-mp-landingpage').insertBefore('#maincontent');
+        $('.wk-mp-banner').css('background-image','url("<?= $escaper->escapeUrl($bannerImage) ?>")');
+    });
+</script>

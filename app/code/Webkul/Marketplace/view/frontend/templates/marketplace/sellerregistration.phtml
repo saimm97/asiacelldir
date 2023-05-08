@@ -26,14 +26,7 @@ if ($helper->getPageLayout() == 2) {
     method="post"
     data-role="form-profile-validate"
     id="form-validate"
-    autocomplete="off"
-    data-mage-init='{"validation":{
-        "rules": {
-            "upload_document_file[]": {
-                "required":true
-            }
-        }
-    }}'>
+    autocomplete="off">
     <?php echo $block->getBlockHtml('seller.formkey')?>
     <?php echo $block->getBlockHtml('formkey')?>
     <div class="">
@@ -67,7 +60,7 @@ if ($helper->getPageLayout() == 2) {
         </div>
         <div class="">
             <label class="label"><?= /* @noEscape */ __('Validity of Registration (Date)');?></label>
-            <input type="text" id="validity_registration" name="validity_registration" value="" title="<?= $escaper->escapeHtml(__('Validity of Registration (Date)')) ?>" class="input-text" data-validate="{required:true}" autocomplete="off" aria-required="true">
+            <input type="date" max="2050-12-30" id="validity_registration" name="validity_registration" value="" title="<?= $escaper->escapeHtml(__('Validity of Registration (Date)')) ?>" class="input-text" data-validate="{required:true}" autocomplete="off" aria-required="true">
         </div>
         <div class="">
             <label class="label"><?= /* @noEscape */ __('Document From Ministry');?></label>
@@ -133,15 +126,20 @@ if ($helper->getPageLayout() == 2) {
                        autocomplete="off">
             </div>
         </div>
-    <div id="file_div">
-        <div>
-            <input type="file" name="upload_document_file[]" class="upload_document_file required-entry" data-validate="{required:true}">
-            <sapn class="file-error"></sapn>
-            <input type="file" name="upload_document_file[]" class="upload_document_file required-entry" data-validate="{required:true}">
-            <sapn class="file-error"></sapn>
+        <div class="field confirmation required">
+            <label for="attachemnts" class="label">
+                <span><?= $escaper->escapeHtml(__('5 Attachments (2 mandatory)')) ?></span>
+            </label>
+            <div id="file_div">
+                <div>
+                    <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
+                    <sapn class="file-error"></sapn>
+                    <input type="file" name="upload_document_file[1]" class="upload_document_file required-entry" data-validate="{required:true}">
+                    <sapn class="file-error"></sapn>
+                </div>
+            </div>
             <button type="button" name="add" id="add" class="btn btn-success"><?= $escaper->escapeHtml(__('Add')) ?></button>
-        </div>
-    </div>
+        </div>    
     <div class="field required" id="wk-termsconditions-box">
         <div class="input-box">
             <input type="checkbox" name="wk_termsconditions" 
@@ -206,12 +204,12 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
     require(['jquery', 'jquery/ui'], function($){
         $(document).ready(function(){
             var i=1;
-            var maxField = 5;
-            var minField = 2;
+            var maxField = 4;
+            var minField = 1;
             $('#add').click(function(){
                 if(i < maxField){ 
                     i++;
-                    $("#file_div").append("<div><input required='' class='required-entry' type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
+                    $("#file_div").append("<div><input type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
                     $('.btn_remove').show();
                 }
             });

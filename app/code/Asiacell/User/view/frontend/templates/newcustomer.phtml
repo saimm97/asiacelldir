@@ -1,0 +1,37 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Customer\Block\Form\Login\Info $block */
+?>
+<?php if ($block->getRegistration()->isAllowed()) : ?>
+    <div class="create-customer registration-box">
+        <div class="block-content" aria-labelledby="block-new-customer-heading">
+            <p class="t-center"><?= $block->escapeHtml(__("Don't Have an Account?")) ?> <a  class="action create_primary" id="createAccount"><?= $block->escapeHtml(__('Register Here')) ?></a></p>
+        </div>
+    </div>
+
+    <div id="modal" class="registration-type">
+        <div class="modal-body-content">
+            <input type="radio" id="vendor" name="fav_language" value="vendor">
+            <label for="vendor">Vendor Profile Registration</label><br>
+            <input type="radio" id="customer" name="fav_language" value="customer">
+            <label for="customer">Public Profile Registraion</label><br>
+        </div>
+    </div>
+    <input type="hidden" value="<?php echo $block->getCreateAccountUrl();?>" id="customerRegistrationUrl">
+    <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">
+
+
+<?php endif; ?>
+
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Asiacell_User/js/registrationpopup": {
+                }
+            }
+        }
+</script>

@@ -31,4 +31,5 @@
     <template id="marketplace_email_withdrawal_request_template" label="Withdrawal Request Mail of Payment to Admin" file="withdrawal_request.html" type="html" module="Webkul_Marketplace" area="frontend"/>
     <template id="marketplace_email_product_flag_template" label="Reported Flag Against Product to Admin" file="product_flag.html" type="html" module="Webkul_Marketplace" area="frontend"/>
     <template id="marketplace_email_seller_flag_template" label="Reported Flag Against Seller to Admin" file="seller_flag.html" type="html" module="Webkul_Marketplace" area="frontend"/>
+    <template id="marketplace_email_seller_reject_notification_template" label="Seller Reject Notification Mail" file="seller_reject.html" type="html" module="Webkul_Marketplace" area="frontend"/>
 </config>

@@ -1,0 +1,76 @@
+<div class="tab-container asiamalltabing">
+    <div class="tabouter">
+        <div class="tab-menu container">
+          <ul>
+             <li><a href="JavaScript:void(0)" class="tab-a active-a" data-id="tab1">PREPAID SIM</a></li>
+             <li><a href="JavaScript:void(0)" class="tab-a" data-id="tab2">Elite Postpaid Sim</a></li>
+             <li><a href="JavaScript:void(0)" class="tab-a" data-id="tab3">Sim Swap</a></li>
+             <li><a href="JavaScript:void(0)" class="tab-a" data-id="tab4">Yooz Sim</a></li>
+          </ul>
+       </div>
+    </div>
+    <div class="asiamalltabouter">
+        <div class="container">
+           <div  class="tab tab-active" data-id="tab1">
+                 <div class="row col-xl-10 mx-auto justify-content-between">
+                    <div class="col-xl-7 leftsectiondata">
+                        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('asiamall_Prepaidsim_section')->toHtml();?> 
+                     </div>
+                     <div class="col-xl-5 prepaidsim">
+                        <div class="innersection">
+                            <h2>Prepaid SIM</h2>
+                            <ul>
+                                <li>Placeholder</li>
+                                <li>Placeholder</li>
+                                <li>Placeholder</li>
+                                <li>Placeholder</li>
+                                <li>Placeholder</li>
+                            </ul>
+                            <div class="cta"><a href="#">See plan details</a></div>
+                            <div class="pricebox">
+                                <div class="leftbox">
+                                    <div class="icon">Placeholder</div>
+                                    <div class="icon">Placeholder</div>
+                                </div>
+                                <div class="rightbox">
+                                    <div class="price">3,000 IQD<span>Per Month</span></div>
+                                </div>
+                            </div>
+                            <div class="buttonbox">
+                                <a href="#">SELECT NUMBER</a>
+                                <a href="#" class="addtocart">ADD TO BAG</a>
+                            </div>
+                         </div>
+                     </div>
+                </div>
+           </div>
+           <div  class="tab " data-id="tab2">
+                  <h2>heading of tab two</h2>
+                 <p>Content of tab two</p>
+           </div>
+          <div  class="tab " data-id="tab3">
+              <h2>heading of tab three</h2>
+             <p>Content of tab three</p>     
+           </div>
+          <div  class="tab " data-id="tab4">
+              <h2>heading of tab 4</h2>
+             <p>Content of tab three</p>     
+           </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    require([
+        'jquery'        
+    ], function ($) {
+        $(document).ready(function(){ 
+            $('.tab-a').click(function(){  
+              $(".tab").removeClass('tab-active');
+              $(".tab[data-id='"+$(this).attr('data-id')+"']").addClass("tab-active");
+              $(".tab-a").removeClass('active-a');
+              $(this).parent().find(".tab-a").addClass('active-a');
+             });
+        });
+    });
+</script>

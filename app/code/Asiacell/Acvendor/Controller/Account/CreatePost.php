@@ -234,41 +234,13 @@ class Createpost extends Action
      * @return \Magento\Framework\Controller\Result\RedirectFactory
      */
     public function execute()
-    { 
+    {
         /**
          * @var \Magento\Framework\Controller\Result\Redirect
          */
         $resultRedirect = $this->resultRedirectFactory->create();
         $attacheFiles = $this->getRequest()->getFiles()['upload_document_file'];
-        $docsUploadDir = 'documents/';
-        $i = 0;
-        foreach ($attacheFiles as $files) {
-          if (isset($files['tmp_name']) && strlen($files['tmp_name']) > 0) {
-            try {
-              $uploader = $this->_fileUploaderFactory->create(['fileId' => 'upload_document_file['.$i.']']);
-              $uploader->setAllowedExtensions(['jpg','jpeg','gif','png','pdf','doc','docx','xls']);
-              $uploader->setAllowCreateFolders(true);
-              $uploader->setAllowRenameFiles(true);
-              
-              $target = $this->_mediaDirectory->getAbsolutePath($docsUploadDir);
-            if(is_dir($target)) {
-            } else {
-                mkdir($target , 0777);
-            }
-              $data['files'] = $files['name'];
-              $resultData = $uploader->save($target);
-              unset($resultData['tmp_name']);
-              unset($resultData['path']);
-              //$resultData['url'] = $this->_mediaConfig->getTmpMediaUrl($resultData['file']);
-              $resultData['file'] = $resultData['file'];
-              $this->getResponse()->representJson($this->_jsonHelper->jsonEncode($resultData));
-              $attacheData[] = $resultData['file'];
-            }catch (\Exception $e) { //echo 'dsfdsf'; exit;
-              $this->messageManager->addError(__($e->getMessage()));
-            }
-          }
-          $i++;
-        }
+        
         //print_r($attacheData); exit;
         if ($this->getRequest()->isPost()) {
            try{
@@ -296,8 +268,7 @@ class Createpost extends Action
                 );
              
                 if (!count($profileurl) || !count($profiletitle)) {   
-                    if ($this->_customerSession->isLoggedIn()) { 
-                        //echo "First if"; exit(0);
+                    if ($this->_customerSession->isLoggedIn()) {
                         $resultRedirect->setPath('marketplace/account/dashboard');
                         return $resultRedirect;
                     }
@@ -324,6 +295,9 @@ class Createpost extends Action
                             'customer_register_success',
                             ['account_controller' => $this, 'customer' => $customer]
                         );
+                        
+                        //Upload Attached Documents.
+                        $attacheData = $this->uploadAttachment($attacheFiles);
 
                         $this->_customerSession->setCustomerDataAsLoggedIn($customer);
                             
@@ -390,14 +364,14 @@ class Createpost extends Action
                         $value->setData('company_locality', $fields['company']);
                         $value->setData('seller_id', $sellerId);
                         $value->setData('type_firm', $fields['company']);
-                        $value->setData('location', $fields['location']);
-                        $value->setData('validity_registration', $fields['validity_registration']);
+                        $value->setData('location', $fields['location']);                        
                         $value->setData('document_ministry', $fields['document_ministry']);
                         //$value->setData('allowed_categories',$subIds);
                         $value->setCreatedAt($this->_date->gmtDate());
                         $value->setUpdatedAt($this->_date->gmtDate());
                         $value->setAdminNotification(1);
                         $value->setAttachment(implode(',',$attacheData));
+                        $value->setData('validity_registration', $fields['validity_registration']);
                         $value->save();
                         try {
                             if (!empty($errors)) {
@@ -441,7 +415,7 @@ class Createpost extends Action
                         );
 
                         return $this->resultRedirectFactory->create()->setPath(
-                            'sell',
+                            'marketplace/account/becomeseller/',
                             ['_secure' => $this->getRequest()->isSecure()]
                         );
                     }
@@ -456,7 +430,7 @@ class Createpost extends Action
                 $this->messageManager->addError($e->getMessage());
 
                 return $this->resultRedirectFactory->create()->setPath(
-                    'sell',
+                    'marketplace/account/becomeseller/',
                     ['_secure' => $this->getRequest()->isSecure()]
                 );
             }
@@ -487,5 +461,40 @@ class Createpost extends Action
         if ($password != $confirmation) {
             throw new InputException(__('Please make sure your passwords match.'));
         }
+    }
+
+    public function uploadAttachment($attacheFiles)
+    {
+        $docsUploadDir = 'documents/';
+        $i = 0;
+        $attacheData=[];
+        foreach ($attacheFiles as $files) {
+          if (isset($files['tmp_name']) && strlen($files['tmp_name']) > 0) {
+            try {
+              $uploader = $this->_fileUploaderFactory->create(['fileId' => 'upload_document_file['.$i.']']);
+              $uploader->setAllowedExtensions(['jpg','jpeg','gif','png','pdf','doc','docx','xls']);
+              $uploader->setAllowCreateFolders(true);
+              $uploader->setAllowRenameFiles(true);
+              
+              $target = $this->_mediaDirectory->getAbsolutePath($docsUploadDir);
+            if(is_dir($target)) {
+            } else {
+                mkdir($target , 0777);
+            }
+              $data['files'] = $files['name'];
+              $resultData = $uploader->save($target);
+              unset($resultData['tmp_name']);
+              unset($resultData['path']);
+              //$resultData['url'] = $this->_mediaConfig->getTmpMediaUrl($resultData['file']);
+              $resultData['file'] = $resultData['file'];
+              $this->getResponse()->representJson($this->_jsonHelper->jsonEncode($resultData));
+              $attacheData[] = $resultData['file'];
+            }catch (\Exception $e) { //echo 'dsfdsf'; exit;
+              $this->messageManager->addError(__($e->getMessage()));
+            }
+          }
+          $i++;
+        }
+        return $attacheData;
     }
 }

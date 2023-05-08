@@ -331,6 +331,18 @@ $countryflag = $block->getViewFileUrl('Webkul_Marketplace::images/country/countr
                 </div>
             </div>
             <div class="field profile">
+            <label for="company_locality"><?= /* @noEscape */ __('Attached Documents') ?></label>
+            <?php 
+                $attachments = explode(',',$partner['attachment']);
+                if(is_array($attachments) && count($attachments)>0){
+                    foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
+                        <a href="<?= $this->getUrl('pub/media')."documents/".$attachment ?>" target="_blank"> 
+                        <img src="<?= $this->getUrl('pub/media')."documents/icons/".strtolower($ftype).'.png' ?>" width="30px" height="30px" />
+                        <?= $attachment ?></a><br />
+                    <?php } 
+                }            ?>
+            </div>
+            <div class="field profile">
                 <label for="company_locality"><?= /* @noEscape */ __('Company Locality') ?></label>
                 <?php
                 if ($profile_hint_status && $helper->getProfileHintLoc()) {?>

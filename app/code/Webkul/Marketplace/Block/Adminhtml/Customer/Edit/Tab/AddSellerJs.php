@@ -112,4 +112,8 @@ class AddSellerJs extends \Magento\Config\Block\System\Config\Form\Field
             return $data;
         }
     }
+
+    public function getMediaUrl(){
+        return $this->_storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
+    }
 }
