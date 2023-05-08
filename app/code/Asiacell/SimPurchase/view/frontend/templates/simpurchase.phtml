@@ -24,31 +24,28 @@ var_dump($subcats); */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between">
-                            <div class = "spcategory_details col-xl-7 leftsectiondata">
-                                <span class="spcat_content_title"><?= $sCategory['name'].' '.$block->escapeHtml(__('details')); ?></span>
+                            <div class = "col-xl-7 leftsectiondata">
                                 <div class="sp_img_desc">
                                     <?php if($sCategory['imageurl'] != '') { ?>
                                         <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
                                     <?php } ?>
-                                    <div class="spcat_desc">
-                                        <?= $sCategory['description'] ?>
-                                    </div>
                                 </div>
                                 <div class="select_number_container" style="display:none;">
                                     <div class="choose_number_type_container">
                                         <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
                                         <div class="number_options_buttons">
-                                            <button type="button" class="create_own_no"><?= $block->escapeHtml(__('Create my own')) ?></button>
+                                            <button type="button" class="create_own_no active"><?= $block->escapeHtml(__('Create my own')) ?></button>
                                             <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
                                         </div>
                                     </div>
-                                    <div class="create_own_number_container" style="display:none;">
+                                    <div class="create_own_number_container">
                                         <div class="number-search-container row mb-5">
                                             <div class="col-9 field search number-search">
-                                                <div class="form-floating control">
-                                                    <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
-                                                    <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter a minimum 3 digits to search')); ?></div>
-                                                    <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')); ?></label>
+                                                <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
+                                                <div class="">
+                                                    <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                    <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
+                                                    <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 11 numbers of your choice')); ?></label>
                                                 </div>
                                             </div>
                                             <div class="col-3 actions">
@@ -63,6 +60,10 @@ var_dump($subcats); */
                                                     <h1>Start</h1>
                                                 </div>
                                             </div>
+                                            <div class="back_proceed_buttons">
+                                                <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
+                                                <button type="button" class="sp_proceed"><?= $block->escapeHtml(__('Proceed')) ?></button>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="elite_regular_container" style="display:none;">
@@ -72,22 +73,10 @@ var_dump($subcats); */
                             </div>
                             <div class = "col-xl-5 prepaidsim">
                                 <?php if(isset($sCategory['productData'])){ ?>
-                                    <div class = "innersection">
-                                        <div class="spproduct_details">
+                                    <div class="spproduct_details">
+                                        <div class="innersection">
                                             <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
-                                            <h2 class="spproduct_title"><?= $sCategory['productData']['name']; ?></h2>
-                                            <div class="spproduct_short_desc">
-                                                <?= $sCategory['productData']['shortdescription']; ?>
-                                            </div>
-                                            <div class="cta spproduct_more_details">
-                                                <a href="javascript:void(0);" class="see_plan_details"><?= $block->escapeHtml(__('See plan details')); ?></a>
-                                                <div class="spDetail_desc" style="display:none;"><?= $sCategory['productData']['description']; ?></div>
-                                            </div>
                                             <div class="spextra_details_price pricebox">
-                                                <div class="leftbox">
-                                                    <div class="icon">Placeholder</div>
-                                                    <div class="icon">Placeholder</div>
-                                                </div>
                                                 <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                     <span class="price-container price-final_price tax weee">
                                                         <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
@@ -104,12 +93,75 @@ var_dump($subcats); */
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <div class="sp_order_summary" style="display:none;">
-                                    <div class = "innersection">
-                                        <?= "Order summary" ?>
+                                <div class="sp_order_summary innersection" style="display:none;">
+                                    <div class="col step-title mb-5">Order Summary</div>
+                                    <div class="order-summary-container">
+                                        <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                                            <div class="order-summary-container-close-icon close close-icon"></div>
+                                            <div class="order-name-container col col-12 mb-5">
+                                                <span class="order-name"><?= $sCategory['name'] ?></span>
+                                                <span class="edit-icon"><a href="javascript:void(0);"><?= $block->escapeHtml(__('Edit')) ?></a></span>
+                                            </div>
+                                            <div class="order-info-container col col-12">
+                                                <div class="row row-cols-1 row-cols-lg-2">
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Phone number')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">69649392</span>
+                                                    </div>
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Price')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">20,000</span>
+                                                    </div>
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">430</span>
+                                                    </div>
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Offer')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">50</span>
+                                                    </div>
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Discount in pecentage (5%)')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">15</span>
+                                                    </div>
+                                                    <div class="col col-5 row-title">
+                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Vat')) ?></div>
+                                                    </div>
+                                                    <div class="col col-7 row-values text-align-right">
+                                                        <span class="order-info-data">12</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
+                                            <div class="order-info-container col col-12">
+                                                <div class="dashed-border"></div>
+                                                <div class="row row-cols-1 row-cols-lg-2">
+                                                    <div class="col col-7">
+                                                        <div class="order-info-title pit-total">Total</div>
+                                                    </div>
+                                                    <div class="col col-5 text-align-right">
+                                                        <span class="order-info-data final-price">KD  0.500</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="spcat_desc">
+                            <?= $sCategory['description'] ?>
                         </div>
                     </div>
                 <?php $i++; } ?>
@@ -155,16 +207,22 @@ var_dump($subcats); */
                 $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
             });
             $(document).on('click','.spselect_number',function(){
-                $(this).closest('.spcat_content').find('.spcategory_details').addClass('hide_content');
+                $(this).closest('.spcat_content').find('.sp_img_desc').hide();
+                $(this).closest('.spcat_content').find('.spcat_desc').hide();
                 $(this).closest('.spcat_content').find('.spproduct_details').hide();
                 $(this).closest('.spcat_content').find('.select_number_container').show();
-                $(this).closest('.spcat_content').find('.sp_order_summary').show();
             });
-            $(document).on('click','.create_own_no',function(){
+            $(document).on('click','.action.search',function(){
                 $(this).closest('.spcat_content').find('.create_own_number_container').show();
-                $(this).closest('.spcat_content').find('.select_number_container .choose_number_type_container').hide();
+                $(this).closest('.spcat_content').find('.sp_order_summary').show();
+                var search_val = $(this).closest('.number-search-container').find('#number-search').val();
+                console.log('search val:'+search_val);
                 var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
-                getNumbers('free',pid);
+                getNumbers('free',pid,search_val);
+            });
+            $(document).on('click','.spback',function(){
+                $(this).closest('.spcat_content').find('.numbers-list-block').addClass('d-none');
+                $(this).closest('.spcat_content').find('.sp_order_summary').hide();
             });
         });
         var numbersResponse = null;
@@ -202,6 +260,8 @@ var_dump($subcats); */
                             numberCarouselDotTodisplay = 3;
                         }
                         updateNumberCarousel(numbersResponse, itemToCombine, numberCarouselDotTodisplay);
+                    } else {
+                        
                     }
                 },
                 error: function (data) {
