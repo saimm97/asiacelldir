@@ -21,6 +21,36 @@ $regionProvider = $block->getRegionProvider();
 $formData = $block->getFormData();
 /** @var CreateAccountButton $createAccountButtonViewModel */
 $createAccountButtonViewModel = $block->getData('create_account_button_view_model');
+
+/** @var \Magento\Framework\Escaper $escaper */
+$otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
+$otpAction = $block->getUrl('otp');
+$otpValidateAction = $block->getUrl('otp/index/validate');
+$otpExpiry = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->otpExpiry();
+
+if ($otpExpiry <= 60 || $otpExpiry >300) {
+    $otpExpiry = '00.60';
+} else {
+    $init = $otpExpiry;
+    $hours = floor($init / 3600);
+    $minutes = floor(($init / 60) % 60);
+    $seconds = $init % 60;
+    $otpExpiry = "$minutes.$seconds";
+}
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$cookieManager = $objectManager->get('Magento\Framework\Stdlib\CookieManagerInterface');
+$country_code='';
+$email='';
+$logintypes=$cookieManager->getCookie('logintypes');
+if($logintypes=='email')
+{
+    $email=$cookieManager->getCookie('mobile');
+}else
+{
+    $mobile=$cookieManager->getCookie('mobile');
+    $country_code=$cookieManager->getCookie('country_code');
+}
+
 ?>
 <?php $displayAll = $block->getConfig('general/region/display_all'); ?>
 <?= $block->getChildHtml('form_fields_before') ?>
@@ -54,7 +84,7 @@ $createAccountButtonViewModel = $block->getData('create_account_button_view_mode
 <!--<head>-->
 <!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">-->
 <!--    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>-->
-<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>-->
+<!--    <script src="../"></script>-->
 <!--</head>-->
 
 <section class="vh-100 bg-image">
@@ -67,6 +97,30 @@ $createAccountButtonViewModel = $block->getData('create_account_button_view_mode
                             <h2 class="text-uppercase text-center mb-5"><?= __('Profile Information') ?></h2>
 
                             <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>" method="post">
+
+
+                                <input type="hidden" name="country_code" value="<?php if($country_code){ echo $country_code;}else{ echo 'kw';}?>" id="country_code">
+                                <div class="form-floating control field-set field required mobile_number_wrap">
+<!--                                    <input type="text" name="mobile_number" id="mobile_number" value="--><?php //if($mobile){ echo $mobile;}?><!--" title="--><?php //= $block->escapeHtmlAttr(__('Enter Mobile Number (Optional)')) ?><!--" class="form-control input-text intel_input" data-validate="{required:true, 'validate-digits':true, 'stripped-min-length':8}" data-msg-required="--><?php //= __('Enter your details to continue') ?><!--"  minlength='8' min-;>-->
+<!--                                    <label class="mobile" for="mobile_number">--><?php //= $block->escapeHtmlAttr(__('Enter Mobile Number (Optional)')) ?><!--</label>-->
+<!--                                    <p class="help-tip mb-0">--><?php //= __("we'll use your phone number to send one time passwords, confirmations and notifications.") ?><!--</p>-->
+<!--                                    <input type="hidden" name="get_session_url" id="get_session_url" value="--><?php //echo $get_session_url; ?><!--" />-->
+                                    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+                                    <input type="hidden" name="otp_varify_url" id="otp_varify_url" value="<?php echo $otpValidateAction; ?>" />
+                                </div>
+
+
+                                <div class="field required">
+                                    <label for="mobile_number" class="label"><span><?= $block->escapeHtml(__('Mobile Number')) ?></span></label>
+                                    <div class="control">
+                                        <input type="text" name="mobile_number" id="mobile_number" value="<?= $block->escapeHtmlAttr($block->getFormData()->getMobileNumber()) ?>" title="<?= $block->escapeHtmlAttr(__('Mobile Number')) ?>" class="form-control input-text intel_input" data-validate="{required:true, 'validate-digits':true, 'stripped-min-length':8}" data-msg-required="<?= __('Enter your details to continue') ?>"  minlength='8' min-;>
+                                    </div>
+                                    <p class="help-tip mb-0"><?= __("we'll use your phone number to send one time passwords, confirmations and notifications.") ?></p>
+<!--                                    <input type="hidden" name="get_session_url" id="get_session_url" value="--><?php //echo $get_session_url; ?><!--" />-->
+                                    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+                                    <input type="hidden" name="otp_varify_url" id="otp_varify_url" value="<?php echo $otpValidateAction; ?>" />
+                                </div>
+                                <input type="hidden" name="country_code" value="<?= $block->escapeHtmlAttr($block->getFormData()->getCountryCode()) ?>">
 
                                 <div class="form-outline mb-4">
                                     <label class="form-label" for="hello"><?= __('NAME') ?></label>
@@ -92,6 +146,13 @@ $createAccountButtonViewModel = $block->getData('create_account_button_view_mode
                                     <label class="form-check-label" for="flexCheckDefault">
                                         <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms of Services') ?></a>
                                     </label>
+                                </div>
+
+
+                                <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
+                                    <p class="help-tip row">
+                                        <a class="resend_otp col-4" href="#"><span><?= __('Resend PIN') ?></span></a>
+                                        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
                                 </div>
 
                                 <input type="hidden" id="name" name="lastname" value="test"  class="form-control form-control-lg" />
