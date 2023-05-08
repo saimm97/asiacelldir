@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title"> 
+            <action method="setPageTitle"> 
+                <argument translate="true" name="title" xsi:type="string">My Account</argument> 
+            </action> 
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="Sparsh\MobileNumberLogin\Block\Form\UpdateMobileNumber" name="customer_edit" template="Sparsh_MobileNumberLogin::form/edit.phtml" ifconfig="sparsh_mobile_number_login/general/enable">
+                <container name="form.additional.info" as="form_additional_info"/>
+<!--                 <arguments>
+                    <argument name="viewModel" xsi:type="object">Ana\Onboarding\ViewModel\Buyana</argument>
+                </arguments> -->
+            </block>
+        </referenceContainer>        
+        <referenceBlock name="sidebar.additional" remove="true"/>
+    </body>
+</page>
