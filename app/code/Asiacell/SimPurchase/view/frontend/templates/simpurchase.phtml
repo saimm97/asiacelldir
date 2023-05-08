@@ -23,53 +23,12 @@ var_dump($subcats); */
                     $activeCls = $i==0 ? ' tab-active' : '';
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
-                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount">
+                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
                             <div class = "col-xl-7 leftsectiondata">
                                 <div class="sp_img_desc">
                                     <?php if($sCategory['imageurl'] != '') { ?>
                                         <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
                                     <?php } ?>
-                                </div>
-                                <div class="select_number_container" style="display:none;">
-                                    <div class="choose_number_type_container">
-                                        <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
-                                        <div class="number_options_buttons">
-                                            <button type="button" class="create_own_no active"><?= $block->escapeHtml(__('Create my own')) ?></button>
-                                            <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
-                                        </div>
-                                    </div>
-                                    <div class="create_own_number_container">
-                                        <div class="number-search-container row mb-5 justify-content-center">
-                                            <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
-                                            <div class="col-6 field search number-search">
-                                                
-                                                <div class="">
-                                                    <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
-                                                    <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
-                                                    <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 11 numbers of your choice')); ?></label>
-                                                </div>
-                                            </div>
-                                            <div class="col-3 actions">
-                                                <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
-                                                    <span><?= $block->escapeHtml(__('Search')); ?></span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div class="numbers-list-block d-none">
-                                            <div class="numbers-list-container owl-carousel style-opts">
-                                                <div class="item">
-                                                    <h1>Start</h1>
-                                                </div>
-                                            </div>
-                                            <div class="back_proceed_buttons">
-                                                <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
-                                                <button type="button" class="sp_proceed"><?= $block->escapeHtml(__('Proceed')) ?></button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="elite_regular_container" style="display:none;">
-                                        <?= $block->escapeHtml(__('ELite Regular div')); ?>
-                                    </div>
                                 </div>
                             </div>
                             <div class = "col-xl-5 prepaidsim">
@@ -94,8 +53,61 @@ var_dump($subcats); */
                                         </div>
                                     </div>
                                 <?php } ?>
+                            </div>
+                            <div class="spcat_desc col-xl-11 mx-auto">
+                                <?= $sCategory['description'] ?>
+                            </div>
+                        </div>
+                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount number_order_details" style="display:none;">
+                            <div class="col-xl-12 select_number_container">
+                                <div class="choose_number_type_container">
+                                    <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
+                                    <div class="number_options_buttons">
+                                        <button type="button" class="create_own_no active"><?= $block->escapeHtml(__('Create my own')) ?></button>
+                                        <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
+                                    </div>
                                 </div>
-                            <div class = "col-xl-5 prepaidsim sp_order_summary" style="display:none;">
+                                <div class="create_own_number_container">
+                                    <div class="number-search-container row mb-5 justify-content-center">
+                                        <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
+                                        <div class="col-6 field search number-search">
+                                            
+                                            <div class="">
+                                                <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
+                                                <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 11 numbers of your choice')); ?></label>
+                                            </div>
+                                        </div>
+                                        <div class="col-3 actions">
+                                            <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
+                                                <span><?= $block->escapeHtml(__('Search')); ?></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="numbers-list-block d-none">
+                                        <div class="numbers-list-container owl-carousel style-opts">
+                                            <div class="item">
+                                                <h1>Start</h1>
+                                            </div>
+                                        </div>
+                                        <div class="purchase_options" style="display:none;">
+                                            <div class="buy_option_title"><?= $block->escapeHtml(__('Options')) ?></div>
+                                            <div class="radio_options">
+                                                <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('Reservation')) ?>" />
+                                                <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('Buy')) ?>" />
+                                            </div>
+                                        </div>
+                                        <div class="back_proceed_buttons">
+                                            <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
+                                            <button type="button" class="sp_proceed"><?= $block->escapeHtml(__('Proceed')) ?></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="elite_regular_container" style="display:none;">
+                                    <?= $block->escapeHtml(__('ELite Regular div')); ?>
+                                </div>
+                            </div>
+                            <div class = "prepaidsim sp_order_summary" style="display:none;">
                                 <div class="innersection">
                                     <div class="col step-title mb-5">Order Summary</div>
                                     <div class="order-summary-container">
@@ -162,9 +174,6 @@ var_dump($subcats); */
                                     </div>
                                 </div>
                             </div>
-                            <div class="spcat_desc col-xl-11 mx-auto">
-                                <?= $sCategory['description'] ?>
-                            </div>
                         </div>
                     </div>
                 <?php $i++; } ?>
@@ -210,21 +219,33 @@ var_dump($subcats); */
                 $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
             });
             $(document).on('click','.spselect_number',function(){
-                $(this).closest('.spcat_content').find('.sp_img_desc').hide();
+                $(this).closest('.spcat_content').find('.cat_pro_details').hide();
                 $(this).closest('.spcat_content').find('.spcat_desc').hide();
-                $(this).closest('.spcat_content').find('.spproduct_details').hide();
-                $(this).closest('.spcat_content').find('.select_number_container').show();
+                $(this).closest('.spcat_content').find('.number_order_details').show();
+            });
+            $(document).on('click','.sp_proceed',function(){
+                $(this).closest('.spcat_content').find('.purchase_options').show();
             });
             $(document).on('click','.action.search',function(){
-                $(this).closest('.spcat_content').find('.create_own_number_container').show();
-                $(this).closest('.spcat_content').find('.prepaidsim').hide();
-                $(this).closest('.spcat_content').find('.sp_order_summary').show();
                 var search_val = $(this).closest('.number-search-container').find('#number-search').val();
-                console.log('search val:'+search_val);
-                var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
-                getNumbers('free',pid,search_val);
+                $(this).closest('.number-search-container').find('.number-search-error').addClass('d-none');
+                if(search_val != '')
+                {
+                    console.log('search val:'+search_val);
+                    var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
+                    getNumbers('free',pid,search_val);
+                    $(this).closest('.spcat_content').find('.select_number_container').removeClass('col-xl-12');
+                    $(this).closest('.spcat_content').find('.select_number_container').addClass('col-xl-7');
+                    $(this).closest('.spcat_content').find('.sp_order_summary').addClass('col-xl-5');
+                    $(this).closest('.spcat_content').find('.sp_order_summary').show();
+                }else{
+                    $(this).closest('.number-search-container').find('.number-search-error').removeClass('d-none');
+                }
             });
             $(document).on('click','.spback',function(){
+                $(this).closest('.spcat_content').find('.select_number_container').removeClass('col-xl-7');
+                $(this).closest('.spcat_content').find('.select_number_container').addClass('col-xl-12');
+                $(this).closest('.spcat_content').find('.sp_order_summary').removeClass('col-xl-5');
                 $(this).closest('.spcat_content').find('.numbers-list-block').addClass('d-none');
                 $(this).closest('.spcat_content').find('.sp_order_summary').hide();
             });
