@@ -23,7 +23,7 @@ var_dump($subcats); */
                     $activeCls = $i==0 ? ' tab-active' : '';
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
-                        <div class="row col-xl-10 mx-auto justify-content-between">
+                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount">
                             <div class = "col-xl-7 leftsectiondata">
                                 <div class="sp_img_desc">
                                     <?php if($sCategory['imageurl'] != '') { ?>
@@ -39,9 +39,10 @@ var_dump($subcats); */
                                         </div>
                                     </div>
                                     <div class="create_own_number_container">
-                                        <div class="number-search-container row mb-5">
-                                            <div class="col-9 field search number-search">
-                                                <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
+                                        <div class="number-search-container row mb-5 justify-content-center">
+                                            <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
+                                            <div class="col-6 field search number-search">
+                                                
                                                 <div class="">
                                                     <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                     <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
@@ -93,7 +94,9 @@ var_dump($subcats); */
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <div class="sp_order_summary innersection" style="display:none;">
+                                </div>
+                            <div class = "col-xl-5 prepaidsim sp_order_summary" style="display:none;">
+                                <div class="innersection">
                                     <div class="col step-title mb-5">Order Summary</div>
                                     <div class="order-summary-container">
                                         <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
@@ -159,9 +162,9 @@ var_dump($subcats); */
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="spcat_desc">
-                            <?= $sCategory['description'] ?>
+                            <div class="spcat_desc col-xl-11 mx-auto">
+                                <?= $sCategory['description'] ?>
+                            </div>
                         </div>
                     </div>
                 <?php $i++; } ?>
@@ -214,6 +217,7 @@ var_dump($subcats); */
             });
             $(document).on('click','.action.search',function(){
                 $(this).closest('.spcat_content').find('.create_own_number_container').show();
+                $(this).closest('.spcat_content').find('.prepaidsim').hide();
                 $(this).closest('.spcat_content').find('.sp_order_summary').show();
                 var search_val = $(this).closest('.number-search-container').find('#number-search').val();
                 console.log('search val:'+search_val);
