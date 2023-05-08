@@ -1,0 +1,46 @@
+<?php
+/**
+ * Webkul Software
+ *
+ * @category  Webkul
+ * @package   Webkul_Otp
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
+$isModuleEnable = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isModuleEnable();
+$enableAtRegistration = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isEnableAtRegistration();
+$submitButtonText = __("Submit");
+if ($isModuleEnable && $enableAtRegistration):
+    $otpAction = $block->getUrl('otp');
+    $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
+    <div class="wk-otp-loading-mask wk-otp-display-none">
+        <div class="wk-otp-loader"></div>
+    </div>
+    <div id="otp_modal">
+        <div class= "otp_popup">
+            <div class="otp_response"></div>
+            <div class="otp_action">
+                <input name="otp" type="password" class="user_otp" id="user_otp" autocomplete="off">
+                <button class="submit_otp" style="margin-bottom:4px;"><?= /* @noEscape */ $submitButtonText; ?></button>
+            </div>
+                
+        </div>
+    </div>
+    <?php $optionElements = [
+            'resendText' => __("didn't receive the code? Click here to resend"),
+            'validateNumberError' => __("Please enter a valid number."),
+            'otpAction' => $otpAction,
+            'otpValidateAction' => $otpValidateAction
+        ];
+    $serializedData = $otpBlock->helper(\Magento\Framework\Json\Helper\Data::class)->jsonEncode($optionElements); ?>
+    <script type="text/x-magento-init">
+    {
+    "*":{
+            "verifyOtp": <?= /* @noEscape */ $serializedData; ?>
+        }
+    }
+    </script>
+<?php endif; ?>

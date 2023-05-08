@@ -1,0 +1,122 @@
+<?php
+/**
+ * Webkul Software
+ *
+ * @category  Webkul
+ * @package   Webkul_Otp
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+
+$otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
+$otpHelper = $otpBlock->helper(\Webkul\Otp\Helper\Data::class);
+$isModuleEnable = $otpHelper->isModuleEnable();
+$enableAtCheckout = $otpHelper->isEnableAtCheckout();
+$isGuestCheckout = $otpHelper->isGuestCheckout();
+$otpExpiry = $otpHelper->otpExpiry();
+//$allowedPayments = explode(',', $otpHelper->getAllowedPaymentMethods());
+
+if ($otpExpiry <= 60 || $otpExpiry >300) {
+    $otpExpiry = 60;
+} else {
+    $init = $otpExpiry;
+    $hours = floor($init / 3600);
+    $minutes = floor(($init / 60) % 60);
+    $seconds = $init % 60;
+    $otpExpiry = "$minutes  minutes:$seconds seconds";
+}
+$submitButtonText = __("Submit");
+
+if ($isModuleEnable && $enableAtCheckout && in_array('paypal_express', $allowedPayments)) { ?>
+  <script>
+  require(['jquery'],function($){
+      var otpDiv = $('<div id="paypalotp" style="font-weight: bold;color:#f12929;">Click here to verify OTP</div>');
+      var added = 0;
+      $(document).ready(function(){
+            $('div.paypal-logo').css({'opacity':'0.5'},{'pointer-events':'none'});
+            otpDiv.insertAfter($('div.paypal-logo').parent());
+      });
+      $('body').find('[data-block="minicart"]').find('a').click(function(){
+            if (!added) {
+                $('div.paypal-logo').css({'opacity':'0.5','pointer-events':'none'});
+                otpDiv.insertAfter($('div.paypal-logo').parent());
+                added++;
+            }
+
+      });
+  });
+  </script>
+    <?php
+    $otpAction = $block->getUrl('otp');
+      $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
+      <div class="wk-otp-loading-mask wk-otp-display-none">
+          <div class="wk-otp-loader"></div>
+      </div>
+      <div id="otp_modal" style="display:none;">
+          <div class= "otp_popup">
+            <?php if (!$isGuestCheckout) { ?>
+          <div id="detailsContainer">
+          <p style='color:red';>Please enter your telephone number and email address.</p>
+            <input name="mobile_number" data-validate="{'validate-number':true}"
+            type="text" class="otp_number" id="otp_number" autocomplete="off"
+            placeholder="Enter your mobile number with country code"
+            data-validate="{required:true, 'validate-email':true, equalTo:'#email'}"><br><br>
+            <input name="email_address" type="email" class="otp_mail" id="otp_mail"
+            autocomplete="off" placeholder="Enter your email address" required="true"><br><br>
+            <button id="submitData" style="margin-bottom:4px;"><?= /* @noEscape */ $submitButtonText; ?></button>
+            </div>
+            <script>
+                require(['jquery'], function($){
+                    $('body').on('click', '#paypalotp', function(){
+                        $('#container').hide();
+                        $('button.otp_resend').hide();
+                    });
+                });
+            </script>
+        <?php } ?>
+        <div id="container">
+          <p style='color:red';>Your OTP will expire in <?= /* @noEscape */ $otpExpiry; ?> seconds.</p>
+              <div class="otp_response"></div>
+              <div class="otp_action">
+                    <input name="otp" type="password" class="user_otp" id="user_otp" autocomplete="off">
+                    <button class="submit_otp" style="margin-bottom:4px;">
+                        <?= /* @noEscape */ $submitButtonText; ?>
+                    </button>
+              </div>
+              </div>
+          </div>
+      </div>
+      <script>
+        require(['jquery'], function($){
+            $('body').on('load',function(){
+                $('#otp_modal').removeProp('display');
+            })
+            $('#submitData').click(function(){
+                if($("#otp_number").val() && $("#otp_mail").val()) {
+                    $('#detailsContainer').hide();
+                    $('#container').show();
+                    $('button.otp_resend').show();
+                } else {
+                    $('#detailsContainer > p').html('These are the required fields.');
+                }
+            });
+        })
+    </script>
+
+    <?php $optionElements = [
+         'resendText' => __("didn't receive the code? Click here to resend"),
+         'validateNumberError' => __("Please enter a valid number."),
+         'otpAction' => $otpAction,
+         'otpValidateAction' => $otpValidateAction
+     ];
+ $serializedData = $otpBlock->helper(\Magento\Framework\Json\Helper\Data::class)->jsonEncode($optionElements); ?>
+ <script type="text/x-magento-init">
+ {
+ "*":{
+         "paypalOtp": <?= /* @noEscape */ $serializedData; ?>
+     }
+ }
+ </script>
+
+<?php } ?>

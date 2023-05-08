@@ -10,7 +10,53 @@
 /** @var \Magento\Customer\ViewModel\LoginButton $loginButtonViewModel */
 $loginButtonViewModel = $block->getData('login_button_view_model');
 ?>
-<div class="block block-customer-login white-box-shadow">
+<?php $ajaxUrl=$this->getUrl().'user/index/check/'?>
+<?php $loginUrl=$this->getUrl().'user/account/login/'?>
+<!-- <div id="popup-modal" style="display:none;">
+    <form id="otpsubmit" action="<?php //echo $loginUrl; ?>">
+    <input type="hidden" id="mobile" name="mobile" value="">
+    <input type="number"  placeholder="otp"  name="otp" value="" required>
+    <input type="submit" value="Verify">
+    </form>    
+</div> -->
+
+<!-- Modal -->
+<div class="modal modalcustom" id="popup-modal" role="dialog" style="display: none;">
+<div class="modal-dialog">
+<!-- Modal content-->
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close arrow-left" id='close' data-dismiss="modal">&times;</button>
+</div>
+<div class="modal-body">
+<div class="login-modal-box complete-signup-box">
+        <div class="mb-set mbs-1">
+            <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
+            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
+            <p id="optsendnumber"><span class="user_number"></span></p>
+        </div>
+        <div class="mb-set mbs-2">
+            <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
+            <div id="nameresponce6"></div>
+            <div class="field-set otp-fields-box">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
+                <input type="hidden" id="mobile" name="mobile" value="">
+            </div>
+            <div class="field-set otp-resend-box">
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+            </div>
+            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+        </div>
+    </div>  
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Ends -->
+<div class="block block-customer-login">
     <div class="block-content" aria-labelledby="block-customer-login-heading">
         <form class="form form-login"
               action="<?= $block->escapeUrl($block->getPostActionUrl()) ?>"
@@ -19,37 +65,40 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
               data-mage-init='{"validation":{}}'>
             <?= $block->getBlockHtml('formkey') ?>
             <fieldset class="fieldset login" data-hasrequired="<?= $block->escapeHtml(__('* Required Fields')) ?>">
-                <div class="title-txt"><?= $block->escapeHtml(__('Login')) ?></div>
                 <div class="field email required">
-                    <label class="labels d-block" for="email"><span><?= $block->escapeHtml(__('Mobile Number or Email')) ?></span></label>
-                    <div class="controls d-block">
-                        <input name="login[username]" placeholder="Enter Mobile Number or Email" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
+                    <label class="label" for="email"><span><?= $block->escapeHtml(__('Mobile Number or Email')) ?></span></label>
+                    <div class="control">
+                        <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
-                               id="email" type="email" class="input-text mb-0"
+                               id="email" type="email" class="input-text"
                                title="<?= $block->escapeHtmlAttr(__('Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true, 'validate-email':true}">
-                            <span class="error" id="error" style="display:none;color:red;">Wrong email</span>
                     </div>
                 </div>
+                <span class="error" style="color: red;"></span>
+                <div class="actions-toolbar otp-send" style="display:none;">
+                 <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
+                </div>    
+               <!-- <span class="error" id="error" style="display:none;color:red;"><?php //echo __("Please enter valid account credentials."); ?></span> -->
 
                 <div class="field password required display" style="display:none;">
-                    <label for="pass" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
-                    <div class="controls d-block">
+                    <label for="pass" class="label"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
+                    <div class="control">
                         <input name="login[password]" type="password"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
-                               class="input-text mb-0" id="pass"
+                               class="input-text" id="pass"
                                title="<?= $block->escapeHtmlAttr(__('Password')) ?>"
-                               data-validate="{required:true}">   
-                        <div class="field choice display show-password" data-bind="scope: 'showPassword'" style="display:none;">
-                            <!-- ko template: getTemplate() --><!-- /ko -->
-                        </div>
+                               data-validate="{required:true}">
                     </div>
+                </div>
+                <div class="field choice display" data-bind="scope: 'showPassword'" style="display:none;">
+                    <!-- ko template: getTemplate() --><!-- /ko -->
                 </div>
                 <?= $block->getChildHtml('form_additional_info') ?>
                 <div class="actions-toolbar display" style="display:none;">
-                    <div class="secondary-1 t-right"><a class="action remind d-block mb-5" href="<?= $block->escapeUrl($block->getForgotPasswordUrl()) ?>"><span><?= $block->escapeHtml(__('Forgot Your Password?')) ?></span></a></div>
-                    <div class="primary-1"><button type="submit" class="action login primary d-block" name="send" id="send2" <?php if ($loginButtonViewModel->disabled()): ?> disabled="disabled" <?php endif; ?>><span><?= $block->escapeHtml(__('Log In')) ?></span></button></div>
+                    <div class="primary"><button type="submit" class="action login primary" name="send" id="send2" <?php if ($loginButtonViewModel->disabled()): ?> disabled="disabled" <?php endif; ?>><span><?= $block->escapeHtml(__('Sign In')) ?></span></button></div>
+                    <div class="secondary"><a class="action remind" href="<?= $block->escapeUrl($block->getForgotPasswordUrl()) ?>"><span><?= $block->escapeHtml(__('Forgot Your Password?')) ?></span></a></div>
                 </div>
             </fieldset>
         </form>
@@ -75,12 +124,12 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
         }
     </script>
 </div>
-<?php $ajaxurl=$this->getUrl().'user/index/check/'?>
+
 <script type="text/x-magento-init">
         {
             "*": {
                 "Asiacell_User/js/customerajax": {
-                    "AjaxUrl": "<?php echo $ajaxurl; ?>"
+                    "AjaxUrl": "<?php echo $ajaxUrl; ?>"
                 }
             }
         }

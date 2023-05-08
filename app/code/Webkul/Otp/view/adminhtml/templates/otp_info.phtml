@@ -1,0 +1,15 @@
+<div class="fieldset-wrapper otp_info customer-information">
+    <table class="admin__table-secondary">
+        <tbody>
+            <tr>
+                <th><?= $block->escapeHtml(__(' Mobile Number')) ?>:</th>
+                <td><?= $block->getCustomerPhoneNo() ?></td>
+            </tr>
+            <tr>
+                <th><?= $block->escapeHtml(__('OTP')) ?>:</th>
+                <td><?= $block->getCustomerOtp() ?></td>
+            </tr>    
+        </tbody>
+    </table>
+   
+</div>

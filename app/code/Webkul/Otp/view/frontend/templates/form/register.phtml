@@ -1,0 +1,49 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Customer\Block\Form\Register $block */
+?>
+<?php /* Extensions placeholder */
+$otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
+$helper = $otpBlock->helper(\Webkul\Otp\Helper\Data::class);
+$codesData = $helper->callAPI();
+$isMobileVerificationEnabled = $helper->getOtpEnabledConfigMessage();
+$isMobileOtpEnable = $helper->isModuleEnable();
+?>
+
+<?php if ($isMobileVerificationEnabled && $isMobileOtpEnable) { ?>
+<div class="field required" id="otp-div">
+    <input type="hidden" name="mobile_enbled" id="config" value="<?= /* @noEscape */  $isMobileVerificationEnabled; ?>">
+    <label for="country" class="label"><span><?= $block->escapeHtml(__('Country')) ?></span></label>
+    <div class="control">
+    <select id="country_codes" name="region">
+    <?php foreach ($codesData as $data) { ?>
+    <option value="<?= /* @noEscape */ '+'.$data['callingCodes'][0]; ?>"><?= /* @noEscape */ $data['name']; ?></option>
+    <?php } ?>
+    </select>
+    </div><br>
+    <label for="mobile" type="number" class="label"><span><?= $block->escapeHtml(__('Mobile')) ?></span></label>
+    <div class="control">
+        <input type="number"
+                name="mobile"
+                id="mobile"
+                value="<?= $block->escapeHtmlAttr($block->getFormData()->getEmail()) ?>"
+                title="<?= $block->escapeHtmlAttr(__('Mobile')) ?>"
+                class="input-text"
+                data-mage-init='{"mage/trim-input":{}}'
+                data-validate="{required:true}">
+    </div>
+</div>
+<?php } ?>
+
+<script>
+require(['jquery'], function($){
+    $(document).ready(function(){
+        $('#email_address').parents('div.field').after($('#otp-div'));
+        
+    });
+});
+</script>
