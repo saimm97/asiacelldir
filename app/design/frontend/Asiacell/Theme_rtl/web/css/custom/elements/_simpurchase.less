@@ -1,0 +1,473 @@
+
+.asiamalltabing {
+    .tabouter {
+        box-shadow: 0px 5px 10px #ddd;
+        .tab {
+            border-bottom: 1px transparent;
+            &.tab-active {
+                border-bottom: solid 1px #E82228;
+            }
+        }
+        .tab-menu {
+            ul {
+                list-style-type: none;
+                text-align: center;
+                padding: 0;
+                li {
+                    display: inline-block;
+                    margin: 0;
+                    border-left: solid 1px #eee;
+                    &:last-child {
+                        border-right: solid 1px #eee;
+                    }
+                    a {
+                        color: #221E20;
+                        font-size: 1.6rem;
+                        text-transform: uppercase;
+                        padding: 20px 80px;
+                        display: inline-block;
+                        border-bottom: 2px transparent;
+                        &:hover {
+                            text-decoration: none;
+                            border-bottom: solid 2px #E82228;
+                        }
+                        &.active-a {
+                            border-bottom: solid 2px #E82228;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .tab{
+        display: none;
+    }
+    .tab-active{
+        display: block;
+    }
+}
+figure {
+    margin: 0;
+}
+.asiamalltabouter {
+    background: #F9F9F9;
+    padding: 52px 0;
+    .leftsectiondata {
+        max-width: 509px;
+        margin: 0;
+        padding-top: 25px;
+        font-size: 1.6rem;
+        line-height: 30px;
+    }
+    .prepaidsim {
+        .innersection {
+            text-align: center;
+            h2 {
+                text-align: center;
+                padding-bottom: 20px;
+                margin: 0;
+            }
+            ul {
+                list-style: none;
+                padding: 0 0 0 40px;
+                li {
+                    position: relative;
+                    margin: 0 0 10px 0;
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 4px;
+                        width: 8px;
+                        height: 12px;
+                        display: inline-block;
+                        transform: rotate(45deg);
+                        border-bottom: solid 2px #ED1C24;
+                        border-right: solid 2px #ED1C24;
+                        left: -20px;
+                    }
+                }
+            }
+            .cta {
+                padding-bottom: 30px;
+                padding-top: 10px;
+                a {
+                    font-size: 1.3rem;
+                    color: #ED1C24;
+                    border-bottom: solid 1px #ED1C24;
+                }
+            }
+            .pricebox {
+                padding-top: 20px;
+                .leftbox {
+                    color: #666666;
+                    font-size: 1.2rem;
+                }
+                .rightbox {
+                    .price {
+                        color: #ED1C24;
+                        font-size: 2.7rem;
+                        font-family: @font_noto_kufi_arabic;
+                        font-weight: 600;
+                        span {
+                            display: block;
+                            color: #666666;
+                            text-align: right;
+                            font-family: @font_noto_kufi_arabic;
+                            font-size: 1.9rem;
+                        }
+                    }
+                }
+            }
+            .buttonbox {
+                padding-top: 40px;
+                padding-bottom: 20px;
+                a {
+                    text-decoration: none;
+                    color: @redbutton;
+                    text-transform: uppercase;
+                    font-size: 1.4rem;
+                    border: solid 1px @redbutton;
+                    padding: 8px 14px;
+                    transition: .5s all ease;
+                    font-family: @font_noto_kufi_arabic;
+                    border-radius: 3px;
+                    font-weight: 600;
+                    &:hover {
+                        background:@redbutton;
+                        color: #fff;
+                    }
+                    &.addtocart {
+                        color: #fff;
+                        background: @redbutton;
+                        margin-left: 10px;
+                        &:hover {
+                            background: #fff;
+                            color: @redbutton;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.cms-home {
+    .page-main {
+        width: 100%;
+        max-width: 100% !important;
+        padding: 0;
+        .page-title-wrapper {
+            display: none;
+        }
+    }
+}
+.tab-menu.toptabcount ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-family: @font_noto_kufi_arabic;
+}
+
+.tab-menu.toptabcount li {
+    margin: 0;
+    width: 50%;
+    text-align: center;
+}
+
+.tab-menu.toptabcount li a {
+    color: #221E20;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    padding: 15px 0;
+    display: block;
+    border-right: solid 1px #ddd !important;
+    border-bottom: 2px transparent;
+    &:last-child {
+        border-right: none;
+    }
+    &.active-a {
+        border-bottom: solid 2px #e82228;
+    }
+}
+.choosnumbercount {
+    border: solid 1px #E0E0E0;
+    background: #fff;
+    box-shadow: 0px 1px 30px #ddd;
+    border-radius: 8px;
+    .spcat_desc {
+        border-top: solid 1px #ddd;
+        padding-top: 30px;
+        padding-bottom: 40px;
+        margin-top: 10px;
+    }
+}
+.select_number_container {
+    padding: 50px 0 20px 0;
+    .number-search {
+        width: 220px;
+    }
+    .actions {
+        width: 140px;
+    }
+    .choose_number_type_container {
+        text-align: center;
+        border-bottom: solid 1px #ddd;
+        padding-bottom: 35px;
+        margin-bottom: 35px;
+        margin-left: 40px;
+        margin-right: 40px;
+        .choose_number_title {
+            font-family: @font_noto_kufi_arabic;
+            font-size: 1.6rem;
+            padding-bottom: 15px;
+        }
+        .number_options_buttons {
+            button {
+                font-family: @font_noto_kufi_arabic !important;
+                font-size: 1.4rem !important;
+                border: none;
+                background: @redbutton;
+                color: #fff;
+                text-transform: uppercase;
+                border: solid 1px @redbutton;
+                transition: .5s all ease;
+                box-shadow: 0px 2px 6px #ddd;
+                padding: 6px 12px;
+                line-height: normal;
+                &:hover {
+                    background: #fff;
+                    color: @redbutton;
+                }
+                &.elite_regular {
+                    background: #fff;
+                    color: @redbutton;
+                    margin-left: 10px;
+                    &:hover {
+                        background: @redbutton;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
+.create_own_number_container {
+    .number-search-container {
+        .search_number_title {
+            text-align: center;
+            font-family: @font_noto_kufi_arabic;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            padding-bottom: 15px;
+        }
+        label {
+            color: #898989;
+            font-size: 1.2rem;
+            font-family: @font_noto_kufi_arabic;
+        }
+    }
+    input {
+        margin: 0 !important;
+        height: 42px !important;
+        border-radius: 0 !important;
+        box-shadow: none;
+    }
+    .actions {
+        button {
+            padding: 0;
+            width: 100%;
+            border-radius: 0 !important;
+            span {
+                font-family: @font_noto_kufi_arabic;
+                font-size: 1.4rem;
+                text-transform: uppercase;
+                font-weight: 600;
+            }
+        }
+    }
+}
+.numbers-list-block {
+    .numbers-list-container {
+        .item {
+            padding: 10px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            .number-item-container {
+                float: left;
+                width: 31%;
+                text-align: center;
+                border: solid 1px #aaa;
+                margin-bottom: 20px;
+                padding: 7px 0;
+                border-radius: 3px;
+                transition: .5s all ease;
+                font-family: @font_noto_kufi_arabic;
+                position: relative;
+                .checkmark {
+                    position: absolute;
+                    top: 4px;
+                }
+                label {
+                    font-size: 1.6rem;
+                    color: #221E20;  
+                }
+                &.selected-number {
+                    background: @redbutton;
+                    color: #fff;
+                    label {
+                        color: #fff;
+                    }
+                }
+                &:hover {
+                    background: @redbutton;
+                    color: #fff;
+                    border: solid 1px @redbutton;
+                    label {
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+    .back_proceed_buttons {
+        text-align: center;
+        padding-bottom: 40px;
+        button {
+            background: @redbutton;
+            border: solid 1px @redbutton;
+            border-radius: 3px;
+            color: #fff;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            transition: .5s all ease;
+            font-family: @font_noto_kufi_arabic !important;
+            padding: 8px 30px;
+            line-height: normal;
+            font-weight: 600;
+            &:hover {
+                background: #fff;
+                color: @redbutton;
+            }
+            &.spback {
+                background: #fff;
+                color: @redbutton;
+                margin-right: 20px;
+                &:hover {
+                    background: @redbutton;
+                    color: #fff;
+                }
+            }
+        }
+    }
+    .owl-nav {
+        position: relative;
+        max-width: 400px;
+        margin: 0 auto;
+        button {
+            background: #e0e0e0 !important;
+            border-radius: 100%;
+            height: 40px;
+            width: 40px;
+            span {
+                font-size: 24px;
+            }
+        }
+        .owl-prev {
+            position: absolute;
+            left: 0;
+        }
+        .owl-next {
+            position: absolute;
+            right: 0;
+        }
+    }
+    .owl-dots {
+        text-align: center;
+        padding-bottom: 40px;
+        padding-top: 8px;
+        button {
+            background: #f4f4f4 !important;
+            border-radius: 100%;
+            margin-right: 16px;
+            margin-bottom: 10px;
+            width: 30px;
+            height: 30px;
+            &.active {
+                background: @redbutton !important;
+                color: #fff;
+            }
+        }
+    }
+}
+.sp_order_summary {
+    .innersection {
+        background: #eee;
+        margin-left: 20px;
+        border-radius: 8px;
+        padding: 25px;
+        text-align: left !important;
+        .step-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            font-family: @font_noto_kufi_arabic;
+            font-weight: 600;
+        }
+        .sectionbox {
+            background: #fff;
+            padding: 15px;
+            .order-name-container {
+                display: flex;
+                justify-content: space-between;
+                padding-bottom: 20px;
+                .order-name {
+                    font-size: 1.8rem;
+                    font-family: @font_noto_kufi_arabic;
+                    font-weight: 600;
+                }
+                .edit-icon {
+                    a {
+                        font-size: 0;
+                        width: 18px;
+                        height: 30px;
+                        display: block;
+                        background-repeat: no-repeat;
+                        background-size: 100%;
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22.644' height='31.011' viewBox='0 0 22.644 31.011'%3E%3Cpath id='Path_185942' data-name='Path 185942' d='M4.627,26.357l3.826-3.578L12.984,3.5a1.962,1.962,0,0,0-1.46-2.359L6.89.052A1.965,1.965,0,0,0,4.532,1.514L0,20.793l2.736,7.332v.055ZM6.95,21.206l-1.564-.368L8.485,7.65l1.565.368ZM6.306,1.931a.138.138,0,0,1,.167-.1l4.634,1.089a.157.157,0,0,1,.1.167l-.743,3.161-4.9-1.152ZM5.146,6.866l1.564.368-3.1,13.188-1.565-.368ZM2.4,22.01l3.361.79L3.488,24.926Z' transform='translate(10.556) rotate(22)' fill='%23ed1c24'/%3E%3C/svg%3E%0A");
+                    }
+                }
+            }
+            .order-info-container {
+                .row-title {
+                    font-size: 1.6rem;
+                    font-family: @font_noto_kufi_arabic;
+                    line-height: 34px;
+                }
+                .row-values {
+                    font-size: 1.6rem;
+                    font-family: @font_noto_kufi_arabic;
+                    line-height: 34px;
+                    font-weight: 600;
+                }
+            }
+        }
+        .order-total-wrapper {
+            padding-top: 30px;
+            .dashed-border {
+                border-top: dashed 1px #a5a2a2;
+                padding-bottom: 20px;
+            }
+            .pit-total {
+                font-size: 1.8rem;
+                padding-top: 5px;
+            }
+            .final-price {
+                font-size: 2.6rem;
+                color: @redbutton;
+                font-family: @font_noto_kufi_arabic;
+                font-weight: 600;
+            }
+        }
+    }
+}
