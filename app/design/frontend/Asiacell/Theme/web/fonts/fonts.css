@@ -1,0 +1,104 @@
+@font-face {
+    font-family: 'IRANYekanRd ExtraBlack';
+    src: url('IRANYekanRd-ExtraBlack.eot');
+    src: url('IRANYekanRd-ExtraBlack.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-ExtraBlack.woff2') format('woff2'),
+        url('IRANYekanRd-ExtraBlack.woff') format('woff'),
+        url('IRANYekanRd-ExtraBlack.ttf') format('truetype'),
+        url('IRANYekanRd-ExtraBlack.svg#IRANYekanRd-ExtraBlack') format('svg');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Black';
+    src: url('IRANYekanRd-Black.eot');
+    src: url('IRANYekanRd-Black.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-Black.woff2') format('woff2'),
+        url('IRANYekanRd-Black.woff') format('woff'),
+        url('IRANYekanRd-Black.ttf') format('truetype'),
+        url('IRANYekanRd-Black.svg#IRANYekanRd-Black') format('svg');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Light';
+    src: url('IRANYekanRd-Light.eot');
+    src: url('IRANYekanRd-Light.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-Light.woff2') format('woff2'),
+        url('IRANYekanRd-Light.woff') format('woff'),
+        url('IRANYekanRd-Light.ttf') format('truetype'),
+        url('IRANYekanRd-Light.svg#IRANYekanRd-Light') format('svg');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd ExtraBold';
+    src: url('IRANYekanRd-ExtraBold.eot');
+    src: url('IRANYekanRd-ExtraBold.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-ExtraBold.woff2') format('woff2'),
+        url('IRANYekanRd-ExtraBold.woff') format('woff'),
+        url('IRANYekanRd-ExtraBold.ttf') format('truetype'),
+        url('IRANYekanRd-ExtraBold.svg#IRANYekanRd-ExtraBold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Bold';
+    src: url('IRANYekanRd-Bold.eot');
+    src: url('IRANYekanRd-Bold.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-Bold.woff2') format('woff2'),
+        url('IRANYekanRd-Bold.woff') format('woff'),
+        url('IRANYekanRd-Bold.ttf') format('truetype'),
+        url('IRANYekanRd-Bold.svg#IRANYekanRd-Bold') format('svg');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Thin';
+    src: url('IRANYekanRd-Thin.eot');
+    src: url('IRANYekanRd-Thin.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-Thin.woff2') format('woff2'),
+        url('IRANYekanRd-Thin.woff') format('woff'),
+        url('IRANYekanRd-Thin.ttf') format('truetype'),
+        url('IRANYekanRd-Thin.svg#IRANYekanRd-Thin') format('svg');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Regular';
+    src: url('IRANYekanRd.eot');
+    src: url('IRANYekanRd.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd.woff2') format('woff2'),
+        url('IRANYekanRd.woff') format('woff'),
+        url('IRANYekanRd.ttf') format('truetype'),
+        url('IRANYekanRd.svg#IRANYekanRd') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYekanRd Medium';
+    src: url('IRANYekanRd-Medium.eot');
+    src: url('IRANYekanRd-Medium.eot?#iefix') format('embedded-opentype'),
+        url('IRANYekanRd-Medium.woff2') format('woff2'),
+        url('IRANYekanRd-Medium.woff') format('woff'),
+        url('IRANYekanRd-Medium.ttf') format('truetype'),
+        url('IRANYekanRd-Medium.svg#IRANYekanRd-Medium') format('svg');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
