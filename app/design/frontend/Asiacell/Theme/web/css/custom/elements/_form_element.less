@@ -66,7 +66,7 @@ body {
       border: 1px solid rgba(0,0,0,.12);
       color: #000;
       border-radius: 4px;
-      font: normal normal normal 16px/51px @font_family_noto_sans;
+      font: normal normal normal 16px/51px @font_family_IRANYekanRd_Regular;
       letter-spacing: .15px;
       margin-bottom: 5px;
       height: auto;
@@ -126,7 +126,7 @@ body {
     .opc-wrapper .step-title {
         border: 0;
         color: #221E20;
-        font: normal normal 600 2.4rem/2.8rem @font_family_rubik;
+        font: normal normal 600 2.4rem/2.8rem @font_family_IRANYekanRd_Regular;
         margin-bottom: 3.8rem;
     }
     .can-toggle label .can-toggle__switch,
@@ -140,7 +140,7 @@ body {
     .can-toggle input[type=checkbox]:checked ~ label .can-toggle__switch:before,
     .can-toggle input[type=checkbox]:checked ~ label .can-toggle__switch:after{
         color: #000000;
-        font-family: @font_family_noto_sans;
+        font-family: @font_family_IRANYekanRd_Regular;
         font-size: 1.6rem;
         font-weight: normal;
         letter-spacing: -0.26px;
@@ -151,7 +151,7 @@ body {
     button:not(:disabled),
     button {
         cursor: pointer;
-        font-family: @font_family_rubik;
+        font-family: @font_family_IRANYekanRd_Regular;
         font-size: 1.6rem;
         font-weight: 500;
     }
@@ -355,7 +355,7 @@ form.form-shipping-address #shipping-new-address-form .fields > .field .addition
     border:0
 }
 .payments .table-wrapper .table td.amount {
-    font: normal normal 400 18px/22px @font_family_rubik;
+    font: normal normal 400 18px/22px @font_family_IRANYekanRd_Regular;
     color: #EA212D;
     text-align: right;
 }
@@ -363,7 +363,7 @@ form.form-shipping-address #shipping-new-address-form .fields > .field .addition
     border: none;
     background: none;
     color: #333355;
-    font: normal normal normal 1.6rem/2.2rem @font_family_noto_sans;
+    font: normal normal normal 1.6rem/2.2rem @font_family_IRANYekanRd_Regular;
 }
 .checkout-container .opc-sidebar .modal-header {
     border-bottom: none;
@@ -390,7 +390,7 @@ form.form-shipping-address #shipping-new-address-form .fields > .field .addition
 
 .opc-progress-bar-item .checkout-progress-step .cps-label {
     color: #898989;
-    font: normal normal 400 1.6rem/1.9rem @font_family_rubik;
+    font: normal normal 400 1.6rem/1.9rem @font_family_IRANYekanRd_Regular;
     position: absolute;
     width: 100%;
     left: 0;
@@ -400,7 +400,7 @@ form.form-shipping-address #shipping-new-address-form .fields > .field .addition
 .opc-progress-bar-item._active .checkout-progress-step .cps-label,
 .opc-progress-bar-item._complete .checkout-progress-step .cps-label {
     color: #151D4C;
-    font: normal normal 500 1.6rem/1.9rem @font_family_rubik;
+    font: normal normal 500 1.6rem/1.9rem @font_family_IRANYekanRd_Regular;
 }
 
 
@@ -504,6 +504,7 @@ input[type=file]::file-selector-button:hover {
 .page-main a,
 .page-main #wk-vender-login-box a {
     color: #ED1C24;
+    cursor: pointer;
     font-size: 16px;
     font-weight: normal;
     line-height: 22px;
@@ -515,3 +516,72 @@ input[type=file]::file-selector-button:hover {
     font-size: 1.2rem;
     margin: 0 8px 0 0;
 }
+button.action.primary,
+button.primary {
+    background: #E82228;
+    border-color: #E82228;
+    border-radius: 3px;
+    color: #ffffff;
+    padding: 8px 27px;
+}
+button.action.primary:hover, 
+button.action.primary:active, 
+button.action.primary:focus,
+button.primary:hover, 
+button.primary:active, 
+button.primary:focus{
+    background-color: #E82228;
+    border-color: #E82228;
+    box-shadow: inherit;
+    color: #fff;
+    text-decoration: none;
+}
+
+input[type="radio"] {
+    display:none;
+}
+input[type="radio"] + label {
+    cursor: pointer;
+    color: #333333;
+    font-family: @font_family_IRANYekanRd_Bold;
+    font-size: 18px;
+    position:relative;
+    padding-left: 50px;
+    margin-bottom: 15px;
+    line-height: 39px;
+}
+input[type="radio"] + label::before {
+    background-color: #fff;
+    border: 1px solid #999999;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    left: 0;
+    top: 3px;
+    width: 30px;
+    height: 30px;
+    display: block;
+    content: "";
+    position: absolute;
+}
+input[type="radio"]:checked + *::before {
+    border-color: #c90103;
+    background: #c90103;
+}
+
+input[type="radio"]:checked + label::after {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+input[type="radio"]:checked + *::after {
+    border: none;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+    content: "";
+    display: block;
+    margin-left: 11px;
+    margin-top: 8px;
+    height: 16px;
+    width: 8px;
+    transform: rotate(45deg);
+} 

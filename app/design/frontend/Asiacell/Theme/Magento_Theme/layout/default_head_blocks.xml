@@ -13,15 +13,11 @@
         	<css src="css/styles-l.css" media="screen and (min-width: 768px)"/>
         	<css src="css/print.css" media="print"/>
 
+        	<!-- Font Stylesheets -->        
+            <css src="fonts/fonts.css"/>
+
         	<!-- Bootstrap Stylesheets -->        
             <css src="css/bootstrap/bootstrap.min.css"/>
-
-	        <!-- Font Stylesheets -->
-	        <link rel="stylesheet" type="text/css" src="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900" src_type="url" />
-
-		    <link rel="stylesheet" type="text/css" src="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;800;900" src_type="url" />
-
-		    <link rel="stylesheet" type="text/css" src="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100;200;300;400;500;600" src_type="url" />
 
 	        <!-- Owl Stylesheets -->
 	        <css src="css/vendor/owl.carousel.min.css" />

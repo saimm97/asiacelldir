@@ -1,0 +1,134 @@
+.white-box-shadow {
+    background: #ffffff;
+    box-shadow: 0px 0px 6px #d1d1d1;
+    border-radius: 10px;
+}
+.block.block-customer-login.white-box-shadow,
+.block.block-customer-register.white-box-shadow {
+    float: inherit !important;
+    max-width: 564px;
+    padding: 118px;
+    padding-bottom: 50px;
+    margin: 50px auto;
+    width: 100%;
+}
+.title-txt {
+    color: #000000;
+    font-size: 3.2rem;
+    line-height: 5.5rem;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+.field label.labels {
+    color: #999999;
+    font: 12px/21px @font_family_IRANYekanRd_Black;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+body .login-container .fieldset.login:after {
+    display: none;
+}
+.block-customer-login a.create_primary {
+    font-family: @font_family_IRANYekanRd_Medium;
+}
+button.action.primary.login,
+button.action.register-btn {
+    float: inherit;
+    width: 100%;
+}
+body .login-container .controls {
+    position:relative;
+}
+body .login-container .fieldset > .field,
+body .new-customer-account .fieldset > .field  {
+    margin-bottom: 15px;
+}
+.show-password {
+    position: absolute;
+    right: 8px;
+    top: 16px;
+}
+.show-password input#show-password{
+    display: none;
+}
+.show-password label.label {
+    cursor: pointer;
+}
+.t-right {
+    text-align: right;
+}
+.t-left {
+    text-align: left;
+}
+.t-center {
+    text-align: center;
+}
+.registration-box {
+    margin-top: 150px;
+}
+.modal-custom .action-close:before, 
+.modal-popup .action-close:before, 
+.modal-slide .action-close:before {
+    color: #000;
+    font-size: 38px;
+    font-weight: bold;
+}
+.modal-custom .action-close, 
+.modal-popup .action-close, 
+.modal-slide .action-close {
+    right: inherit;
+    left: 0;
+}
+.modal-popup.modal-slide .modal-inner-wrap {
+    border-radius: 10px;
+}
+.modal-popup.modal-slide.registration-type-modal .action-close {
+    padding-top: 30px;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-inner-wrap {
+    max-width: 600px;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-header {
+    border: none !important;
+    height: 70px;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-content,
+.modal-popup.modal-slide.registration-type-modal .modal-footer{
+    border: none !important;
+    padding:0 130px;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-content {
+    padding-bottom:50px;
+    padding-top:50px;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-footer {
+    gap: 10px;
+    justify-content: start;
+    padding-bottom:70px;
+    text-align: left;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-footer.modal-footer button {
+    border: 2px solid #ED1C24;
+    font-family: @font_family_IRANYekanRd_Bold;
+    font-size: 18px;
+    width: 45%;
+}
+.modal-popup.modal-slide.registration-type-modal .modal-footer.modal-footer button.action.primary.back-btn {
+    background: #fff;
+    border: 2px solid #ED1C24;
+    color: #ED1C24;
+}
+@media (min-width: 769px), print {
+    body .abs-margin-for-forms-desktop, 
+    body .fieldset .legend, 
+    body .column:not(.sidebar-main) form .actions-toolbar, 
+    body .column:not(.sidebar-additional) form .actions-toolbar, 
+    body .login-container .fieldset:after {
+        margin-left: 0;
+    }
+    body .fieldset > .field.choice:before, 
+    body .fieldset > .field.no-label:before {
+        padding: 0;
+        width: 0;
+    }
+}
