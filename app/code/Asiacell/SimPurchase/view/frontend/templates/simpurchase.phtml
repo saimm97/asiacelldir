@@ -68,6 +68,8 @@ var_dump($subcats); */
                                     </div>
                                 </div>
                                 <div class="create_own_number_container">
+                                    <input type="hidden" class="number-selected" name="number-selected" value=0 />
+                                    <input type="hidden" class="user-selected-number" name="user-selected-number" value='' />
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
@@ -93,9 +95,21 @@ var_dump($subcats); */
                                         <div class="purchase_options" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Options')) ?></div>
                                             <div class="radio_options">
-                                                <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('Reservation')) ?>" />
-                                                <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('Buy')) ?>" />
+                                                <div class="poption reserve_radio selected_purchase_option">
+                                                    <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('reservation')) ?>" checked />
+                                                    <span class="checkmark"></span>
+                                                    <label><?= $block->escapeHtml(__('Reservation')) ?></label>
+                                                </div>
+                                                <div class="poption buy_radio">
+                                                    <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('buy')) ?>" />
+                                                    <span class="checkmark"></span>
+                                                    <label><?= $block->escapeHtml(__('Buy')) ?></label>
+                                                </div>
                                             </div>
+                                        </div>
+                                        <div class="contact_number_div" style="display:none;">
+                                            <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
+                                            <input id="contact_num" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                         </div>
                                         <div class="back_proceed_buttons">
                                             <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
@@ -227,6 +241,8 @@ var_dump($subcats); */
             });
             $(document).on('click','.sp_proceed',function(){
                 $(this).closest('.spcat_content').find('.purchase_options').show();
+                $(this).closest('.spcat_content').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
+                $(this).closest('.spcat_content').find('.contact_number_div').show();
             });
             $(document).on('click','.action.search',function(){
                 var search_val = $(this).closest('.number-search-container').find('#number-search').val();
@@ -235,7 +251,8 @@ var_dump($subcats); */
                 {
                     console.log('search val:'+search_val);
                     var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
-                    getNumbers('free',pid,search_val);
+                    var ele = $(this);
+                    getNumbers(ele,'free',pid,search_val);
                     $(this).closest('.spcat_content').find('.select_number_container').removeClass('col-xl-12');
                     $(this).closest('.spcat_content').find('.select_number_container').addClass('col-xl-7');
                     $(this).closest('.spcat_content').find('.sp_order_summary').addClass('col-xl-5');
@@ -251,14 +268,32 @@ var_dump($subcats); */
                 $(this).closest('.spcat_content').find('.numbers-list-block').addClass('d-none');
                 $(this).closest('.spcat_content').find('.sp_order_summary').hide();
             });
+            $(document).on('click','.number-item-container',function(){
+                $(this).closest('.create_own_number_container').find('.number-item-container').removeClass('selected-number');
+                $(this).closest('.create_own_number_container').find('.toggle-number-select').prop("checked",0);
+                $(this).closest('.create_own_number_container').find('.toggle-number-select').removeAttr("checked");
+                $(this).addClass('selected-number');
+                $(this).find('.toggle-number-select').prop("checked",1);
+                var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
+                $(this).closest('.create_own_number_container').find('.user-selected-number').val(selNumber);
+            });
+            $(document).on('click','.poption',function(){
+                $(this).closest('.create_own_number_container').find('.poption').removeClass('selected_purchase_option');
+                $(this).closest('.radio_options').find('.purchase_option_val').prop("checked",0);
+                $(this).closest('.radio_options').find('.purchase_option_val').removeAttr("checked");
+                $(this).addClass('selected_purchase_option');
+                $(this).find('.purchase_option_val').prop("checked",1);
+            });
         });
         var numbersResponse = null;
         var mediaQuery = '(max-width: 360px)';
         var numberCarouselDotTodisplay = 5;
-        var numberCarousel = $('.numbers-list-container');
-        function getNumbers(number_type = 'free', productId, number_search = '') {
-            $('.number-selected').val(0);
-            $('.numbers-list-container').html('');
+        
+        function getNumbers(ele, number_type = 'free', productId, number_search = '') {
+            var numberCarousel = ele.closest('.create_own_number_container').find('.numbers-list-container');
+            //console.log('getnumbers: ',ele.attr('class'));
+            ele.closest('.create_own_number_container').find('.number-selected').val(0);
+            ele.closest('.create_own_number_container').find('.numbers-list-container').html('');
             var postData = [];
             postData.push({
                 name: 'number_type',
@@ -286,18 +321,19 @@ var_dump($subcats); */
                             itemToCombine = 10;
                             numberCarouselDotTodisplay = 3;
                         }
-                        updateNumberCarousel(numbersResponse, itemToCombine, numberCarouselDotTodisplay);
+                        updateNumberCarousel(ele, numbersResponse, itemToCombine, numberCarouselDotTodisplay);
                     } else {
                         
                     }
                 },
                 error: function (data) {
-                    $('.numbers-list-container').html('');
+                    ele.closest('.create_own_number_container').find('.numbers-list-container').html('');
                 }
             });
         }
 
-        function updateNumberCarousel(data, itemToCombine, dotTodisplay) {
+        function updateNumberCarousel(ele, data, itemToCombine, dotTodisplay) {
+            var numberCarousel = ele.closest('.create_own_number_container').find('.numbers-list-container');
             if (data) {
                 var totalCount = data.message.length,
                     checkedAttr = '',
@@ -312,7 +348,7 @@ var_dump($subcats); */
                     if (i == 0) {
                         checkedAttr = 'checked';
                         selectedClass = ' selected-number';
-                        $('.number-selected').val(1);
+                        ele.closest('.create_own_number_container').find('.number-selected').val(1);
                         firstNumber = numberData.msisdn;
                     }
                     if(n%itemToCombine == 1){optStrs +='<div class="item">';}
@@ -321,7 +357,7 @@ var_dump($subcats); */
                     if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
                     n++;
                 }
-                $('.user-selected-number').text(firstNumber);
+                ele.closest('.create_own_number_container').find('.user-selected-number').text(firstNumber);
                 numberCarousel.trigger('destroy.owl.carousel');
                 numberCarousel.html(optStrs);
                 numberCarousel.owlCarousel({
@@ -331,20 +367,20 @@ var_dump($subcats); */
                     dots: true,
                     margin: 10
                 });
-                $('.numbers-list-container .owl-dots').addClass('d-none');
+                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');
                 var j = 1;
-                $('.numbers-list-container .owl-dot').each(function() {
+                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function() {
                     $(this).text(j);
                     j++;
                 });
                 var curIndex = 0;
                 var calcIndex = 0;
-                var totalLength = $('.numbers-list-container .owl-dot').length;
+                var totalLength = ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').length;
                 var owlCarouselInterval;
                 owlCarouselInterval = setInterval(function() {
                     if (totalLength > 0) {
                         calcIndex = dotTodisplay + curIndex;
-                        $('.numbers-list-container .owl-dot').each(function(i, el) {
+                        ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function(i, el) {
                             if (calcIndex <= totalLength) {
                                 if (i >= curIndex && i < calcIndex) {
                                     $(el).removeClass('d-none');
@@ -362,12 +398,9 @@ var_dump($subcats); */
                         clearInterval(owlCarouselInterval);
                     }
                 }, 100);
-                $('.numbers-list-container .owl-dots').removeClass('d-none');
-                $('.numbers-list-block').removeClass('d-none');
-                $('.step-1_1').addClass('d-none');
-                $('.step-1_2').removeClass('d-none');
-                $('.step-1_3').addClass('d-none');
-                $('.number-item-container.selected-number .toggle-number-select').trigger('click');
+                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dots').removeClass('d-none');
+                ele.closest('.create_own_number_container').find('.numbers-list-block').removeClass('d-none');
+                ele.closest('.create_own_number_container').find('.number-item-container.selected-number .toggle-number-select').trigger('click');
             }
         }
     });
