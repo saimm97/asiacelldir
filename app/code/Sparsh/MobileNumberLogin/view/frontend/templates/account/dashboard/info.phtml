@@ -1,45 +1,596 @@
+<div id="nameresponce4"></div>
 <div class="block block-dashboard-info">
     <div class="block-title"><strong><?= $block->escapeHtml(__('Account Information')) ?></strong></div>
     <div class="block-content">
         <div class="box box-information">
-            <strong class="box-title">
-                <span><?= $block->escapeHtml(__('Contact Information')) ?></span>
-            </strong>
-            <div class="box-content">
-                <p>
-                    <?= $block->escapeHtml($block->getName()) ?><br>
-                    <?= $block->escapeHtml($block->getCustomer()->getEmail()) ?><?= ($block->getMobileNumber()?'<br>':'');?>
-                    <?= $block->escapeHtml($block->getMobileNumber()) ?>
-                </p>
-                <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
+        <strong><h3><?php echo __("Account Details"); ?></h3></strong>
+          <div class="account-details">
+            <div class="email">        
+                <div class="field d-flex">
+                    <div class="col-10 col-sm-10 col-md-10 col-xl-10 userfield">
+                        <label><?php echo $block->escapeHtml(__('Email Address')) ?></label>
+                        <div id="nameresponce3"></div>
+                        <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
+                            <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
+                        </div>
+                    </div>
+
+                </div>
             </div>
-            <div class="box-actions">
+            <div class="mobile">
+                <div class="field d-flex">
+                    <div class="col-10 col-sm-10 col-md-10 col-xl-10">
+                        <?php /*?><label>MSISDN</label><?php */?>
+                        <label><?= $block->escapeHtml(__('Mobile Number')) ?></label>
+                        <div id="nameresponce5"></div>
+                        <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
+                        <div class="control countryflage">
+                            <input type="text" name="mobile_number" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
+                        </div>
+
+                        <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>">
+                        <input type="hidden"  id="old_country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+                        <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+
+                        <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+                    </div>
+                    <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
+                        <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
+                        <a href="javascript:void(0);" id="savedatamobile" class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
+                    </div>
+                </div>
+            </div>
+            <div class="password">
+                <div class="field d-flex" style="border: none;margin-bottom: 0;">
+                    <div class="col-8 col-sm-8 col-md-8 col-xl-8 ">
+                        <div class="password1">
+                        <label><?php echo $block->escapeHtml(__('Password')) ?></label>
+
+                        <div class="userdata userdatapassword">************</div>
+                        <input type="password" class="editfieldpassword" name="password1"  id="password1" placeholder="**************">
+                        <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
+                    </div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-xl-4 editcta">
+                        <div class="profileeditpassword"><a href="javascript:void(0);"><?php echo $block->escapeHtml(__('Change Password')) ?></a></div>
+                        <div class="savedatapassword"><a href="javascript:void(0);" id="savedatapassword"><?php echo $block->escapeHtml(__('Save Password')) ?></a></div>
+                        <div class="cancelpassword"><a href="javascript:void(0);" id="cancelpassword"><?php echo $block->escapeHtml(__('Cancel')) ?></a></div>
+                    </div>
+                </div>
+                <div class="field password current required" id="currentpassword">
+                    <label class="label" for="current-password"><span><?php echo $block->escapeHtml(__('Current Password')) ?></span></label>
+                    <div class="control pass-eye-box">
+                        <div class="input-group-prepend">
+                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
+                        </div>
+                        <input type="password" class="input-text peb-input-text" name="current_password" id="current-password" data-input="current-password" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="field  password required" id="newpassword" data-container="new-password" style="display: none;">
+                    <label class="label" for="password"><span><?php echo $block->escapeHtml(__('New Password')) ?></span></label>
+                    <div class="control pass-eye-box">
+                        <div class="input-group-prepend">
+                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeNP"></i></div>
+                        </div>
+                        <input type="password" class="input-text peb-input-text" name="password" id="password"
+                               data-password-min-length="<?php echo $block->escapeHtmlAttr($block->getMinimumPasswordLength()) ?>"
+                               data-password-min-character-sets="<?php echo $block->escapeHtmlAttr($block->getRequiredCharacterClassesNumber()) ?>"
+                               data-input="new-password"
+                               data-validate="{required:true, 'validate-customer-password':true}"
+                               autocomplete="off" />
+                        <div id="password-strength-meter-container" data-role="password-strength-meter" aria-live="polite">
+                            <div id="password-strength-meter" class="password-strength-meter">
+                                <?php echo $block->escapeHtml(__('Password Strength')) ?>:
+                                <span id="password-strength-meter-label" data-role="password-strength-meter-label">
+                                    <?php echo $block->escapeHtml(__('No Password')) ?>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="field confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
+                    <label class="label" for="password-confirmation"><span><?php echo $block->escapeHtml(__('Confirm New Password')) ?></span></label>
+                    <div class="control pass-eye-box">
+                        <div class="input-group-prepend">
+                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyePC"></i></div>
+                        </div>
+                        <input type="password" class="input-text peb-input-text" name="password_confirmation" id="password-confirmation"
+                               data-input="confirm-password"
+                               autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="box box-information">
+            <strong class="box-title">
+                <span><?= $block->escapeHtml(__('Personal Details')) ?></span>
                 <a class="action edit" href="<?= $block->escapeUrl($block->getUrl('customer/account/edit')) ?>">
                     <span><?= $block->escapeHtml(__('Edit')) ?></span>
                 </a>
-                <a href="<?= $block->escapeUrl($block->getChangePasswordUrl()) ?>" class="action change-password">
-                    <?= $block->escapeHtml(__('Change Password')) ?>
-                </a>
+            </strong>
+            <div class="box-content">
+                <span class="first-name"><?php echo __("First Name"); ?><p><?= $block->escapeHtml($block->getCustomer()->getFirstname()) ?></p> </span>
+                <span class="last-name"><?php echo __("Last Name"); ?><p><?= $block->escapeHtml($block->getCustomer()->getLastname()) ?></p></span>
+                <span class="email"><?php echo __("Email"); ?><p><?= $block->escapeHtml($block->getCustomer()->getEmail()) ?><?= ($block->getMobileNumber()?'<br>':'');?></p></span>
+                <span class="mobile"><?php echo __("Mobile Number"); ?><p><?= $block->escapeHtml($block->getMobileNumber()) ?></p></span>
+                <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
             </div>
+
         </div>
-        <?php if ($block->isNewsletterEnabled()) : ?>
-            <div class="box box-newsletter">
-                <strong class="box-title">
-                    <span><?= $block->escapeHtml(__('Newsletters')) ?></span>
-                </strong>
-                <div class="box-content">
-                    <p>
-                        <?php if ($block->getIsSubscribed()) : ?>
-                            <?= $block->escapeHtml(__('You are subscribed to "General Subscription".')) ?>
-                        <?php else : ?>
-                            <?= $block->escapeHtml(__('You aren\'t subscribed to our newsletter.')) ?>
-                        <?php endif; ?>
-                    </p>
-                </div>
-                <div class="box-actions">
-                    <a class="action edit" href="<?= $block->escapeUrl($block->getUrl('newsletter/manage')) ?>"><span><?= $block->escapeHtml(__('Edit')) ?></span></a>
-                </div>
-            </div>
-        <?php endif; ?>
+
     </div>
 </div>
+<!-- Modal -->
+<div class="modal modalcustom" id="popup-modal" role="dialog" style="display: none;">
+<div class="modal-dialog">
+<!-- Modal content-->
+<div class="modal-content">
+<div class="modal-header">
+<button type="button" class="close arrow-left" id='close' data-dismiss="modal">&times;</button>
+</div>
+<div class="modal-body">
+<div class="login-modal-box complete-signup-box">
+        <div class="mb-set mbs-1">
+            <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
+            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Change MSISDN')) ?></h2>
+        </div>
+        <div class="mb-set mbs-2">
+            <h3><?php echo $block->escapeHtml(__('Enter OTP to Verify')) ?></h3>
+            <p id="optsendnumber"><?php echo $block->escapeHtml(__('OTP has been sent to')) ?> <span class="user_number"></span></p>
+            <div id="nameresponce6"></div>
+            <div class="field-set otp-fields-box">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
+            </div>
+            <div class="field-set otp-resend-box">
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+            </div>
+            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+        </div>
+    </div>  
+</div>
+</div>
+</div>
+</div>
+<!-- close html -->
+<script type="text/javascript">
+  require(['jquery','Magento_Ui/js/modal/modal','mage/url'], function($,modal,url){
+      url.setBaseUrl(BASE_URL);
+      /*changed First name and Lastname*/
+        var interval  = null;
+        $(".myinputs").keyup(function () {
+            if (this.value.length == this.maxLength) {
+                $(this).next('.myinputs').focus();
+            }
+        });
+
+     /*Changed new password jquery*/
+
+      $('.editfieldpassword').hide();
+      $('.editfieldpasswordid').hide();
+      $('.savedatapassword').hide();
+      $('.cancelpassword').hide();
+      $('#currentpassword').hide();
+
+
+      $(document).on('click','.profileeditpassword',function(){
+          $(this).hide();
+          $('#currentpassword').show();
+          $('#newpassword').show();
+          $('#confirmpassword').show();
+          $('.cancelpassword').show();
+          $('.password1').hide();
+          $('#password').prop("disabled", false);
+          $('#password-confirmation').prop("disabled", false);
+          $('#current-password').prop("disabled", false);
+          $(this).parents('.field').find('.savedatapassword').show();
+          $(this).parents('.field').find('.profileeditpassword').hide();
+          $(this).parents('.field').find('.userdatapassword').hide();
+        });
+
+      $(document).on('click','.cancelpassword',function(){
+          $(this).hide();
+          $('#currentpassword').hide();
+          $('#newpassword').hide();
+          $('#confirmpassword').hide();
+          $('.cancelpassword').hide();
+          $('.password1').show();
+          $('#password').prop("disabled", true);
+          $('#password-confirmation').prop("disabled", true);
+          $('#current-password').prop("disabled", true);
+          $(this).parents('.field').find('.savedatapassword').hide();
+          $(this).parents('.field').find('.profileeditpassword').show();
+          $(this).parents('.field').find('.userdatapassword').show();
+        });
+
+      $("#savedatapassword").click(function(e) {
+                e.preventDefault();
+                var siteurl=url.build('user/account/changeuserpassword');
+                var editfieldpasswordid = $('#editfieldpasswordid').val();
+                var currentpassword = $('#current-password').val();
+                var newpassword = $('#password').val();
+                var confirmpassword = $('#password-confirmation').val();
+                $(".error").remove();
+                if(currentpassword == "" || newpassword== "" || confirmpassword== "") {
+                  $('#currentpassword').before('<span class="error"><?=$block->escapeHtml(__('All field is required'))?></span>');
+                  return false;
+                }else if(currentpassword==newpassword){
+                    $('#password').after('<span class="error"><?=$block->escapeHtml(__('New password is seems like currentpassword'))?></span>');
+                  return false;
+                }else if(confirmpassword!==newpassword){
+                    $('#password-confirmation').after('<span class="error"><?=$block->escapeHtml(__("Confirm password doesn't match"))?></span>');
+                  return false;
+                }
+           $.ajax({
+            type: 'POST',
+            url: siteurl,
+            data: {editfieldpasswordid:editfieldpasswordid,currentpassword:currentpassword,newpassword:newpassword},
+            showLoader: true,
+            cache: false,
+            success: function (response) { console.log(response);
+                 if(response.trim() =='success')
+                 {
+                   var result = '<p class="success message"><?=$block->escapeHtml(__('Your password changed.'))?></p>';
+                   $('#nameresponce4').html(result);
+                   setTimeout(function () {
+                    location.reload(true);}, 5000);
+                 }
+                 else
+                 {
+                   $("#nameresponce4").html('<p class="error message"><?=$block->escapeHtml(__('Your password not changed.'))?></p>');
+                 }
+            }
+             });
+          });
+
+      /*country code*/
+      $('.editfieldcountry').hide();
+      $('.editfieldcountrycode').hide();
+      $('.savedatacountry').hide();
+      $(document).on('click','.profileeditcountry',function(){
+          $(this).hide();
+          $(this).parents('.field').find('.editfieldcountry').show();
+          $(this).parents('.field').find('.editfieldcountrycode').show();
+          $(this).parents('.field').find('.savedatacountry').show();
+          $(this).parents('.field').find('.profileeditcountry').hide();
+          $(this).parents('.field').find('.userdatacountry').hide();
+        });
+      $("#savedatacountry").click(function(e) {
+        e.preventDefault();
+        var siteurl=window.location.origin+"/userfullnamesave/index/userfullnamesave";
+        var nationality = $('#manual-entry-nationality').val();
+        var email= $('#old_email').val();
+        $(".error").remove();
+        $("#nameresponce6").html('');
+        if (nationality == "") {
+            $('#manual-entry-nationality').after('<span class="error"><?=$block->escapeHtml(__('nationality  is required'))?></span>');
+            return false;
+        }
+        $.ajax({
+            type: 'POST',
+            url: siteurl,
+            data: {nationality:nationality,email:email},
+            showLoader: true,
+            cache: false,
+            success: function (response) {
+                 if($.trim(response)=='success')
+                 {
+                   var result = '<p class="success message"><?=$block->escapeHtml(__('You saved the account information.'))?></p>';
+                   $('#nameresponce90').html(result);
+                   setTimeout(function () {
+                    location.reload(true);}, 5000);
+                 }
+                 else
+                 {
+                   $("#nameresponce90").html('<p class="error message"><?=$block->escapeHtml(__('Not saved the account information.'))?></p>');
+                 }
+            }
+             });
+       });
+      /*close country code*/
+
+      /*mobile number changed jquery*/
+
+      $('.editfieldmobile').hide();
+      $('.editfieldmobilecode').hide();
+      $('.savedatamobile').hide();
+      $('.countryflage').hide();
+      $(document).on('click','.profileeditmobile',function(){
+          $(this).hide();
+          $(this).parents('.field').find('.editfieldmobile').show();
+          $(this).parents('.field').find('.editfieldmobilecode').show();
+          $(this).parents('.field').find('.savedatamobile').show();
+          $(this).parents('.field').find('.profileeditmobile').hide();
+          $(this).parents('.field').find('.userdatamobile').hide();
+          $('.countryflage').show();
+        });
+
+    $("#savedatamobile").click(function(e) {
+        e.preventDefault();
+        var siteurl = window.location.origin + "/changeusermobile/index/changeusermobile";
+        //var siteurl = url.build('changeusermobile/index/changeusermobile');
+        var email = $('#email').val();
+        var mobilecode = $("#country_code").val();
+        var countrycode = $("#mobile_code").val();
+        var mobilenumber = $('#mobile_number').val();
+        $(".error").remove();
+        $("#nameresponce6").html('');
+        if (mobilenumber == "") {
+            $('#mobile_number').after('<span class="error"><?=$block->escapeHtml(__('mobile number is required'))?></span>');
+            return false;
+        }
+        var ccode = '<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>';
+        if (!isNaN(mobilecode)) {
+            var mobilenumber = mobilenumber.replace(ccode, '');
+            var cmobilenumber = mobilecode + mobilenumber;
+        } else {
+            var cmobilenumber = mobilenumber;
+        }
+        var old_mobile = $("#old_mobile").val();
+        var old_country_code = $("#old_country_code").val();
+        old_mobile = old_country_code + old_mobile;
+        if (cmobilenumber == old_mobile) {
+            $('#mobile_number').after('<span class="error"><?=$block->escapeHtml(__('Please first update mobile number.'))?></span>');
+            return false;
+        }
+        //$("#popup-modal").modal("openModal");
+        jQuery("#popup-modal").css("display", "block");  
+        jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
+        $('.user_number').text(old_mobile);
+
+        var otpapiresponce = otpapisend();
+
+    });
+    $('.check_otp1').click(function(e) {
+        $(".error").remove();
+        $("#nameresponce6").html('');
+        var otp1 = $('#myinputs1').val();
+        var otp2 = $('#myinputs2').val();
+        var otp3 = $('#myinputs3').val();
+        var otp4 = $('#myinputs4').val();
+
+        if (otp1 == "") {
+            $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('otp is required'))?></span>');
+            return false;
+        }
+        if (otp2 == "") {
+            $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('otp is required'))?></span>');
+            return false;
+        }
+        if (otp3 == "") {
+            $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('otp is required'))?></span>');
+            return false;
+        }
+        if (otp4 == "") {
+            $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('otp is required'))?></span>');
+            return false;
+        }
+        var otp = otp1 + otp2 + otp3 + otp4;
+        if ($('#otp_timers').text() == 'EXPIRED') {
+            $('.resend_otps').removeClass('disabled');
+            $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('OTP expired.'))?></span>');
+            return false;
+        } else {
+            if (otp != "" && $.isNumeric(otp) && otp > 0) {
+                validatesOtp(otp);
+            } else {
+                $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('Please enter a valid number.'))?></span>');
+            }
+        }
+
+    });
+
+    $(".resend_otps").click(function(e) {
+        if (!$('.resend_otps').hasClass('disabled')) {
+            otpapisend(1);
+        }
+    });
+
+    function otpapisend(resendFlag = 0) {
+        if (ajaxRequest && ajaxRequest.readyState != 4) {
+            ajaxRequest.abort();
+        }
+        $(".error").remove();
+        $("#nameresponce6").html('');
+        clearInterval(interval);
+        document.getElementById("otp_timers").innerHTML = "";
+        $('.resend_otps').addClass('disabled');
+        var mobilenumber = jQuery('#old_mobile').val();
+        var countrycode = jQuery("#country_code").val();
+        var cmobilenumber = mobilenumber;
+        var ccode = '<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>';
+        $('.myinputs').val('');
+        $('.check_otp1').prop('disabled', true);
+        $("#nameresponce6").html('<p class="success message"><?=$block->escapeHtml(__('Sending the OTP to your Mobile Number'))?></p>');
+        //var siteurl = window.location.origin + "/changeduserotpapisend/index/changeduserotpapisend";
+         var siteurl = url.build('user/account/generateotp');
+        var ajaxRequest = jQuery.ajax({
+            type: 'POST',
+            url: siteurl,
+            data: {
+                countrycode: countrycode,
+                cmobilenumber: cmobilenumber,
+                resend: resendFlag
+            },
+            async: true,
+            dataType: 'json',
+            success: function(response) {
+                console.log(response);
+                $('.check_otp1').prop('disabled', false);
+                if (response.status == 'success') {
+                    $("#nameresponce6").html('<p class="success message">' + response.message + '</p>');
+                    SetOTPTimer();
+                } else {
+                    $("#nameresponce6").html('<p class="error message">' + response.message + '</p>');
+                }
+            },
+            error: function(result) {
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                $('.check_otp1').removeProp('disabled');
+            }
+        });
+
+    }
+
+    function SetOTPTimer() {
+        // Set the date we're counting down to
+        var currentDate = new Date();
+        var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
+
+        // Update the count down every 1 second
+        interval = setInterval(function() {
+
+            // Get today's date and time
+            var now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            var distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the element with id="otp_timer"
+            // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
+            document.getElementById("otp_timers").innerHTML = seconds + ' seconds';
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("otp_timers").innerHTML = "EXPIRED";
+                $('.resend_otps').removeClass('disabled');
+            }
+
+        }, 1000);
+    }
+
+    function validatesOtp(otps) {
+        if (ajaxValidate && ajaxValidate.readyState != 4) {
+            ajaxValidate.abort();
+        }
+        $('.check_otp1').prop('disabled', true);
+        $("#nameresponce6").html('');
+        $(".error").remove();
+
+        var country_code = $('#country_code').val();
+        var email =  $('#old_email').val();
+        var mobile_number = $('#mobile_number').val();
+        //var siteurl = window.location.origin + "/changeusermobile/index/changeusermobile";
+        var siteurl = url.build('user/account/changeusermobile');
+        var ajaxValidate = jQuery.ajax({
+            url: siteurl,
+            data: {
+                'mobile_number': mobile_number,
+                'user_otp': otps,
+                'country_code': country_code,
+                'email': email
+            },
+            async: true,
+            type: 'POST',
+            dataType: 'json',
+            success: function(result) {
+                console.log(result);
+                $('.check_otp1').prop('disabled', true);
+                if (!result.error) {
+                    $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
+                    setTimeout(function() {
+                        location.reload(true);
+                    }, 1000);
+
+                } else {
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                }
+            },
+            error: function(result) {
+                $('.check_otp1').removeProp('disabled');
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+            }
+        });
+    }
+    /*close mobile code jquery*/
+
+  });
+
+
+</script>
+<script type="text/javascript">
+require([
+  'jquery'
+], function ($) {
+    $(document).ready(function($){
+        $(function(){
+          $('#eyeCP').click(function(){
+                if($(this).hasClass('pa-eye-slash')){
+                  $(this).removeClass('pa-eye-slash');
+                  $(this).addClass('pa-eye');
+                  $('#current-password').attr('type','text');
+                }else{
+                  $(this).removeClass('pa-eye');
+                  $(this).addClass('pa-eye-slash');
+                  $('#current-password').attr('type','password');
+                }
+            });
+
+          $('#eyeNP').click(function(){
+                if($(this).hasClass('pa-eye-slash')){
+                  $(this).removeClass('pa-eye-slash');
+                  $(this).addClass('pa-eye');
+                  $('#password').attr('type','text');
+                }else{
+                  $(this).removeClass('pa-eye');
+                  $(this).addClass('pa-eye-slash');
+                  $('#password').attr('type','password');
+                }
+            });
+
+          $('#eyePC').click(function(){
+                if($(this).hasClass('pa-eye-slash')){
+                  $(this).removeClass('pa-eye-slash');
+                  $(this).addClass('pa-eye');
+                  $('#password-confirmation').attr('type','text');
+                }else{
+                  $(this).removeClass('pa-eye');
+                  $(this).addClass('pa-eye-slash');
+                  $('#password-confirmation').attr('type','password');
+                }
+            });
+
+        });
+    });
+});
+</script>
+<style type="text/css">
+    a.resend_otps.disabled {
+        opacity: 0.4;
+    }
+    .pass-eye-box {
+        position: relative;
+    }
+    html:lang(en) .pass-eye-box .input-group-prepend {
+        position: absolute;
+        right: 0;
+        z-index: 3;
+    }
+    html:lang(ar) .pass-eye-box .input-group-prepend {
+        position: absolute;
+        left: 0;
+        z-index: 3;
+    }
+    .pass-eye-box input.peb-input-text {
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        color: #000000;
+        border-radius: 4px;
+        letter-spacing: 0.15px;
+        line-height: 51px;
+        margin-bottom: 0;
+        height: auto;
+        padding: 0 15px;
+        padding-right: 54px;
+        width: 100%;
+    }
+</style>
