@@ -58,8 +58,8 @@ var_dump($subcats); */
                                 <?= $sCategory['description'] ?>
                             </div>
                         </div>
-                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount number_order_details" style="display:none;">
-                            <div class="col-xl-12 select_number_container">
+                        <div class="row col-xl-10 mx-auto justify-content-between number_order_details" style="display:none;">
+                            <div class="col-xl-12 select_number_container choosnumbercount">
                                 <div class="choose_number_type_container">
                                     <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
                                     <div class="number_options_buttons">
@@ -110,10 +110,11 @@ var_dump($subcats); */
                             <div class = "prepaidsim sp_order_summary" style="display:none;">
                                 <div class="innersection">
                                     <div class="col step-title mb-5">Order Summary</div>
-                                    <div class="order-summary-container">
+                                    <div class="sectionbox">
+                                        <div class="order-summary-container">
                                         <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
                                             <div class="order-summary-container-close-icon close close-icon"></div>
-                                            <div class="order-name-container col col-12 mb-5">
+                                            <div class="order-name-container col col-12">
                                                 <span class="order-name"><?= $sCategory['name'] ?></span>
                                                 <span class="edit-icon"><a href="javascript:void(0);"><?= $block->escapeHtml(__('Edit')) ?></a></span>
                                             </div>
@@ -158,16 +159,17 @@ var_dump($subcats); */
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
-                                            <div class="order-info-container col col-12">
-                                                <div class="dashed-border"></div>
-                                                <div class="row row-cols-1 row-cols-lg-2">
-                                                    <div class="col col-7">
-                                                        <div class="order-info-title pit-total">Total</div>
-                                                    </div>
-                                                    <div class="col col-5 text-align-right">
-                                                        <span class="order-info-data final-price">KD  0.500</span>
-                                                    </div>
+                                    </div>
+                                    </div>
+                                    <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
+                                        <div class="order-info-container col col-12">
+                                            <div class="dashed-border"></div>
+                                            <div class="row row-cols-1 row-cols-lg-2">
+                                                <div class="col col-7">
+                                                    <div class="order-info-title pit-total">Total</div>
+                                                </div>
+                                                <div class="col col-5 text-align-right">
+                                                    <span class="order-info-data final-price">KD  0.500</span>
                                                 </div>
                                             </div>
                                         </div>
