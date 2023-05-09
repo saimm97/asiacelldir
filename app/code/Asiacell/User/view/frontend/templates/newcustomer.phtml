@@ -12,4 +12,25 @@
         <p><?= $block->escapeHtml(__("Don't Have an Account?")) ?> <a href="<?= $block->escapeUrl($block->getCreateAccountUrl()) ?>" class="action create_primary"><?= $block->escapeHtml(__('Create an Account')) ?></a></p>
     </div>
 </div>
+
+    <div id="modal">
+        <div class="modal-body-content">
+            <input type="radio" id="vendor" name="fav_language" value="vendor">
+            <label for="vendor">Vendor Profile Registration</label><br>
+            <input type="radio" id="customer" name="fav_language" value="customer">
+            <label for="customer">Public Profile Registraion</label><br>
+        </div>
+    </div>
+    <input type="hidden" value="<?php echo $block->getCreateAccountUrl();?>" id="accountUrl">
+    <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">
+
 <?php endif; ?>
+
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Asiacell_User/js/registrationpopup": {
+                }
+            }
+        }
+</script>
