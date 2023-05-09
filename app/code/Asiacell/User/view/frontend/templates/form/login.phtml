@@ -12,14 +12,6 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
 ?>
 <?php $ajaxUrl=$this->getUrl().'user/index/check/'?>
 <?php $loginUrl=$this->getUrl().'user/account/login/'?>
-<!-- <div id="popup-modal" style="display:none;">
-    <form id="otpsubmit" action="<?php //echo $loginUrl; ?>">
-    <input type="hidden" id="mobile" name="mobile" value="">
-    <input type="number"  placeholder="otp"  name="otp" value="" required>
-    <input type="submit" value="Verify">
-    </form>    
-</div> -->
-
 <!-- Modal -->
 <div class="modal modalcustom" id="popup-modal" role="dialog" style="display: none;">
 <div class="modal-dialog">
@@ -71,9 +63,9 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                         <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
                                id="email" type="email" class="input-text"
-                               title="<?= $block->escapeHtmlAttr(__('Email')) ?>"
+                               title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
-                               data-validate="{required:true, 'validate-email':true}">
+                               data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
                     </div>
                 </div>
                 <span class="error" style="color: red;"></span>

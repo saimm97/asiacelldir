@@ -2,17 +2,11 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="customer_account"/>
     <body>
-<!--         <referenceBlock name="page.main.title">
-            <block class="Magento\Framework\View\Element\Template" name="block_desc" template="Ooredoo_Customer::customer/info/infoDesc.phtml" cacheable="false">
-                <arguments>
-                    <argument name="view_model" xsi:type="object">Ooredoo\Customer\ViewModel\ViewModel</argument>
-                </arguments>
-            </block>
-        </referenceBlock> -->
         <referenceBlock name="customer_account_dashboard_info">
             <action method="setTemplate" ifconfig="sparsh_mobile_number_login/general/enable">
                 <argument name="template" xsi:type="string">Sparsh_MobileNumberLogin::account/dashboard/info.phtml</argument>
             </action>
         </referenceBlock>
+        <referenceBlock name="customer_account_dashboard_address" remove="true"/>
     </body>
 </page>
