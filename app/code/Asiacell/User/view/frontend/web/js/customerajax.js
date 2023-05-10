@@ -10,31 +10,32 @@ define([
         var AjaxUrl = config.AjaxUrl;
         url.setBaseUrl(BASE_URL);
         var interval  = null;
-        let $myModal = $('#popup-modal');
-        let options = {
+        var $myModal = $('#popup-modal');
+        var options = {
         type: 'popup',
         responsive: true,
         //innerScroll: true,
         //title: 'Verification PIN sent to :',
         modalClass: 'custom-modal',
-/*        buttons: [{
+        buttons: [{
             //text: $.mage.__('Continue'),
             class: '',
             click: function () {
                 this.closeModal();
             }
-        }]*/
-    };
-        let popup = modal(options, $myModal);
+        }]
+        };
+        var popup = modal(options, $myModal);
+        var customerCheckUrl =url.build('user/index/check/');
 
-    $(document).on("input", "#email", function(event) {
+        $(document).on("input", "#email", function(event) {
             event.preventDefault();
-            let inputValue = $(this).val();
+            var inputValue = $(this).val();
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");    
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
-                    $('#error').show();
+                    $('.error').show().html("Login Credentails Not Valid").delay(3000).fadeOut(300); 
                 } else {
                     checkCustomer(inputValue);
                 }
@@ -44,41 +45,51 @@ define([
                 if(!mob) {
                     $(".otp-send").hide();
                 } else { $(".error").html(""); 
-                    var mob=this.value;
-                    $('#mobile').val(mob);$("#error").hide();$(".display").hide();$(".otp-send").show(); 
-                    $("#otp-send").click(function() {
+                    
+                    $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
-                    var mobileCheckUrl =url.build('user/index/check/');    
-                        $.ajax({
-                                method:"POST",
-                                url: mobileCheckUrl,
-                                type: 'POST',
-                                data:{mobile:inputValue},
-                                success: function(data){
-                                    //console.log(data);
-                                if (data.customer== true) {
-                                    $('.error').html(''); 
-                                    $('.user_number').text(mob);
-                                    $myModal.modal('openModal');
-                                    var otpapiresponce = otpapisend();
-                                }else{ 
-                                    $(".otp-send").hide();
-                                    $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);   
-                                    return false;
-                                } 
-
-                                }
-                              });
-                    });
                 }
              console.log("mobile");
             }
     });    
-    var emailCheckUrl =url.build('user/index/check/');
+
+    $(document).ready(function() {
+            $("#otp-send").click(function(e) {
+                        e.preventDefault();
+                        $('#email-error').hide();
+                        var cmobile = $("#email").val(); console.log(cmobile);
+                        $('#mobile').val($("#email").val());
+                        $.ajax({
+                                method:"POST",
+                                url: customerCheckUrl,
+                                type: 'POST',
+                                data:{mobile:cmobile},
+                                success: function(data){
+                                    console.log(data);
+                                if (data.customer != true) { 
+                                    console.log("mobile not exist");
+                                    $(".otp-send").hide(); //console.log(data.message);
+                                    $('.merror').empty().show().html("The account sign-in was incorrect for your account.Please review the credentails").delay(3000).fadeOut(300);
+                                    //$("#error").show();
+                                }else{  
+                                   console.log(" mobile exist");
+                                    $('.error').html(''); 
+                                    $('.user_number').text(cmobile);
+                                    $myModal.modal('openModal');
+                                    var otpapiresponce = otpapisend();
+                                    
+                                }    
+
+                                }
+                              }); 
+            });
+    });
+
+
     function checkCustomer(inputValue){
            $.ajax({
             method:"POST",
-            url: AjaxUrl,
+            url: customerCheckUrl,
             type: 'POST',
             data:{emailId:inputValue},
             success: function(data){
