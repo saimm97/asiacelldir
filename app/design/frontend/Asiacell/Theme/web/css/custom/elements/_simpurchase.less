@@ -304,7 +304,7 @@ figure {
                 position: relative;
                 .checkmark {
                     position: absolute;
-                    top: 4px;
+                    top: 0px;
                 }
                 label {
                     font-size: 1.6rem;
@@ -393,6 +393,74 @@ figure {
             &.active {
                 background: @redbutton !important;
                 color: #fff;
+            }
+        }
+    }
+    .contact_number_div {
+        padding-bottom: 40px;
+        text-align: center;
+        border-top: solid 1px #ddd;
+        padding-top: 30px;
+        margin-left: 30px;
+        margin-right: 30px;
+        .buy_option_title {
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            font-family: @font_family_IRANYekanRd_Medium;
+            font-size: 1.4rem;
+        }
+        input {
+            width: 200px;
+            margin: auto !important;
+            border-radius: 4px !important;
+        }
+    }
+    .purchase_options {
+        padding-bottom: 30px;
+        .buy_option_title {
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            font-family: @font_family_IRANYekanRd_Medium;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .radio_options {
+            display: flex;
+            justify-content: center;
+            .poption {
+                display: flex;
+                font-size: 1.4rem;
+                margin-right: 30px;
+                &:last-child {
+                    margin-right: 0;
+                }
+                &.selected_purchase_option {
+                    .checkmark {
+                        background: @redbutton;
+                        &::after {
+                            margin-top: 6px;
+                            height: 12px;
+                            width: 8px;
+                        }
+                    }
+                }
+                .checkmark {
+                    width: 30px;
+                    height: 30px;
+                    display: block;
+                    background: #fff;
+                    border: solid 1px #E0E0E0;
+                    border-radius: 100%;
+                    padding: 0;
+                }
+                label {
+                    margin: 0;
+                    padding-left: 10px;
+                    padding-top: 5px;
+                    color: #333333;
+                    font-size: 1.4rem;
+                    font-family: @font_family_IRANYekanRd_Regular;
+                }
             }
         }
     }
