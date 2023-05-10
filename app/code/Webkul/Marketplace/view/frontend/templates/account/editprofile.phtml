@@ -336,9 +336,10 @@ $countryflag = $block->getViewFileUrl('Webkul_Marketplace::images/country/countr
                 $attachments = explode(',',$partner['attachment']);
                 if(is_array($attachments) && count($attachments)>0){
                     foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
-                        <a href="<?= $this->getUrl('pub/media')."documents/".$attachment ?>" target="_blank"> 
-                        <img src="<?= $this->getUrl('pub/media')."documents/icons/".strtolower($ftype).'.png' ?>" width="30px" height="30px" />
-                        <?= $attachment ?></a><br />
+                        <a href="<?= $escaper->escapeUrl($helper->getMediaUrl().'documents/'.$attachment); ?>" target="_blank"> 
+                            <img src="<?= $escaper->escapeUrl($helper->getMediaUrl().'documents/icons/'.strtolower($ftype).'.png'); ?>" width="30px" height="30px" />
+                            <?= $attachment ?>
+                        </a><br />
                     <?php } 
                 }            ?>
             </div>

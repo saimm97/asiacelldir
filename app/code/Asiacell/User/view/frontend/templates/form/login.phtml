@@ -62,18 +62,16 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                     <div class="control">
                         <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
-                               id="email" type="email" class="input-text"
+                               id="email" type="text" class="input-text"
                                title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
                     </div>
                 </div>
-                <span class="error" style="color: red;"></span>
+                <span class="error" style="color: red;"></span><span class="merror" style="color: red;"></span>
                 <div class="actions-toolbar otp-send" style="display:none;">
                  <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
                 </div>    
-               <!-- <span class="error" id="error" style="display:none;color:red;"><?php //echo __("Please enter valid account credentials."); ?></span> -->
-
                 <div class="field password required display" style="display:none;">
                     <label for="pass" class="label"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="control">
@@ -117,7 +115,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
     </script>
 </div>
 
-<script type="text/x-magento-init">
+ <script type="text/x-magento-init">
         {
             "*": {
                 "Asiacell_User/js/customerajax": {
@@ -126,3 +124,6 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
             }
         }
 </script>
+ 
+
+ 
