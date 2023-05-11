@@ -1,0 +1,75 @@
+.customer-account-login {
+    background: #f9f9f9;
+    .modal-inner-wrap {
+        max-width: 600px;
+        box-shadow: 0px 3px 6px #000029;
+        border-radius: 10px;
+        top: 20%;
+        .modal-header {
+            border: none;
+        }
+        .modal-body-content {
+            padding-top: 40px;
+            text-align: center;
+            label {
+                width: 280px;
+                font-family: @font_noto_kufi_arabic;
+                font-size: 1.8rem;
+                color: #333333;
+            }
+        }
+        .modal-footer {
+            display: block;
+            text-align: center !important;
+            border: none !important;
+            button {
+                color: @redbutton;
+                border: solid 1px @redbutton;
+                background: #fff;
+                border-radius: 3px;
+                width: 182px;
+                padding: 10px 0;
+                transition: .5s all ease;
+                &:hover {
+                    background: @redbutton;
+                    color: #fff;
+                }
+                &:last-child {
+                    background: @redbutton;
+                    color: #fff;
+                    &:hover {
+                        background: #fff;
+                        color: @redbutton;
+                    }
+                }
+            }
+        }
+    }
+    .login-container {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        box-shadow: 0 2px 6px #aaa;
+        border-radius: 4px;
+        margin-top: 70px;
+        padding: 50px;
+        margin-bottom: 40px;
+        .block-customer-login {
+            width: 100%;
+            .fieldset {
+                .label {
+                    display: block;
+                    float: none;
+                    width: 100%;
+                    text-align: left;
+                    padding-bottom: 10px;
+                    span {
+                        font-family: @font_noto_kufi_arabic;
+                        font-size: 1.2rem;
+                        color: #999999;
+                    }
+                }
+            }
+        }
+    }
+}
