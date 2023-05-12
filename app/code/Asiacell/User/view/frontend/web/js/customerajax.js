@@ -35,7 +35,7 @@ define([
              console.log("email");    
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
-                    $('.error').show().html("Login Credentails Not Valid").delay(3000).fadeOut(300); 
+                    //$('.error').show().html("Login Credentails Not Valid").delay(3000).fadeOut(300); 
                 } else {
                     checkCustomer(inputValue);
                 }
@@ -44,8 +44,22 @@ define([
                 var mob = /^(\+\d{1,2}\s?)?1?\-?\.?\s?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/gm.test(inputValue);
                 if(!mob) {
                     $(".otp-send").hide();
-                } else { $(".error").html(""); 
-                    
+                } else { 
+                       /*country flag select start*/   
+                      var input = document.querySelector("#email");
+                        intlTelInput(input, {
+                          initialCountry: "auto",
+                          preferredCountries: ["ir"],
+                          initialCountry:'',
+                          geoIpLookup: function (success, failure) {
+                            $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
+                              var countryCode = (resp && resp.country) ? resp.country : "us";
+                              success(countryCode);
+                            });
+                          },
+                        });
+                        /*ends*/ 
+                    $(".error").html(""); 
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
                 }
@@ -69,7 +83,7 @@ define([
                                 if (data.customer != true) { 
                                     console.log("mobile not exist");
                                     $(".otp-send").hide(); //console.log(data.message);
-                                    $('.merror').empty().show().html("The account sign-in was incorrect for your account.Please review the credentails").delay(3000).fadeOut(300);
+                                    $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
                                     //$("#error").show();
                                 }else{  
                                    console.log(" mobile exist");
