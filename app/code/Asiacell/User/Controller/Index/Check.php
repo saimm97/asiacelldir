@@ -88,7 +88,7 @@ class Check extends Action
                      $message= "";
                 }else{
                     $result=false;
-                    $message= "The account sign-in was incorrect for your account.Please review the credentails";
+                    $message= "";
                 }
         
         }
@@ -100,7 +100,7 @@ class Check extends Action
                $message= "";
              }else{
                $result=false;
-               $message= "The account sign-in was incorrect for your account.Please review the credentails";
+               $message= "Enter a valid register mobile number";
             } 
         }
         $resultJson->setData(['customer' => $result,'message' => $message ]);

@@ -60,6 +60,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                 <div class="field email required">
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Mobile Number or Email')) ?></span></label>
                     <div class="control">
+                        <input type="hidden" name="country_code" value="98" id="country_code">
                         <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
                                id="email" type="text" class="input-text"
@@ -126,4 +127,6 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
 </script>
  
 
- 
+
+
+  
