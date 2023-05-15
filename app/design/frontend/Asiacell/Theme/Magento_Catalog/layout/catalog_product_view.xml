@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="page.main.title" destination="product.info.main" before="-" />
+        <referenceBlock name="product.info.review" remove="true" />
+        <referenceBlock name="product.info.addto" remove="true" />
+        <referenceBlock name="reviews.tab" remove="true" />
+        <referenceBlock name="view.addto.compare" remove="true" />
+        <move element="product.info.overview" destination="page.main.title"/> 
+        <referenceBlock name="product.info.sku" remove="true" />
+        <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
+        <move element="catalog.product.related" destination="content" before="product.info.details"/>
+        <referenceBlock name="product.info.description">
+            <arguments>
+                <argument translate="true" name="title" xsi:type="string">Product Overview</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.attributes">
+            <arguments>
+                <argument translate="true" name="title" xsi:type="string">Specifications</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>
