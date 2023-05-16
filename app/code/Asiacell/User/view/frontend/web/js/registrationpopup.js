@@ -7,16 +7,17 @@
     var options = {
     type: 'popup',
     responsive: true,
+    modalClass: 'registration-type-modal',
     buttons: [{
     text: $.mage.__('Back'),
-    class: '',
+    class: 'action primary back-btn',
     click: function () {
     this.closeModal();
 }},
     {
         text: $.mage.__('Continue'),
         id: 'continueBtn',
-        class: '',
+        class: 'action primary continue-btn',
         click: function () {
         if($('input[type="radio"]:checked').val() == 'customer') {
         window.location.href =  $('#accountUrl').val() ;
