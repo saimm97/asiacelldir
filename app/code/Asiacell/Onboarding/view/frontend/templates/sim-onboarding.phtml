@@ -1,0 +1,946 @@
+<?php
+
+/**
+ * @var $block \Magento\Framework\View\Element\Template
+ * @var $viewModel \Ooredoo\Onboarding\ViewModel\SimOnboarding
+ */
+?>
+<?php
+$_helper = $this->helper(Magento\Catalog\Helper\Output::class);
+$requestData = $block->getData('request_data');
+$viewModel = $block->getData('viewModel');
+$currencySymbol = $viewModel->getCurrencySymbol();
+$selectedProduct = $viewModel->getLoadedProduct($requestData['id']);
+$currentPlanId = $requestData['id'];
+$selectedProductType = $selectedProduct->getTypeID();
+$selectedProductLineType = $selectedProduct->getAttributeText('line_type');
+$selectedProductLineSubType = $selectedProduct->getAttributeText('line_sub_type');
+$allowNewOnboarding = $selectedProduct->getAllowNewOnboarding();
+$allowMigration = $selectedProduct->getAllowMigration();
+$allowRenewal = $selectedProduct->getAllowRenewal();
+/* $planForRawSim = $selectedProduct->getPlanForRawSim(); */
+$allowPortin = $selectedProduct->getAllowPortin();
+if ($selectedProductType == 'configurable') {
+    $regularPrice = $selectedProduct->getPriceInfo()->getPrice('regular_price');
+    $selectedProductPrice = $currencySymbol . ' ' . $regularPrice->getMinRegularAmount();
+    $paynowAmount = $currencySymbol . ' 0';
+} else if ($selectedProductType == 'simple') {
+    $selectedProductPrice = $currencySymbol . ' ' . $selectedProduct->getFinalPrice();
+    $paynowAmount = $currencySymbol . ' ' . $selectedProduct->getFinalPrice();
+    if (strtolower($selectedProductLineType) == 'postpaid') {
+        $paynowAmount = str_replace($currencySymbol, $currencySymbol.' ', $viewModel->getFormattedPrice((float) $selectedProduct->getUpfrontPrice()));
+    }
+}
+$verifyButtonTitle = __('Verify');
+$continueBtnTitle = __('Continue');
+$upgradeToPostpaidBtnTitle = __('Continue');
+if (strtolower($selectedProductLineType) == 'prepaid') {
+    $upgradeToPostpaidBtnTitle = __('Upgrade to Prepaid');
+}
+$ooredooOnboardingHelper = $this->helper(\Ooredoo\Onboarding\Helper\Data::class);
+$physicalSimNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PHYSICAL_SIM_NOTES);
+$eSimNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_NOTES);
+$isDevicePurchaseAllowed = 0;
+$allowDevicePurchase = $selectedProduct->getAllowDevicePurchase();
+if ($allowDevicePurchase) {
+    $upsellProducts = $selectedProduct->getUpSellProducts();
+    if (!empty($upsellProducts)) {
+        $isDevicePurchaseAllowed = 1;
+    }
+}
+$ooredooPlansLandingPage = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::OOREDOO_PLANS_LANDING_PAGE);
+$homehelper = $this->helper(\Ana\AnaApi\Helper\Data::class);
+$newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE);
+$newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE);
+if (strtolower($selectedProductLineSubType) == 'data') {
+    $newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE_INTERNET);
+    $newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE_INTERNET);
+}
+$migrationStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::MIGRATION_STEP_TITLE);
+$migrationStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::MIGRATION_STEP_SUB_TITLE);
+$portinStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PORTIN_STEP_TITLE);
+$portinStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PORTIN_STEP_SUB_TITLE);
+$esimConfirmationMessage = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_CONFIRMATION_MESSAGE);
+$esimConfirmationText = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_CONFIRMATION_TEXT);
+$blinkInputLicenseKey = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::BLINKINPUT_LICENSE_KEY);
+$rawSimStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_STEP_TITLE);
+$rawSimStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_STEP_SUB_TITLE);
+$rawSimInfoBlockId = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_INFO_BLOCK);
+$payMonthlyNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PAY_MONTHLY_NOTES);
+$payAdvanceNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PAY_ADVANCE_NOTES);
+$switchToOokNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::SWITCH_TO_OOK_NOTES);
+$refererUrl = $viewModel->getRefererUrl();
+?>
+<style type="text/css">
+    .info-tooltip {
+        position: relative;
+        display: inline-block;
+    }
+    .info-tooltip .tooltiptext {
+        visibility: hidden;
+        width: 320px;
+        background-color: white;
+        color: #000;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px 0;
+        position: absolute;
+        z-index: 1;
+        bottom: 100%;
+        left: 50%;
+        margin-left: -60px;
+    }
+
+    .info-tooltip:hover .tooltiptext {
+        visibility: visible;
+    }
+
+    .radiobutton-container {
+        border: 1px solid #E0E0E0;
+        margin-bottom: 12px;
+        border-radius: 5px;
+    }
+
+    .radiobutton-container .radio-btn {
+        border: 0 none;
+        margin-bottom: 0;
+    }
+
+    .user-mobilenumber-container {
+        padding: 0 53px 26px 20px;
+    }
+
+    .otp-fields-box {
+        display: flex;
+        gap: 12px;
+    }
+
+    .otp-title {
+        color: #221E20;
+        font-weight: 600;
+        font-size: 2rem;
+        line-height: 4.7rem;
+    }
+
+    .otp-fields-box input.otp_input {
+        border: none;
+        border-bottom: 1px solid #221E20;
+        border-radius: 0;
+        text-align: center;
+        font-size: 3rem;
+        line-height: 4.1rem;
+        color: #221E20;
+    }
+
+    .resend_otp_wrap .otp-time {
+        color: #AAAAAA;
+        font-size: 1.8rem;
+        line-height: 2.4rem;
+    }
+
+    .user_number {
+        color: #221E20;
+        font-size: 1.4rem;
+        line-height: 1.9rem;
+        opacity: 0.71;
+    }
+
+    .otp-fields-box input:first-child {
+        margin-left: 0;
+    }
+
+    a.resend_otp.disabled {
+        color: #efefef;
+    }
+
+    .simonboarding-index-index .login-container {
+        max-width: 545px;
+        margin: 80px auto 0;
+    }
+
+    .change-existing-number,
+    .change-existing-number:hover {
+        color: #EA212D;
+        font-size: 1.4rem;
+        line-height: 1.9rem;
+    }
+
+    .resend-otp,
+    .resend-otp:hover {
+        color: #EA212D !important;
+        font-size: 1.8rem;
+        line-height: 2.4rem;
+    }
+
+    .number-confirm-error {
+        margin-bottom: 10px;
+    }
+
+    body .form-floating.active label.mobile-label {
+        left: 84px;
+        opacity: 1;
+        transform: scale(1) translateY(-1.2rem) translateX(0.15rem);
+        background: #ffffff;
+        line-height: 15px;
+        height: 22px;
+        padding: 3px 6px;
+        margin-left: 10px;
+    }
+
+    main.page-main.show-plan-summary-container:before {
+        content: "";
+        display: block;
+        position: fixed;
+        /* Sit on top of the page content */
+        width: 100%;
+        /* Full width (cover the whole page) */
+        height: 100%;
+        /* Full height (cover the whole page) */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        /* Black background with opacity */
+        z-index: 2;
+        /* Specify a stack order in case you're using a different order for other elements */
+    }
+
+    .device-products-items .owl-stage-outer {
+        overflow: hidden;
+        padding-bottom: 30px;
+        padding-top: 30px;
+    }
+
+    .device-products-items .owl-stage-outer .owl-item {
+        float: left;
+    }
+
+    #screen-initial,
+    #screen-scanning {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    #screen-scanning {
+        position: relative;
+    }
+
+    #camera-feedback {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    #camera-guides {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .plan-title .plan-title-wrap {display: flex;align-items: center;}
+    @media screen and (max-width: 767px) {
+        main.page-main .columns .column.main {
+            padding-bottom: 0;
+        }
+
+        main.page-main.show-plan-summary-container .row.onboarding-steps-container .plan-summary-sidebar.col-12.col-md-5 {
+            position: absolute;
+            bottom: 10px;
+            margin-top: 0 !important;
+        }
+
+        main.page-main.show-plan-summary-container .plan-summary-sidebar .plan-summary-container {
+            display: block !important;
+            overflow: scroll;
+            overflow-x: hidden;
+            height: 515PX;
+        }
+
+        .choose-planinfo-container .commitment-options-container .commitment-opts-wrapper {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .choose-planinfo-container .select-physical-sim-box {
+            padding: 0 1rem 3rem 1rem;
+        }
+
+        .choose-planinfo-container .select-physical-sim-box .step-title {
+            font-size: 1.8rem;
+        }
+
+        .number-list-section .number-type-selection .number-type-switch.switch.mb-5 {
+            margin-bottom: 20px;
+        }
+
+        .number-list-section .number-type-selection .number-type-switch .radio-btn {
+            margin-bottom: 10px;
+        }
+        .simonboarding-index-index .radiobutton.radio-btn .plan-title .plan-title-wrap span {
+            margin-top: 0;
+        }
+    }
+</style>
+<script type="text/javascript">
+    require([
+        "jquery"
+    ], function($) {
+
+        $(document).ready(function() {
+            /*The viewport is less than 768 pixels start*/
+            if (window.matchMedia("(max-width: 767px)").matches) {
+                /*console.log("less than 768 pixels");*/
+                $('.plan-summary-sidebar .step-title, .plan-summary-container-close-icon').click(function() {
+                    /*$('.plan-summary-sidebar .plan-summary-container').slideToggle("slow");*/
+                    $('.plan-summary-sidebar .plan-summary-container').toggle();
+                    $('main.page-main').toggleClass("show-plan-summary-container");
+                });
+            }
+            /*The viewport is less than 768 pixels end*/
+        });
+
+    });
+</script>
+<div class="loading-mask sim-onboarding-page-loader">
+    <div class="loader">
+        <img src="<?= /* @escapeNotVerified */ $block->getViewFileUrl('images/loader-2.gif') ?>"
+             alt="<?= /* @escapeNotVerified */__('Loading...') ?>">
+        <p>Please wait...</p>
+    </div>
+</div>
+
+<div class="progress-bar-box ana-steps-progressbar">
+    <div class="progress">
+        <div class="progress-bar step-1 bg-active" role="progressbar" style="width: 33.33%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100">
+            <div class="pb-box"><span class="pb-title"><?= $block->escapeHtml(__('Your Plan')) ?></span><span class="pb-icon"><span class="pbi"></span></span></div>
+        </div>
+        <div class="progress-bar step-2" role="progressbar" style="width: 33.33%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+            <div class="pb-box"><span class="pb-title"><?= $block->escapeHtml(__('Your Details')) ?></span><span class="pb-icon"><span class="pbi"></span></span></div>
+        </div>
+        <div class="progress-bar step-3" role="progressbar" style="width: 33.33%" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+            <div class="pb-box"><span class="pb-title"><?= $block->escapeHtml(__('Confirm')) ?></span><span class="pb-icon"><span class="pbi"></span></span></div>
+        </div>
+    </div>
+</div>
+<div class="row row-cols-1 row-cols-lg-2 onboarding-steps-container">
+    <div id="plan-step" class="ana-step planinfo-main col-12 col-md-7 desktop-space">
+        <div class="choose-planinfo-container">
+            <div class="step-1_1">
+                <div class="col step-m-title mb-5"><?= $block->escapeHtml(__('Please Choose From The Following')) ?></div>
+                <div class="steps-container">
+                    <?php if ($allowNewOnboarding) { ?>
+                        <div class="radiobutton-container">
+                            <label class="radiobutton choose-new-number number-list-box radio-btn">
+                                <div class="col plan-title">
+                                    <p label="choose-new-number" class="action"><?= $block->escapeHtml($newOnboardingStepTitle) ?></p>
+                                    <span><?= $block->escapeHtml($newOnboardingStepSubTitle) ?></span>
+                                </div>
+                                <input type="radio" name="step-selection" value="choose-new-number">
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    <?php } ?>
+                    <?php if ($allowMigration || $allowRenewal) { ?>
+                        <div class="radiobutton-container">
+                            <label class="radiobutton upgrade-to-postpaid number-list-box radio-btn">
+                                <?php if (strtolower($selectedProductLineType) == 'postpaid') { ?>
+                                    <div class="col plan-title">
+                                        <p label="upgrade-to-postpaid" class="action"><?= $block->escapeHtml($migrationStepTitle) ?></p>
+                                        <span><?= $block->escapeHtml($migrationStepSubTitle) ?></span>
+                                    </div>
+                                    <input type="radio" name="step-selection" value="upgrade-to-postpaid">
+                                <?php } else if (strtolower($selectedProductLineType) == 'prepaid') { ?>
+                                    <div class="col plan-title">
+                                        <p label="upgrade-to-prepaid" class="action"><?= $block->escapeHtml($migrationStepTitle) ?></p>
+                                        <span><?= $block->escapeHtml($migrationStepSubTitle) ?></span>
+                                    </div>
+                                    <input type="radio" name="step-selection" value="upgrade-to-prepaid">
+                                <?php } ?>
+                                <span class="checkmark"></span>
+                            </label>
+                            <div class="user-mobilenumber-container d-none">
+                                <div class="form-floating control field-set field required user_mobile_number_wrap">
+                                    <input type="text" name="user_mobile_number" value="" title="<?= $block->escapeHtml(__('Mobile Number')) ?>" placeholder="<?= $block->escapeHtml(__('Mobile Number')) ?>" class="form-control input-text intel_input" maxlength="8" />
+                                    <div class="error field-error user-mobile-number-error d-none"><?= $block->escapeHtml(__('Enter a valid mobile number to continue')) ?></div>
+                                    <label class="mobile-label"><?= $block->escapeHtml(__('Mobile Number')) ?></label>
+                                </div>
+                                <div class="outstanding-balance-wrapper d-none">
+                                    <div class="outstanding-balance-note">
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="actions mt-5">
+                                    <button type="button" title="<?= $block->escapeHtmlAttr($upgradeToPostpaidBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color send-otp-to-verify">
+                                        <span><?= $block->escapeHtml($upgradeToPostpaidBtnTitle) ?></span>
+                                    </button>
+                                    <button type="button" title="<?= $block->escapeHtmlAttr($continueBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color continue-migration-btn d-none">
+                                        <span><?= $block->escapeHtml($continueBtnTitle) ?></span>
+                                    </button>
+                                </div>
+                                <div class="error field-error mt-3 usertype-error d-none"></div>
+                            </div>
+                        </div>
+                    <?php } ?>
+                    <?php if ($allowPortin) { ?>
+                        <div class="radiobutton-container">
+                            <label class="radiobutton switch-to-ooredoo number-list-box radio-btn">
+                                <div class="col plan-title">
+                                    <div class="plan-title-wrap selected">
+                                        <p label="switch-to-ooredoo" class="action"><?= $block->escapeHtml($portinStepTitle) ?></p>
+                                        <div class="info-tooltip">
+                                            <span class="tooltiplabel icon-info-sign">i</span>
+                                            <span class="tooltiptext"><?= $block->escapeHtml($switchToOokNotes) ?></span>
+                                        </div>
+                                    </div>
+                                    <span><?= $block->escapeHtml($portinStepSubTitle) ?></span>
+                                </div>
+                                <input type="radio" name="step-selection" value="switch-to-ooredoo">
+                                <span class="checkmark"></span>
+                            </label>
+                            <div class="user-mobilenumber-container d-none">
+                                <div class="form-floating control field-set field required user_mobile_number_wrap">
+                                    <input type="text" name="user_mobile_number" value="" title="<?= $block->escapeHtml(__('Mobile Number')) ?>" placeholder="<?= $block->escapeHtml(__('Mobile Number')) ?>" class="form-control input-text intel_input" maxlength="8" />
+                                    <div class="error field-error user-mobile-number-error d-none"><?= $block->escapeHtml(__('Enter a valid mobile number to continue')) ?></div>
+                                    <label class="mobile-label"><?= $block->escapeHtml(__('Mobile Number')) ?></label>
+                                </div>
+                                <div class="outstanding-balance-wrapper d-none">
+                                    <div class="outstanding-balance-note">
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="actions mt-5">
+                                    <button type="button" title="<?= $block->escapeHtmlAttr($upgradeToPostpaidBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color send-otp-to-verify">
+                                        <span><?= $block->escapeHtml($upgradeToPostpaidBtnTitle) ?></span>
+                                    </button>
+                                    <button type="button" title="<?= $block->escapeHtmlAttr($continueBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color continue-portin-btn d-none">
+                                        <span><?= $block->escapeHtml($continueBtnTitle) ?></span>
+                                    </button>
+                                </div>
+                                <div class="error field-error mt-3 usertype-error d-none"></div>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="error error-message step-selection-error-message d-none"><?= $block->escapeHtml(__('Please choose one of the above option to continue.')) ?></div>
+                <div class="actions">
+                    <input type="hidden" class="user-type" value="">
+                    <input type="hidden" class="onboarding-type" value="postpaid-simonly">
+                    <input type="hidden" class="is-postpaid-user input-text" value="0">
+                    <input type="hidden" class="outstanding-bill-amt input-text" value="0">
+                    <input type="hidden" class="allow-renewal" value="<?= $allowRenewal ?>">
+                    <input type="hidden" class="plan-for-raw-sim" value="0">
+                    <input type="hidden" class="referer-url" value="<?= $block->escapeUrl($refererUrl) ?>">
+                    <button type="button" title="<?= $block->escapeHtmlAttr($continueBtnTitle) ?>" class="action rounded-button grey-bg-color white-text-color step-selection-confirm <?= $allowNewOnboarding ? '' : 'd-none' ?> mt-5">
+                        <span><?= $block->escapeHtml($continueBtnTitle) ?></span>
+                    </button>
+                </div>
+            </div>
+            <div class="step-1_2 d-none">
+                <div class="commitment-options-container">
+                    <?php if ($selectedProductType == 'configurable') { ?>
+                        <?php
+                        $productAttributeOptions = $selectedProduct->getTypeInstance()->getConfigurableAttributesAsArray($selectedProduct);
+                        $usedProducts = $selectedProduct->getTypeInstance()->getUsedProducts($selectedProduct);
+                        if (!empty($productAttributeOptions)) {
+                            foreach ($productAttributeOptions as $productAttributeOption) {
+                                $availableOptProducts = [];
+                                foreach ($usedProducts as $child) {
+                                    $availableOptProducts[$child->getId()] = $child->getData($productAttributeOption['attribute_code']);
+                                }
+                        ?>
+                                <div class="col coc-title mb-5"><?= $productAttributeOption['store_label']; ?></div>
+                                <div class="commitment-opts-wrapper">
+                                    <?php $m = 0;
+                                    foreach ($productAttributeOption['options'] as $configureOption) {
+                                        if (in_array($configureOption['value'], $availableOptProducts)) {
+                                            if ($m == 0) {
+                                                $currentPlanId = array_search($configureOption['value'], $availableOptProducts);
+                                            }
+                                    ?>
+                                            <label class="super-attribute-select choose-commitment radio-btn">
+                                                <input type="radio" name="commitment-selection" value="<?= $configureOption['value']; ?>">
+                                                <span class="checkmark"></span>
+                                                <div class="col select-label">
+                                                    <span class="action"><?= $configureOption['label']; ?></span>
+                                                </div>
+                                            </label>
+                                    <?php
+                                            $m++;
+                                        }
+                                    }
+                                    ?>
+                                </div>
+                                <input type="hidden" name="attribute_code" value="<?= $productAttributeOption['attribute_code']; ?>" />
+                        <?php
+                            }
+                        }
+                        ?>
+                    <?php } else if ($selectedProductType == 'simple') { ?>
+                        <?php if (strtolower($selectedProductLineType) == 'postpaid') { ?>
+                            <div class="col coc-title mb-5"><?= $selectedProduct->getResource()->getAttribute('commitment')->getStoreLabel(); ?></div>
+                            <div class="commitment-opts-wrapper">
+                                <label class="super-attribute-select choose-commitment radio-btn">
+                                    <input type="radio" name="commitment-selection" value="<?= $selectedProduct->getCommitment(); ?>">
+                                    <span class="checkmark"></span>
+                                    <div class="col select-label">
+                                        <span class="action"><?= $selectedProduct->getAttributeText('commitment'); ?></span>
+                                    </div>
+                                </label>
+                            </div>
+                            <input type="hidden" name="attribute_code" value="<?= 'commitment'; ?>" />
+                        <?php } else if (strtolower($selectedProductLineType) == 'prepaid') { ?>
+                            <div class="col coc-title mb-5"><?= $selectedProduct->getResource()->getAttribute('plan_validity')->getStoreLabel(); ?></div>
+                            <div class="commitment-opts-wrapper">
+                                <label class="super-attribute-select choose-commitment radio-btn">
+                                    <input type="radio" name="commitment-selection" value="<?= $selectedProduct->getPlanValidity(); ?>">
+                                    <span class="checkmark"></span>
+                                    <div class="col select-label">
+                                        <span class="action"><?= $selectedProduct->getAttributeText('plan_validity'); ?></span>
+                                    </div>
+                                </label>
+                            </div>
+                            <input type="hidden" name="attribute_code" value="<?= 'plan_validity'; ?>" />
+                        <?php } ?>
+                    <?php } ?>
+                    <input type="hidden" class="config-product-id" value="<?= $selectedProduct->getId() ?>" />
+                    <input type="hidden" class="selected-product-linetype" value="<?= $selectedProduct->getAttributeText('line_type'); ?>" />
+                    <input type="hidden" class="selected-child-product" value="0" />
+                    <input type="hidden" class="selected-child-product-name" value="" />
+                    <input type="hidden" class="selected-child-product-sku" value="" />
+                    <input type="hidden" class="product-upfront-price" value="0" />
+                    <input type="hidden" class="additional-sim-numbers" value="" />
+                </div>
+                <div class="select-physical-sim-box">
+                    <div class="col step-title"><?= $block->escapeHtml(__('This is your new selected number')) ?></div>
+                    <div class="preselected-number-container">
+                        <span class="user-selected-number"></span>
+                        <span class="number-expiry-time d-none">Number Expires in 11 : 20s</span>
+                    </div>
+                    <div class="change-number-option d-none">
+                        <span class="change-number"><?= $block->escapeHtml(__('Change number')) ?></span>
+                    </div>
+                </div>
+                <div class="change-number-container d-none">
+                    <div class="col coc-title mb-5"><?= $block->escapeHtml(__('Choose your favourite Number')) ?></div>
+                    <div class="number-list-section non-premium-list">
+                        <div class="number-type-selection">
+                            <div class="number-type-switch switch mb-5">
+                                <label class="radio-button choose-number-type radio-btn">
+                                    <input type="radio" name="number-type-selection" value="free">
+                                    <span class="checkmark"></span>
+                                    <div class="col select-label">
+                                        <span class="action"><?= $block->escapeHtmlAttr(__('Free Numbers')); ?></span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="number-search-container row mb-5">
+                        <div class="col-9 field search number-search">
+                            <div class="form-floating control">
+                                <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter a minimum 3 digits to search')); ?></div>
+                                <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter minimum of 3 digits')); ?></label>
+                            </div>
+                        </div>
+                        <div class="col-3 actions">
+                            <button type="button" title="<?= $block->escapeHtmlAttr(__('Search')); ?>" class="action search rounded-button red-text-color white-bg-color red-border-color" aria-label="<?= $block->escapeHtmlAttr(__('Search')); ?>">
+                                <span><?= $block->escapeHtml(__('Search')); ?></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="numbers-list-block d-none">
+                        <div class="numbers-list-container owl-carousel style-opts">
+                            <div class="item">
+                                <h1>Start</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sim-type-switcher">
+                    <div class="sim-type-switch switch">
+                        <label class="sim-type-selection physical-sim-opt selected" data-value="physical">
+                            <span><?= $block->escapeHtmlAttr(__('Physical SIM')); ?></span>
+                            <div class="info-tooltip">
+                                <span class="tooltiplabel icon-info-sign">i</span>
+                                <span class="tooltiptext"><?= $block->escapeHtmlAttr($physicalSimNotes) ?></span>
+                            </div>
+                        </label>
+                        <label class="checkbox-switch">
+                            <input id="toggle-sim-type" type="checkbox" class="toggle-sim-type" value="" data-unchecked-value="physical" data-checked-value="esim" />
+                            <span class="checkbox-slider checkbox-round"></span>
+                        </label>
+                        <label class="sim-type-selection e-sim-opt" data-value="esim">
+                            <span><?= $block->escapeHtmlAttr(__('eSIM')); ?></span>
+                            <div class="info-tooltip">
+                                <span class="tooltiplabel icon-info-sign">i</span>
+                                <span class="tooltiptext"><?= $block->escapeHtmlAttr($eSimNotes) ?></span>
+                            </div>
+                        </label>
+                    </div>
+                    <input type="hidden" class="selected-sim-type" value="physical" />
+                    <input type="checkbox" class="toggle-sim-type-dummy d-none" value="" />
+                </div>
+                <div class="text-align-center actions">
+                    <input type="hidden" class="user-profile-id input-text" value="0" />
+                    <div class="error field-error number-confirm-error d-none"></div>
+                    <button type="button" title="<?= $block->escapeHtmlAttr($continueBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color number-selection-confirm">
+                        <span><?= $block->escapeHtml($continueBtnTitle) ?></span>
+                    </button>
+                </div>
+            </div>
+            <div class="step-1_3 d-none">
+                <div class="sim-serial-container">
+                    <div class="col plan-title">
+                        <p class="action step-m-title"><?= $escaper->escapeHtml($rawSimStepTitle) ?></p>
+                        <span><?= $escaper->escapeHtml($rawSimStepSubTitle) ?></span>
+                    </div>
+                    <fieldset class="fieldset">
+                        <div class="sim-id-container">
+                            <div class="form-floating sim-id-wrapper">
+                                <input id="sim-id" type="text" title="<?= $escaper->escapeHtmlAttr(__('Click here to scan your SIM card')) ?>" class="form-control input-text" placeholder="<?= $escaper->escapeHtmlAttr(__('Click here to scan your SIM card')) ?>" disabled>
+                                <label class="label" for="sim-id"><span><?= $escaper->escapeHtml(__('Click here to scan your SIM card')) ?></span></label>
+                            </div>
+                            <div id="screen-start" class="screen-start-wrapper d-none">
+                                <a href="javascript:void(0);" id="start-scan"><?= $escaper->escapeHtml(__('Start scan')) ?></a>
+                            </div>
+                        </div>
+                        <div id="screen-scanning" class="d-none">
+                            <video id="camera-feed" playsinline></video>
+                            <!-- Recognition events will be drawn here. -->
+                            <canvas id="camera-feedback"></canvas>
+                            <p id="camera-guides"><?= $escaper->escapeHtml(__('Point the camera towards Barcode.')) ?></p>
+                        </div>
+                        <div id="screen-scanning-close" class="d-none">
+                            <a href="javascript:void(0);" id="close-scan"><?= $escaper->escapeHtml(__('Close scan')) ?></a>
+                        </div>
+                        <div class="text-align-center actions">
+                            <input type="hidden" name="sim-id" class="input-text sim-id" value="" />
+                            <div id="sim-id-error" class="error field-error sim-id-error d-none"></div>
+                            <button type="button" title="<?= $escaper->escapeHtmlAttr($continueBtnTitle) ?>" class="action rounded-button red-bg-color white-text-color sim-id-confirm">
+                                <span><?= $escaper->escapeHtml($continueBtnTitle) ?></span>
+                            </button>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="raw-sim-info verify-civilid-info col-12">
+                    <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId($rawSimInfoBlockId)->toHtml(); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="plan-summary-sidebar col-12 col-md-5">
+        <?php if (strtolower($selectedProductLineType) == 'postpaid') { ?>
+            <div class="col step-title mb-5"><?= $block->escapeHtml(__('Order Summary')) ?></div>
+        <?php } else if (strtolower($selectedProductLineType) == 'prepaid') { ?>
+            <div class="col step-title mb-5"><?= $block->escapeHtml(__('Order Summary')) ?></div>
+        <?php } ?>
+        <div class="plan-summary-container">
+            <div class="plan-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                <div class="plan-summary-container-close-icon close close-icon"></div>
+                <div class="plan-name-container col col-12 mb-5">
+                    <span class="plan-name"><?= $escaper->escapeHtml($selectedProduct->getName()); ?></span>
+                    <span class="edit-icon"><a href="<?= $escaper->escapeUrl($ooredooPlansLandingPage) ?>"><?= $block->escapeHtml(__('Edit')) ?></a></span>
+                </div>
+                <div class="plan-info-container col col-12">
+                    <div class="row row-cols-1 row-cols-lg-2">
+                        <?php 
+						
+						$addtion_attribute = false;
+						if ($_additional = $viewModel->getVisibleProductAttributes($selectedProduct)) : ?>
+                            <?php foreach ($_additional as $_data) : ?>
+                                <div class="col col-5 row-title <?= $block->escapeHtml($_data['code']) ?>">
+                                    <div class="plan-info-title"><?= $block->escapeHtml($_data['label']) ?></div>
+                                </div>
+                                <div class="col col-7 row-values text-align-right <?= $block->escapeHtml($_data['code']) ?>">
+                                    <span class="plan-info-data"><?= /* @noEscape */ $_helper->productAttribute($selectedProduct, $_data['value'], $_data['code']) ?></span>
+                                </div>
+                            <?php 
+									if($block->escapeHtml($_data['code']) == 'special_benefits'){
+										$addtion_attribute = true;
+									}
+								endforeach; 
+								
+							if($addtion_attribute == false){
+							?>
+								<div class="col col-5 row-title special_benefits" style="display: none;">
+                                    <div class="plan-info-title"><?= $block->escapeHtml(__('Special Benefits')) ?></div>
+                                </div>
+								<div class="col col-7 row-values text-align-right special_benefits" style="display: none;">
+                                    <span class="plan-info-data"></span>
+                                </div>
+							<?php }
+							endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-2 white-box">
+                <div class="plan-summary-wrapper row row-cols-1 row-cols-lg-2">
+                    <div class="confirmed-number-container col col-12 d-none">
+                        <div class="row row-cols-1 row-cols-lg-2 mb-4">
+                            <div class="col col-7">
+                                <span class="confirmed-number-details"></span>
+                                <span class="edit-icon"><a href="javascript:void(0);"><?= $block->escapeHtml(__('Edit')) ?></a></span>
+                            </div>
+                            <div class="col col-5 text-align-right">
+                                <span class="confirmed-number-data"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="plan-info-container col col-12">
+                        <div class="row row-cols-1 row-cols-lg-2">
+                            <div class="col col-7">
+                                <div class="plan-info-title"><?= $escaper->escapeHtml($selectedProduct->getName()); ?></div>
+                            </div>
+                            <div class="col col-5 text-align-right">
+                                <?php if (strtolower($selectedProductLineType) == 'postpaid') { ?>
+                                    <?php $validityLabel = __('Month'); ?>
+                                <?php } else if (strtolower($selectedProductLineType) == 'prepaid') {
+                                    $planValidity = ($selectedProduct->getValidity()) ? $selectedProduct->getValidity() : 0;
+                                    $validitydays = floor($planValidity / 365);
+                                    if ($validitydays == 1) {
+                                        $validityLabel = __('Year');
+                                    } else if ($validitydays < 1) {
+                                        $validitydays = floor($planValidity / 30);
+                                        if ($validitydays <= 1) {
+                                            $validityLabel = __('Month');
+                                        } else {
+                                            $validityLabel = __('%1 Months', $validitydays);
+                                        }
+                                    } ?>
+                                <?php } ?>
+                                <span class="plan-info-data plan-monthly-price"><?= $selectedProductPrice; ?> / <?= $block->escapeHtml($validityLabel) ?></span>
+                            </div>
+                        </div>
+                        <div class="row row-cols-1 row-cols-lg-2 d-none">
+                            <div class="col col-7">
+                                <div class="plan-info-title"><?= $block->escapeHtml(__('Activation Fee')) ?></div>
+                            </div>
+                            <div class="col col-5 text-align-right">
+                                <span class="plan-info-data">KD 0</span>
+                            </div>
+                        </div>
+                        <?php if (strtolower($selectedProductLineType) == 'prepaid') { ?>
+                            <div class="row row-cols-1 row-cols-lg-2">
+                                <div class="col col-7">
+                                    <div class="plan-info-title pit-2">
+                                        <span><?= $block->escapeHtml(__('Number Price')); ?></span>
+                                    </div>
+                                </div>
+                                <div class="col col-5 text-align-right">
+                                    <span class="plan-info-data selected-number-price">KD 0</span>
+                                </div>
+                            </div>
+                        <?php } ?>
+                        <?php if (strtolower($selectedProductLineType) == 'postpaid') { ?>
+                            <div class="dashed-border"></div>
+                            <div class="row row-cols-1 row-cols-lg-2">
+                                <div class="col col-7">
+                                    <div class="plan-info-title pit-2 selected">
+                                        <span><?= $block->escapeHtml(__('You Pay Monthly')); ?></span>
+                                        <div class="info-tooltip">
+                                            <span class="tooltiplabel icon-info-sign">i</span>
+                                            <span class="tooltiptext"><?= $block->escapeHtml($payMonthlyNotes) ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col col-5 text-align-right">
+                                    <span class="plan-info-data plan-due-monthly"><?= $escaper->escapeHtml($selectedProductPrice); ?></span>
+                                </div>
+                            </div>
+                            <div class="row row-cols-1 row-cols-lg-2">
+                                <div class="col col-7">
+                                    <div class="plan-info-title pit-2 selected">
+                                        <span><?= $block->escapeHtml(__('You Pay Advance')); ?></span>
+                                        <div class="info-tooltip">
+                                            <span class="tooltiplabel icon-info-sign">i</span>
+                                            <span class="tooltiptext"><?= $block->escapeHtml($payAdvanceNotes) ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col col-5 text-align-right">
+                                    <span class="plan-info-data plan-upfront-price">KD 0</span>
+                                </div>
+                            </div>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+            <div class="plan-total-wrapper row row-cols-1 row-cols-lg-2">
+                <div class="plan-info-container col col-12">
+                    <div class="dashed-border"></div>
+                    <div class="row row-cols-1 row-cols-lg-2">
+                        <div class="col col-7">
+                            <div class="plan-info-title pit-total"><?= $block->escapeHtml(__('Pay now')) ?></div>
+                        </div>
+                        <div class="col col-5 text-align-right">
+                            <span class="plan-info-data final-price"><?= $escaper->escapeHtml($paynowAmount); ?></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php if ($isDevicePurchaseAllowed) { ?>
+        <div class="device-purchase-note-wrapper mt-5">
+            <span><?= $escaper->escapeHtml(__('Explore special offers on easy installments with this plan?')) ?></span>
+        </div>
+        <div class="page-products col-12 device-products-container">
+            <div class="products wrapper tab-container device-products-wrapper">
+                <ol class="products list items product-items device-products-items owlCarousel">
+                    <?php foreach ($upsellProducts as $_product) : ?>
+                        <?php $_product = $viewModel->getLoadedProduct($_product->getId()); ?>
+                        <li class="item product product-item">
+                            <div class="product-item-info" id="product-item-info_<?= /* @noEscape */ $_product->getId() ?>" data-container="product-grid">
+                                <!-- code Online Exclusive -->
+                                <?php
+                                $customAttributeCode = $_product->getResource()->getAttribute('online_exclusive_tab');
+                                if ($customAttributeCode) {
+                                    $online_exclusive = $customAttributeCode->getFrontend()->getValue($_product);
+                                    if ($online_exclusive == 'Yes') { ?>
+                                        <div class="online_exclusive">
+                                            <?= $escaper->escapeHtml(__('Online Exclusive')) ?>
+                                        </div>
+                                    <?php } ?>
+                                <?php } ?>
+                                <?php // Product Image 
+                                ?>
+                                <div class="product photo product-item-photo" tabindex="-1">
+                                    <?= $viewModel->getProductImage($_product, 'category_page_grid')->toHtml() ?>
+                                </div>
+                                <div class="product details product-item-details">
+                                    <strong class="product name product-item-name">
+                                        <a class="product-item-link" data-href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>" href="<?= $escaper->escapeUrl($_product->getProductUrl() . '?plan_id=' . $currentPlanId) ?>">
+                                            <?=/* @noEscape */ $_helper->productAttribute($_product, $_product->getName(), 'name') ?>
+                                        </a>
+                                    </strong>
+                                    <div class="product-configurable-opts">
+                                        <?php
+                                        $rendererList = $this->getLayout()->getBlock('plan.with.device.details.renderers');
+                                        if ($rendererList) {
+                                            $renderer = $rendererList->getRenderer($_product->getTypeID(), 'default');
+                                            if ($renderer) {
+                                                $renderer->setProduct($_product);
+                                                echo $renderer->toHtml();
+                                            }
+                                        }
+                                        ?>
+                                    </div>
+                                    <?php
+                                    $pro_price = $_product->getFinalPrice();
+                                    $monthly_price = false;
+                                    $payinstallment_price = $_product->getPayinstallmentPrice();
+
+                                    if ($payinstallment_price != '') {
+                                        $pro_price = $payinstallment_price;
+                                        $monthly_price = true;
+                                    }
+                                    ?>
+                                    <div class="static_price_div">
+                                        <div class="price-box price-final_price" data-product-id="<?= $_product->getId(); ?>" data-price-box="product-id-<?= $_product->getId(); ?>">
+                                            <span class="price-container price-final_price tax weee">
+                                                <span id="product-price-<?= $_product->getId(); ?>" data-price-amount="<?= $homehelper->getPriceUpdated($pro_price); ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                    <span class="price"><?= $currencySymbol; ?><?= $homehelper->getPriceUpdated($pro_price); ?></span>
+                                                    <?php if ($monthly_price == true) { ?>
+                                                        <span class="months_label">/<?= __('Month'); ?></span>
+                                                    <?php } ?>
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="product-item-inner">
+                                        <div class="product actions product-item-actions">
+                                            <div class="actions-primary">
+                                                <?php if ($_product->isSaleable()) : ?>
+                                                    <button type="button" title="<?= $escaper->escapeHtmlAttr(__('Buy Now')) ?>" class="action tocart primary" onclick="window.location.href='<?= $escaper->escapeUrl($_product->getProductUrl() . '?plan_id=' . $currentPlanId) ?>'">
+                                                        <span><?= $escaper->escapeHtml(__('Buy Now')) ?></span>
+                                                    </button>
+                                                <?php else : ?>
+                                                    <?php if ($_product->isAvailable()) : ?>
+                                                        <div class="stock available">
+                                                            <span><?= $escaper->escapeHtml(__('In stock')) ?></span>
+                                                        </div>
+                                                    <?php else : ?>
+                                                        <div class="stock unavailable">
+                                                            <span><?= $escaper->escapeHtml(__('Out of stock')) ?></span>
+                                                        </div>
+                                                    <?php endif; ?>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            </div>
+        </div>
+    <?php } ?>
+</div>
+
+<div id="simtype-confirmation-modal-content" class="simtype-confirmation-content d-none">
+    <div class="simtype-confirmation-desc">
+        <?= $escaper->escapeHtml($esimConfirmationMessage) ?>
+    </div>
+    <div class="simtype-confirmation-text">
+        <?= $escaper->escapeHtml($esimConfirmationText) ?>
+    </div>
+</div>
+
+<div class="login-container d-none">
+    <div class="otp_wrap login-form-box" id="otp_wrap">
+        <div class="mb-set mbs-2">
+            <h4 class="lf-bold-title mb-0 lfb-title"><?= __("Verification PIN sent to :") ?></h4>
+            <p class="mb-5"><i class="fa fa-mobile" aria-hidden="true"></i>&nbsp;&nbsp;<span class="user_number"><?= $block->escapeHtml(__('OTP has been sent to')) ?> <span></span></span> <a class="change-existing-number" href="javascript:void(0);"><?= __('Change Number') ?></a></p>
+            <div class="row">
+                <div class="col-4">
+                    <div class="otp-title"><?= $block->escapeHtml(__('Enter the PIN')) ?></div>
+                </div>
+                <div class="col-8">
+                    <div class="opt_fields field-set otp-fields-box">
+                        <input type="text" class="otp_input user-otp-input" name="userotps[]" class="input-text" data-validate="{required:true}" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        <input type="text" class="otp_input user-otp-input" name="userotps[]" class="input-text" data-validate="{required:true}" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        <input type="text" class="otp_input user-otp-input" name="userotps[]" class="input-text" data-validate="{required:true}" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        <input type="text" class="otp_input user-otp-input" name="userotps[]" class="input-text" data-validate="{required:true}" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                    </div>
+                    <div class="mage-error d-none" id="user-otp-input-error"><?= $block->escapeHtml(__('Enter OTP')) ?></div>
+                    <div class="mage-error d-none" id="user-otp-validate-error"></div>
+                </div>
+            </div>
+            <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
+                <p class="help-tip row">
+                    <a class="resend-otp col-4" href="javascript:void(0);"><span><?= __('Resend OTP') ?></span></a>
+                    <span class="otp-time col-8 text-align-right" id="otp-timer"></span>
+                </p>
+            </div>
+            <div class="actions-toolbar">
+                <button id="check_otp" type="button" class="action login rounded-button red-bg-color col-12 white-text-color validate-otp"><?= $block->escapeHtml(__($continueBtnTitle)) ?></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-magento-init">
+    {
+    "*": {
+        "Ooredoo_Onboarding/js/simonboarding": {
+            "currencysymbol": "<?= $block->escapeJs($currencySymbol); ?>",
+            "currentProductId": "<?= $block->escapeJs($requestData['id']); ?>"
+        },
+        "Ooredoo_Onboarding/js/blinkinput-scanner": {
+            "licenseKey": "<?= $block->escapeJs($blinkInputLicenseKey); ?>"
+        }
+    }
+}
+</script>
+<?= $this->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Ooredoo_Onboarding::plan_view_additional_script.phtml")->toHtml(); ?>

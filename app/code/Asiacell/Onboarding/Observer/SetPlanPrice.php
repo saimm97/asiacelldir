@@ -1,0 +1,47 @@
+<?php
+
+namespace Ooredoo\Onboarding\Observer;
+
+use Magento\Framework\Event\Observer;
+use Magento\Framework\Event\ObserverInterface;
+use Psr\Log\LoggerInterface as PsrLoggerInterface;
+use Magento\Framework\App\RequestInterface;
+
+class SetPlanPrice implements ObserverInterface
+{
+    private $logger;
+
+    private $request;
+
+    public function __construct(
+        PsrLoggerInterface $logger,
+        RequestInterface $request
+    ) {
+        $this->logger = $logger;
+        $this->request = $request;
+    }
+
+    public function execute(
+        Observer $observer
+    ) {
+        try {
+            $requestPost = $this->request->getPost();
+            $planProductId = $requestPost['product_id'];
+            $upfrontPrice = isset($requestPost['upfront_price']) ? $requestPost['upfront_price'] : '';
+            if ($upfrontPrice != '') {
+                $items = $observer->getEvent()->getData('items');
+                foreach ($items as $item) {
+                    if ($item->getProductId() == $planProductId) {
+                        $item = $item->getParentItem() ? $item->getParentItem() : $item;
+                        $item->setCustomPrice($upfrontPrice);
+                        $item->setOriginalCustomPrice($upfrontPrice);
+                        $item->getProduct()->setIsSuperMode(true);
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            $this->logger->critical('SetPlanOptions error');
+            $this->logger->critical($e);
+        }
+    }
+}

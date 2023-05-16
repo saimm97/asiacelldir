@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="asiacell" translate="label" sortOrder="400">
+            <label>Asiacell</label>
+        </tab>
+        <section id="discovery_api" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>SIM API Configuration</label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_Onboarding::discovery_api_config</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>General Configuration</label>
+                <field id="url" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL</label>
+                </field>
+                <field id="msisdn" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>MSISDN</label>
+                </field>
+                <field id="x_apikey" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>x-apikey</label>
+                </field>
+                <field id="authorization" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Authorization</label>
+                </field>
+                <field id="channel_identifier" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel Identitifer</label>
+                </field>
+                <field id="customized_plan_product_id" translate="label" type="text" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product ID for Customized Plan</label>
+                </field>
+                <field id="outstanding_bill_product_id" translate="label" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product ID for Outstanding Bill</label>
+                </field>
+                <field id="api_url_activate_offer" translate="label" type="text" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL to Activate Offer</label>
+                </field>
+            </group>
+            <group id="availnumbers_settings" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>AvailableNumbers API Configuration</label>
+                <field id="availnumbers_url" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL</label>
+                </field>
+                <field id="action" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Action</label>
+                </field>
+                <!-- <field id="channel_id" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel ID</label>
+                </field>
+                <field id="pool_type" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Pool Type</label>
+                </field>
+                <field id="pool_type_premium" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Pool Type for Premium Numbers</label>
+                </field> -->
+            </group>
+            <group id="lock_unlock_numbers_settings" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Lock/Unlock Vanity Number</label>
+                <field id="locknumbers_url" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Lock/Unlock API URL</label>
+                </field>
+               <!--  <field id="channel_id" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel ID</label>
+                </field>
+                <field id="pool_type" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Pool Type</label>
+                </field>
+                <field id="pool_type_premium" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Pool Type for Premium Numbers</label>
+                </field> -->
+            </group>
+            <group id="reservenumber_settings" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Number Reservation API Configuration</label>
+                <field id="api_url" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL</label>
+                </field>
+                <field id="operation_name" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Operation Name</label>
+                </field>
+                <!-- <field id="channelid" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel Id</label>
+                </field> -->
+                <field id="origin_node_type" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Origin Node Type</label>
+                </field>
+            </group>
+            <group id="getbilldetails_settings" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>GetBillDetails API Configuration</label>
+                <field id="api_url" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL</label>
+                </field>
+                <field id="channel" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel</label>
+                </field>
+            </group>
+        </section>s
+        <section id="api_settings" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>API General Settings</label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_Onboarding::discovery_api_config</resource>
+            <group id="general_settings" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>General Settings</label>
+                   <field id="username" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>User Name</label>
+                </field>
+                <field id="password" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Password</label>
+                </field>
+                <field id="channel_web" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel for WEB</label>
+                </field>
+                <field id="channel_app" translate="label" type="text" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel for APP</label>
+                </field>
+                 <field id="api_url" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Customer Profile API URL</label>
+                </field> 
+                <field id="enabled" translate="label" type="select" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable Assign Group on user registration</label>        
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>                                          
+            </group>
+        </section>
+        <section id="sms_settings" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>SMS API Configuration</label>
+            <tab>asiacell</tab>
+            <resource>Ana_AnaApi::ana_api_config</resource> 
+            <group id="sms_settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>SMS API Configuration</label>
+                <field id="api_url" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API URL</label>                    
+                </field>
+                <field id="senderid" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Sender Id</label>                    
+                </field>
+                <field id="comment" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Comment</label>                    
+                </field>
+                <field id="username" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API Username</label>                    
+                </field>
+                <field id="password" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>API Password</label>
+                </field> 
+                <field id="originator" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Originator</label>
+                </field> 
+                <field id="channel" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Channel</label>
+                </field>                                                         
+            </group> 
+        </section>
+    </system>
+</config>

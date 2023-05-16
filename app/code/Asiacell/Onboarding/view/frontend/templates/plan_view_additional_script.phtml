@@ -1,0 +1,64 @@
+<?php 
+/**
+ * @var $block \Magento\Framework\View\Element\Template
+ * @var $viewModel \Ooredoo\Onboarding\ViewModel\SimOnboarding
+ */
+$params = $this->getRequest()->getParams();
+$plan_id = '';
+if (isset($params['id']) && $params['id'] != '') {
+    $plan_id = $params['id'];
+}
+if($plan_id != '') 
+{
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $_product = $objectManager->create('Magento\Catalog\Model\Product')->load($plan_id);
+    $product_name = $_product->getName();
+    $cats = $_product->getCategoryIds();
+    $pcat = current($cats); 
+    $category = $objectManager->create('Magento\Catalog\Model\Category')->load($pcat);
+    $productCategory = $category ? $category->getName() : '';
+    $homehelper = $this->helper(\Ana\AnaApi\Helper\Data::class);
+    $productPrice = $homehelper->getPriceUpdated($_product->getFinalPrice());
+    $pbrand = $_product->getResource()->getAttribute('brand')->getFrontend()->getValue($_product); 
+    $gtm_pbrand = $pbrand ? $pbrand : '';
+    $productPrice = $homehelper->getPriceUpdated($_product->getFinalPrice());
+?>
+<div class="hidden_product_details">
+    <input type="hidden" name="sku_gtm" class="sku_gtm" value="<?= /* @noEscape */ $_product->getSku(); ?>" />
+    <input type="hidden" name="name_gtm" class="name_gtm" value="<?= /* @noEscape */ $_product->getName(); ?>" />
+    <input type="hidden" name="pbrand_gtm" class="pbrand_gtm" value="<?= /* @noEscape */ $gtm_pbrand; ?>" />
+    <input type="hidden" name="pprice_gtm" class="pprice_gtm" value="<?= /* @noEscape */ $productPrice; ?>" />
+    <input type="hidden" name="pcategory_gtm" class="pcategory_gtm" value="<?= /* @noEscape */ $productCategory; ?>" />
+</div>
+    <script type="text/javascript">
+    if(typeof dataLayer !== 'undefined') {
+        var productSku = "<?= $block->escapeHtml($_product->getSku()); ?>",
+        productName = "<?= $block->escapeHtml($_product->getName()); ?>",
+        productBrand = "<?= $block->escapeHtml($_product->getResource()->getAttribute('brand')->getFrontend()->getValue($_product)); ?>",
+        categoryName = "<?= $productCategory; ?>",
+        productPrice = "<?= $productPrice; ?>";
+        dataLayer.push({ ecommerce: null });  // Clear the previous ecommerce object.
+        dataLayer.push({
+          event: "view_item",
+          ecommerce: {
+              currency: "KWD",
+              value: productPrice,
+            items: [
+            {
+              item_id: productSku,
+              item_name: productName,
+              currency: "KWD",
+              discount: 0,
+              index: 0,
+              item_brand: productBrand,
+              item_category: categoryName,
+              item_list_name: categoryName,
+              price: productPrice,
+              quantity: 1
+            }
+            ]
+          }
+        });
+    }
+    </script>
+<?php } ?>
