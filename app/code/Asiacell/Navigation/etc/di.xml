@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Mirasvit\LayeredNavigation\Model\Layer\Filter\Category" type="AsiaCell\Navigation\Model\Layer\Filter\Category" />
+    <preference for="Mirasvit\LayeredNavigation\Model\Layer\Filter\Attribute" type="AsiaCell\Navigation\Model\Layer\Filter\Attribute" />
+    <type name="Mirasvit\LayeredNavigation\Model\Layer\Filter\Decimal">
+        <plugin name="decimal_plugin" type="AsiaCell\Navigation\Model\Layer\Filter\DecimalPlugin" sortOrder="1" />
+    </type>
+
+    <type name="Mirasvit\LayeredNavigation\Service\FilterService">
+        <plugin name="filterservice_plugin" type="AsiaCell\Navigation\Service\FilterServicePlugin" sortOrder="1" />
+    </type>
+
+
+    <!--    <preference for="Mirasvit\LayeredNavigation\Model\Layer\Filter\Decimal" type="AsiaCell\Navigation\Model\Layer\Filter\Decimal" />-->
+    <preference for="Mirasvit\LayeredNavigation\Model\Layer\FilterList" type="AsiaCell\Navigation\Model\Layer\FilterList" />
+
+<!--    <type name="Mirasvit\LayeredNavigation\Model\Layer\Filter\Decimal">-->
+<!--        <arguments>-->
+<!--            <argument name="configTrait" xsi:type="object">AsiaCell\Navigation\Model\ConfigTraitWrapper</argument>-->
+<!--        </arguments>-->
+<!--    </type>-->
+
+</config>
