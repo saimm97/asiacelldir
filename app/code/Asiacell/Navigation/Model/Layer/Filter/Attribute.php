@@ -9,7 +9,7 @@
  * @copyright Copyright (C) 2018 Mirasvit (http://mirasvit.com/)
  */
 
-namespace AsiaCell\Navigation\Model\Layer\Filter;
+namespace Asiacell\Navigation\Model\Layer\Filter;
 
 use Magento\Catalog\Model\Layer;
 use Magento\Catalog\Model\Layer\Filter\AbstractFilter;

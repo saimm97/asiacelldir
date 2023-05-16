@@ -1,6 +1,6 @@
 <?php
 
-namespace AsiaCell\Navigation\Model\Layer\Filter;
+namespace Asiacell\Navigation\Model\Layer\Filter;
 
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\StateException;
