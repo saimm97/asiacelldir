@@ -21,8 +21,6 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Store\Model\StoreManagerInterface;
-use Ana\Onboarding\Service\DiscoveryApi;
-use Ana\Nationality\Model\NationalityFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Payment\Api\PaymentMethodListInterface;
 use Asiacell\Onboarding\Helper\Data;
@@ -59,10 +57,6 @@ class SimOnboarding implements ArgumentInterface
 
     private $priceCurrency;
 
-    private $discoveryApi;
-
-    private $nationalityFactory;
-
     private $scopeConfig;
 
     private $paymentMethodList;
@@ -85,9 +79,7 @@ class SimOnboarding implements ArgumentInterface
         CustomerRepositoryInterface $customerRepository,
         Session $customerSession,
         PriceCurrencyInterface $priceCurrency,
-        StoreManagerInterface $storeManager,
-        DiscoveryApi $discoveryApi,
-        NationalityFactory $nationalityFactory,
+        StoreManagerInterface $storeManager, 
         ScopeConfigInterface $scopeConfig,
         PaymentMethodListInterface $paymentMethodList,
         Data $helperData
@@ -108,8 +100,6 @@ class SimOnboarding implements ArgumentInterface
         $this->customerSession = $customerSession;
         $this->priceCurrency = $priceCurrency;
         $this->storeManager = $storeManager;
-        $this->discoveryApi = $discoveryApi;
-        $this->nationalityFactory = $nationalityFactory;
         $this->scopeConfig = $scopeConfig;
         $this->paymentMethodList = $paymentMethodList;
         $this->helperData = $helperData;
@@ -127,11 +117,6 @@ class SimOnboarding implements ArgumentInterface
         }
 
         return $product;
-    }
-
-    public function getAnaOffers()
-    {
-        return $this->discoveryApi->getAnaPlans();
     }
 
     public function getOoredooPlanProducts($all = false, $storeId = '')
@@ -206,138 +191,11 @@ class SimOnboarding implements ArgumentInterface
         return $data;
     }
 
-    public function getAnaProducts($all = false)
-    {
-        $anaProducts = [];
-        $attributeSetId = 0;
-        $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('attribute_set_name', 'Pre-Defined ANA Plans', 'eq')
-                ->create();
-        $attributeSetList = $this->attributeSetRepository->getList($searchCriteria)->getItems();
-        if ($attributeSetList) {
-            foreach ($attributeSetList as $attributeSet) {
-                $attributeSetId = $attributeSet->getAttributeSetId();
-            }
-        }
-
-        if ($attributeSetId > 0) {
-            $statusFilter = $this->filterBuilder
-                ->setField("status")
-                ->setValue(1)
-                ->setConditionType("eq")
-                ->create();
-            $statusFilterGroup = $this->filterGroupBuilder
-                ->addFilter($statusFilter)
-                ->create();
-
-            $attributeSetIdFilter = $this->filterBuilder
-                ->setField("attribute_set_id")
-                ->setValue($attributeSetId)
-                ->setConditionType("eq")
-                ->create();
-            $attributeSetIdFilterGroup = $this->filterGroupBuilder
-                ->addFilter($attributeSetIdFilter)
-                ->create();
-
-            $offerIdFilter = $this->filterBuilder
-                ->setField("offer_id")
-                ->setConditionType("notnull")
-                ->create();
-            $offerIdFilterGroup = $this->filterGroupBuilder
-                ->addFilter($offerIdFilter)
-                ->create();
-
-            if ($all) {
-                $searchCriteria = $this->searchCriteriaBuilder
-                    ->setFilterGroups([$attributeSetIdFilterGroup, $offerIdFilterGroup])
-                    ->create();
-            } else {
-                $searchCriteria = $this->searchCriteriaBuilder
-                    ->setFilterGroups([$statusFilterGroup, $attributeSetIdFilterGroup, $offerIdFilterGroup])
-                    ->create();
-            }
-
-            $products = $this->productRepository->getList($searchCriteria)->getItems();
-            if ($products) {
-                foreach ($products as $product) {
-                    $offerId = $product->getOfferId();
-                    $anaProducts[$offerId] = $product;
-                }
-            }
-        }
-
-        return $anaProducts;
-    }
-
-    public function getCustomizedAnaProducts($all = false)
-    {
-        $customizedAnaProducts = [];
-        $attributeSetId = 0;
-        $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('attribute_set_name', 'Customized ANA Plans', 'eq')
-                ->create();
-        $attributeSetList = $this->attributeSetRepository->getList($searchCriteria)->getItems();
-        if ($attributeSetList) {
-            foreach ($attributeSetList as $attributeSet) {
-                $attributeSetId = $attributeSet->getAttributeSetId();
-            }
-        }
-
-        if ($attributeSetId > 0) {
-            $statusFilter = $this->filterBuilder
-                ->setField("status")
-                ->setValue(1)
-                ->setConditionType("eq")
-                ->create();
-            $statusFilterGroup = $this->filterGroupBuilder
-                ->addFilter($statusFilter)
-                ->create();
-
-            $attributeSetIdFilter = $this->filterBuilder
-                ->setField("attribute_set_id")
-                ->setValue($attributeSetId)
-                ->setConditionType("eq")
-                ->create();
-            $attributeSetIdFilterGroup = $this->filterGroupBuilder
-                ->addFilter($attributeSetIdFilter)
-                ->create();
-
-            $offerIdFilter = $this->filterBuilder
-                ->setField("offer_id")
-                ->setConditionType("notnull")
-                ->create();
-            $offerIdFilterGroup = $this->filterGroupBuilder
-                ->addFilter($offerIdFilter)
-                ->create();
-
-            if ($all) {
-                $searchCriteria = $this->searchCriteriaBuilder
-                    ->setFilterGroups([$attributeSetIdFilterGroup, $offerIdFilterGroup])
-                    ->create();
-            } else {
-                $searchCriteria = $this->searchCriteriaBuilder
-                    ->setFilterGroups([$statusFilterGroup, $attributeSetIdFilterGroup, $offerIdFilterGroup])
-                    ->create();
-            }
-
-            $products = $this->productRepository->getList($searchCriteria)->getItems();
-            if ($products) {
-                foreach ($products as $product) {
-                    $offerId = $product->getOfferId();
-                    $customizedAnaProducts[$offerId] = $product;
-                }
-            }
-        }
-
-        return $customizedAnaProducts;
-    }
-
     public function getAddonProducts($all = false)
     {
         $addOnProducts = [];
         $attributeSetId = 0;
         $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('attribute_set_name', 'Addon Customized ANA Plans', 'eq')
                 ->create();
         $attributeSetList = $this->attributeSetRepository->getList($searchCriteria)->getItems();
         if ($attributeSetList) {
@@ -449,12 +307,6 @@ class SimOnboarding implements ArgumentInterface
         $storeId = $this->storeManager->getStore()->getId();
         if ($storeId == 2) {
             $lang_code = 'ar';
-        }
-        /* $nationalityCollection = $this->nationalityFactory
-            ->create()
-            ->getCollection()
-            ->addFieldToFilter('lang_code', ['eq' => $lang_code])
-            ->getData(); */
 
         $connection = $this->resourceConnection->getConnection(); 
         $query = "SELECT * FROM nationality where lang_code = '$lang_code'";
@@ -510,7 +362,7 @@ class SimOnboarding implements ArgumentInterface
         $activePaymentMethodList = $this->paymentMethodList->getActiveList($storeId);
         $i = 0;
         foreach ($activePaymentMethodList as $payment) {
-            if ($payment->getCode() == "ccavenue" || $payment->getCode() == "ana_tap" || $payment->getCode() == "ana_tap_vault") {
+            if ($payment->getCode() == "ccavenue") {
                 $paymentMethodlists[$i]['payment_code'] = $payment->getCode();
                 $paymentMethodlists[$i]['title'] = $payment->getTitle();
             }
