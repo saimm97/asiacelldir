@@ -7,9 +7,11 @@
 -->
 <page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
+<!--
         <referenceContainer name="page.main.title">
             <block class="Magento\Catalog\Block\Product\View" name="product.before.title" template="Magento_Catalog::product/view/brand.phtml" before="-"/>
         </referenceContainer>
+-->
         <move element="page.main.title" destination="product.info.main" before="-" />
         <referenceBlock name="product.info.review" remove="true" />
         <referenceBlock name="product.info.addto" remove="true" />

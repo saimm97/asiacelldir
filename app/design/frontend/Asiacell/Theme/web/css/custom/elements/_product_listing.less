@@ -5,9 +5,19 @@
     .page-products .products-grid .product-item:nth-child(3n + 1) {
         margin-left: 0 !important;
     }
+    
+    .page-products .products-grid .product-item:nth-child(4n) {
+        margin-right: 2% !important;
+    }
 }
 .catalog-category-view {
     background: #F9F9F9;
+    .page-title-wrapper {
+        display: none;
+    }
+    .breadcrumbs {
+        display: none;
+    }
 }
 .products.wrapper.grid.products-grid {
     .item.product-item {
@@ -48,4 +58,8 @@
             }
         }
     }
+}
+body #m-navigation-product-list-wrapper span.price-container.price-final_price.tax.weee {
+    float: none !important;
+    display: inline-block;
 }
