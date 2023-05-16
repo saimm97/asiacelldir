@@ -1,6 +1,6 @@
 <?php
 
-namespace AsiaCell\Navigation\Service;
+namespace Asiacell\Navigation\Service;
 
 use Magento\Catalog\Model\Layer;
 use Magento\Catalog\Model\Layer\Resolver as LayerResolver;

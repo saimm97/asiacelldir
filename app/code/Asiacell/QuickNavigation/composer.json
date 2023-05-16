@@ -1,0 +1,28 @@
+{
+    "name": "mirasvit/module-navigation",
+    "description": "Layered Navigation",
+    "require": {
+        "magento/framework": "102.0.*|103.0.*",
+        "mirasvit/module-core": "^1.2|dev-master",
+        "mirasvit/module-seo-filter": ">=1.0.24|dev-master",
+        "mirasvit/module-ajax-scroll": "^1.0|dev-master",
+        "mirasvit/module-sorting": "^1.0|dev-master",
+        "mirasvit/module-brand": "1.0.117",
+        "mirasvit/module-all-products": "1.0.117",
+        "mirasvit/module-seo-navigation": "1.0.117",
+        "mirasvit/module-quick-navigation": "1.0.117"
+    },
+    "type": "magento2-module",
+    "version": "1.0.117",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Mirasvit\\LayeredNavigation\\": ""
+        }
+    }
+}
