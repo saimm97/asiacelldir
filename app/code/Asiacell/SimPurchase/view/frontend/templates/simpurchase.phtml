@@ -70,6 +70,11 @@ var_dump($subcats); */
                                 <div class="create_own_number_container">
                                     <input type="hidden" class="number-selected" name="number-selected" value=0 />
                                     <input type="hidden" class="user-selected-number" name="user-selected-number" value='' />
+                                    <input type="hidden" class="user-sim-type" name="user-sim-type" value='prepaid' />
+                                    <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
+                                    <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
+                                    <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
+
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
@@ -138,21 +143,23 @@ var_dump($subcats); */
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Phone number')) ?></div>
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">69649392</span>
+                                                        <span class="order-info-data order-selected-number">69649392</span>
                                                     </div>
-                                                    <div class="col col-5 row-title">
+                                                    <div class="col col-5 row-title product-main-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Price')) ?></div>
                                                     </div>
-                                                    <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">20,000</span>
+                                                    <div class="col col-7 row-values text-align-right product-main-price">
+                                                        <span class="order-info-data"><?= $sCategory['productData']['price']; ?></span>
+                                                        <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
                                                     </div>
-                                                    <div class="col col-5 row-title">
+                                                    <div class="col col-5 row-title product-reservation-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
                                                     </div>
-                                                    <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">430</span>
+                                                    <div class="col col-7 row-values text-align-right product-reservation-price">
+                                                        <span class="order-info-data">500</span>
+                                                        <input type="hidden" value="500" class="order-number-reservation" />
                                                     </div>
-                                                    <div class="col col-5 row-title">
+                                                    <?php /* <div class="col col-5 row-title">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Offer')) ?></div>
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right">
@@ -169,7 +176,7 @@ var_dump($subcats); */
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right">
                                                         <span class="order-info-data">12</span>
-                                                    </div>
+                                                    </div> */ ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -183,7 +190,7 @@ var_dump($subcats); */
                                                     <div class="order-info-title pit-total">Total</div>
                                                 </div>
                                                 <div class="col col-5 text-align-right">
-                                                    <span class="order-info-data final-price">KD  0.500</span>
+                                                    <span class="order-info-data final-price">KD <span>0.500</span></span>
                                                 </div>
                                             </div>
                                         </div>
@@ -233,6 +240,21 @@ var_dump($subcats); */
                 var curId = $(this).attr('id');
                 $('.spcat_content').removeClass('tab-active');
                 $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
+                var simtype ='';
+                var str = $(this).text().toLowerCase();
+                if(str.indexOf("prepaid") !== -1){
+                    simtype = 'prepaid';
+                }
+                if(str.indexOf("postpaid") !== -1){
+                    simtype = 'postpaid';
+                }
+                if(str.indexOf("swap") !== -1){
+                    simtype = 'swap';
+                }
+                if(str.indexOf("yooz") !== -1){
+                    simtype = 'yooz';
+                }
+                $(".user-sim-type").val(simtype);
             });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content').find('.cat_pro_details').hide();
@@ -240,9 +262,16 @@ var_dump($subcats); */
                 $(this).closest('.spcat_content').find('.number_order_details').show();
             });
             $(document).on('click','.sp_proceed',function(){
-                $(this).closest('.spcat_content').find('.purchase_options').show();
-                $(this).closest('.spcat_content').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
-                $(this).closest('.spcat_content').find('.contact_number_div').show();
+                var selectedOpt = $(".purchase_options input[name='purchase_option_val']:checked").val();
+                var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
+                var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
+                var selNumberPrice = $('.user-prepaid-option-price').val();
+                var simtype = $('.user-sim-type').val();
+                
+                //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice)
+                if(selectedOpt){
+                    addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype);
+                }
             });
             $(document).on('click','.action.search',function(){
                 var search_val = $(this).closest('.number-search-container').find('#number-search').val();
@@ -276,6 +305,11 @@ var_dump($subcats); */
                 $(this).find('.toggle-number-select').prop("checked",1);
                 var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 $(this).closest('.create_own_number_container').find('.user-selected-number').val(selNumber);
+                $(this).closest('.spcat_content').find('.purchase_options').show();
+                $(this).closest('.spcat_content').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
+                $(this).closest('.spcat_content').find('.contact_number_div').show();
+                $('.order-selected-number').html(selNumber);
+                
             });
             $(document).on('click','.poption',function(){
                 $(this).closest('.create_own_number_container').find('.poption').removeClass('selected_purchase_option');
@@ -283,6 +317,23 @@ var_dump($subcats); */
                 $(this).closest('.radio_options').find('.purchase_option_val').removeAttr("checked");
                 $(this).addClass('selected_purchase_option');
                 $(this).find('.purchase_option_val').prop("checked",1);
+                var selectedOpt = $(".purchase_options input[name='purchase_option_val']:checked").val();
+                $(this).closest('.create_own_number_container').find('.user-prepaid-option').val(selectedOpt.toLowerCase());
+                
+                if(selectedOpt){
+                    var selectedprice = '';
+                    if(selectedOpt.toLowerCase()=='buy'){
+                        $('.product-main-price').show();
+                        $('.product-reservation-price').hide();
+                        selectedprice = $('.product-main-price .order-number-price').val();
+                    }else{
+                        $('.product-main-price').hide();
+                        $('.product-reservation-price').show();
+                        selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                        
+                    }
+                    $(this).closest('.create_own_number_container').find('.user-prepaid-option-price').val(selectedprice);
+                }
             });
         });
         var numbersResponse = null;
@@ -403,5 +454,142 @@ var_dump($subcats); */
                 ele.closest('.create_own_number_container').find('.number-item-container.selected-number .toggle-number-select').trigger('click');
             }
         }
+
+        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype) {
+            $('.number-selection-confirm').attr('disabled', true);
+            var postData = [];
+            var formKey = $.mage.cookies.get('form_key');
+            postData.push({
+                name: 'form_key',
+                value: formKey
+            });
+            postData.push({
+                name: 'product_id',
+                value: pid
+            });
+            postData.push({
+                name: 'config_product_id',
+                value: pid
+            });
+            postData.push({
+                name: 'number',
+                value: selNumber
+            });
+            postData.push({
+                name: 'number_type',
+                value: 'free'
+            });
+            postData.push({
+                name: 'number_price',
+                value: selNumberPrice
+            });
+            postData.push({
+                name: 'upfront_price',
+                value: selNumberPrice
+            });
+            postData.push({
+                name: 'sim_type',
+                value: simtype
+            });
+            if ($('.is-postpaid-user').val() == 1) {
+                postData.push({
+                    name: 'outstanding_bill_amount',
+                    value: $('.outstanding-bill-amt').val()
+                });
+            }
+            console.log('postData',postData);
+            $.ajax({
+                url: urlBuilder.build('buy-asiacell/index/addplantocart'),
+                type: 'POST',
+                data: postData,
+                dataType: 'json',
+                showLoader: true,
+                success: function (data) {
+                    if (data.success && typeof data.result == 'object') {
+                        var result = data.result;
+                        if (result.quote_id && result.quote_id > 0) {
+                            var value_input = $("input[name='logged_in_customer']").val();
+                            if (value_input == 0) {
+                                $(".onboarding-steps-container").hide();
+                                $(".login_container").show();
+                                $("body").addClass('login-screen');
+                                navigateTo('.progress-bar-box');
+                            }else if ($("body").hasClass('mobile-app')) {
+								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
+							} else {
+                                window.location.href = urlBuilder.build('checkout/cart');
+                            }
+                            /* $('.ana-step').addClass('d-none');
+                            $('.personalinfo-main, .confirmed-number-container').removeClass('d-none'); */
+                        } else {
+                            if (data.message == '' || typeof data.message == 'undefined') {
+                                data.message = $t('Something went wrong. Please refresh the page and try again.');
+                            }
+                            $('.number-confirm-error').html(data.message).removeClass('d-none');
+                        }
+                    }
+                    $('.number-selection-confirm').removeAttr('disabled');
+                    /********GTM script***********/
+                    if (typeof dataLayer !== 'undefined') {
+                        var productSku = $('.selected-child-product-sku').val(),
+                            productName = $('.selected-child-product-name').val(),
+                            productBrand = '',
+                            categoryName = '',
+                            productPrice = $('.product-upfront-price').val();
+                        console.log("productSku:"+productSku);
+                        console.log("productName:"+productName);
+                        console.log("productPrice:"+productPrice);
+                        dataLayer.push({ ecommerce: null });  // Clear the previous ecommerce object.
+                        dataLayer.push({
+                          event: "view_item",
+                          ecommerce: {
+                              currency: "KWD",
+                              value: productPrice,
+                            items: [
+                            {
+                              item_id: productSku,
+                              item_name: productName,
+                              currency: "KWD",
+                              discount: 0,
+                              index: 0,
+                              item_brand: productBrand,
+                              item_category: categoryName,
+                              item_list_name: categoryName,
+                              price: productPrice,
+                              quantity: 1
+                            }
+                            ]
+                          }
+                        });
+                        dataLayer.push({
+                            ecommerce: null
+                        }); // Clear the previous ecommerce object.
+                        dataLayer.push({
+                            event: "add_to_cart",
+                            ecommerce: {
+                                currency: "KWD",
+                                value: productPrice,
+                                items: [{
+                                    item_id: productSku,
+                                    item_name: productName,
+                                    currency: "KWD",
+                                    discount: 0,
+                                    index: 0,
+                                    item_brand: productBrand,
+                                    item_category: categoryName,
+                                    item_list_name: categoryName,
+                                    price: productPrice,
+                                    quantity: 1
+                                }]
+                            }
+                        });
+                    }
+                    /********GTM script***********/
+                },
+                error: function (data) {
+                }
+            });
+        }
+
     });
 </script>

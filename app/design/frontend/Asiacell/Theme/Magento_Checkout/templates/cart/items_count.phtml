@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+
+/**  @var $block \Magento\Checkout\Block\Cart\Totals */
+?>
+<?php if ($block->getQuote()->getItemsCount() > 0) : ?>
+    <div class="cart_items">
+        <p><?= $block->getQuote()->getItemsCount(); ?> <span><?= $block->escapeHtml(__('Item(s)')) ?></span></p>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd" layout="1column">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="sim_onboarding" template="Ooredoo_Onboarding::sim-onboarding.phtml" cacheable="false">
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Ooredoo\Onboarding\ViewModel\SimOnboarding</argument>
+                </arguments>
+            </block>
+            <block class="Ooredoo\Onboarding\Block\Login" name="sim_onboarding_login" template="Ooredoo_Onboarding::login.phtml" cacheable="false" />
+        </referenceContainer>
+        <referenceBlock name="page.main.title" remove="true" />
+        <block class="Magento\Framework\View\Element\RendererList" name="plan.with.device.details.renderers">
+            <block class="Magento\Framework\View\Element\Template" name="plan.with.device.details.renderers.default" as="default"/>
+            <block class="Magento\Swatches\Block\Product\Renderer\Listing\Configurable"
+                   name="plan.with.device.details.renderers.configurable" as="configurable"
+                   template="Magento_Swatches::product/listing/renderer.phtml"
+                   ifconfig="catalog/frontend/show_swatches_in_product_list">
+                <arguments>
+                    <argument name="configurable_view_model" xsi:type="object">Magento\Swatches\ViewModel\Product\Renderer\Configurable</argument>
+                </arguments>
+            </block>
+        </block>
+    </body>
+</page>

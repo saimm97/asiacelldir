@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="admin">
+        <route id="create_saf" frontName="create_saf">
+            <module name="Asiacell_Onboarding" before="Magento_Backend" />
+        </route>
+        <route id="asiacell" frontName="asiacell">
+            <module name="Asiacell_Onboarding" before="Magento_Backend" />
+        </route>
+    </router>
+</config>
