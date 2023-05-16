@@ -301,48 +301,6 @@ class SimOnboarding implements ArgumentInterface
         return $options;
     }
 
-    public function getNationalityOptions()
-    {
-        $lang_code = 'en';
-        $storeId = $this->storeManager->getStore()->getId();
-        if ($storeId == 2) {
-            $lang_code = 'ar';
-
-        $connection = $this->resourceConnection->getConnection(); 
-        $query = "SELECT * FROM nationality where lang_code = '$lang_code'";
-        $nationalityCollection = $connection->fetchAll($query);
-
-        $countryCollection = [];
-        $countryCollection[] = [
-            'value' => '',
-            'label' => ''
-        ];
-        foreach ($nationalityCollection as $nationalityInfo) {
-            $option = [
-                'value' => $nationalityInfo['value_cod'],
-                'label' => $nationalityInfo['displaytext']
-            ];
-            $countryCollection[] = $option;
-        }
-
-        return $countryCollection;
-    }
-
-    public function getCustomerNationalityOptionsName($nationality)
-    {
-
-        $connection = $this->resourceConnection->getConnection(); 
-        $query = "SELECT * FROM nationality where value_cod = '$nationality'";
-        $nationalityCollection = $connection->fetchAll($query);
-        $countryname=array_shift($nationalityCollection);
-        if (!$countryname) {
-            return "Not Set Nationality";
-        } else {
-            return $countryname['value_fulfilment'];
-        }
-        
-    }
-
     public function getMediaUrl()
     {
         return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
