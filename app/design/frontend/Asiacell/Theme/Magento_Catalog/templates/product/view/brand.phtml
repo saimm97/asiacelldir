@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * Product view template
+ *
+ * @var $block \Magento\Catalog\Block\Product\View
+ */
+
+$_product = $block->getProduct();
+$brand = $_product->getData('brands');
+?>
+<div class="brand-name"> 
+   <?php 
+            $optionText = ''; $attr = $_product->getResource()->getAttribute('brands');
+            if ($attr->usesSource()) {
+               $optionText = $attr->getSource()->getOptionText($_product->getBrands());
+            }
+   ?>
+   <?php if($optionText){ ?>
+        <span class="brand"><?php echo __("Brand : "); ?></span><?php echo "" . $optionText . "<br>"; ?>
+   <?php } ?></div>
