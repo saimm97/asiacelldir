@@ -139,7 +139,7 @@ body.catalog-product-view main.page-main {
                 text-transform: capitalize;
                 vertical-align: top;
             }
-            .product-options-bottom {
+            .product-options-bottom, .product-add-form {
                 display: flex;
                 padding-top: 20px;
                 justify-content: space-between;
@@ -380,8 +380,14 @@ body.catalog-product-view main.page-main {
     }
 }
 .related-products {
-    .owl-carousel.owl-item {
-        width: 100% !important;
+    &.owl-carousel {
+        .owl-item {
+            width: 100% !important;
+            .item {
+                margin-left: 0 !important;
+                margin-right: 2% !important;
+            }
+        }
     }
     .secondary-addto-links.actions-secondary {
         display: none;
