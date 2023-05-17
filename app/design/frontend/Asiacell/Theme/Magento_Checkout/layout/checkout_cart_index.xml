@@ -1,23 +1,6 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceBlock name="breadcrumbs">
-            <action method="addCrumb">
-                <argument name="crumbName" xsi:type="string">Home</argument>
-                <argument name="crumbInfo" xsi:type="array">
-                    <item name="title" xsi:type="string" translate="true">Home</item>
-                    <item name="label" xsi:type="string" translate="true">Home</item>
-                    <item name="link" xsi:type="string">/</item>
-                </argument>
-            </action>
-            <action method="addCrumb">
-                <argument name="crumbName" xsi:type="string">Shopping Cart</argument>
-                <argument name="crumbInfo" xsi:type="array">
-                    <item name="title" xsi:type="string" translate="true">Shopping Cart</item>
-                    <item name="label" xsi:type="string" translate="true">Shopping Cart</item>
-                </argument>
-            </action>
-        </referenceBlock>
         <referenceBlock name="checkout.cart.summary.title" remove="true" />
         <referenceBlock name="checkout.cart.giftcardaccount" remove="true"/>
         <referenceBlock name="checkout.cart.am-social-login" remove="true"/>
@@ -35,7 +18,7 @@
             </container>            
         </referenceContainer>
         <referenceContainer name="cart.summary">
-            <block class="Magento\Cms\Block\Block" name="cart_sidebar" before="-">
+            <block class="Magento\Cms\Block\Block" name="cart_sidebar12" before="-">
                 <arguments>
                     <argument name="block_id" xsi:type="string">cart_sidebar</argument>
                     <argument name="css_class" xsi:type="string">cart_sidebar</argument>
@@ -49,6 +32,8 @@
         <move element="checkout.cart.coupon" destination="checkout.cart.actions" after="checkout.cart.total" />
         <move element="checkout.cart.methods.bottom" destination="checkout.cart.actions" after="checkout.cart.coupon" />
         <referenceContainer name="checkout.cart.items">
+            <container name="checkout.cart.progresbar" htmlTag="div" htmlClass="cart-progresbar-container" before="checkout.cart.container">
+            </container>
             <block class="Magento\Checkout\Block\Cart\Grid" name="cart.custom.action" template="Magento_Checkout::cart/custom_action.phtml" after="cart-container">
                 <arguments>
                     <argument name="view_model" xsi:type="object">Magento\Checkout\ViewModel\Cart</argument>
@@ -60,6 +45,9 @@
                     <argument name="css_class" xsi:type="string">cart_bottom</argument>
                 </arguments>
             </block>
+        </referenceContainer>
+        <referenceContainer name="checkout.cart.progresbar">
+            <block class="Magento\Framework\View\Element\Template" name="test_file" template="Magento_Checkout::cart/cart-progressbar.phtml"/>
         </referenceContainer>
         <referenceBlock name="checkout.cart.totals">
             <arguments>
