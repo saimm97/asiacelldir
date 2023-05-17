@@ -5,9 +5,95 @@
     .page-products .products-grid .product-item:nth-child(3n + 1) {
         margin-left: 0 !important;
     }
+    
+    .page-products .products-grid .product-item:nth-child(4n) {
+        margin-right: 2% !important;
+    }
 }
 .catalog-category-view {
     background: #F9F9F9;
+    .page-title-wrapper {
+        display: none;
+    }
+    .breadcrumbs {
+        display: none;
+    }
+    .sidebar.sidebar-additional {
+        display: none;
+    }
+    .sidebar.sidebar-main {
+        padding-top: 100px;
+        .filter-title {
+            strong {
+                font-weight: normal;
+                font-size: 1.6rem;
+                font-family: @font_family_IRANYekanRd_Medium;
+            }
+        }
+        .block-subtitle {
+            display: none;
+        }
+        .swatch-attribute.color {
+            .swatch-option  {
+                width: 30px;
+                height: 30px;
+                border-radius: 100%;
+            }
+        }
+        .filter-options {
+            .filter-options-title {
+                border-top: solid 1px #707070;
+                padding-bottom: 0px;
+                padding-top: 20px;
+                margin-top: 20px;
+                position: relative;
+                font-size: 1.6rem;
+                font-family: @font_family_IRANYekanRd_Medium;
+                font-weight: normal;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    background-repeat: no-repeat;
+                    width: 10px;
+                    height: 2px;
+                    left: auto;
+                    right: 0;
+                    top: 26px;
+                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12.936' height='2' viewBox='0 0 12.936 2'%3E%3Cpath id='Path_185914' data-name='Path 185914' d='M-20587-8373.791h10.936' transform='translate(20588 8374.791)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3C/svg%3E%0A");
+                }
+                &.content_hidden {
+                    &::before {
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12.936' height='12.936' viewBox='0 0 12.936 12.936'%3E%3Cg id='Group_127297' data-name='Group 127297' transform='translate(-591.5 -783.211)'%3E%3Cpath id='Path_185911' data-name='Path 185911' d='M-20587-8373.791h10.936' transform='translate(21179.5 9163.469)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3Cpath id='Path_185912' data-name='Path 185912' d='M-20587-8373.791h10.936' transform='translate(-7775.824 21371.211) rotate(90)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+                        width: 16px;
+                        height: 14px;
+                        top: 20px;
+                    }
+                }
+            }
+            .items {
+                li {
+                    label {
+                        color: #221E20;
+                        font-size: 1.6rem;
+                        width: 76%;
+                        .count {
+                            float: right;
+                            position: absolute;
+                            right: 0;
+                        }
+                    }
+                    a {
+                        &:hover {
+                            text-decoration: none;
+                        }
+                    }
+                }
+            }
+            .mst-nav__slider-text{
+                text-align: left;
+            }
+        }
+    }
 }
 .products.wrapper.grid.products-grid {
     .item.product-item {
@@ -48,4 +134,8 @@
             }
         }
     }
+}
+body #m-navigation-product-list-wrapper span.price-container.price-final_price.tax.weee {
+    float: none !important;
+    display: inline-block;
 }
