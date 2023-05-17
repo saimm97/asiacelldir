@@ -114,6 +114,12 @@ body.catalog-product-view main.page-main {
                     }
                 }
             }
+            .product.attribute.overview {
+                color: #898989;
+                font-size: 1.2rem;
+                max-width: 450px;
+                font-family: @font_family_IRANYekanRd_Regular;
+            }
             .get-brand {
                 font-size: 1.2rem;
                 margin-bottom: 15px;
@@ -139,6 +145,9 @@ body.catalog-product-view main.page-main {
                 justify-content: space-between;
                 padding-left: 0px;
                 padding-right: 0px;
+                .price-label {
+                    display: none;
+                }
                 .product-info-price {
                     border: none;
                     margin: 0;
@@ -332,8 +341,38 @@ body.catalog-product-view main.page-main {
     color: #666666;
     font-size: 1.4rem;
 }
-
- 
+.block.related {clear: both; overflow: hidden;}
+.swatch-attribute-label {font-weight: normal; font-size: 1.4rem; font-family: @font_family_IRANYekanRd_Regular;}
+.block.related {
+    padding-top: 40px;
+    .relatedblock {
+        display: flex;
+        justify-content: space-between;
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-family: @font_family_IRANYekanRd_Bold;
+        }
+        p {
+            font-family: @font_family_IRANYekanRd_Bold;
+            font-size: 1.6rem;
+        }
+        .right {
+            background: #fff;
+            text-decoration: none;
+            padding: 10px 30px;
+            border-radius: 30px;
+            line-height: normal;
+            color: @redbutton;
+            border: solid 1px @redbutton;
+            transition: .5s all ease;
+            &:hover {
+                background: @redbutton;
+                color: #fff;
+            }
+        }
+    }
+}
 
 @media (min-width: 768px), print {
     .catalog-product-view .column.main .product.media {
@@ -470,6 +509,14 @@ body.catalog-product-view main.page-main {
 .catalog-product-view .swatch-attribute.size .swatch-option, .catalog-product-view .swatch-attribute.manufacturer .swatch-option, .catalog-product-view .swatch-attribute.storage_capacity .swatch-option, .catalog-product-view .product-options-wrapper .mageworx-swatch-container .mageworx-swatch-option {color: #202020 !important; font-size: 1.5rem; font-weight: 600;}
 .fieldset>.field:not(.choice)>.label {font-weight: 600;}
 
+.product-options-wrapper {
+    .storage_capacity {
+        padding-top: 30px;
+        .swatch-option.text {
+            font-weight: normal;
+        }
+    }
+}
 @media (max-width: 767px) {
     .payinstallment_wrap.payment_type .field.number_field label {font-size: 1.2rem !important;}
     .change-plan-section .field.number_field .control {display: flex; justify-content: space-between}
