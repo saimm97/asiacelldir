@@ -7,13 +7,13 @@
  */
 
 $_product = $block->getProduct();
-$brand = $_product->getData('brands');
+$brand = $_product->getData('brand');
 ?>
 <div class="brand-name"> 
    <?php 
-            $optionText = ''; $attr = $_product->getResource()->getAttribute('brands');
-            if ($attr->usesSource()) {
-               $optionText = $attr->getSource()->getOptionText($_product->getBrands());
+            $optionText = ''; $attr = $_product->getResource()->getAttribute('brand');
+            if ($attr) {
+               $optionText = $attr->getSource()->getOptionText($_product->getBrand());
             }
    ?>
    <?php if($optionText){ ?>

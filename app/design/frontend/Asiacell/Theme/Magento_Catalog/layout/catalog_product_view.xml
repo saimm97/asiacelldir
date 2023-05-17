@@ -7,19 +7,19 @@
 -->
 <page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
-        <referenceContainer name="page.main.title">
+        <referenceContainer name="product.info.main">
             <block class="Magento\Catalog\Block\Product\View" name="product.before.title" template="Magento_Catalog::product/view/brand.phtml" before="-"/>
         </referenceContainer>
-        <move element="page.main.title" destination="product.info.main" before="-" />
+        <move element="page.main.title" destination="product.info.main" after="product.before.title" />
+        <move element="product.info.overview" destination="product.info.main"  after="page.main.title"/> 
+        <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
+        <move element="catalog.product.related" destination="content" before="product.info.details"/>
+        <move element="product.info.price" destination="product.info.options.wrapper.bottom" before="-"/>
         <referenceBlock name="product.info.review" remove="true" />
         <referenceBlock name="product.info.addto" remove="true" />
         <referenceBlock name="reviews.tab" remove="true" />
         <referenceBlock name="view.addto.compare" remove="true" />
-        <move element="product.info.overview" destination="page.main.title"/> 
         <referenceBlock name="product.info.sku" remove="true" />
-        <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
-        <move element="catalog.product.related" destination="content" before="product.info.details"/>
-        <move element="product.info.price" destination="product.info.options.wrapper.bottom" before="-"/>
         <referenceBlock name="product.info.description">
             <arguments>
                 <argument translate="true" name="title" xsi:type="string">Product Overview</argument>
