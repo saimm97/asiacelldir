@@ -380,8 +380,14 @@ body.catalog-product-view main.page-main {
     }
 }
 .related-products {
-    .owl-carousel.owl-item {
-        width: 100% !important;
+    &.owl-carousel {
+        .owl-item {
+            width: 100% !important;
+            .item {
+                margin-left: 0 !important;
+                margin-right: 2% !important;
+            }
+        }
     }
     .secondary-addto-links.actions-secondary {
         display: none;
