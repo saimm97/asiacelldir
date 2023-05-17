@@ -346,33 +346,50 @@ body.catalog-product-view main.page-main {
 .block.related {
     padding-top: 40px;
     .relatedblock {
-        display: flex;
-        justify-content: space-between;
+        clear: both;
+        .left {
+            float: left;
+        }
         h1 {
             margin: 0;
-            font-size: 2rem;
+            font-size: 3rem;
             font-family: @font_family_IRANYekanRd_Bold;
+            padding-bottom: 10px;
         }
         p {
             font-family: @font_family_IRANYekanRd_Bold;
             font-size: 1.6rem;
         }
         .right {
-            background: #fff;
-            text-decoration: none;
-            padding: 10px 30px;
-            border-radius: 30px;
-            line-height: normal;
-            color: @redbutton;
-            border: solid 1px @redbutton;
-            transition: .5s all ease;
-            &:hover {
-                background: @redbutton;
-                color: #fff;
+            float: right
+                a {
+                background: #fff;
+                text-decoration: none;
+                padding: 10px 30px;
+                border-radius: 30px;
+                line-height: normal;
+                color: @redbutton;
+                border: solid 1px @redbutton;
+                transition: .5s all ease;
+                &:hover {
+                    background: @redbutton;
+                    color: #fff;
+                }
             }
         }
     }
 }
+.related-products {
+    .owl-carousel.owl-item {
+        width: 100% !important;
+    }
+    .secondary-addto-links.actions-secondary {
+        display: none;
+    }
+}
+.owl-theme .owl-dots .owl-dot.active span {width: 36px !important; padding: 0;  border-radius: 30px; background: @redbutton;}
+.owl-theme .owl-dots .owl-dot span {background: #eee; width: 12px !important; height: 12px !important;
+    border: none; margin-left: 5px; border-radius: 50%; padding: 0;}
 
 @media (min-width: 768px), print {
     .catalog-product-view .column.main .product.media {
