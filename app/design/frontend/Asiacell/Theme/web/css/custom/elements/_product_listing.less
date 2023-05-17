@@ -23,6 +23,7 @@
     }
     .sidebar.sidebar-main {
         padding-top: 100px;
+        padding-right: 10px;
         .filter-title {
             strong {
                 font-weight: normal;
@@ -38,6 +39,20 @@
                 width: 30px;
                 height: 30px;
                 border-radius: 100%;
+            }
+        }
+        .swatch-attribute.size {
+            .swatch-option.text {
+                background: #fff !important;
+                border: none;
+                height: auto;
+                padding: 4px 10px;
+                line-height: normal;
+                font-weight: normal;
+                font-size: 1.4rem;
+                margin-bottom: 7px !important;
+                border-radius: 3px;
+                color: #000 !important;
             }
         }
         .filter-options {
@@ -70,11 +85,40 @@
                     }
                 }
             }
+            ._mode-checkbox._checked {
+                input {
+                    background: @redbutton !important;
+                    border: none !important;
+                    border-radius: 3px;
+                    &::before {
+                        position: absolute;
+                        left: -5px;
+                        top: 3px;
+                        height: 43%;
+                        width: 2px;
+                        background-color: #fff;
+                        content: "";
+                        transform: translateX(10px) rotate(-45deg);
+                        transform-origin: left bottom;
+                    }
+                    &::after {
+                        position: absolute;
+                        left: -1px;
+                        bottom: 5px;
+                        height: 2px;
+                        width: 45%;
+                        background-color: #fff;
+                        content: "";
+                        transform: translateX(10px) rotate(-45deg);
+                        transform-origin: left bottom;
+                    }
+                }
+            }
             .items {
                 li {
                     label {
                         color: #221E20;
-                        font-size: 1.6rem;
+                        font-size: 1.4rem;
                         width: 76%;
                         .count {
                             float: right;
@@ -91,6 +135,65 @@
             }
             .mst-nav__slider-text{
                 text-align: left;
+            }
+        }
+        .filter-current {
+            position: absolute;
+            top: 30px;
+            .filter-current-subtitle {
+                display: none;
+            }
+            .items {
+                clear: both;
+                .item {
+                    float: left;
+                    position: relative;
+                    margin-right: 12px;
+                    .action {
+                        &.remove {
+                            font-size: 0;
+                                position: absolute;
+                                right: 6px;
+                                top: 11px;
+                                background: #898989;
+                                display: block;
+                                width: 16px;
+                                height: 16px;
+                                border-radius: 100%;
+                                color: #fff;
+                            &::before, &::after {
+                                position: absolute;
+                                left: 7px;
+                                content: ' ';
+                                height: 8px;
+                                width: 1px;
+                                border: 0.5px solid #fff;
+                                top: 4px;
+                            }
+                            &::before {
+                                transform: rotate(45deg);
+                            }
+                            &::after {
+                                transform: rotate(-45deg);
+                            }
+                        }
+                    }
+                    .filter-label {
+                        display: none;
+                    }
+                    .filter-value {
+                        background: #FFFFFF 0% 0% no-repeat padding-box;
+                        border: 1px solid #D6D6D6;
+                        border-radius: 5px;
+                        display: inline-block;
+                        font: normal normal normal 14px/19px @font_family_IRANYekanRd_Regular;
+                        letter-spacing: 0.35px;
+                        color: #141414;
+                        text-align: center;
+                        padding: 8px 30px 8px 12px;
+                        text-transform: none;
+                    }
+                }
             }
         }
     }
