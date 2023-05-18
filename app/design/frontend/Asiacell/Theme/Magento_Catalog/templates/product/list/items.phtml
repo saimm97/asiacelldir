@@ -181,17 +181,14 @@ $_item = null;
                 <strong id="block-<?= $block->escapeHtmlAttr($class) ?>-heading" role="heading"
                         aria-level="2"><?= $block->escapeHtml($title) ?></strong>
             </div>
-            <?php
-echo $this->getLayout()
-->createBlock('Magento\Cms\Block\Block')
-->setBlockId('related_products_pdp')
-->toHtml();
-?>
+             <?php if ($type == 'related' && $canItemsAddToCart):?>
+            <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('related_products_pdp')->toHtml(); ?>
+            <?php endif; ?>
             <div class="block-content content" aria-labelledby="block-<?= $block->escapeHtmlAttr($class) ?>-heading">
                 <?php if ($type == 'related' && $canItemsAddToCart):?>
                 <?php endif; ?>
-                <div class="products wrapper grid products-grid  products-<?= $block->escapeHtmlAttr($type) ?>">
-                    <ol class="products list items product-items related-products owl-carousel owl-theme">
+                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                    <ol class="products list items product-items" >
                         <?php foreach ($items as $_item):?>
                             <?php $available = ''; ?>
                             <?php if (!$_item->isComposite() && $_item->isSaleable() && $type == 'related'):?>
@@ -320,29 +317,3 @@ echo $this->getLayout()
             </script>
         <?php endif;?>
         <?php endif;?>
-<script>
-    require(
-    ['jquery', 'owl-carousel'], 
-    function($) {
-        $('.related-products').owlCarousel({
-            loop:false,
-            margin:22,
-            nav:false,
-            dots:true,
-            responsive:{
-                0:{
-                    items:2
-                },
-                600:{
-                    items:3
-                },
-                1024:{
-                    items:4
-                },
-                1139:{
-                    items:4
-                }
-            }
-        })
-    });
-</script>
