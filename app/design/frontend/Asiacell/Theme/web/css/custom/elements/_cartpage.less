@@ -1,6 +1,20 @@
 .checkout-cart-index {
+    overflow-x: hidden;
     .page-title-wrapper {
-        display: none;
+        h1 {
+            font-size: 1.6rem;
+            font-family: @font_family_IRANYekanRd_Medium;
+            color: #221E20;
+        }
+    }
+    .cart-title-container {
+        .cart_items {
+            p {
+                font-size: 1.6rem;
+                font-family: @font_family_IRANYekanRd_Medium;
+                color: #221E20;
+            }
+        }
     }
     div#block-shipping {
         display: none;
@@ -180,6 +194,7 @@
                         padding: 0;
                         line-height: normal;
                         border: none;
+                        margin: 0;
                     }
                 }
                 .control.qty {
@@ -197,6 +212,7 @@
                         cursor: pointer;
                         color: #898989;
                         text-decoration: none;
+                        line-height: normal;
                         &:hover {
                             background: #FFE0E0;
                             color: @textredcolor;
@@ -393,8 +409,7 @@
                 order: 2;
                 text-align: left;
                 font-size: 2rem;
-                font-weight: 600;
-                font-family: @font_family_IRANYekanRd_Regular;
+                font-family: @font_family_IRANYekanRd_Bold;
                 margin: 0;
                 padding-top: 15px;
             }
@@ -408,7 +423,7 @@
                         border: none;
                         font-size: 1.6rem;
                         font-family: @font_family_IRANYekanRd_Regular;
-                        padding: 15px 30px;
+                        padding: 15px 50px;
                     }
                     a {
                         &.multicheckout {
@@ -465,6 +480,11 @@ padding: 0;  left: 10px; transform: none;}
 
 .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:hover, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:focus, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:active {border: solid 1px @textredcolor !important;}
 .item-info.install_product .field.qty {display: none;}
+
+
+
+
+
 @media (max-width: 767px) {
     .checkout-cart-index .cart-summary {display: none;}
     .cart-container .cart-wrap-container {width: 100%; padding: 20px 15px;}
