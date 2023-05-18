@@ -95,7 +95,7 @@ class Validateotp extends Action
                  $customerOtp=$customer->getCustomerOtp();
                    if ($customerOtp == $otp) {
                     $this->_customerSession->setCustomerAsLoggedIn($customer);
-                    $result = ['error' => false, 'success' => true, 'message' => __('OTP verified. Your Phone number changed Successfully.')];
+                    $result = ['error' => false, 'success' => true, 'message' => __('Login Successfull')];
                     $this->getResponse()->setBody(json_encode($result))->sendResponse();
                    }else{
                     $result = ['error' => true, 'success' => true, 'message' => __('Verification Failed! Incorrect PIN')];

@@ -1,62 +1,74 @@
 define([
     "jquery",
     'Magento_Ui/js/modal/modal',
-    'mage/url'
-], function($,modal,url){
+    'mage/url',
+    'intlTelInput'
+], function($,modal,url,intlTelInput){
     "use strict";
      
     function main(config, element) {
         var $element = $(element);
         var AjaxUrl = config.AjaxUrl;
-        url.setBaseUrl(BASE_URL);
+        
+                url.setBaseUrl(BASE_URL);
         var interval  = null;
-        var $myModal = $('#popup-modal');
-        var options = {
-        type: 'popup',
-        responsive: true,
-        //innerScroll: true,
-        //title: 'Verification PIN sent to :',
-        modalClass: 'custom-modal',
-        buttons: [{
-            //text: $.mage.__('Continue'),
-            class: '',
-            click: function () {
-                this.closeModal();
-            }
-        }]
-        };
-        var popup = modal(options, $myModal);
         var customerCheckUrl =url.build('user/index/check/');
-
-        $(document).on("input", "#email", function(event) {
+        
+         $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
-             console.log("email");    
+             console.log("email");
+             $('.d-block .iti__flag-container').css('display', 'none');
+             $('#mobile-main').css('display', 'none');
+             $('#email').css('border', '');
+                $(this).removeAttr('maxlength');
+                $(this).removeAttr('number');
+                $(this).removeAttr('validate-mobile-number');
+                $(this).attr('email', true);   
+                 $('#login-label').html('Mobile Number or Email').css('color', 'black');
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
-                    //$('.error').show().html("Login Credentails Not Valid").delay(3000).fadeOut(300); 
+                    //$('.error').show().html("Enter a valid register email"); 
                 } else {
                     checkCustomer(inputValue);
                 }
 
             } else {
-                var mob = /^(\+\d{1,2}\s?)?1?\-?\.?\s?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/gm.test(inputValue);
+                $(this).attr('number', true);
+                $(this).attr('validate-mobile-number', true);
+                $(this).removeAttr('email');
+                $('.dropdown_wrap .iti__flag-container').css('display', 'block');
+
+                var regex = new RegExp('^(\\+98|0)?9\\d{9}$');
+                var mob = regex.test(inputValue);
                 if(!mob) {
-                    $(".otp-send").hide();
+                            $(".otp-send").hide(); 
+                            $('#login-label').html('MOBILE NUMBER');
+                            $('#email').css('border', '1px solid red');
+                            $('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
                 } else { 
+                    $("#mobile-main").css("display", "none");
+                    $('#login-label').html('MOBILE NUMBER').css('color', 'black');
+                    $('#email').css('border', '');
+                    $('#email').attr('type', 'tel');
                        /*country flag select start*/   
+                      var countryCodeValue=$("#country_code").val();
                       var input = document.querySelector("#email");
-                        intlTelInput(input, {
-                          initialCountry: "auto",
-                          preferredCountries: ["ir"],
-                          initialCountry:'',
+                        window.intlTelInput(input, {
+                            allowDropdown: false,
+                            separateDialCode: false,
+                            autoPlaceholder: false,
+                            formatOnDisplay: false,
+                            preventInvalidNumbers: true,
+                            preferredCountries: [],  
+                            initialCountry:"ir",
                           geoIpLookup: function (success, failure) {
                             $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
-                              var countryCode = (resp && resp.country) ? resp.country : "us";
+                              var countryCode = (resp && resp.country) ? resp.country : "";
                               success(countryCode);
                             });
-                          },
+                          },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
                     $(".error").html(""); 
@@ -66,40 +78,57 @@ define([
              console.log("mobile");
             }
     });    
-
+       $("#toggle_pwd").click(function () {
+                $(this).toggleClass("fa-eye fa-eye-slash");
+               var type = $(this).hasClass("fa-eye-slash") ? "text" : "password";
+                $("#pass").attr("type", type);
+        });
     $(document).ready(function() {
             $("#otp-send").click(function(e) {
-                        e.preventDefault();
-                        $('#email-error').hide();
-                        var cmobile = $("#email").val(); console.log(cmobile);
-                        $('#mobile').val($("#email").val());
-                        $.ajax({
-                                method:"POST",
-                                url: customerCheckUrl,
-                                type: 'POST',
-                                data:{mobile:cmobile},
-                                success: function(data){
-                                    console.log(data);
-                                if (data.customer != true) { 
-                                    console.log("mobile not exist");
-                                    $(".otp-send").hide(); //console.log(data.message);
-                                    $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
-                                    //$("#error").show();
-                                }else{  
-                                   console.log(" mobile exist");
-                                    $('.error').html(''); 
-                                    $('.user_number').text(cmobile);
-                                    $myModal.modal('openModal');
-                                    var otpapiresponce = otpapisend();
-                                    
-                                }    
+                e.preventDefault();
+                $('#email-error').hide();
+                var cmobile = $("#email").val(); console.log(cmobile);
+                $('#mobile').val($("#email").val());
+                $.ajax({
+                        method:"POST",
+                        url: customerCheckUrl,
+                        type: 'POST',
+                        data:{mobile:cmobile},
+                        success: function(data){
+                            console.log(data);
+                        if (data.customer != true) { 
+                            console.log("mobile not exist");
+                            $(".otp-send").hide(); //console.log(data.message);
+                            $("#mobile-main").css("display", "block");
+                            $(".title-txt").css("display", "none");
+                            $('#login-label').html('MOBILE NUMBER').css('color', 'red');
+                            $('#email').css('border', '1px solid red');
+                            $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
+                            
+                        }else{  
+                           console.log(" mobile exist");
+                            $('.error').html(''); 
+                            $('.user_number').text(cmobile);
+                            //$myModal.modal('openModal');
+                            var otpapiresponce = otpapisend();
+                            
+                            $("#user-login").css("display", "none");
+                            $("#otp_wrap").css("display", "block");
+                        }    
 
-                                }
-                              }); 
+                        }
+                      }); 
             });
     });
 
+    $(".change_number").click(function(e) {
+        e.preventDefault();
+        jQuery("#user-login").css("display", "block");
+        jQuery("#otp_wrap").css("display", "none");
+        $('.send4').removeProp('disabled');
+        $(".otp-send").hide();
 
+    });
     function checkCustomer(inputValue){
            $.ajax({
             method:"POST",
@@ -262,21 +291,25 @@ define([
                 console.log(result);
                 $('.check_otp1').prop('disabled', true);
                 if (!result.error) {
-                    $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
+                    $("#otp_wrap").css("display", "none");
+                    $(".otp-send").hide(); 
+                    $(".new-customer").hide();
+                    $("#user-login").css("display", "block"); //console.log(result.message); 
+                    $("#nameresponce").html('<p class="success message">' + result.message + '</p>');
                     setTimeout(function() {
                         location.reload(true);
-                    }, 1000);
+                    }, 2000);
 
                 } else {
-                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                    $("#nameresponce").html('<p class="error message">' + result.message + '</p>');
                 }
             },
             error: function(result) {
                 $('.check_otp1').removeProp('disabled');
-                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                $("#nameresponce").html('<p class="error message">' + result.message + '</p>');
             }
         });
-    }    
+    }     
          
 
     };
