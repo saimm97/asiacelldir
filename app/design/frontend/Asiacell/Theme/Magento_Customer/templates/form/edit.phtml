@@ -1,0 +1,166 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Sparsh\MobileNumberLogin\Block\Form\UpdateMobileNumber $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<script type="text /x-magento-init">
+    {
+        "*": {
+            "Sparsh_MobileNumberLogin/js/mobile-number": {}
+        }
+    }
+</script>
+<div class="personalInformation">
+<h3><?php echo __("Personal Details"); ?></h3>  
+
+<form class="form form-edit-account" action="<?php echo $block->escapeUrl($block->getUrl('customer/account/editPost')) ?>" method="post" id="form-validate" enctype="multipart/form-data" data-hasrequired="<?php echo $block->escapeHtmlAttr(__('* Required Fields')) ?>" autocomplete="off">
+    <fieldset class="fieldset info">
+        <?php echo $block->getBlockHtml('formkey') ?>
+        <legend style="display: none;" class="legend"><span><?php echo $block->escapeHtml(__('Account Information')) ?></span></legend><br>
+        <?php echo $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Name::class)->setObject($block->getCustomer())->toHtml() ?>
+        <div class="field choice" style="display:none;">
+            <input type="checkbox" name="change_mobile_number" id="change-mobile-number" data-role="change-mobile-number" value="1" title="<?php echo $block->escapeHtmlAttr(__('Change Mobile Number')) ?>" class="checkbox" />
+            <label class="label" for="change-mobile-number"><span><?php echo $block->escapeHtml(__('Change Mobile Number')) ?></span>
+            </label>
+        </div>
+        <div class="field choice" style="display:none;">
+            <input type="checkbox" name="change_email" id="change-email" data-role="change-email" value="1" title="<?php echo $block->escapeHtmlAttr(__('Change Email')) ?>" class="checkbox" />
+            <label class="label" for="change-email"><span><?php echo $block->escapeHtml(__('Change Email')) ?></span></label>
+        </div>
+
+
+        <?php $_dob = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Dob::class)?>
+        <?php $_taxvat = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Taxvat::class)?>
+        <?php $_gender = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Gender::class)?>
+        <?php //if ($_dob->isEnabled()) : ?>
+            <?php echo $_dob->setDate($block->getCustomer()->getDob())->toHtml() ?>
+        <?php //endif ?>
+        <?php if ($_taxvat->isEnabled()): ?>
+            <?php echo $_taxvat->setTaxvat($block->getCustomer()->getTaxvat())->toHtml() ?>
+        <?php endif?>
+        <?php //if ($_gender->isEnabled()) : ?>
+            <?php echo $_gender->setGender($block->getCustomer()->getGender())->toHtml() ?>
+        <?php //endif ?>
+    <!-- country -->
+
+
+
+    <!-- country -->
+
+    </fieldset>
+     
+    <fieldset class="fieldset password" data-container="change-email-mobile-password" style="display:none;">
+        <legend class="legend"><span data-title="change-email-mobile-password"><?php echo $block->escapeHtml(__('Change Email, Mobile Number and Password')) ?></span></legend><br>
+        <div class="field email required" data-container="change-email">
+            <label class="label" for="email"><span><?php echo $block->escapeHtml(__('Email')) ?></span></label>
+            <div class="control">
+                <input type="email" name="email" id="email" autocomplete="email" data-input="change-email" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" title="<?php echo $block->escapeHtmlAttr(__('Email')) ?>" class="input-text" data-validate="{required:true, 'validate-email':true}" />
+            </div>
+        </div>
+        <div class="field mobile-number required" data-container="change-mobile-number">
+            <label class="label" for="mobile_number"><span><?php echo $block->escapeHtml(__('Mobile Number')) ?></span></label>
+            <div class="control">
+                <input type="text" name="mobile_number" id="mobile_number" data-input="change-mobile-number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" title="<?php echo $block->escapeHtmlAttr(__('Mobile Number')) ?>" class="input-text" data-validate="{required:true, 'validate-digits':true,'validate-mobile-number':true}"/>
+
+                <input type="hidden" name="country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+            </div>
+        </div>
+
+        </fieldset>
+
+
+    <!-- </fieldset> -->
+    <?php echo $block->getChildHtml('form_additional_info') ?>
+    <div class="actions-toolbar">
+        <div class="cancle">
+            <a class="action back" href="<?php echo $block->escapeUrl($block->getBackUrl()) ?>"><span><?php echo $block->escapeHtml(__('Cancle')) ?></span></a>
+        </div>
+        <div class="primary">
+            <button type="submit" class="action save primary" title="<?php echo $block->escapeHtmlAttr(__('Update')) ?>"><span><?php echo $block->escapeHtml(__('Update')) ?></span></button>
+        </div>
+    </div>
+</form>
+</div>
+<?php $ignore = /* @noEscape */ $_dob->isEnabled() ? '\'input[id$="full"]\'' : 'null';
+$scriptString = <<<script
+    require([
+        "jquery",
+        "mage/mage"
+    ], function($){
+        var dataForm = $('#form-validate');
+        var ignore = {$ignore};
+
+        dataForm.mage('validation', {
+script;
+if ($_dob->isEnabled()):
+    $scriptString .= <<<script
+            errorPlacement: function(error, element) {
+                if (element.prop('id').search('full') !== -1) {
+                    var dobElement = $(element).parents('.customer-dob'),
+                        errorClass = error.prop('class');
+                    error.insertAfter(element.parent());
+                    dobElement.find('.validate-custom').addClass(errorClass)
+                        .after('<div class="' + errorClass + '"></div>');
+                }
+                else {
+                    error.insertAfter(element);
+                }
+            },
+            ignore: ':hidden:not(' + ignore + ')'
+script;
+else:
+    $scriptString .= <<<script
+            ignore: ignore ? ':hidden:not(' + ignore + ')' : ':hidden'
+script;
+endif;
+$scriptString .= <<<script
+        });
+
+    });
+script;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
+<?php $changeEmailAndPasswordTitle = $block->escapeHtml(__('Change Email and Password')) ?>
+<script type="text/x-magento-init">
+    {
+        "[data-role=change-email], [data-role=change-password]": {
+            "changeEmailPassword": {
+                "titleChangeEmail": "<?= $block->escapeJs($block->escapeHtml(__('Change Email'))) ?>",
+                "titleChangePassword": "<?= $block->escapeJs($block->escapeHtml(__('Change Password'))) ?>",
+                "titleChangeEmailAndPassword": "<?= $block->escapeJs($changeEmailAndPasswordTitle) ?>"
+            }
+        },
+        "[data-container=new-password]": {
+            "passwordStrengthIndicator": {
+                "formSelector": "form.form-edit-account"
+            }
+        },
+        "*": {
+            "Magento_Ui/js/core/app": {
+                "components": {
+                    "showPassword": {
+                        "component": "Magento_Customer/js/show-password",
+                        "passwordSelector": "#current-password,#password,#password-confirmation"
+                    }
+                }
+            }
+        }
+    }
+</script>
+
+
+
+
+<style type="text/css">
+    .page-title
+    {
+        display: none;
+    }
+    .modal-slide .modal-header, .modal-slide .modal-content, .modal-slide .modal-footer {
+        padding: 10px!important;
+    }
+</style>
