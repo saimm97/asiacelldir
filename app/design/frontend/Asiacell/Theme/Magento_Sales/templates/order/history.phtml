@@ -1,0 +1,212 @@
+<?php
+$customer_email = "";
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $objectManager->create('Magento\Customer\Model\Session');
+$currencysymbol = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
+$startdate = date("Y-m-d", strtotime($customerSession->getCustomer()->getCreatedAt()));
+$now = date('Y-m-d');
+$enddate = date('Y-m-d', strtotime($now . ' +1 day'));
+$customer_email = $customerSession->getCustomer()->getEmail();
+
+// get custom data
+$sortby = '';
+$startdate_change = "";
+$enddate_change = "";
+
+if (isset($_GET['sort']) == 'asc') {
+    $sortby = $_GET['sort'];
+} else {
+    $sortby = 'desc';
+}
+$orderstatus = 'all';
+if (isset($_GET['status']) != '') { 
+    $orderstatus = $_GET['status'];
+}
+if (isset($_GET['startdate']) != '') { 
+   $startdate_change = $_GET['startdate'];
+}
+if (isset($_GET['enddate']) != '') { 
+    $enddate_change = date('Y-m-d', strtotime($_GET['enddate'] . ' +1 day'));;
+}
+$pageno = '';
+if (isset($_GET['p']) != '') { 
+    $pageno = $_GET['p'];
+}
+
+if (strtolower($orderstatus) != "all") {
+    $custom_data = $block->getCustomData($customer_email, $orderstatus, $startdate_change, $enddate_change,  $sortby);
+} else {
+    if (!empty($startdate_change)) {
+       $custom_data = $block->getCustomData($customer_email, $orderstatus, $startdate_change, $enddate_change,  $sortby);
+    } else {
+       $custom_data = $block->getCustomData($customer_email, $orderstatus, $startdate, $enddate,  $sortby);
+    }
+    
+}
+?>
+<fieldset class="fieldset">
+    <p class="page-description-order"><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit. ')); ?></p>
+    <div class="error-msg"><?= $block->escapeHtml(__('Selected Date are not valid. please check and filter again')); ?></div>
+    <div class="orderhistorymain">
+    <div class="row section-one">
+        <div class="col-12 col-sm-12 col-md-4 col-xl-4 mx-auto headingsection">
+            <h3><?= $block->escapeHtml(__('All Order')); ?></h3>
+        </div>
+        <div class="col-12 col-12 col-sm-12 col-md-8 col-xl-8 mx-auto allorderhead">
+            <?php if (!empty($startdate_change)) { ?>
+                <div class="custominputbox">
+                    <input type="date" id="startdate" name="startdate" value="<?php echo $startdate_change; ?>" ></div><div class="tosection"><?= $block->escapeHtml(__('to')); ?></div><div><input type="date" id="enddate" name="enddate" value="<?php echo $_GET['enddate']; ?>">
+                </div>
+            <?php } else { ?>
+                <div  class="custominputbox">
+                    <input type="date" id="startdate" name="startdate" value="<?php echo $startdate; ?>" ></div><div class="tosection"><?= $block->escapeHtml(__('to')); ?></div><div><input type="date" id="enddate" name="enddate" value="<?php echo $now; ?>">
+                </div>
+            <?php } ?>    
+            <div class="statussection">
+                <span><?= $block->escapeHtml(__('Status :')); ?></span>
+            <select name="orderstatus">
+                <?php if ($orderstatus != 'all') { ?>
+                    <option value="<?= $orderstatus; ?>" selected="seleted"><?= $block->escapeHtml(__(ucwords(str_replace('_', ' ', $orderstatus)))); ?></option>    
+                <?php } ?>
+                <option value="all"><?= $block->escapeHtml(__('All')); ?></option>
+                <option value="cancelation_approved"><?= $block->escapeHtml(__('Cancelation Approved')); ?></option>
+                <option value="cancelation_rejected" ><?= $block->escapeHtml(__('Cancelation Rejected')); ?></option>
+                <option value="canceled"><?= $block->escapeHtml(__('Canceled')); ?></option>
+                <option value="cancelled_by_company"><?= $block->escapeHtml(__('Cancelled By Company')); ?></option>
+                <option value="cancelled_by_customer" ><?= $block->escapeHtml(__('Cancelled By Customer')); ?></option>
+                <option value="cancelled_by_supervisior"><?= $block->escapeHtml(__('Cancelled By Supervisior')); ?></option>
+                <option value="closed" ><?= $block->escapeHtml(__('Closed')); ?></option>
+                <option value="complete" ><?= $block->escapeHtml(__('Complete')); ?></option>
+                <option value="customer_cannot_reached" ><?= $block->escapeHtml(__('Customer Cannot Reached')); ?></option>
+                <option value="delivered" ><?= $block->escapeHtml(__('Delivered')); ?></option>
+                <option value="draft" ><?= $block->escapeHtml(__('Draft')); ?></option>
+                <option value="en_route"><?= $block->escapeHtml(__('En Route')); ?></option>
+                <option value="fraud" ><?= $block->escapeHtml(__('Suspected Fraud')); ?></option>
+                <option value="holded" ><?= $block->escapeHtml(__('On Hold')); ?></option>
+                <option value="out_of_delivery" ><?= $block->escapeHtml(__('Out Of Delivery')); ?></option>
+                <option value="packaging" ><?= $block->escapeHtml(__('Packaging')); ?></option>
+                <option value="payment_review" ><?= $block->escapeHtml(__('Payment Review')); ?></option>
+                <option value="pending"><?= $block->escapeHtml(__('Pending')); ?></option>
+                <option value="processing" ><?= $block->escapeHtml(__('Processing')); ?></option>
+                <option value="recheck" ><?= $block->escapeHtml(__('Recheck')); ?></option>
+                <option value="reschedule"><?= $block->escapeHtml(__('Reschedule')); ?></option>
+            </select>
+        </div>
+        </div>
+    </div>
+    <?php
+    if (count($custom_data)) {
+        ?>
+        <div class="table-wrapper custom-data" id="ajax-data">
+            <table class="data table table-data-items ">
+                <thead>
+                    <tr class="row d-flex">
+                        <th scope="col" class="col-3 order"><?= $block->escapeHtml(__('Order ID')) ?>
+                            <ul class="sortby_arrow" style='list-style-type: none;'>
+                                <?php 
+                                if ($sortby == 'asc') {
+                                    echo '<li class="sortby"><span class="downarrow"><</span><input type="hidden" name="sort" value="desc"></li>';
+                                } else {
+                                    echo '<li class="sortby"><span class="uparrow">></span><input type="hidden" name="sort" value="asc"></li>';
+                                }
+                                ?>
+                            </ul>
+                        </th>
+                        <th scope="col" class="col-3 date"><?= $block->escapeHtml(__('Date')); ?></th>
+                        <th scope="col" class="col-3 value"><?= $block->escapeHtml(__('Value')); ?></th>
+                        <th scope="col" class="col-3 status"><?= $block->escapeHtml(__('Status')); ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($custom_data as $order): 
+                    ?>  
+                    <tr class="row d-flex">
+                        <td data-th="Name" class="col-3 order">
+                         <a href="<?= $block->getUrl().'sales/order/view/order_id/'.$order->getEntityId(); ?>" class="action view">
+                             <span><?= $block->escapeHtml($order->getRealOrderId()); ?></span>
+                         </a>
+                        </td>
+                        <td data-th="Orders" class="col-3 date">
+                            <span><?= date("d-m-Y", strtotime($order->getCreatedAt())); ?></span>
+                        </td>
+                        <td data-th="Items" class="col-3 value">
+                            <span><?= /* @noEscape */ $order->formatPrice($order->getGrandTotal()) ?></span>
+                        </td>
+                        <td data-th="Items" class="col-3 status">
+                            <span class="text-color-<?= $order->getStatus(); ?>"><?= ucwords($block->escapeHtml(__($order->getStatus()))); ?></span>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+           
+        </div> 
+    </div>
+     <?php if ($block->getPagerHtml()): ?>
+            <div class="order-products-toolbar toolbar bottom">
+                <?= $block->getPagerHtml(); ?>
+            </div>
+        <?php endif ?>
+    
+    <?php } else { ?>
+        <div class="message info empty">
+            <span><?= $block->escapeHtml(__('Order are not available.')); ?></span>
+        </div>
+    <?php  } ?>
+</fieldset>
+<style type="text/css">
+    .pager .toolbar-amount, .limiter, .actions-toolbar .secondary, .error-msg { display: none; }
+    
+    ul.sortby_arrow li.desc a{
+        transform: rotate(270deg);
+    }
+    ul.sortby_arrow li.asc a{
+        transform: rotate(90deg);
+    }
+    .text-color-processing{color: #FF9300;}
+    .text-color-complete{color: #309F00;}
+    .text-color-cancel{color: #ED1C24;}
+    .error-msg{color: #ED1C24;}
+</style>
+<script>
+require(['jquery'],function(){
+    jQuery(document).ready(function() {
+      jQuery("select, input[name='startdate'], input[name='enddate'], .sortby_arrow .sortby").on('change', function(){
+
+            var orderstatus = jQuery("select[name='orderstatus']").val();
+            var startdate = jQuery("input[name='startdate']").val();
+            var enddate = jQuery("input[name='enddate']").val();
+            var sortby = "<?php echo $sortby; ?>";
+            var pageno = "<?php echo $pageno; ?>";
+         //alert(sortby);
+            var baseUrl = "<?php echo $this->getUrl() ?>";
+          if (enddate >= startdate){    
+            if (typeof pageno !== 'undefined' && pageno) {
+            window.location.href = baseUrl+"sales/order/history?p="+pageno+"&&sort="+sortby+"&&status="+orderstatus+"&&startdate="+startdate+"&&enddate="+enddate;
+            } else {
+                window.location.href = baseUrl+"sales/order/history?sort="+sortby+"&&status="+orderstatus+"&&startdate="+startdate+"&&enddate="+enddate;
+            }
+          } else {
+            jQuery('.error-msg').show();
+          }    
+        });
+      jQuery(".sortby_arrow .sortby").on('click', function(){
+
+            var orderstatus = jQuery("select[name='orderstatus']").val();
+            var startdate = jQuery("input[name='startdate']").val();
+            var enddate = jQuery("input[name='enddate']").val();
+            var sortby = jQuery("input[name='sort']").val();
+            var pageno = "<?php echo $pageno; ?>";
+            //alert(pageno);
+            var baseUrl = "<?php echo $this->getUrl() ?>";
+            if (typeof pageno !== 'undefined' && pageno) {
+            window.location.href = baseUrl+"sales/order/history?p="+pageno+"&&sort="+sortby+"&&status="+orderstatus+"&&startdate="+startdate+"&&enddate="+enddate;
+            } else {
+                window.location.href = baseUrl+"sales/order/history?sort="+sortby+"&&status="+orderstatus+"&&startdate="+startdate+"&&enddate="+enddate;
+            }
+            
+        
+        });
+    });
+});
+</script>
