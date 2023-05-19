@@ -518,6 +518,9 @@ figure {
             .dashed-border {
                 border-top: dashed 1px #a5a2a2;
                 padding-bottom: 20px;
+                border-bottom: none;
+                border-left: none;
+                border-right: none;
             }
             .pit-total {
                 font-size: 1.8rem;
@@ -529,5 +532,26 @@ figure {
                 font-family: @font_family_IRANYekanRd_Bold;
             }
         }
+    }
+}
+.canceltheorder {
+    background: #BCFAED;
+    text-align: center;
+    border-radius: 10px 0px 0px 10px;
+    font-family:@font_family_IRANYekanRd_Regular;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    padding-top: 10px;
+    .cta {
+        padding: 15px 0 10px 0;
+        a {
+            font-size: 1.8rem;
+            border-bottom: solid 1px @redbutton;
+            color: @redbutton;
+            text-decoration: none;
+        }
+    }
+    p {
+        font-size: 1.2rem;
     }
 }
