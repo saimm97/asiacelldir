@@ -358,7 +358,7 @@ class Createpost extends Action
                         $value->setData('shop_title', $fields['company']);
                         $value->setData('shop_url', $Sellerurl);
                         //$value->setData('seller_website', $fields['website']);
-                        $value->setData('contact_number', $fields['contact_number']);
+                        $value->setData('contact_number', $fields['mobile_number']);
                         //$value->setData('country_pic', $fields['country']);
                         //$value->setData('city_pic', $fields['city']);
                         $value->setData('company_locality', $fields['company']);
