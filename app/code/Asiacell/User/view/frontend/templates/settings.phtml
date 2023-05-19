@@ -1,0 +1,300 @@
+<div class="page-title-wrapper">
+	<h1 class="page-title">
+		<span class="base" data-ui-id="page-title-wrapper"><?= $block->escapeHtml(__('Settings')); ?></span>
+	</h1>
+	<span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')); ?></span>
+</div>
+<div class="login-section">
+	<div class="row">
+		<div id="forgot-content" class="forgot-content login-form-box">
+			<div id="nameresponce6"></div>
+			<div class="col-md-6">
+				<div class="mb-set mbs-2 mb-0 fieldset">
+					<div class="form-floating control field required dropdown_wrap">
+						<div class="sii-select" style="display: none;">
+							<div class="select-lang">
+								<div class="lang-title"><?= $block->escapeHtml(__('Language Preferences')); ?></div>
+								<label for="eng" class="radiobutton">
+									<h4 class="tx">English</h4>
+									<input id="eng" type="radio" name="lang" value="english">
+									<!-- <span class="checkmark"></span> -->
+								</label>
+								<label for="ar" class="radiobutton">
+									<h4 class="tx"><?= $block->escapeHtml(__('Arabic')); ?></h4>
+									<input id="ar" type="radio" name="lang" value="arabic">
+									<!-- <span class="checkmark"></span> -->
+								</label>
+							</div>
+						</div>
+						<!-- <hr> -->
+						<?php
+						$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+						$customerSession = $objectManager->create('Magento\Customer\Model\Session');
+						$customerId = $customerSession->getCustomerId();
+						$cdata = $objectManager->create('Magento\Customer\Api\CustomerRepositoryInterface')->getById($customerId);
+						$push_notification = "";
+						$weekly_newsletter = "";
+						$whatsapp = "";
+						if ($cdata->getCustomAttribute('push_notification')) {
+							$push_notification = $cdata->getCustomAttribute('push_notification')->getValue();
+						}
+						if ($cdata->getCustomAttribute('weekly_newsletter')) {
+							$weekly_newsletter = $cdata->getCustomAttribute('weekly_newsletter')->getValue();
+						}
+						if ($cdata->getCustomAttribute('whatsapp')) {
+							$whatsapp = $cdata->getCustomAttribute('whatsapp')->getValue();
+						}
+						$cfirstname = $cdata->getFirstName();
+						$clastname = $cdata->getLastName();
+						$cemail = $cdata->getEmail();
+						?>
+						<form id="checkForm">
+							<div class="page-sub-title">
+								<h2 class="title"><?= $block->escapeHtml(__('Notification')); ?></h2>
+								<p><?= $block->escapeHtml(__('Lerem ipsum dolor sit amet')); ?></p>
+							</div>
+							<div class="push-notification switch">
+								<label class="radiobutton">
+									<h4 class="tx"><?= $block->escapeHtml(__('Enable Push Notification')); ?></h4>
+									<p><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')); ?></p>
+									<input id="pushNotification" type="checkbox" name="pushNotification" value="1" <?php if ($push_notification) {
+																														echo 'checked';
+																													} ?>>
+
+									<span class="checkmark slider round"></span>
+								</label>
+							</div>
+							<hr>
+							<div class="push-notification switch">
+								<label class="radiobutton">
+									<h4 class="tx"><?= $block->escapeHtml(__('whatsapp')); ?></h4>
+									<p><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')); ?></p>
+									<input id="whatsapp" type="checkbox" name="whatsapp" value="1" <?php if ($whatsapp) {
+																										echo 'checked';
+																									} ?>>
+
+									<span class="checkmark slider round"></span>
+								</label>
+							</div>
+							<hr>
+							<div class="push-notification switch">
+								<label class="radiobutton">
+									<h4 class="tx"><?= $block->escapeHtml(__('Weekly Newsletter')); ?></h4>
+									<p><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')); ?></p>
+									<input id="weekly_newsletter" type="checkbox" name="weekly_newsletter" value="1" <?php if ($weekly_newsletter) {
+																															echo 'checked';
+																														} ?>>
+									<span class="checkmark slider round"></span>
+								</label>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+/*	let eng = document.getElementById("eng");
+	let ar = document.getElementById("ar");
+
+	let link = document.getElementById("aren");
+	let lang = link.getAttribute("value");
+	if (lang == 'Ooredoo B2B Arabic') {
+		console.log('eng');
+		eng.checked = true;
+	} else {
+		console.log('arebic');
+		ar.checked = true;
+	}
+
+
+	eng.addEventListener('click', changeLang);
+	ar.addEventListener('click', changeLang);
+
+	function changeLang() {
+		document.getElementById("ar").checked = true;
+		let link = document.getElementById("aren");
+		link.click();
+	}*/
+
+	require(['jquery', 'Magento_Ui/js/modal/modal', 'mage/url', 'mage/translate'], function($, modal, url, $t) {
+		url.setBaseUrl(BASE_URL);
+		$('document').ready(function() {
+
+			$('#checkForm').change(function() {
+
+				var siteurl = url.build('user/index/customerSetting'); 
+				var pushNotification = $('input[name="pushNotification"]:checked').val();
+				if (pushNotification == "undefined") {
+					var pushNotification = 0;
+				}
+				var whatsapp = $('input[name="whatsapp"]:checked').val();
+				if (whatsapp == "undefined") {
+					var whatsapp = 0;
+				}
+				var weekly_newsletter = $('input[name="weekly_newsletter"]:checked').val();
+				if (weekly_newsletter == "undefined") {
+					var weekly_newsletter = 0;
+				}
+				if (pushNotification) {
+					var cpushNotification = 'Yes';
+				} else {
+					var cpushNotification = 'No';
+				}
+				if (weekly_newsletter) {
+					var cweekly_newsletter = 'Yes';
+				} else {
+					var cweekly_newsletter = 'No';
+				}
+				if (whatsapp) {
+					var cwhatsapp = 'Yes';
+				} else {
+					var cwhatsapp = 'No';
+				}
+
+				var ajaxRequest = jQuery.ajax({
+					type: 'POST',
+					url: siteurl,
+					data: {
+						pushNotification: pushNotification,
+						whatsapp: whatsapp,
+						weekly_newsletter: weekly_newsletter
+					},
+					async: true,
+					dataType: 'json',
+					success: function(response) {
+						$("#nameresponce6").html('');
+						if (response.error == false) {
+							if (typeof clevertap !== 'undefined') {
+								clevertap.event.push("User Profile", {
+									"Email": "<?php echo $cemail ?>",
+									"First Name": "<?php echo $cfirstname ?>",
+									"Last Name": "<?php echo $clastname ?>",
+									"Push notification": cpushNotification,
+									"whatsapp": cwhatsapp,
+									"weekly_newsletter": cweekly_newsletter
+								});
+							}
+							var message=$t(response.message);
+							$("#nameresponce6").html('<p class="success message">' + message + '</p>');
+							setTimeout(function() {
+								$("#nameresponce6").html('');
+							}, 2000);
+						} else {
+							//alert('false');
+							var message=$t(response.message);
+							$("#nameresponce6").html('<p class="error message">' + message + '</p>');
+						}
+					},
+					error: function(result) {
+						var message=$t(result.message);
+						$("#nameresponce6").html('<p class="error message">' + message + '</p>');
+					}
+				});
+			});
+
+		});
+	});
+</script>
+
+<style>
+	#checkForm .switch {
+		position: relative;
+		display: inline-block;
+		width: 100%;
+		padding-left: 0;
+	}
+
+	#checkForm .radiobutton {
+		padding-left: 0;
+	}
+
+
+	#checkForm .switch input {
+		opacity: 0;
+		width: 0;
+		height: 0;
+	}
+
+	#checkForm .checkmark {
+		width: 44px;
+	}
+
+	#checkForm .slider {
+		position: absolute;
+		cursor: pointer;
+		top: 0;
+
+		right: 0;
+		left: auto;
+		background-color: #eee;
+
+		-webkit-transition: .4s;
+		transition: .4s;
+	}
+    #checkForm .checkmark.slider.round {
+        height: 24px;
+        border: none;
+    }
+
+	#checkForm .slider:before {
+		position: absolute;
+		content: "";
+
+		height: 15px;
+		width: 15px;
+		left: 4px;
+		bottom: 4px;
+
+		background-color: white;
+		-webkit-transition: .4s;
+		transition: .4s;
+	}
+
+	#checkForm input:checked+.slider {
+		background-color: #00b300;
+	}
+
+	#checkForm input:focus+.slider {
+		box-shadow: 0 0 1px #ffd600;
+	}
+
+	#checkForm .radiobutton input:checked~.checkmark,
+	#checkForm .radiobutton input:checked~label .checkmark {
+		border: 2px solid #00b300;
+	}
+
+	#checkForm .radiobutton input:checked~.checkmark:after,
+	#checkForm .radiobutton input:checked~label .checkmark:after {
+		opacity: 0;
+	}
+
+	.radiobutton input:checked~.checkmark,
+	.radiobutton input:checked~label .checkmark {
+		top: 0;
+	}
+
+
+	#checkForm input:focus+.slider {
+		box-shadow: 0 0 1px #2196F3;
+	}
+
+	#checkForm input:checked+.slider:before {
+		-webkit-transform: translateX(26px);
+		-ms-transform: translateX(26px);
+		transform: translateX(26px);
+
+		left: -5px;
+
+	}
+
+	/* Rounded sliders */
+	#checkForm .slider.round {
+		border-radius: 34px;
+	}
+
+	#checkForm .slider.round:before {
+		border-radius: 50%;
+	}
+</style>
