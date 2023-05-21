@@ -11,7 +11,8 @@ var config = {
             upsellProducts:         'Magento_Catalog/js/upsell-products',
             productListToolbarForm: 'Magento_Catalog/js/product/list/toolbar',
             catalogGallery:         'Magento_Catalog/js/gallery',
-            catalogAddToCart:       'Magento_Catalog/js/catalog-add-to-cart'
+            catalogAddToCart:       'Magento_Catalog/js/catalog-add-to-cart',
+
         }
     },
     config: {
@@ -20,5 +21,16 @@ var config = {
                 'Magento_Catalog/js/product/breadcrumbs': true
             }
         }
+    },
+
+    paths: {
+        owlcarousel: "Asiacell_ProductListing/js/owl.carousel"
+    },
+    shim: {
+        owlcarousel: {
+            deps: ['jquery']
+        }
     }
+
+
 };

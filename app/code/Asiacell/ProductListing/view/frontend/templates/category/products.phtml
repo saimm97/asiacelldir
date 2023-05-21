@@ -1,0 +1,39 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+use Asiacell\ProductListing\Block\Category\View;
+use Magento\Catalog\Block\Navigation;
+
+?>
+<?php
+/**
+ * Category view template
+ * @var Navigation $block4
+ * @var $block View
+ */
+
+$currentCategoryId = $block->getData()['current_category']->getId();
+
+?>
+
+
+<style>
+
+    .div1 {
+        width: 200px;
+        height: 100px;
+        border: 1px solid blue;
+        display: inline-block;
+    }
+
+
+</style>
+
+
+
+<?php if (!$block->isContentMode() || $block->isMixedMode()) :?>
+    <?= $block->getProductListHtml() ?>
+<?php endif; ?>
