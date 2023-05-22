@@ -7,7 +7,7 @@
 //dd($block4);
 $currentCategoryId = $block->getData()['current_category']->getId();
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brands')->getOptions();
+$atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brand')->getOptions();
 $categoryUrl = [];
 ?>
 
@@ -37,7 +37,7 @@ $categoryUrl = [];
 <?php  foreach ($atrributesRepository as $brand): ?>
     <?php if ($brand->getData()['value']): ?>
         <div class="div1">
-            <a href="<?php echo strtok($block->getRequest()->getUriString(), "&") . "&brands=" . $brand->getData()['value'] ?>">
+            <a href="<?php echo strtok($block->getRequest()->getUriString(), "&") . "&brand=" . $brand->getData()['value'] ?>">
                 <?php echo $brand->getData()['label'] ?>
             </a>
         </div>
