@@ -53,7 +53,7 @@
         </referenceBlock>
         <referenceContainer name="sidebar.additional">
             <block class="Magento\Framework\View\Element\Template" name="catalog.compare.sidebar"
-                   template="Magento_Catalog::product/compare/sidebar.phtml">
+                   template="Asiacell_ProductListing::product/compare/sidebar.phtml">
                 <arguments>
                     <argument name="jsLayout" xsi:type="array">
                         <item name="components" xsi:type="array">
