@@ -1,0 +1,134 @@
+<?php
+
+/** @var \Magento\Customer\Block\Address\Book $block */
+?>
+<?php $add_count = 0; ?>
+<div class="block block-addresses-default mahi">
+    <div class="block-title">
+        <div class="block-title-container">
+            <div class="block-title-main">
+                <strong><?= $block->escapeHtml(__('My Address')) ?></strong>
+            </div>
+            <div class="block-title-sub">
+                <span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')) ?></span>
+            </div>
+        </div>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="button" role="add-address" title="<?= $block->escapeHtmlAttr(__('Add New Address')) ?>" class="action primary add"><span><?= $block->escapeHtml(__('Add New Address')) ?></span></button>
+            </div>
+        </div>
+    </div>
+    <div class="block-content addressslidermob">
+    <?php $add_count = 1; ?>
+        <?php if ($_pAddsses = $block->getDefaultShipping()) : ?>           
+            <div class="box box-address-shipping address-box">
+                <strong class="box-title">
+                    <span><?= $block->escapeHtml(__('Main Address')) ?></span>
+                </strong>
+                <div class="box-content">
+                    <address>
+                        <?= $block->getAddressHtml($block->getAddressById($_pAddsses)) ?>
+                    </address>
+                </div>
+                <div class="box-actions">
+                    <a class="action delete" href="#" role="delete-address" data-address="<?= $block->escapeHtmlAttr($_pAddsses) ?>">
+                        <span><?= $block->escapeHtml(__('Remove')) ?></span>
+                    </a>
+                    <a class="action edit" href="<?= $block->escapeUrl($block->getAddressEditUrl($_pAddsses)) ?>">
+                        <span><?= $block->escapeHtml(__('Edit')) ?></span>
+                    </a>
+                </div>
+            </div>
+        <?php else : ?>
+            <div class="box box-shipping-address address-box">
+                <strong class="box-title"><span><?= $block->escapeHtml(__('Main Address')) ?></span></strong>
+                <div class="box-content">
+                    <p><?= $block->escapeHtml(__('You have no main shipping address in your address book.')) ?></p>
+                </div>
+            </div>
+        <?php endif ?>
+
+        <?php if ($_pAddsses = $block->getAdditionalAddresses()) : ?>
+            <?php foreach ($_pAddsses as $address) : ?>
+                <?php $add_count++;
+                $class = '';
+                if ($add_count > 3) {
+                    $class = 'd-none';
+                }
+                ?>
+                <div class="box box-address-additional address-box <?php echo $class; ?>">
+                    <strong class="box-title">
+                        <span></span>
+                    </strong>
+                    <div class="box-content">
+                        <address>
+                            <?= $block->getAddressHtml($block->getAddressById($address->getId())) ?>
+                        </address>
+                    </div>
+                    <div class="box-actions">
+                        <a class="action delete" href="#" role="delete-address" data-address="<?= $block->escapeHtmlAttr($address->getId()) ?>">
+                            <span><?= $block->escapeHtml(__('Remove')) ?></span>
+                        </a>
+                        <a class="action edit" href="<?= $block->escapeUrl($block->getAddressEditUrl($address->getId())) ?>">
+                            <span><?= $block->escapeHtml(__('Edit')) ?></span>
+                        </a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif ?>
+        <?php if ($add_count > 3) : ?>
+           
+        <?php endif  ?>
+    </div>
+<!--      <div class="box-actions address_action ">
+        <a class="action view_all" href="#"> <span><?php //$block->escapeHtml(__('View all Address')); ?></span>
+        </a>
+        <a class="action hide_all d-none" href="#">
+            <span><?php //$block->escapeHtml(__('Hide all Address')); ?></span>
+        </a>
+    </div> -->
+</div>
+
+<script type="text/x-magento-init">
+    {
+        ".page-main": {
+            "address": {
+                "deleteAddress": "a[role='delete-address']",
+                "deleteUrlPrefix": "<?= $block->escapeJs($block->escapeUrl($block->getDeleteUrl())) ?>id/",
+                "addAddress": "button[role='add-address']",
+                "addAddressLocation": "<?= $block->escapeJs($block->escapeUrl($block->getAddAddressUrl())) ?>"
+            }
+        }
+    }
+</script>
+<script type="text/javascript">
+    require([
+        'jquery', 'owl-carousel'
+    ], function($) {
+        $('.view_all').click(function() {
+            $('.hide_all').removeClass('d-none');
+            $('.address-box').removeClass('d-none');
+            $(this).addClass('d-none');
+
+        });
+        $('.hide_all').click(function() {
+            $('.view_all').removeClass('d-none');
+            $('.address-box:gt(2)').addClass('d-none');
+            $(this).addClass('d-none');
+        });
+//        $(window).scroll(function(){
+//            if ($(window).width() < 767) {
+//                $('.addressslidermob').owlCarousel({
+//                loop:false,
+//                margin:15,
+//                nav:false,
+//                dots:true,
+//                autoplay:false,
+//                autoplayHoverPause:false,
+//                items: 1
+//                });
+//            }
+//        });
+    });
+</script>
