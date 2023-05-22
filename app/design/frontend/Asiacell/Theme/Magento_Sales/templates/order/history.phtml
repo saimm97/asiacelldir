@@ -7,7 +7,6 @@ $startdate = date("Y-m-d", strtotime($customerSession->getCustomer()->getCreated
 $now = date('Y-m-d');
 $enddate = date('Y-m-d', strtotime($now . ' +1 day'));
 $customer_email = $customerSession->getCustomer()->getEmail();
-
 // get custom data
 $sortby = '';
 $startdate_change = "";
