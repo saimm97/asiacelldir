@@ -16,8 +16,79 @@ $isVisibleProduct = $product->isVisibleInSiteVisibility();
 $helper = $this->helper(Magento\Msrp\Helper\Data::class);
 $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinimalPriceLessMsrp($product);
 ?>
+<?php if ($_options = $block->getOptionList()): ?>
+    <?php foreach ($_options as $_option): ?>
+        <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option);
+        $checkForLabel = strtolower($block->escapeHtml($_option['label']));
+		$checkForValue = strtolower($block->escapeHtml($_option['value'])); ?>
+        <?php if($checkForLabel == 'number'){ 
+            break;
+         } ?>
+    <?php endforeach; ?>
+<?php endif; ?>
 <tbody class="cart item">
-    <tr class="item-info">
+    <?php if($checkForLabel == 'number'){ ?>
+        <tr class="item-info">
+            <td>
+                <div class="product-item-details">
+                    <strong class="product-item-name">
+                        <?php if ($block->hasProductUrl()): ?>
+                            <a href="<?= $block->escapeUrl($block->getProductUrl()) ?>"><?= $block->escapeHtml($block->getProductName()) ?></a>
+                        <?php else: ?>
+                            <?= $block->escapeHtml($block->getProductName()) ?>
+                        <?php endif; ?>
+                    </strong>
+                    <?php if ($_options = $block->getOptionList()): ?>
+                        <dl class="item-options">
+                            <?php foreach ($_options as $_option): ?>
+                                <?php 
+							$checkForLabel = strtolower($block->escapeHtml($_option['label']));
+							$checkForValue = strtolower($block->escapeHtml($_option['value']));
+                            if (
+                                $checkForLabel != 'offerid' &&
+                                $checkForLabel != 'number type' &&
+                                // $checkForLabel != 'civil id' &&
+                                $checkForLabel != 'config product id' &&
+                                $checkForLabel != 'sim type' &&
+                                $checkForLabel != 'verification type' &&
+                                $checkForLabel != 'verification level' &&
+                                $checkForLabel != 'additional sim numbers'
+                            ) {
+								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
+                            ?>
+                                <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option) ?>
+                                <dt><?= $block->escapeHtml(__($_option['label'])) ?></dt>
+                                <dd>
+                                    <?php if (isset($_formatedOptionValue['full_view'])) : ?>
+                                        <!-- $block->escapeHtml($_formatedOptionValue['full_view']) -->
+                                        <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
+                                    <?php else : ?>
+                                        <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
+                                    <?php endif; ?>
+                                    
+                                </dd>
+                            <?php } } ?>
+                            <?php endforeach; ?>
+                        </dl>
+                    <?php endif; ?>
+                    <?php if ($messages = $block->getMessages()): ?>
+                        <?php foreach ($messages as $message): ?>
+                            <div class= "cart item message <?= $block->escapeHtmlAttr($message['type']) ?>">
+                                <div><?= $block->escapeHtml($message['text']) ?></div>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                    <?php $addInfoBlock = $block->getProductAdditionalInformationBlock(); ?>
+                    <?php if ($addInfoBlock): ?>
+                        <?= $addInfoBlock->setItem($_item)->toHtml() ?>
+                    <?php endif; ?>
+                </div>
+            </td>
+        </tr>
+    
+        
+    <?php }else{ ?>
+        <tr class="item-info">
         <td data-th="<?= $block->escapeHtml(__('Item')) ?>" class="col item">
             <?php if ($block->hasProductUrl()): ?>
                 <a href="<?= $block->escapeUrl($block->getProductUrl()) ?>"
@@ -128,4 +199,5 @@ $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinima
             <?php endif; ?>
         </td>
     </tr>
+    <?php } ?>    
 </tbody>
