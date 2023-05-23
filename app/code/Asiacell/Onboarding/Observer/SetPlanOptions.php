@@ -41,6 +41,7 @@ class SetPlanOptions implements ObserverInterface
             $configProductId = isset($reqeustPost['config_product_id']) ? $reqeustPost['config_product_id'] : '';
             $selectedNumber = isset($reqeustPost['number']) ? $reqeustPost['number'] : '';
             $selectedNumberPrice = isset($reqeustPost['number_price']) ? (float) $reqeustPost['number_price'] : '';
+            $selectedNumberReserve = isset($reqeustPost['reservation_price']) ? (float) $reqeustPost['reservation_price'] : '';
             $simType = isset($reqeustPost['sim_type']) ? $reqeustPost['sim_type'] : '';
             $portinNumber = isset($reqeustPost['portin_number']) ? $reqeustPost['portin_number'] : '';
             $simId = isset($reqeustPost['sim_id']) ? $reqeustPost['sim_id'] : '';
@@ -68,6 +69,12 @@ class SetPlanOptions implements ObserverInterface
                             $additionalOptions['selected_number_price'] = [
                                 'label' => 'Number Price',
                                 'value' => $selectedNumberPrice
+                            ];
+                        }
+                        if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
+                            $additionalOptions['selected_number_reserve'] = [
+                                'label' => 'Reservation Price',
+                                'value' => $selectedNumberReserve
                             ];
                         }
                         if ($simType != '') {
