@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <container name="order.success.additional.info" label="Order Success Additional Info"/>
+            <block class="Asiacell\Order\Block\Details" name="asiacell.get.order.details" template="Magento_Checkout::order/order-success.phtml" after="-">
+                <block class="Asiacell\Order\Block\Details" name="order.totals" template="Magento_Checkout::order/success/totals.phtml">
+                    <arguments>
+                        <argument name="label_properties" xsi:type="string">class="table-method"</argument>
+                        <argument name="value_properties" xsi:type="string">class="number"</argument>
+                    </arguments>
+                    <block class="Asiacell\Order\Block\Tax" name="tax" template="Magento_Checkout::order/success/tax.phtml"/>
+                </block>
+            </block>
+        </referenceContainer>
+        <referenceBlock name="checkout.success" remove="true"/>
+        <referenceBlock name="page.main.title" remove="true"/>
+    </body>
+</page>
