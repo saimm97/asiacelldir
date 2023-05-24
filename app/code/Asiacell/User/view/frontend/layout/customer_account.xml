@@ -9,6 +9,7 @@
                 </arguments>
             </block>
         </referenceBlock>
+         <referenceContainer name="sidebar.additional" remove="true" />
         <referenceBlock name="customer-account-navigation-account-edit-link" remove="true"/>
         <referenceBlock name="customer-account-navigation-downloadable-products-link" remove="true"/>
         <referenceBlock name="customer-account-navigation-magento-invitation-link" remove="true"/>
