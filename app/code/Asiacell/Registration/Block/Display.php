@@ -1,6 +1,6 @@
 <?php
 
-namespace AsiaCell\Registration\Block;
+namespace Asiacell\Registration\Block;
 
 use Magento\Framework\View\Element\Template;
 

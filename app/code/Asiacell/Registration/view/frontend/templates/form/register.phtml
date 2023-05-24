@@ -26,6 +26,7 @@ $createAccountButtonViewModel = $block->getData('create_account_button_view_mode
 $otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
 $otpAction = $block->getUrl('otp');
 $otpValidateAction = $block->getUrl('otp/index/validate');
+$otpEnterPath = $this->getUrl() . "otp_form";
 $otpExpiry = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->otpExpiry();
 
 if ($otpExpiry <= 60 || $otpExpiry >300) {
@@ -58,53 +59,99 @@ if($logintypes=='email')
 <?= $block->getChildHtml('customer.form.register.extra') ?>
 
 <style type="text/css">
-.page-title-wrapper {
-    display: none;
-}
+    .page-title-wrapper {
+        display: none;
+    }
 </style>
 
 <section class="new-customer-account">
     <div class="block block-customer-register white-box-shadow">
         <h2 class="title-txt"><?= __('Profile Information') ?></h2>
 
-        <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>" method="post" class="fieldset register-fieldset">
+        <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getUrl('otp')) ?>" method="post" class="fieldset register-fieldset">
 
-            <div class="field">
-                <label class="labels d-block" for="hello"><?= __('NAME') ?></label>
-                <input type="text" id="name" name="firstname"  class="input-text mb-0" />
+            <div id="userProfile">
+
+                <div class="field">
+                    <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
+                    <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
+                </div>
+
+
+                <div class="field">
+                    <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
+                    <input  type="text" id="name" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
+                </div>
+
+                <div class="field">
+                    <label class="labels d-block" for="form3Example4cg"><?= __('PASSWORD') ?></label>
+                    <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
+                </div>
+                <div class="field mb-5">
+                    <label class="labels d-block" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
+                    <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confrim Password" />
+                </div>
+
+
+                <div class="field">
+                    <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
+                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="8" placeholder="Enter Phone Number" />
+                    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+                    <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
+
+                </div>
+
+                <input type="hidden" id="country_Cwwode" name="country_code1"  value="+92" />
+
+
+
+                <div class="form-check justify-content-center mb-5">
+                    <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
+                    <label class="form-check-label" for="privacyStatement">
+                        <p></p>
+                        <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms of Services') ?></a>
+                    </label>
+                </div>
             </div>
-            <div class="field">
-                <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
-                <input type="email" id="email" name="email"  class="input-text mb-0" />
-            </div>
-            <div class="field">
-                <label class="labels d-block" for="form3Example4cg"><?= __('PASSWORD') ?></label>
-                <input type="password" id="password" name="password"  class="input-text mb-0" />
-            </div>
-            <div class="field mb-5">
-                <label class="labels d-block" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
-                <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" />
-            </div>
-            <div class="form-check justify-content-center mb-5">
-                <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
-                <label class="form-check-label" for="privacyStatement">
-                    <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms of Services') ?></a>
-                </label>
-            </div>
+
             <input type="hidden" id="name" name="lastname" value="test"  class="input-text mb-0" />
             <input type="hidden" id="name" name="lastname" value="test"  class="form-control form-control-lg" />
 
             <div class="d-flex justify-content-center">
-                <button type="submit" id="registerBtn" class="action register-btn primary d-block"><?= __('Register') ?></button>
+                <button type="button" id="registerBtn" class="action register-btn primary d-block"><?= __('Register') ?></button>
             </div>
+
+            <div id="OTPcontainer">
+                <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
+                    <p class="help-tip row">
+                        <a class="resend_otp col-4" href="#"><span><?= __('Resend PIN') ?></span></a>
+                        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-4">
+                        <div class="otp-title"><?= __("Enter OTP") ?></div>
+                    </div>
+                    <div class="col-8">
+                        <div class="opt_fields field-set otp-fields-box">
+                            <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        </div>
+                        <div id="responce"></div>
+    <!--                    <div id="responce1"></div>-->
+                    </div>
+                </div>
+            </div>
+
         </form>
     </div>
 </section>
 
+
 <script type="text/x-magento-init">
  {
         "*": {
-            "AsiaCell_Registration/js/registration": {}
+            "Asiacell_Registration/js/registration": {}
         }
  }
 </script>

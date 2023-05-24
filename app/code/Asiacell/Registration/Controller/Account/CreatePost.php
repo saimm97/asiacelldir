@@ -5,7 +5,7 @@
  */
 declare(strict_types=1);
 
-namespace AsiaCell\Registration\Controller\Account;
+namespace Asiacell\Registration\Controller\Account;
 
 use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Customer\Api\CustomerRepositoryInterface as CustomerRepository;
@@ -19,6 +19,7 @@ use Magento\Customer\Model\Account\Redirect as AccountRedirect;
 use Magento\Customer\Model\CustomerExtractor;
 use Magento\Customer\Model\Metadata\FormFactory;
 use Magento\Customer\Model\Registration;
+use Magento\Customer\Model\ResourceModel\Customer\CollectionFactory;
 use Magento\Customer\Model\Session;
 use Magento\Customer\Model\Url as CustomerUrl;
 use Magento\Framework\Api\DataObjectHelper;
@@ -153,6 +154,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
      * @var ScopeConfigInterface
      */
     protected $scopeConfig;
+    private CollectionFactory $customerFactory;
 
     /**
      * @param Context $context
@@ -174,6 +176,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
      * @param DataObjectHelper $dataObjectHelper
      * @param AccountRedirect $accountRedirect
      * @param CustomerRepository $customerRepository
+     * @param CollectionFactory $customerRepository
      * @param Validator $formKeyValidator
      *
      * @SuppressWarnings(PHPMD.ExcessiveParameterList)
@@ -198,6 +201,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
         DataObjectHelper $dataObjectHelper,
         AccountRedirect $accountRedirect,
         CustomerRepository $customerRepository,
+        CollectionFactory $customerFactory,
         Validator $formKeyValidator = null
     ) {
         $this->session = $customerSession;
@@ -219,6 +223,8 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
         $this->accountRedirect = $accountRedirect;
         $this->formKeyValidator = $formKeyValidator ?: ObjectManager::getInstance()->get(Validator::class);
         $this->customerRepository = $customerRepository;
+        $this->customerFactory = $customerFactory;
+
         parent::__construct($context);
     }
 
@@ -353,6 +359,8 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $resultRedirect->setPath('*/*/');
             return $resultRedirect;
         }
+        $mobile = $this->getRequest()->getParam('mobile_number');
+        $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load();
 
         if (!$this->getRequest()->isPost()
             || !$this->formKeyValidator->validate($this->getRequest())
