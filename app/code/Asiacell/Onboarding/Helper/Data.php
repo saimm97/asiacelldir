@@ -11,6 +11,9 @@ use Magento\Customer\Api\GroupRepositoryInterface;
 
 class Data extends \Magento\Framework\App\Helper\AbstractHelper
 {
+    const EN_STORE_ID = 'store_settings/store_settings/en_store_id'; 
+    const AR_STORE_ID = 'store_settings/store_settings/ar_store_id';
+    
     const ENABLE_API = 'api_settings/general_settings/enabled';
     const API_URL = 'api_settings/general_settings/api_url';
     const API_USERNAME = 'api_settings/general_settings/username';
@@ -243,5 +246,53 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
 
         return $this->priceCurrency->format($price, $includeContainer, $precision);
+    }
+    public function getEnStoreId()
+    {
+        return $this->scopeConfig->getValue(
+            self::EN_STORE_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    } 
+
+    public function getArStoreId()
+    {
+        return $this->scopeConfig->getValue(
+            self::AR_STORE_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    public function getPriceUpdated($price)
+    {
+        $newPrice = $price;
+        $priceNumber = floor($price);
+        $fraction = $price - $priceNumber;
+        if ($fraction > 0 && $fraction < 1) {
+            $precision = 3;
+        } else {
+            $precision = 0;
+        }
+        $newPrice = number_format($price, $precision);
+        return $newPrice;
+    }
+
+    public function getSimOnboardingAttributeAets($storeId = '')
+    {
+        if ($storeId == '') {
+            $storeId = $this->storeManager->getStore()->getId();
+        }
+        $attribute_sets = array();
+        $sim_onboarding_attribute_sets =  $this->scopeConfig->getValue(
+            self::SIM_ONBOARDING_ATTRIBUTE_SETS,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+        if ($sim_onboarding_attribute_sets != '') {
+            $attribute_sets = explode(',', $sim_onboarding_attribute_sets);
+        }
+        return $attribute_sets;
     }
 }

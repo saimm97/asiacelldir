@@ -78,7 +78,6 @@ var_dump($subcats); */
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
-                                            
                                             <div class="">
                                                 <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
@@ -101,12 +100,12 @@ var_dump($subcats); */
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Options')) ?></div>
                                             <div class="radio_options">
                                                 <div class="poption reserve_radio selected_purchase_option">
-                                                    <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('reservation')) ?>" checked />
+                                                    <input type="radio" id="reservation_opt" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('reservation')) ?>" checked />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Reservation')) ?></label>
                                                 </div>
                                                 <div class="poption buy_radio">
-                                                    <input type="radio" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('buy')) ?>" />
+                                                    <input type="radio" id="buy_opt" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('buy')) ?>" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Buy')) ?></label>
                                                 </div>
@@ -118,7 +117,8 @@ var_dump($subcats); */
                                         </div>
                                         <div class="back_proceed_buttons">
                                             <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
-                                            <button type="button" class="sp_proceed"><?= $block->escapeHtml(__('Proceed')) ?></button>
+                                            <button type="button" class="sp_continue"><?= $block->escapeHtml(__('Continue')) ?></button>
+                                            <button type="button" class="sp_proceed" style="display:none;"><?= $block->escapeHtml(__('Proceed')) ?></button>
                                         </div>
                                     </div>
                                 </div>
@@ -261,16 +261,25 @@ var_dump($subcats); */
                 $(this).closest('.spcat_content').find('.spcat_desc').hide();
                 $(this).closest('.spcat_content').find('.number_order_details').show();
             });
+            $(document).on('click','.sp_continue',function(){
+                $(this).closest('.spcat_content').find('.purchase_options').show();
+                $(this).closest('.spcat_content').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
+                $("#reservation_opt").attr('checked', true).trigger('click');
+                $('.poption buy_radio').addClass('selected_purchase_option');
+                $(this).hide();
+                $(this).closest('.back_proceed_buttons').find('.sp_proceed').show();
+            });
             $(document).on('click','.sp_proceed',function(){
                 var selectedOpt = $(".purchase_options input[name='purchase_option_val']:checked").val();
                 var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
                 var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPrice = $('.user-prepaid-option-price').val();
+                var simPurchaseOpt = $('.user-prepaid-option').val();
                 var simtype = $('.user-sim-type').val();
                 
                 //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice)
                 if(selectedOpt){
-                    addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype);
+                    addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
                 }
             });
             $(document).on('click','.action.search',function(){
@@ -305,9 +314,6 @@ var_dump($subcats); */
                 $(this).find('.toggle-number-select').prop("checked",1);
                 var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 $(this).closest('.create_own_number_container').find('.user-selected-number').val(selNumber);
-                $(this).closest('.spcat_content').find('.purchase_options').show();
-                $(this).closest('.spcat_content').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
-                $(this).closest('.spcat_content').find('.contact_number_div').show();
                 $('.order-selected-number').html(selNumber);
                 
             });
@@ -326,10 +332,12 @@ var_dump($subcats); */
                         $('.product-main-price').show();
                         $('.product-reservation-price').hide();
                         selectedprice = $('.product-main-price .order-number-price').val();
+                        $(this).closest('.spcat_content').find('.contact_number_div').hide();
                     }else{
                         $('.product-main-price').hide();
                         $('.product-reservation-price').show();
                         selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                        $(this).closest('.spcat_content').find('.contact_number_div').show();
                         
                     }
                     $(this).closest('.create_own_number_container').find('.user-prepaid-option-price').val(selectedprice);
@@ -455,7 +463,7 @@ var_dump($subcats); */
             }
         }
 
-        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype) {
+        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt) {
             $('.number-selection-confirm').attr('disabled', true);
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
@@ -480,7 +488,7 @@ var_dump($subcats); */
                 value: 'free'
             });
             postData.push({
-                name: 'number_price',
+                name: (simPurchaseOpt=='buy' ? 'number_price': 'reservation_price'),
                 value: selNumberPrice
             });
             postData.push({

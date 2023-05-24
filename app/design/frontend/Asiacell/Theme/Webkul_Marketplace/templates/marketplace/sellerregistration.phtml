@@ -51,7 +51,7 @@ if ($helper->getPageLayout() == 2) {
             </div>
             <div class="col-md-5 field required">
                 <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
-                <input type="text" id="contact_number" name="contact_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                <input type="text" id="mobile_number" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
             </div>
         </div>
         <div class="d-flex flex-wrap">
@@ -79,12 +79,6 @@ if ($helper->getPageLayout() == 2) {
             </div>
         </div>
         <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="col-md-10 field required">
-                    <label class="label"><?= /* @noEscape */ __('Document From Ministry');?></label>
-                    <input type="text" id="document_ministry" name="document_ministry" value="" title="<?= $escaper->escapeHtml(__('Document From Ministry')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
-                </div>
-            </div>
             <div class="col-md-5">
                 <div class="field required profileurl" id="wantptr">
                     <label class="label">
@@ -154,6 +148,7 @@ if ($helper->getPageLayout() == 2) {
             </div>
         </div>
         <div class="d-flex flex-wrap mt-5 mb-5" id="file_div">
+            <label for="password" class="label"><span>5 Attachment (2 Mandatory)</span></label>   
             <div class="col-md-7">
                 <div class="col-md-12">
                     <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
@@ -163,11 +158,14 @@ if ($helper->getPageLayout() == 2) {
                     <input type="file" name="upload_document_file[1]" class="upload_document_file required-entry" data-validate="{required:true}">
                     <sapn class="file-error"></sapn>
                 </div>
-                <div class="col-md-12">
-                    <button type="button" name="add" id="add" class="btn"><?= $escaper->escapeHtml(__('Add')) ?></button>
-                </div>
             </div>
         </div>
+        <span>allowed file type (pdf,doc,xls,docx) 2Mb </span>
+        <div class="d-flex flex-wrap mt-5 mb-5">
+            <div class="col-md-12">
+                <button type="button" name="add" id="add" class="btn"><?= $escaper->escapeHtml(__('Add')) ?></button>
+            </div>
+        </div>    
         <div class="d-flex flex-wrap">
             <div class="col-md-7">   
                 <div class="field required mb-4" id="wk-termsconditions-box">
@@ -242,12 +240,12 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
     require(['jquery', 'jquery/ui'], function($){
         $(document).ready(function(){
             var i=1;
-            var maxField = 5;
+            var maxField = 4;
             var minField = 1;
             $('#add').click(function(){
                 if(i < maxField){ 
                     i++;
-                    $("#file_div").append("<div><input required='' class='required-entry' type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
+                    $("#file_div .col-md-7").append("<div class='col-md-12'><input required='' class='required-entry' type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
                     $('.btn_remove').show();
                 }
             });
@@ -263,11 +261,11 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             });
             $('.upload_document_file').bind('change', function() {
                 const size = (this.files[0].size / 1024 / 1024).toFixed(2);
-                if (size > 5) {
+                if (size > 2) {
                     if ($(".mage-error").length) {
-                        $(this).next().next().text("Sorry!! Max allowed file size is 5MB").show();
+                        $(this).next().next().text("Sorry!! Max allowed file size is 2MB").show();
                     } else {
-                        $(this).next().text("Sorry!! Max allowed file size is 5MB").show();
+                        $(this).next().text("Sorry!! Max allowed file size is 2MB").show();
                     }
                     $(this).replaceWith($(this).val('').clone(true));
                 } else {

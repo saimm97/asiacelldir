@@ -41,7 +41,7 @@ class Uploadfile extends Action
           if (isset($files['tmp_name']) && strlen($files['tmp_name']) > 0) {
             try {
               $uploader = $this->_fileUploaderFactory->create(['fileId' => 'upload_document_file['.$i.']']);
-              $uploader->setAllowedExtensions(['jpg', 'jpeg', 'gif', 'png', 'pdf', 'doc','xls']);
+              $uploader->setAllowedExtensions(['pdf', 'doc','xls']);
               $uploader->setAllowCreateFolders(true);
               $uploader->setAllowRenameFiles(true);
               

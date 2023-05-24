@@ -4,7 +4,6 @@ namespace Asiacell\Navigation\Model\Layer\Filter;
 
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\StateException;
-use Mirasvit\LayeredNavigation\Api\Data\AttributeConfigInterface;
 use Mirasvit\LayeredNavigation\Model\Config\HorizontalBarConfig;
 use Mirasvit\LayeredNavigation\Model\Config\Source\HorizontalFilterOptions;
 use Mirasvit\LayeredNavigation\Model\ResourceModel\Fulltext\Collection;
@@ -71,14 +70,11 @@ class DecimalPlugin
             } else {
                 $facets = $productCollection->getFacetedData($attribute->getAttributeCode());
             }
-//            dd("sdfsdf");
 
             $this->facetedData = $facets;
-            $result = $this->facetedData;
         }
-        // Modify or process the result if needed
 
         // Return the modified or processed result
-        return $result;
+        return $this->facetedData;
     }
 }
