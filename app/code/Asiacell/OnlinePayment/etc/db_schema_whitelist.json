@@ -1,0 +1,58 @@
+{
+    "online_payment_cc_dc": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "transaction_id": true,
+            "tracking_id": true,
+            "bank_ref_no": true,
+            "order_status": true,
+            "failure_message": true,
+            "payment_mode": true,
+            "card_name": true,
+            "status_code": true,
+            "status_message": true,
+            "currency": true,
+            "amount": true,
+            "billing_name": true,
+            "billing_address": true,
+            "billing_city": true,
+            "billing_state": true,
+            "billing_zip": true,
+            "billing_country": true,
+            "billing_tel": true,
+            "billing_email": true,
+            "delivery_name": true,
+            "delivery_address": true,
+            "delivery_city": true,
+            "delivery_state": true,
+            "delivery_zip": true,
+            "delivery_country": true,
+            "delivery_tel": true,
+            "merchant_param1": true,
+            "merchant_param2": true,
+            "merchant_param3": true,
+            "merchant_param4": true,
+            "merchant_param5": true,
+            "vault": true,
+            "offer_type": true,
+            "offer_code": true,
+            "discount_value": true,
+            "mer_amount": true,
+            "response_code": true,
+            "billing_notes": true,
+            "trans_date": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "ONLINE_PAYMENT_CC_DC_TRANSACTION_ID": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "online_payment_cc_db_txn_id": true
+        }
+    }
+}
