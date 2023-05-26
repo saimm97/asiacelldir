@@ -301,12 +301,12 @@ define([
                     }, 2000);
 
                 } else {
-                    $("#nameresponce").html('<p class="error message">' + result.message + '</p>');
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
                 }
             },
             error: function(result) {
                 $('.check_otp1').removeProp('disabled');
-                $("#nameresponce").html('<p class="error message">' + result.message + '</p>');
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
             }
         });
     }     
