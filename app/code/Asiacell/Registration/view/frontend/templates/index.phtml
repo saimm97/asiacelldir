@@ -1,0 +1,87 @@
+<?php
+/**
+ * Webkul Software
+ *
+ * @category  Webkul
+ * @package   Webkul_Otp
+ * @author    Webkul
+ * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
+ * @license   https://store.webkul.com/license.html
+ */
+/** @var Template $block */
+
+use Magento\Framework\View\Element\Template;
+
+///** @var \Magento\Customer\Block\Form\Register $block2 */
+
+$otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
+$isModuleEnable = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isModuleEnable();
+$enableAtRegistration = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isEnableAtRegistration();
+$submitButtonText = __("Submit");
+//if ($isModuleEnable && $enableAtRegistration):
+    $otpAction = $block->getUrl('otp');
+    $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
+<!--    <div class="wk-otp-loading-mask">-->
+<!--        <div class="wk-otp-loader"></div>-->
+<!--    </div>-->
+<!--    <div id="otp_modal">-->
+<!--        <div class= "otp_popup">-->
+<!--            <div class="otp_response"></div>-->
+<!--            <div class="otp_action">-->
+<!--                <input name="otp" type="password" class="user_otp" id="user_otp" autocomplete="off">-->
+<!--                <button class="submit_otp" style="margin-bottom:4px;">--><?php //= /* @noEscape */ $submitButtonText;?><!--</button>-->
+<!--            </div>-->
+<!---->
+<!--        </div>-->
+<!--    </div>-->
+<style>
+    .verify_otp
+    {
+        margin-top: 132px;
+    }
+
+</style>
+
+<form type="post" name="verify_otp" class="verify_otp">
+
+    <p> Enter the Received OTP </p>
+    <input type="hidden"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
+
+    <input type="number" placeholder="Enter OTP" name="otp_verify" maxlength="4">
+
+    <button type="button" class="submit_otp" name="otp_verify_btn"> Submit </button>
+    <span class="otp-time col-8 text-align-right" id="otp_timer" ></span>
+
+</form>
+
+<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
+    <p class="help-tip row">
+        <a class="resend_otp col-4" href="#"><span><?= __('Resend PIN') ?></span></a>
+        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+</div>
+<div id="responce"></div>
+
+
+<!--    --><?php //$optionElements = [
+//    'resendText' => __("didn't receive the code? Click here to resend"),
+//    'validateNumberError' => __("Please enter a valid number."),
+//    'otpAction' => $otpAction,
+//    'otpValidateAction' => $otpValidateAction
+//];
+//    $serializedData = $otpBlock->helper(\Magento\Framework\Json\Helper\Data::class)->jsonEncode($optionElements);?>
+<!--    <script type="text/x-magento-init">-->
+<!--    {-->
+<!--    "*":{-->
+<!--            "verifyOtp": --><?php //= /* @noEscape */ $serializedData;?>
+<!--        }-->
+<!--    }-->
+<!--    </script>-->
+<!--<script>-->
+
+<script type="text/x-magento-init">
+ {
+        "*": {
+            "Asiacell_Registration/js/otpVerify": {}
+        }
+ }
+</script>

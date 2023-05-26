@@ -1,12 +1,32 @@
 define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils'],function($){
     "use strict";
     //
-
+    $('#OTPcontainer').hide();
+    // $( document ).ready(function() {
+    //     $("#userProfile").hide();
+    // });
     $("input:not([type=checkbox])").blur(function(e){
         emptyCheck(this.id,e);
     });
 
-    console.log($('input[name="country_code"]'));
+    // $('#mobile_number').on('input',function () {
+    //   if($('#mobile_number').val().length == 8) {
+    //       $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
+    //   } else {
+    //       $(".mobile_numbererror").empty();
+    //   }
+    // })
+
+    // $("input[name='mobile_number']").onkeyup(function(e) {
+    //
+    //     alert(this.val);
+    //     if (this.val.length > 8) {
+    //         alert("Sdsdsdf");
+    //     }
+    // });
+
+
+        console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
         regi_email = $('#email'),
         countryCodeInput = $('input[name="country_code"]');
@@ -26,7 +46,14 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
         }
     });
+    var interval = null;
 
+
+
+    $('#sendOTP').click(function () {
+        sendMobileOtpAjax();
+
+    })
 
     $('#registerBtn').click(function (e) {
         IsEmail('email',e);
@@ -37,6 +64,82 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if (!($("input[id='privacyStatement']").prop('checked'))) {
             alert("You need to agree to the AsiaCell's Privacy Statements First");
         }
+
+
+        if($('#mobile_number').val().length == 8) {
+            $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
+        } else {
+            $(".mobile_numbererror").empty();
+            sendMobileOtpAjax()
+        }
+
+
+
+        // var ajaxValidate = jQuery.ajax({
+        //     url: '/amsociallogin/account/checkLogin',
+        //     data: {
+        //         'regi_email': email_address,
+        //         'mobile': mobile,
+        //         'country_code': country_code
+        //     },
+        //     async: true,
+        //     type: 'POST',
+        //     showLoader: true,
+        //     success: function(result) {
+        //         if (result.error) {
+        //             /*if (grecaptcha.getResponse() == "") {
+        //                 var message = $t('<div class="error field-error">recaptcha required</div>');
+        //                 $('.g-recaptcha').after(message);
+        //                 return false;
+        //             } */
+        //             if (mobile) {
+        //                 if ($.trim(mobileNumber.val())) {
+        //                     if (mobileNumber.intlTelInput('isValidNumber')) {
+        //                         countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
+        //                         sendMobileOtpAjax();
+        //                         $('.createotp').prop('disabled', true);
+        //                         return true;
+        //                     }
+        //                     var message = $t('Please enter a valid mobile number');
+        //                     $('#mobile_number').after('<div class="error field-error">'+message+'.</div>');
+        //                     return false;
+        //
+        //                 }
+        //             } else {
+        //                 var form = $("#form-validate");
+        //                 registerwithmobile(form);
+        //             }
+        //         } else {
+        //             console.log(result.type);
+        //             if (result.type=='phone_number') {
+        //                 if ($.trim(mobileNumber.val())) {
+        //                     if (mobileNumber.intlTelInput('isValidNumber')) {
+        //                         countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
+        //                         var message = $t('There is already an account with this phone number.');
+        //                         jQuery('#responce2').text(message);
+        //                         setTimeout(function(){
+        //                             window.location.href = "/customer/account/login/";
+        //                         }, 10000);
+        //                         return true;
+        //                     }
+        //                     var message = $t('Please enter a valid mobile number.');
+        //                     $('#mobile_number').after('<div class="error field-error">' + message + '</div>');
+        //                     return false;
+        //
+        //                 }
+        //             } else {
+        //                 var message = $t('There is already an account with this Email.');
+        //                 jQuery('#responce2').text(message);
+        //                 setTimeout(function(){
+        //                     window.location.href = "/customer/account/login/";
+        //                 }, 10000);
+        //                 //window.location.href = "/customer/account/login/";
+        //             }
+        //         }
+        //     }
+        // });
+
+
     });
 
     function IsEmail(email,e) {
@@ -178,7 +281,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         document.getElementById("otp_timer").innerHTML = "";
         var itemId = jQuery(".iti__selected-flag").text();
         var country_code = itemId.substring(1, itemId.length);
-        var formKey = $('input[name="form_key"]').val();
+        // var formKey = $('input[name="form_key"]').val();
         var mobile = $('#mobile_number').val();
         if (!$.isNumeric(mobile)) {
             mobile = $('#mobile_number').val();
@@ -195,7 +298,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             url: $('#otp_url').val(),
             data: {
                 'resend': resendFlag,
-                'form_key': formKey,
+                // 'form_key': formKey,
                 'mobile': mobile,
                 'country_code': country_code
             },
@@ -203,14 +306,21 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             showLoader: true,
             type: 'POST',
             success: function(result) {
+
+                console.log(result)
                 $('.check_otp').removeProp('disabled');
-                if (!result.error) {
+                alert($('#otp_verify').val());
+                window.location.href = $('#otp_verify').val();
+                alert("sdfeeeeeeeeeeeeeeeeeeeeeeeeeeesdf");
+                $('#form-validate').hide();
+                $('#OTPcontainer').show();
+                // if (!result.error) {
                     SetOTPTimer();
-                    jQuery("#notmobileotp").css("display", "none");
-                    jQuery("#otp_wrap").css("display", "block");
-                    var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
-                    jQuery(".user_number").text(mobilenew);
-                }
+                //     jQuery("#notmobileotp").css("display", "none");
+                //     jQuery("#otp_wrap").css("display", "block");
+                //     var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
+                //     jQuery(".user_number").text(mobilenew);
+                // }
             },
             error: function(result) {
                 $('.check_otp').removeProp('disabled');
@@ -383,6 +493,23 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         });
     }
 
-
+    function checkOTP() {
+        var otps = $("input[name='otps[]']").map(function() {
+            return $(this).val();
+        }).get();
+        otps = otps.join('');
+        if ($('#otp_timer').text() == 'EXPIRED') {
+            $('.resend_otp').removeClass('disabled');
+            var message = $t('PIN expired.');
+            jQuery('#responce').text(message);
+        } else {
+            if (otps != "" && $.isNumeric(otps) && otps > 0) {
+                validatesOtp(otps);
+            } else {
+                var message = $t('Please enter a valid number.');
+                jQuery('#responce').text(message);
+            }
+        }
+    }
 
 });

@@ -2,9 +2,30 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
     <referenceBlock name="customer_form_register">
+        <block class="Magento\Framework\View\Element\Template" name="email_verfication" template="Asiacell_Registration::index.phtml" />
         <action method="setTemplate">
-            <argument name="template" xsi:type="string">AsiaCell_Registration::form/register.phtml</argument>
+            <argument name="template" xsi:type="string">Asiacell_Registration::form/register.phtml</argument>
         </action>
     </referenceBlock>
+
+
+<!--        <referenceContainer name="content">-->
+<!--            <block class="Asiacell\Registration\Block\Form\OTPDisplay" name="customer_edit" template="Asiacell_Registration::form/otp.phtml" >-->
+<!--&lt;!&ndash;                <container name="form.additional.info" as="form_additional_info"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                <arguments>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <argument name="viewModel" xsi:type="object">Asiacell_Registration::form/otp.phtml</argument>&ndash;&gt;-->
+<!--&lt;!&ndash;                </arguments>&ndash;&gt;-->
+<!--            </block>-->
+<!--        </referenceContainer>-->
+
+
+
+
+
+
+
+
+
+
     </body>
 </page>
