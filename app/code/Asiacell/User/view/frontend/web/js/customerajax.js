@@ -10,7 +10,7 @@ define([
         var $element = $(element);
         var AjaxUrl = config.AjaxUrl;
         
-                url.setBaseUrl(BASE_URL);
+        url.setBaseUrl(BASE_URL);
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
         
@@ -199,7 +199,7 @@ define([
             document.getElementById("otp_timers").innerHTML = "";
             $('.resend_otps').addClass('disabled');
             var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
-            var countrycode = '';
+            var countrycode =$('#country_code').val();
             var cmobilenumber = mobilenumber;
             $('.myinputs').val('');
             $('.check_otp1').prop('disabled', true);
@@ -274,7 +274,7 @@ define([
         $("#nameresponce6").html('');
         $(".error").remove();
 
-        var country_code = '';//$('#country_code').val();
+        var country_code = $('#country_code').val();
         var mobile_number = $('#mobile').val();
         var siteurl = url.build('user/account/validateotp');
         var ajaxValidate = jQuery.ajax({

@@ -8,6 +8,7 @@ use Magento\Framework\Controller\Result\JsonFactory;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use Webkul\Otp\Api\OtpRepositoryInterface;
 
 class Validateotp extends Action
 {   
@@ -40,7 +41,7 @@ class Validateotp extends Action
      */
     private $customer;
     protected $_customerSession;
-
+    protected $otpRepositoryInterface;
     /**
      * View constructor.
      * @param Context $context
@@ -55,6 +56,7 @@ class Validateotp extends Action
          \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
         \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         \Magento\Customer\Model\Customer $customer,
+        OtpRepositoryInterface $otpRepositoryInterface,
         \Magento\Customer\Model\Session $customerSession)
     {
  
@@ -66,6 +68,7 @@ class Validateotp extends Action
         $this->_customerSession = $customerSession; 
         $this->resultRedirectFactory = $resultRedirectFactory;
         $this->customerFactory = $customerFactory;
+        $this->otpRepositoryInterface = $otpRepositoryInterface;
         parent::__construct($context);
     }
  
@@ -75,42 +78,73 @@ class Validateotp extends Action
      */
     public function execute()
     {
-        /** @var \Magento\Framework\Controller\Result\Json $result */
-        $websiteId = (int)$this->storeManager->getWebsite()->getId();
-        //echo "otpcontroller"; exit();
          $otp = $this->getRequest()->getPost('user_otp'); 
          $mobile_number = $this->getRequest()->getPost('mobile_number');
          $country_code = $this->getRequest()->getPost('country_code'); 
+         $cmobile_number = $country_code . $mobile_number;
          
-        if ($mobile_number && $otp) { 
-        $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile_number)->load();
-        $coll=$collection->getData(); 
-            if ($coll) {
-                $collection=$coll[0];
-                $customer = $this->customer;
-                if ($websiteId) {
-                    $customer->setWebsiteId($websiteId);
-                }
-                 $customer->loadByEmail($collection['email']);
-                 $customerOtp=$customer->getCustomerOtp();
-                   if ($customerOtp == $otp) {
-                    $this->_customerSession->setCustomerAsLoggedIn($customer);
-                    $result = ['error' => false, 'success' => true, 'message' => __('Login Successfull')];
+         $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number);
+            if (is_array($otpData->getData())) {
+                $updated_at = $otpData->getUpdatedAt();
+                $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
+                $today = date("Y-m-d H:i:s");
+                if ($otpData->getOtp() == $otp) {
+                    if (strtotime($newTime) >= strtotime($today)) {
+                        try {
+                            $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
+                        } catch (\Exception $e) {
+                            $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
+                        }
+                    } else {
+                        $result = ['error' => true, 'success' => false, 'message' => __('OTP expired.')];
+                    }
                     $this->getResponse()->setBody(json_encode($result))->sendResponse();
-                   }else{
-                    $result = ['error' => true, 'success' => true, 'message' => __('Verification Failed! Incorrect PIN')];
+                } else {
+                    $this->verifyOtpLocally($mobile_number,$otp);
+                    $result = ['error' => true, 'success' => false, 'message' => __('You have entered a wrong code. Please try again.')];
                     $this->getResponse()->setBody(json_encode($result))->sendResponse();
-                   }    
-            }else{
-                    $result = ['error' => true, 'success' => false, 'message' => __('Enter a Valid registered mobile number')];
-                    $this->getResponse()->setBody(json_encode($result))->sendResponse();
-               
-            }
-        }
-        
-        
 
-        
+                }
+            } else {
+                $this->verifyOtpLocally($mobile_number,$otp);
+                $result = ['error' => true, 'success' => false, 'message' => __('Something Went Wrong.')];
+                $this->getResponse()->setBody(json_encode($result))->sendResponse();
+
+            }
+
+    }    
+    public function verifyOtpLocally($mobile_number, $otp)
+    {   
+            if ($mobile_number && $otp) { 
+                /** @var \Magento\Framework\Controller\Result\Json $result */
+                $websiteId = (int)$this->storeManager->getWebsite()->getId();
+                $collection=$this->customerFactory->create()->addAttributeToSelect("*")
+                ->addAttributeToFilter("mobile_number", $mobile_number)->load();
+                $coll=$collection->getData(); 
+                    if ($coll) {
+                        $collection=$coll[0];
+                        $customer = $this->customer;
+                        if ($websiteId) {
+                            $customer->setWebsiteId($websiteId);
+                        }
+                         $customer->loadByEmail($collection['email']);
+                         $customerOtp=$customer->getCustomerOtp();
+                           if ($customerOtp == $otp) {
+                            $this->_customerSession->setCustomerAsLoggedIn($customer);
+                            $result = ['error' => false, 'success' => true, 'message' => __('Login Successfull')];
+                            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                           }else{
+                            $result = ['error' => true, 'success' => true, 'message' => __('Verification Failed! Incorrect PIN')];
+                            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                           }    
+                    }else{
+                            $result = ['error' => true, 'success' => false, 'message' => __('Enter a Valid registered mobile number')];
+                            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                       
+                    }
+                }
     }
+
+    
 
 }
