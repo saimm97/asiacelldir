@@ -164,6 +164,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $this->itemType = "DEVICE";
         $this->msisdnWithCountryCode = $msisdn;
         $order_entity_id = $orderData['entity_id'];
+
         //$this->getDevideArrayId($order_entity_id);
         /* Update device number in sales order */
         //$this->updateDevice($order_entity_id);
@@ -179,14 +180,15 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         //  {
         $this->OrderDetails = $this->generateOrderItemXML($orderList, $order_entity_id);
         // }
-        $data = $this->getlinecustomertransactiontype($orderList, $order->getStoreId());
+        /* $data = $this->getlinecustomertransactiontype($orderList, $order->getStoreId());
         if (!empty($data)) {
             $this->transactionType = $data['transactionType'];
             $this->customerType = $data['customerType'];
             $this->lineType = $data['lineType'];
             $this->msisdnWithCountryCode = ($data['msisdnWithCountryCode'] == '') ? $msisdn : $data['msisdnWithCountryCode'];
         }
-        $this->saveLog($data);
+        $this->saveLog($data); */
+
         // end if condition telcomProdFlag
         /*knet api data*/
         if ($this->discountAmount > 0) $discount = $this->discountAmount;
@@ -275,6 +277,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $order->save();
         //close
         curl_close($curl);
+
         $params = array();
         if ($err) {
             $this->_cancelPayment();
@@ -393,6 +396,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $itemsData = [];
         $msisdnWithCountryCode = '';
         $onboardingType = '';
+
         foreach ($orderList as $item) {
             if ($item->getProductId() != $outstandingBillProductId) {
                 $itemOptions = [];
@@ -419,6 +423,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 }
             }
         }
+
         if ($onboardingType != '') {
             if (strtolower($onboardingType) == 'new' || strtolower($onboardingType) == 'portin') {
                 $data['transactionType'] = $this->transactionType = 'ANAONBOARDING';
@@ -505,245 +510,255 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     }
                 }
             }
-            //close Code
-            
+            //close Code       
         }
         return $data;
     }
 
-        /*clese code*/
-        public function generateOrderItemXML($orderList, $orderId) {
-            // $productRepository = $this->objectManager->get('\Magento\Catalog\Model\ProductCategoryList');
-            $searchCriteriaBuilder = $this->objectManager->get('\Magento\Framework\Api\SearchCriteriaBuilder');
-            $buyAna = $this->objectManager->get('\Asiacell\Onboarding\ViewModel\Buyana');
-            $productRepository = $this->objectManager->get('\Magento\Catalog\Model\ProductRepository');
-            $categoryCollection = $this->objectManager->get('\Magento\Catalog\Model\ResourceModel\Category\CollectionFactory');
-            $categoryFactory = $this->objectManager->get('\Magento\Catalog\Model\CategoryFactory');
-            $scopeConfigInterface = $this->objectManager->get('\Magento\Framework\App\Config\ScopeConfigInterface');
-            $productRepositoryInt = $this->objectManager->get('\Magento\Catalog\Api\ProductRepositoryInterface');
-            $outstandingBillProductId = $scopeConfigInterface->getValue(\Asiacell\Onboarding\Helper\Data::DISCOVERY_API_OUTSTANDINGBILLPRODUCTID);
-            $this->saveLog("outstanding ===>" . $outstandingBillProductId);
-            $msisdnWithCountryCode = '';
-            $byopProductIds = [];
-            $ooredooPlanProductIds = [];
-            $preDefinedProductIds = [];
-            $byopProducts = $buyAna->getCustomizedAnaProducts();
-            foreach ($byopProducts as $byopProduct) {
-                $byopProductIds[] = $byopProduct->getId();
+    public function generateOrderItemXML($orderList, $orderId)
+    {
+        // $productRepository = $this->objectManager->get('\Magento\Catalog\Model\ProductCategoryList');
+        $searchCriteriaBuilder = $this->objectManager->get('\Magento\Framework\Api\SearchCriteriaBuilder');
+        //$buyAna = $this->objectManager->get('\Asiacell\Onboarding\ViewModel\Buyana');
+        $productRepository = $this->objectManager->get('\Magento\Catalog\Model\ProductRepository');
+        $categoryCollection = $this->objectManager->get('\Magento\Catalog\Model\ResourceModel\Category\CollectionFactory');
+        $categoryFactory = $this->objectManager->get('\Magento\Catalog\Model\CategoryFactory');
+        $scopeConfigInterface = $this->objectManager->get('\Magento\Framework\App\Config\ScopeConfigInterface');
+        $productRepositoryInt = $this->objectManager->get('\Magento\Catalog\Api\ProductRepositoryInterface');
+        $outstandingBillProductId = $scopeConfigInterface->getValue(\Asiacell\Onboarding\Helper\Data::DISCOVERY_API_OUTSTANDINGBILLPRODUCTID);
+        $this->saveLog("outstanding ===>" . $outstandingBillProductId);
+        $msisdnWithCountryCode = '';
+        //$byopProductIds = [];
+        //$ooredooPlanProductIds = [];
+        $asiacellPlanProducts = [];
+
+        /* $byopProducts = $buyAna->getCustomizedAnaProducts();
+        foreach ($byopProducts as $byopProduct) {
+            $byopProductIds[] = $byopProduct->getId();
+        } */
+
+        /* $preDefinedProducts = $buyAna->getAnaProducts();
+        foreach ($preDefinedProducts as $preDefinedProduct) {
+            $preDefinedProductIds[] = $preDefinedProduct->getId();
+        } */
+
+        /* For post paid*/
+        $this->simonboarding = $this->objectManager->get('\Asiacell\Onboarding\ViewModel\SimOnboarding');
+        $asiacellPlanProducts = $this->simonboarding->getOoredooPlanProducts();
+        foreach ($asiacellPlanProducts as $asiacellPlanProduct) {
+            $asiacellPlanProducts[] = $asiacellPlanProduct->getId();
+        }
+
+        // order item foreach loop
+        // echo'<pre>';
+        //print_r($orderList);
+
+        $itemsData = [];
+        foreach ($orderList as $item) {
+            //print_r($item);exit;
+            /* get Additional info start here*/
+            $itemOptions = [];
+            $options = $item->getProductOptions();
+            if (isset($options['options']) && !empty($options['options'])) {
+                foreach ($options['options'] as $option) {
+                    $itemOptions[$option['label']] = $option['option_value'];
+                }
             }
-            $preDefinedProducts = $buyAna->getAnaProducts();
-            foreach ($preDefinedProducts as $preDefinedProduct) {
-                $preDefinedProductIds[] = $preDefinedProduct->getId();
+
+            if (isset($options['additional_options']) && !empty($options['additional_options'])) {
+                if (isset($options['additional_options']['offerid'])) {
+                    $itemOptions[$options['additional_options']['offerid']['label']] = $options['additional_options']['offerid']['value'];
+                }
+                if (isset($options['additional_options']['selected_number'])) {
+                    $itemOptions[$options['additional_options']['selected_number']['label']] = $options['additional_options']['selected_number']['value'];
+                    $msisdnWithCountryCode = '965' . $options['additional_options']['selected_number']['value'];
+                }
+                if (isset($options['additional_options']['selected_number_type'])) {
+                    $itemOptions[$options['additional_options']['selected_number_type']['label']] = $options['additional_options']['selected_number_type']['value'];
+                }
+                if (isset($options['additional_options']['selected_number_price'])) {
+                    $itemOptions[$options['additional_options']['selected_number_price']['label']] = $options['additional_options']['selected_number_price']['value'];
+                }
+                if (isset($options['additional_options']['onboarding_type'])) {
+                    $itemOptions[$options['additional_options']['onboarding_type']['label']] = $options['additional_options']['onboarding_type']['value'];
+                }
+                if (isset($options['additional_options']['selected_plan_id'])) {
+                    $itemOptions['selected_plan_id'] = $options['additional_options']['selected_plan_id']['value'];
+                }
             }
-            /* For post paid*/
-            $this->simonboarding = $this->objectManager->get('\Ooredoo\Onboarding\ViewModel\SimOnboarding');
-            $ooredooPlanProducts = $this->simonboarding->getOoredooPlanProducts();
-            foreach ($ooredooPlanProducts as $ooredooPlanProduct) {
-                $ooredooPlanProductIds[] = $ooredooPlanProduct->getId();
-            }
-            // order item foreach loop
-            // echo'<pre>';
-            //print_r($orderList);
-            $itemsData = [];
-            foreach ($orderList as $item) {
-                //print_r($item);exit;
-                /* get Additional info start here*/
-                $itemOptions = [];
-                $options = $item->getProductOptions();
-                if (isset($options['options']) && !empty($options['options'])) {
-                    foreach ($options['options'] as $option) {
-                        $itemOptions[$option['label']] = $option['option_value'];
+            $itemsData[$item->getItemId() ] = ['options' => $itemOptions];
+            /* End here */
+
+            if ($item->getParentItem() != null && $item->getProductType() != 'configurable') {
+                $onboardingType = isset($itemsData[$item->getParentItemId()]['options']['Onboarding']) ? $itemsData[$item->getParentItemId()]['options']['Onboarding'] : '';
+                $planId = isset($itemsData[$item->getParentItemId()]['options']['selected_plan_id']) ? $itemsData[$item->getParentItemId()]['options']['selected_plan_id'] : '';
+                if (in_array($planId, $ooredooPlanProductIds)) {
+                    $itemOfferId = '';
+                    $itemCategory = '';
+                    $itemSubCategory = '';
+                    $itemDescription = '';
+                    $itemActualAmount = 0;
+                    $itemLineType = '';
+                    $offerDiscountAmount = 0;
+                    $planProductInfo = null;
+                    try {
+                        $planProductInfo = $productRepositoryInt->getById($planId);
+                        if ($planProductInfo &&
+                            $planProductInfo->getId()
+                        ) {
+                            if (strtolower($onboardingType) == 'postpaid-sim-with-device') {
+                                $itemOfferId = $planProductInfo->getNewOnboardingItemCode();
+                            }
+                            if (strtolower($onboardingType) == 'pre2post-migration-with-device') {
+                                $itemOfferId = $planProductInfo->getMigrationItemCode();
+                            }
+                            if (strtolower($onboardingType) == 'post2post-migration-with-device') {
+                                $itemOfferId = $planProductInfo->getRenewalItemCode();
+                            }
+                            if (strtolower($onboardingType) == 'postpaid-sim-with-device-portin') {
+                                $itemOfferId = $planProductInfo->getPortinItemCode();
+                            }
+                            if ($itemOfferId == '') {
+                                $itemOfferId = $planProductInfo->getPlanOfferId();
+                            }
+                            $itemActualAmount = number_format($planProductInfo->getPrice(), 2);
+                            $itemLineType = $planProductInfo->getAttributeText('line_type');
+                        }
+                    } catch (\Exception $e) {
+                        $this->saveLog('KNET parentitem not null - get product by Id Error message');
+                        $this->saveLog($e->getMessage());
+                    }
+
+                    if (strtolower($itemLineType) == 'postpaid') {
+                        $this->OrderDetails .= "<OrderItem>
+                            <ItemType>PROMOTION</ItemType>
+                            <ItemId>" . $itemOfferId . "</ItemId>
+                            <ItemCategory>" . $itemCategory . "</ItemCategory>
+                            <ItemSubCategory>" . $itemSubCategory . "</ItemSubCategory>
+                            <ItemDescription>" . $itemDescription . "</ItemDescription>
+                            <ActualAmount>" . $itemActualAmount . "</ActualAmount>
+                            <DiscountType>FLAT</DiscountType>
+                            <DiscountValue>" . $offerDiscountAmount . "</DiscountValue>
+                            <Currency>" . $this->currencyCode . "</Currency>
+                            <CouponCode></CouponCode>
+                            <CouponValue></CouponValue>
+                            <SiebelRowId></SiebelRowId>
+                            <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
+                            </OrderItem>";
+
+                        $this->OrderDetails .= "<OrderItem>
+                            <ItemType>SIM</ItemType>
+                            <ItemId>" . $this->generateUniqueId() . "</ItemId>
+                            <ItemCategory></ItemCategory>
+                            <ItemSubCategory></ItemSubCategory>
+                            <ItemDescription>Normal</ItemDescription>
+                            <ActualAmount>0</ActualAmount>
+                            <DiscountType>FLAT</DiscountType>
+                            <DiscountValue>0</DiscountValue>
+                            <Currency>" . $this->currencyCode . "</Currency>
+                            <CouponCode></CouponCode>
+                            <CouponValue></CouponValue>
+                            <SiebelRowId></SiebelRowId>
+                            <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
+                            </OrderItem>";
                     }
                 }
-                if (isset($options['additional_options']) && !empty($options['additional_options'])) {
-                    if (isset($options['additional_options']['offerid'])) {
-                        $itemOptions[$options['additional_options']['offerid']['label']] = $options['additional_options']['offerid']['value'];
+
+                $qtyOrder = $item->getQtyOrdered();
+                //print_r($item->getItemId());
+                $product = $productRepository->getById($item->getParentItem()->getProductId());
+                $parentDiscount = $item->getParentItem()->getProductId();
+                $categoryIds = $product->getCustomAttribute('category_ids');
+                $i = 0;
+                foreach ($categoryIds->getValue() as $catId) {
+                    $categoryId = '';
+                    $subcategoryId = '';
+                    if ($catId != '' && $i == 0) {
+                        $categoryId = $catId;
+                        $categories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $categoryId);
+                        foreach ($categories as $category) {
+                            $this->categoryName = $category->getName();
+                        }
+                        $category = $categoryFactory->create()->load($categoryId);
+                        $subcategoryId = $category->getParentId($categoryId);
+                        $subcategories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $subcategoryId);
+                        foreach ($subcategories as $subcategory) {
+                            $this->subCategoryName = $subcategory->getName();
+                        }
                     }
-                    if (isset($options['additional_options']['selected_number'])) {
-                        $itemOptions[$options['additional_options']['selected_number']['label']] = $options['additional_options']['selected_number']['value'];
-                        $msisdnWithCountryCode = '965' . $options['additional_options']['selected_number']['value'];
-                    }
-                    if (isset($options['additional_options']['selected_number_type'])) {
-                        $itemOptions[$options['additional_options']['selected_number_type']['label']] = $options['additional_options']['selected_number_type']['value'];
-                    }
-                    if (isset($options['additional_options']['selected_number_price'])) {
-                        $itemOptions[$options['additional_options']['selected_number_price']['label']] = $options['additional_options']['selected_number_price']['value'];
-                    }
-                    if (isset($options['additional_options']['onboarding_type'])) {
-                        $itemOptions[$options['additional_options']['onboarding_type']['label']] = $options['additional_options']['onboarding_type']['value'];
-                    }
-                    if (isset($options['additional_options']['selected_plan_id'])) {
-                        $itemOptions['selected_plan_id'] = $options['additional_options']['selected_plan_id']['value'];
-                    }
+                    $i++;
                 }
-                $itemsData[$item->getItemId() ] = ['options' => $itemOptions];
-                /* End here */
-                if ($item->getParentItem() != null && $item->getProductType() != 'configurable') {
-                    $onboardingType = isset($itemsData[$item->getParentItemId()]['options']['Onboarding']) ? $itemsData[$item->getParentItemId()]['options']['Onboarding'] : '';
-                    $planId = isset($itemsData[$item->getParentItemId()]['options']['selected_plan_id']) ? $itemsData[$item->getParentItemId()]['options']['selected_plan_id'] : '';
-                    if (in_array($planId, $ooredooPlanProductIds)) {
-                        $itemOfferId = '';
-                        $itemCategory = '';
-                        $itemSubCategory = '';
-                        $itemDescription = '';
-                        $itemActualAmount = 0;
-                        $itemLineType = '';
-                        $offerDiscountAmount = 0;
-                        $planProductInfo = null;
-                        try {
-                            $planProductInfo = $productRepositoryInt->getById($planId);
-                            if ($planProductInfo &&
-                                $planProductInfo->getId()
-                            ) {
-                                if (strtolower($onboardingType) == 'postpaid-sim-with-device') {
-                                    $itemOfferId = $planProductInfo->getNewOnboardingItemCode();
-                                }
-                                if (strtolower($onboardingType) == 'pre2post-migration-with-device') {
-                                    $itemOfferId = $planProductInfo->getMigrationItemCode();
-                                }
-                                if (strtolower($onboardingType) == 'post2post-migration-with-device') {
-                                    $itemOfferId = $planProductInfo->getRenewalItemCode();
-                                }
-                                if (strtolower($onboardingType) == 'postpaid-sim-with-device-portin') {
-                                    $itemOfferId = $planProductInfo->getPortinItemCode();
-                                }
-                                if ($itemOfferId == '') {
-                                    $itemOfferId = $planProductInfo->getPlanOfferId();
-                                }
-                                $itemActualAmount = number_format($planProductInfo->getPrice(), 2);
-                                $itemLineType = $planProductInfo->getAttributeText('line_type');
-                            }
-                        } catch (\Exception $e) {
-                            $this->saveLog('KNET parentitem not null - get product by Id Error message');
-                            $this->saveLog($e->getMessage());
+                // $itemId = $item->getParentItem()->getItemId();
+                $this->price = $item->getParentItem()->getOriginalPrice();
+                // $this->itemName = $item->getName();
+                // $itemDescription = $item->getParentItem()->getSku();
+                $itemId = $item->getItemId();
+                //$this->price = $item->getOriginalPrice();
+                $this->itemName = $item->getName();
+                $itemDescription = $item->getSku();
+                $product = $productRepository->getById($item->getProductId());
+                $categoryIds = $product->getCustomAttribute('category_ids');
+                $i = 0;
+                foreach ($categoryIds->getValue() as $catId) {
+                    $categoryId = '';
+                    $subcategoryId = '';
+                    if ($catId != '' && $i == 0) {
+                        $categoryId = $catId;
+                        $categories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $categoryId);
+                        foreach ($categories as $category) {
+                            $this->categoryName = $category->getName();
                         }
+                        $category = $categoryFactory->create()->load($categoryId);
+                        $subcategoryId = $category->getParentId($categoryId);
+                        $subcategories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $subcategoryId);
+                        foreach ($subcategories as $subcategory) {
+                            $this->subCategoryName = $subcategory->getName();
+                        }
+                    }
+                    $i++;
+                }
 
-                        if (strtolower($itemLineType) == 'postpaid') {
-                            $this->OrderDetails .= "<OrderItem>
-                                <ItemType>PROMOTION</ItemType>
-                                <ItemId>" . $itemOfferId . "</ItemId>
-                                <ItemCategory>" . $itemCategory . "</ItemCategory>
-                                <ItemSubCategory>" . $itemSubCategory . "</ItemSubCategory>
-                                <ItemDescription>" . $itemDescription . "</ItemDescription>
-                                <ActualAmount>" . $itemActualAmount . "</ActualAmount>
-                                <DiscountType>FLAT</DiscountType>
-                                <DiscountValue>" . $offerDiscountAmount . "</DiscountValue>
-                                <Currency>" . $this->currencyCode . "</Currency>
-                                <CouponCode></CouponCode>
-                                <CouponValue></CouponValue>
-                                <SiebelRowId></SiebelRowId>
-                                <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                </OrderItem>";
+                if ($this->discountAmount > 0) {
+                    $discount = $this->discountAmount;
+                } else {
+                    $discount = 0;
+                }
 
-                            $this->OrderDetails .= "<OrderItem>
-                                <ItemType>SIM</ItemType>
-                                <ItemId>" . $this->generateUniqueId() . "</ItemId>
-                                <ItemCategory></ItemCategory>
-                                <ItemSubCategory></ItemSubCategory>
-                                <ItemDescription>Normal</ItemDescription>
-                                <ActualAmount>0</ActualAmount>
-                                <DiscountType>FLAT</DiscountType>
-                                <DiscountValue>0</DiscountValue>
-                                <Currency>" . $this->currencyCode . "</Currency>
-                                <CouponCode></CouponCode>
-                                <CouponValue></CouponValue>
-                                <SiebelRowId></SiebelRowId>
-                                <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                </OrderItem>";
-                        }
-                    }
+                // if($this->price >0):
+                $deviceArray = $this->getDevideArrayId($orderId, $item->getProductId());
+                $this->saveLog($item->getParentItem()->getDiscountAmount());
+                if ((float)$item->getParentItem()->getDiscountAmount() > 0) {
+                    $this->saveLog('in if 1');
+                    //$discount = (float)($discount/$qtyOrder);
+                    $discount = (float)($item->getParentItem()->getDiscountAmount() / $item->getParentItem()->getQtyOrdered());
+                }
 
-                    $qtyOrder = $item->getQtyOrdered();
-                    //print_r($item->getItemId());
-                    $product = $productRepository->getById($item->getParentItem()->getProductId());
-                    $parentDiscount = $item->getParentItem()->getProductId();
-                    $categoryIds = $product->getCustomAttribute('category_ids');
-                    $i = 0;
-                    foreach ($categoryIds->getValue() as $catId) {
-                        $categoryId = '';
-                        $subcategoryId = '';
-                        if ($catId != '' && $i == 0) {
-                            $categoryId = $catId;
-                            $categories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $categoryId);
-                            foreach ($categories as $category) {
-                                $this->categoryName = $category->getName();
-                            }
-                            $category = $categoryFactory->create()->load($categoryId);
-                            $subcategoryId = $category->getParentId($categoryId);
-                            $subcategories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $subcategoryId);
-                            foreach ($subcategories as $subcategory) {
-                                $this->subCategoryName = $subcategory->getName();
-                            }
-                        }
-                        $i++;
-                    }
-                    // $itemId = $item->getParentItem()->getItemId();
-                    $this->price = $item->getParentItem()->getOriginalPrice();
-                    // $this->itemName = $item->getName();
-                    // $itemDescription = $item->getParentItem()->getSku();
-                    $itemId = $item->getItemId();
-                    //$this->price = $item->getOriginalPrice();
-                    $this->itemName = $item->getName();
-                    $itemDescription = $item->getSku();
-                    $product = $productRepository->getById($item->getProductId());
-                    $categoryIds = $product->getCustomAttribute('category_ids');
-                    $i = 0;
-                    foreach ($categoryIds->getValue() as $catId) {
-                        $categoryId = '';
-                        $subcategoryId = '';
-                        if ($catId != '' && $i == 0) {
-                            $categoryId = $catId;
-                            $categories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $categoryId);
-                            foreach ($categories as $category) {
-                                $this->categoryName = $category->getName();
-                            }
-                            $category = $categoryFactory->create()->load($categoryId);
-                            $subcategoryId = $category->getParentId($categoryId);
-                            $subcategories = $categoryCollection->create()->addAttributeToSelect('*')->addAttributeToFilter('entity_id', $subcategoryId);
-                            foreach ($subcategories as $subcategory) {
-                                $this->subCategoryName = $subcategory->getName();
-                            }
-                        }
-                        $i++;
-                    }
-                    if ($this->discountAmount > 0) $discount = $this->discountAmount;
-                    else $discount = 0;
-                    //            if($this->price >0):
-                    $deviceArray = $this->getDevideArrayId($orderId, $item->getProductId());
-                    $this->saveLog($item->getParentItem()->getDiscountAmount());
-                    if ((float)$item->getParentItem()->getDiscountAmount() > 0) {
-                        $this->saveLog('in if 1');
-                        //$discount = (float)($discount/$qtyOrder);
-                        $discount = (float)($item->getParentItem()->getDiscountAmount() / $item->getParentItem()->getQtyOrdered());
-                    }
-                    for ($ii = 0;$ii < $qtyOrder;$ii++) 
-                    {
-                        if (count($deviceArray) > 0) $itm = $deviceArray[$ii];
-                        else $itm = "";
-                        $this->OrderDetails.= "<OrderItem>
-                        <ItemType>DEVICE</ItemType>
-                        <ItemId>" . $itm . "</ItemId>
-                        <ItemCategory>" . $this->categoryName . "</ItemCategory>
-                        <ItemSubCategory>" . $this->subCategoryName . "</ItemSubCategory>
-                        <ItemDescription>" . $this->itemName . "</ItemDescription>
-                        <ActualAmount>" . $this->price . "</ActualAmount>
-                        <DiscountType>" . $this->discountType . "</DiscountType>
-                        <CouponCode>" . $this->couponcode . "</CouponCode>
-                        <DiscountValue>" . $discount . "</DiscountValue>
-                        <Currency>" . $this->currencyCode . "</Currency>
-                        <CouponCode></CouponCode>
-                        <CouponValue></CouponValue>
-                        <SiebelRowId></SiebelRowId>
-                        <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                        </OrderItem>";
-                    }
-                    //$this->OrderDetails.=$itemString;
-                    //          endif;
-                    
-                } else if ($item->getProductType() != 'configurable') {
-                    /*New code added 2 feb 2023*/
+                for ($ii = 0;$ii < $qtyOrder;$ii++) 
+                {
+                    if (count($deviceArray) > 0) $itm = $deviceArray[$ii];
+                    else $itm = "";
+                    $this->OrderDetails.= "<OrderItem>
+                    <ItemType>DEVICE</ItemType>
+                    <ItemId>" . $itm . "</ItemId>
+                    <ItemCategory>" . $this->categoryName . "</ItemCategory>
+                    <ItemSubCategory>" . $this->subCategoryName . "</ItemSubCategory>
+                    <ItemDescription>" . $this->itemName . "</ItemDescription>
+                    <ActualAmount>" . $this->price . "</ActualAmount>
+                    <DiscountType>" . $this->discountType . "</DiscountType>
+                    <CouponCode>" . $this->couponcode . "</CouponCode>
+                    <DiscountValue>" . $discount . "</DiscountValue>
+                    <Currency>" . $this->currencyCode . "</Currency>
+                    <CouponCode></CouponCode>
+                    <CouponValue></CouponValue>
+                    <SiebelRowId></SiebelRowId>
+                    <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
+                    </OrderItem>";
+                }
+            } else {
+                if ($item->getProductType() != 'configurable') {
                     $onboardingType = isset($itemsData[$item->getParentItemId() ]['options']['Onboarding']) ? $itemsData[$item->getParentItemId() ]['options']['Onboarding'] : '';
                     $planId = isset($itemsData[$item->getParentItemId() ]['options']['selected_plan_id']) ? $itemsData[$item->getParentItemId() ]['options']['selected_plan_id'] : '';
+                    
                     if (in_array($planId, $ooredooPlanProductIds)) {
                         $itemOfferId = '';
                         $itemCategory = '';
@@ -782,170 +797,8 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                             $this->saveLog($e->getMessage());
                         }
                     }
-                    /*close code*/
-                    //$this->saveLog('line no 405');
-                    if (in_array($item->getProductId(), $byopProductIds) || in_array($item->getProductId(), $preDefinedProductIds) || in_array($item->getProductId(), $ooredooPlanProductIds)) {
-                        $this->saveLog('line no 408');
-                        //$qtyOrder = $item->getQty();
-                        //$this->tapHelper->write('if byop or predefined');
-                        $itemOfferSubCategory = '';
-                        $itemOfferDescription = '';
-                        $itemActualAmount = $item->getPrice();
-                        $itemOfferId = isset($itemOptions['OfferId']) ? $itemOptions['OfferId'] : 0;
-                        if ($itemOfferId > 0) {
-                            $anaProductInfo = null;
-                            try {
-                                $searchCriteria = $searchCriteriaBuilder->addFilter('offer_id', $itemOfferId, 'eq')->create();
-                                $productList = $productRepository->getList($searchCriteria)->getItems();
-                                if ($productList) {
-                                    foreach ($productList as $product) {
-                                        $anaProductInfo = $product;
-                                    }
-                                }
-                            }
-                            catch(\Exception $e) {
-                                $this->logger->critical('Tap sendPaymentRequest get product by OfferId Error message', ['exception' => $e]);
-                            }
-                            if ($anaProductInfo != null) {
-                                $itemOfferDescription = $anaProductInfo->getName();
-                                $itemOfferSubCategory = $anaProductInfo->getOfferGroup();
-                            }
-                        }
-                        $itemSimDescription = isset($itemOptions['Number Type']) ? $itemOptions['Number Type'] : 'Normal';
-                        $itemSimAmount = isset($itemOptions['Number Price']) ? $itemOptions['Number Price'] : 0;
-                        $onboardingType = isset($itemOptions['Onboarding']) ? $itemOptions['Onboarding'] : '';
-                        $itemActualAmount = number_format((float)$item->getPrice() - (float)$itemSimAmount, 2);
-                        $offerDiscountAmount = $item->getDiscountAmount();
-                        $simDiscountAmount = 0;
-                        if ((float)$itemSimAmount > 0 && $offerDiscountAmount > 0) {
-                            $eachItemDiscountAmount = (float)($item->getDiscountAmount() / 2);
-                            $offerDiscountAmount = number_format($eachItemDiscountAmount, 2);
-                            $simDiscountAmount = number_format($eachItemDiscountAmount, 2);
-                            if ($eachItemDiscountAmount > (float)$itemSimAmount) {
-                                $simDiscountAmount = number_format($itemSimAmount, 2);
-                                $offerDiscountAmount = number_format($offerDiscountAmount + ($eachItemDiscountAmount - (float)$itemSimAmount), 2);
-                            }
-                        }
-                        //get item type
-                        if (in_array($item->getProductId(), $ooredooPlanProductIds)) {
-                            $this->saveLog('in_array ooredooPlanProductIds');
-                            $itemOfferId = '';
-                            $itemCategory = '';
-                            $itemSubCategory = '';
-                            $itemDescription = '';
-                            $itemActualAmount = 0;
-                            $itemLineType = '';
-                            $planProductInfo = null;
-                            try {
-                                $planProductInfo = $productRepositoryInt->getById($item->getProductId());
-                                if ($planProductInfo && $planProductInfo->getId()) {
-                                    $this->saveLog('planProductInfo getId');
-                                    if (strtolower($onboardingType) == 'postpaid-simonly') {
-                                        $itemOfferId = $planProductInfo->getNewOnboardingItemCode();
-                                    }
-                                    if (strtolower($onboardingType) == 'pre2post-migration' || strtolower($onboardingType) == 'post2pre-migration') {
-                                        $itemOfferId = $planProductInfo->getMigrationItemCode();
-                                    }
-                                    if (strtolower($onboardingType) == 'post2post-migration') {
-                                        $itemOfferId = $planProductInfo->getRenewalItemCode();
-                                    }
-                                    if (strtolower($onboardingType) == 'postpaid-simonly-portin') {
-                                        $itemOfferId = $planProductInfo->getPortinItemCode();
-                                    }
-                                    if ($itemOfferId == '') {
-                                        $itemOfferId = $planProductInfo->getPlanOfferId();
-                                    }
-                                    $itemActualAmount = number_format($planProductInfo->getPrice(), 2);
-                                    $itemLineType = $planProductInfo->getAttributeText('line_type');
-                                    $itemOfferDescription = $planProductInfo->getName();
-                                    $itemOfferSubCategory = $planProductInfo->getOfferGroup();
-                                    $this->saveLog('itemOfferSubCategory == ' . $itemOfferSubCategory);
-                                }
-                            }
-                            catch(\Exception $e) {
-                                $this->saveLog('KNET in_array ooredooPlanProductIds - get product by Id Error message');
-                                $this->saveLog($e->getMessage());
-                            }
-                            //close code
-                            if (strtolower($itemLineType) == 'postpaid') {
-                                $orderItem = "<OrderItem>
-                                            <ItemType>PROMOTION</ItemType>
-                                            <ItemId>" . $itemOfferId . "</ItemId>
-                                            <ItemCategory>CORE_MYNET</ItemCategory>
-                                            <ItemSubCategory>" . $itemOfferSubCategory . "</ItemSubCategory>
-                                            <ItemDescription>" . $itemOfferDescription . "</ItemDescription>
-                                            <ActualAmount>" . $itemActualAmount . "</ActualAmount>
-                                            <DiscountType>FLAT</DiscountType>
-                                            <CouponCode></CouponCode>
-                                            <DiscountValue>" . $offerDiscountAmount . "</DiscountValue>
-                                            <Currency>KWD</Currency>
-                                            <CouponCode></CouponCode>
-                                            <CouponValue></CouponValue>
-                                            <SiebelRowId></SiebelRowId>
-                                            <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                            </OrderItem>";
-                            } else if (strtolower($itemLineType) == 'prepaid') {
-                                $this->saveLog('itemLineType prepaid');
-                                $itemOfferId = $planProductInfo->getOfferId();
-                                $itemActualAmount = number_format((float)$item->getPrice() - (float)$itemSimAmount, 2);
-                                $itemOfferDescription = $planProductInfo->getName();
-                                $itemOfferSubCategory = $planProductInfo->getOfferGroup();
-                                $orderItem = "<OrderItem>
-                                            <ItemType>ESMOFFER</ItemType>
-                                            <ItemId>" . $itemOfferId . "</ItemId>
-                                            <ItemCategory>CORE_MYNET</ItemCategory>
-                                            <ItemSubCategory>" . $itemOfferSubCategory . "</ItemSubCategory>
-                                            <ItemDescription>" . $itemOfferDescription . "</ItemDescription>
-                                            <ActualAmount>" . $itemActualAmount . "</ActualAmount>
-                                            <DiscountType>FLAT</DiscountType>
-                                            <CouponCode></CouponCode>
-                                            <DiscountValue>" . $offerDiscountAmount . "</DiscountValue>
-                                            <Currency>KWD</Currency>
-                                            <CouponCode></CouponCode>
-                                            <CouponValue></CouponValue>
-                                            <SiebelRowId></SiebelRowId>
-                                            <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                            </OrderItem>";
-                            } else {
-                                $this->saveLog('itemLineType else');
-                                $orderItem = "<OrderItem>
-                                            <ItemType>ESMOFFER</ItemType>
-                                            <ItemId>" . $itemOfferId . "</ItemId>
-                                            <ItemCategory>CORE_MYNET</ItemCategory>
-                                            <ItemSubCategory>" . $itemOfferSubCategory . "</ItemSubCategory>
-                                            <ItemDescription>" . $itemOfferDescription . "</ItemDescription>
-                                            <ActualAmount>" . $itemActualAmount . "</ActualAmount>
-                                            <DiscountType>FLAT</DiscountType>
-                                            <CouponCode></CouponCode>
-                                            <DiscountValue>" . $offerDiscountAmount . "</DiscountValue>
-                                            <Currency>KWD</Currency>
-                                            <CouponCode></CouponCode>
-                                            <CouponValue></CouponValue>
-                                            <SiebelRowId></SiebelRowId>
-                                            <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                            </OrderItem>";
-                            }
-                        }
-                        $this->OrderDetails.= $orderItem . "<OrderItem>
-                                        <ItemType>SIM</ItemType>
-                                        <ItemId>" . $this->generateUniqueId() . "</ItemId>
-                                        <ItemCategory></ItemCategory>
-                                        <ItemSubCategory></ItemSubCategory>
-                                        <ItemDescription>" . $itemSimDescription . "</ItemDescription>
-                                        <ActualAmount>" . $itemSimAmount . "</ActualAmount>
-                                        <DiscountType>FLAT</DiscountType>
-                                        <CouponCode></CouponCode>
-                                        <DiscountValue>" . $simDiscountAmount . "</DiscountValue>
-                                        <Currency>KWD</Currency>
-                                        <CouponCode></CouponCode>
-                                        <CouponValue></CouponValue>
-                                        <SiebelRowId></SiebelRowId>
-                                        <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
-                                    </OrderItem>";
-                        $this->saveLog("outstanding NEW ===>" . $outstandingBillProductId);
-                        $this->saveLog("outstanding NEW2 ===>" . $item->getProductId());
-                        $this->saveLog("onboarding type ===>" . $onboardingType);
-                    } else if ($item->getProductId() == $outstandingBillProductId) {
+
+                    if ($item->getProductId() == $outstandingBillProductId) {
                         $this->OrderDetails.= "<OrderItem>
                         <ItemType>DUEAMOUNT</ItemType>
                         <ItemId>" . $this->generateUniqueId() . "</ItemId>
@@ -962,8 +815,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         <SiebelRowId></SiebelRowId>
                         <OrderSubTransactionNo>" . $this->generateUniqueId() . "</OrderSubTransactionNo>
                         </OrderItem>";
-                    } else 
-                    {
+                    } else {
                         $itemId = $item->getItemId();
                         $deviceArray = $this->deviceArray;
                         $qtyOrder = $item->getQtyOrdered();
@@ -973,6 +825,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         $product = $productRepository->getById($item->getProductId());
                         $categoryIds = $product->getCustomAttribute('category_ids');
                         $i = 0;
+
                         foreach ($categoryIds->getValue() as $catId) {
                             $categoryId = '';
                             $subcategoryId = '';
@@ -991,38 +844,48 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                             }
                             $i++;
                         }
-                        if ($this->discountAmount > 0) $discount = $this->discountAmount;
-                        else $discount = 0;
+
+                        if ($this->discountAmount > 0) {
+                            $discount = $this->discountAmount;
+                        } else {
+                            $discount = 0;
+                        }
+
                         $deviceArray = $this->getDevideArrayId($orderId, $item->getProductId());
                         $this->saveLog($item->getDiscountAmount());
-                        if ((float)$item->getDiscountAmount() > 0) 
-                        {
+                        if ((float)$item->getDiscountAmount() > 0) {
                             $this->saveLog('in if2');
                             //$discount = (float)($discount/$qtyOrder);
                             $discount = (float)($item->getDiscountAmount() / $qtyOrder);
                         }
-                            if ($this->price > 0) : for ($ii = 0;$ii < $qtyOrder;$ii++) 
-                            {
-                            if (count($deviceArray) > 0) $itm = $deviceArray[$ii];
-                            else $itm = "";
-                            $this->OrderDetails.= "<OrderItem>
-                            <ItemType>DEVICE</ItemType>
-                            <ItemId>" . $itm . "</ItemId>
-                            <ItemCategory>" . $this->categoryName . "</ItemCategory>
-                            <ItemSubCategory>" . $this->subCategoryName . "</ItemSubCategory>
-                            <ItemDescription>" . $this->itemName . "</ItemDescription>
-                            <ActualAmount>" . $this->price . "</ActualAmount>
-                            <DiscountType>" . $this->discountType . "</DiscountType>
-                            <CouponCode>" . $this->couponcode . "</CouponCode>
-                            <DiscountValue>" . $discount . "</DiscountValue>
-                            <Currency>" . $this->currencyCode . "</Currency>
-                            <CouponCode></CouponCode>
-                            <CouponValue></CouponValue>
-                            <SiebelRowId></SiebelRowId>
-                            <OrderSubTransactionNo>" . $this->order_id . "-" . time() . '-' . $itemId . "</OrderSubTransactionNo>
-                        </OrderItem>";
+
+                        if ($this->price > 0) {
+                            for ($ii = 0;$ii < $qtyOrder;$ii++) {
+                                if (count($deviceArray) > 0) {
+                                    $itm = $deviceArray[$ii]; 
+                                } else {
+                                    $itm = "";
+                                }
+
+                                $this->OrderDetails.= "<OrderItem>
+                                    <ItemType>DEVICE</ItemType>
+                                    <ItemId>" . $itm . "</ItemId>
+                                    <ItemCategory>" . $this->categoryName . "</ItemCategory>
+                                    <ItemSubCategory>" . $this->subCategoryName . "</ItemSubCategory>
+                                    <ItemDescription>" . $this->itemName . "</ItemDescription>
+                                    <ActualAmount>" . $this->price . "</ActualAmount>
+                                    <DiscountType>" . $this->discountType . "</DiscountType>
+                                    <CouponCode>" . $this->couponcode . "</CouponCode>
+                                    <DiscountValue>" . $discount . "</DiscountValue>
+                                    <Currency>" . $this->currencyCode . "</Currency>
+                                    <CouponCode></CouponCode>
+                                    <CouponValue></CouponValue>
+                                    <SiebelRowId></SiebelRowId>
+                                    <OrderSubTransactionNo>" . $this->order_id . "-" . time() . '-' . $itemId . "</OrderSubTransactionNo>
+                                </OrderItem>";
+                            }
                         }
-                        endif;
+                    }
                 }
             }
         }

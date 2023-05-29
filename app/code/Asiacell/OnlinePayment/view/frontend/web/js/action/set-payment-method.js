@@ -29,10 +29,10 @@ define(
                 email = customer.customerData.email;
             }
 
-            serviceUrl = window.checkoutConfig.payment.ccavenue.redirectUrl+'?email='+email;
+            serviceUrl = window.checkoutConfig.payment.online_payment_cc_dc.redirectUrl+'?email='+email;
             fullScreenLoader.startLoader();
             
-            // Getting the data for ccavenue request page via ajax request 
+            // Getting the data for online_payment_cc_dc request page via ajax request 
             $.ajax({
                 url: serviceUrl,
                 type: 'post',
