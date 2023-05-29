@@ -19,6 +19,10 @@ class OnlinePaymentCcDc extends AbstractHelper
 {
     const ONLINE_PAYMENT_ENVIRONMENT = 'payment/online_payment_cc_dc/environment';
 
+    const ONLINE_PAYMENT_PORT = 'payment/online_payment_cc_dc/port';
+
+    const ONLINE_PAYMENT_MERCHANT_API_KEY = 'payment/online_payment_cc_dc/merchant_api_key';
+
     /**
      * @var \Magento\Checkout\Model\Session
      */
@@ -96,6 +100,28 @@ class OnlinePaymentCcDc extends AbstractHelper
     public function getPaymentEnvironment()
     {
         $paymentEnvironmentValue = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_ENVIRONMENT,ScopeInterface::SCOPE_STORE);
-        return $$paymentEnvironmentValue;
+        return $paymentEnvironmentValue;
+    }
+    
+    /**
+     * get online payment port
+     * 
+     * @return string
+     */
+    public function getPaymentPort()
+    {
+        $paymentPort = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_PORT,ScopeInterface::SCOPE_STORE);
+        return $paymentPort;
+    }
+
+    /**
+     * get online payment merchant api key
+     * 
+     * @return string
+     */
+    public function getPaymentMerchantApiKey()
+    {
+        $paymentMerchantApi = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_MERCHANT_API_KEY,ScopeInterface::SCOPE_STORE);
+        return $paymentMerchantApi;
     }
 }

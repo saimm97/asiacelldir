@@ -12,9 +12,10 @@ define(
         'Magento_Customer/js/model/customer',
         'Magento_Checkout/js/model/full-screen-loader',
         'Asiacell_OnlinePayment/js/form/form-builder',
-        'Magento_Ui/js/modal/alert'
+        'mage/url',
+        'Magento_Ui/js/modal/modal'
     ],
-    function ($, quote, customerData,customer, fullScreenLoader, formBuilder,alert) {
+    function ($, quote, customerData,customer, fullScreenLoader, formBuilder, urlBuilder, modal) {
         'use strict';
 
         return function (messageContainer) {
@@ -22,6 +23,24 @@ define(
             var serviceUrl,
                 email,
                 form;
+            
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true,
+                title: 'Error Message',
+                modalClass: 'asiacell-checkout-popup',
+                buttons: [{
+                    text: $.mage.__('Ok'),
+                    class: '',
+                    click: function () {
+                        this.closeModal();
+                        var url = urlBuilder.build("checkout/cart/");
+                        $.mage.redirect(url);
+                    }
+                }]
+            };
+            var popup = modal(options, $('#popup-modal'));
 
             if (!customer.isLoggedIn()) {
                 email = quote.guestEmail;
@@ -41,39 +60,34 @@ define(
                 dataType: 'json',
                 success: function (response) {
                         if ($.type(response) === 'object' && !$.isEmptyObject(response)) {
-                        if(response.errormsg)
-                        {
-                            fullScreenLoader.stopLoader();
-                        alert({
-                            content: $.mage.__('Sorry, something went wrong. Please try again.'+ response.errormsg)
-                        });
-                        }else{  
-                        $('#online_payment_cc_dc_form').remove();
-                        form = formBuilder.build(
-                            {
-                                action: response.url,
-                                fields: response.fields
+                            if(response.errormsg) {
+                                fullScreenLoader.stopLoader();
+                                $('#popup-modal').modal('openModal');
+                                $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again.' + response.errormsg));
+
+                            } else {  
+                                $('#online_payment_cc_dc_form').remove();
+                                form = formBuilder.build(
+                                    {
+                                        action: response.url,
+                                        fields: response.fields
+                                    }
+                                );
+                                customerData.invalidate(['cart']);
+                                form.submit();
                             }
-                        );
-                        customerData.invalidate(['cart']);
-                        form.submit();
+                        } else {
+                            fullScreenLoader.stopLoader();                            
+                            $('#popup-modal').modal('openModal');
+                            $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again.'));
                         }
-                    } else {
-                        fullScreenLoader.stopLoader();
-                        alert({
-                            content: $.mage.__('Sorry, something went wrong. Please try again.')
-                        });
-                    }
                 },
                 error: function (response) {
                     fullScreenLoader.stopLoader();
-                    alert({
-                        content: $.mage.__('Sorry, something went wrong. Please try again later.')
-                    });
+                    $('#popup-modal').modal('openModal');
+                    $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again.'));
                 }
             });
         };
     }
 );
-
-

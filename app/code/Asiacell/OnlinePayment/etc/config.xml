@@ -12,14 +12,13 @@
                 <model>Asiacell\OnlinePayment\Model\OnlinePaymentCcDc</model>
                 <title>Online Payment Credit/Debit Card</title>
                 <sort_order>0</sort_order>
-                <production_url>https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction</production_url>
-                <sandbox_url>https://test.ccavenue.com/transaction/transaction.do?command=initiateTransaction</sandbox_url>
+                <production_url>https://api.asiacell.com</production_url>
+                <sandbox_url>https://sandbox.asiacell.com</sandbox_url>
                 <environment>sandbox</environment>
                 <redirect_url>online_payment_cc_db/standard/redirect</redirect_url>
                 <return_url>online_payment_cc_db/standard/response</return_url>
                 <cancel_url>online_payment_cc_db/standard/cancel</cancel_url>
-                <merchant_key backend_model="Magento\Config\Model\Config\Backend\Encrypted" />
-                <salt backend_model="Magento\Config\Model\Config\Backend\Encrypted" />
+                <port>4443</port>
             </online_payment_cc_dc>
         </payment>
     </default>

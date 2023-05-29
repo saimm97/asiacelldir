@@ -12,10 +12,10 @@
     function(Component,setPaymentMethod){
     'use strict';
     return Component.extend({
-        defaults:{
+        defaults: {
+            redirectAfterPlaceOrder: false,
             'template':'Asiacell_OnlinePayment/payment/onlinepayment'
         },
-        redirectAfterPlaceOrder: false,
         afterPlaceOrder: function () {
             setPaymentMethod();    
         }

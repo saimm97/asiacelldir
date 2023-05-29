@@ -21,10 +21,15 @@
                     <label>Environment</label>
                     <source_model>Asiacell\OnlinePayment\Model\Environment</source_model>
                 </field>
-                <field id="merchant_url" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="0">
-                    <label>Merchant URL</label>
+                <field id="merchant_api_key" translate="label" type="obscure" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Merchant Api Key</label>
+                    <validate>required-entry</validate>
                 </field>
-                <field id="description" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="port" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Merchant Port</label>
+                     <validate>required-entry validate-number</validate>
+                </field>
+                <field id="description" translate="label" type="text" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Merchant Description</label>
                 </field>
                 <field id="order_status" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">

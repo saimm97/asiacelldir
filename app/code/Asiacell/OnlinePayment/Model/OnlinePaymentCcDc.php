@@ -159,6 +159,24 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     }
 
     /**
+     * Return the port
+     * 
+     * @return number
+     */
+    public function getPort() {
+        return $this->helper->getPaymentPort();
+    }
+
+    /**
+     * Return the merchant api key
+     * 
+     * @return string
+     */
+    public function getMerchantApiKey() {
+        return $this->helper->getPaymentMerchantApiKey();
+    }
+
+    /**
      * validate response
      * 
      * @return Boolean
@@ -198,26 +216,17 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $order = $this->checkoutSession->getLastRealOrder();      
         $billing_address = $order->getBillingAddress();    
 
-        //$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        //$arStoreId = $objectManager->get('\Asiacell\AsiacellApi\Helper\Data')->getArStoreId();
         $paymentLang = 'EN';
-        /* if ($order->getStoreId() == $arStoreId) {
-            $paymentLang = 'AR';
-        } */
-
         $onlinePaymentCcDc = array();
-        $onlinePaymentCcDc['merchant_id'] = '';
-        /* if ($this->getConfigData('account_type') == self::ACC_MONEY) {
-            $onlinePaymentCcDc["service_provider"] = $this->getConfigData("service_provider");
-        } */
         $onlinePaymentCcDc["txnid"]           = substr(hash('sha256', mt_rand() . microtime()), 0, 20);
-        //$onlinePaymentCcDc["amount"]          = round($order->getBaseGrandTotal(), 2);
         $onlinePaymentCcDc["amount"]          = $order->getBaseGrandTotal();
-        $onlinePaymentCcDc["order_id"]        = $this->checkoutSession->getLastRealOrderId();
+        $onlinePaymentCcDc["ordernumber"]     = $this->checkoutSession->getLastRealOrderId();
+        $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode();
+        $onlinePaymentCcDc['language']        =  $paymentLang;
+
         $onlinePaymentCcDc["billing_name"]    = $billing_address->getFirstName()." ".$billing_address->getLastname();
         $onlinePaymentCcDc['tid']             =  time() ;
         $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode() ;
-        $onlinePaymentCcDc['language']        =  $paymentLang;
         $onlinePaymentCcDc['billing_address'] = implode('', $billing_address->getStreet());
         $onlinePaymentCcDc["billing_city"]    = $billing_address->getCity();
         $onlinePaymentCcDc["billing_state"]   = $billing_address->getRegion();
@@ -227,9 +236,10 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc['billing_tel']     = $billing_address->getTelephone();
         $onlinePaymentCcDc["phone"]           = $billing_address->getTelephone();
         
-        $shippingAddress              = $order->getShippingAddress();
-        if ( $shippingAddress )
-        $shippingData = $shippingAddress->getData();
+        /* $shippingAddress              = $order->getShippingAddress();
+        if ($shippingAddress) {
+            $shippingData = $shippingAddress->getData();
+        }
         $onlinePaymentCcDc['delivery_name']    = $shippingAddress->getFirstname() . ' ' . $shippingAddress->getLastname();
         $onlinePaymentCcDc['delivery_address'] = implode('', $shippingAddress->getStreet());
         $onlinePaymentCcDc['delivery_city']    = $shippingAddress->getCity();
@@ -237,25 +247,20 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc['delivery_zip']     =   $shippingAddress->getPostcode();
         $onlinePaymentCcDc['delivery_country'] = $shippingAddress->getCountryId();
         $onlinePaymentCcDc["delivery_country"] = $this->_countryFactory->create()->loadByCode($shippingAddress->getCountryId())->getName();
-        $onlinePaymentCcDc['delivery_tel']     = $shippingAddress->getTelephone();
+        $onlinePaymentCcDc['delivery_tel']     = $shippingAddress->getTelephone(); */
         $onlinePaymentCcDc["cancel_url"]       = $this->getCancelUrl();
-        $onlinePaymentCcDc["furl_url"]         = $this->getReturnUrl();
-        $onlinePaymentCcDc["redirect_url"]     = $this->getReturnUrl();
+        $onlinePaymentCcDc["return_url"]       = $this->getReturnUrl();
+        $onlinePaymentCcDc["redirect_url"]     = $this->getRedirectUrl();
          
         $merchant_data = '' ;
         foreach ($onlinePaymentCcDc as $key => $value){
             $merchant_data.=$key.'='.urlencode($value).'&';
         }
 
-        //$_workingKey              =  $this->getConfigData("working_key");
-        $_workingKey              =  '1234567890';
+        $_workingKey              =  '';
         $workingKey               =  $this->_encryptor->decrypt($_workingKey);
-        $_accessCode              =  $this->getConfigData("access_code");
-        $accessCode               =  $this->_encryptor->decrypt($_accessCode);
         $encrypted_data           =  $this->encrypt($merchant_data,$workingKey);    
         $onlinePaymentCcDc['encRequest']  =  $encrypted_data ;
-        $onlinePaymentCcDc['access_code'] =  $accessCode ;
-        //$this->saveLog($onlinePaymentCcDc);
         return $onlinePaymentCcDc;     
     }
 
@@ -265,8 +270,8 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function saveLog($data)
     {
-        $writer = new \Zend\Log\Writer\Stream(BP . '/var/log/onlinePaymentCcDc.log');
-        $logger = new \Zend\Log\Logger();
+        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePayment.log');
+        $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Request data => '.json_encode($data));
     }
