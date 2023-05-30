@@ -2,7 +2,7 @@
 
 /**
  * @var $block \Magento\Framework\View\Element\Template
- * @var $viewModel \Ooredoo\Onboarding\ViewModel\SimOnboarding
+ * @var $viewModel \Asiacell\Onboarding\ViewModel\SimOnboarding
  */
 ?>
 <?php
@@ -37,9 +37,9 @@ $upgradeToPostpaidBtnTitle = __('Continue');
 if (strtolower($selectedProductLineType) == 'prepaid') {
     $upgradeToPostpaidBtnTitle = __('Upgrade to Prepaid');
 }
-$ooredooOnboardingHelper = $this->helper(\Ooredoo\Onboarding\Helper\Data::class);
-$physicalSimNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PHYSICAL_SIM_NOTES);
-$eSimNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_NOTES);
+$ooredooOnboardingHelper = $this->helper(\Asiacell\Onboarding\Helper\Data::class);
+$physicalSimNotes = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::PHYSICAL_SIM_NOTES);
+$eSimNotes = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::ESIM_NOTES);
 $isDevicePurchaseAllowed = 0;
 $allowDevicePurchase = $selectedProduct->getAllowDevicePurchase();
 if ($allowDevicePurchase) {
@@ -48,27 +48,27 @@ if ($allowDevicePurchase) {
         $isDevicePurchaseAllowed = 1;
     }
 }
-$ooredooPlansLandingPage = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::OOREDOO_PLANS_LANDING_PAGE);
-$homehelper = $this->helper(\Ana\AnaApi\Helper\Data::class);
-$newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE);
-$newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE);
+$ooredooPlansLandingPage = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::OOREDOO_PLANS_LANDING_PAGE);
+$homehelper = $this->helper(\Asiacell\Onboarding\Helper\Data::class);
+$newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE);
+$newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE);
 if (strtolower($selectedProductLineSubType) == 'data') {
-    $newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE_INTERNET);
-    $newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE_INTERNET);
+    $newOnboardingStepTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_TITLE_INTERNET);
+    $newOnboardingStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::NEW_ONBOARDING_STEP_SUB_TITLE_INTERNET);
 }
-$migrationStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::MIGRATION_STEP_TITLE);
-$migrationStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::MIGRATION_STEP_SUB_TITLE);
-$portinStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PORTIN_STEP_TITLE);
-$portinStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PORTIN_STEP_SUB_TITLE);
-$esimConfirmationMessage = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_CONFIRMATION_MESSAGE);
-$esimConfirmationText = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::ESIM_CONFIRMATION_TEXT);
-$blinkInputLicenseKey = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::BLINKINPUT_LICENSE_KEY);
-$rawSimStepTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_STEP_TITLE);
-$rawSimStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_STEP_SUB_TITLE);
-$rawSimInfoBlockId = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::RAW_SIM_INFO_BLOCK);
-$payMonthlyNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PAY_MONTHLY_NOTES);
-$payAdvanceNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::PAY_ADVANCE_NOTES);
-$switchToOokNotes = $ooredooOnboardingHelper->getConfigValue(\Ooredoo\Onboarding\Helper\Data::SWITCH_TO_OOK_NOTES);
+$migrationStepTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::MIGRATION_STEP_TITLE);
+$migrationStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::MIGRATION_STEP_SUB_TITLE);
+$portinStepTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::PORTIN_STEP_TITLE);
+$portinStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::PORTIN_STEP_SUB_TITLE);
+$esimConfirmationMessage = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::ESIM_CONFIRMATION_MESSAGE);
+$esimConfirmationText = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::ESIM_CONFIRMATION_TEXT);
+$blinkInputLicenseKey = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::BLINKINPUT_LICENSE_KEY);
+$rawSimStepTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::RAW_SIM_STEP_TITLE);
+$rawSimStepSubTitle = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::RAW_SIM_STEP_SUB_TITLE);
+$rawSimInfoBlockId = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::RAW_SIM_INFO_BLOCK);
+$payMonthlyNotes = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::PAY_MONTHLY_NOTES);
+$payAdvanceNotes = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::PAY_ADVANCE_NOTES);
+$switchToOokNotes = $ooredooOnboardingHelper->getConfigValue(\Asiacell\Onboarding\Helper\Data::SWITCH_TO_OOK_NOTES);
 $refererUrl = $viewModel->getRefererUrl();
 ?>
 <style type="text/css">

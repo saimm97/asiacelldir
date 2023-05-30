@@ -1,7 +1,7 @@
 <?php 
 /**
  * @var $block \Magento\Framework\View\Element\Template
- * @var $viewModel \Ooredoo\Onboarding\ViewModel\SimOnboarding
+ * @var $viewModel \Asiacell\Onboarding\ViewModel\SimOnboarding
  */
 $params = $this->getRequest()->getParams();
 $plan_id = '';
@@ -17,7 +17,7 @@ if($plan_id != '')
     $pcat = current($cats); 
     $category = $objectManager->create('Magento\Catalog\Model\Category')->load($pcat);
     $productCategory = $category ? $category->getName() : '';
-    $homehelper = $this->helper(\Ana\AnaApi\Helper\Data::class);
+    $homehelper = $this->helper(\Asiacell\Onboarding\Helper\Data::class);
     $productPrice = $homehelper->getPriceUpdated($_product->getFinalPrice());
     $pbrand = $_product->getResource()->getAttribute('brand')->getFrontend()->getValue($_product); 
     $gtm_pbrand = $pbrand ? $pbrand : '';
