@@ -27,55 +27,397 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
     $accountCreateUrl = $helper->getSellerRegistrationUrl();
 }
 ?>
-<form class="form form-login"
-    action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>"
-    method="post"
-    id="login-form"
-    data-mage-init='{"validation":{}}'>
-    <?= $block->getBlockHtml('formkey') ?>
-    <fieldset class="fieldset login" data-hasrequired="<?=
-    $escaper->escapeHtml(__('* Required Fields')) ?>">
-        <div class="field note"><?= $escaper
-        ->escapeHtml(__('If you have an account, sign in with your email address.')) ?></div>
-        <div class="field email required">
-            <label class="label" for="email"><span><?= $escaper->escapeHtml(__('Email')) ?></span></label>
-            <div class="control">
-                <input name="login[username]" 
-                value="<?= $escaper->escapeHtml($block->getUsername()) ?>" 
-                <?php if ($block->isAutocompleteDisabled()): ?> 
-                    autocomplete="off"<?php endif; ?> id="email" type="email" 
-                    class="input-text" title="<?= $escaper->escapeHtml(__('Email')) ?>"
-                     data-validate="{required:true, 'validate-email':true}">
-            </div>
+<?php $label='Mobile Number';?>
+<!-- OTP form starts -->
+<div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
+        <div class="mb-set mbs-1">
+            <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
+            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
+            <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
         </div>
-        <div class="field password required">
-            <label for="pass" class="label"><span><?= $escaper->escapeHtml(__('Password')) ?></span></label>
-            <div class="control">
-                <input name="login[password]" type="password" 
-                <?php if ($block->isAutocompleteDisabled()): ?> 
-                    autocomplete="off"<?php endif; ?> class="input-text" id="pass" 
-                    title="<?= $escaper->escapeHtml(__('Password')) ?>" data-validate="{required:true}">
+        <div class="mb-set mbs-2">
+            <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
+            <div class="field-set otp-fields-box">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
+                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
+                <input type="hidden" id="mobile" name="mobile" value="">
             </div>
+             <div id="nameresponce6"></div>
+            <div class="field-set otp-resend-box">
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+            </div>
+            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
-        <?= $block->getChildHtml('form_additional_info') ?>
-        <div class="form-actions">
-            <div class="actions">
-                <button type="submit" class="action-login action-primary">
-                    <span><?= /* @escapeNotVerified */$escaper->escapeHtml(__('Sign in')) ?></span>
-                </button>
-                <?= $block->getChildHtml('form.additional.buttons') ?>
-            </div>
-            <div class="secondary">
-                <a class="action remind" href="<?= $escaper->escapeUrl($block->getForgotPasswordUrl()) ?>">
-                    <span><?= $escaper->escapeHtml(__('Forgot Your Password?')) ?></span>
-                </a>
-            </div>
-            <div class="secondary">
-                <a class="action remind" href="<?= $escaper->escapeUrl($accountCreateUrl) ?>" target="_blank">
-                    <span><?= $escaper->escapeHtml(__("Don't have account? Click here to register")) ?></span>
-                </a>
-            </div>
-        </div>
-    </fieldset>
-    <input type="hidden" name="vendor_login" value="1"/>
-</form>
+    </div> 
+ <!-- Ends --> 
+ <div class="block block-customer-login " id="user-login">
+    <div class="block-content" aria-labelledby="block-customer-login-heading">
+        <form class="form form-login"
+            action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>"
+            method="post"
+            id="login-form"
+            data-mage-init='{"validation":{}}'>
+            <h3 id="mobile-main" style="display: none;"><?php echo __("We need to verify you with a PIN number"); ?></h3>
+            <?= $block->getBlockHtml('formkey') ?>
+            <fieldset class="fieldset login" >
+                <div class="title-txt"><?= $block->escapeHtml(__('Vendor Login')) ?></div>
+                <div class="field email">
+                    <label class="label d-block" for="email">
+                        <span id="login-label"><?= $escaper->escapeHtml(__('Mobile Number')) ?></span>
+                    </label>
+                    <div class="control d-block">
+                        <input type="hidden" name="country_code" value="98" id="country_code">
+                        <input name="login[username]" 
+                        value="<?= $escaper->escapeHtml($block->getUsername()) ?>" 
+                        <?php if ($block->isAutocompleteDisabled()): ?> 
+                            autocomplete="off"<?php endif; ?> id="email" type="email" 
+                            class="input-text" title="<?= $escaper->escapeHtml(__('Email')) ?>"
+                             data-validate="{required:true, 'validate-email':true}">
+                         <span class="merror" style="color: red;"></span>     
+                    </div>
+                </div>
+                    <div id="nameresponce"></div>
+                    <span class="error" style="color: red;"></span>
+                    <div class="actions-toolbar otp-send" style="display:none;">
+                        <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
+                    </div> 
+                <?= $block->getChildHtml('form_additional_info') ?>
+                <div class="form-actions ">
+                    <div class="secondary"><span class="vendor-login"><?= $escaper->escapeHtml(__("Don't have account?")) ?></span>
+                        <a class="action remind" href="<?= $escaper->escapeUrl($accountCreateUrl) ?>" target="_blank">
+                            <span><?= $escaper->escapeHtml(__("Register Here")) ?></span>
+                        </a>
+                    </div>
+                </div>
+            </fieldset>
+            <input type="hidden" id="is_vendor" name="vendor_login" value="1"/>
+        </form>
+</div>
+</div>
+
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Asiacell_User/js/customerajax": {
+                    "label": "<?php echo $label; ?>"
+                }
+            }
+        }
+</script>  
+<!-- <script type="text/javascript">
+    require([ "jquery",
+    'Magento_Ui/js/modal/modal',
+    'mage/url'], function($,modal,url){
+
+        url.setBaseUrl(BASE_URL);
+        var interval  = null;
+        var customerCheckUrl =url.build('user/index/check/');
+        
+         $(document).on("input", "#email", function(event) {
+            event.preventDefault();
+            var inputValue = $(this).val();
+            if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
+             console.log("email");
+             $('.d-block .iti__flag-container').css('display', 'none');
+             $('#mobile-main').css('display', 'none');
+             $('#email').css('border', '');
+                $(this).removeAttr('maxlength');
+                $(this).removeAttr('number');
+                $(this).removeAttr('validate-mobile-number');
+                $(this).attr('email', true);   
+                 $('#login-label').html('Mobile Number or Email').css('color', 'black');
+                var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
+                if(!re) {
+                    //$('.error').show().html("Enter a valid register email"); 
+                } else {
+                    checkCustomer(inputValue);
+                }
+
+            } else {
+                $(this).attr('number', true);
+                $(this).attr('validate-mobile-number', true);
+                $(this).removeAttr('email');
+                $('.dropdown_wrap .iti__flag-container').css('display', 'block');
+
+                var regex = new RegExp('^(\\+98|0)?9\\d{9}$');
+                var mob = regex.test(inputValue);
+                if(!mob) {
+                            $(".otp-send").hide(); 
+                            $('#login-label').html('MOBILE NUMBER');
+                            $('#email').css('border', '1px solid red');
+                            $('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
+                } else { 
+                    $("#mobile-main").css("display", "none");
+                    $('#login-label').html('MOBILE NUMBER').css('color', 'black');
+                    $('#email').css('border', '');
+                    $('#email').attr('type', 'tel');
+                       /*country flag select start*/   
+                      var countryCodeValue=$("#country_code").val();
+                      var input = document.querySelector("#email");
+                        window.intlTelInput(input, {
+                            allowDropdown: false,
+                            separateDialCode: false,
+                            autoPlaceholder: false,
+                            formatOnDisplay: false,
+                            preventInvalidNumbers: true,
+                            preferredCountries: [],  
+                            initialCountry:"ir",
+                          geoIpLookup: function (success, failure) {
+                            $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
+                              var countryCode = (resp && resp.country) ? resp.country : "";
+                              success(countryCode);
+                            });
+                          },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
+                        });
+                        /*ends*/ 
+                    $(".error").html(""); 
+                    $("#error").hide();$(".display").hide();$(".otp-send").show(); 
+
+                }
+             console.log("mobile");
+            }
+    });    
+       $("#toggle_pwd").click(function () {
+                $(this).toggleClass("fa-eye fa-eye-slash");
+               var type = $(this).hasClass("fa-eye-slash") ? "text" : "password";
+                $("#pass").attr("type", type);
+        });
+    $(document).ready(function() {
+            $("#otp-send").click(function(e) {
+                e.preventDefault();
+                $('#email-error').hide();
+                var cmobile = $("#email").val(); console.log(cmobile);
+                $('#mobile').val($("#email").val());
+                var vendor =  $("#is_vendor").val();
+                $.ajax({
+                        method:"POST",
+                        url: customerCheckUrl,
+                        type: 'POST',
+                        data:{
+                            mobile:cmobile,
+                            is_vendor:vendor
+                        },
+                        success: function(data){
+                            console.log(data);
+                        if (data.customer != true) { 
+                            console.log("mobile not exist");
+                            $(".otp-send").hide(); //console.log(data.message);
+                            $("#mobile-main").css("display", "block");
+                            $('#login-label').html('MOBILE NUMBER').css('color', 'red');
+                            $('#email').css('border', '1px solid red');
+                            $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
+                            
+                        }else{  
+                           console.log(" mobile exist");
+                            $('.error').html(''); 
+                            $('.user_number').text(cmobile);
+                            //$myModal.modal('openModal');
+                            var otpapiresponce = otpapisend();
+                            
+                            $("#user-login").css("display", "none");
+                            $("#otp_wrap").css("display", "block");
+                        }    
+
+                        }
+                      }); 
+            });
+    });
+
+    $(".change_number").click(function(e) {
+        e.preventDefault();
+        jQuery("#user-login").css("display", "block");
+        jQuery("#otp_wrap").css("display", "none");
+        $('.send4').removeProp('disabled');
+        $(".otp-send").hide();
+
+    });
+    function checkCustomer(inputValue){
+           $.ajax({
+            method:"POST",
+            url: customerCheckUrl,
+            type: 'POST',
+            data:{emailId:inputValue},
+            success: function(data){
+                //console.log(data);
+                if (data.customer== true) {
+                    $(".display").show(); $(".error").html(""); 
+                }else{ 
+                    $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
+                } 
+
+            }
+          }); 
+    }
+        $('.check_otp1').click(function(e) {
+            $(".error").remove();
+            $("#nameresponce6").html('');
+            var otp1 = $('#myinputs1').val();
+            var otp2 = $('#myinputs2').val();
+            var otp3 = $('#myinputs3').val();
+            var otp4 = $('#myinputs4').val();
+
+            if (otp1 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp2 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp3 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp4 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            var otp = otp1 + otp2 + otp3 + otp4;
+            if ($('#otp_timers').text() == 'EXPIRED') {
+                $('.resend_otps').removeClass('disabled');
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            } else {
+                if (otp != "" && $.isNumeric(otp) && otp > 0) {
+                    validatesOtp(otp);
+                } else {
+                    $('.otp-fields-box').after('<span class="error">Please enter a valid number</span>');
+                }
+            }
+
+        });
+        $(".resend_otps").click(function(e) {
+            if (!$('.resend_otps').hasClass('disabled')) {
+                otpapisend(1);
+            }
+        });
+        function otpapisend(resendFlag = 0) {
+            if (ajaxRequest && ajaxRequest.readyState != 4) {
+                ajaxRequest.abort();
+            }
+            $(".error").remove();
+            $("#nameresponce6").html(''); 
+            clearInterval(interval); 
+            document.getElementById("otp_timers").innerHTML = "";
+            $('.resend_otps').addClass('disabled');
+            var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
+            var countrycode = '';
+            var cmobilenumber = mobilenumber;
+            $('.myinputs').val('');
+            $('.check_otp1').prop('disabled', true);
+            $("#nameresponce6").html('<p class="success message">Sending the OTP to your Mobile Number</p>');
+             var siteurl = url.build('user/account/generateotp');
+            var ajaxRequest = jQuery.ajax({
+                type: 'POST',
+                url: siteurl,
+                data: {
+                    countrycode: countrycode,
+                    cmobilenumber: cmobilenumber,
+                    resend: resendFlag
+                },
+                async: true,
+                dataType: 'json',
+                success: function(response) {
+                    console.log(response);
+                    $('.check_otp1').prop('disabled', false);
+                    if (response.status == 'success') {
+                        $("#nameresponce6").html('<p class="success message">' + response.message + '</p>');
+                        SetOTPTimer();
+                    } else {
+                        $("#nameresponce6").html('<p class="error message">' + response.message + '</p>');
+                    }
+                },
+                error: function(result) {
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                    $('.check_otp1').removeProp('disabled');
+                }
+            });
+
+    }
+
+    function SetOTPTimer() {
+        // Set the date we're counting down to
+        var currentDate = new Date();
+        var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
+
+        // Update the count down every 1 second
+        interval = setInterval(function() {
+
+            // Get today's date and time
+            var now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            var distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the element with id="otp_timer"
+            // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
+            document.getElementById("otp_timers").innerHTML = seconds + ' seconds';
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("otp_timers").innerHTML = "EXPIRED";
+                $('.resend_otps').removeClass('disabled');
+            }
+
+        }, 1000);
+    }
+    function validatesOtp(otps) {
+        if (ajaxValidate && ajaxValidate.readyState != 4) {
+            ajaxValidate.abort();
+        }
+        $('.check_otp1').prop('disabled', true);
+        $("#nameresponce6").html('');
+        $(".error").remove();
+
+        var country_code = '';//$('#country_code').val();
+        var mobile_number = $('#mobile').val();
+        var is_vendor= $('#is_vendor').val();
+        var siteurl = url.build('user/account/validateotp');
+        var ajaxValidate = jQuery.ajax({
+            url: siteurl,
+            data: {
+                'mobile_number': mobile_number,
+                'user_otp': otps,
+                'vendor':is_vendor,
+                'country_code': country_code
+            },
+            async: true,
+            type: 'POST',
+            dataType: 'json',
+            success: function(result) {
+                console.log(result);
+                $('.check_otp1').prop('disabled', true);
+                if (!result.error) {
+                    $("#otp_wrap").css("display", "none");
+                    $(".otp-send").hide(); 
+                    $(".new-customer").hide();
+                    $("#user-login").css("display", "block"); //console.log(result.message); 
+                    $("#nameresponce").html('<p class="success message">' + result.message + '</p>');
+                    setTimeout(function() {
+                        location.reload(true);
+                    }, 2000);
+
+                } else {
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                }
+            },
+            error: function(result) {
+                $('.check_otp1').removeProp('disabled');
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+            }
+        });
+    }   
+        
+  });
+</script> -->
+ 
+

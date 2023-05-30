@@ -8,12 +8,17 @@ define([
      
     function main(config, element) {
         var $element = $(element);
-        var AjaxUrl = config.AjaxUrl;
+        var label = config.label;
         
-        url.setBaseUrl(BASE_URL);
+  url.setBaseUrl(BASE_URL);
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
         
+         $('#email').on('keyup', function() {
+            if($(this).val().length == 0) {
+                $('.d-block .iti__flag-container').css('display', 'none');
+            }
+        });
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
@@ -26,12 +31,18 @@ define([
                 $(this).removeAttr('number');
                 $(this).removeAttr('validate-mobile-number');
                 $(this).attr('email', true);   
-                 $('#login-label').html('Mobile Number or Email').css('color', 'black');
+                 $('#login-label').html(label).css('color', 'black');
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
                     //$('.error').show().html("Enter a valid register email"); 
                 } else {
                     checkCustomer(inputValue);
+                    $("#login-form").keydown(function (event) { 
+                    if (event.which == 13) { 
+                         event.preventDefault();
+                         $('#send2').click(); 
+                     } 
+                    });
                 }
 
             } else {
@@ -89,18 +100,21 @@ define([
                 $('#email-error').hide();
                 var cmobile = $("#email").val(); console.log(cmobile);
                 $('#mobile').val($("#email").val());
+                var vendor =  $("#is_vendor").val();
                 $.ajax({
                         method:"POST",
                         url: customerCheckUrl,
                         type: 'POST',
-                        data:{mobile:cmobile},
+                        data:{
+                            mobile:cmobile,
+                            is_vendor:vendor
+                        },
                         success: function(data){
                             console.log(data);
                         if (data.customer != true) { 
                             console.log("mobile not exist");
                             $(".otp-send").hide(); //console.log(data.message);
                             $("#mobile-main").css("display", "block");
-                            $(".title-txt").css("display", "none");
                             $('#login-label').html('MOBILE NUMBER').css('color', 'red');
                             $('#email').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
@@ -199,7 +213,7 @@ define([
             document.getElementById("otp_timers").innerHTML = "";
             $('.resend_otps').addClass('disabled');
             var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
-            var countrycode =$('#country_code').val();
+            var countrycode = '';
             var cmobilenumber = mobilenumber;
             $('.myinputs').val('');
             $('.check_otp1').prop('disabled', true);
@@ -274,14 +288,16 @@ define([
         $("#nameresponce6").html('');
         $(".error").remove();
 
-        var country_code = $('#country_code').val();
+        var country_code = '';//$('#country_code').val();
         var mobile_number = $('#mobile').val();
+        var is_vendor= $('#is_vendor').val();
         var siteurl = url.build('user/account/validateotp');
         var ajaxValidate = jQuery.ajax({
             url: siteurl,
             data: {
                 'mobile_number': mobile_number,
                 'user_otp': otps,
+                'vendor':is_vendor,
                 'country_code': country_code
             },
             async: true,
@@ -309,7 +325,7 @@ define([
                 $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
             }
         });
-    }     
+    }       
          
 
     };

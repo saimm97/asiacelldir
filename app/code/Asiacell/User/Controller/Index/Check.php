@@ -39,7 +39,10 @@ class Check extends Action
      * @var \Magento\Customer\Model\Customer
      */
     private $customer;
-
+    /**
+     * @var \Webkul\Marketplace\Helper\Data
+     */
+    protected $helperData;
     /**
      * View constructor.
      * @param Context $context
@@ -52,6 +55,7 @@ class Check extends Action
         AccountManagementInterface $customerAccountManagement,
         StoreManagerInterface $storeManager,
         \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
+        \Webkul\Marketplace\Helper\Data $helperData,
        \Magento\Customer\Model\Customer $customer)
     {
  
@@ -60,6 +64,7 @@ class Check extends Action
         $this->customerAccountManagement = $customerAccountManagement;
         $this->storeManager = $storeManager;
         $this->customer = $customer;
+        $this->helperData = $helperData;
         $this->customerFactory = $customerFactory; 
         parent::__construct($context);
     }
@@ -75,6 +80,7 @@ class Check extends Action
 
         $email=$this->getRequest()->getParam('emailId');
         $mobile=$this->getRequest()->getParam('mobile');
+        $isVendor=$this->getRequest()->getParam('is_vendor');
 
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $websiteId = (int)$this->storeManager->getWebsite()->getId();
@@ -93,12 +99,22 @@ class Check extends Action
         
         }
         if (!empty($mobile) ) {
-            $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load();
-            $coll=$collection->getData(); 
+            $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
+            $coll=$collection->getData();
             if (!empty($coll)) { 
-               $result=true; 
-               $message= "";
-             }else{
+                if ($isVendor == 1) {
+                    $_customerid=$coll['entity_id'];
+                    $checkVendor=$this->helperData->getSellerStatus($_customerid); 
+                    $result=true; 
+                    $message= "";
+                }else{
+                    if ($coll['entity_id']) {
+                    $result=true; 
+                    $message= "";
+                    }   
+                } 
+
+            }else{
                $result=false;
                $message= "Enter a valid register mobile number";
             } 
