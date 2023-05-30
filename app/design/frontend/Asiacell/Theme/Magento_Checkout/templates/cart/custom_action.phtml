@@ -1,0 +1,28 @@
+<?php
+
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// phpcs:disable Magento2.Templates.ThisInTemplate
+
+/**  @var $block \Magento\Checkout\Block\Cart\Grid */
+?>
+<?php $mergedCells = ($this->helper(Magento\Tax\Helper\Data::class)->displayCartBothPrices() ? 2 : 1); ?>
+<div class="cart main custom_actions">
+
+    <a class="action update" href="javascript:void(0);" title="<?= $block->escapeHtml(__('Update Shopping Cart')) ?>" onclick=" jQuery('#update_cart_button').trigger('click'); ">
+        <span><?= $block->escapeHtml(__('Update Shopping Cart')) ?></span>
+    </a>
+    <?php if ($block->getViewModel()->isClearShoppingCartEnabled()) : ?>
+        <a class="action clear" href="javascript:void(0);" title="<?= $block->escapeHtml(__('Clear Shopping Cart')) ?>" onclick=" jQuery('#empty_cart_button').trigger('click'); ">
+            <span><?= $block->escapeHtml(__('Clear Shopping Cart')) ?></span>
+        </a>
+    <?php endif ?>
+    <?php if ($block->getContinueShoppingUrl()) : ?>
+        <a class="action continue" href="<?= $block->escapeUrl($block->getContinueShoppingUrl()) ?>" title="<?= $block->escapeHtml(__('Explore More Offers')) ?>">
+            <span><?= $block->escapeHtml(__('Explore More Offers')) ?></span>
+        </a>
+    <?php endif; ?>
+</div>
