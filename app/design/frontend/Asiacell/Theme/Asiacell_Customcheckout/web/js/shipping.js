@@ -273,6 +273,17 @@ define([
         },
 
         /**
+         * Show Callback form
+         */
+        showCallbackform: function () {
+            //this.isFormPopUpVisible(true);
+            $("#callbackdetail").removeClass('d-none');
+            $("#opc-new-shipping-address").hide();
+            $("#checkout-step-shipping .addresses").hide();
+            $("#checkout-step-shipping .new-address-popup").hide();
+        },
+
+        /**
          * Save new shipping address
          */
         saveNewAddress: function () {
@@ -446,56 +457,5 @@ define([
                 this.source.trigger('shippingAddress.custom_attributes.data.validate');
             }
         },
-
-        isEsimOrder: function () {
-            var simType = '';
-            $.each(cartItems, function(index, v) {
-                $.each(v.options, function(m, n) {
-                    if (n.label == 'Sim Type') {
-                        simType = n.value;
-                    }
-                });
-            });
-
-            if (simType == 'esim') {
-                return true
-            }
-
-            return false;
-        },
-
-        isMigrationOrder: function () {
-            var onboardingType = '';
-            $.each(cartItems, function(index, v) {
-                $.each(v.options, function(m, n) {
-                    if (n.label == 'Onboarding') {
-                        onboardingType = n.value;
-                    }
-                });
-            });
-
-            if (onboardingType == 'pre2post-migration' || onboardingType == 'post2pre-migration' || onboardingType == 'post2post-migration') {
-                return true
-            }
-
-            return false;
-        },
-
-        isRawSimOrder: function () {
-            var rawSimId = '';
-            $.each(cartItems, function(index, v) {
-                $.each(v.options, function(m, n) {
-                    if (m == 'sim_id') {
-                        rawSimId = n.value;
-                    }
-                });
-            });
-
-            if (rawSimId != '') {
-                return true
-            }
-
-            return false;
-        }
     });
 });
