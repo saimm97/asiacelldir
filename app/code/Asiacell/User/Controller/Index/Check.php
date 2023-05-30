@@ -105,15 +105,21 @@ class Check extends Action
                 if ($isVendor == 1) {
                     $_customerid=$coll['entity_id'];
                     $checkVendor=$this->helperData->getSellerStatus($_customerid); 
-                    $result=true; 
-                    $message= "";
+                    if ($checkVendor) {
+                        $result=true; 
+                        $message= "";
+                    } else { 
+                        $result=false;
+                        $message= "Enter a valid register mobile number";
+                    }
+                    
                 }else{
                     if ($coll['entity_id']) {
-                    $result=true; 
-                    $message= "";
+                        $result=true; 
+                        $message= "";
                     }   
                 } 
-
+            //exit();
             }else{
                $result=false;
                $message= "Enter a valid register mobile number";
