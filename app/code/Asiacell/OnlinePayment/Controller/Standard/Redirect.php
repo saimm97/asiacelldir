@@ -187,12 +187,12 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $error = '';
         
-        /** START CURL Execution for payment */
+        /** START CURL Execution for Generate Token */
         $generateTokenUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/generatetoken";
         $username = "Vishal";
         $password = "Vishal123";
-        //$base64Token = "Basic " . base64_encode($username . ':' . $password);
         $base64Token = "Basic ".$encodeInterface->encode($username . ':' . $password);
+
         $curlAuToken = curl_init();
         curl_setopt_array($curlAuToken, array(
             CURLOPT_URL => $generateTokenUrl,
@@ -212,7 +212,9 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         ));
         $curlAuTokenresponse = curl_exec($curlAuToken);
         $curlAuTokenErr = curl_error($curlAuToken);
-        $curlAuthToken = $json->unserialize($curlAuTokenresponse);
+        if ($curlAuTokenresponse) {
+            $curlAuthToken = $json->unserialize($curlAuTokenresponse);
+        }
         curl_close($curlAuToken);
 
         if ($curlAuTokenErr) {
@@ -220,9 +222,10 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         } else if ($curlAuthToken['status'] == 'Error') {
             $error = $curlAuthToken['resultDesc'];
         }
+        /** CLOSE CURL Execution for Generate Token */
 
+        /** START CURL Execution for payment */
         if (!empty($curlAuthToken) && $curlAuthToken['status'] == 'Verified') {
-            /** START CURL Execution for payment */
             $merchantUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/payment/apsregister";
             $curl = curl_init();
             $authToken = "Bearer ".$curlAuthToken['accessToken'];
@@ -245,23 +248,31 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             ));
             $response = curl_exec($curl);
             $error = curl_error($curl);
-            $order->setPaymentResponseBody($staticResponse);
-            $order->save();
+            $order->setPaymentResponseBody($response);
+            if ($response) {
+                $responseData = $json->unserialize($response);
+            }
+            $params['payment_response_data'] = $responseData;
             curl_close($curl);
-            /** CLOSE CURL Execution for payment */
         }
         /** CLOSE CURL Execution for payment */
 
-        /** START Once API Work it should not be comment */
-        $params = array();
         if ($error) {
-            $this->_cancelPayment();
+           /*  $this->_cancelPayment();
             $this->_checkoutSession->restoreQuote();
             $data = array('errormsg' => __($error));
-            return $this->resultJsonFactory->create()->setData($data);
+            return $this->resultJsonFactory->create()->setData($data); */
+            if (!$order->getCustomerIsGuest()) {
+                $orderCustomerId = $order->getCustomerId();
+                $customerNew = $customerModel->load($orderCustomerId);
+                $customerDetails = $customerNew->getDataModel();
+                $customerNew->updateData($customerDetails);
+            }
+            $params['url'] = $this->getPaymentMethod()->getReturnUrl();
+            return $this->resultJsonFactory->create()->setData($params);
         } else {
-            if ($order->getCustomerIsGuest()) {
-            } else {
+            $params['url'] = $this->getPaymentMethod()->getReturnUrl();
+            if (!$order->getCustomerIsGuest()) {
                 $orderCustomerId = $order->getCustomerId();
                 $customerNew = $customerModel->load($orderCustomerId);
                 $customerDetails = $customerNew->getDataModel();
@@ -269,13 +280,6 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             }
             return $this->resultJsonFactory->create()->setData($params);
         }
-        /** END Once API Work it should not be comment */
-
-        $orderCustomerId = $order->getCustomerId();
-        $customerNew = $customerModel->load($orderCustomerId);
-        $customerDetails = $customerNew->getDataModel();
-        $customerNew->updateData($customerDetails);
-
         return $this->resultJsonFactory->create()->setData($params);
     }
 

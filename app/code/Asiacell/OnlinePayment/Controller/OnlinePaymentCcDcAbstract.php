@@ -160,10 +160,10 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     {
         $gotoSection = false;
         $this->_checkoutHelper->cancelCurrentOrder($errorMsg);
-        /* if ($this->_checkoutSession->restoreQuote()) {
+        if ($this->_checkoutSession->restoreQuote()) {
             //Redirect to payment step
             $gotoSection = 'paymentMethod';
-        } */
+        }
 
         return $gotoSection;
     }

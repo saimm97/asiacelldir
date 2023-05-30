@@ -37,6 +37,7 @@
         <column xsi:type="varchar" name="delivery_zip" length="10" comment="Delivery Zip"/>
         <column xsi:type="varchar" name="delivery_country" length="35" comment="Delivery Country"/>
         <column xsi:type="varchar" name="delivery_tel" length="15" comment="Delivery Telephone"/>
+        <column xsi:type="text" name="payment_result" comment="Payment Result"/>
         <column xsi:type="text" name="merchant_param1" comment="Merchant Parameter 1"/>
         <column xsi:type="text" name="merchant_param2" comment="Merchant Parameter 2"/>
         <column xsi:type="text" name="merchant_param3" comment="Merchant Parameter 3"/>
