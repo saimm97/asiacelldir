@@ -14,8 +14,8 @@ use Magento\Framework\App\RequestInterface;
 /**
  * Cancel Payment
  */
-class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface {
-
+class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface
+{
     /** 
      * @inheritDoc
      */

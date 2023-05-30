@@ -11,8 +11,8 @@ use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
 
-class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface {
-
+class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface
+{
     /** 
      * @inheritDoc
      */
@@ -35,12 +35,12 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
      * @return redirected URL
      * @return exception
      */
-    public function execute() {
+    public function execute()
+    {
         try
         {
-            if (isset($_POST["encResp"]) && $this->getOrder()->getId() != '') {
+            if ($this->getOrder()->getId() != '') {
                 $encResponse   = $_POST["encResp"];
-                //$workingKey = $this->scopeConfigInterface->getValue('payment/ccavenue/working_key', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
                 $workingKey = '1234567890';
                 if (isset($workingKey) && $workingKey != "") {
                     $workingKey = $this->encryptorInterface->decrypt($workingKey);
@@ -160,10 +160,10 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
     */
     public function saveLog($data)
     {
-        /*$writer = new \Zend\Log\Writer\Stream(BP . '/var/log/ccavenue.log');
-        $logger = new \Zend\Log\Logger();
+        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentResponse.log');
+        $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info("Response data => ".json_encode($data));*/
+        $logger->info('Request data => ' . print_r($data, true));
     }
 
 

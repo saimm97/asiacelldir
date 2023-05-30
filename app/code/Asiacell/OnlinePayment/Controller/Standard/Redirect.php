@@ -59,35 +59,21 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
      */
     public function execute()
     {
-        //mb_detect_encoding($suspiciousString, 'UTF-8', true);
-
         $this->objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $categoryResourceFactory = $this->objectManager->get('\Magento\Catalog\Model\ResourceModel\Category');
         $json = $this->objectManager->get('\Magento\Framework\Serialize\Serializer\Json');
         $orderRepository = $this->objectManager->get('\Magento\Sales\Api\Data\OrderInterfaceFactory');
-        $OrderRepositoryInterface = $this->objectManager->get('\Magento\Sales\Api\OrderRepositoryInterface');
-        $searchCriteriaBuilder = $this->objectManager->get('\Magento\Framework\Api\SearchCriteriaBuilder');
         $ruleFactory = $this->objectManager->create('\Magento\SalesRule\Api\RuleRepositoryInterface');
         $customerRepositoryInterface = $this->objectManager->create('\Magento\Customer\Api\CustomerRepositoryInterface');
         $customerModel = $this->objectManager->create('\Magento\Customer\Model\Customer');
-        $customerResourceFactory = $this->objectManager->create('\Magento\Customer\Model\ResourceModel\CustomerFactory');
-        
-        $paymentUrl = $this->getPaymentMethod()->getCgiUrl();
-        $merchantPort = $this->getPaymentMethod()->getPort();
-        $merchantApiKey = $this->getPaymentMethod()->getMerchantApiKey();
-        
-        $merchantUrl = $paymentUrl.":".$merchantPort."/v1/apigee/payment/apsregister";
-
         $customerSession = $this->objectManager->get('Magento\Customer\Model\Session');
         $customerData = $customerSession->getCustomer()->getData();
+        $encodeInterface = $this->objectManager->get('Magento\Framework\Url\EncoderInterface');
+        $decodeInterface = $this->objectManager->get('Magento\Framework\Url\DecoderInterface');
 
         $params = [];
         $params["fields"] = $this->getPaymentMethod()->buildCheckoutRequest();
 
-        $params["fields"]['m_url'] = $merchantUrl;
-        $params["fields"]['m_key'] = $merchantApiKey;
-
-        $this->saveLog($params);
+        //$this->saveLog($params);
 
         $date = date("Ymd");
         $this->order_id = $params["fields"]['ordernumber'];
@@ -191,56 +177,105 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $requestData['lang'] = $params["fields"]['language'];
         $requestData['description'] = "itemOrder: "." itemName: "." deviceType: ";
         $requestData['channelid'] = 'ASIAMALL';
-
+        
         $requestData = $json->serialize($requestData);
-
-        $this->saveLog($requestData);
         $order->setPaymentRequestBody($requestData);
-        $order->save();
 
+        $hostURL = $this->getPaymentMethod()->getCgiUrl();
+        $merchantPort = $this->getPaymentMethod()->getPort();
+        $merchantApiKey = $this->getPaymentMethod()->getMerchantApiKey();
+
+        $error = '';
+        
         /** START CURL Execution for payment */
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => $merchantUrl,
+        $generateTokenUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/generatetoken";
+        $username = "Vishal";
+        $password = "Vishal123";
+        //$base64Token = "Basic " . base64_encode($username . ':' . $password);
+        $base64Token = "Basic ".$encodeInterface->encode($username . ':' . $password);
+        $curlAuToken = curl_init();
+        curl_setopt_array($curlAuToken, array(
+            CURLOPT_URL => $generateTokenUrl,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
             CURLOPT_TIMEOUT => 5,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $requestData,
-            CURLOPT_HTTPHEADER => array("cache-control: no-cache", "content-type: application/json; charset=utf-8", "x-apikey: ".$merchantApiKey)
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: '.$base64Token,
+                'Content-Type: application/json; charset=utf-8',
+                'x-apikey: '.$merchantApiKey,
+                'Host: '.$hostURL,
+                'Content-Length: '.strlen($base64Token)
+            )
         ));
-        $response = curl_exec($curl);
-        $this->saveLog($response);
-        $err = curl_error($curl);
-        $this->saveLog($err);
+        $curlAuTokenresponse = curl_exec($curlAuToken);
+        $curlAuTokenErr = curl_error($curlAuToken);
+        $curlAuthToken = $json->unserialize($curlAuTokenresponse);
+        curl_close($curlAuToken);
 
-        $order->setPaymentResponseBody($response);
-        $order->save();
-        curl_close($curl);
+        if ($curlAuTokenErr) {
+            $error = true;
+        } else if ($curlAuthToken['status'] == 'Error') {
+            $error = $curlAuthToken['resultDesc'];
+        }
+
+        if (!empty($curlAuthToken) && $curlAuthToken['status'] == 'Verified') {
+            /** START CURL Execution for payment */
+            $merchantUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/payment/apsregister";
+            $curl = curl_init();
+            $authToken = "Bearer ".$curlAuthToken['accessToken'];
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $merchantUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 5,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS => $requestData,
+                CURLOPT_HTTPHEADER => array(
+                    'Authorization: '.$authToken,
+                    'x-apikey: '.$merchantApiKey,
+                    'Content-Type: application/json; charset=utf-8',
+                    'Host: '.$hostURL,
+                    'Content-Length: '.strlen($requestData)
+                )
+            ));
+            $response = curl_exec($curl);
+            $error = curl_error($curl);
+            $order->setPaymentResponseBody($staticResponse);
+            $order->save();
+            curl_close($curl);
+            /** CLOSE CURL Execution for payment */
+        }
         /** CLOSE CURL Execution for payment */
 
+        /** START Once API Work it should not be comment */
         $params = array();
-        if ($err) {
+        if ($error) {
             $this->_cancelPayment();
             $this->_checkoutSession->restoreQuote();
-            $data = array('errormsg' => __($err));
+            $data = array('errormsg' => __($error));
             return $this->resultJsonFactory->create()->setData($data);
         } else {
             if ($order->getCustomerIsGuest()) {
             } else {
-                $resCustomerId = $xml->xpath('//customerId') [0]->__toString();
                 $orderCustomerId = $order->getCustomerId();
                 $customerNew = $customerModel->load($orderCustomerId);
                 $customerDetails = $customerNew->getDataModel();
-                $customerDetails->setCustomAttribute('tap_customer_id', $resCustomerId);
                 $customerNew->updateData($customerDetails);
-                $customerResource = $customerResourceFactory->create();
-                $customerResource->saveAttribute($customerNew, 'tap_customer_id');
             }
             return $this->resultJsonFactory->create()->setData($params);
         }
+        /** END Once API Work it should not be comment */
+
+        $orderCustomerId = $order->getCustomerId();
+        $customerNew = $customerModel->load($orderCustomerId);
+        $customerDetails = $customerNew->getDataModel();
+        $customerNew->updateData($customerDetails);
+
         return $this->resultJsonFactory->create()->setData($params);
     }
 
