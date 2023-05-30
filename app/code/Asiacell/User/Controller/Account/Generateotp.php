@@ -8,6 +8,8 @@ use Magento\Framework\Controller\Result\JsonFactory;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use Webkul\Otp\Api\OtpRepositoryInterface;
+use Webkul\Otp\Api\Data\OtpInterface;
 
 class Generateotp extends Action
 {   
@@ -41,6 +43,8 @@ class Generateotp extends Action
     private $customer;
     protected $_customerSession;
     protected $_customerRepositoryInterface;
+    protected $otpRepositoryInterface;
+    protected $otpInterface;
     /**
      * View constructor.
      * @param Context $context
@@ -52,11 +56,13 @@ class Generateotp extends Action
         JsonFactory $resultJsonFactory,  
         AccountManagementInterface $customerAccountManagement,
         StoreManagerInterface $storeManager,
-         \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
+        \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
         \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
         \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
         \Magento\Customer\Model\Customer $customer,
-        \Magento\Customer\Model\Session $customerSession)
+        \Magento\Customer\Model\Session $customerSession,
+        OtpRepositoryInterface $otpRepositoryInterface,
+        OtpInterface $otpInterface)
     {
  
         $this->_resultPageFactory = $resultPageFactory;
@@ -68,6 +74,8 @@ class Generateotp extends Action
         $this->resultRedirectFactory = $resultRedirectFactory;
         $this->customerFactory = $customerFactory;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
+        $this->otpRepositoryInterface = $otpRepositoryInterface;
+        $this->otpInterface = $otpInterface;
         parent::__construct($context);
     }
  
@@ -83,7 +91,48 @@ class Generateotp extends Action
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
             $randomOtp=mt_rand(1000,9999); 
-            if (!empty($mobilenumber)) {
+            $password = rand(1000, 9999); 
+            $mobile_number = $countrycode.$mobilenumber;
+            $om = \Magento\Framework\App\ObjectManager::getInstance(); 
+                         
+            $collection = $this->otpRepositoryInterface->getByEmail($mobile_number);
+            if (is_array($collection->getData())) {
+                $collection->setEmail($mobile_number);
+                $collection->setOtp($password);
+                $collection->save($collection);
+            } else {
+                $this->otpInterface->setEmail($mobile_number);
+                $this->otpInterface->setOtp($password);
+                $this->otpRepositoryInterface->save($this->otpInterface);
+            }
+            $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
+            $results = $OtpController->sendOTPToPhone($mobile_number, $password, $resend);
+
+                if($results['error_msg'] == ''){
+                    $status_code = 200;
+                    $status = 'success';
+                    if ($resend == 1) {
+                        $message = __("Otp has been sent again. Please Enter the Otp.");
+                    } else {    
+                        $message = __("Enter the OTP received on your mobile number");
+                    }
+                }else{
+                    $this->generateOtpLocally($mobilenumber,$randomOtp, $resend);
+                    $message =  $results['error_msg'];
+                    $status_code = 0;
+                    $status = 'fail';
+                }
+                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code]; 
+                 $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
+         
+        } catch (Exception $e) {
+             $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
+            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+        }    
+    }
+    public function generateOtpLocally($mobilenumber,$randomOtp, $resend)
+    {
+        if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load();
             $coll=$collection->getData(); 
             if (!empty($coll)) {  
@@ -105,15 +154,7 @@ class Generateotp extends Action
                 $result = ['status' => 'fail', 'status_code' => 0 , 'message' => 'Mobile number not found'];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();    
             } 
-            }          
-        } catch (Exception $e) {
-             $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
-            $this->getResponse()->setBody(json_encode($result))->sendResponse();
-        }
-        
-        
-
-        
+            } 
     }
 
 }

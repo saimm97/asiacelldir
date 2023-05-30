@@ -10,9 +10,7 @@
 /** @var \Magento\Customer\ViewModel\LoginButton $loginButtonViewModel */
 $loginButtonViewModel = $block->getData('login_button_view_model');
 ?>
-<?php $ajaxUrl=$this->getUrl().'user/index/check/'?>
-<?php $loginUrl=$this->getUrl().'user/account/login/'?>
-
+<?php $label='Mobile Number or Email';?>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
         <div class="mb-set mbs-1">
@@ -49,7 +47,9 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
             <fieldset class="fieldset login">
                  <div class="title-txt"><?= $block->escapeHtml(__('Login')) ?></div>
                 <div class="field email required">
-                    <label class="labels d-block" for="email"><span id="login-label"><?php echo $block->escapeHtml(__('Mobile Number or Email')) ?></span></label>
+                    <label class="labels d-block" for="email">
+                        <span id="login-label"><?php echo $block->escapeHtml(__('Mobile Number or Email')) ?></span>
+                    </label>
                     <div class="controls d-block">
                         <input type="hidden" name="country_code" value="98" id="country_code">
                         <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
@@ -84,6 +84,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                 </div>
 
             </fieldset>
+            <input type="hidden" id="is_vendor" name="vendor_login" value="0"/>
         </form>
     </div>           
     <div class="new-customer" id="new-customer">
@@ -113,7 +114,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
         {
             "*": {
                 "Asiacell_User/js/customerajax": {
-                    "AjaxUrl": "<?php echo $ajaxUrl; ?>"
+                    "label": "<?php echo $label; ?>"
                 }
             }
         }
