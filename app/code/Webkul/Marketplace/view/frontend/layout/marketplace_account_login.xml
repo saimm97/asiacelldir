@@ -14,6 +14,7 @@
     <update handle="marketplace_styles"/>
     <head>
         <css src="Webkul_Marketplace::css/login.css"/>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput.min.js" src_type="url"></script>
     </head>
     <body>
         <move element="messages" destination="seller.login.content" before="-"/>

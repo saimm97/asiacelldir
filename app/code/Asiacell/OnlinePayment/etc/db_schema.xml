@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_OnlinePayment
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="online_payment_cc_dc" resource="default" engine="innodb" comment="Online Payment through Credit/Debit Card Table">
+        <column xsi:type="smallint" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="varchar" name="order_id" nullable="false" length="25" comment="Order ID"/>
+        <column xsi:type="varchar" name="transaction_id" length="25" comment="Transaction Id"/>
+        <column xsi:type="varchar" name="tracking_id" length="25" comment="Tracking Id"/>
+        <column xsi:type="varchar" name="bank_ref_no" length="50" comment="Bank Reference Number"/>
+        <column xsi:type="varchar" name="order_status" length="25" comment="Order Status"/>
+        <column xsi:type="text" name="failure_message" comment="Failure Message"/>
+        <column xsi:type="varchar" name="payment_mode" length="50" comment="Payment Mode"/>
+        <column xsi:type="varchar" name="card_name" length="50" comment="Card Name"/>
+        <column xsi:type="varchar" name="status_code" length="25" comment="Status Code"/>
+        <column xsi:type="text" name="status_message" comment="Status Message"/>
+        <column xsi:type="varchar" name="currency" length="15" comment="currency"/>
+        <column xsi:type="varchar" name="amount" length="15" comment="amount"/>
+        <column xsi:type="varchar" name="billing_name" length="50" comment="Billing Name"/>
+        <column xsi:type="text" name="billing_address" comment="Billing Address"/>
+        <column xsi:type="varchar" name="billing_city" length="35" comment="Billing City"/>
+        <column xsi:type="varchar" name="billing_state" length="35" comment="Billing State"/>
+        <column xsi:type="varchar" name="billing_zip" length="10" comment="Billing Zip"/>
+        <column xsi:type="varchar" name="billing_country" length="35" comment="Billing Country"/>
+        <column xsi:type="varchar" name="billing_tel" length="15" comment="Billing Telephone"/>
+        <column xsi:type="varchar" name="billing_email" length="35" comment="Billing Email"/>
+        <column xsi:type="varchar" name="delivery_name" length="35" comment="Delivery Name"/>
+        <column xsi:type="text" name="delivery_address" comment="Delivery Address"/>
+        <column xsi:type="varchar" name="delivery_city" length="35" comment="Delivery City"/>
+        <column xsi:type="varchar" name="delivery_state" length="35" comment="Delivery State"/>
+        <column xsi:type="varchar" name="delivery_zip" length="10" comment="Delivery Zip"/>
+        <column xsi:type="varchar" name="delivery_country" length="35" comment="Delivery Country"/>
+        <column xsi:type="varchar" name="delivery_tel" length="15" comment="Delivery Telephone"/>
+        <column xsi:type="text" name="merchant_param1" comment="Merchant Parameter 1"/>
+        <column xsi:type="text" name="merchant_param2" comment="Merchant Parameter 2"/>
+        <column xsi:type="text" name="merchant_param3" comment="Merchant Parameter 3"/>
+        <column xsi:type="text" name="merchant_param4" comment="Merchant Parameter 4"/>
+        <column xsi:type="text" name="merchant_param5" comment="Merchant Parameter 5"/>
+        <column xsi:type="varchar" name="vault" length="10" comment="Vault"/>
+        <column xsi:type="varchar" name="offer_type" length="25" comment="Offer Type"/>
+        <column xsi:type="varchar" name="offer_code" length="25" comment="Offer Code"/>
+        <column xsi:type="varchar" name="discount_value" length="25" comment="Discount Value"/>
+        <column xsi:type="varchar" name="mer_amount" length="25" comment="Mer Account"/>
+        <column xsi:type="varchar" name="response_code" length="25" comment="Response Code"/>
+        <column xsi:type="text" name="billing_notes" comment="Billing Notes"/>
+        <column xsi:type="varchar" name="trans_date" length="25" comment="Transaction Date"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Modification Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="ONLINE_PAYMENT_CC_DC_TRANSACTION_ID">
+            <column name="transaction_id"/>
+        </constraint>
+    </table>
+    <table name="sales_order" resource="default" engine="innodb" comment="Add transaction id column to order table">
+        <column xsi:type="varchar" name="online_payment_cc_dc_txn_id" length="25" nullable="true" comment="Online Payment Transaction Id"/>
+    </table>
+</schema>

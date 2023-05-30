@@ -16,17 +16,17 @@ var config = {
             'Magento_Customer/address': 'Magento_Customer/js/address',
             'Magento_Customer/change-email-password': 'Magento_Customer/js/change-email-password',
             globalSessionLoader:    'Magento_Customer/js/customer-global-session-loader.js',
-            countryCode: 'AsiaCell_Registration/js/countryCode',
-            intlTelInput: 'AsiaCell_Registration/js/intl-tel-input',
-            intlTelInputUtils: 'AsiaCell_Registration/js/utils',
+            countryCode: 'Asiacell_Registration/js/countryCode',
+            intlTelInput: 'Asiacell_Registration/js/intl-tel-input',
+            intlTelInputUtils: 'Asiacell_Registration/js/utils',
         }
     },
 
     paths: {
-        mobileNumber: 'AsiaCell_Registration/js/mobile-number',
-        countryCode: 'AsiaCell_Registration/js/countryCode',
-        intlTelInput: 'AsiaCell_Registration/js/intl-tel-input',
-        intlTelInputUtils: 'AsiaCell_Registration/js/utils',
+        mobileNumber: 'Asiacell_Registration/js/mobile-number',
+        countryCode: 'Asiacell_Registration/js/countryCode',
+        intlTelInput: 'Asiacell_Registration/js/intl-tel-input',
+        intlTelInputUtils: 'Asiacell_Registration/js/utils',
 
     },
 

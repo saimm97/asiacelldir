@@ -18,7 +18,7 @@ define([
            event.preventDefault(); //stop character from entering input
        }
 
-   }); 
+   });
     let mobileNumber = $('#mobile_number'),
         countryCodeInput = $('input[name="country_code"]');
     let mobileCodeInput = $('input[name="mobile_code"]');
@@ -192,7 +192,7 @@ define([
                     /*if (grecaptcha.getResponse() == "") {
                         var message = $t('<div class="error field-error">recaptcha required</div>');
                         $('.g-recaptcha').after(message);
-                        return false; 
+                        return false;
                     } */
                     if (mobile) {
                         if ($.trim(mobileNumber.val())) {
@@ -267,11 +267,11 @@ define([
             jQuery('.check_otp').trigger('click');
         }
     });
+
     $(".check_otp").click(function(e) {
         e.preventDefault();
         checkOTP();
         return false;
-
     });
 
     function sendMobileOtpAjax(resendFlag = 0) {

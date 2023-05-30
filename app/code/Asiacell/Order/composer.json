@@ -1,0 +1,22 @@
+{
+    "name": "asiacell/module-order",
+    "description": "Asiacell Order",
+    "type": "magento2-module",
+    "license": "GPL-3.0",
+    "authors": [
+        {
+            "name": "asiacell",
+            "email": "asiacell.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Asiacell\\Order\\": ""
+        }
+    }
+}

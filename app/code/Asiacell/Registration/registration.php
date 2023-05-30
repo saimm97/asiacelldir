@@ -1,6 +1,6 @@
 <?php
 \Magento\Framework\Component\ComponentRegistrar::register(
     \Magento\Framework\Component\ComponentRegistrar::MODULE,
-    'AsiaCell_Registration',
+    'Asiacell_Registration',
     __DIR__
 );

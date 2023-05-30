@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+	<table name="asiacell_checkoutcallbackdetail" resource="default" engine="innodb" comment="Asiacell_Callbackdetail Table">
+		<column xsi:type="int" name="checkoutcallback_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+		<constraint xsi:type="primary" referenceId="PRIMARY">
+			<column name="checkoutcallback_id"/>
+		</constraint>
+		<column name="quoteid" nullable="true" xsi:type="int" comment="quoteid" identity="false"/>
+		<column name="cusstomerid" nullable="true" xsi:type="int" comment="cusstomerid" identity="false"/>
+		<column name="customerfname" nullable="true" xsi:type="text" comment="mobilenumber"/>
+		<column name="customerlname" nullable="true" xsi:type="text" comment="First Name"/>
+		<column name="mobilenumber" nullable="true" xsi:type="text" comment="Last Name"/>
+		<column name="uplodefile1" nullable="true" xsi:type="text" comment="uplodefile1"/>
+		<column name="uplodefile2" nullable="true" xsi:type="text" comment="uplodefile2"/>
+		<column name="created" nullable="true" xsi:type="datetime" comment="created"/>
+	</table>
+</schema>

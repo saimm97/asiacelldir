@@ -1,0 +1,130 @@
+<!-- ko if: checkIfVisible($parents[1]) -->
+<div class="plan-info-container col col-12 mb-5 white-box">
+    <div class="row row-cols-1 row-cols-lg-2">
+        <!-- ko foreach: {data: getItemData($parents[1]), as: 'item'} -->
+        <div class="col col-7">
+            <div class="plan-info-title" data-bind="text: item.label"></div>
+        </div>
+         <div class="col col-5 text-align-right">
+                            <!-- ko if: ($data.full_view)-->
+                            <!-- ko with: {full_viewUnsanitizedHtml: $data.full_view}-->
+                            <span class="plan-info-data" data-bind="html: full_viewUnsanitizedHtml"></span>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko ifnot: ($data.full_view)-->
+                            <!-- ko with: {valueUnsanitizedHtml: $data.value}-->
+                            <span class="plan-info-data" data-bind="html: valueUnsanitizedHtml"></span>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                        </div>
+        <!-- /ko -->
+        <!-- ko foreach: {data: getVisibleAttributes($parents[1]), as: 'item'} -->
+        <div class="col col-7">
+            <div class="plan-info-title" data-bind="text: item.label"></div>
+        </div>
+        <div class="col col-5 text-align-right">
+            <span class="plan-info-data" data-bind="html: item.value"></span>
+        </div>
+        <!-- /ko -->
+    </div>
+</div>
+<div class="mb-2 white-box">
+    <div class="plan-summary-wrapper row row-cols-1 row-cols-lg-2">
+        <div class="confirmed-number-container col col-12">
+            <div class="row row-cols-1 row-cols-lg-2 mb-4">
+                <div class="col col-7">
+                    <span class="confirmed-number-details" data-bind="html: getConfirmedNumberText($parents[1])"></span>
+                    <!-- ko if: checkIfEditable($parents[1]) -->
+                    <span class="edit-icon" data-bind="click: openSelectNumberPopup"><a href="javascript:void(0);"><!-- ko i18n: 'Edit' --><!-- /ko --></a></span>
+                    <!-- /ko -->
+                    <!-- ko if: checkIfPortIn($parents[1]) -->
+                    <div class="info-tooltip tooltip-icon">
+                        <span class="tooltiplabel icon-info-sign">i</span>
+                        <span class="tooltiptext" data-bind="html: getPortInNotes()"></span>
+                    </div>
+                    <!-- /ko -->
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="confirmed-number-data" data-bind="html: getConfirmedNumber($parents[1])"></span>
+                </div>
+            </div>
+        </div>
+        <div class="plan-info-container col col-12">
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="col col-7">
+                    <div class="plan-info-title" data-bind="html: getItemName($parents[1])"></div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data plan-monthly-price" data-bind="text: getProductPrice($parents[1])"></span>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-lg-2 d-none">
+                <div class="col col-7">
+                    <div class="plan-info-title"><!-- ko i18n: 'Activation Fee' --><!-- /ko --></div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data">KD 0</span>
+                </div>
+            </div>
+            <!-- ko if: checkIfPrepaidPlan($parents[1]) -->
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="col col-7">
+                    <div class="plan-info-title pit-2">
+                        <span><!-- ko i18n: 'Number Price' --><!-- /ko --></span>
+                    </div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberPrice($parents[1])"></span>
+                </div>
+            </div>
+            <!-- /ko -->
+            <!-- ko if: checkIfPostpaidPlan($parents[1]) -->
+            <div class="dashed-border"></div>
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="col col-7">
+                    <div class="plan-info-title pit-2 selected">
+                        <span><!-- ko i18n: 'You Pay Monthly' --><!-- /ko --></span>
+                        <div class="info-tooltip">
+                            <span class="tooltiplabel icon-info-sign">i</span>
+                            <span class="tooltiptext" data-bind="html: window.checkoutConfig.pay_monthly_notes"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data plan-monthly-price" data-bind="text: getProductPrice($parents[1])"></span>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="col col-7">
+                    <div class="plan-info-title pit-2 selected">
+                        <span><!-- ko i18n: 'You Pay Advance' --><!-- /ko --></span>
+                        <div class="info-tooltip">
+                            <span class="tooltiplabel icon-info-sign">i</span>
+                            <span class="tooltiptext" data-bind="html: window.checkoutConfig.pay_advance_notes"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data plan-upfront-price" data-bind="text: getItemTotalPrice($parents[1])"></span>
+                </div>
+            </div>
+            <!-- /ko -->
+            <div class="dashed-border"></div>
+        </div>
+    </div>
+</div>
+<!-- /ko -->
+<!-- ko if: !checkIfVisible($parents[1]) -->
+<div class="mb-2 white-box pt-0">
+    <div class="plan-info-container col col-12">
+        <div class="row row-cols-1 row-cols-lg-2">
+            <div class="col col-7">
+                <div class="plan-info-title pit-2"><!-- ko i18n: 'Due Today' --><!-- /ko --></div>
+            </div>
+            <div class="col col-5 text-align-right">
+                <span class="plan-info-data plan-upfront-price" data-bind="text: getItemTotalPrice($parents[1])"></span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /ko -->

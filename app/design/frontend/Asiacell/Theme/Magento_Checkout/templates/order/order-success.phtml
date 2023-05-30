@@ -1,0 +1,214 @@
+<?php /** @var $block \Asiacell\Order\Block\Details */ ?>
+<?php 
+$order = $block->getOrder();
+$payment = $order->getPayment();
+$method = $payment->getMethodInstance();
+$reorderurl = $block->getReorder();
+$printurl = $block->getPrint();
+$date = $order->getCreatedAt();
+$formatdate = $block->formatDate($date);
+?>
+<div class="orderrecived">
+    <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
+        <div class="col-xl-5">
+            <div class="successpagetop">
+                <div class="placeholder"><img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'></div>
+                <h4>Thank you for Choosing AsiaCell!!</h4>
+                <div class="ordertext">Your order has been placed</div>
+                <div class="status">Status: <span>Order Received</span></div>
+                <div class="cta item-modal">
+                    <a href="#">Click here to view the ordered product</a>    
+                </div>
+                <div class="ordersum">Your Order Summary</div>
+                <div class="odernumber">
+                    <p>Your Reference Number is:</p>
+                    <span>  
+                       <?php if($order->getIncrementId()):?>
+                        <?php if ($block->getCustomerId()) :?>
+                            <?php echo $order->getIncrementId(); ?>
+                        <?php endif;?>
+                        <?php endif;?>
+                    </span>
+                </div>
+                <div class="printinvoice">
+                   <?php if($block->canViewPrint()):?>
+                        <a class="action-print" href="<?php echo $printurl ?>" onclick="this.target='_blank';">
+                            <span><?php echo __('Print Invoice') ?></span>
+                        </a>
+                    <?php endif;?>
+                </div>
+                <div class="payment">
+                     <?php $methodTitle = $method->getTitle(); ?>
+                <strong class="box-title">
+                    <span class="box-des"><?php echo __('Payment Details') ?></span>
+                </strong>
+                <div class="box-content">
+                      <?php echo $methodTitle ?>
+                </div>
+                </div>
+            </div>
+            <div class="placeholder">
+                <img src='<?php echo $this->getViewFileUrl('images/orderpage-placeholder.jpg'); ?>'>
+            </div>
+        </div>
+        <div class="prepaidsim sp_order_summary col-xl-5">
+            <div class="canceltheorder">
+                <div class="icon">
+                    <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
+                </div>
+                <div class="cta"><a href="#">Cancel the Order</a></div>
+                <p>Kindly select the link within 30 Sec to cancel the order</p>
+            </div>
+            <div class="innersection" style="margin-left:0;">
+                <div class="col step-title mb-5">Order Summary</div>
+                <div class="sectionbox">
+                    <div class="order-summary-container">
+ <!--                    <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                        <div class="order-summary-container-close-icon close close-icon"></div>
+                        <div class="order-name-container col col-12">
+                            <span class="order-name">Prepaid Sim</span>
+                            <span class="edit-icon"><a href="javascript:void(0);">Edit</a></span>
+                        </div>
+                        <div class="order-info-container col col-12">
+                            <div class="row row-cols-1 row-cols-lg-2">
+                                <div class="col col-5 row-title">
+                                    <div class="order-info-title">Phone number</div>
+                                </div>
+                                <div class="col col-7 row-values text-align-right">
+                                    <span class="order-info-data order-selected-number">69649596</span>
+                                </div>
+                                <div class="col col-5 row-title product-main-price">
+                                    <div class="order-info-title">Price</div>
+                                </div>
+                                <div class="col col-7 row-values text-align-right product-main-price">
+                                    <span class="order-info-data">300</span>
+                                    <input type="hidden" value="300" class="order-number-price">
+                                </div>
+                                <div class="col col-5 row-title product-reservation-price">
+                                    <div class="order-info-title">Reservation Fee</div>
+                                </div>
+                                <div class="col col-7 row-values text-align-right product-reservation-price">
+                                    <span class="order-info-data">500</span>
+                                    <input type="hidden" value="500" class="order-number-reservation">
+                                </div>
+                                                                                </div>
+                        </div>
+                    </div> -->
+                    <?php echo $block->getChildHtml('order.totals') ?>
+                </div>
+                </div>
+<!--                 <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
+                    <div class="order-info-container col col-12">
+                        <div class="dashed-border"></div>
+                        <div class="row row-cols-1 row-cols-lg-2">
+                            <div class="col col-7">
+                                <div class="order-info-title pit-total">Total</div>
+                            </div>
+                            <div class="col col-5 text-align-right">
+                                <span class="order-info-data final-price">KD <span>0.500</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+            <?php $formatship = $block->formatShipping(); ?>
+            <div class="shipping-address">
+                <strong class="box-title">
+                <span class="box-des"><?php echo __('Shipping Address') ?></span></strong>
+                <div class="box-content">
+                <?php if ($formatship) : ?>
+                    <address><?php echo $formatship;?></address>
+                    <?php else: ?>
+                        <?php echo __('No shipping Address available'); ?>
+                        <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="order-items" style="display:none;">
+    <div class="item-details">
+        <?php 
+                $items = $order->getItemsCollection(); 
+                foreach ($items as $item) : ?> 
+                <?php  if($item->getParentItem()) continue; ?>
+                   <div class="product-name">
+                        <strong class="product-details">
+                            <span class="name"><?php echo $item->getName();?></span>
+                    <?php $image_url = $this->helper( '\Magento\Catalog\Helper\Image' )->init($item->getProduct(), 'product_page_image_small')->setImageFile($item->getProduct()->getImage())->resize(100, 100)->getUrl(); ?>
+                        <div class="thumbnail">
+                            <img class="thumbnail" src="<?php echo $image_url; ?>" alt="item-image">
+                        </div>
+                            <span class="description"><?php echo $item->getProduct()->getShortDescription();?></span>
+                        </strong>
+
+                       <?php $options = $block->getItemOptions($item);
+                        if($options): foreach($options as  $option): ?>
+                       <strong class="option-label"><?php echo $option['label'] ?></strong> 
+                       <span class="option-value"><?php echo $option['value'] ?></span> 
+                       <br>                  
+                        <?php endforeach ?>
+                        <?php endif ?>
+                    </div>
+
+
+                 <?php
+                    $bundleChildrens = $item->getChildrenItems();
+                    $atts = $block->getBundleItemOptions($item);
+                    $attArray = [];
+                    foreach ($atts as $key => $att) {
+                        $attArray[$att['option_id']] = $att;
+                    }
+                    ksort($attArray);
+                    if($attArray):
+                    $sku = [];
+                    $countSku= 0;
+                    foreach ($bundleChildrens as $key => $bundleChildren) {
+                        if ($bundleChildren['sku'])
+                        $countSku ++;
+                        $sku[$countSku] = $bundleChildren['sku'];
+                    }
+                    $count = 0;
+                    foreach($attArray as  $att):
+                    ?>
+                        
+                            <?php //echo $att['label'] ?>
+                          
+                        <?php foreach($att['value'] as $at ): $count++ ?>
+                            
+                            <?php //echo $at['qty'].' x '.$at['title'].' x '.$block->formatPrice($at['price']) ?>
+                            <?php //echo $sku[$count]; ?>
+                            <?php //echo __('Ordered: ').$at['qty'] * $item->getQtyOrdered(); ?>
+                            
+                        <?php endforeach ?>         
+                    <?php endforeach ?>
+                    <?php endif ?>
+            <?php endforeach ?>
+
+
+    </div>
+    <div class="order-summary">
+        <?php echo $block->getChildHtml('order.totals') ?>
+    </div>
+</div>
+<script>
+    require(
+        [
+        'jquery',
+        'Magento_Ui/js/modal/modal'
+        ],
+        function($,modal) {
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: true
+            };
+            var popup = modal(options, $('#order-items'));
+            $(".item-modal").on('click',function(){ 
+                $("#order-items").modal("openModal");
+            });
+        }
+    );
+</script>

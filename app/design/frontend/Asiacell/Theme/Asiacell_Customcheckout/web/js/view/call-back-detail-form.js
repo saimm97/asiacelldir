@@ -1,0 +1,171 @@
+/*global define*/
+define([
+    'Magento_Ui/js/form/form',
+    'uiRegistry',
+    'ko',
+    'underscore',
+    'jquery',
+    'mage/url',
+    'Magento_Checkout/js/model/step-navigator',
+    'mage/translate',
+    'Magento_Customer/js/model/address-list',
+    'Magento_Checkout/js/model/cart/totals-processor/default',
+    'Magento_Checkout/js/model/cart/cache',
+    'mage/calendar'
+], function(
+    Component,
+    uiRegistry,
+    ko,
+    _,
+    $,
+    url,
+    stepNavigator,
+    $t,
+    addressList,
+    defaultTotal,
+    cartCache
+) {
+    'use strict';
+    var formKey = window.checkoutConfig.formKey,
+    cartItems = window.checkoutConfig.quoteItemData;
+    return Component.extend({
+        initialize: function () {
+            this._super();
+            // component initialization logic
+            this.uploaddata();
+            return this;
+        },
+
+        /**
+         * Form submit handler
+         *
+         * This method can have any name.
+         */
+        onSubmit: function() {
+            $('#callbackdetail-checkout-form .error').remove();
+            
+            var self = this,
+            formCheck = true;
+            self.uploaddata();
+            $('#callbackdetail-checkout-form').find('.required-entry').each(function () {
+                if ($(this).val() === '' || $(this).val().length === 0) {
+                    formCheck = false;
+                    $(this).addClass('mage-error');
+                    $(this).after('<span class="error field-error">' + $t('This is a required field.') + '</span>');
+                } else {
+                    $(this).removeClass('mage-error');
+                }
+            });
+            if (formCheck) {
+                var callbackFormData = $('#callbackdetail-checkout-form').serializeArray();
+                var postData = [],
+                    firstName,
+                    lastName,
+                    dob;
+                postData.push({
+                    name: 'form_key',
+                    value: formKey
+                });
+                $.map(callbackFormData, function(n, i){
+                    postData.push({
+                        name: n['name'],
+                        value: n['value']
+                    });
+                    if (n['name'] == 'entry-firstname') {
+                        firstName = n['value'];
+                    }
+                    if (n['name'] == 'entry-lastname') {
+                        lastName = n['value'];
+                    }
+                    if (n['name'] == 'date_field') {
+                        dob = n['value'];
+                    }
+                });
+                
+            }
+        },
+        uploaddata: function() {
+              $("#submitajax").click(function(){
+               var file_data = $("#attachment").prop("files")[0];   
+                var form_data = new FormData();
+                form_data.append("attachment", file_data);
+                $(".error").remove();
+                $.ajax({
+                    url: url.build('checkoutcallback'),
+                    type: 'POST',
+                    data: form_data,
+                    enctype: 'multipart/form-data',
+                    cache: false,
+                    contentType: false,  //this is must required
+                    processData: false, //this is must required
+                    beforeSend: function() {
+                        $('body').trigger('processStart');
+                    },
+                    success: function (response) {
+                        var response = $.parseJSON(response);
+                        if (response.error) {
+                            $('#attachment').after('<div class="error field-error">'+response.message+'</div>');
+                        }else{
+                            $("#responce1").text(response.message); 
+                            $('#responce1').addClass('success');
+                                jQuery("#submitajax").css("display", "none"); 
+                        }
+                        $('body').trigger('processStop');
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+             });
+             $("#submitajax1").click(function(){
+                var file_data = $("#attachment1").prop("files")[0];   
+                var form_data = new FormData();
+                form_data.append("attachment1", file_data);
+                $(".error").remove();
+                $.ajax({
+                    url: url.build('checkoutcallback'),
+                    type: 'POST',
+                    data: form_data,
+                    enctype: 'multipart/form-data',
+                    cache: false,
+                    contentType: false,  //this is must required
+                    processData: false, //this is must required
+                    beforeSend: function() {
+                        $('body').trigger('processStart');
+                    },
+                    success: function (response) {
+                        var response = $.parseJSON(response);
+                        if (response.error) {
+                            $('#responce2').after('<div class="error field-error">'+response.message+'</div>');
+                        }else{
+                            $("#responce2").html(response.message);
+                            $('#responce2').addClass('success'); 
+                            jQuery("#submitajax1").css("display", "none"); 
+                        }
+                        $('body').trigger('processStop');
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+             });
+             $("#continue").click(function(){
+                $(".error").remove();   
+                if( document.getElementById("attachment").files.length == 0 ){
+                    var message = $t('upload document required.');
+                    $('#attachment').after('<div class="error field-error">'+message+'</div>');
+                    return false
+                } 
+                var Uploaded=$('#responce1').text();
+                if(Uploaded=='')
+                {
+                    var message = $t('upload document required.');
+                    $('#attachment').after('<div class="error field-error">'+message+'</div>');
+                    return false
+                }
+              });
+
+
+        }
+    });
+});

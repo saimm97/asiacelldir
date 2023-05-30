@@ -1,0 +1,21 @@
+<div class="plan-total-wrapper row row-cols-1 row-cols-lg-2">
+    <div class="plan-info-container col col-12">
+        <div class="dashed-border"></div>
+        <div class="row row-cols-1 row-cols-lg-2">
+            <div class="col col-7">
+                <div class="plan-info-title"><!-- ko i18n: 'Additional Discount' --><!-- /ko --></div>
+            </div>
+            <div class="col col-5 text-align-right">
+                <span class="plan-info-data discount-price" data-bind="text: getDiscountValue()"></span>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-lg-2">
+            <div class="col col-7">
+                <div class="plan-info-title pit-total"><!-- ko i18n: 'Total to be paid now' --><!-- /ko --></div>
+            </div>
+            <div class="col col-5 text-align-right">
+                <span class="plan-info-data final-price" data-bind="text: getValue()"></span>
+            </div>
+        </div>
+    </div>
+</div>
