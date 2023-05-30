@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.summary.title" remove="true" />
+        <referenceBlock name="checkout.cart.giftcardaccount" remove="true"/>
+        <referenceBlock name="checkout.cart.am-social-login" remove="true"/>
+        <referenceBlock name="coupon.list.popup" remove="true"/>
+        <referenceBlock name="checkout.cart.order.actions.gift_options" remove="true"/>
+        <referenceContainer name="checkout.cart.container">
+            <container name="checkout.cart.wrap" after="cart.summary" htmlTag="div" htmlClass="cart-wrap-container">
+                <container name="checkout.cart.title" before="-" htmlTag="div" htmlClass="cart-title-container">
+                    <block class="Magento\Checkout\Block\Cart\Totals" name="cart.items.count" template="Magento_Checkout::cart/items_count.phtml" after="-" />
+                </container>
+				<container name="checkout.cart.section" after="-" htmlTag="div" htmlClass="cart-total-container">
+					<container name="checkout.cart.total" htmlTag="div" htmlClass="cart_total" />
+					<container name="checkout.cart.actions" htmlTag="div" htmlClass="cart_actions" after="checkout.cart.form" />
+				</container>
+            </container>            
+        </referenceContainer>
+        <referenceContainer name="cart.summary">
+            <block class="Magento\Cms\Block\Block" name="cart_sidebar12" before="-">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">cart_sidebar</argument>
+                    <argument name="css_class" xsi:type="string">cart_sidebar</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <move element="checkout.cart.form" destination="checkout.cart.wrap" after="checkout.cart.title" />
+        <move element="page.main.title" destination="checkout.cart.title" before="-" />
+        <move element="checkout.cart.shipping" destination="checkout.cart.total" before="-" />
+        <move element="checkout.cart.totals.container" destination="checkout.cart.total" after="checkout.cart.shipping" />
+        <move element="checkout.cart.coupon" destination="checkout.cart.actions" after="checkout.cart.total" />
+        <move element="checkout.cart.methods.bottom" destination="checkout.cart.actions" after="checkout.cart.coupon" />
+        <referenceContainer name="checkout.cart.items">
+            <container name="checkout.cart.progresbar" htmlTag="div" htmlClass="cart-progresbar-container" before="checkout.cart.container">
+            </container>
+            <block class="Magento\Checkout\Block\Cart\Grid" name="cart.custom.action" template="Magento_Checkout::cart/custom_action.phtml" after="cart-container">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Magento\Checkout\ViewModel\Cart</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="cart_bottom" after="cart.custom.action">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">cart_bottom</argument>
+                    <argument name="css_class" xsi:type="string">cart_bottom</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="checkout.cart.progresbar">
+            <block class="Magento\Framework\View\Element\Template" name="test_file" template="Magento_Checkout::cart/cart-progressbar.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="checkout.cart.totals">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="block-totals" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="subtotal" xsi:type="array">
+                                    <item name="config" xsi:type="array">
+                                        <item name="title" xsi:type="string" translate="true">Order Total</item>
+                                    </item>
+                                </item>
+                                <item name="shipping" xsi:type="array">
+                                    <item name="config" xsi:type="array">
+                                        <item name="title" xsi:type="string" translate="true">Delivery Charge</item>
+                                    </item>
+                                </item>
+                                <item name="discount" xsi:type="array">
+                                    <item name="config" xsi:type="array">
+                                        <item name="title" xsi:type="string" translate="true">Additional Discount</item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>
