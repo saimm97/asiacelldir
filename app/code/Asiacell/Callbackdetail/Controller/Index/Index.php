@@ -192,7 +192,7 @@ class Index extends \Magento\Framework\App\Action\Action
                 $checkoutcallback->load($checkoutcallback_id); 
                 $checkoutcallback->setCusstomerid($custmerId);
                 $checkoutcallback->setMobilenumber(1231321);
-                $checkoutcallback->setUplodefile1('customer/s/a/sample.pdf');
+                $checkoutcallback->setUplodefile1($uplodefile1);
                 $checkoutcallback->setUplodefile2($uplodefile2);
                 $checkoutcallback->setCreated($date);
                 if($checkoutcallback->Save())
