@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:App/etc/routes.xsd">
+    <router id="standard">
+        <route frontName="customerlogindetails" id="customerlogindetails">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <route frontName="customerquote" id="customerquote">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <route frontName="customcoupon" id="customcoupon">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <route frontName="customcouponremove" id="customcouponremove">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <route frontName="customaddressbook" id="customaddressbook">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <route frontName="governselection" id="governselection">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+        <!-- <route frontName="esimselection" id="esimselection">
+            <module name="Asiacell_Customcheckout"/>
+        </route>
+         -->
+    </router>
+</config>
+
+
+

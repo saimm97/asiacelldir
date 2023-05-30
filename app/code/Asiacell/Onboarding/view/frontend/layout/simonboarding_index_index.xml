@@ -2,12 +2,12 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd" layout="1column">
     <body>
         <referenceContainer name="content">
-            <block class="Magento\Framework\View\Element\Template" name="sim_onboarding" template="Ooredoo_Onboarding::sim-onboarding.phtml" cacheable="false">
+            <block class="Magento\Framework\View\Element\Template" name="sim_onboarding" template="Asiacell_Onboarding::sim-onboarding.phtml" cacheable="false">
                 <arguments>
-                    <argument name="viewModel" xsi:type="object">Ooredoo\Onboarding\ViewModel\SimOnboarding</argument>
+                    <argument name="viewModel" xsi:type="object">Asiacell\Onboarding\ViewModel\SimOnboarding</argument>
                 </arguments>
             </block>
-            <block class="Ooredoo\Onboarding\Block\Login" name="sim_onboarding_login" template="Ooredoo_Onboarding::login.phtml" cacheable="false" />
+            <block class="Asiacell\Onboarding\Block\Login" name="sim_onboarding_login" template="Asiacell_Onboarding::login.phtml" cacheable="false" />
         </referenceContainer>
         <referenceBlock name="page.main.title" remove="true" />
         <block class="Magento\Framework\View\Element\RendererList" name="plan.with.device.details.renderers">

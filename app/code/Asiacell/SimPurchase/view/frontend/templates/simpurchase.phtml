@@ -114,6 +114,7 @@ var_dump($subcats); */
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
                                             <input id="contact_num" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <div class="error field-error contact-number-error d-none"><?= $block->escapeHtmlAttr(__('Enter Asiacell Number')); ?></div>
                                         </div>
                                         <div class="back_proceed_buttons">
                                             <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
@@ -270,6 +271,7 @@ var_dump($subcats); */
                 $(this).closest('.back_proceed_buttons').find('.sp_proceed').show();
             });
             $(document).on('click','.sp_proceed',function(){
+                var contactNum = $('#contact_num').val();
                 var selectedOpt = $(".purchase_options input[name='purchase_option_val']:checked").val();
                 var pid = $(this).closest('.spcat_content').find('.spproduct_id').val();
                 var selNumber = $(this).closest('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
@@ -277,9 +279,13 @@ var_dump($subcats); */
                 var simPurchaseOpt = $('.user-prepaid-option').val();
                 var simtype = $('.user-sim-type').val();
                 
-                //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice)
+                //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
                 if(selectedOpt){
-                    addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
+                    if(contactNum=="" && selectedOpt=='reservation'){
+                        $('.contact-number-error').removeClass('d-none');
+                    }else{
+                        addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
+                    }
                 }
             });
             $(document).on('click','.action.search',function(){
@@ -525,7 +531,12 @@ var_dump($subcats); */
                             }else if ($("body").hasClass('mobile-app')) {
 								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
 							} else {
-                                window.location.href = urlBuilder.build('checkout/cart');
+                                if(simPurchaseOpt=='reservation'){
+                                    window.location.href = urlBuilder.build('checkout');
+                                }else{
+                                    window.location.href = urlBuilder.build('checkout/cart');
+                                }
+                                
                             }
                             /* $('.ana-step').addClass('d-none');
                             $('.personalinfo-main, .confirmed-number-container').removeClass('d-none'); */
