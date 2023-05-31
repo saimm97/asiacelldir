@@ -85,6 +85,16 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected $_onlinePaymentTxn;
 
     /**
+     * @var \Magento\Framework\Serialize\Serializer\Json
+     */
+    protected $_json;
+
+    /**
+     * @var \Magento\Framework\Serialize\Serializer\Json
+     */
+    protected $_countryFactory;
+
+    /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Customer\Model\Session $customerSession
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -100,6 +110,8 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Magento\Framework\Exception\LocalizedException $localizedException
      * @param \Asiacell\OnlinePayment\Model\Comment $comment
      * @param \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn
+     * @param \Magento\Framework\Serialize\Serializer\Json $json
+     * @param \Magento\Directory\Model\CountryFactory $countryFactory
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
@@ -116,7 +128,9 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         \Magento\Framework\Encryption\EncryptorInterface $encryptorInterface,
         \Magento\Framework\Exception\LocalizedException $localizedException,
         \Asiacell\OnlinePayment\Model\Comment $comment,
-        \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn
+        \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn,
+        \Magento\Framework\Serialize\Serializer\Json $json,
+        \Magento\Directory\Model\CountryFactory $countryFactory
     ) {
         $this->_customerSession = $customerSession;
         $this->_checkoutSession = $checkoutSession;
@@ -132,6 +146,8 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         $this->comment = $comment;
         $this->_onlinePaymentTxn = $onlinePaymentTxn;
         $this->_logger = $logger;
+        $this->_json = $json;
+        $this->_countryFactory = $countryFactory;
         parent::__construct($context);
     }
 
@@ -226,7 +242,7 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     /**
      * Get Checkout helper object
      *
-     * @return \Bluethink\Ccavenue\Helper\Ccavenue
+     * @return \Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc
      */
     protected function getCheckoutHelper()
     {
