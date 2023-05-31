@@ -26,7 +26,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     // });
 
 
-        console.log($('input[name="country_code"]'));
+    console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
         regi_email = $('#email'),
         countryCodeInput = $('input[name="country_code"]');
@@ -50,12 +50,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
 
 
-    $('#sendOTP').click(function () {
-        sendMobileOtpAjax();
+    // $('#sendOTP').click(function () {
+    //     sendMobileOtpAjax();
+    //
+    // })
 
-    })
-
-    $('#registerBtn').click(function (e) {
+    $('#registerBtnTest').click(function (e) {
         IsEmail('email',e);
         passwordCheck($('#password').val(),$('#confirmPassword').val(),e) ;
         emptyCheck('email',e);
@@ -66,12 +66,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         }
 
 
-        if($('#mobile_number').val().length == 8) {
-            $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
-        } else {
-            $(".mobile_numbererror").empty();
-            sendMobileOtpAjax()
-        }
+        // if($('#mobile_number').val().length == 8) {
+        //     $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
+        // } else {
+        //     $(".mobile_numbererror").empty();
+        //     sendMobileOtpAjax()
+        // }
 
 
 
@@ -315,7 +315,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 $('#form-validate').hide();
                 $('#OTPcontainer').show();
                 // if (!result.error) {
-                    SetOTPTimer();
+                SetOTPTimer();
                 //     jQuery("#notmobileotp").css("display", "none");
                 //     jQuery("#otp_wrap").css("display", "block");
                 //     var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
@@ -457,11 +457,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         return true;
     }
 
-    function resendOTP() {
-        if (!$('.resend_otp').hasClass('disabled')) {
-            sendMobileOtpAjax(1);
-        }
-    }
+    // function resendOTP() {
+    //     if (!$('.resend_otp').hasClass('disabled')) {
+    //         sendMobileOtpAjax(1);
+    //     }
+    // }
 
     function sendLogOut() {
         $.ajax({
