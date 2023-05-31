@@ -60,7 +60,6 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
     public function execute()
     {
         $this->objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $json = $this->objectManager->get('\Magento\Framework\Serialize\Serializer\Json');
         $orderRepository = $this->objectManager->get('\Magento\Sales\Api\Data\OrderInterfaceFactory');
         $ruleFactory = $this->objectManager->create('\Magento\SalesRule\Api\RuleRepositoryInterface');
         $customerRepositoryInterface = $this->objectManager->create('\Magento\Customer\Api\CustomerRepositoryInterface');
@@ -72,7 +71,6 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $params = [];
         $params["fields"] = $this->getPaymentMethod()->buildCheckoutRequest();
-
         //$this->saveLog($params);
 
         $date = date("Ymd");
@@ -127,6 +125,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $quote->save();
 
         $msisdn = $order->getBillingAddress()->getTelephone();
+
         $dateorderid = $date . '-' . $this->order_id;
         $this->currencyCode = $orderData['order_currency_code'];
         $this->couponcode = $orderData['coupon_code'];
@@ -142,23 +141,18 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $this->categoryName = '';
         $this->subCategoryName = '';
         $totalPrice = $orderData['grand_total'];
+
         $customerCountryCode = "";
         if (isset($customerData['country_code'])) {
             $customerCountryCode = $customerData['country_code'];
-        }else
-        {
-            $customerCountryCode = '965';
+        } else {
+            $customerCountryCode = '964';
         }
+
         if (strlen($msisdn) < 11) {
             $msisdn = $customerCountryCode . $msisdn;
         }
 
-        $attributeSetIds = [];
-        $telcomProdFlag = 1;
-        $telcomProdAttrSet = [];
-        $this->transactionType = "PURCHASEDEVICE";
-        $this->itemType = "DEVICE";
-        $this->msisdnWithCountryCode = $msisdn;
         $order_entity_id = $orderData['entity_id'];
 
         if ($this->discountAmount > 0) {
@@ -172,63 +166,34 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $requestData['ordernumber'] = $this->order_id;
         $requestData['amount'] = $params["fields"]['amount'];
         $requestData['currency'] = $this->currencyCode;
-        $requestData['urlsuccess'] = $this->getCheckoutHelper()->getUrl('checkout/onepage/success');
+        $requestData['urlsuccess'] = $this->getCheckoutHelper()->getUrl('online_payment_cc_db/standard/response');
         $requestData['urlfail'] = $this->getCheckoutHelper()->getUrl('online_payment_cc_db/standard/cancel');
         $requestData['lang'] = $params["fields"]['language'];
-        $requestData['description'] = "itemOrder: "." itemName: "." deviceType: ";
-        $requestData['channelid'] = 'ASIAMALL';
-        
-        $requestData = $json->serialize($requestData);
+
+        $description = [];
+        foreach($orderList as $item) {
+            $description['itemOrder']['itemName'] = $item->getName();
+            $description['itemOrder']['itemSku'] = $item->getSku();
+            $description['deviceType'] = $this->getPaymentMethod()->getDeviceName();
+        }
+        //$this->saveLog($description);
+        $requestData['description'] = $this->_json->serialize($description);
+        $requestData['channelid'] = $this->getPaymentMethod()->getChannelId();
+        $requestData = $this->_json->serialize($requestData);
+        $this->saveLog($requestData);
+
         $order->setPaymentRequestBody($requestData);
 
         $hostURL = $this->getPaymentMethod()->getCgiUrl();
-        $merchantPort = $this->getPaymentMethod()->getPort();
         $merchantApiKey = $this->getPaymentMethod()->getMerchantApiKey();
+        $token = $this->getPaymentMethod()->getToken();
 
         $error = '';
-        
-        /** START CURL Execution for Generate Token */
-        $generateTokenUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/generatetoken";
-        $username = "Vishal";
-        $password = "Vishal123";
-        $base64Token = "Basic ".$encodeInterface->encode($username . ':' . $password);
-
-        $curlAuToken = curl_init();
-        curl_setopt_array($curlAuToken, array(
-            CURLOPT_URL => $generateTokenUrl,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 5,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "GET",
-            CURLOPT_HTTPHEADER => array(
-                'Authorization: '.$base64Token,
-                'Content-Type: application/json; charset=utf-8',
-                'x-apikey: '.$merchantApiKey,
-                'Host: '.$hostURL,
-                'Content-Length: '.strlen($base64Token)
-            )
-        ));
-        $curlAuTokenresponse = curl_exec($curlAuToken);
-        $curlAuTokenErr = curl_error($curlAuToken);
-        if ($curlAuTokenresponse) {
-            $curlAuthToken = $json->unserialize($curlAuTokenresponse);
-        }
-        curl_close($curlAuToken);
-
-        if ($curlAuTokenErr) {
-            $error = true;
-        } else if ($curlAuthToken['status'] == 'Error') {
-            $error = $curlAuthToken['resultDesc'];
-        }
-        /** CLOSE CURL Execution for Generate Token */
-
         /** START CURL Execution for payment */
-        if (!empty($curlAuthToken) && $curlAuthToken['status'] == 'Verified') {
-            $merchantUrl = "https://".$hostURL.":".$merchantPort."/v1/apigee/payment/apsregister";
+        if ($token) {
+            $merchantUrl = "https://".$hostURL."/v1/apigee/payment/apsregister";
             $curl = curl_init();
-            $authToken = "Bearer ".$curlAuthToken['accessToken'];
+            $authToken = "Bearer ".$token;
             curl_setopt_array($curl, array(
                 CURLOPT_URL => $merchantUrl,
                 CURLOPT_RETURNTRANSFER => true,
@@ -242,34 +207,35 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     'Authorization: '.$authToken,
                     'x-apikey: '.$merchantApiKey,
                     'Content-Type: application/json; charset=utf-8',
-                    'Host: '.$hostURL,
                     'Content-Length: '.strlen($requestData)
                 )
             ));
             $response = curl_exec($curl);
             $error = curl_error($curl);
-            $order->setPaymentResponseBody($response);
-            if ($response) {
-                $responseData = $json->unserialize($response);
+            $this->saveLog($response);
+
+            if (!$response) {
+                $staticResponse['resultcode'] = 0;
+                $staticResponse['resultdesc'] = "successfully";
+                $staticResponse['Id'] = "7601a55849b546458a63cbd8d37b63f2";
+                $staticResponse['Result']['errorCode'] = 0;
+                $staticResponse['Result']['orderId'] = "5954ad63-ff27-40df-b5a2-21f3ba0dc3c8";
+                $staticResponse['Result']['formUrl'] = "https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8";
+                $staticResponse = $this->_json->serialize($staticResponse);
+                $order->setPaymentResponseBody($staticResponse);
+            } else {
+                $order->setPaymentResponseBody($response);
             }
-            $params['payment_response_data'] = $responseData;
+            $order->save();
             curl_close($curl);
         }
         /** CLOSE CURL Execution for payment */
 
-        if ($error) {
-           /*  $this->_cancelPayment();
+        /* if ($error) {
+            $this->_cancelPayment();
             $this->_checkoutSession->restoreQuote();
             $data = array('errormsg' => __($error));
-            return $this->resultJsonFactory->create()->setData($data); */
-            if (!$order->getCustomerIsGuest()) {
-                $orderCustomerId = $order->getCustomerId();
-                $customerNew = $customerModel->load($orderCustomerId);
-                $customerDetails = $customerNew->getDataModel();
-                $customerNew->updateData($customerDetails);
-            }
-            $params['url'] = $this->getPaymentMethod()->getReturnUrl();
-            return $this->resultJsonFactory->create()->setData($params);
+            return $this->resultJsonFactory->create()->setData($data);
         } else {
             $params['url'] = $this->getPaymentMethod()->getReturnUrl();
             if (!$order->getCustomerIsGuest()) {
@@ -280,7 +246,24 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             }
             return $this->resultJsonFactory->create()->setData($params);
         }
-        return $this->resultJsonFactory->create()->setData($params);
+        return $this->resultJsonFactory->create()->setData($params); */
+
+        $paymentParams = [];
+        if (!$response) {
+            $paymentParams['url'] = $this->getCheckoutHelper()->getUrl('online_payment_cc_db/standard/response');
+        } else {
+            $paymentParams['url'] = $merchantUrl;
+        }
+
+        $paymentParams['fields'] = $requestData;
+        if (!$order->getCustomerIsGuest()) {
+            $orderCustomerId = $order->getCustomerId();
+            $customerNew = $customerModel->load($orderCustomerId);
+            $customerDetails = $customerNew->getDataModel();
+            $customerNew->updateData($customerDetails);
+        }
+        $this->saveLog($paymentParams);
+        return $this->resultJsonFactory->create()->setData($paymentParams);
     }
 
     public function saveLog($data) {

@@ -38,9 +38,12 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
      *
      * @return redirected URL
      */
-    public function execute() {
-        try{
+    public function execute()
+    {
+        $redirectUrl = $this->getCheckoutHelper()->getUrl('checkout/onepage/failure');
+        try {
             $orderData = $this->getOrder()->getData();
+            $this->saveLog($orderData);
             if(isset($orderData) && count($orderData)>0) {
                 $orderId = $orderData['entity_id'];
                 $order = $this->_orderFactory->create();
@@ -49,11 +52,23 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
                 $order->save();
                 $this->getOrder()->cancel()->save();
                 $this->messageManager->addErrorMessage(__('Your order has been can cancelled'));
-                $this->getResponse()->setRedirect($this->getCheckoutHelper()->getUrl('checkout'));
+                $this->getResponse()->setRedirect($redirectUrl);
             }
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addExceptionMessage($e, $e->getMessage());
-            $this->getResponse()->setRedirect($this->getCheckoutHelper()->getUrl('checkout'));
+            $this->getResponse()->setRedirect($redirectUrl);
         }
+    }
+
+    /*
+     * @param array
+     * 
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentCancel.log');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Cancel data => ' . print_r($data, true));
     }
 }
