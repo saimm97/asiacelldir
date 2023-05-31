@@ -197,7 +197,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     public function postProcessing(\Magento\Sales\Model\Order $order,\Magento\Framework\DataObject $payment, $response) {
         
         $payment->setTransactionId($response['orderNo']);
-        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_id',$response['orderNo']);
+        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_id', $response['ordernumber']);
         $payment->setAdditionalInformation('online_payment_cc_dc_status', 'approved');
         $payment->addTransaction(TransactionInterface::TYPE_ORDER);
         $payment->setIsTransactionClosed(0);

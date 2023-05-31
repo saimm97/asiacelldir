@@ -55,7 +55,12 @@ define([
                 } else {
                     $(this).removeClass('mage-error');
                 }
-            });
+            });   
+            if( $("#attachment-file").val() == '' ){
+                var message = $t('upload document required.');
+                $('#attachment').after('<div class="error field-error">'+message+'</div>');
+                formCheck = false;
+            }
             if (formCheck) {
                 var callbackFormData = $('#callbackdetail-checkout-form').serializeArray();
                 var postData = [],
@@ -81,10 +86,11 @@ define([
                         dob = n['value'];
                     }
                 });
-                
+                this.saveCallbackData(postData);
             }
         },
         uploaddata: function() {
+            setTimeout(function() {
               $("#submitajax").click(function(){
                var file_data = $("#attachment").prop("files")[0];   
                 var form_data = new FormData();
@@ -108,7 +114,8 @@ define([
                         }else{
                             $("#responce1").text(response.message); 
                             $('#responce1').addClass('success');
-                                jQuery("#submitajax").css("display", "none"); 
+                            jQuery("#submitajax").css("display", "none");
+                            $('#attachment-file').val(file_data.name);
                         }
                         $('body').trigger('processStop');
                     },
@@ -141,6 +148,7 @@ define([
                             $("#responce2").html(response.message);
                             $('#responce2').addClass('success'); 
                             jQuery("#submitajax1").css("display", "none"); 
+                            $('#attachment1-file').val(file_data.name);
                         }
                         $('body').trigger('processStop');
                     },
@@ -149,23 +157,28 @@ define([
                     }
                 });
              });
-             $("#continue").click(function(){
-                $(".error").remove();   
-                if( document.getElementById("attachment").files.length == 0 ){
-                    var message = $t('upload document required.');
-                    $('#attachment').after('<div class="error field-error">'+message+'</div>');
-                    return false
-                } 
-                var Uploaded=$('#responce1').text();
-                if(Uploaded=='')
-                {
-                    var message = $t('upload document required.');
-                    $('#attachment').after('<div class="error field-error">'+message+'</div>');
-                    return false
+            }, 5000);
+        },
+        saveCallbackData(postData){
+            postData.push({
+                name: 'savedata',
+                value: 1
+            });
+            $.ajax({
+                url: url.build('checkoutcallback'),
+                type: 'POST',
+                data: postData,
+                dataType: 'json',
+                showLoader: true,
+                success: function (data) {
+                    if (data.success && data.error == false) {
+                        $('#shipping-method-buttons-container button.continue').trigger('click');
+                    }
+                },
+                error: function (data) {
+                    console.log(data);
                 }
-              });
-
-
+            });
         }
     });
 });

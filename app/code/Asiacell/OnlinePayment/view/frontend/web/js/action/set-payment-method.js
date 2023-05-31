@@ -63,7 +63,7 @@ define(
                             if(response.errormsg) {
                                 fullScreenLoader.stopLoader();
                                 $('#popup-modal').modal('openModal');
-                                $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again.' + response.errormsg));
+                                $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again. ' + response.errormsg));
 
                             } else {  
                                 $('#online_payment_cc_dc_form').remove();
