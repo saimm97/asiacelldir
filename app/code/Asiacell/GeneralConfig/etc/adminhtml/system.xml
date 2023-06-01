@@ -33,7 +33,7 @@
                     <label>Frequency</label>
                     <validate>required-entry</validate>
                 </field>
-                <field id="token" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <field id="token" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Token</label>
                     <validate>required-entry</validate>
                 </field>
