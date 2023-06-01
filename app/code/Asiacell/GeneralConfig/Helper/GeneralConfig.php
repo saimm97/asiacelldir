@@ -12,7 +12,6 @@ use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\Encryption\EncryptorInterface;
 
 /**
  * General Configuration Helper
@@ -37,22 +36,14 @@ class GeneralConfig extends AbstractHelper
     protected $_configWriter;
 
     /**
-     * @var EncryptorInterface
-     */
-    protected $_encryptor;
-
-    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
-     * @param EncryptorInterface $encryptor
      */
     public function __construct(
         Context $context,
         WriterInterface $configWriter,
-        EncryptorInterface $encryptor
     ) {
         $this->_configWriter = $configWriter;
-        $this->_encryptor = $encryptor;
         parent::__construct($context);
     }
 
