@@ -177,6 +177,33 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     }
 
     /**
+     * Return the token
+     * 
+     * @return string
+     */
+    public function getToken() {
+        return $this->helper->getGeneratedToken();
+    }
+
+    /**
+     * Return the device type
+     * 
+     * @return string
+     */
+    public function getDeviceName() {
+        return $this->helper->getDeviceType();
+    }
+
+    /**
+     * Return the channel id
+     * 
+     * @return string
+     */
+    public function getChannelId() {
+        return $this->helper->getChannel();
+    }
+
+    /**
      * validate response
      * 
      * @return Boolean
@@ -194,16 +221,17 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * 
      * @param $order, $payment, $response
      */
-    public function postProcessing(\Magento\Sales\Model\Order $order,\Magento\Framework\DataObject $payment, $response) {
-        
-        $payment->setTransactionId($response['orderNo']);
-        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_id', $response['ordernumber']);
+    public function postProcessing(\Magento\Sales\Model\Order $order,\Magento\Framework\DataObject $payment, $response)
+    {
+        $payment->setTransactionId($order->getId());
+        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_id', $order->getId());
         $payment->setAdditionalInformation('online_payment_cc_dc_status', 'approved');
         $payment->addTransaction(TransactionInterface::TYPE_ORDER);
         $payment->setIsTransactionClosed(0);
         $payment->place();
         $order->setStatus('processing');
         $order->save();
+        $this->saveLog($order->getData());
     }
 
     /**
@@ -218,12 +246,10 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
 
         $paymentLang = 'EN';
         $onlinePaymentCcDc = array();
-        $onlinePaymentCcDc["txnid"]           = substr(hash('sha256', mt_rand() . microtime()), 0, 20);
         $onlinePaymentCcDc["amount"]          = $order->getBaseGrandTotal();
         $onlinePaymentCcDc["ordernumber"]     = $this->checkoutSession->getLastRealOrderId();
         $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode();
         $onlinePaymentCcDc['language']        =  $paymentLang;
-
         $onlinePaymentCcDc["billing_name"]    = $billing_address->getFirstName()." ".$billing_address->getLastname();
         $onlinePaymentCcDc['tid']             =  time() ;
         $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode() ;
@@ -261,6 +287,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $workingKey               =  $this->_encryptor->decrypt($_workingKey);
         $encrypted_data           =  $this->encrypt($merchant_data,$workingKey);    
         $onlinePaymentCcDc['encRequest']  =  $encrypted_data ;
+        $this->saveLog($onlinePaymentCcDc);
         return $onlinePaymentCcDc;     
     }
 
@@ -270,10 +297,10 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePayment.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentModel.log');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info('Request data => '.json_encode($data));
+        $logger->info('Request data model => '.json_encode($data));
     }
 
     /**

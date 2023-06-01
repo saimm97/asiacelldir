@@ -19,7 +19,13 @@
                 <return_url>online_payment_cc_db/standard/response</return_url>
                 <cancel_url>online_payment_cc_db/standard/cancel</cancel_url>
                 <port>4443</port>
+                <channel_id>ASIAMALL</channel_id>
             </online_payment_cc_dc>
         </payment>
+        <asiacell_generate_token>
+            <general>
+                <token>VjlkQXRBdFJFWHlXNXZ5NjN6OTY3ZUNPb3FpVDZvT0c6ZTJVRVV1RDJpcFdUVm5kdQ==</token>
+            </general>
+        </asiacell_generate_token>
     </default>
 </config>

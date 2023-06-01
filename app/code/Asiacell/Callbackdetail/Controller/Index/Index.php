@@ -117,10 +117,10 @@ class Index extends \Magento\Framework\App\Action\Action
                 }
             }
 
-        $file1 = $this->getRequest()->getPost('attachment');
+        $file1 = $this->getRequest()->getPost('attachment-file');
         $uplodefile1 = 'customer/'.substr($file1,0,1).'/'.substr($file1,1,1).'/'.$file1;
-        $file2 = $this->getRequest()->getPost('attachment');
-        if($file2){
+        $file2 = $this->getRequest()->getPost('attachment1-file');
+        if($file2 && $file2 !== null){
             $uplodefile2 = 'customer/'.substr($file2,0,1).'/'.substr($file2,1,1).'/'.$file2;
         }
 

@@ -97,38 +97,6 @@ define([
                 );
             }
 
-            if (self.isMigrationOrder()) {
-                var customerFirstName = '',
-                    customerLastName = '';
-                if (customer.isLoggedIn()) {
-                    customerFirstName = window.checkoutConfig.customerData.firstname;
-                    customerLastName = window.checkoutConfig.customerData.lastname;
-                }
-                var dummyAddress = {
-                    "firstname": customerFirstName,
-                    "lastname": customerLastName,
-                    "street": {
-                        "0": "No delivery",
-                        "1": "",
-                        "2": ""
-                    },
-                    "company": "",
-                    "city": "Kuwait",
-                    "custom_attributes": {
-                        "avenu": "",
-                        "governorate": "Al-Aasma",
-                        "area_city": "Abdullah Al-Salim"
-                    },
-                    "country_id": "KW",
-                    "region": "",
-                    "telephone": "",
-                    "save_in_address_book": 0
-                }
-                if (dummyAddress.street && !_.isEmpty(dummyAddress.street[0])) {
-                    checkoutData.setShippingAddressFromData(dummyAddress);
-                }
-            }
-
             checkoutDataResolver.resolveShippingAddress();
 
             hasNewAddress = addressList.some(function (address) {
@@ -421,8 +389,8 @@ define([
                     }
                 }
 
-                if (customer.isLoggedIn() && !this.isMigrationOrder() && !this.isEsimOrder() && !this.isRawSimOrder()) {
-                /* if (customer.isLoggedIn() && !this.isEsimOrder()) { */
+                //if (customer.isLoggedIn() && !this.isMigrationOrder() && !this.isEsimOrder() && !this.isRawSimOrder()) {
+                if (customer.isLoggedIn()) {
                     shippingAddress['save_in_address_book'] = 1;
                 }
                 selectShippingAddress(shippingAddress);
