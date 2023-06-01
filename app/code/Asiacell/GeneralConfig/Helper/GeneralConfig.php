@@ -1,0 +1,160 @@
+<?php
+/**
+ * @category   Asiacell
+ * @package    Asiacell_GeneralConfig
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
+namespace Asiacell\GeneralConfig\Helper;
+
+use Magento\Framework\App\Helper\Context;
+use Magento\Framework\App\Helper\AbstractHelper;
+use Magento\Store\Model\ScopeInterface;
+use Magento\Framework\App\Config\Storage\WriterInterface;
+use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Encryption\EncryptorInterface;
+
+/**
+ * General Configuration Helper
+ */
+class GeneralConfig extends AbstractHelper
+{
+    const GENERATED_TOKEN = 'asiacell_general_configuration/token_configuration/token';
+
+    const MERCHANT_API_KEY = 'asiacell_general_configuration/general_configuration/merchant_api_key';
+
+    const CHANNEL_ID = 'asiacell_general_configuration/general_configuration/channel_id';
+
+    const ENVIRONMENT_MODE = 'asiacell_general_configuration/general_configuration/environment';
+
+    const PRODUCTION_URL = 'asiacell_general_configuration/general_configuration/production_url';
+
+    const SANDBOX_URL = 'asiacell_general_configuration/general_configuration/sandbox_url';
+
+    /**
+     * @var WriterInterface
+     */
+    protected $_configWriter;
+
+    /**
+     * @var EncryptorInterface
+     */
+    protected $_encryptor;
+
+    /**
+     * @param Context $context,
+     * @param WriterInterface $configWriter
+     * @param EncryptorInterface $encryptor
+     */
+    public function __construct(
+        Context $context,
+        WriterInterface $configWriter,
+        EncryptorInterface $encryptor
+    ) {
+        $this->_configWriter = $configWriter;
+        $this->_encryptor = $encryptor;
+        parent::__construct($context);
+    }
+
+     /**
+     * Return generated token
+     * 
+     * @return string
+     */
+    public function getGeneratedToken()
+    {
+        $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN,ScopeInterface::SCOPE_STORE);
+        return $generatedToken;
+    }
+
+    /**
+     * Return merchant api key
+     * 
+     * @return string
+     */
+    public function getMerchantApiKey()
+    {
+        $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY,ScopeInterface::SCOPE_STORE);
+        return $merchantApiKey;
+    }
+
+    /**
+     * Return channel id
+     * 
+     * @return string
+     */
+    public function getChannelId()
+    {
+        $channelId = $this->scopeConfig->getValue(self::CHANNEL_ID,ScopeInterface::SCOPE_STORE);
+        return $channelId;
+    }
+
+    /**
+     * Return host url according to environment
+     * 
+     * @return string
+     */
+    public function getHostURL()
+    {
+        $environment = $this->scopeConfig->getValue(self::ENVIRONMENT_MODE,ScopeInterface::SCOPE_STORE);
+        if ($environment === 'production') {
+            return $this->scopeConfig->getValue(self::PRODUCTION_URL,ScopeInterface::SCOPE_STORE);
+        } elseif ($environment === 'sandbox') {
+            return $this->scopeConfig->getValue(self::SANDBOX_URL,ScopeInterface::SCOPE_STORE);
+        } else {
+            return $this->scopeConfig->getValue(self::SANDBOX_URL,ScopeInterface::SCOPE_STORE);
+        }
+    }
+
+    /**
+     * Set generated token to system configuration
+     * 
+     * @param $value = '1'
+     */
+    public function setDataToSystemConfiguration($value) {
+        $this->_configWriter->save(self::GENERATED_TOKEN, $value, $scope = ScopeConfigInterface::SCOPE_TYPE_DEFAULT, $scopeId = 0);
+        $this->saveLog(array("token_after_save" => $this->scopeConfig->getValue(self::GENERATED_TOKEN,ScopeInterface::SCOPE_STORE)));
+        return;
+    }
+
+    /**
+     * Return the device type
+     * 
+     * @return string
+     */
+    public function getDeviceType()
+    {
+        // Platform check  
+        $isWin = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "windows"));
+        $isLinux = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "linux"));
+        $isAndroid = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android")); 
+        $isIPhone = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone")); 
+        $isIPad = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad")); 
+        $isIOS = $isIPhone || $isIPad;
+
+        if ($isIOS) { 
+            return 'iOS'; 
+        } elseif($isAndroid) { 
+            return 'ANDROID'; 
+        } elseif ($isWin) { 
+            return  'WINDOWS'; 
+        } elseif ($isLinux) {
+            return  'LINUX';
+        } else {
+            return 'OTHER DEVICE';
+        }
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/generateToken.log');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Token Authentication Data => ' . print_r($data, true));
+    }
+}
