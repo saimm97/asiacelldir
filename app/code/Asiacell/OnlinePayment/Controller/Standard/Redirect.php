@@ -16,24 +16,40 @@ use Magento\Framework\App\RequestInterface;
  */
 class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface
 {
-    protected $objectManager;
-    protected $itemType;
-    protected $transactionType;
-    protected $deviceId;
-    protected $deviceArray;
+    /**
+     * Category name
+     */
     protected $categoryName;
+
+    /**
+     * Subcategory name
+     */
     protected $subCategoryName;
-    protected $itemName;
-    protected $price;
+
+    /**
+     * Discount type
+     */
     protected $discountType;
+
+    /**
+     * Coupon code
+     */
     protected $couponcode;
+
+    /**
+     * Discount amount
+     */
     protected $discountAmount;
+
+    /**
+     * Currency code
+     */
     protected $currencyCode;
+
+    /**
+     * Order id
+     */
     protected $order_id;
-    protected $OrderDetails;
-    protected $simonboarding;
-    protected $customerType;
-    protected $lineType;
 
     /** 
      * @inheritDoc
@@ -59,23 +75,14 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
      */
     public function execute()
     {
-        $this->objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $orderRepository = $this->objectManager->get('\Magento\Sales\Api\Data\OrderInterfaceFactory');
-        $ruleFactory = $this->objectManager->create('\Magento\SalesRule\Api\RuleRepositoryInterface');
-        $customerRepositoryInterface = $this->objectManager->create('\Magento\Customer\Api\CustomerRepositoryInterface');
-        $customerModel = $this->objectManager->create('\Magento\Customer\Model\Customer');
-        $customerSession = $this->objectManager->get('Magento\Customer\Model\Session');
-        $customerData = $customerSession->getCustomer()->getData();
-        $encodeInterface = $this->objectManager->get('Magento\Framework\Url\EncoderInterface');
-        $decodeInterface = $this->objectManager->get('Magento\Framework\Url\DecoderInterface');
-
+        $customerData = $this->_customerSession->getCustomer()->getData();
         $params = [];
         $params["fields"] = $this->getPaymentMethod()->buildCheckoutRequest();
         //$this->saveLog($params);
 
         $date = date("Ymd");
         $this->order_id = $params["fields"]['ordernumber'];
-        $order = $orderRepository->create()->loadByIncrementId($this->order_id);
+        $order = $this->_orderRepository->create()->loadByIncrementId($this->order_id);
         $orderData = $order->getData();
         $orderList = $order->getItems();
 
@@ -89,7 +96,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $email = $this->getRequest()->getParam('email');
         $tapCustomerId = '';
 
-        if ($this->getCustomerSession()->isLoggedIn()) {
+        if ($this->_customerSession->isLoggedIn()) {
             $customerId = $customerData['entity_id'];
             $customerFirstName = $customerData['firstname'];
             $customerLastName = $customerData['lastname'];
@@ -102,7 +109,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $this->getCheckoutSession()->loadCustomerQuote();
             $quote->updateCustomerData($this->getQuote()->getCustomer());
             $orderCustomerId = $order->getCustomerId();
-            $existingcustomer = $customerRepositoryInterface->getById($orderCustomerId);
+            $existingcustomer = $this->_customerRepositoryInterface->getById($orderCustomerId);
             if ($existingcustomer && $existingcustomer->getId() && $existingcustomer->getCustomAttribute('tap_customer_id')) {
                 $tapCustomerId = $existingcustomer->getCustomAttribute('tap_customer_id')->getValue();
             }
@@ -115,7 +122,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $quote->setCustomerEmail($email);
         }
 
-        if ($this->getCustomerSession()->isLoggedIn()) {
+        if ($this->_customerSession->isLoggedIn()) {
             $quote->setCheckoutMethod(\Magento\Checkout\Model\Type\Onepage::METHOD_CUSTOMER);
         } else {
             $quote->setCheckoutMethod(\Magento\Checkout\Model\Type\Onepage::METHOD_GUEST);
@@ -133,7 +140,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $this->discountAmount = "";
         if ($orderData['coupon_code'] != "") {
             $ruleId = $orderData['applied_rule_ids'];
-            $rule = $ruleFactory->getById($ruleId);
+            $rule = $this->_ruleFactory->getById($ruleId);
             $this->discountType = $rule->getSimpleAction();
             if ($orderData['discount_amount'] < 0) $this->discountAmount = $orderData['discount_amount'] * (-1);
             else $this->discountAmount = 0;
@@ -240,7 +247,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $params['url'] = $this->getPaymentMethod()->getReturnUrl();
             if (!$order->getCustomerIsGuest()) {
                 $orderCustomerId = $order->getCustomerId();
-                $customerNew = $customerModel->load($orderCustomerId);
+                $customerNew = $this->_customerModel->load($orderCustomerId);
                 $customerDetails = $customerNew->getDataModel();
                 $customerNew->updateData($customerDetails);
             }
@@ -252,13 +259,14 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         if (!$response) {
             $paymentParams['url'] = $this->getCheckoutHelper()->getUrl('online_payment_cc_db/standard/response');
         } else {
+            $responseData = $this->_json->unserialize($response);
             $paymentParams['url'] = $merchantUrl;
         }
 
         $paymentParams['fields'] = $requestData;
         if (!$order->getCustomerIsGuest()) {
             $orderCustomerId = $order->getCustomerId();
-            $customerNew = $customerModel->load($orderCustomerId);
+            $customerNew = $this->_customerModel->load($orderCustomerId);
             $customerDetails = $customerNew->getDataModel();
             $customerNew->updateData($customerDetails);
         }
