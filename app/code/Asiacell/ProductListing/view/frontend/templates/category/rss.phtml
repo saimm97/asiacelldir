@@ -9,7 +9,13 @@ $currentCategoryId = $block->getData()['current_category']->getId();
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brand')->getOptions();
 $categoryUrl = [];
+
+$logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
 ?>
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
 
 <style>
     .div1 {
@@ -18,34 +24,63 @@ $categoryUrl = [];
         border: 1px solid blue;
         display: inline-block;
     }
+
+    .scroll-content::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scroll-content {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scroll-content{
+        overflow-x: scroll;
+        width: 100%;
+        white-space: nowrap;
+    }
 </style>
 
-<div class="owl-carousel">
-    <div class="item"><img src="http://placehold.it/350x300?text=2"></div>
-    <div class="item"><img src="http://placehold.it/350x300?text=2"></div>
-    <div class="item"><img src="http://placehold.it/350x300?text=3"></div>
-    <div class="item"><img src="http://placehold.it/350x300?text=4"></div>
-    <div class="item"><img src="http://placehold.it/350x300?text=4"></div>
-    <div class="item"><img src="http://placehold.it/350x300?text=4"></div>
-</div>
+<div>
 
-<?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
+    <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
         <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId() ?>
-    <div class="div1"> <a href="<?php echo $categoryUrl[$category->getId()] ?>">   <?php echo $category->getName() ?> </a> </div>
-<?php endforeach ?>
-
-<?php  foreach ($atrributesRepository as $brand): ?>
-    <?php if ($brand->getData()['value']): ?>
         <div class="div1">
-            <a href="<?php echo strtok($block->getRequest()->getUriString(), "&") . "&brand=" . $brand->getData()['value'] ?>">
-                <?php echo $brand->getData()['label'] ?>
+            <a href="<?php echo $categoryUrl[$category->getId()] ?>">
+                <?php echo $category->getName() ?>
+                <?php if ($category->getName() == "Mobile") { ?>
+                    <i class="fa fa-mobile-screen" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "Accessories") { ?>
+                    <i class="fa fa-headphones" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "Routers") { ?>
+                    <i class="fa-solid fa-tablet-screen-button" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "Mi-fi devices") { ?>
+                    <i class="fa-solid fa-sim-card" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "Lifestyle products") { ?>
+                    <i class="fa-regular fa-clock" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "Virtual products/digital vouchers") { ?>
+                    <i class="fa fa-laptop" style="font-size: 42px;"></i>
+                <?php } elseif ($category->getName() == "B2B Products") { ?>
+                    <i class="fa-solid fa-tablet-screen-button" style="font-size: 42px;"></i>
+                <?php } ?>
             </a>
         </div>
-    <?php endif ?>
-<?php endforeach ?>
+    <?php endforeach ?>
+</div>
 
+<div class="scroll-content">
+    <?php  foreach ($atrributesRepository as $brand):?>
+        <?php if ($brand->getData()['value']):?>
+            <div class="div1">
+                <a href="<?php echo strtok($block->getRequest()->getUriString(), "&") . "&brand=" . $brand->getData()['value']?>">
+                    <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png') ?>
+                    <img src="<?php echo $logoUrl ?>" alt="logo" width="120" height="200">
+                </a>
+            </div>
+        <?php endif ?>
+    <?php endforeach ?>
+</div>
 
 <?php //if (!$block->isContentMode() || $block->isMixedMode()) :?>
-  <?php //= $block->getProductListHtml()?>
+<?php //= $block->getProductListHtml()?>
 <?php //endif;?>
-
