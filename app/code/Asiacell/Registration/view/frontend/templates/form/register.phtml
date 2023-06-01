@@ -68,7 +68,7 @@ if($logintypes=='email')
     <div class="block block-customer-register white-box-shadow">
         <h2 class="title-txt"><?= __('Profile Information') ?></h2>
 
-        <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getUrl('otp')) ?>" method="post" class="fieldset register-fieldset">
+        <form id="form-validate" name="hello" action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>" method="post" class="fieldset register-fieldset">
 
             <div id="userProfile">
 
@@ -118,7 +118,7 @@ if($logintypes=='email')
             <input type="hidden" id="name" name="lastname" value="test"  class="form-control form-control-lg" />
 
             <div class="d-flex justify-content-center">
-                <button type="submit" id="registerBtnNew" class="action register-btn primary d-block"><?= __('Register') ?></button>
+                <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Register') ?></button>
             </div>
 
             <div id="OTPcontainer">
