@@ -12,6 +12,7 @@ use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\App\Cache\TypeListInterface;
 
 /**
  * General Configuration Helper
@@ -36,14 +37,22 @@ class GeneralConfig extends AbstractHelper
     protected $_configWriter;
 
     /**
+     * @var TypeListInterface
+     */
+    protected $_cacheTypeList;
+
+    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
+     * @param TypeListInterface $cacheTypeList
      */
     public function __construct(
         Context $context,
         WriterInterface $configWriter,
+        TypeListInterface $cacheTypeList
     ) {
         $this->_configWriter = $configWriter;
+        $this->_cacheTypeList = $cacheTypeList;
         parent::__construct($context);
     }
 
@@ -54,7 +63,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function getGeneratedToken()
     {
-        $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN,ScopeInterface::SCOPE_STORE);
+        $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $generatedToken;
     }
 
@@ -65,7 +74,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function getMerchantApiKey()
     {
-        $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY,ScopeInterface::SCOPE_STORE);
+        $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $merchantApiKey;
     }
 
@@ -76,7 +85,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function getChannelId()
     {
-        $channelId = $this->scopeConfig->getValue(self::CHANNEL_ID,ScopeInterface::SCOPE_STORE);
+        $channelId = $this->scopeConfig->getValue(self::CHANNEL_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $channelId;
     }
 
@@ -87,24 +96,27 @@ class GeneralConfig extends AbstractHelper
      */
     public function getHostURL()
     {
-        $environment = $this->scopeConfig->getValue(self::ENVIRONMENT_MODE,ScopeInterface::SCOPE_STORE);
+        $environment = $this->scopeConfig->getValue(self::ENVIRONMENT_MODE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         if ($environment === 'production') {
-            return $this->scopeConfig->getValue(self::PRODUCTION_URL,ScopeInterface::SCOPE_STORE);
+            return $this->scopeConfig->getValue(self::PRODUCTION_URL, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         } elseif ($environment === 'sandbox') {
-            return $this->scopeConfig->getValue(self::SANDBOX_URL,ScopeInterface::SCOPE_STORE);
+            return $this->scopeConfig->getValue(self::SANDBOX_URL, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         } else {
-            return $this->scopeConfig->getValue(self::SANDBOX_URL,ScopeInterface::SCOPE_STORE);
+            return $this->scopeConfig->getValue(self::SANDBOX_URL, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         }
     }
 
     /**
-     * Set generated token to system configuration
+     * Set generated token to system configuration and flushed the required cache
      * 
      * @param $value = '1'
      */
     public function setDataToSystemConfiguration($value) {
         $this->_configWriter->save(self::GENERATED_TOKEN, $value, $scope = ScopeConfigInterface::SCOPE_TYPE_DEFAULT, $scopeId = 0);
-        $this->saveLog(array("token_after_save" => $this->scopeConfig->getValue(self::GENERATED_TOKEN,ScopeInterface::SCOPE_STORE)));
+        $types = array('config');
+        foreach ($types as $type) {
+            $this->_cacheTypeList->cleanType($type);
+        }
         return;
     }
 
