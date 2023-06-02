@@ -69,8 +69,7 @@ define(
                                 $('#online_payment_cc_dc_form').remove();
                                 form = formBuilder.build(
                                     {
-                                        action: response.url,
-                                        fields: response.fields
+                                        action: response.url
                                     }
                                 );
                                 customerData.invalidate(['cart']);

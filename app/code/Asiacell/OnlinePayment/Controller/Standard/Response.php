@@ -40,9 +40,13 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         try
         {
             $unseriallizedPostData = $this->getRequest()->getParams();
+            if (!is_array($unseriallizedPostData)) {
+                $this->saveLog($this->_json->unserialize($unseriallizedPostData));
+            }
+
             if (is_array($unseriallizedPostData)) {
                 $unseriallizedPostData['payment_response_data']['resultcode'] = 0;
-                $unseriallizedPostData['payment_response_data']['Id'] = time()."7601a55849b546458a63cbd8d37b63f2";
+                $unseriallizedPostData['payment_response_data']['Id'] = "7601a55849b546458a63cbd8d37b63f2";
                 $unseriallizedPostData['payment_response_data']['resultdesc'] = "successfully";
                 $unseriallizedPostData['payment_response_data']['Result'] = '{"errorCode":0,"orderId":"5954ad63-ff27-40df-b5a2-21f3ba0dc3c8","formUrl":"https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8"}';
                 //$this->saveLog($unseriallizedPostData);
@@ -59,6 +63,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         $id = $this->getOrder()->getId();
                         $_order = $this->_orderFactory->create();
                         $_order->load($id,'entity_id');
+                        $this->saveLog($unseriallizedPostData);
                         $_order->setOnlinePaymentCcDcTxnId($unseriallizedPostData['payment_response_data']['Id']);
                         $_order->save();
 
@@ -114,20 +119,20 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $this->messageManager->addExceptionMessage($e, $e->getMessage());
         }
 
-        $returnUrl = $this->getCheckoutHelper()->getUrl('checkout');
+        $returnUrl = $this->_checkoutHelper->getUrl('checkout');
         try {
-            $paymentMethod = $this->getPaymentMethod();
+            $paymentMethod = $this->_paymentMethod;
             $params = $this->getRequest()->getParams(); 
 
             if ($unseriallizedPostData['payment_response_data']['resultdesc'] === "successfully") {
-                $returnUrl = $this->getCheckoutHelper()->getUrl('checkout/onepage/success');
+                $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/success');
                 $order = $this->getOrder();
                 $payment = $order->getPayment();
                 $paymentMethod->postProcessing($order, $payment, $params);
             } else {
                 $this->getOrder()->cancel()->save();
                 $this->messageManager->addErrorMessage(__('Payment failed. Please try again or choose a different payment method'));
-                $returnUrl = $this->getCheckoutHelper()->getUrl('checkout/onepage/failure');
+                $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
             }
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addExceptionMessage($e, $e->getMessage());
@@ -162,7 +167,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $unseriallizedPostData = $this->getRequest()->getParams();
         if (is_array($unseriallizedPostData)) {
             $unseriallizedPostData['payment_response_data']['resultcode'] = 0;
-            $unseriallizedPostData['payment_response_data']['Id'] = time()."7601a55849b546458a63cbd8d37b63f2";
+            $unseriallizedPostData['payment_response_data']['Id'] = "7601a55849b546458a63cbd8d37b63f2";
             $unseriallizedPostData['payment_response_data']['resultdesc'] = "successfully";
             $unseriallizedPostData['payment_response_data']['Result'] = '{"errorCode":0,"orderId":"5954ad63-ff27-40df-b5a2-21f3ba0dc3c8","formUrl":"https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8"}';
             //$this->saveLog($unseriallizedPostData);
@@ -172,6 +177,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         }
         
         $paymentTableData['order_id'] = $_order->getIncrementId();
+        $paymentTableData['order_reference_number'] = $unseriallizedPostData['payment_response_data']['Id'];
         $paymentTableData['transaction_id'] = $unseriallizedPostData['payment_response_data']['Id'];
         $paymentTableData['tracking_id'] = '';
         $paymentTableData['order_status'] = $unseriallizedPostData['payment_response_data']['resultdesc'];

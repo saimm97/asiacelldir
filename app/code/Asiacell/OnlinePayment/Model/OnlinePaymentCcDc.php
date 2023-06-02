@@ -31,12 +31,12 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     /**
      * @var \Magento\Checkout\Model\Session $checkoutSession
      */
-    private $checkoutSession;
+    protected $checkoutSession;
 
     /**
-     * @var \Magento\Framework\Encryption\EncryptorInterface
+     * @var \Asiacell\GeneralConfig\Helper\GeneralConfig
      */
-    protected $_encryptor;
+    protected $_generalConfigHelper;
 
     protected $_supportedCurrencyCodes = array (
         'AFN', 'ALL', 'DZD', 'ARS', 'AUD', 'AZN', 'BSD', 'BDT', 'BBD',
@@ -52,7 +52,6 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     );
 
     /**
-     * 
      * @param \Magento\Framework\Model\Context $context
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\Api\ExtensionAttributesFactory $extensionFactory
@@ -64,7 +63,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @param \Magento\Framework\UrlInterface $urlBuilder
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
-     * @param \Magento\Framework\Encryption\EncryptorInterface $encryptor
+     * @param \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
      * @param array $data
      */
       public function __construct(
@@ -80,14 +79,14 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         \Magento\Framework\HTTP\ZendClientFactory $httpClientFactory,
         \Magento\Checkout\Model\Session $checkoutSession,
         \Magento\Directory\Model\CountryFactory $countryFactory,
-        \Magento\Framework\Encryption\EncryptorInterface $encryptor
+        \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
     ) {
         $this->helper = $onlinePaymentCcDcHelper;
         $this->orderSender = $orderSender;
         $this->httpClientFactory = $httpClientFactory;
         $this->checkoutSession = $checkoutSession;
         $this->_countryFactory = $countryFactory;
-        $this->_encryptor = $encryptor;
+        $this->_generalConfigHelper = $generalConfigHelper;
 
         parent::__construct(
             $context,
@@ -147,24 +146,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @return string
      */
     public function getCgiUrl() {
-        $env = $this->helper->getPaymentEnvironment();
-
-        if ($env === 'production') {
-            return $this->getConfigData('production_url');
-        }elseif ($env === 'sandbox') {
-            return $this->getConfigData('sandbox_url');
-        }else{
-            return $this->getConfigData('sandbox_url');
-        }
-    }
-
-    /**
-     * Return the port
-     * 
-     * @return number
-     */
-    public function getPort() {
-        return $this->helper->getPaymentPort();
+        return $this->_generalConfigHelper->getHostURL();
     }
 
     /**
@@ -173,7 +155,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @return string
      */
     public function getMerchantApiKey() {
-        return $this->helper->getPaymentMerchantApiKey();
+        return $this->_generalConfigHelper->getMerchantApiKey();
     }
 
     /**
@@ -182,7 +164,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @return string
      */
     public function getToken() {
-        return $this->helper->getGeneratedToken();
+        return $this->_generalConfigHelper->getGeneratedToken();
     }
 
     /**
@@ -191,7 +173,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @return string
      */
     public function getDeviceName() {
-        return $this->helper->getDeviceType();
+        return $this->_generalConfigHelper->getDeviceType();
     }
 
     /**
@@ -200,7 +182,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @return string
      */
     public function getChannelId() {
-        return $this->helper->getChannel();
+        return $this->_generalConfigHelper->getChannelId();
     }
 
     /**
@@ -241,9 +223,9 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function buildCheckoutRequest()
     {
-        $order = $this->checkoutSession->getLastRealOrder();      
-        $billing_address = $order->getBillingAddress();    
+        $order = $this->checkoutSession->getLastRealOrder();
 
+        $billing_address = $order->getBillingAddress();
         $paymentLang = 'EN';
         $onlinePaymentCcDc = array();
         $onlinePaymentCcDc["amount"]          = $order->getBaseGrandTotal();
@@ -262,9 +244,9 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc['billing_tel']     = $billing_address->getTelephone();
         $onlinePaymentCcDc["phone"]           = $billing_address->getTelephone();
         
-        /* $shippingAddress              = $order->getShippingAddress();
-        if ($shippingAddress) {
-            $shippingData = $shippingAddress->getData();
+        $shippingAddress = $order->getShippingAddress();
+        if (!$shippingAddress) {
+            $shippingAddress = $order->getBillingAddress();
         }
         $onlinePaymentCcDc['delivery_name']    = $shippingAddress->getFirstname() . ' ' . $shippingAddress->getLastname();
         $onlinePaymentCcDc['delivery_address'] = implode('', $shippingAddress->getStreet());
@@ -273,24 +255,25 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc['delivery_zip']     =   $shippingAddress->getPostcode();
         $onlinePaymentCcDc['delivery_country'] = $shippingAddress->getCountryId();
         $onlinePaymentCcDc["delivery_country"] = $this->_countryFactory->create()->loadByCode($shippingAddress->getCountryId())->getName();
-        $onlinePaymentCcDc['delivery_tel']     = $shippingAddress->getTelephone(); */
+        $onlinePaymentCcDc['delivery_tel']     = $shippingAddress->getTelephone();
         $onlinePaymentCcDc["cancel_url"]       = $this->getCancelUrl();
         $onlinePaymentCcDc["return_url"]       = $this->getReturnUrl();
         $onlinePaymentCcDc["redirect_url"]     = $this->getRedirectUrl();
-         
-        $merchant_data = '' ;
-        foreach ($onlinePaymentCcDc as $key => $value){
-            $merchant_data.=$key.'='.urlencode($value).'&';
-        }
 
-        $_workingKey              =  '';
-        $workingKey               =  $this->_encryptor->decrypt($_workingKey);
-        $encrypted_data           =  $this->encrypt($merchant_data,$workingKey);    
-        $onlinePaymentCcDc['encRequest']  =  $encrypted_data ;
         $this->saveLog($onlinePaymentCcDc);
         return $onlinePaymentCcDc;     
     }
 
+    /**
+     * Check whether method is available
+     *
+     * @param  \Magento\Quote\Api\Data\CartInterface|\Magento\Quote\Model\Quote|null $quote
+     * @return bool
+     */
+    public function isAvailable(\Magento\Quote\Api\Data\CartInterface $quote = null)
+    {
+        return $this->helper->getConfigValue(\Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc::ONLINE_PAYMENT_ACTIVE);
+    }
 
     /**
      * @param array 
@@ -302,83 +285,4 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $logger->addWriter($writer);
         $logger->info('Request data model => '.json_encode($data));
     }
-
-    /**
-     * Encrypt plain text with a key
-     * 
-     * @param $plainText, $key
-     * @return string(Encrypted text)
-     */
-    private function encrypt($plainText,$key)
-    {
-        $secretKey = $this->hextobin(md5($key));
-        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
-        $openMode = @mcrypt_module_open(MCRYPT_RIJNDAEL_128, '','cbc', '');
-        $blockSize = @mcrypt_get_block_size(MCRYPT_RIJNDAEL_128, 'cbc');
-        $plainPad = $this->pkcs5_pad($plainText, $blockSize);
-        if (@mcrypt_generic_init($openMode, $secretKey, $initVector) != -1) 
-        {
-            $encryptedText = @mcrypt_generic($openMode, $plainPad);
-            @mcrypt_generic_deinit($openMode);
-        } 
-        return bin2hex($encryptedText);
-    }
-
-    /**
-     * decrypt text with a key
-     * 
-     * @param $encryptedText, $key
-     * @return string(plain text)
-     */
-    public function decrypt($encryptedText,$key)
-    {
-        $secretKey = $this->hextobin(md5($key));
-        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
-        $encryptedText=$this->hextobin($encryptedText);
-        $openMode = @mcrypt_module_open(MCRYPT_RIJNDAEL_128, '','cbc', '');
-        @mcrypt_generic_init($openMode, $secretKey, $initVector);
-        $decryptedText = mdecrypt_generic($openMode, $encryptedText);
-        $decryptedText = rtrim($decryptedText, "\0");
-        @mcrypt_generic_deinit($openMode);
-        return $decryptedText;
-    }
-
-    /**
-     * Padding Function
-     * 
-     * @param $plainText, $blockSize
-     * @return string
-     */
-    private function pkcs5_pad ($plainText, $blockSize)
-    {
-        $pad = $blockSize - (strlen($plainText) % $blockSize);
-        return $plainText . str_repeat(chr($pad), $pad);
-    }
-
-    /**
-     * Hexadecimal to Binary function for php 4.0 version
-     * 
-     * @param $hexString
-     * @return string
-     */
-    private function hextobin($hexString){ 
-        $length = strlen($hexString); 
-        $binString="";   
-        $count=0; 
-        while($count<$length) 
-        {       
-            $subString =substr($hexString,$count,2);           
-             $packedString = pack("H*",$subString); 
-            if ($count==0)
-            {
-                $binString=$packedString;
-            }else 
-            {
-                $binString.=$packedString;
-            } 
-
-        $count+=2; 
-        } 
-        return $binString; 
-    } 
 }

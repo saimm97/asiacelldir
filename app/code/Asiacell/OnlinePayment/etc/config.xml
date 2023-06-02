@@ -12,20 +12,10 @@
                 <model>Asiacell\OnlinePayment\Model\OnlinePaymentCcDc</model>
                 <title>Online Payment Credit/Debit Card</title>
                 <sort_order>0</sort_order>
-                <production_url>api.asiacell.com</production_url>
-                <sandbox_url>sandbox.asiacell.com</sandbox_url>
-                <environment>sandbox</environment>
                 <redirect_url>online_payment_cc_db/standard/redirect</redirect_url>
                 <return_url>online_payment_cc_db/standard/response</return_url>
                 <cancel_url>online_payment_cc_db/standard/cancel</cancel_url>
-                <port>4443</port>
-                <channel_id>ASIAMALL</channel_id>
             </online_payment_cc_dc>
         </payment>
-        <asiacell_generate_token>
-            <general>
-                <token>VjlkQXRBdFJFWHlXNXZ5NjN6OTY3ZUNPb3FpVDZvT0c6ZTJVRVV1RDJpcFdUVm5kdQ==</token>
-            </general>
-        </asiacell_generate_token>
     </default>
 </config>

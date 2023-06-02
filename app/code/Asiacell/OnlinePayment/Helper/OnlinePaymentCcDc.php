@@ -11,21 +11,14 @@ use Magento\Framework\App\Helper\Context;
 use Magento\Sales\Model\Order;
 use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\ScopeInterface;
+use Magento\Store\Model\StoreManagerInterface;
 
 /**
  * OnlinePaymentCcDc Helper
  */
 class OnlinePaymentCcDc extends AbstractHelper
 {
-    const ONLINE_PAYMENT_ENVIRONMENT = 'payment/online_payment_cc_dc/environment';
-
-    const ONLINE_PAYMENT_PORT = 'payment/online_payment_cc_dc/port';
-
-    const ONLINE_PAYMENT_MERCHANT_API_KEY = 'payment/online_payment_cc_dc/merchant_api_key';
-
-    const GENERATED_TOKEN = 'asiacell_generate_token/general/token';
-
-    const ONLINE_PAYMENT_CHANNEL_ID = 'payment/online_payment_cc_dc/channel_id';
+    const ONLINE_PAYMENT_ACTIVE = 'payment/online_payment_cc_dc/active';
 
     /**
      * @var \Magento\Checkout\Model\Session
@@ -43,20 +36,28 @@ class OnlinePaymentCcDc extends AbstractHelper
     protected $quoteManagement;
 
     /**
+     * @var StoreManagerInterface 
+     */
+    protected $_storeManager;
+
+    /**
      * @param Context $context,
      * @param \Magento\Checkout\Model\Session $session,
      * @param \Magento\Quote\Model\Quote $quote,
      * @param \Magento\Quote\Model\QuoteManagement $quoteManagement 
+     * @param StoreManagerInterface $storeManager
      */
     public function __construct(
         Context $context,
         \Magento\Checkout\Model\Session $session,
         \Magento\Quote\Model\Quote $quote,
         \Magento\Quote\Model\QuoteManagement $quoteManagement,
+        StoreManagerInterface $storeManager
     ) {
         $this->session = $session;
         $this->quote = $quote;
         $this->quoteManagement = $quoteManagement;
+        $this->_storeManager = $storeManager;
         parent::__construct($context);
     }
 
@@ -97,85 +98,14 @@ class OnlinePaymentCcDc extends AbstractHelper
     }
 
     /**
-     * get online payment environment mode
-     * 
-     * @return string
+     * Return configuration value
      */
-    public function getPaymentEnvironment()
+    public function getConfigValue($config_path)
     {
-        $paymentEnvironmentValue = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_ENVIRONMENT,ScopeInterface::SCOPE_STORE);
-        return $paymentEnvironmentValue;
-    }
-    
-    /**
-     * get online payment port
-     * 
-     * @return string
-     */
-    public function getPaymentPort()
-    {
-        $paymentPort = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_PORT,ScopeInterface::SCOPE_STORE);
-        return $paymentPort;
-    }
-
-    /**
-     * get online payment merchant api key
-     * 
-     * @return string
-     */
-    public function getPaymentMerchantApiKey()
-    {
-        $paymentMerchantApi = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_MERCHANT_API_KEY,ScopeInterface::SCOPE_STORE);
-        return $paymentMerchantApi;
-    }
-
-    /**
-     * get generated token
-     * 
-     * @return string
-     */
-    public function getGeneratedToken()
-    {
-        $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN,ScopeInterface::SCOPE_STORE);
-        return $generatedToken;
-    }
-
-    /**
-     * get channel id
-     * 
-     * @return string
-     */
-    public function getChannel()
-    {
-        $channelId = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_CHANNEL_ID,ScopeInterface::SCOPE_STORE);
-        return $channelId;
-    }
-
-    /**
-     * get generated token
-     * 
-     * @return string
-     */
-    public function getDeviceType()
-    {
-        // Platform check  
-        $isWin = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "windows"));
-        $isLinux = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "linux"));
-        $isAndroid = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android")); 
-        $isIPhone = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone")); 
-        $isIPad = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad")); 
-        $isIOS = $isIPhone || $isIPad;
-
-        if ($isIOS) { 
-            return 'iOS'; 
-        } elseif($isAndroid) { 
-            return 'ANDROID'; 
-        } elseif ($isWin) { 
-            return  'WINDOWS'; 
-        } elseif ($isLinux) {
-            return  'LINUX';
-        } else {
-            return 'OTHER DEVICE';
-        }
+        return $this->scopeConfig->getValue(
+            $config_path,
+            ScopeInterface::SCOPE_STORE,
+            $this->_storeManager->getStore()->getId()
+        );
     }
 }

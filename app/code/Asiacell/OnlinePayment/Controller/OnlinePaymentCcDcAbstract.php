@@ -236,38 +236,8 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected function getQuote()
     {
         if (!$this->_quote) {
-            $this->_quote = $this->getCheckoutSession()->getQuote();
+            $this->_quote = $this->_checkoutSession->getQuote();
         }
         return $this->_quote;
-    }
-
-    /**
-     * Get Session object
-     *
-     * @return \Magento\Checkout\Model\Session
-     */
-    protected function getCheckoutSession()
-    {
-        return $this->_checkoutSession;
-    }
-
-    /**
-     * Get Payment method object
-     *
-     * @return \Bluethink\Ccavenue\Model\Ccavenue
-     */
-    public function getPaymentMethod()
-    {
-        return $this->_paymentMethod;
-    }
-
-    /**
-     * Get Checkout helper object
-     *
-     * @return \Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc
-     */
-    protected function getCheckoutHelper()
-    {
-        return $this->_checkoutHelper;
     }
 }

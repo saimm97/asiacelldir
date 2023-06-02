@@ -11,7 +11,8 @@
         <column xsi:type="smallint" name="entity_id" unsigned="true" nullable="false" identity="true"
                 comment="Entity ID"/>
         <column xsi:type="varchar" name="order_id" nullable="false" length="25" comment="Order ID"/>
-        <column xsi:type="varchar" name="transaction_id" length="25" comment="Transaction Id"/>
+        <column xsi:type="text" name="order_reference_number" comment="Order Reference Number"/>
+        <column xsi:type="text" name="transaction_id" comment="Transaction Id"/>
         <column xsi:type="varchar" name="tracking_id" length="25" comment="Tracking Id"/>
         <column xsi:type="varchar" name="order_status" length="25" comment="Order Status"/>
         <column xsi:type="text" name="failure_message" comment="Failure Message"/>
@@ -51,11 +52,9 @@
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="entity_id"/>
         </constraint>
-        <constraint xsi:type="unique" referenceId="ONLINE_PAYMENT_CC_DC_TRANSACTION_ID">
-            <column name="transaction_id"/>
-        </constraint>
     </table>
     <table name="sales_order" resource="default" engine="innodb" comment="Add transaction id column to order table">
-        <column xsi:type="varchar" name="online_payment_cc_dc_txn_id" length="25" nullable="true" comment="Online Payment Transaction Id"/>
+        <column xsi:type="text" name="online_payment_cc_dc_order_ref_num" nullable="true" comment="Order Reference Id for Online Payment"/>
+        <column xsi:type="text" name="online_payment_cc_dc_txn_id" nullable="true" comment="Online Payment Transaction Id"/>
     </table>
 </schema>
