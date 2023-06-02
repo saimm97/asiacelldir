@@ -12,17 +12,17 @@
             <label>General Configuration</label>
             <tab>asiacell</tab>
             <resource>Asiacell_OnlinePayment::general_configuration</resource>
-            <group id="general_configuration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <group id="general_configuration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                 <label>General Configuration</label>
-                <field id="merchant_api_key" translate="label" type="obscure" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="merchant_api_key" translate="label" type="obscure" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Merchant Api Key</label>
                     <validate>required-entry</validate>
                 </field>
-                <field id="channel_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="channel_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Channel Id</label>
                      <validate>required-entry</validate>
                 </field>
-                <field id="environment" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                <field id="environment" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Environment</label>
                     <source_model>Asiacell\GeneralConfig\Model\Environment</source_model>
                 </field>
@@ -33,9 +33,8 @@
                     <label>Frequency</label>
                     <validate>required-entry</validate>
                 </field>
-                <field id="token" translate="label" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <field id="token" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Token</label>
-                    <validate>required-entry</validate>
                 </field>
             </group>
         </section>

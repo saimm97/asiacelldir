@@ -20,13 +20,20 @@ class GenerateToken
     protected $_json;
 
     /**
+     * @var \Magento\Framework\Math\Random
+     */
+    protected $_mathRandom;
+
+    /**
      * @param \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
      */
     public function __construct(
         \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper,
-        \Magento\Framework\Serialize\Serializer\Json $josn
+        \Magento\Framework\Serialize\Serializer\Json $josn,
+        \Magento\Framework\Math\Random $mathRandom
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_mathRandom = $mathRandom;
         $this->_json = $josn;
     }
 
@@ -59,9 +66,10 @@ class GenerateToken
         $curlAuthTokenErr = curl_error($curlAuthToken);
         curl_close($curlAuthToken);
         
+        $generatedRandomString = '';
         if ($curlAuthTokenErr) {
             $this->saveLog($curlAuthTokenErr);
-            return;
+            $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
         } else {
             $authTokenResponse = $_json->unserialize($curlAuthTokenresponse);
             if (isset($authTokenResponse) && !empty($authTokenResponse)) {
@@ -69,19 +77,21 @@ class GenerateToken
                     $error['resultCode'] = $authTokenResponse['resultCode'];
                     $error['resultDesc'] = $authTokenResponse['resultDesc'];
                     $this->saveLog($error);
-                    return;
+                    $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
                 } else if ($authTokenResponse['status'] == 'Verified') {
                     $this->saveLog($authTokenResponse);
-                    $this->setGeneratedToken($authTokenResponse['accessToken']);
+                    $generatedRandomString = $authTokenResponse['accessToken'];
                 } else {
                     $this->saveLog(array('error'));
-                    return;
+                    $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
                 }
             } else {
                 $this->saveLog(array('error'));
-                return;
+                $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
             }
         }
+
+        $this->setGeneratedToken($generatedRandomString);
     }
 
     /**
