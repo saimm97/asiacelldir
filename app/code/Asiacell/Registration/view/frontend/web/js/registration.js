@@ -56,15 +56,20 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     // })
 
     $('#registerBtnTest').click(function (e) {
-        IsEmail('email',e);
-        passwordCheck($('#password').val(),$('#confirmPassword').val(),e) ;
-        emptyCheck('email',e);
-        emptyCheck('password',e);
+        if (emptyCheck('email',e)) {
+            IsEmail('email',e);
+        }
+        if ((emptyCheck('password',e)) ) {
+            if (emptyCheck('confirmPassword',e)) {
+                passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
+            }
+        }
         emptyCheck('confirmPassword',e);
         if (!($("input[id='privacyStatement']").prop('checked'))) {
-            alert("You need to agree to the AsiaCell's Privacy Statements First");
+            $("#terms").after("<p id='privacyError' style='color: red;'>You need to agree to the AsiaCell's Privacy Statements First</p>");
+        } else if($("input[id='privacyStatement']").prop('checked')) {
+            $('#privacyError').hide();
         }
-
 
         // if($('#mobile_number').val().length == 8) {
         //     $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
@@ -72,8 +77,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     $(".mobile_numbererror").empty();
         //     sendMobileOtpAjax()
         // }
-
-
 
         // var ajaxValidate = jQuery.ajax({
         //     url: '/amsociallogin/account/checkLogin',
@@ -139,7 +142,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     }
         // });
 
-
     });
 
     function IsEmail(email,e) {
@@ -160,14 +162,24 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
         $(`#passwordError`).hide();
         $(`#confirmPasswordError`).hide();
-        if (password.length < 8) {
-            $(`#password`).after("<p id='passwordError' style='color: red;'> Password length should be atleast 8 including alphabets and symbols as well </p>");
-            e.preventDefault();
-        }
-        else if (password != confirmPassword) {
+
+        if (password != confirmPassword) {
             $(`#confirmPassword`).after("<p id='confirmPasswordError' style='color: red;'> Passwords don't match! </p>")
             e.preventDefault();
             return false;
+        }
+        else if (password == confirmPassword)
+        {
+            var format=  /^(?=.*\d)(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
+
+            if (format.test(password) == false) {
+                $(`#password`).after("<p id='passwordError' style='color: red;'> Password should contain: <br>  - Atleast 8 characters <br> - An Alphabet <br> - A Number <br> - A Special Character</p>");
+                e.preventDefault();
+                return false;
+            } else {
+                $(`#passwordError`).hide();
+                return true;
+            }
         }
         else {
             $(`#confirmPasswordError`).hide();
