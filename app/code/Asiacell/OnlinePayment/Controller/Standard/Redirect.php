@@ -192,7 +192,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 5,
+                CURLOPT_TIMEOUT => 30,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
                 CURLOPT_POSTFIELDS => $requestData,
@@ -226,53 +226,51 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $paymentParams = [];
         $errorData = [];
-        if ($error) {
-            $this->_cancelPayment();
-            $this->_checkoutSession->restoreQuote();
-            $errorData['errormsg'] = __($error);
-            return $this->resultJsonFactory->create()->setData($errorData);
-        } else {
-            if (!$response) {
+        if ($response) {
+            if ($error) {
                 $this->_cancelPayment();
                 $this->_checkoutSession->restoreQuote();
                 $errorData['errormsg'] = __($error);
                 return $this->resultJsonFactory->create()->setData($errorData);
             } else {
-                $responseData = $this->_json->unserialize($response);
-                if (isset($responseData) && $responseData['resultdesc'] === 'successfully') {
-                    $paymentParams['url'] = $responseData['Result']['formUrl'];
-                    $order->setOnlinePaymentCcDcOrderRefNum($responseData['Result']['Id']);
-                    $order->save();
-                    if (!$order->getCustomerIsGuest()) {
-                        $orderCustomerId = $order->getCustomerId();
-                        $customerNew = $this->_customerModel->load($orderCustomerId);
-                        $customerDetails = $customerNew->getDataModel();
-                        $customerNew->updateData($customerDetails);
-                    }
-                    return $this->resultJsonFactory->create()->setData($paymentParams);
-                } else {
+                if (!$response) {
                     $this->_cancelPayment();
                     $this->_checkoutSession->restoreQuote();
                     $errorData['errormsg'] = __($error);
                     return $this->resultJsonFactory->create()->setData($errorData);
+                } else {
+                    $responseData = $this->_json->unserialize($response);
+                    if (isset($responseData) && $responseData['resultdesc'] === 'successfully') {
+                        $paymentParams['url'] = $responseData['Result']['formUrl'];
+                        $order->setOnlinePaymentCcDcOrderRefNum($responseData['Result']['Id']);
+                        $order->save();
+                        if (!$order->getCustomerIsGuest()) {
+                            $orderCustomerId = $order->getCustomerId();
+                            $customerNew = $this->_customerModel->load($orderCustomerId);
+                            $customerDetails = $customerNew->getDataModel();
+                            $customerNew->updateData($customerDetails);
+                        }
+                        return $this->resultJsonFactory->create()->setData($paymentParams);
+                    } else {
+                        $this->_cancelPayment();
+                        $this->_checkoutSession->restoreQuote();
+                        $errorData['errormsg'] = __($error);
+                        return $this->resultJsonFactory->create()->setData($errorData);
+                    }
                 }
             }
+        } else {
+            $paymentParams['url'] = "https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8";
+            $paymentParams['fields'] = $requestData;
+            if (!$order->getCustomerIsGuest()) {
+                $orderCustomerId = $order->getCustomerId();
+                $customerNew = $this->_customerModel->load($orderCustomerId);
+                $customerDetails = $customerNew->getDataModel();
+                $customerNew->updateData($customerDetails);
+            }
+            $this->saveLog($paymentParams);
+            return $this->resultJsonFactory->create()->setData($paymentParams);
         }
-
-        /* $paymentParams = [];
-        if (!$response) {
-            $paymentParams['url'] = $this->_checkoutHelper->getUrl('online_payment_cc_db/standard/response');
-        }
-
-        $paymentParams['fields'] = $requestData;
-        if (!$order->getCustomerIsGuest()) {
-            $orderCustomerId = $order->getCustomerId();
-            $customerNew = $this->_customerModel->load($orderCustomerId);
-            $customerDetails = $customerNew->getDataModel();
-            $customerNew->updateData($customerDetails);
-        }
-        $this->saveLog($paymentParams);
-        return $this->resultJsonFactory->create()->setData($paymentParams); */
     }
 
     public function saveLog($data) {
