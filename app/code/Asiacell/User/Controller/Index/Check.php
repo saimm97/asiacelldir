@@ -100,17 +100,17 @@ class Check extends Action
         }
         if (!empty($mobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
-            $coll=$collection->getData();
+            $coll=$collection->getData(); 
             if (!empty($coll)) { 
                 if ($isVendor == 1) {
-                    $_customerid=$coll['entity_id'];
+                    $_customerid=$coll['entity_id']; 
                     $checkVendor=$this->helperData->getSellerStatus($_customerid); 
                     if ($checkVendor) {
                         $result=true; 
-                        $message= "";
+                        $message= " ";
                     } else { 
                         $result=false;
-                        $message= "Enter a valid register mobile number";
+                        $message= "Seller is not Approved";
                     }
                     
                 }else{

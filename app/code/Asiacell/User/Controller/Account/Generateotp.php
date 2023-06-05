@@ -106,7 +106,7 @@ class Generateotp extends Action
                 $this->otpRepositoryInterface->save($this->otpInterface);
             }
             $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
-            $results = $OtpController->sendOTPToPhone($mobile_number, $password, $resend);
+            $results = $OtpController->sendOTPToPhone($mobile_number, $password);
 
                 if($results['error_msg'] == ''){
                     $status_code = 200;
