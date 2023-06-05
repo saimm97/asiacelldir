@@ -24,7 +24,7 @@ var config = {
     },
 
     paths: {
-        owlcarousel: "Asiacell_ProductListing/js/owl.carousel"
+        backtotop:   "Asiacell_ProductListing/js/back-to-top"
     },
     shim: {
         owlcarousel: {
