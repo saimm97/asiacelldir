@@ -230,13 +230,13 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $this->_cancelPayment();
             $this->_checkoutSession->restoreQuote();
             $errorData['errormsg'] = __($error);
-            return $this->resultJsonFactory->create()->setData($data);
+            return $this->resultJsonFactory->create()->setData($errorData);
         } else {
             if (!$response) {
                 $this->_cancelPayment();
                 $this->_checkoutSession->restoreQuote();
                 $errorData['errormsg'] = __($error);
-                return $this->resultJsonFactory->create()->setData($data);
+                return $this->resultJsonFactory->create()->setData($errorData);
             } else {
                 $responseData = $this->_json->unserialize($response);
                 if (isset($responseData) && $responseData['resultdesc'] === 'successfully') {
@@ -254,7 +254,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     $this->_cancelPayment();
                     $this->_checkoutSession->restoreQuote();
                     $errorData['errormsg'] = __($error);
-                    return $this->resultJsonFactory->create()->setData($data);
+                    return $this->resultJsonFactory->create()->setData($errorData);
                 }
             }
         }
