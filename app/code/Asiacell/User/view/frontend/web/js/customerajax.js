@@ -2,8 +2,9 @@ define([
     "jquery",
     'Magento_Ui/js/modal/modal',
     'mage/url',
-    'intlTelInput'
-], function($,modal,url,intlTelInput){
+    'intlTelInput',
+    'countryCode'
+], function($,modal,url,intlTelInput,countryCode){
     "use strict";
      
     function main(config, element) {
@@ -27,6 +28,7 @@ define([
              $('.d-block .iti__flag-container').css('display', 'none');
              $('#mobile-main').css('display', 'none');
              $('#email').css('border', '');
+             $(".title-txt").css("display", "block");
                 $(this).removeAttr('maxlength');
                 $(this).removeAttr('number');
                 $(this).removeAttr('validate-mobile-number');
@@ -47,12 +49,13 @@ define([
 
             } else {
                 $(this).attr('number', true);
+                $(this).attr('maxlength','8');
                 $(this).attr('validate-mobile-number', true);
                 $(this).removeAttr('email');
                 $('.dropdown_wrap .iti__flag-container').css('display', 'block');
-
+                var countryCodeValue=$("#country_code").val(); 
                 var regex = new RegExp('^(\\+98|0)?9\\d{9}$');
-                var mob = regex.test(inputValue);
+                var mob = regex.test(countryCodeValue+inputValue);
                 if(!mob) {
                             $(".otp-send").hide(); 
                             $('#login-label').html('MOBILE NUMBER');
@@ -114,6 +117,7 @@ define([
                         if (data.customer != true) { 
                             console.log("mobile not exist");
                             $(".otp-send").hide(); //console.log(data.message);
+                            $(".title-txt").css("display", "none");
                             $("#mobile-main").css("display", "block");
                             $('#login-label').html('MOBILE NUMBER').css('color', 'red');
                             $('#email').css('border', '1px solid red');

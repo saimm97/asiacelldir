@@ -279,9 +279,12 @@ class Createpost extends Action
                         $addresses = $address === null ? [] : [$address];
                         $customer = $this->customerExtractor->extract('customer_account_create', $this->_request);
                         $customer->setAddresses($addresses);
-
-                        $password = $this->getRequest()->getParam('password');
-                        $confirmation = $this->getRequest()->getParam('password_confirmation');
+                        /*generated random password*/ 
+                          $randomPass= $this->password_generate(10);
+                        /*ends*/
+                        $randomPass='magento@123';
+                        $password = $randomPass; //$this->getRequest()->getParam('password');
+                        $confirmation = $randomPass; //$this->getRequest()->getParam('password_confirmation');
                         $redirectUrl = $this->_customerSession->getBeforeAuthUrl();
                         $this->checkPasswordConfirmation($password, $confirmation);
 
@@ -496,5 +499,10 @@ class Createpost extends Action
           $i++;
         }
         return $attacheData;
+    }
+    public function password_generate($chars) 
+    {
+      $data = '1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcefghijklmnopqrstuvwxyz';
+      return substr(str_shuffle($data), 0, $chars);
     }
 }

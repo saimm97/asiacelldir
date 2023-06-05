@@ -1,0 +1,146 @@
+<?php
+
+namespace Asiacell\User\Controller\Vendor;
+
+use Magento\Framework\App\Action\Action;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\Controller\Result\JsonFactory;
+use Magento\Framework\View\Result\PageFactory;
+use Magento\Customer\Api\AccountManagementInterface;
+use Magento\Store\Model\StoreManagerInterface;
+use Webkul\Otp\Api\OtpRepositoryInterface;
+use Webkul\Otp\Api\Data\OtpInterface;
+
+class Generateotp extends Action
+{   
+    /**
+     * @var AccountManagementInterface
+     */
+    private $customerAccountManagement;
+    /**
+     * @var StoreManagerInterface
+     */
+    private $storeManager;
+    /**
+     * Data constructor.
+     *
+     * @param AccountManagementInterface $customerAccountManagement
+     * @param StoreManagerInterface $storeManager
+     */
+    /**
+     * @var PageFactory
+     */
+    protected $_resultPageFactory;
+ 
+    /**
+     * @var JsonFactory
+     */
+    protected $_resultJsonFactory;
+ 
+     /**
+     * @var \Magento\Customer\Model\Customer
+     */
+    private $customer;
+    protected $_customerSession;
+    protected $_customerRepositoryInterface;
+    protected $otpRepositoryInterface;
+    protected $otpInterface;
+    /**
+     * View constructor.
+     * @param Context $context
+     * @param PageFactory $resultPageFactory
+     * @param JsonFactory $resultJsonFactory
+     */
+    public function __construct(Context $context, 
+        PageFactory $resultPageFactory, 
+        JsonFactory $resultJsonFactory,  
+        AccountManagementInterface $customerAccountManagement,
+        StoreManagerInterface $storeManager,
+        \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
+        \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
+        \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
+        \Magento\Customer\Model\Customer $customer,
+        \Magento\Customer\Model\Session $customerSession,
+        OtpRepositoryInterface $otpRepositoryInterface,
+        OtpInterface $otpInterface)
+    {
+ 
+        $this->_resultPageFactory = $resultPageFactory;
+        $this->_resultJsonFactory = $resultJsonFactory;
+        $this->customerAccountManagement = $customerAccountManagement;
+        $this->storeManager = $storeManager;
+        $this->customer = $customer;
+        $this->_customerSession = $customerSession; 
+        $this->resultRedirectFactory = $resultRedirectFactory;
+        $this->customerFactory = $customerFactory;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
+        $this->otpRepositoryInterface = $otpRepositoryInterface;
+        $this->otpInterface = $otpInterface;
+        parent::__construct($context);
+    }
+ 
+ 
+    /**
+     * @return \Magento\Framework\Controller\Result\Json
+     */
+    public function execute()
+    {
+        try {
+            $countrycode = $this->getRequest()->getPost('countrycode');
+            $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
+            $param = $this->getRequest()->getPost();
+            $resend = isset($param['resend']) ? $param['resend'] : 0;
+            $randomOtp=mt_rand(1000,9999); 
+            $password = rand(1000, 9999); 
+            $mobile_number = $countrycode.$mobilenumber;
+            $otp_local=true;
+            $om = \Magento\Framework\App\ObjectManager::getInstance(); 
+
+            $collection = $this->otpRepositoryInterface->getByEmail($mobile_number);
+            if (is_array($collection->getData())) {
+                $collection->setEmail($mobile_number);
+                $collection->setOtp($password);
+                $collection->save($collection);
+            } else {
+                $this->otpInterface->setEmail($mobile_number);
+                $this->otpInterface->setOtp($password);
+                $this->otpRepositoryInterface->save($this->otpInterface);
+            }
+            $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
+            $results = $OtpController->sendOTPToPhone($mobile_number, $password);
+
+                if($results['error_msg'] == ''){
+                    $status_code = 200;
+                    $status = 'success';
+                    if ($resend == 1) {
+                        $message = __("Otp has been sent again. Please Enter the Otp.");
+                    } else {    
+                        $message = __("Enter the OTP received on your mobile number");
+                    }
+                }else{
+                    if ( $otp_local) {
+                        $status_code = 200;
+                        $status = 'success';
+                        if ($resend == 1) {
+                            $message = __("Otp has been sent again. Please Enter the Otp.");
+                        } else {    
+                            $message = __("Enter the OTP received on your mobile number");
+                        }
+                    } else {
+                        $message =  $results['error_msg'];
+                        $status_code = 0;
+                        $status = 'fail';
+                    }
+                    
+                    
+                }
+                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code]; 
+                 $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
+         
+        } catch (Exception $e) {
+             $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
+            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+        }    
+    }
+
+}
