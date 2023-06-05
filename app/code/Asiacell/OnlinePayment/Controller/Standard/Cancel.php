@@ -40,7 +40,7 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
      */
     public function execute()
     {
-        $redirectUrl = $this->getCheckoutHelper()->getUrl('checkout/onepage/failure');
+        $redirectUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
         try {
             $orderData = $this->getOrder()->getData();
             $this->saveLog($orderData);

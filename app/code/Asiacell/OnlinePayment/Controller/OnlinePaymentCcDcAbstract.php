@@ -95,6 +95,26 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected $_countryFactory;
 
     /**
+     * @var \Magento\Sales\Api\Data\OrderInterfaceFactory
+     */
+    protected $_orderRepository;
+
+    /**
+     * @var \Magento\SalesRule\Api\RuleRepositoryInterface
+     */
+    protected $_ruleFactory;
+
+    /**
+     * @var \Magento\Customer\Api\CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
+     * @var \Magento\Customer\Model\Customer
+     */
+    protected $_customerModel;
+
+    /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Customer\Model\Session $customerSession
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -112,6 +132,10 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn
      * @param \Magento\Framework\Serialize\Serializer\Json $json
      * @param \Magento\Directory\Model\CountryFactory $countryFactory
+     * @param \Magento\Sales\Api\Data\OrderInterfaceFactory
+     * @param \Magento\SalesRule\Api\RuleRepositoryInterface
+     * @param \Magento\Customer\Api\CustomerRepositoryInterface
+     * @param \Magento\Customer\Model\Customer
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
@@ -130,7 +154,11 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         \Asiacell\OnlinePayment\Model\Comment $comment,
         \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn,
         \Magento\Framework\Serialize\Serializer\Json $json,
-        \Magento\Directory\Model\CountryFactory $countryFactory
+        \Magento\Directory\Model\CountryFactory $countryFactory,
+        \Magento\Sales\Api\Data\OrderInterfaceFactory $orderInterfaceFactory,
+        \Magento\SalesRule\Api\RuleRepositoryInterface $ruleFactory,
+        \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
+        \Magento\Customer\Model\Customer $customerModel
     ) {
         $this->_customerSession = $customerSession;
         $this->_checkoutSession = $checkoutSession;
@@ -148,6 +176,10 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         $this->_logger = $logger;
         $this->_json = $json;
         $this->_countryFactory = $countryFactory;
+        $this->_orderRepository = $orderInterfaceFactory;
+        $this->_ruleFactory = $ruleFactory;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
+        $this->_customerModel = $customerModel;
         parent::__construct($context);
     }
 
@@ -204,48 +236,8 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected function getQuote()
     {
         if (!$this->_quote) {
-            $this->_quote = $this->getCheckoutSession()->getQuote();
+            $this->_quote = $this->_checkoutSession->getQuote();
         }
         return $this->_quote;
-    }
-
-    /**
-     * Get Session object
-     *
-     * @return \Magento\Checkout\Model\Session
-     */
-    protected function getCheckoutSession()
-    {
-        return $this->_checkoutSession;
-    }
-
-    /**
-     * Get Customer session object
-     *
-     * @return \Magento\Customer\Model\Session
-     */
-    public function getCustomerSession()
-    {
-        return $this->_customerSession;
-    }
-
-    /**
-     * Get Payment method object
-     *
-     * @return \Bluethink\Ccavenue\Model\Ccavenue
-     */
-    public function getPaymentMethod()
-    {
-        return $this->_paymentMethod;
-    }
-
-    /**
-     * Get Checkout helper object
-     *
-     * @return \Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc
-     */
-    protected function getCheckoutHelper()
-    {
-        return $this->_checkoutHelper;
     }
 }

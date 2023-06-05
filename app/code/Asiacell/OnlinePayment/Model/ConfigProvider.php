@@ -12,12 +12,11 @@ namespace Asiacell\OnlinePayment\Model;
  */
 class ConfigProvider implements \Magento\Checkout\Model\ConfigProviderInterface
 {
-    /**
-     * Return Method Code
-     * 
-     * @var string
-     */
-    protected $_methodCode = \Asiacell\OnlinePayment\Model\OnlinePaymentCcDc::ONLINE_PAYMENT_CC_DC_CODE;
+    protected $methodCodes = [
+        \Asiacell\OnlinePayment\Model\OnlinePaymentCcDc::ONLINE_PAYMENT_CC_DC_CODE
+    ];
+
+    protected $methods = [];
 
     /**
      * Default Payment Helper
@@ -32,7 +31,7 @@ class ConfigProvider implements \Magento\Checkout\Model\ConfigProviderInterface
     public function __construct(
         \Magento\Payment\Helper\Data $paymentMethodHelper
     ){
-        $this->_paymentMethodHelper = $paymentMethodHelper->getMethodInstance($this->_methodCode);
+        $this->_paymentMethodHelper = $paymentMethodHelper;
     }
 
     /**
@@ -40,13 +39,25 @@ class ConfigProvider implements \Magento\Checkout\Model\ConfigProviderInterface
      * 
      * @return array
      */
-    public function getConfig(){
+    public function getConfig()
+    {
+        foreach ($this->methodCodes as $code) {
+            $this->methods[$code] = $this->_paymentMethodHelper->getMethodInstance($code);
+        }
 
-        return $this->_paymentMethodHelper->isAvailable() ? [
-            'payment'=>['online_payment_cc_dc'=>[
-                'redirectUrl'=>$this->_paymentMethodHelper->getRedirectUrl()  
-            ]
-        ]
-        ]:[];
+        $config = [
+            'payment' => [
+                \Asiacell\OnlinePayment\Model\OnlinePaymentCcDc::ONLINE_PAYMENT_CC_DC_CODE => [
+                ]
+            ],
+        ];
+
+        foreach ($this->methodCodes as $code) {
+            if ($this->methods[$code]->isAvailable()) {
+                $config['payment'][$code]['redirectUrl'] = $this->methods[$code]->getRedirectUrl();
+            }
+        }
+        
+        return $config;
     }
 }
