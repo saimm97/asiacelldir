@@ -16,8 +16,6 @@
 
         <referenceContainer name="columns.top">
             <container name="category.view.container" htmlTag="div" htmlClass="category-view" after="-">
-                <block class="Asiacell\ProductListing\Block\Category\View" name="category.one"
-                       template="Asiacell_ProductListing::category/rss.phtml"/>
 
                 <block class="Magento\Catalog\Block\Category\View" name="category.image"
                        template="Magento_Catalog::category/image.phtml">
@@ -30,6 +28,9 @@
                        template="Magento_Catalog::category/description.phtml"/>
                 <block class="Magento\Catalog\Block\Category\View" name="category.cms"
                        template="Magento_Catalog::category/cms.phtml"/>
+
+<!--                <block class="Asiacell\ProductListing\Block\Category\View" name="category.one"-->
+<!--                       template="Asiacell_ProductListing::category/rss.phtml"/>-->
             </container>
         </referenceContainer>
         <referenceContainer name="content">
