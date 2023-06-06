@@ -5,6 +5,6 @@
 
 var config = {
     paths: {
-        categoryfilters:   "Asiacell_ProductListing/js/categoryfilters"
+        categoryfilters:   "Asiacell_FilterNav/js/categoryfilters"
     }
 };
