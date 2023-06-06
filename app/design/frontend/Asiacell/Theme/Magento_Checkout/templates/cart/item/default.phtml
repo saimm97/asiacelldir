@@ -15,6 +15,7 @@ $isVisibleProduct = $product->isVisibleInSiteVisibility();
 /** @var \Magento\Msrp\Helper\Data $helper */
 $helper = $this->helper(Magento\Msrp\Helper\Data::class);
 $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinimalPriceLessMsrp($product);
+$checkForLabel='';
 ?>
 <?php if ($_options = $block->getOptionList()): ?>
     <?php foreach ($_options as $_option): ?>
