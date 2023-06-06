@@ -5,9 +5,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     // $( document ).ready(function() {
     //     $("#userProfile").hide();
     // });
-    $("input:not([type=checkbox])").blur(function(e){
-        emptyCheck(this.id,e);
-    });
 
     // $('#mobile_number').on('input',function () {
     //   if($('#mobile_number').val().length == 8) {
@@ -24,7 +21,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     //         alert("Sdsdsdf");
     //     }
     // });
-
 
     console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
@@ -77,7 +73,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     $(".mobile_numbererror").empty();
         //     sendMobileOtpAjax()
         // }
-
         // var ajaxValidate = jQuery.ajax({
         //     url: '/amsociallogin/account/checkLogin',
         //     data: {
@@ -142,6 +137,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     }
         // });
 
+
     });
 
     function IsEmail(email,e) {
@@ -189,7 +185,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     function emptyCheck(thisptr,e) {
         $(`.${thisptr}error`).hide();
         if(!$(`#${thisptr}`).val()) {
-            $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: red;'>This field can't be blank</p>`);
+            $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: red;'>This field can't be Empty</p>`);
             e.preventDefault();
             return false;
         }
