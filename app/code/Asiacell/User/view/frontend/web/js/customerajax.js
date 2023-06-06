@@ -3,7 +3,8 @@ define([
     'Magento_Ui/js/modal/modal',
     'mage/url',
     'intlTelInput',
-    'countryCode'
+    'countryCode',
+    'mage/validation'
 ], function($,modal,url,intlTelInput,countryCode){
     "use strict";
      
@@ -23,6 +24,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
+            
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -42,9 +44,19 @@ define([
                     $("#login-form").keydown(function (event) { 
                     if (event.which == 13) { 
                          event.preventDefault();
-                         $('#send2').click(); 
+                         $('#login-check').click(); 
                      } 
                     });
+                $("#login-check").click(function(e) {
+                  e.preventDefault();
+                  var pass=$('#pass').val();
+                  var dataForm = $('#login-form');
+                dataForm.mage('validation', {});
+                var status = dataForm.validation('isValid');
+                    if (status) {
+                        authenticate(inputValue,pass);
+                    }
+                });
                 }
 
             } else {
@@ -60,7 +72,7 @@ define([
                             $(".otp-send").hide(); 
                             $('#login-label').html('MOBILE NUMBER');
                             $('#email').css('border', '1px solid red');
-                            $('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
+                            //$('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
                 } else { 
                     $("#mobile-main").css("display", "none");
                     $('#login-label').html('MOBILE NUMBER').css('color', 'black');
@@ -147,6 +159,30 @@ define([
         $(".otp-send").hide();
 
     });
+    function authenticate(inputValue,pass){
+        var customerAuthenticate=url.build('user/index/authenticate/');
+        $.ajax({
+            method:"POST",
+            url: customerAuthenticate,
+            type: 'POST',
+            data:{emailId:inputValue, pass: pass},
+            success: function(data){
+                //console.log(data);
+                if (data.customer== true) {
+                    $("#pass-error").html(""); 
+                    $('label#pass-label').css('color', '#999999');
+                    $('#pass').css('border-color', '1px solid rgba(0, 0, 0, 0.12)');
+                    $('#send2').click(); 
+                }else{ 
+                    $('label#pass-label').css('color', 'red'); 
+                    $('#pass').css('border-color', 'red'); 
+                    $('#pass-error').empty().show().html(data.message).css('color', 'red').delay(3000).fadeOut(300); 
+                } 
+
+            }
+          });
+
+    }
     function checkCustomer(inputValue){
            $.ajax({
             method:"POST",

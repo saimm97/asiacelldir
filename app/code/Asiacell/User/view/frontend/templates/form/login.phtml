@@ -67,7 +67,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                     <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
                 </div>    
                 <div class="field password required display" style="display:none;">
-                    <label for="pass" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
+                    <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="controls d-block">
                         <input name="login[password]" type="password"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
@@ -75,12 +75,17 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                                title="<?= $block->escapeHtmlAttr(__('Password')) ?>"
                                data-validate="{required:true}">
                          <span id="toggle_pwd" class="fa fa-fw fa-eye field_icon" style="font-size:10px"></span>
-                    </div>
+                    </div><span id="pass-error"></span>
                 </div>
                 <?= $block->getChildHtml('form_additional_info') ?>
                 <div class="actions-toolbar display" style="display:none;">
                     <div class="secondary-1 t-right"><a class="action remind d-block mb-5" href="<?= $block->escapeUrl($block->getForgotPasswordUrl()) ?>"><span><?= $block->escapeHtml(__('Forgot Your Password?')) ?></span></a></div>
-                    <div class="primary-1"><button type="submit" class="action login primary d-block" name="send" id="send2" <?php if ($loginButtonViewModel->disabled()): ?> disabled="disabled" <?php endif; ?>><span><?= $block->escapeHtml(__('Log In')) ?></span></button></div>
+                    <div class="primary-1 authenticate">
+                        <button id="login-check"><span><?= $escaper->escapeHtml(__('Log In')) ?></span></button>
+                    </div>
+                    <div class="primary-1" style="display: none;">
+                        <button type="submit" style="display: none;" class="action login primary d-block" name="send" id="send2" <?php if ($loginButtonViewModel->disabled()): ?> disabled="disabled" <?php endif; ?>><span><?= $block->escapeHtml(__('Log In')) ?></span></button>
+                    </div>
                 </div>
 
             </fieldset>
