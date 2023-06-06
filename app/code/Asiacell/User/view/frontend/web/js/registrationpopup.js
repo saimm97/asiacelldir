@@ -3,7 +3,9 @@
     "Magento_Ui/js/modal/modal"
     ],function($, modal) {
 
-     console.log(this);
+     $('#selectRegistrationError').hide();
+
+
     var options = {
     type: 'popup',
     responsive: true,
@@ -18,15 +20,21 @@
         text: $.mage.__('Continue'),
         id: 'continueBtn',
         class: 'action primary continue-btn',
-        click: function () {
-        if($('input[type="radio"]:checked').val() == 'customer') {
-        window.location.href =  $('#accountUrl').val() ;
-    } else if ($('input[type="radio"]:checked').val() == 'vendor') {
-            window.location.href =  $('#vendorRegistrationUrl').val() ;
-        } else {
-        alert('Please Select a profile type registration') ;
-    }
-        }
+        click: function ()
+        {
+            if($('input[type="radio"]:checked').val() == 'customer')
+            {
+                window.location.href =  $('#accountUrl').val() ;
+            }
+            else if ($('input[type="radio"]:checked').val() == 'vendor')
+            {
+                window.location.href =  $('#vendorRegistrationUrl').val() ;
+            }
+            else
+            {
+                $('#selectRegistrationError').show();
+            }
+       }
     }]
     };
         var popup = modal(options, $('#modal'));
