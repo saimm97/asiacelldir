@@ -1,6 +1,6 @@
 @media (min-width: 1024px), print {
     .page-products .products-grid .product-item {
-        width: calc(~'(100% - 6%)/3') !important;
+        width: calc(~'(100% - 4%)/3') !important;
     }
     .page-products .products-grid .product-item:nth-child(3n + 1) {
         margin-left: 0 !important;
@@ -12,6 +12,9 @@
 }
 .catalog-category-view {
     background: #F9F9F9;
+    #maincontent {
+        padding-right: 0 !important;
+    }
     .page-title-wrapper {
         display: none;
     }
@@ -255,4 +258,30 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
 }
 .mst-nav__slider .mst-nav__slider-from-to input {
     line-height: normal;
+}
+.toolbar-sorter.sorter {
+    font-family: @font_family_IRANYekanRd_Regular;
+    .sorter-label {
+        font-size: 1.6rem;
+    }
+    button {
+        font-size: 1.4rem;
+        padding: 10px 0;
+        width: 175px;
+        margin-left: 10px;
+        transition: .5s all ease;
+        color: #221E20;
+        border: solid 1px #E0E0E0;
+        border-radius: 30px;
+        background: #fff;
+        &.active {
+            background: #fff;
+            border: solid 1px @redbutton;
+            color: @redbutton;
+        }
+        &:hover {
+            background: @redbutton;
+            color: #fff;
+        }
+    }
 }
