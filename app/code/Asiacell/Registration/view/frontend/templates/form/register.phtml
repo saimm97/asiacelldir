@@ -77,6 +77,7 @@ if($logintypes=='email')
                     <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                 </div>
 
+
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
                     <input  type="text" id="name" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
@@ -91,9 +92,10 @@ if($logintypes=='email')
                     <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confirm Password" />
                 </div>
 
+
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
-                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="8" placeholder="Enter Phone Number" />
+                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="Enter Phone Number" />
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
 
@@ -107,6 +109,7 @@ if($logintypes=='email')
                         <p></p>
                         <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
                     </label>
+                    <p id='privacyError' style='color: red;'>You need to agree to the AsiaCell's Privacy Statements First</p>
                 </div>
             </div>
 
