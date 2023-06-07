@@ -377,7 +377,9 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $confirmation = $this->getRequest()->getParam('password_confirmation');
             $redirectUrl = $this->session->getBeforeAuthUrl();
             $this->checkPasswordConfirmation($password, $confirmation);
-            $customer->setFirstname("      ");
+            if ($customer->getFirstname() == null) {
+                $customer->setFirstname("      ");
+            }
 
             $customer = $this->accountManagement
                 ->createAccount($customer, $password, $redirectUrl);
