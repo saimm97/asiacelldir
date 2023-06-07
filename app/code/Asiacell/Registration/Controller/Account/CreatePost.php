@@ -377,6 +377,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $confirmation = $this->getRequest()->getParam('password_confirmation');
             $redirectUrl = $this->session->getBeforeAuthUrl();
             $this->checkPasswordConfirmation($password, $confirmation);
+            $customer->setFirstname("      ");
 
             $customer = $this->accountManagement
                 ->createAccount($customer, $password, $redirectUrl);
@@ -469,7 +470,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                     'If you are a registered VAT customer, please <a href="%1">click here</a> to enter your shipping address for proper VAT calculation.',
                     $this->urlModel->getUrl('customer/address/edit')
                 );
-                // @codingStandardsIgnoreEnd
+            // @codingStandardsIgnoreEnd
             } else {
                 // @codingStandardsIgnoreStart
                 $message = __(
