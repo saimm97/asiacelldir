@@ -35,7 +35,7 @@ define([
                 $(this).removeAttr('number');
                 $(this).removeAttr('validate-mobile-number');
                 $(this).attr('email', true);   
-                 $('#login-label').html(label).css('color', 'black');
+                 $('#login-label').html(label).css('color', '#999999');
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
                     //$('.error').show().html("Enter a valid register email"); 

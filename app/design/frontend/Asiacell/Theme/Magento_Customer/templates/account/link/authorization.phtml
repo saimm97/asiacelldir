@@ -1,0 +1,53 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * @var \Magento\Customer\Block\Account\AuthorizationLink $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$dataPostParam = '';
+if ($block->isLoggedIn()) {
+    $dataPostParam = sprintf(" data-post='%s'", $block->getPostParams());
+}
+?>
+<?php
+$om = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $om->get('Magento\Customer\Model\Session');
+if($customerSession->isLoggedIn()) {
+ $customerFirstName=$customerSession->getCustomer()->getFirstname(); ?>
+ <div class="login-customer">
+     
+     <ul class="navigation">
+     <li><a href="<?php echo $this->getUrl("customer/account/");?>"><span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
+     <span class="avatar"><i class="fa fa-user-circle-o" aria-hidden="true" style='font-size:36px'></i></span>▾</a>
+            <ul class="dropdown">
+                <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/logout");?>"><?php echo __('Signout'); ?></a></li>
+            </ul>
+    </li>
+    </ul>
+
+ </div>
+<?php }else{?>
+<li class="link authorization-link" data-label="<?= $escaper->escapeHtml(__('or')) ?>">
+    <a <?= /* @noEscape */ $block->getLinkAttributes() ?>
+        <?= /* @noEscape */ $dataPostParam ?>><?= $escaper->escapeHtml($block->getLabel()) ?></a>
+</li>
+<?php } ?>
+
+ <script>
+        require(['jquery'], function($) {
+            //$(document).ready(function(){
+                $(".navigation li").hover(function() {
+                  var isHovered = $(this).is(":hover");
+                  if (isHovered) {
+                    $(this).children("ul").stop().slideDown(300);
+                  } else {
+                    $(this).children("ul").stop().slideUp(300);
+                  }
+                });
+            //});
+        });
+    </script>
