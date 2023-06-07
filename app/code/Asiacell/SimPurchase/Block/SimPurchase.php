@@ -1,4 +1,10 @@
 <?php
+/**
+ * @category   Asiacell
+ * @package    Asiacell_SimPurchase
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
 namespace Asiacell\SimPurchase\Block;
 
 use Magento\Framework\View\Element\Template\Context;
@@ -8,18 +14,41 @@ use Magento\Catalog\Model\ProductRepository;
 use Magento\Catalog\Helper\Output as CatalogHelper;
 use Magento\Catalog\Model\CategoryFactory;
 
+/**
+ * Simpurchase class
+ */
 class SimPurchase extends \Magento\Framework\View\Element\Template
 {
     private $helperData;
     
+    /**
+     * @var CategoryRepository
+     */
     protected $categoryRepository;
     
+    /**
+     * @var ProductRepository
+     */
     protected $productRepository;
     
+    /**
+     * @var CatalogHelper
+     */
     protected $catalogHelper;
 
+    /**
+     * @var CategoryFactory
+     */
     protected $categoryFactory;
 
+    /**
+     * @param Context $context
+     * @param SimPurchaseData $helperData
+     * @param CategoryRepository $categoryRepository
+     * @param ProductRepository $productRepository
+     * @param CatalogHelper $catalogHelper
+     * @param CategoryFactory $categoryFactory
+     */
     public function __construct(
         Context $context,
         SimPurchaseData $helperData,
@@ -42,9 +71,28 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $this->helperData->getSPCatId();
     }
     
-    public function getCurrentCurrency()
+    /**
+     * Return currency code
+     */
+    public function getCurrencyCode()
     {
-        return $this->helperData->getCurrentCurrency();
+        return $this->helperData->getBaseCurrencyCode();
+    }
+
+    /**
+     * Return formated price
+     */
+    public function getFormatedPrice($value)
+    {
+        return $this->helperData->getFormatedPrice($value);
+    }
+
+    /**
+     * Return sim purchase reservation fee
+     */
+    public function getReservationFee()
+    {
+        return number_format($this->helperData->getSimPurchaseReservationFee());
     }
     
     public function getSPBanner()
