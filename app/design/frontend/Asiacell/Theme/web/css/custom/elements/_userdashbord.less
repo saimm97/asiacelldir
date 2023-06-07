@@ -1,0 +1,1063 @@
+.customer-welcome .customer-menu
+{
+    display:none;
+}
+.customer-welcome.active .customer-menu {
+    display: block;
+}
+
+body.account {
+    .column.main {
+        padding-left: 50px;
+    }
+    #maincontent {
+        margin-top: 30px;
+    }
+    .page-header {
+        box-shadow: 0px 2px 5px #eee;
+    }
+    .page-title-wrapper {
+        h1.page-title {
+            font-size: 2.8rem;
+            font-family: @font_family_IRANYekanRd_Bold;
+            font-weight: 600;
+        }
+    }
+    .sidebar {
+        &.sidebar-main {
+            background: #FFE0E0;
+            box-shadow: 0px 1px 2px #eee;
+            border-radius: 4px;
+            margin-bottom: 104px;
+            .nav.items {
+                li {
+                    float: none;
+                    width: 100%;
+                    margin-bottom: 20px;
+                    &:nth-child(3), &:nth-child(5) {
+                        display: none;
+                    }
+                    &.current {
+                        strong {
+                            font-size: 1.8rem;
+                            color: @textredcolor;
+                        }
+                    }
+                    a {
+                        font-size: 1.8rem;
+                        font-family: @font_family_IRANYekanRd_Regular;
+                        color: #221E20;
+                        &:hover {
+                            background: none;
+                            color: @textredcolor;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .address-form-container {
+        background: #fff;
+        box-shadow: 0px 1px 3px #f1f1f1;
+        border-radius: 3px;
+        padding: 30px;
+        margin-top: 25px;
+        .form-address-edit {
+            margin-top: 50px;
+            legend {
+                &.legend {
+                    display: none;
+                }
+            }
+            .fieldset {
+                .field {
+                    position: relative;
+                    label {
+                        display: block;
+                        text-align: left;
+                        width: auto;
+                        font-weight: normal;
+                        color: #717171;
+                        font-size: 1.5rem;
+                        background: #fff;
+                        position: absolute;
+                        left: 15px;
+                        padding: 0 10px;
+                        line-height: normal;
+                        top: -10px;
+                    }
+                }
+                .control {
+                    .field {
+                        label {
+                            display: block;
+                            text-align: left;
+                            height: auto;
+                            clip: auto;
+                            width: auto;
+                            display: none;
+                        }
+                    }
+                }
+                input, select {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    border: 1px solid #CFCFCF;
+                    border-radius: 4px;
+                    height: 60px;
+                }
+            }
+            .field.choice.set.shipping {
+                &::before {
+                    display: none;
+                }
+                label.label {
+                    position: relative;
+                    left: auto;
+                    top: auto;
+                    height: auto;
+                    float: left;
+                    width: 100%;
+                    background: none;
+                    span {
+                        font-size: 1.5rem;
+                        font-family: @font_family_IRANYekanRd_Regular;
+                    }
+                }
+            }
+        }
+        .container-title-wrapper {
+            display: none;
+        }
+        .actions-toolbar {
+            margin: 0 190px 0 0 !important;
+            text-align: right;
+            .primary {
+                float: none;
+            }
+            button, a {
+                width: 140px;
+                height: 40px;
+                display: inline-block;
+                background: @redbutton;
+                color: #fff;
+                padding: 0 !important;
+                font-size: 1.5rem !important;
+                margin: 0 0 0 20px;
+                border-radius: 30px;
+                border: none;
+                line-height: 40px;
+                font-weight: normal;
+                transition: .5s all ease;
+                &:hover {
+                    background: #fff;
+                    color: @redbutton;
+                    border: solid 1px @redbutton;
+                }
+                span {
+                    font-size: 1.5rem;
+                }
+            }
+            a {
+                background: none;
+                border: solid 1px @redbutton;
+                color: @redbutton;
+                &:hover {
+                    background:@redbutton;
+                    border: solid 1px @redbutton;
+                    color: #fff;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+    .sidebar.sidebar-additional {
+        display: none;
+    }
+    .block-collapsible-nav .content {
+        background: none;
+    }
+    &.customer-address-form {
+        .page-title-wrapper {
+            display: none;
+        }
+    }
+    .block-title-container {
+        .block-title-main {
+            strong {
+                font-size: 2.8rem;
+                font-family: @font_family_IRANYekanRd_Bold;
+                font-weight: 600;
+            }
+        }
+        .block-title-sub {
+            color: #505050;
+            font-size: 1.3rem;
+            font-family: @font_family_IRANYekanRd_Regular;
+        }
+    }
+    .block.block-dashboard-info {
+        .block-title {
+            display: none;
+        }
+        .block-content, .box.box-information {
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+            box-shadow: 0px 1px 3px #eee;
+            padding: 30px;
+            padding-top: 15px;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 40px;
+            .box.box-information {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+                width: 100% !important;
+                .box-content {
+                    p {
+                        span {
+                            font-size: 1.8rem;
+                            font-family: @font_family_IRANYekanRd_Regular;
+                            display: inline-block;
+                            &:first-child {
+                                width: 130px;
+                            }
+                            &.emailtext {
+                                font-weight: 600;
+                                width: auto;
+                            }
+                        }
+                    }
+                    a {
+                        float: right;
+                        color: @red_color;
+                        border-bottom: solid 1px @red_color;                       
+                        font-family: @font_family_IRANYekanRd_Bold;
+                        line-height: normal;
+                        font-size: 1.4rem;
+                        &:hover {
+                            text-decoration: none;
+                        }
+                        span {
+                            font-size: 1.4rem !important;
+                            width: auto !important;
+                        }
+                    }
+                }
+            }
+            .box-content {
+                ul {
+                    list-style: none;
+                    padding: 0;
+                    li {
+                        font-family: @font_family_IRANYekanRd_Regular;
+                        font-weight: 600;
+                        span {
+                            display: inline-block;
+                            font-weight: normal;
+                            width: 160px;
+                        }
+                    }
+                }
+            }
+            .box-title {
+                position: relative;
+                border-bottom: solid 1px #eee;
+                padding-bottom: 10px;
+                width: 100%;
+                display: block;
+                margin-bottom: 40px;
+                span {
+                  font-size: 2.8rem;
+                  font-weight: 600;
+                  font-family: @font_family_IRANYekanRd_Bold; 
+                }
+                .action.edit {
+                    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' %3F%3E%3Csvg fill='none' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.0303 2.96997C22.4278 4.36743 22.4278 6.63317 21.0303 8.03063L9.06201 19.999C8.78513 20.2758 8.44079 20.4757 8.06303 20.5787L2.94734 21.9739C2.38747 22.1266 1.87374 21.6128 2.02643 21.053L3.42162 15.9373C3.52465 15.5595 3.72447 15.2152 4.00135 14.9383L15.9697 2.96997C17.3671 1.57251 19.6329 1.57251 21.0303 2.96997ZM15.0002 6.06088L5.06201 15.999C4.96972 16.0913 4.90311 16.206 4.86877 16.332L3.81892 20.1814L7.66836 19.1315C7.79428 19.0972 7.90906 19.0306 8.00135 18.9383L17.9392 8.99988L15.0002 6.06088ZM17.0303 4.03063L16.0602 4.99988L18.9992 7.93988L19.9697 6.96997C20.7813 6.1583 20.7813 4.84231 19.9697 4.03063C19.158 3.21896 17.842 3.21896 17.0303 4.03063Z' fill='%23212121'/%3E%3C/svg%3E");
+                    background-repeat: no-repeat;
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    display: block;
+                    width: 20px;
+                    height: 20px;
+                    background-size: 100%;
+                    span {
+                        font-size: 0px;
+                    }
+                }
+                .box.box-information {
+                    p {
+                        font-size: 1.8rem;
+                        font-family: @font_family_IRANYekanRd_Regular;
+                        a {
+                            color: #221E20;
+                        }
+                    }
+                }
+            }
+        }
+        .box-actions {
+            a {
+                color: @redbutton;
+                border-bottom: solid 1px @redbutton;
+                display: inline-block;
+                text-decoration: none;
+                font-size: 1.4rem;
+                font-family: @font_family_IRANYekanRd_Bold; 
+                font-weight: 500;
+                margin-right: 10px;
+                transition: .5s all ease;
+                &:hover {
+                    border-bottom: solid 1px #221E20;
+                    color: #221E20;
+                }
+            }
+        }
+    }
+    .form.form-change-password, .personalInformation {
+        background: #ffffff 0% 0% no-repeat padding-box;
+        box-shadow: 0px 1px 3px #eee;
+        padding: 30px;
+        padding-top: 35px;
+        border-radius: 4px;
+        width: 100%;
+        .fieldset.info {
+            display: none;
+        }
+        .fieldset {
+            .field  {
+                position: relative;
+                label {
+                    display: block;
+                    text-align: left;
+                    width: auto;
+                    font-weight: normal;
+                    color: #717171;
+                    font-size: 1.5rem;
+                    background: #fff;
+                    position: absolute;
+                    left: 15px;
+                    padding: 0 10px;
+                    line-height: normal;
+                    top: -10px;
+                    z-index: 9;
+                }
+                input {
+                    background: #ffffff 0% 0% no-repeat padding-box;
+                    border: 1px solid #CFCFCF;
+                    border-radius: 4px;
+                    height: 60px;
+                }
+            }
+        }
+        .fieldset.additional_info {
+            display: none;
+        }
+        .actions-toolbar {
+            margin: 0;
+            width: 572px;
+            text-align: right;
+            .primary {
+                float: right;
+            }
+            button, a {
+                width: 140px;
+                height: 40px;
+                display: inline-block;
+                background: @redbutton;
+                color: #fff;
+                padding: 0 !important;
+                font-size: 1.5rem !important;
+                margin: 0 0 0 20px;
+                border-radius: 30px;
+                border: none;
+                line-height: 40px;
+                font-weight: normal;
+                transition: .5s all ease;
+                &:hover {
+                    background: #fff;
+                    color: @redbutton;
+                    border: solid 1px @redbutton;
+                }
+                span {
+                    font-size: 1.5rem;
+                }
+            }
+            a {
+                background: none;
+                border: solid 1px @redbutton;
+                color: @redbutton;
+                &:hover {
+                    background:@redbutton;
+                    border: solid 1px @redbutton;
+                    color: #fff;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+    .personalInformation {
+        .fieldset.info {
+            display: block;
+            .form-floating.control {
+                width: 74%;
+            }
+            .labelcustom {
+                z-index: 99999;
+            }
+        }
+    }
+    #emailupdate {
+        background: #ffffff 0% 0% no-repeat padding-box;
+        box-shadow: 0px 1px 3px #eee;
+        padding: 30px;
+        padding-top: 35px;
+        border-radius: 4px;
+        width: 100%;
+        .data-field {
+            width: 400px;
+            position: relative;
+            label {
+                display: block;
+                text-align: left;
+                width: auto;
+                font-weight: normal;
+                color: #717171;
+                font-size: 1.5rem;
+                background: #fff;
+                position: absolute;
+                left: 15px;
+                padding: 0 10px;
+                line-height: normal;
+                top: -10px;
+            }
+            input {
+                background: #ffffff 0% 0% no-repeat padding-box;
+                border: 1px solid #CFCFCF;
+                border-radius: 4px;
+                height: 60px;
+            }
+        }
+        .actions-toolbar {
+            margin: 25px 0px 0 0 !important;
+            width: 400px;
+            text-align: right;
+            .primary {
+                float: right;
+            }
+            button, a {
+                width: 140px;
+                height: 40px;
+                display: inline-block;
+                background: @redbutton;
+                color: #fff;
+                padding: 0 !important;
+                font-size: 1.5rem !important;
+                margin: 0 0 0 20px;
+                border-radius: 30px;
+                border: none;
+                line-height: 40px;
+                font-weight: normal;
+                transition: .5s all ease;
+                &:hover {
+                    background: #fff;
+                    color: @redbutton;
+                    border: solid 1px @redbutton;
+                }
+                span {
+                    font-size: 1.5rem;
+                }
+            }
+            a {
+                background: none;
+                border: solid 1px @redbutton;
+                color: @redbutton;
+                &:hover {
+                    background:@redbutton;
+                    border: solid 1px @redbutton;
+                    color: #fff;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+}
+body.account.customer-account-index {
+    .block.block-dashboard-orders {
+        display: none;
+    }
+}
+body.account {
+    background: #F9F9F9;
+    &.customer-address-index {
+        .page-title {
+            display: none;
+        }
+        .block-addresses-default {
+            .block-title {
+                display: flex;
+                justify-content: space-between;
+                padding-bottom: 25px;
+                .actions-toolbar {
+                    button {
+                        background: #FFFFFF 0% 0% no-repeat padding-box;
+                        border: 1px solid @redbutton;
+                        border-radius: 25px;
+                        color: @redbutton;
+                        font-family: @font_family_IRANYekanRd_Bold;
+                        font-weight: 600;
+                        font-size: 1.4rem;
+                    }
+                }
+            }
+            .block-content {
+                display: flex;
+                flex-wrap: wrap;
+               
+                .box {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    box-shadow: 0px 1px 3px #eee;
+                    border-radius: 4px;
+                    padding: 25px;
+                    padding-bottom: 50px;
+                    position: relative;
+                    margin-right: 15px;
+                    width: 31% !important;
+                    &:last-child {
+                        margin-right: 0 !important;
+                    }
+                    &.box-shipping-address {
+                        .box-title {
+                            display: block;
+                            margin: 0;
+                            span {
+                                color: @redbutton;
+                                border-bottom: solid 1px #eee;
+                                width: 100%;
+                                padding-bottom: 10px;
+                                margin-bottom: 15px; 
+                                display: block;
+                                font-size: 1.8rem;
+                            }
+                        }
+                        .box-content {
+                            p {
+                                font-size: 1.8rem;
+                                color: #221E20;
+                                font-family: @font_family_IRANYekanRd_Bold;
+                                font-weight: 600; 
+                            }
+                        }
+                    }
+                    &.box-address-shipping {
+                        &.address-box {
+                            border: solid 1px #898989;
+                            .box-title {
+                                color: @redbutton;
+                                border-bottom: solid 1px #eee;
+                                width: 100%;
+                                padding-bottom: 10px;
+                                margin-bottom: 15px;
+                                position: relative;
+                                &::after {
+                                    content: '';
+                                    position: absolute;
+                                    right: 0;
+                                    top: 0;
+                                    width: 10px;
+                                    height: 15px;
+                                    display: inline-block;
+                                    transform: rotate(45deg);
+                                    border-bottom: solid 3px #41D600;
+                                    border-right: solid 3px #41D600;
+                                }
+                                span {
+                                    font-size: 1.8rem;
+                                    font-weight: 600;
+                                }
+                            }
+                        }
+                    }
+                    &.box-address-additional {
+                        .box-content {
+                            padding-top: 28px;
+                        }
+                    }
+                    .box-content {
+                        address {
+                            font-size: 1.8rem;
+                            color: #221E20;
+                            font-family: @font_family_IRANYekanRd_Bold;
+                            font-weight: 600;
+                            a {
+                                color: #221E20;
+                            }
+                        }
+                    }
+                    .box-actions {
+                        margin-top: 0px;
+                        position: absolute;
+                        bottom: 20px;
+                        .action.delete {
+                            padding-left: 25px;
+                            background-repeat: no-repeat;
+                            font-size: 1.4rem;
+                            color: #221E20;
+                            font-family: @font_family_IRANYekanRd_Regular;
+                            margin-right: 15px;
+                            background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' %3F%3E%3Csvg id='Icons' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cstyle%3E.cls-1%7Bfill:%23232323;%7D%3C/style%3E%3C/defs%3E%3Cpath class='cls-1' d='M13,0H11A3,3,0,0,0,8,3V4H2A1,1,0,0,0,2,6H3V20a4,4,0,0,0,4,4H17a4,4,0,0,0,4-4V6h1a1,1,0,0,0,0-2H16V3A3,3,0,0,0,13,0ZM10,3a1,1,0,0,1,1-1h2a1,1,0,0,1,1,1V4H10Zm9,17a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6H19Z'/%3E%3Cpath class='cls-1' d='M12,9a1,1,0,0,0-1,1v8a1,1,0,0,0,2,0V10A1,1,0,0,0,12,9Z'/%3E%3Cpath class='cls-1' d='M15,18a1,1,0,0,0,2,0V10a1,1,0,0,0-2,0Z'/%3E%3Cpath class='cls-1' d='M8,9a1,1,0,0,0-1,1v8a1,1,0,0,0,2,0V10A1,1,0,0,0,8,9Z'/%3E%3C/svg%3E");
+                            &:hover {
+                                color: @textredcolor;
+                                text-decoration: none;
+                            }
+                        }
+                        .action.edit {
+                            padding-left: 25px;
+                            background-repeat: no-repeat;
+                            font-size: 1.4rem;
+                            color: #221E20;
+                            font-family: @font_family_IRANYekanRd_Regular;
+                            background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' %3F%3E%3Csvg fill='none' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.0303 2.96997C22.4278 4.36743 22.4278 6.63317 21.0303 8.03063L9.06201 19.999C8.78513 20.2758 8.44079 20.4757 8.06303 20.5787L2.94734 21.9739C2.38747 22.1266 1.87374 21.6128 2.02643 21.053L3.42162 15.9373C3.52465 15.5595 3.72447 15.2152 4.00135 14.9383L15.9697 2.96997C17.3671 1.57251 19.6329 1.57251 21.0303 2.96997ZM15.0002 6.06088L5.06201 15.999C4.96972 16.0913 4.90311 16.206 4.86877 16.332L3.81892 20.1814L7.66836 19.1315C7.79428 19.0972 7.90906 19.0306 8.00135 18.9383L17.9392 8.99988L15.0002 6.06088ZM17.0303 4.03063L16.0602 4.99988L18.9992 7.93988L19.9697 6.96997C20.7813 6.1583 20.7813 4.84231 19.9697 4.03063C19.158 3.21896 17.842 3.21896 17.0303 4.03063Z' fill='%23212121'/%3E%3C/svg%3E");
+                            padding-bottom: 5px;
+                            &:hover {
+                                color: @textredcolor;
+                                text-decoration: none;
+                            }
+                        }
+                    }
+                }
+            }
+         .box-actions.address_action {
+                a {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    border: 1px solid @redbutton;
+                    border-radius: 25px;
+                    color: @redbutton;
+                    font-family: @font_family_IRANYekanRd_Bold;
+                    font-weight: 600;
+                    font-size: 1.4rem;
+                    padding: 10px 20px;
+                    &:hover {
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
+.block-collapsible-nav .item .delimiter {
+    display: none;
+}
+.field.choice.set.shipping {
+  position: relative;
+  display: inline-block;
+  width: 190px;
+  input {
+      opacity: 0;
+      width: 0;
+      height: auto !important;
+      position: absolute;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      -webkit-transition: .4s;
+      transition: .4s;
+        &::before {
+              position: absolute;
+              content: "";
+              height: 16px;
+              width: 16px;
+              left: 0px;
+              bottom: 5px;
+              background-color: white;
+              -webkit-transition: .4s;
+              transition: .4s;
+        }
+    }
+    input:checked + .slider {
+      background-color: #309F00;
+    }
+
+    input:focus + .slider {
+      box-shadow: 0 0 1px #309F00;
+    }
+    input:checked + .slider:before {
+      -webkit-transform: translateX(26px);
+      -ms-transform: translateX(26px);
+      transform: translateX(26px);
+    }
+    .slider.round {
+        border-radius: 34px;
+        width: 44px;
+        height: 24px;
+        left: auto;
+    }
+    .slider.round:before {
+      border-radius: 50%;
+    }
+}
+body.sales-order-history {
+    .page-title-wrapper {
+        .page-title {
+            margin-bottom: 0;
+        }
+    }
+    .page-description-order {
+        margin-bottom: 28px;
+    }
+    .allorderhead {
+        display: flex;
+    }
+    .headingsection {
+        h3 {
+            font-size: 1.8rem;
+            font-family: @font_family_IRANYekanRd_Bold;
+            padding-top: 4px;
+        }
+    }
+}
+.orderhistorymain {
+    box-shadow: 0px 1px 3px #fafafa;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    .allorderhead {
+        input {
+            height: 30px !important;
+            padding: 10px !important;
+            font-size: 1.2rem !important;
+        }
+        .tosection {
+            text-align: center;
+            font-family: @font_family_IRANYekanRd_Bold;
+            font-weight: 600;
+            font-size: 1.4rem;
+            text-align: center;
+            padding-top: 5px;
+            text-transform: capitalize;
+            width: 6%;
+        }
+        .statussection {
+            display: flex;
+            select {
+                height: 28px;
+                line-height: 27px;
+                padding: 0 10px;
+                border-radius: 4px;
+            }
+            span {
+                display: inline-block;
+                width: 50%;
+                text-align: right;
+                padding-right: 10px;
+                padding-top: 5px;
+                font-family: @font_family_IRANYekanRd_Bold;
+                font-weight: 600;
+                font-size: 1.4rem;
+            }
+        }
+    }
+    .table-data-items {
+        thead {
+           box-shadow: 0px 1px 3px #ddd; 
+        }
+        th, td {
+            padding: 10px;
+            font-size: 1.4rem;
+            font-family: @font_family_IRANYekanRd_Regular;
+            a {
+                color: #2D2F39;
+                border-bottom: solid 1px #2D2F39;
+                line-height: normal;
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+            &.order {
+                cursor: pointer;
+                .downarrow {
+                    transform: rotate(45deg);
+                    -webkit-transform: rotate(45deg);
+                    border: solid black;
+                    border-width: 0 3px 3px 0;
+                    padding: 3px;
+                    width: 8px;
+                    height: 8px;
+                    font-size: 0;
+                    line-height: normal;
+                    margin-left: 5px;
+                    display: inline-block;
+                    position: relative;
+                    top: -9px;
+                }
+                .uparrow {
+                    transform: rotate(-135deg);
+                    -webkit-transform: rotate(-135deg);
+                    border: solid black;
+                    border-width: 0 3px 3px 0;
+                    padding: 3px;
+                    width: 8px;
+                    height: 8px;
+                    font-size: 0;
+                    line-height: normal;
+                    margin-left: 5px;
+                    display: inline-block;
+                    position: relative;
+                    top: -5px;
+                }
+            }
+        }
+        td {
+            &.date {
+                span {
+                    border-bottom: solid 1px #2D2F39;
+                }
+            }
+        }
+        th {
+            font-weight: 600;
+        }
+        tbody {
+            tr:nth-child(even) {
+                background: #FAFAFA;
+            }
+        }
+    }
+}
+.modal-popup {
+    &.confirm {
+        .modal-inner-wrap {
+            background: #F7F7F8;
+            box-shadow: 0px 3px 6px #ddd;
+            border-radius: 10px;
+            .modal-header {
+                border: none;
+                padding-top: 0;
+                display: block !important;
+                position: absolute;
+                right: 0px;
+                z-index: 9;
+                top: 20px;
+                button {
+                    background: none;
+                    border: none;
+                    height: auto;
+                    line-height: normal;
+                    font-weight: normal;
+                    opacity: 1;
+                    padding: 0;
+                    &::before {
+                        font-size: 4rem;
+                        font-weight: bold;
+                        color: #000;
+                    }
+                }
+            }
+            .modal-content {
+                font-size: 2rem;
+                font-family: @font_family_IRANYekanRd_Bold;
+                text-align: center;
+                background: none;
+                margin-top: 70px;
+            }
+            .modal-footer {
+                border: none;
+                button {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    border: 1px solid @redbutton;
+                    border-radius: 25px;
+                    color: @redbutton;
+                    font-family: @font_family_IRANYekanRd_Bold;
+                    font-weight: 600;
+                    font-size: 1.4rem;
+                    padding: 8px 30px;
+                    transition: .5s all ease;
+                    &.action-dismiss {
+                        margin-right: 20px;
+                    }
+                    &:hover {
+                        background: @redbutton;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
+.settings-index-index {
+    .page-title-wrapper {
+        padding-bottom: 30px;
+        h1.page-title {
+            margin: 0;
+        }
+    }
+    .login-section {
+        border-radius: 8px;
+        margin-bottom: 100px;
+    }
+}
+body.settings-index-index {
+    #forgot-content {
+        hr {
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+        h2, h4 {
+            font-family: @font_family_IRANYekanRd_Regular;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .page-sub-title {
+            padding-bottom: 20px;
+            p {
+                font-size: 1.6rem;
+                color: #505050;
+            }
+        }
+        .push-notification {
+            p {
+                font-size: 1.4rem;
+                color: #505050;
+                max-width: 282px;
+            }
+        }
+    }
+}
+.order-products-toolbar {
+    margin-top: 30px;
+    .pages {
+        .item {
+            width: 30px;
+            height: 30px;
+            background: #F4F4F4;
+            border-radius: 30px;
+            position: relative;
+            margin-right: 12px;
+            &.pages-item-next, &.pages-item-previous {
+                .next, .previous {
+                    border: none;
+                    &::before {
+                        left: 5px;
+                        position: absolute;
+                        top: 0;
+                        font-size: 34px;
+                    }
+                }
+            }
+            &.current {
+                background: #ED1C24;
+                strong {
+                    color: #fff;
+                }
+            }
+            a {
+                color: #2D2F39;
+            }
+        }
+    }
+}
+//.text-color-pending {color: #FF9300;}
+.text-color-complete{color: #309F00;}
+.text-color-completed {color: #309F00;}
+.text-color-canceled {color: #ED1C24;}
+.wishlist-index-index .products-grid .product-item {background: #FFFFFF; border: 1px solid #E0E0E0; border-radius: 10px; padding: 15px !important;}
+.products-grid.wishlist .product-item-actions {display: flex; justify-content: space-between;}
+.products-grid.wishlist .product-item-actions .btn-remove.action.delete {font-size: 1.4rem; color: @textredcolor;  border-bottom: solid 1px @textredcolor; font-family: @font_family_IRANYekanRd_Bold; font-weight: 500;}
+.products-grid.wishlist .product-item-actions .action.edit {font-size: 1.4rem; color: #221e20;   font-family: @font_family_IRANYekanRd_Bold; font-weight: 500;}
+.products-grid.wishlist .product-item .box-tocart .actions-primary {width: 100%;}
+.products-grid.wishlist .product-item .box-tocart .actions-primary button {border: solid 1px @textredcolor;    color: @textredcolor; text-align: center; display: block; border-radius: 30px; padding: 10px 0; font-size: 1.4rem; font-family: @font_family_IRANYekanRd_Bold; background: #fff; width: 100%;}
+.form-wishlist-items .actions-toolbar button {
+    border: 1px solid #E0E0E0;
+    border-radius: 5px;
+    background: #fff;
+    font-size: 1.4rem;
+    padding: 12px 20px;
+    margin-right: 15px;
+    color: #221E20;
+    font-family: @font_family_IRANYekanRd_Bold;
+    display: inline-block;
+    transition: .5s all ease;
+    &:hover {
+        text-decoration: none;
+        background: @textredcolor;
+        border: solid 1px @textredcolor;
+        color: #fff;
+    }
+}
+.form-wishlist-items .actions-toolbar .secondary a {font-size: 1.4rem; color: @textredcolor;  border-bottom: solid 1px @textredcolor; font-family: @font_family_IRANYekanRd_Bold; font-weight: 500;}
+.toolbar.wishlist-toolbar {display: none;}
+ul.sortby_arrow {
+    float: right;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    margin-top: -20px;
+    margin-left: 60px;
+}
+
+@media (max-width: 767px) {
+    body.account .column.main {padding-left: 0;}
+    body.account .page-title-wrapper h1.page-title {font-size: 1.8rem; margin-bottom: 20px;}
+    body.account .block.block-dashboard-info .block-content .box-title span, body.account .block.block-dashboard-info .box.box-information .box-title span {font-size: 1.8rem;}
+    body.account .block.block-dashboard-info .block-content .box-content ul li, body.account .block.block-dashboard-info .box.box-information .box-content ul li {font-size: 1.4rem;}
+    body.account .block.block-dashboard-info .block-content .box.box-information .box-content p span, body.account .block.block-dashboard-info .box.box-information .box.box-information .box-content p span {font-size: 1.4rem; display: block;}
+    body.account .block.block-dashboard-info .block-content .box.box-information .box-content a, body.account .block.block-dashboard-info .box.box-information .box.box-information .box-content a {float: none;}
+    body.account .block.block-dashboard-info .block-content .box-title, body.account .block.block-dashboard-info .box.box-information .box-title {margin-bottom: 20px;}
+    body.account .block.block-dashboard-info .block-content, body.account .block.block-dashboard-info .box.box-information {padding: 20px;}
+    body.account .form.form-change-password .actions-toolbar button, body.account .personalInformation .actions-toolbar button, body.account .form.form-change-password .actions-toolbar a, body.account .personalInformation .actions-toolbar a {margin: 0;}
+    body.account .form.form-change-password .actions-toolbar, body.account .personalInformation .actions-toolbar {display: flex; justify-content: space-between;}
+    body.account .form.form-change-password .fieldset .field label, body.account .personalInformation .fieldset .field label {font-size: 1.2rem;}
+    body.account .form.form-change-password .fieldset .field input, body.account .personalInformation .fieldset .field input {font-size: 1.4rem; height: 50px; line-height: 50px;}
+    body.account .form.form-change-password, body.account .personalInformation {padding: 20px;}
+    body.account .personalInformation .fieldset.info .form-floating.control {width: 100%;}
+    div#civil-sec {display: block !important;}
+    .block-collapsible-nav {z-index: 99999;}
+    body.account .block-collapsible-nav .content {background: #fff;}
+    body.account .sidebar.sidebar-main .nav.items li a {font-size: 1.5rem;}
+    body.account.customer-address-index .block-addresses-default .block-title {flex-wrap: wrap;}
+    body.account .block-title-container .block-title-main strong {font-size: 1.8rem;}
+    body.account.customer-address-index .block-addresses-default .block-title .actions-toolbar button {margin-top: 15px;}
+//    .addressslidermob .owl-stage-outer {overflow: hidden;}
+    body.account.customer-address-index {padding-right: 0;}
+    .addressslidermob .owl-stage-outer .owl-item {float: left;}
+    body.account.customer-address-index .block-addresses-default .block-content .box {width: 100% !important; }
+    .addressslidermob .owl-dots {bottom: -28px; left: 0;}
+    .addressslidermob {position: relative;}
+    body.account.customer-address-index .block-addresses-default .box-actions.address_action a {float: right; background: none; border: none; padding: 0; border-bottom: solid 1px #ed1c24; border-radius: 0;}
+    body.account .address-form-container {padding: 15px;}
+    body.account .address-form-container .actions-toolbar {margin: 0 0px 0 0 !important; text-align: right;
+    justify-content: space-between; display: flex;}
+    body.account .address-form-container .form-address-edit .fieldset input, body.account .address-form-container .form-address-edit .fieldset select {height: 50px; font-size: 1.4rem;}
+    body.account .address-form-container .form-address-edit .fieldset .field label {font-size: 1.2rem;}
+    .account.customer-account-index .page-title-wrapper h1.page-title {margin-bottom: 20px;}
+    .account.settings-index-index .login-section .login-form-box, .account.settings-index-index .login-container .login-form-box {padding: 20px 25px;}
+    body.account .page-title-wrapper h1.page-title {margin-bottom: 0px;}
+    .orderhistorymain .table-wrapper.custom-data {box-shadow: 0px 1px 3px #fafafa; padding: 15px; background: #fff; margin-top: 15px; border-radius: 8px;}
+    .orderhistorymain {background: none; box-shadow: none; padding: 0; border-radius: 0;}
+    .orderhistorymain .custominputbox {width: 30%;}
+    .orderhistorymain .custominputbox input {width: 95%;}
+    body.sales-order-history .allorderhead {flex-wrap: wrap;}
+    .orderhistorymain .allorderhead .statussection {width: 28%;}
+    .orderhistorymain .allorderhead .statussection span {display: none;}
+    .orderhistorymain .allorderhead .tosection {width: 5%; padding-top: 8px; font-size: 1.1rem; text-align: left;}
+    .orderhistorymain .table-data-items th, .orderhistorymain .table-data-items td span {display: block;}
+    .orderhistorymain .table-data-items thead {display: block; box-shadow: none;}
+    .orderhistorymain .table-wrapper .table:not(.cart):not(.totals):not(.table-comparison) > thead > tr > th {display: block;}
+    .orderhistorymain .table-data-items td::before {display: none !important;}
+    .orderhistorymain .table-wrapper .table:not(.cart):not(.totals):not(.table-comparison) tbody > tr > td:first-child {padding-top: 5px;}
+    .orderhistorymain .table-wrapper .table:not(.cart):not(.totals):not(.table-comparison) tbody > tr > td:last-child {padding-bottom: 5px;}
+    .orderhistorymain .table-data-items th, .orderhistorymain .table-data-items td {font-size: 1.2rem;}
+    .orderhistorymain .table-data-items td.date span {display: inline-block;}
+    .orderhistorymain .table-data-items th {padding-left: 0; padding-right: 0;}
+    .orderhistorymain .table-data-items th.order .uparrow, .orderhistorymain .table-data-items td.order .uparrow {border-width: 0 2px 2px 0; top: -2px;}
+    body.account .form.form-change-password .fieldset .field input, body.account .personalInformation .fieldset .field input {z-index: 1;}
+    body.account .form.form-change-password .fieldset .field label, body.account .personalInformation .fieldset .field label {z-index: 2;}
+}
