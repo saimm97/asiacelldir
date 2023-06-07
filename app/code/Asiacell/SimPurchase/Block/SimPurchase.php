@@ -92,7 +92,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
      */
     public function getReservationFee()
     {
-        return number_format($this->helperData->getSimPurchaseReservationFee());
+        return $this->helperData->getSimPurchaseReservationFee();
     }
     
     public function getSPBanner()
@@ -145,6 +145,9 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $subcats;
     }
 
+    /**
+     * Get details of sim
+     */
     public function getSimPurchaseProductdetails($pid)
     {
         $productData = [];
@@ -153,6 +156,10 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $productData["id"] = $product->getId();
         $productData["name"] = $product->getName();
         $productData["price"] = $product->getFinalPrice();
+        $productData["offer"] = 50;
+        $productData["discount"] = 15;
+        $productData["discount_percentage"] = 5;
+        $productData["vat"] = 12;
         $productData["shortdescription"] = $product->getShortDescription();
         $productData["description"] = $pDescription;
         return $productData;

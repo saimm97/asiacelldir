@@ -19,9 +19,11 @@
                 <label>General Configuration</label>
                 <field id="sim_category_id" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Sim Purchase Category Id</label>
+                    <validate>validate-number</validate>
                 </field>
                 <field id="sim_reservation_fee" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Sim Reservation Fee</label>
+                    <validate>validate-number</validate>
                 </field>
             </group>
         </section>

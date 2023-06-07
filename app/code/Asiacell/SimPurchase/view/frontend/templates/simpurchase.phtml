@@ -1,7 +1,12 @@
 <?php
     $subcats = $block->getSimPurchaseSubCats();
     $currencyCode = $block->getCurrencyCode();
-    $reservationFee = $block->getReservationFee();
+    if ($block->getReservationFee()) {
+        $reservationFee = number_format($block->getReservationFee());
+    } else {
+        $reservationFee = 0;
+    }
+    
 ?>
 <div class="tab-container asiamalltabing tab-active" id="buysim">
     <input type="hidden" value="<?= $currencyCode; ?>" name="currency_code" class="currency_code" />
@@ -24,8 +29,9 @@
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                    $totalAmount += ($sCategory['productData']['price'] + $reservationFee);
-                    $totalAmountFormated = number_format($totalAmount)." ".$currencyCode;
+                    $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
+                    $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
+                    $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false;
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -45,7 +51,7 @@
                                                 <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                     <span class="price-container price-final_price tax weee">
                                                         <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <span class="price"><?= number_format($sCategory['productData']['price']). " ".$currencyCode; ?></span>
+                                                            <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
                                                             <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
                                                         </span>
                                                     </span>
@@ -84,7 +90,7 @@
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
                                             <div class="">
-                                                <input id="number-search" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                <input id="number-search" type="number" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
                                                 <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 11 numbers of your choice')); ?></label>
                                             </div>
@@ -155,34 +161,46 @@
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Price')) ?></div>
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right product-main-price">
-                                                        <span class="order-info-data"><?= number_format($sCategory['productData']['price'])." ".$currencyCode; ?></span>
+                                                        <span class="order-info-data"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price'])." ".$currencyCode; ?></span>
                                                         <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
                                                     </div>
                                                     <div class="col col-5 row-title product-reservation-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right product-reservation-price">
-                                                        <span class="order-info-data"><?= number_format($reservationFee)." ".$currencyCode; ?></span>
+                                                        <span class="order-info-data"><?= $reservationFee." ".$currencyCode; ?></span>
                                                         <input type="hidden" value="<?= $reservationFee ?>" class="order-number-reservation" />
                                                     </div>
-                                                    <?php /* <div class="col col-5 row-title">
-                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Offer')) ?></div>
-                                                    </div>
-                                                    <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">50</span>
-                                                    </div>
-                                                    <div class="col col-5 row-title">
-                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Discount in pecentage (5%)')) ?></div>
-                                                    </div>
-                                                    <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">15</span>
-                                                    </div>
-                                                    <div class="col col-5 row-title">
-                                                        <div class="order-info-title"><?= $block->escapeHtml(__('Vat')) ?></div>
-                                                    </div>
-                                                    <div class="col col-7 row-values text-align-right">
-                                                        <span class="order-info-data">12</span>
-                                                    </div> */ ?>
+                                                    <?php if ($isOffer): ?>
+                                                        <div class="col col-5 row-title">
+                                                            <div class="order-info-title"><?= $block->escapeHtml(__('Offer')) ?></div>
+                                                        </div>
+                                                        <div class="col col-7 row-values text-align-right">
+                                                            <span class="order-info-data"><?= number_format($sCategory['productData']['offer'])." ".$currencyCode; ?></span>
+                                                            <input type="hidden" value="<?= $sCategory['productData']['offer']; ?>" class="order-number-offer" />
+                                                        </div>
+                                                        <?php $totalAmount += $sCategory['productData']['offer']; ?>
+                                                    <?php endif; ?>
+                                                    <?php if ($isDiscount): ?>
+                                                        <div class="col col-5 row-title">
+                                                            <div class="order-info-title"><?= $block->escapeHtml(__('Discount In Pecentage ('.$sCategory['productData']['discount_percentage'].'%)')) ?></div>
+                                                        </div>
+                                                        <div class="col col-7 row-values text-align-right">
+                                                            <span class="order-info-data"><?= number_format($sCategory['productData']['discount'])." ".$currencyCode; ?></span>
+                                                            <input type="hidden" value="<?= $sCategory['productData']['discount']; ?>" class="order-number-discount" />
+                                                        </div>
+                                                        <?php $totalAmount += $sCategory['productData']['discount']; ?>
+                                                    <?php endif; ?>
+                                                    <?php if ($isVat): ?>
+                                                        <div class="col col-5 row-title">
+                                                            <div class="order-info-title"><?= $block->escapeHtml(__('Vat')) ?></div>
+                                                        </div>
+                                                        <div class="col col-7 row-values text-align-right">
+                                                            <span class="order-info-data"><?= number_format($sCategory['productData']['vat'])." ".$currencyCode; ?></span>
+                                                            <input type="hidden" value="<?= $sCategory['productData']['vat']; ?>" class="order-number-vat" />
+                                                        </div>
+                                                        <?php $totalAmount += $sCategory['productData']['vat']; ?>
+                                                    <?php endif; ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -196,6 +214,15 @@
                                                     <div class="order-info-title pit-total"><?= __('Total') ?></div>
                                                 </div>
                                                 <div class="col col-5 text-align-right">
+                                                    <?php
+                                                        $totalAmount += ($sCategory['productData']['price'] + $reservationFee);
+                                                        if ($totalAmount > 0) {
+                                                            $totalAmountFormated = number_format($totalAmount)." ".$currencyCode;
+                                                        } else {
+                                                            $totalAmountFormated = $totalAmount." ".$currencyCode;
+                                                        }
+                                                        
+                                                    ?>
                                                     <span class="order-info-data final-price"><?= $totalAmountFormated ?></span>
                                                 </div>
                                             </div>
@@ -230,9 +257,12 @@
         'owl-carousel'
     ], function($,urlBuilder) {
         'use strict';
+        var offerPrice = parseInt(0);
+        var discountPrice = parseInt(0);
+        var vatPrice = parseInt(0);
         $(document).ready(function() {
             var currencyCode = $("#buysim .currency_code").val();
-
+            
             $(document).on('click','.toptabcount.sim-device a',function(){
                 $('.toptabcount.sim-device a').removeClass('active-a');
                 $(this).addClass('active-a');
@@ -359,6 +389,7 @@
                 
                 if(selectedOpt){
                     var selectedprice = '';
+                    var finalCalculatedPrice = '';
                     if(selectedOpt.toLowerCase()=='buy'){
                         $('.spcat_content.tab-active .product-main-price').show();
                         $('.spcat_content.tab-active .product-reservation-price').hide();
@@ -371,8 +402,29 @@
                         $(this).closest('.spcat_content.tab-active').find('.contact_number_div').show();
                         
                     }
+
+                    finalCalculatedPrice = parseInt(selectedprice);
+
+                    var offerElement = $('.spcat_content.tab-active .order-number-offer');
+                    if ($(offerElement).length !== 0 && $(offerElement).val() !== null) {
+                        offerPrice = $(offerElement).val();
+                        finalCalculatedPrice += parseInt(offerPrice);
+                    }
+
+                    var discountElement = $('.spcat_content.tab-active .order-number-discount');
+                    if ($(discountElement).length !== 0 && $(discountElement).val() !== null) {
+                        discountPrice = $(discountElement).val();
+                        finalCalculatedPrice += parseInt(discountPrice);
+                    }
+
+                    var vatElement = $('.spcat_content.tab-active .order-number-vat');
+                    if ($(vatElement).length !== 0 && $(vatElement).val() !== null) {
+                        vatPrice = $(vatElement).val();
+                        finalCalculatedPrice += parseInt(vatPrice);
+                    }
+
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
-                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(selectedprice)+' '+currencyCode);
+                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
                 }
             });
         });
@@ -395,22 +447,14 @@
         
         function getNumbers(ele, number_type = 'free', productId, number_search = '') {
             var numberCarousel = ele.closest('.create_own_number_container').find('.numbers-list-container');
-            //console.log('getnumbers: ',ele.attr('class'));
             ele.closest('.create_own_number_container').find('.number-selected').val(0);
             ele.closest('.create_own_number_container').find('.numbers-list-container').html('');
             var postData = [];
-            postData.push({
-                name: 'number_type',
-                value: number_type
-            });
-            postData.push({
-                name: 'number_search',
-                value: number_search
-            });
-            postData.push({
-                name: 'product_id',
-                value: productId
-            });
+            postData.push(
+                { name: 'number_type', value: number_type },
+                { name: 'number_search', value: number_search },
+                { name: 'product_id', value: productId }
+            );
             $.ajax({
                 url: urlBuilder.build('simpurchase/index/getnumbers'),
                 type: 'POST',
@@ -512,38 +556,19 @@
             $('.number-selection-confirm').attr('disabled', true);
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
-            postData.push({
-                name: 'form_key',
-                value: formKey
-            });
-            postData.push({
-                name: 'product_id',
-                value: pid
-            });
-            postData.push({
-                name: 'config_product_id',
-                value: pid
-            });
-            postData.push({
-                name: 'number',
-                value: selNumber
-            });
-            postData.push({
-                name: 'number_type',
-                value: 'free'
-            });
-            postData.push({
-                name: (simPurchaseOpt=='buy' ? 'number_price': 'reservation_price'),
-                value: selNumberPrice
-            });
-            postData.push({
-                name: 'upfront_price',
-                value: selNumberPrice
-            });
-            postData.push({
-                name: 'sim_type',
-                value: simtype
-            });
+            postData.push(
+                { name: 'form_key', value: formKey },
+                { name: 'product_id', value: pid },
+                { name: 'config_product_id', value: pid },
+                { name: 'number', value: selNumber },
+                { name: 'number_type', value: 'free' },
+                { name: (simPurchaseOpt=='buy' ? 'number_price': 'reservation_price'), value: selNumberPrice },
+                { name: 'upfront_price', value: selNumberPrice },
+                { name: 'sim_type', value: simtype },
+                { name: 'offer_price', value: offerPrice },
+                { name: 'discount_price', value: discountPrice },
+                { name: 'vat_price', value: vatPrice }
+            );
             if ($('.is-postpaid-user').val() == 1) {
                 postData.push({
                     name: 'outstanding_bill_amount',
@@ -587,6 +612,7 @@
                         }
                     }
                     $('.number-selection-confirm').removeAttr('disabled');
+                    
                     /********GTM script***********/
                     if (typeof dataLayer !== 'undefined') {
                         var productSku = $('.selected-child-product-sku').val(),
@@ -601,13 +627,13 @@
                         dataLayer.push({
                           event: "view_item",
                           ecommerce: {
-                              currency: "KWD",
+                              currency: "IQD",
                               value: productPrice,
                             items: [
                             {
                               item_id: productSku,
                               item_name: productName,
-                              currency: "KWD",
+                              currency: "IQD",
                               discount: 0,
                               index: 0,
                               item_brand: productBrand,
@@ -648,6 +674,5 @@
                 }
             });
         }
-
     });
 </script>
