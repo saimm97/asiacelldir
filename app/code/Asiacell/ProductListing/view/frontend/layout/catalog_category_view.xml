@@ -27,8 +27,8 @@
                        template="Magento_Catalog::category/description.phtml"/>
                 <block class="Magento\Catalog\Block\Category\View" name="category.cms"
                        template="Magento_Catalog::category/cms.phtml"/>
-                <block class="Asiacell\ProductListing\Block\Category\View" name="category.one"
-                       template="Asiacell_ProductListing::category/category_list_view.phtml"/>
+<!--                <block class="Asiacell\ProductListing\Block\Category\View" name="category.one"-->
+<!--                       template="Asiacell_ProductListing::category/category_list_view.phtml"/>-->
             </container>
         </referenceContainer>
         <referenceContainer name="content">
