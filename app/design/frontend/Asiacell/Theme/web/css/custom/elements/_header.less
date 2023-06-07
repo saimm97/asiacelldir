@@ -365,6 +365,39 @@ div#switcher-language ul li a {
     border-bottom: none !important;
     font-family: @font_family_IRANYekanRd_Bold;
 }
+.header.content {
+    .login-customer {
+        float: right;
+        .navigation {
+            padding: 0;
+            margin-top: 8px;
+            border-radius: 50%;
+            list-style: none;
+            .customer-show {
+                display: none;
+            }
+            .dropdown {
+                position: absolute;
+                li {
+                    &::marker {
+                        display: none;
+                    }
+                    a {
+                        color: #221E20;
+                        font-family: @font_family_IRANYekanRd_Regular;
+                    }
+                }
+            }
+            .fa-user-circle-o:before {
+                font-size: 24px;
+                background: #ddd;
+                position: relative;
+                left: 8px;
+                top: -4px;
+            }
+        }
+    }
+}
 
 @media (min-width: 1024px) {
     li.level0.category-item.level-top.ext.first.dropdown.my-account-link {display: none;}
