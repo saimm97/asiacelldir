@@ -11,18 +11,36 @@
  * @var $block \Magento\Catalog\Block\Product\ProductList\Toolbar
  */
 ?>
+
+<?php
+$selectedFilter = $block->getRequest()->getParam('product_list_dir');
+?>
+
 <div class="toolbar-sorter sorter">
     <label class="sorter-label" for="sorter"><?= $block->escapeHtml(__('Price Filter')) ?></label>
     <button title="<?= $block->escapeHtmlAttr(__('Low to High')) ?>"
             href="#"
             data-role="direction-switcher"
-            data-value="asc">
-        <span><?= $block->escapeHtml(__('Low to High')) ?></span>
+            data-value="asc"
+            class="sorter-button<?php echo $selectedFilter === 'asc' ? ' active' : '' ?>">
+    <span><?= $block->escapeHtml(__('Low to High')) ?></span>
     </button>
     <button title="<?= $block->escapeHtmlAttr(__('High to Low')) ?>"
             href="#"
             data-role="direction-switcher"
-            data-value="desc">
-        <span><?= $block->escapeHtml(__('High to Low')) ?></span>
+            data-value="desc"
+            class="sorter-button<?php echo $selectedFilter === 'desc' ? ' active' : '' ?>">
+    <span><?= $block->escapeHtml(__('High to Low')) ?></span>
     </button>
 </div>
+
+<script>
+    require(['jquery'], function($) {
+        $(document).ready(function() {
+            $('.toolbar-sorter button').click(function() {
+                $('.toolbar-sorter button').removeClass('active');
+                $(this).addClass('active');
+            });
+        });
+    });
+</script>
