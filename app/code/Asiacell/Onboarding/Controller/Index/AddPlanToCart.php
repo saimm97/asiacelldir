@@ -210,7 +210,7 @@ class AddPlanToCart extends Action
     protected function _validatePostData($data)
     {
         $validate = true;
-        if (trim($data['product_id']) === '') {
+        if (isset($data['product_id']) && trim($data['product_id']) === '') {
             $validate = false;
         }
         return $validate;
