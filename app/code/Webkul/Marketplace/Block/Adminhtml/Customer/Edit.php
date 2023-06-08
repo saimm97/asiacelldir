@@ -123,6 +123,9 @@ class Edit extends \Magento\Backend\Block\Widget
         $requestParams = $this->getRequest()->getParams();
         $storeId = (int)$this->getRequest()->getParam('store', 0);
         $data = [];
+        $bannerpic = '';
+        $logopic = '';
+        $countrylogopic = '';
         if ($customerId != '') {
             $user = $this->customerModel->create()->load($customerId);
             if (!isset($requestParams['store'])) {
