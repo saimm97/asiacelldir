@@ -124,7 +124,7 @@
                                         </div>
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
-                                            <input id="contact_num" type="text" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <input id="contact_num" type="number" maxlength="10" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                             <div class="error field-error contact-number-error d-none"><?= $block->escapeHtmlAttr(__('Enter Asiacell Number')); ?></div>
                                         </div>
                                         <div class="back_proceed_buttons">
