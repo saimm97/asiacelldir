@@ -11,23 +11,25 @@
 ?>
 <?php
 $sellerData = $block->getSellerInfoCollection();
-$attachments = explode(',',$sellerData['attachment']);
-if(is_array($attachments) && count($attachments)>0){
-?>
-    <div class="admin__fieldset">
-        <div class="admin__field ">
-            <label class="admin__field-label"><span><?= $block->escapeHtml(__("Documents")); ?></span></label>
-            <div class="admin__field-control control">
-            <?php foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
-                <a href="<?= $block->getMediaUrl()."documents/".$attachment ?>" target="_blank">
-                    <img src="<?= $block->getMediaUrl()."documents/icons/".strtolower($ftype).'.png' ?>" width="30px" height="30px" />
-                    <?= $attachment ?>
-                </a><br />
-            <?php } ?>    
+if(array_key_exists('attachment',$sellerData)){
+    $attachments = explode(',',$sellerData['attachment']);
+    if(is_array($attachments) && count($attachments)>0){
+    ?>
+        <div class="admin__fieldset">
+            <div class="admin__field ">
+                <label class="admin__field-label"><span><?= $block->escapeHtml(__("Documents")); ?></span></label>
+                <div class="admin__field-control control">
+                <?php foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
+                    <a href="<?= $block->getMediaUrl()."documents/".$attachment ?>" target="_blank">
+                        <img src="<?= $block->getMediaUrl()."documents/icons/".strtolower($ftype).'.png' ?>" width="30px" height="30px" />
+                        <?= $attachment ?>
+                    </a><br />
+                <?php } ?>    
+                </div>
             </div>
-        </div>
-    </div>  
-<?php } ?>      
+        </div>  
+<?php } 
+} ?>      
 <div id="messages" class="success_profile_msg123" style="display:none;margin-bottom:0px;margin-top:2px;">
     <div class="messages">
         <div class="message message-success success">

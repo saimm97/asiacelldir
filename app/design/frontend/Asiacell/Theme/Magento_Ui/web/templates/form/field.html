@@ -6,7 +6,7 @@
 -->
 <div class="field" data-bind="visible: visible, attr: {'name': element.dataScope}, css: additionalClasses">
 
-    <div class="control" data-bind="css: {'_with-tooltip': element.tooltip}">
+    <div class="control form-floating field field-set" data-bind="css: {'_with-tooltip': element.tooltip}">
         <!-- ko ifnot: element.hasAddons() -->
             <!-- ko template: element.elementTmpl --><!-- /ko -->
         <!-- /ko -->

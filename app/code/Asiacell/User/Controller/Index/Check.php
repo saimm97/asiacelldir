@@ -94,7 +94,7 @@ class Check extends Action
                      $message= "";
                 }else{
                     $result=false;
-                    $message= "";
+                    $message= "Enter a valid register Email";
                 }
         
         }

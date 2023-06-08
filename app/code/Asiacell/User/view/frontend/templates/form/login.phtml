@@ -9,6 +9,8 @@
 /** @var \Magento\Customer\Block\Form\Login $block */
 /** @var \Magento\Customer\ViewModel\LoginButton $loginButtonViewModel */
 $loginButtonViewModel = $block->getData('login_button_view_model');
+$blockinfo= $block->getLayout()->createBlock('\Magento\Customer\Block\Form\Login\Info');
+$registerUrl=$blockinfo->getCreateAccountUrl();
 ?>
 <?php $label='Mobile Number or Email';?>
 <!-- OTP form starts -->
@@ -65,7 +67,10 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
                 <span class="error" style="color: red;"></span>
                 <div class="actions-toolbar otp-send" style="display:none;">
                     <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
-                </div>    
+                </div>  
+                <div class="primary actions-toolbar register" style="display:none;">
+                   <a class="reg-link" href="<?php echo $registerUrl; ?>" target="_blank"><?php echo __("Register Here"); ?></a>
+                </div>   
                 <div class="field password required display" style="display:none;">
                     <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="controls d-block">
