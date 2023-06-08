@@ -36,15 +36,15 @@
         <?php $_dob = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Dob::class)?>
         <?php $_taxvat = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Taxvat::class)?>
         <?php $_gender = $block->getLayout()->createBlock(\Magento\Customer\Block\Widget\Gender::class)?>
-        <?php //if ($_dob->isEnabled()) : ?>
+        <?php if ($_dob->isEnabled()) : ?>
             <?php echo $_dob->setDate($block->getCustomer()->getDob())->toHtml() ?>
-        <?php //endif ?>
+        <?php endif ?>
         <?php if ($_taxvat->isEnabled()): ?>
             <?php echo $_taxvat->setTaxvat($block->getCustomer()->getTaxvat())->toHtml() ?>
         <?php endif?>
-        <?php //if ($_gender->isEnabled()) : ?>
+        <?php if ($_gender->isEnabled()) : ?>
             <?php echo $_gender->setGender($block->getCustomer()->getGender())->toHtml() ?>
-        <?php //endif ?>
+        <?php endif ?>
     <!-- country -->
 
 
