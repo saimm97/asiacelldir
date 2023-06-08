@@ -25,7 +25,8 @@
                         <div id="nameresponce5"></div>
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
                         <div class="control countryflage">
-                            <input type="text" name="mobile_number" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="hidden" id="country_code" name="country_code" value="98">
+                            <input type="text" name="mobile_number" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="8" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
                         </div>
 
                         <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>">
@@ -164,6 +165,13 @@
 </div>
 </div>
 <!-- close html -->
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Sparsh_MobileNumberLogin/js/mobile-number": {}
+    }
+}
+</script>
 <script type="text/javascript">
   require(['jquery','Magento_Ui/js/modal/modal','mage/url'], function($,modal,url){
       url.setBaseUrl(BASE_URL);

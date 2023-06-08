@@ -24,7 +24,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            
+            if ( inputValue.length == 0){ $(".register").hide(); }
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -38,7 +38,7 @@ define([
                  $('#login-label').html(label).css('color', '#999999');
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
                 if(!re) {
-                    //$('.error').show().html("Enter a valid register email"); 
+                    //$('.error').show().html("Enter a valid register email");  
                 } else {
                     checkCustomer(inputValue);
                     $("#login-form").keydown(function (event) { 
@@ -71,7 +71,7 @@ define([
                 if(!mob) {
                             $(".otp-send").hide(); 
                             $('#login-label').html('MOBILE NUMBER');
-                            $('#email').css('border', '1px solid red');
+                            $('#email').css('border', '1px solid red'); 
                             //$('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
                 } else { 
                     $("#mobile-main").css("display", "none");
@@ -97,7 +97,7 @@ define([
                           },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
-                    $(".error").html(""); 
+                    $(".error").html(""); $(".register").hide();
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
                 }
@@ -134,14 +134,14 @@ define([
                             $('#login-label').html('MOBILE NUMBER').css('color', 'red');
                             $('#email').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
-                            
+                            $(".register").show();
                         }else{  
                            console.log(" mobile exist");
                             $('.error').html(''); 
                             $('.user_number').text(cmobile);
                             //$myModal.modal('openModal');
                             var otpapiresponce = otpapisend();
-                            
+                            $(".register").hide();
                             $("#user-login").css("display", "none");
                             $("#otp_wrap").css("display", "block");
                         }    
@@ -193,8 +193,10 @@ define([
                 //console.log(data);
                 if (data.customer== true) {
                     $(".display").show(); $(".error").html(""); 
+                    $(".register").hide();
                 }else{ 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
+                    $(".register").show();
                 } 
 
             }
