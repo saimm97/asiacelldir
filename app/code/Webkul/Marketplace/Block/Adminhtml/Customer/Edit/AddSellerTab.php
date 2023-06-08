@@ -264,19 +264,6 @@ class AddSellerTab extends Generic implements TabInterface
                 'value' => $profileurl,
             ]
         );
-        /* $fieldset->addField(
-            'is_seller_verify1',
-            'checkbox',
-            [
-                'name' => 'is_seller_verify1',
-                'data-form-part' => $this->getData('target_form'),
-                'label' => __('Verify Seller'),
-                'title' => __('Verify Seller'),
-                'onchange' => 'this.value = this.checked;',
-                'checked'=> (!$this->isApproveHidden() ? '':'checked'),
-                'disabled' => (!$this->isApproveHidden() ? '':'disabled')
-            ]
-        ); */
 
         $fieldset->addField(
             'is_seller_verify',
@@ -287,7 +274,7 @@ class AddSellerTab extends Generic implements TabInterface
                 'label' => __('Verify Seller'),
                 'title' => __('Verify Seller'),
                 'values' => [0 => __('Select'), 1 => __('Verify'), 2 => __('Reject')],
-                'value' => $partner['is_verify'],
+                'value' => (array_key_exists('is_verify',$partner) ? $partner['is_verify'] : '')
             ]
         );
         $fieldset->addField(
@@ -298,7 +285,7 @@ class AddSellerTab extends Generic implements TabInterface
                 'data-form-part' => $this->getData('target_form'),
                 'label' => __('Reject Comments'),
                 'title' => __('Reject Comments'),
-                'value' => $partner['reject_comment'],
+                'value' => (array_key_exists('reject_comment',$partner) ? $partner['reject_comment'] : '')
             ]
         );
         $adminUsers=['admin'];
