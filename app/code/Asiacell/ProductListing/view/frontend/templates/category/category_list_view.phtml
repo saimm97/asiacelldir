@@ -41,13 +41,14 @@ $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
     }
 </style>
 
-<div>
+<div class="categorycustombox">
 
     <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
-        <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId() ?>
-        <div class="div1">
+        <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
+        $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
+
+        <div class="div1 <?php echo $activeCategory  ?>">
             <a href="<?php echo $categoryUrl[$category->getId()] ?>">
-                <?php echo $category->getName() ?>
                 <?php if ($category->getName() == "Mobile") { ?>
                     <i class="fa fa-mobile-screen" style="font-size: 42px;"></i>
                 <?php } elseif ($category->getName() == "Accessories") { ?>
@@ -63,24 +64,24 @@ $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
                 <?php } elseif ($category->getName() == "B2B Products") { ?>
                     <i class="fa-solid fa-tablet-screen-button" style="font-size: 42px;"></i>
                 <?php } ?>
+                <?php echo $category->getName() ?>
             </a>
         </div>
     <?php endforeach ?>
 </div>
 
-<div class="scroll-content">
+<div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $brand):?>
         <?php if ($brand->getData()['value']):?>
-            <div class="div1">
-                <a href="<?php echo strtok($block->getRequest()->getUriString(), "&") . "&brand=" . $brand->getData()['value']?>">
-                    <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png') ?>
-                    <img src="<?php echo $logoUrl ?>" alt="logo" width="120" height="200">
+            <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
+            <div class="div1 <?php echo $activeBrand ?>">
+                <?php $url = $block->getRequest()->getUriString();
+                $brandUrl = (strpos($url, '?cat') !== false) ? strtok($url, "&") . "&brand=" . $brand->getData()['value'] : strtok($url, "&") . "?brand=" . $brand->getData()['value'] ?>
+                <a href="<?php echo $brandUrl?>">
+                    <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
+                    <img src="<?php echo $logoUrl?>" alt="logo" width="120" height="200">
                 </a>
             </div>
         <?php endif ?>
     <?php endforeach ?>
 </div>
-
-<?php //if (!$block->isContentMode() || $block->isMixedMode()) :?>
-<?php //= $block->getProductListHtml()?>
-<?php //endif;?>
