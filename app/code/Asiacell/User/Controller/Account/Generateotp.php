@@ -133,14 +133,12 @@ class Generateotp extends Action
     public function generateOtpLocally($mobilenumber,$randomOtp, $resend)
     {
         if (!empty($mobilenumber)) {
-            $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load();
+            $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
             $coll=$collection->getData(); 
-            if (!empty($coll)) {  
-                //exit();
-                    $collection=$coll[0];
+            if (!empty($coll) && count($coll)) {  
                     $websiteId = $this->storeManager->getStore()->getWebsiteId();
                     // load customer info by email
-                    $customer = $this->_customerRepositoryInterface->get($collection['email'], $websiteId); 
+                    $customer = $this->_customerRepositoryInterface->get($coll['email'], $websiteId); 
                     $customer->setCustomAttribute('customer_otp', $randomOtp);
                     $this->_customerRepositoryInterface->save($customer);
                 if ($resend == 1) {
