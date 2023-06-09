@@ -27,12 +27,58 @@ define([
 ) {
     'use strict';
     var formKey = window.checkoutConfig.formKey,
+    currentDate = new Date(),
+    dobMinDate = new Date(1930, 0, 1),
+    dobYearRange = '1930:'+(currentDate.getFullYear() - 13),
+    kycYearRange = currentDate.getFullYear()+':'+(currentDate.getFullYear() + 10),
     cartItems = window.checkoutConfig.quoteItemData;
+
     return Component.extend({
         initialize: function () {
             this._super();
             // component initialization logic
             this.uploaddata();
+            ko.bindingHandlers.datepicker = {
+                init: function (element, valueAccessor, allBindingsAccessor) {
+                    var $el = $(element);
+                    var options = {
+                        changeMonth: true,
+                        changeYear: true,
+                        dateFormat: "dd-mm-yy"
+                    };
+                    var dobOptions = {
+                        yearRange: dobYearRange,
+                        minDate: dobMinDate,
+                        maxDate: '-13Y',
+                        changeMonth: true,
+                        changeYear: true,
+                        dateFormat: "dd-mm-yy",
+                        defaultDate: '01-01-1995'
+                    };
+                    if ($el.hasClass('manual-entry-dob')) {
+                        $el.datepicker(dobOptions);
+                    } else {
+                        $el.datepicker(options);
+                    }
+                    var writable = valueAccessor();
+                    if (!ko.isObservable(writable)) {
+                        var propWriters = allBindingsAccessor()._ko_property_writers;
+                        if (propWriters && propWriters.datepicker) {
+                            writable = propWriters.datepicker;
+                        } else {
+                            return;
+                        }
+                    }
+                    writable($(element).datepicker("getDate"));
+                },
+                update: function (element, valueAccessor) {
+                    var widget = $(element).data("DatePicker");
+                    if (widget) {
+                        var date = ko.utils.unwrapObservable(valueAccessor());
+                        widget.date(date);
+                    }
+                }
+            };
             return this;
         },
 

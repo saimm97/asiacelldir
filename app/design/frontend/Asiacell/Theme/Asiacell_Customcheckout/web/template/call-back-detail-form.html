@@ -1,7 +1,7 @@
 <div id="callbackdetail" class="callbackdetail d-none">
+    <div class="step-title-callback" data-role="title" data-bind="i18n: 'Call Back Details'">Call Back Details</div>
     <form id="callbackdetail-checkout-form" class="form" data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
         <fieldset class="fieldset">
-            <legend data-bind="i18n: 'Call Back Details'"></legend>
             <div class="mb-3 form-floating field field-set field-name-firstname required">
                 <input id="entry-firstname" name="entry-firstname" type="text" value="" data-bind="attr: {placeholder: $t('First Name')}" class="form-control input-text required-entry" placeholder="First Name">
                 <label for="entry-firstname" data-bind="i18n: 'First Name'">First Name</label>
@@ -10,9 +10,14 @@
                 <input id="entry-lastname" name="entry-lastname" type="text" value="" data-bind="attr: {placeholder: $t('Last Name')}" class="form-control input-text required-entry" placeholder="Last Name">
                 <label for="entry-lastname" data-bind="i18n: 'Last Name'">Last Name</label>
             </div>
-            <!-- ko foreach: getRegion('callbackdetail-checkout-form-fields') -->
-            <!-- ko template: getTemplate() --><!-- /ko -->
-            <!--/ko-->
+            <div class="form-floating field field-set field-name-dob required">
+                <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="attr: {placeholder: ''}, datepicker: true" class="form-control input-text required-entry manual-entry-dob">
+                <label for="manual-entry-dob" translate="'Date of Birth'"></label>
+            </div>
+            <div class="mb-3 form-floating field field-set field-name-lastname required">
+                <input id="verify-id" name="verify-id" type="number" value="" data-bind="attr: {placeholder: $t('Id')}" onKeyPress="if(this.value.length==12) return false;" class="form-control input-text required-entry" placeholder="Id">
+                <label for="verify-id" data-bind="i18n: 'Id'">Id</label>
+            </div>
             <h3 class="vad-title mb-4" data-bind="i18n: 'DOCUMENTS VERIFICATION'">DOCUMENTS VERIFICATION</h3>
             <h4 class="upload-s-title mb-4" data-bind="i18n: 'Upload documents to purchase this order'">Upload documents to purchase this order</h4>
             <div class="field control">
