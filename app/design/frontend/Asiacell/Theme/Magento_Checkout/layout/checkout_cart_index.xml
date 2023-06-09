@@ -57,7 +57,7 @@
                             <item name="children" xsi:type="array">
                                 <item name="subtotal" xsi:type="array">
                                     <item name="config" xsi:type="array">
-                                        <item name="title" xsi:type="string" translate="true">Order Total</item>
+                                        <item name="title" xsi:type="string" translate="true">Bag Total</item>
                                     </item>
                                 </item>
                                 <item name="shipping" xsi:type="array">
@@ -67,7 +67,7 @@
                                 </item>
                                 <item name="discount" xsi:type="array">
                                     <item name="config" xsi:type="array">
-                                        <item name="title" xsi:type="string" translate="true">Additional Discount</item>
+                                        <item name="title" xsi:type="string" translate="true">Promo Code</item>
                                     </item>
                                 </item>
                             </item>

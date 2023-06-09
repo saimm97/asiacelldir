@@ -23,7 +23,7 @@ define([
                 if (v.item_id == quoteItem.item_id) {
                     var itemOptions = JSON.parse(v.options);
                     $.each(itemOptions, function(m, n) {
-                        if (n.label == 'Onboarding') {
+                        if (n.label == 'Onboarding' || n.label == 'Number') {
                             result = true;
                         }
                     });
@@ -76,6 +76,9 @@ define([
                     if (v.value == 'postpaid-simonly-portin' || v.value == 'prepaid-simonly-portin') {
                         onboardingType = 'portin';
                     }
+                }
+                if (v.label == 'Number') {
+                    messageTxt = $.mage.__('Phone Number');
                 }
             });
             /* if (simType == 'esim') {
@@ -219,7 +222,7 @@ define([
                 if (v.item_id == quoteItem.item_id) {
                     var itemOptions = JSON.parse(v.options);
                     $.each(itemOptions, function(m, n) {
-                        if (n.label == 'Number Price') {
+                        if (n.label == 'Number Price' || n.label == 'Reservation Price') {
                             price = n.value;
                         }
                     });
@@ -227,6 +230,20 @@ define([
             });
 
             return priceUtils.formatPrice(price, quote.getPriceFormat());
+        },
+
+        getSelectedNumberPriceTypeLabel: function (quoteItem) {
+            var itemOptions = JSON.parse(quoteItem.options);
+            var confirmedNumberPriceLabel = '';
+            $.each(itemOptions, function(index, v) {
+                if (v.label == 'Number Price' || v.label == 'Reservation Price') {
+                    confirmedNumberPriceLabel = v.label;
+                }
+            });
+            var ntxt = document.createElement('textarea');
+            ntxt.innerHTML = confirmedNumberPriceLabel;
+
+            return escaper.escapeHtml(ntxt.value, this.allowedTags);
         }
     });
 });
