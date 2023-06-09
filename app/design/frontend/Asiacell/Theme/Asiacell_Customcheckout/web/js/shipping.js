@@ -246,9 +246,19 @@ define([
         showCallbackform: function () {
             //this.isFormPopUpVisible(true);
             $("#callbackdetail").removeClass('d-none');
+            $("#shipping .step-title").hide();
             $("#opc-new-shipping-address").hide();
             $("#checkout-step-shipping .addresses").hide();
             $("#checkout-step-shipping .new-address-popup").hide();
+        },
+
+        /**
+         * hide New Address form
+         */
+        hideNewAddressform: function () {
+            $("#opc-new-shipping-address").hide();
+            $("#checkout-step-shipping .addresses").show();
+            $("#checkout-step-shipping .new-address-popup").show();
         },
 
         /**
