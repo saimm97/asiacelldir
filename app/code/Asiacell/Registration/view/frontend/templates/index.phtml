@@ -13,11 +13,17 @@
 use Magento\Framework\View\Element\Template;
 
 ///** @var \Magento\Customer\Block\Form\Register $block2 */
-
 $otpBlock = $block->getLayout()->createBlock(\Webkul\Otp\Block\Otp::class);
 $isModuleEnable = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isModuleEnable();
 $enableAtRegistration = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->isEnableAtRegistration();
 $submitButtonText = __("Submit");
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$customerEmail = $this->getRequest()->getParam('email');
+
+$customerModel = $objectManager->create('Magento\Customer\Model\Customer');
+$customerModel->setWebsiteId(1); //Here 1 means Store ID**
+$currentCustomer = $customerModel->loadByEmail($customerEmail);
+
 //if ($isModuleEnable && $enableAtRegistration):
     $otpAction = $block->getUrl('otp');
     $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
@@ -42,21 +48,32 @@ $submitButtonText = __("Submit");
 
 </style>
 
-<form type="post" name="verify_otp" class="verify_otp">
+<form type="post" name="verify_otp" class="verify_otp" >
 
     <p> Enter the Received OTP </p>
-    <input type="hidden"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
+    <input type="hidden" id="verifyAction"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
 
-    <input type="number" placeholder="Enter OTP" name="otp_verify" maxlength="4">
+    <input type="number" class="otp_verify" placeholder="Enter OTP" name="otp_verify" maxlength="4">
+    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+
+
+    <input type="hidden" name="customerEmail" id="customerEmail" value="<?php echo $this->getRequest()->getParam('email');?>">
+    <input type="hidden" name="mobile_number" id="mobile_number" value="<?php echo $currentCustomer->getData()['mobile_number'];?>">
+    <input type="hidden" name="country_code" id="country_code" value="<?php echo $this->getRequest()->getParam('country_code');?>">
+
 
     <button type="button" class="submit_otp" name="otp_verify_btn"> Submit </button>
+
+    <p id="response"></p>
+
     <span class="otp-time col-8 text-align-right" id="otp_timer" ></span>
 
 </form>
 
 <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
     <p class="help-tip row">
-        <a class="resend_otp col-4" href="#"><span><?= __('Resend PIN') ?></span></a>
+        <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
         <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 </div>
 <div id="responce"></div>
@@ -81,7 +98,8 @@ $submitButtonText = __("Submit");
 <script type="text/x-magento-init">
  {
         "*": {
-            "Asiacell_Registration/js/otpVerify": {}
+            "Asiacell_Registration/js/otpVerify": {
+            }
         }
  }
 </script>

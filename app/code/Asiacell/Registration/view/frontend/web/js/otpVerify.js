@@ -1,15 +1,18 @@
 define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils'],function($){
 
+    $('.resend_otp').hide();
+    sendMobileOtpAjax()
     SetOTPTimer();
+    var interval = null;
+
 
     $(".resend_otp").click(function(e) {
-        e.preventDefault();
+        // e.preventDefault();
         resendOTP();
         return false;
     });
-    function SetOTPTimer()
-    {
-        $('.resend_otp').hide();
+    function SetOTPTimer() {
+        $("#otp_timer").text('');
         // Set the date we're counting down to
         var currentDate = new Date();
         var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
@@ -36,20 +39,27 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             // If the count down is finished, write some text
             if (distance < 0) {
                 clearInterval(interval);
-                $("#otp_timer").innerHTML = "EXPIRED";
+                document.getElementById("otp_timer").innerHTML = "EXPIRED";
                 $('.resend_otp').show();
-                // var message = $t('PIN expired.');
-                $('#responce').text("PIN Expired");
+                var message = 'PIN expired.';
+                jQuery('#responce').text(message);
                 $('.check_otp').prop('disabled', true);
             }
         }, 1000);
     }
 
-    $(".check_otp").click(function(e) {
+    $(".submit_otp").click(function(e) {
         e.preventDefault();
         checkOTP();
         return false;
     });
+
+    // $('.submit_otp').click(function (e) {
+    //     validatesOtp()
+    // })
+    //
+
+
     function checkOTP() {
         var otps = $("input[name='otp_verify_btn[]']").map(function() {
             return $(this).val();
@@ -60,18 +70,16 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             var message = 'PIN expired.';
             jQuery('#responce').text(message);
         } else {
-            alert(otps);
-            if (otps != "" && $.isNumeric(otps) && otps > 0) {
+            // if (otps != "" && $.isNumeric(otps) && otps > 0) {
                 validatesOtp(otps);
-            } else {
-                var message = 'Please enter a valid number.';
-                jQuery('#responce').text(message);
-            }
+            // } else {
+            //     var message = 'Please enter a valid number.';
+            //     jQuery('#responce').text(message);
+            // }
         }
     }
 
     function validatesOtp(otps = '') {
-        alert("zxczxcxzc")
         if (ajaxValidate && ajaxValidate.readyState != 4) {
             ajaxValidate.abort();
         }
@@ -86,80 +94,104 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if (!$.isNumeric(mobile)) {
             mobile = $('#mobile_number').val();
         }
+        var customerEmail = $('#customerEmail').val();
 
         var ajaxValidate = jQuery.ajax({
             url: $('#verifyAction').val(),
             data: {
-                'email': mobile,
-                'user_otp': otps,
+                'mobile': mobile,
+                'otp_verify': $('.otp_verify').val(),
                 'form_key': formKey,
-                'type': type,
-                'country_code': country_code,
-                'login_with': login_with
+                // 'type': type,
+                // 'country_code': country_code,
+                // 'login_with': login_with,
+                'customerEmail': customerEmail,
             },
             async: true,
             showLoader: true,
-            type: 'POST',
+            type: 'GET',
             success: function(result) {
-                if (!result.error) {
-                    jQuery('#responce').text('');
-                    jQuery('#responce1').text(result.message);
-                    if (result.type == 'register') {
-                        window.location.href = "customer/account/create/";
-                    } else {
-                        showAnimation();
-                        var form = $("#form-validate");
-                        $.ajax({
-                            url: form.attr('action').replace('customer/account', 'amsociallogin/account'),
-                            data: form.serialize(),
-                            type: 'post',
-                            dataType: 'html',
-                            complete: function() {
-                                hideAnimation();
-                            },
-                            success: function(response) {
-                                var isSuccess = renderMessages(response, form);
-                                /*window.setTimeout(function() {
-                                    window.location.href = '/customer/account/login/';
-                                }, 5000);*/
-                                if (isSuccess) {
-                                    sendLogOut();
-                                    jQuery("#notmobileotp").css("display", "none");
-                                    jQuery("#otp_wrap").css("display", "none");
-                                    jQuery("#sussesspage").css("display", "block");
-                                    //customer.setIsLoggedIn(true);
-                                    //window.location.href = "customer/account/create/";
-                                } else {
-                                    sendLogOut();
-                                    jQuery("#notmobileotp").css("display", "none");
-                                    jQuery("#otp_wrap").css("display", "none");
-                                    jQuery("#sussesspage").css("display", "block");
-                                    // captchaLoad(response, form);
-                                }
-                                form.find('button.action').removeProp('disabled');
-                            }
-                        });
-
-                    }
-                } else {
-                    jQuery('#responce').text(result.message);
+                console.log(result)
+                if (result.success) {
+                    $('#response').text(result.message);
+                   window.location.href = result.url ;
+                } else if (result.error) {
+                    $('#response').text(result.message);
+                    sendMobileOtpAjax();
                 }
-                $('.check_otp').removeProp('disabled');
-                $('body').trigger('processStop');
             },
             error: function(result) {
-                jQuery('#responce').text(result.message);
+                $('#response').text(result.message);
                 $('.check_otp').removeProp('disabled');
                 $('body').trigger('processStop');
             }
         });
 
     }
-
     function resendOTP() {
-        if (!$('.resend_otp').hasClass('disabled')) {
+        $('.submit_otp').show();
+        // if (!$('.resend_otp').hasClass('disabled')) {
             sendMobileOtpAjax(1);
+        document.getElementById("otp_timer").innerHTML = '';
+        SetOTPTimer();
+        // }
+    }
+
+    function sendMobileOtpAjax(resendFlag = 0) {
+        jQuery('#responce').text('');
+        clearInterval(interval);
+        if (ajaxRequest && ajaxRequest.readyState != 4) {
+            ajaxRequest.abort();
         }
+        document.getElementById("otp_timer").innerHTML = "";
+        var itemId = jQuery(".iti__selected-flag").text();
+        var country_code = $('#country_code').val();
+        var customerEmail = $('#customerEmail').val();
+        var formKey = $('input[name="form_key"]').val();
+        var mobile = $('#mobile_number').val();
+        if (!$.isNumeric(mobile)) {
+            mobile = $('#mobile_number').val();
+        }
+        $('.otp_input').val('');
+        $('#otp_timer').text('');
+        $('.resend_otp').addClass('disabled');
+        var mobile = $('#mobile_number').val();
+        if (!$.isNumeric(mobile)) {
+            mobile = $('#mobile_number').val();
+        }
+        //$('.check_otp').prop('disabled', true);
+        var ajaxRequest = jQuery.ajax({
+            url: $('#otp_url').val(),
+            data: {
+                'resend': resendFlag,
+                'form_key': formKey,
+                'mobile': mobile,
+                'customerEmail': customerEmail,
+                'country_code': country_code
+            },
+            async: true,
+            showLoader: true,
+            type: 'GET',
+            success: function(result) {
+
+                console.log(result)
+                if(result.success )
+                $('.check_otp').removeProp('disabled');
+                // window.location.href = $('#otp_verify').val();
+                $('#form-validate').hide();
+                $('#OTPcontainer').show();
+                // if (!result.error) {
+                SetOTPTimer();
+                //     jQuery("#notmobileotp").css("display", "none");
+                //     jQuery("#otp_wrap").css("display", "block");
+                //     var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
+                //     jQuery(".user_number").text(mobilenew);
+                // }
+            },
+            error: function(result) {
+                $('.check_otp').removeProp('disabled');
+            }
+        });
     }
 
 });

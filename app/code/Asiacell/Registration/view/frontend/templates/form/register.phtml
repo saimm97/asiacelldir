@@ -77,10 +77,9 @@ if($logintypes=='email')
                     <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                 </div>
 
-
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
-                    <input  type="text" id="name" name="firstname" class="input-text mb-0" placeholder="Enter Name" />
+                    <input  type="text" id="name" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
                 </div>
 
                 <div class="field">
@@ -95,13 +94,13 @@ if($logintypes=='email')
 
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
-                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="Enter Phone Number" />
+                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
 
                 </div>
 
-                <input type="hidden" id="country_Cwwode" name="country_code1"  value="+92" />
+<!--                <input type="hidden" id="country_Cwwode" name="country_code1"/>-->
 
                 <div class="form-check justify-content-center mb-5">
                     <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
@@ -136,7 +135,7 @@ if($logintypes=='email')
                             <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
                         </div>
                         <div id="responce"></div>
-                        <!--                    <div id="responce1"></div>-->
+    <!--                    <div id="responce1"></div>-->
                     </div>
                 </div>
             </div>
@@ -150,6 +149,7 @@ if($logintypes=='email')
  {
         "*": {
             "Asiacell_Registration/js/registration": {}
+
         }
  }
 </script>
