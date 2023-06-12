@@ -6,6 +6,8 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
     $('#OTPcontainer').hide();
     $("#privacyError").hide();
+    $('#nameError').hide();
+
 
     console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
@@ -42,6 +44,14 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if (emptyCheck('confirmPassword', e)) {
                 passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
             }
+        }
+
+        let nameReg = /^[A-Za-z ]+$/ ;
+        if ($('#firstname').val()!="" && (nameReg.test($('#firstname').val())== false)) {
+            $('#nameError').show();
+            e.preventDefault();
+        } else {
+            $('#nameError').hide();
         }
 
         emptyCheck('confirmPassword',e);
