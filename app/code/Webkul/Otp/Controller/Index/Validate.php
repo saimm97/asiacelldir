@@ -12,6 +12,7 @@
 namespace Webkul\Otp\Controller\Index;
 
 use Magento\Customer\Api\CustomerRepositoryInterface;
+use Magento\Customer\Helper\Address;
 use Magento\Customer\Model\Account\Redirect;
 use Magento\Customer\Model\CustomerFactory;
 use Magento\Customer\Model\ResourceModel\Customer\CollectionFactory;
@@ -21,6 +22,7 @@ use Magento\Framework\App\Action\Action;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\HTTP\Client\Curl;
+use Magento\Framework\Message\MessageInterface;
 use Magento\Framework\Stdlib\Cookie\CookieMetadataFactory;
 use Magento\Framework\Stdlib\Cookie\PhpCookieManager;
 use Magento\Store\Model\StoreManagerInterface;
@@ -144,121 +146,193 @@ class Validate extends Action
      */
     public function execute()
     {
-        if ($this->formKeyValidator->validate($this->getRequest())) {
-            $mobile = $this->getRequest()->getParam('email');
-            $country_code = $this->getRequest()->getParam('country_code');
-            $email = $country_code . $mobile;
+        $customerEmail = $this->getRequest()->getParam('customerEmail');
+        $resultRedirect = $this->resultRedirectFactory->create();
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
+        $baseurl =  $storeManager->getStore(0)->getBaseUrl();
 
-            $otp = $this->getRequest()->getParam('user_otp');
-            $login_with = $this->getRequest()->getParam('login_with');
-            $type = $this->getRequest()->getParam('type');
-            $useSsoApi = $this->scopeConfig->getValue('ooredoo_sso_app_settings/app_security/use_sso_api');
-            $otpData = $this->otpRepositoryInterface->getByEmail($email);
-            if (is_array($otpData->getData())) {
-                $updated_at = $otpData->getUpdatedAt();
-                $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
-                $today = date("Y-m-d H:i:s");
-                if ($otpData->getOtp() == $otp) {
-                    if (strtotime($newTime) >= strtotime($today)) {
-                        // $this->otpRepositoryInterface->deleteByEmail($email);
-                        if ($type == 'login') {
-                            if ($useSsoApi) {
-                                $userMobileNumber = $country_code . $mobile;
-                                $validateInSso = $this->validateUserInSso($userMobileNumber);
-                                if (is_array($validateInSso) && isset($validateInSso['code']) && $validateInSso['code'] == 32700) {
-                                    $newCustomer = $this->getCustomerByMobileNumber($mobile);
-                                    if ($newCustomer && $newCustomer->getId()) {
-                                        $this->logger->info('if newCustomerByMobileNumber');
-                                        $this->session->setCustomerDataAsLoggedIn($newCustomer);
-                                        if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
-                                            $metadata = $this->cookieMetadataFactory->createCookieMetadata();
-                                            $metadata->setPath('/');
-                                            $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
-                                        }
-                                        return $this->accountRedirect->getRedirect();
-                                    } else {
-                                        $newCustomer = $this->getCustomerBySecondaryMobileNumber($mobile);
-                                        if ($newCustomer && $newCustomer->getId()) {
-                                            $this->logger->info('if newCustomerBySecondaryMobileNumber');
-                                            $this->session->setCustomerDataAsLoggedIn($newCustomer);
-                                            if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
-                                                $metadata = $this->cookieMetadataFactory->createCookieMetadata();
-                                                $metadata->setPath('/');
-                                                $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
-                                            }
-                                            return $this->accountRedirect->getRedirect();
-                                        } else {
-                                            $newCustomer = $this->createNewCustomer($userMobileNumber, $country_code);
-                                            if ($newCustomer && $newCustomer->getId()) {
-                                                $this->logger->info('newCustomer == ' . $newCustomer->getId());
-                                                $this->session->setCustomerDataAsLoggedIn($newCustomer);
-                                                if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
-                                                    $metadata = $this->cookieMetadataFactory->createCookieMetadata();
-                                                    $metadata->setPath('/');
-                                                    $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
-                                                }
-                                                return $this->accountRedirect->getRedirect();
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            $customer = $this->customerCollectionFactory->create();
-                            $collection = $customer->addAttributeToSelect('*')
-                                 ->addAttributeToFilter('mobile_number', $mobile)
-                                ->getFirstItem();
-                            $data = $collection->getData();
+        return $this->verifyOTPLocally();
 
-                            if (!$data) {
-                                $customer = $this->customerCollectionFactory->create();
-                                $collection = $customer->addAttributeToSelect('*')
-                                    ->addAttributeToFilter('secondary_mobile_number', $mobile)
-                                    ->getFirstItem();
-                                $data = $collection->getData();
-                            }
+//        dd($baseurl);
+//        if (isset($customerEmail)) {
+//            $customerModel = $this->_objectManager->create('Magento\Customer\Model\Customer');
+//            $customerModel->setWebsiteId(1); //Here 1 means Store ID**
+//            $currentCustomer = $customerModel->loadByEmail($customerEmail);
+//            dd($currentCustomer->getData()['customer_otp'] == $this->getRequest()->getParam('otp_verify'));
 
-                            if ($data) {
-                                $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-                                $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
-                                $baseurl =  $storeManager->getStore(0)->getBaseUrl();
-                                $url = $baseurl . 'customer/account/';
-                                $email = $data['email'];
-                                $websiteId =$storeManager->getStore()->getWebsiteId();
-                                $customer = $objectManager->create('Magento\Customer\Model\Customer')->setWebsiteId($websiteId)->loadByEmail($email);
-                                $this->session->setCustomerAsLoggedIn($customer);
+//            if ($currentCustomer->getData()['customer_otp'] == $this->getRequest()->getParam('otp_verify')) {
+        ////                $this->session->setCustomerDataAsLoggedIn($currentCustomer);
+        ////                $this->messageManager->addMessage($this->getMessageManagerSuccessMessage());
+        ////                $requestedRedirect = $this->accountRedirect->getRedirectCookie();
+//
+        ////                if (!$this->scopeConfig->getValue('customer/startup/redirect_dashboard') && $requestedRedirect) {
+        ////                    $resultRedirect->setUrl($this->_redirect->success($requestedRedirect));
+        ////                    $this->accountRedirect->clearRedirectCookie();
+        ////                    return $resultRedirect;
+        ////                }
+//                $resultRedirect->setUrl($this->_redirect->success($baseurl . 'customer/account/login'));
+//                return $resultRedirect;
+//            } else {
+//                $url = $baseurl . 'otp_form?email=' . $currentCustomer->getEmail();
+//                $resultRedirect->setUrl($this->_redirect->success($url));
+//                return $resultRedirect;
+//            }
 
-                                $customer_datas = $customer->getDataModel();
-                                $customer_datas->setCustomAttribute('is_verify', 1);
-                                $customer->updateData($customer_datas);
-                                $customerFactory = $objectManager->get("Magento\Customer\Model\ResourceModel\CustomerFactory");
-                                $customerResource = $customerFactory->create();
-                                $customerResource->saveAttribute($customer, 'is_verify');
+//            if (isset($currentCustomer)) {
+//                $currentCustomer->setCustomerOtp($password);
+//                $customerModel->save($currentCustomer);
+//            } else {
+//                $message = __("Customer hasn't registered. Please Register first");
+//            }
+//        }
 
-                                $result = ['error' => false, 'url' => $url ,'success' => true,'message'=>__('OTP verified. Login Successfully.')];
-                            } else {
-                                $result = ['error' => true,'success' => false,'message'=>__('Something Went Wrong.')];
-                            }
-                        } else {
-                            if ($login_with == 'email') {
-                                $result = ['error' => false,'success' => true,'message'=>__('Thank you for registering with us. You must confirm your account. Please check your email for the confirmation link.')];
-                            } else {
-                                $result = ['error' => false,'success' => true,'message'=>__('OTP verified.')];
-                            }
-                        }
-                    } else {
-                        $result = ['error' => true,'success' => false,'message'=>__('OTP expired.')];
-                    }
-                    return $this->resultJson->create()->setData($result);
-                } else {
-                    $result = ['error' => true,'success' => false, 'message'=> __('You have entered a wrong code. Please try again.')];
-                    return $this->resultJson->create()->setData($result);
-                }
+//        if ($this->formKeyValidator->validate($this->getRequest())) {
+//            $mobile = $this->getRequest()->getParam('email');
+//            $country_code = $this->getRequest()->getParam('country_code');
+//            $email = $country_code . $mobile;
+//
+//            $otp = $this->getRequest()->getParam('user_otp');
+//            $login_with = $this->getRequest()->getParam('login_with');
+//            $type = $this->getRequest()->getParam('type');
+//            $useSsoApi = $this->scopeConfig->getValue('ooredoo_sso_app_settings/app_security/use_sso_api');
+//            $otpData = $this->otpRepositoryInterface->getByEmail($email);
+//            if (is_array($otpData->getData())) {
+//                $updated_at = $otpData->getUpdatedAt();
+//                $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
+//                $today = date("Y-m-d H:i:s");
+//                if ($otpData->getOtp() == $otp) {
+//                    if (strtotime($newTime) >= strtotime($today)) {
+//                        // $this->otpRepositoryInterface->deleteByEmail($email);
+//                        if ($type == 'login') {
+//                            if ($useSsoApi) {
+//                                $userMobileNumber = $country_code . $mobile;
+//                                $validateInSso = $this->validateUserInSso($userMobileNumber);
+//                                if (is_array($validateInSso) && isset($validateInSso['code']) && $validateInSso['code'] == 32700) {
+//                                    $newCustomer = $this->getCustomerByMobileNumber($mobile);
+//                                    if ($newCustomer && $newCustomer->getId()) {
+//                                        $this->logger->info('if newCustomerByMobileNumber');
+//                                        $this->session->setCustomerDataAsLoggedIn($newCustomer);
+//                                        if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
+//                                            $metadata = $this->cookieMetadataFactory->createCookieMetadata();
+//                                            $metadata->setPath('/');
+//                                            $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
+//                                        }
+//                                        return $this->accountRedirect->getRedirect();
+//                                    } else {
+//                                        $newCustomer = $this->getCustomerBySecondaryMobileNumber($mobile);
+//                                        if ($newCustomer && $newCustomer->getId()) {
+//                                            $this->logger->info('if newCustomerBySecondaryMobileNumber');
+//                                            $this->session->setCustomerDataAsLoggedIn($newCustomer);
+//                                            if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
+//                                                $metadata = $this->cookieMetadataFactory->createCookieMetadata();
+//                                                $metadata->setPath('/');
+//                                                $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
+//                                            }
+//                                            return $this->accountRedirect->getRedirect();
+//                                        } else {
+//                                            $newCustomer = $this->createNewCustomer($userMobileNumber, $country_code);
+//                                            if ($newCustomer && $newCustomer->getId()) {
+//                                                $this->logger->info('newCustomer == ' . $newCustomer->getId());
+//                                                $this->session->setCustomerDataAsLoggedIn($newCustomer);
+//                                                if ($this->cookieMetadataManager->getCookie('mage-cache-sessid')) {
+//                                                    $metadata = $this->cookieMetadataFactory->createCookieMetadata();
+//                                                    $metadata->setPath('/');
+//                                                    $this->cookieMetadataManager->deleteCookie('mage-cache-sessid', $metadata);
+//                                                }
+//                                                return $this->accountRedirect->getRedirect();
+//                                            }
+//                                        }
+//                                    }
+//                                }
+//                            }
+//                            $customer = $this->customerCollectionFactory->create();
+//                            $collection = $customer->addAttributeToSelect('*')
+//                                 ->addAttributeToFilter('mobile_number', $mobile)
+//                                ->getFirstItem();
+//                            $data = $collection->getData();
+//
+//                            if (!$data) {
+//                                $customer = $this->customerCollectionFactory->create();
+//                                $collection = $customer->addAttributeToSelect('*')
+//                                    ->addAttributeToFilter('secondary_mobile_number', $mobile)
+//                                    ->getFirstItem();
+//                                $data = $collection->getData();
+//                            }
+//
+//                            if ($data) {
+//                                $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+//                                $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
+//                                $baseurl =  $storeManager->getStore(0)->getBaseUrl();
+//                                $url = $baseurl . 'customer/account/';
+//                                $email = $data['email'];
+//                                $websiteId =$storeManager->getStore()->getWebsiteId();
+//                                $customer = $objectManager->create('Magento\Customer\Model\Customer')->setWebsiteId($websiteId)->loadByEmail($email);
+//                                $this->session->setCustomerAsLoggedIn($customer);
+//
+//                                $customer_datas = $customer->getDataModel();
+//                                $customer_datas->setCustomAttribute('is_verify', 1);
+//                                $customer->updateData($customer_datas);
+//                                $customerFactory = $objectManager->get("Magento\Customer\Model\ResourceModel\CustomerFactory");
+//                                $customerResource = $customerFactory->create();
+//                                $customerResource->saveAttribute($customer, 'is_verify');
+//
+//                                $result = ['error' => false, 'url' => $url ,'success' => true,'message'=>__('OTP verified. Login Successfully.')];
+//                            } else {
+//                                $result = ['error' => true,'success' => false,'message'=>__('Something Went Wrong.')];
+//                            }
+//                        } else {
+//                            if ($login_with == 'email') {
+//                                $result = ['error' => false,'success' => true,'message'=>__('Thank you for registering with us. You must confirm your account. Please check your email for the confirmation link.')];
+//                            } else {
+//                                $result = ['error' => false,'success' => true,'message'=>__('OTP verified.')];
+//                            }
+//                        }
+//                    } else {
+//                        $result = ['error' => true,'success' => false,'message'=>__('OTP expired.')];
+//                    }
+//                    return $this->resultJson->create()->setData($result);
+//                } else {
+//                    $result = ['error' => true,'success' => false, 'message'=> __('You have entered a wrong code. Please try again.')];
+//                    return $this->resultJson->create()->setData($result);
+//                }
+//            }
+//            $result = ['error' => true,'success' => false,'message'=>__('Something Went Wrong.')];
+//            return $this->resultJson->create()->setData($result);
+//        } else {
+//            $result = ['error' => true,'success' => false,'message'=>'Something Went Wrong.'];
+//            return $this->resultJson->create()->setData($result);
+//        }
+    }
+
+    public function verifyOTPLocally()
+    {
+        $customerEmail = $this->getRequest()->getParam('customerEmail');
+        $resultRedirect = $this->resultRedirectFactory->create();
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
+        $baseurl =  $storeManager->getStore(0)->getBaseUrl();
+        $result = '';
+
+        if (isset($customerEmail)) {
+            $customerModel = $this->_objectManager->create('Magento\Customer\Model\Customer');
+            $customerModel->setWebsiteId(1); //Here 1 means Store ID**
+            $currentCustomer = $customerModel->loadByEmail($customerEmail);
+
+            if ($currentCustomer->getData()['customer_otp'] == $this->getRequest()->getParam('otp_verify')) {
+                $resultRedirect->setUrl($this->_redirect->success($baseurl . 'customer/account/login'));
+                $result = ['success'=> true , 'url' =>$baseurl . 'customer/account/' , 'message'=>__('OTP verified. Thankyou for registering with us') ];
+                $this->session->setCustomerDataAsLoggedIn($this->getCustomerByEmail($customerEmail));
+
+                return $this->resultJson->create()->setData($result);
+            } else {
+                $url = $baseurl . 'otp_form?email=' . $currentCustomer->getEmail();
+                $resultRedirect->setUrl($this->_redirect->success($url));
+                $result = ['success'=> false , 'error'=> true , 'url' =>$url , 'message'=>__('OTP not verified. Please check OTP sent on your mobile phone again') ];
+                return $this->resultJson->create()->setData($result);
             }
-            $result = ['error' => true,'success' => false,'message'=>__('Something Went Wrong.')];
-            return $this->resultJson->create()->setData($result);
         } else {
-            $result = ['error' => true,'success' => false,'message'=>'Something Went Wrong.'];
-            return $this->resultJson->create()->setData($result);
+            return $this->resultJson->create()->setData(['error' => true , 'message'=> 'customer email not found']);
         }
     }
 
@@ -346,9 +420,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                    ->addFilter('email', $emailAddress, 'eq')
-                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                    ->create();
+                ->addFilter('email', $emailAddress, 'eq')
+                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
@@ -367,9 +441,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                    ->addFilter('mobile_number', $mobileNumber, 'eq')
-                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                    ->create();
+                ->addFilter('mobile_number', $mobileNumber, 'eq')
+                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
@@ -388,9 +462,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                    ->addFilter('secondary_mobile_number', $mobileNumber, 'eq')
-                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                    ->create();
+                ->addFilter('secondary_mobile_number', $mobileNumber, 'eq')
+                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
@@ -563,5 +637,38 @@ class Validate extends Action
         }
 
         return implode('', $pieces);
+    }
+
+    /**
+     * Retrieve success message manager message
+     *
+     * @return MessageInterface
+     * @throws \Magento\Framework\Exception\NoSuchEntityException
+     */
+    private function getMessageManagerSuccessMessage(): MessageInterface
+    {
+        if ($this->addressHelper->isVatValidationEnabled()) {
+            if ($this->addressHelper->getTaxCalculationAddressType() == Address::TYPE_SHIPPING) {
+                $identifier = 'customerVatShippingAddressSuccessMessage';
+            } else {
+                $identifier = 'customerVatBillingAddressSuccessMessage';
+            }
+
+            $message = $this->messageManager
+                ->createMessage(MessageInterface::TYPE_SUCCESS, $identifier)
+                ->setData(
+                    [
+                        'url' => $this->urlModel->getUrl('customer/address/edit'),
+                    ]
+                );
+        } else {
+            $message = $this->messageManager
+                ->createMessage(MessageInterface::TYPE_SUCCESS)
+                ->setText(
+                    __('Thank you for registering with %1.', $this->storeManager->getStore()->getFrontendName())
+                );
+        }
+
+        return $message;
     }
 }
