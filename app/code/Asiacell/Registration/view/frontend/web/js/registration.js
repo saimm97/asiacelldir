@@ -1,7 +1,10 @@
 define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils'],function($){
     "use strict";
     //
+
+    var fields_check = true ;
     $('#OTPcontainer').hide();
+    $("#privacyError").hide();
     // $( document ).ready(function() {
     //     $("#userProfile").hide();
     // });
@@ -21,6 +24,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     //         alert("Sdsdsdf");
     //     }
     // });
+
 
     console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
@@ -43,9 +47,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         }
     });
     var interval = null;
-
-
-
     // $('#sendOTP').click(function () {
     //     sendMobileOtpAjax();
     //
@@ -60,12 +61,19 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
             }
         }
+
         emptyCheck('confirmPassword',e);
+        mobileNumberCheck($('#mobile_number').val(),e);
         if (!($("input[id='privacyStatement']").prop('checked'))) {
-            $("#terms").after("<p id='privacyError' style='color: red;'>You need to agree to the AsiaCell's Privacy Statements First</p>");
+            fields_check = false ;
+            $("#privacyError").show();
         } else if($("input[id='privacyStatement']").prop('checked')) {
+            fields_check = true ;
             $('#privacyError').hide();
         }
+
+       var code = $('.iti__selected-dial-code').html() ;
+        $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${code}>`);
 
         // if($('#mobile_number').val().length == 8) {
         //     $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
@@ -136,9 +144,27 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //         }
         //     }
         // });
-
-
     });
+
+    function mobileNumberCheck(phoneNo,e) {
+
+        if (phoneNo!="")
+        {
+            if(phoneNo.length > 7) {
+                $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 7</p>`);
+                e.preventDefault();
+                fields_check = false ;
+            } else {
+                fields_check = true ;
+                $(".mobile_numbererror").empty();
+                // alert(fields_check);
+                // if (fields_check)
+                // {
+                //     sendMobileOtpAjax();
+                // }
+            }
+        }
+    }
 
     function IsEmail(email,e) {
         $(`#emailError`).hide()
@@ -146,10 +172,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if(!regex.test($('#email').val())) {
             $(`#email`).after("<p style='color: red;' id='emailError'>Enter a Valid Email</p>");
             e.preventDefault();
+            fields_check = false ;
             return false;
 
         } else{
             $(`#emailError`).empty();
+            fields_check = true ;
             return true;
         }
     }
@@ -162,6 +190,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if (password != confirmPassword) {
             $(`#confirmPassword`).after("<p id='confirmPasswordError' style='color: red;'> Passwords don't match! </p>")
             e.preventDefault();
+            fields_check = false ;
             return false;
         }
         else if (password == confirmPassword)
@@ -171,6 +200,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if (format.test(password) == false) {
                 $(`#password`).after("<p id='passwordError' style='color: red;'> Password should contain: <br>  - Atleast 8 characters <br> - An Alphabet <br> - A Number <br> - A Special Character</p>");
                 e.preventDefault();
+                fields_check = false ;
                 return false;
             } else {
                 $(`#passwordError`).hide();
@@ -187,10 +217,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if(!$(`#${thisptr}`).val()) {
             $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: red;'>This field can't be Empty</p>`);
             e.preventDefault();
+            fields_check = false ;
             return false;
         }
         else {
             $(`.${thisptr}error`).hide();
+            fields_check = true ;
             return true;
         }
     }
@@ -301,6 +333,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if (!$.isNumeric(mobile)) {
             mobile = $('#mobile_number').val();
         }
+        alert($('#otp_url').val());
         //$('.check_otp').prop('disabled', true);
         var ajaxRequest = jQuery.ajax({
             url: $('#otp_url').val(),
@@ -317,7 +350,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
                 console.log(result)
                 $('.check_otp').removeProp('disabled');
-                alert($('#otp_verify').val());
+                alert("check console for result");
                 window.location.href = $('#otp_verify').val();
                 alert("sdfeeeeeeeeeeeeeeeeeeeeeeeeeeesdf");
                 $('#form-validate').hide();
