@@ -121,7 +121,8 @@
             </p>
             <p>
                 <span><?= $block->escapeHtml(__('Mobile Number')) ?></span>
-                <?= $block->escapeHtml($block->getCustomer()->getEmail()) ?><?= ($block->getMobileNumber()?'<br>':'');?><br>                
+                <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>
+                               
             </p>
                 <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
             </div>

@@ -11,7 +11,8 @@ define([
     function main(config, element) {
         var $element = $(element);
         var label = config.label;
-        
+        var baseurl= config.baseurl;
+        //console.log(baseurl);
   url.setBaseUrl(BASE_URL);
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
@@ -24,7 +25,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            if ( inputValue.length == 0){ $(".register").hide(); }
+            if ( inputValue.length == 0){ $(".register").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -82,8 +83,9 @@ define([
                       var countryCodeValue=$("#country_code").val();
                       var input = document.querySelector("#email");
                         window.intlTelInput(input, {
-                            allowDropdown: false,
-                            separateDialCode: false,
+                             allowDropdown: false,
+                            showFlags:false,
+                            separateDialCode: true,
                             autoPlaceholder: false,
                             formatOnDisplay: false,
                             preventInvalidNumbers: true,
@@ -97,7 +99,7 @@ define([
                           },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
-                    $(".error").html(""); $(".register").hide();
+                    $(".error").html(""); $(".register").hide();$(".new-customer").show();
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
                 }
@@ -135,6 +137,7 @@ define([
                             $('#email').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
                             $(".register").show();
+                            $(".new-customer").hide();
                         }else{  
                            console.log(" mobile exist");
                             $('.error').html(''); 
@@ -142,6 +145,7 @@ define([
                             //$myModal.modal('openModal');
                             var otpapiresponce = otpapisend();
                             $(".register").hide();
+                            $(".new-customer").show();
                             $("#user-login").css("display", "none");
                             $("#otp_wrap").css("display", "block");
                         }    
@@ -194,9 +198,11 @@ define([
                 if (data.customer== true) {
                     $(".display").show(); $(".error").html(""); 
                     $(".register").hide();
+                    $(".new-customer").show();
                 }else{ 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
                     $(".register").show();
+                    $(".new-customer").hide();
                 } 
 
             }
@@ -255,7 +261,7 @@ define([
             document.getElementById("otp_timers").innerHTML = "";
             $('.resend_otps').addClass('disabled');
             var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
-            var countrycode = '';
+            var countrycode = $('#country_code').val();
             var cmobilenumber = mobilenumber;
             $('.myinputs').val('');
             $('.check_otp1').prop('disabled', true);
@@ -330,7 +336,7 @@ define([
         $("#nameresponce6").html('');
         $(".error").remove();
 
-        var country_code = '';//$('#country_code').val();
+        var country_code = $('#country_code').val();
         var mobile_number = $('#mobile').val();
         var is_vendor= $('#is_vendor').val();
         var siteurl = url.build('user/account/validateotp');
@@ -355,7 +361,8 @@ define([
                     $("#user-login").css("display", "block"); //console.log(result.message); 
                     $("#nameresponce").html('<p class="success message">' + result.message + '</p>');
                     setTimeout(function() {
-                        location.reload(true);
+                        if (is_vendor == 1) { location.reload(true); } else { window.location.replace(baseurl);}
+                        
                     }, 2000);
 
                 } else {

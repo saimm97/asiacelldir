@@ -15,11 +15,16 @@ define([
         },
         totals: quote.getTotals(),
 
+
+        isDiscountVisible: function () {
+            return this.getDiscountValue() != 0; //eslint-disable-line eqeqeq
+        },
+
         getDiscountValue: function () {
             var price = 0;
 
-            if (this.totals() && totals.getSegment('discount')) {
-                price = totals.getSegment('discount').value;
+            if (this.totals() && this.totals()['discount_amount']) {
+                price = parseFloat(this.totals()['discount_amount']);
             }
 
             return priceUtils.formatPrice(price, quote.getPriceFormat());

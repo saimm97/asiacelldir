@@ -50,7 +50,7 @@
             </div>
         </div>
         <div class="plan-info-container col col-12">
-            <div class="row row-cols-1 row-cols-lg-2">
+            <div class="row row-cols-1 row-cols-lg-2 d-none">
                 <div class="col col-7">
                     <div class="plan-info-title" data-bind="html: getItemName($parents[1])"></div>
                 </div>
@@ -64,6 +64,16 @@
                 </div>
                 <div class="col col-5 text-align-right">
                     <span class="plan-info-data">KD 0</span>
+                </div>
+            </div>
+            <div class="row row-cols-1 row-cols-lg-2">
+                <div class="col col-7">
+                    <div class="plan-info-title pit-2">
+                        <span class="price-label" data-bind="text: getSelectedNumberPriceTypeLabel($parents[1])"></span>
+                    </div>
+                </div>
+                <div class="col col-5 text-align-right">
+                    <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberPrice($parents[1])"></span>
                 </div>
             </div>
             <!-- ko if: checkIfPrepaidPlan($parents[1]) -->

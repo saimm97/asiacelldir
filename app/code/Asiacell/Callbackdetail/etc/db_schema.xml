@@ -7,9 +7,11 @@
 		</constraint>
 		<column name="quoteid" nullable="true" xsi:type="int" comment="quoteid" identity="false"/>
 		<column name="cusstomerid" nullable="true" xsi:type="int" comment="cusstomerid" identity="false"/>
-		<column name="customerfname" nullable="true" xsi:type="text" comment="mobilenumber"/>
-		<column name="customerlname" nullable="true" xsi:type="text" comment="First Name"/>
-		<column name="mobilenumber" nullable="true" xsi:type="text" comment="Last Name"/>
+		<column name="customerfname" nullable="true" xsi:type="text" comment="First Name"/>
+		<column name="customerlname" nullable="true" xsi:type="text" comment="Last Name"/>
+		<column name="mobilenumber" nullable="true" xsi:type="text" comment="mobilenumber"/>
+		<column name="dob" nullable="true" xsi:type="date" comment="DOB"/>
+		<column name="verifyid" nullable="true" xsi:type="int" comment="Verify Id"/>
 		<column name="uplodefile1" nullable="true" xsi:type="text" comment="uplodefile1"/>
 		<column name="uplodefile2" nullable="true" xsi:type="text" comment="uplodefile2"/>
 		<column name="created" nullable="true" xsi:type="datetime" comment="created"/>

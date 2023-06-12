@@ -381,6 +381,14 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                 $customer->setFirstname("      ");
             }
 
+            if ($customer->getLastname() == null) {
+                $customer->setLastname("      ");
+            }
+
+//            if ($mobile) {
+//                $redirectUrl = $this->getRequest()->getParam('otp_url');
+//            }
+
             $customer = $this->accountManagement
                 ->createAccount($customer, $password, $redirectUrl);
 
@@ -401,15 +409,22 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                 $url = $this->urlModel->getUrl('*/*/index', ['_secure' => true]);
                 $resultRedirect->setUrl($this->_redirect->success($url));
             } else {
-                $this->session->setCustomerDataAsLoggedIn($customer);
-                $this->messageManager->addMessage($this->getMessageManagerSuccessMessage());
-                $requestedRedirect = $this->accountRedirect->getRedirectCookie();
-                if (!$this->scopeConfig->getValue('customer/startup/redirect_dashboard') && $requestedRedirect) {
-                    $resultRedirect->setUrl($this->_redirect->success($requestedRedirect));
-                    $this->accountRedirect->clearRedirectCookie();
+                $params = ['1' => '2'];
+                if ($mobile) {
+                    $urlTwo =  substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $this->getRequest()->getParam('country_code1'), -1);
+                    $resultRedirect->setUrl($this->_redirect->success($urlTwo));
                     return $resultRedirect;
+                } else {
+                    $this->session->setCustomerDataAsLoggedIn($customer);
+                    $this->messageManager->addMessage($this->getMessageManagerSuccessMessage());
+                    $requestedRedirect = $this->accountRedirect->getRedirectCookie();
+                    if (!$this->scopeConfig->getValue('customer/startup/redirect_dashboard') && $requestedRedirect) {
+                        $resultRedirect->setUrl($this->_redirect->success($requestedRedirect));
+                        $this->accountRedirect->clearRedirectCookie();
+                        return $resultRedirect;
+                    }
+                    $resultRedirect = $this->accountRedirect->getRedirect();
                 }
-                $resultRedirect = $this->accountRedirect->getRedirect();
             }
             if ($this->getCookieManager()->getCookie('mage-cache-sessid')) {
                 $metadata = $this->getCookieMetadataFactory()->createCookieMetadata();

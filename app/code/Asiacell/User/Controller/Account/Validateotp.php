@@ -88,11 +88,11 @@ class Validateotp extends Action
          $mobile_number = $this->getRequest()->getPost('mobile_number');
          $country_code = $this->getRequest()->getPost('country_code'); 
          $is_vendor= $this->getRequest()->getPost('vendor'); 
-         $cmobile_number = $country_code . $mobile_number;
+         $cmobile_number =  $mobile_number;
          
-         $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number);
-            if (is_array($otpData->getData())) {
-                $updated_at = $otpData->getUpdatedAt();
+         $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); 
+            if (is_array($otpData->getData() && count($otpData->getData()))) {
+                $updated_at = $otpData->getUpdatedAt(); 
                 $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
                 $today = date("Y-m-d H:i:s");
                 if ($otpData->getOtp() == $otp) {
@@ -113,7 +113,7 @@ class Validateotp extends Action
 
                 }
             } else {
-                $this->verifyOtpLocally($mobile_number,$otp);
+                $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
                 $result = ['error' => true, 'success' => false, 'message' => __('Something Went Wrong.')];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();
 
