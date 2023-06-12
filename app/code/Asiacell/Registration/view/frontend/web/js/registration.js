@@ -3,6 +3,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     //
 
     var fields_check = true ;
+
     $('#OTPcontainer').hide();
     $("#privacyError").hide();
     // $( document ).ready(function() {
@@ -41,6 +42,8 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     mobileNumber.blur(function() {
         if ($.trim(mobileNumber.val())) {
             countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
+            $('.iti__selected-dial-code').html('+764')
+
             // mobileCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').iso2)
             validateMobileNumber(mobileNumber, countryCodeInput);
 
@@ -53,11 +56,19 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     // })
 
     $('#registerBtnTest').click(function (e) {
-        if (emptyCheck('email',e)) {
-            IsEmail('email',e);
+        if ($('#type_reg').val() == 'email')
+        {
+            if (emptyCheck('email', e))
+            {
+                IsEmail('email', e);
+            }
+        } else if  ($('#type_reg').val() == 'mobile') {
+            emptyCheck('mobile_number', e)
+            mobileNumberCheck($('#mobile_number').val(),e);
         }
-        if ((emptyCheck('password',e)) ) {
-            if (emptyCheck('confirmPassword',e)) {
+
+        if ((emptyCheck('password', e))) {
+            if (emptyCheck('confirmPassword', e)) {
                 passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
             }
         }
@@ -72,8 +83,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             $('#privacyError').hide();
         }
 
-       var code = $('.iti__selected-dial-code').html() ;
-        $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${code}>`);
+        var code = $('.iti__selected-dial-code').html() ;
+        var iraq = '764' ;
+        $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${iraq}>`);
 
         // if($('#mobile_number').val().length == 8) {
         //     $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
