@@ -6,54 +6,25 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
     $('#OTPcontainer').hide();
     $("#privacyError").hide();
-    // $( document ).ready(function() {
-    //     $("#userProfile").hide();
-    // });
-
-    // $('#mobile_number').on('input',function () {
-    //   if($('#mobile_number').val().length == 8) {
-    //       $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
-    //   } else {
-    //       $(".mobile_numbererror").empty();
-    //   }
-    // })
-
-    // $("input[name='mobile_number']").onkeyup(function(e) {
-    //
-    //     alert(this.val);
-    //     if (this.val.length > 8) {
-    //         alert("Sdsdsdf");
-    //     }
-    // });
-
 
     console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
         regi_email = $('#email'),
         countryCodeInput = $('input[name="country_code"]');
 
-    // if($('.sparsh-mobile-number-login-option').length) {
-    //     countryCode.changeLoginUser($('input[name="user_option"]'), 'login[username]');
-    // }
-    console.log(countryCodeInput + "seeee");
     setCountryDropdown(mobileNumber, countryCodeInput);
     validateMobileNumber(mobileNumber, countryCodeInput);
+    $('.iti__selected-dial-code').html('+964');
 
     mobileNumber.blur(function() {
         if ($.trim(mobileNumber.val())) {
             countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
-            $('.iti__selected-dial-code').html('+764')
-
             // mobileCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').iso2)
             validateMobileNumber(mobileNumber, countryCodeInput);
 
         }
     });
     var interval = null;
-    // $('#sendOTP').click(function () {
-    //     sendMobileOtpAjax();
-    //
-    // })
 
     $('#registerBtnTest').click(function (e) {
         if ($('#type_reg').val() == 'email')
@@ -86,76 +57,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         var code = $('.iti__selected-dial-code').html() ;
         var iraq = '764' ;
         $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${iraq}>`);
-
-        // if($('#mobile_number').val().length == 8) {
-        //     $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 8</p>`);
-        // } else {
-        //     $(".mobile_numbererror").empty();
-        //     sendMobileOtpAjax()
-        // }
-        // var ajaxValidate = jQuery.ajax({
-        //     url: '/amsociallogin/account/checkLogin',
-        //     data: {
-        //         'regi_email': email_address,
-        //         'mobile': mobile,
-        //         'country_code': country_code
-        //     },
-        //     async: true,
-        //     type: 'POST',
-        //     showLoader: true,
-        //     success: function(result) {
-        //         if (result.error) {
-        //             /*if (grecaptcha.getResponse() == "") {
-        //                 var message = $t('<div class="error field-error">recaptcha required</div>');
-        //                 $('.g-recaptcha').after(message);
-        //                 return false;
-        //             } */
-        //             if (mobile) {
-        //                 if ($.trim(mobileNumber.val())) {
-        //                     if (mobileNumber.intlTelInput('isValidNumber')) {
-        //                         countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
-        //                         sendMobileOtpAjax();
-        //                         $('.createotp').prop('disabled', true);
-        //                         return true;
-        //                     }
-        //                     var message = $t('Please enter a valid mobile number');
-        //                     $('#mobile_number').after('<div class="error field-error">'+message+'.</div>');
-        //                     return false;
-        //
-        //                 }
-        //             } else {
-        //                 var form = $("#form-validate");
-        //                 registerwithmobile(form);
-        //             }
-        //         } else {
-        //             console.log(result.type);
-        //             if (result.type=='phone_number') {
-        //                 if ($.trim(mobileNumber.val())) {
-        //                     if (mobileNumber.intlTelInput('isValidNumber')) {
-        //                         countryCodeInput.val(mobileNumber.intlTelInput('getSelectedCountryData').dialCode);
-        //                         var message = $t('There is already an account with this phone number.');
-        //                         jQuery('#responce2').text(message);
-        //                         setTimeout(function(){
-        //                             window.location.href = "/customer/account/login/";
-        //                         }, 10000);
-        //                         return true;
-        //                     }
-        //                     var message = $t('Please enter a valid mobile number.');
-        //                     $('#mobile_number').after('<div class="error field-error">' + message + '</div>');
-        //                     return false;
-        //
-        //                 }
-        //             } else {
-        //                 var message = $t('There is already an account with this Email.');
-        //                 jQuery('#responce2').text(message);
-        //                 setTimeout(function(){
-        //                     window.location.href = "/customer/account/login/";
-        //                 }, 10000);
-        //                 //window.location.href = "/customer/account/login/";
-        //             }
-        //         }
-        //     }
-        // });
     });
 
     function mobileNumberCheck(phoneNo,e) {
@@ -169,11 +70,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             } else {
                 fields_check = true ;
                 $(".mobile_numbererror").empty();
-                // alert(fields_check);
-                // if (fields_check)
-                // {
-                //     sendMobileOtpAjax();
-                // }
             }
         }
     }
@@ -261,7 +157,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             preventInvalidNumbers: true,
             preferredCountries: [],
             excludeCountries: ["il"],
-            initialCountry: $.trim(countryCodeValue) ? countryCodeValue : 'auto',
             geoIpLookup: function(success, failure) {
                 $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
                     var countryCode = (resp && resp.country) ? resp.country : '';
@@ -369,11 +264,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 $('#OTPcontainer').show();
                 // if (!result.error) {
                 SetOTPTimer();
-                //     jQuery("#notmobileotp").css("display", "none");
-                //     jQuery("#otp_wrap").css("display", "block");
-                //     var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
-                //     jQuery(".user_number").text(mobilenew);
-                // }
             },
             error: function(result) {
                 $('.check_otp').removeProp('disabled');
@@ -509,13 +399,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
         return true;
     }
-
-    // function resendOTP() {
-    //     if (!$('.resend_otp').hasClass('disabled')) {
-    //         sendMobileOtpAjax(1);
-    //     }
-    // }
-
     function sendLogOut() {
         $.ajax({
             url: '/customer/account/logout',
