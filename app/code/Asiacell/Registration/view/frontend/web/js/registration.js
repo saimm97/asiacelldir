@@ -9,6 +9,14 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     $("#privacyError").hide();
     $('#nameError').hide();
 
+    $('#showConfirmPassword').click(function () {
+        showPassword($('#confirmPassword'));
+    })
+
+    $('#showPassword').click(function () {
+        showPassword($('#password'));
+    })
+
     console.log($('input[name="country_code"]'));
     let mobileNumber = $('#mobile_number'),
         regi_email = $('#email'),
@@ -58,7 +66,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             $('#privacyError').hide();
         }
 
-       var code = $('.iti__selected-dial-code').html() ;
+        var code = $('.iti__selected-dial-code').html() ;
         var iraq = '764' ;
         $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${iraq}>`);
     });
@@ -285,4 +293,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             }
         });
     }
+    function showPassword(selector) {
+        if( selector[0].type == 'password') {
+            selector[0].type = 'text' ;
+        } else {
+            selector[0].type = 'password';
+        }
+    }
+
 });
