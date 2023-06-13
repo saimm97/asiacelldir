@@ -359,6 +359,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $resultRedirect->setPath('*/*/');
             return $resultRedirect;
         }
+
         $mobile = $this->getRequest()->getParam('mobile_number');
         $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load();
 
@@ -378,13 +379,14 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $redirectUrl = $this->session->getBeforeAuthUrl();
             $this->checkPasswordConfirmation($password, $confirmation);
             if ($customer->getFirstname() == null) {
-                $customer->setFirstname("      ");
+                $customer->setFirstname(" ");
             }
-
             if ($customer->getLastname() == null) {
-                $customer->setLastname("      ");
+                $customer->setLastname("  ");
             }
-
+            if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
+                $customer->setEmail($mobile . '@asiacell.com');
+            }
 //            if ($mobile) {
 //                $redirectUrl = $this->getRequest()->getParam('otp_url');
 //            }
@@ -487,7 +489,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                     'If you are a registered VAT customer, please <a href="%1">click here</a> to enter your shipping address for proper VAT calculation.',
                     $this->urlModel->getUrl('customer/address/edit')
                 );
-            // @codingStandardsIgnoreEnd
+                // @codingStandardsIgnoreEnd
             } else {
                 // @codingStandardsIgnoreStart
                 $message = __(

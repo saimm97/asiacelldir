@@ -8,11 +8,13 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
     $(".resend_otp").click(function(e) {
         // e.preventDefault();
+        jQuery('#responce').text(' ');
+        jQuery('#responce').empty();
         resendOTP();
         return false;
     });
     function SetOTPTimer() {
-        $("#otp_timer").text('');
+        document.getElementById("otp_timer").innerHTML = " ";
         // Set the date we're counting down to
         var currentDate = new Date();
         var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
@@ -37,9 +39,10 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             document.getElementById("otp_timer").innerHTML = seconds + ' seconds';
 
             // If the count down is finished, write some text
+
             if (distance < 0) {
                 clearInterval(interval);
-                document.getElementById("otp_timer").innerHTML = "EXPIRED";
+                document.getElementById("otp_timer").innerHTML = " ";
                 $('.resend_otp').show();
                 var message = 'PIN expired.';
                 jQuery('#responce').text(message);
@@ -71,7 +74,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             jQuery('#responce').text(message);
         } else {
             // if (otps != "" && $.isNumeric(otps) && otps > 0) {
-                validatesOtp(otps);
+            validatesOtp(otps);
             // } else {
             //     var message = 'Please enter a valid number.';
             //     jQuery('#responce').text(message);
@@ -114,7 +117,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 console.log(result)
                 if (result.success) {
                     $('#response').text(result.message);
-                   window.location.href = result.url ;
+                    window.location.href = result.url ;
                 } else if (result.error) {
                     $('#response').text(result.message);
                     sendMobileOtpAjax();
@@ -131,7 +134,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     function resendOTP() {
         $('.submit_otp').show();
         // if (!$('.resend_otp').hasClass('disabled')) {
-            sendMobileOtpAjax(1);
+        sendMobileOtpAjax(1);
         document.getElementById("otp_timer").innerHTML = '';
         SetOTPTimer();
         // }
@@ -176,7 +179,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
                 console.log(result)
                 if(result.success )
-                $('.check_otp').removeProp('disabled');
+                    $('.check_otp').removeProp('disabled');
                 // window.location.href = $('#otp_verify').val();
                 $('#form-validate').hide();
                 $('#OTPcontainer').show();

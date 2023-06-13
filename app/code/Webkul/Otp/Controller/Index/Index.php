@@ -66,6 +66,10 @@ class Index extends Action
      */
     protected $helper;
 
+    private $customerRepository;
+
+    private $customers;
+
     /**
      * @param \Magento\Framework\Translate\Inline\StateInterface $inlineTranslation
      * @param \Magento\Framework\Mail\Template\TransportBuilder $transportBuilder
@@ -119,15 +123,32 @@ class Index extends Action
             if ($this->formKeyValidator->validate($this->getRequest())) {
                 $storeScope = \Magento\Store\Model\ScopeInterface::SCOPE_STORE;
                 $data = $this->getRequest()->getParams();
+                $message = '';
 
                 if (isset($data['mobile']) && !empty($data['mobile'])) {
                     $password = rand(1000, 9999);
                     $mobile = $data['mobile'];
+
                     if (isset($data['country_code']) && !empty($data['country_code'])) {
                         $callingCode = $data['country_code'];
                         $mobile = $callingCode . $mobile;
                     }
                     $collection = $this->otpRepositoryInterface->getByEmail($mobile);
+                    $customerEmail = $this->getRequest()->getParam('customerEmail');
+                    if (isset($customerEmail)) {
+                        $customerModel = $this->_objectManager->create('Magento\Customer\Model\Customer');
+                        $customerModel->setWebsiteId(1); //Here 1 means Store ID**
+                        $currentCustomer = $customerModel->loadByEmail($customerEmail);
+
+                        if (isset($currentCustomer)) {
+                            $currentCustomer->setCustomerOtp($password);
+                            $customerModel->save($currentCustomer);
+                            $result = ['error'=> false, 'success'=> true, 'message' => __('OTP saved in Database')];
+                        } else {
+                            $result = ['error'=> true, 'success'=> false, 'message' => __("Customer hasn't registered. Please Register first")];
+                        }
+                    }
+
                     if (is_array($collection->getData())) {
                         $collection->setEmail($mobile);
                         $collection->setOtp($password);
@@ -137,8 +158,10 @@ class Index extends Action
                         $this->otpInterface->setOtp($password);
                         $this->otpRepositoryInterface->save($this->otpInterface);
                     }
+//                    $results = $this->sendOTPToPhone($mobile, $password);
+                    return $this->resultJson->create()->setData($result);
+//                    return $this->resultJson->create()->setData(['error'=>false,'success'=> true, 'message'=>$message]);
 
-                    $results = $this->sendOTPToPhone($mobile, $password);
                     $msg = 'mobile number';
                     if ($results['error_msg'] == '') {
                         if (isset($data['resend']) && $data['resend'] == 1) {
