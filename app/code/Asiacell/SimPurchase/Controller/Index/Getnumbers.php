@@ -1,4 +1,10 @@
 <?php
+/**
+ * @category   Asiacell
+ * @package    Asiacell_SimPurchase
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
 namespace Asiacell\SimPurchase\Controller\Index;
 
 use Magento\Framework\App\Action\Context;
@@ -7,31 +13,83 @@ use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\HTTP\Client\Curl;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
+use Magento\Customer\Model\Session;
+use Magento\Framework\Serialize\Serializer\Json;
 
+/**
+ * Search Vanity Number
+ */
 class Getnumbers extends \Magento\Framework\App\Action\Action
 {
+    /**
+     * @var ResultFactory 
+     */
     protected $resultFactory;
 
+    /**
+     * @var PsrLoggerInterface
+     */
     private $logger;
     
+    /**
+     * @var ManagerInterface
+     */
     protected $messageManager;
 
-    private $curlClient;
-    
+    /**
+     * @var Curl
+     */
+    private $_curlClient;
+
+    /**
+     * @var GeneralConfig
+     */
+    protected $_generalConfigHelper;
+
+    /**
+     * @var Session
+     */
+    protected $_customerSession;
+
+    /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
+     * @param Context $context
+     * @param ResultFactory $resultFactory,
+     * @param PsrLoggerInterface $logger,
+     * @param ManagerInterface $messageManager,
+     * @param Curl $curlClient
+     * @param GeneralConfig $generalConfigHelper,
+     * @param Session $customerSession
+     * @param Json $json
+     */
     public function __construct(
         Context $context,
         ResultFactory $resultFactory,
         PsrLoggerInterface $logger,
         ManagerInterface $messageManager,
-        Curl $curl
+        Curl $curlClient,
+        GeneralConfig $generalConfigHelper,
+        Session $customerSession,
+        Json $json
     ) {
         $this->resultFactory = $resultFactory;
         $this->logger = $logger;
         $this->messageManager = $messageManager;
-        $this->curlClient = $curl;
+        $this->_curlClient = $curlClient;
+        $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_customerSession = $customerSession;
+        $this->_json = $json; 
         parent::__construct($context);
     }
 
+    /**
+     * Find the vanity number based on given input
+     */
     public function execute()
     {
         $data = $this->getRequest()->getPost();
@@ -57,7 +115,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         ]
                     );
                 } catch (\Exception $e) {
-                    $this->logger->critical('Ooredoo GetNumbers error');
+                    $this->logger->critical('Aisacell GetNumbers error');
                     $this->logger->critical($e);
                     $resultJson->setData(
                         [
@@ -79,31 +137,152 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
 
         return $resultJson;
     }
+
+    /**
+     * Validate post data with required params
+     * 
+     * @return boolean
+     */
     protected function _validatePostData($data)
     {
         $validate = true;
-        if (trim($data['number_type']) === '') {
+        if (isset($data['number_type']) && trim($data['number_type']) === '') {
             $validate = false;
         }
-        if (trim($data['product_id']) === '') {
+        if (isset($data['product_id']) && trim($data['product_id']) === '') {
             $validate = false;
         }
-        if (trim($data['number_search']) === '') {
+        if (isset($data['number_search']) && trim($data['number_search']) === '') {
             $validate = false;
         }
         return $validate;
     }
+
+    /**
+     * Get customer phone number
+     * 
+     */
+    public function getCustomerNumber()
+    {
+        $msisdn = '';
+        if ($this->_customerSession->isLoggedIn()) {
+            $customer = $this->_customerSession->getCustomer();
+            $msisdn = $customer->getMobileNumber();
+        }
+        return $msisdn;
+    }
+
+    /**
+     * Get available numbers
+     */
     public function getAvailableNumbers($params = [])
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/NumbersApi.txt');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SearchNumbersApi.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('getAvailableNumbers');
+        $this->logger->debug('getAvailableNumbers');
+
         $result = [];
-        if (is_array($params) && !empty($params)) {
-            $logger->info('params');
-            $logger->info(print_r($params, true));
-            $apiUrl = '';
+        $requestData = [];
+        $responseData = [];
+        try {
+            if (is_array($params) && !empty($params)) {
+                $this->logger->debug('params');
+                $this->logger->debug(print_r($params, true));
+                if (isset($params['number_search']) && trim($params['number_search']) != '') {
+                    $token = $this->_generalConfigHelper->getGeneratedToken();
+                    $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                    $authToken = "Bearer ".$token;
+                    $hostURL = $this->_generalConfigHelper->getHostURL();
+                    $searchNumberAPI = "https://".$hostURL."/v1/apigee/vanity/iscesearchnumber";
+    
+                    $requestData['msisdn'] = $this->getCustomerNumber();
+                    $requestData['action'] = "ODP_SEARCH_VANITY";
+                    $requestData['submsisdn'] = $params['number_search'];
+                    $requestData['classid'] = "null";
+                    $requestData['page'] = "1";
+                    $requestData['limit'] = "10";
+                    $requestData['channelid'] = $this->_generalConfigHelper->getChannelId();
+                    $requestDataJson = $this->_json->serialize($requestData);
+    
+                    $headers = [
+                        'Authorization: '.$authToken,
+                        'x-apikey: '.$merchantApiKey,
+                        'Content-Type: application/json; charset=utf-8',
+                        'Content-Length: '.strlen($this->_json->serialize($requestDataJson))
+                    ];
+                    
+                    $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
+                    $this->_curlClient->setOption(CURLOPT_ENCODING, "");
+                    $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
+                    $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+                    $this->_curlClient->setTimeout(5);
+                    $this->_curlClient->setHeaders($headers);
+                    $this->_curlClient->post($searchNumberAPI, $requestDataJson);
+                    $response = $this->_curlClient->getBody();
+                    $logger->info($response);
+                    $responseDataDecoded = $this->_json->unserialize($requestData);
+                    $logger->info($responseDataDecoded);
+                    if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                        foreach ($responseDataDecoded['Result'] as $key => $availableNumber) {
+                            $responseData[$key]['CLASS_ID'] = $availableNumber['CLASS_ID'];
+                            $responseData[$key]['CLASS_NAME'] = $availableNumber['CLASS_NAME'];
+                            $responseData[$key]['CLASS_NAME_EN'] = $availableNumber['CLASS_NAME_EN'];
+                            $responseData[$key]['CLASS_NAME_AR'] = $availableNumber['CLASS_NAME_AR'];
+                            $responseData[$key]['CLASS_NAME_KU'] = $availableNumber['CLASS_NAME_KU'];
+                            $responseData[$key]['msisdn'] = $availableNumber['msisdn'];
+                        }
+                    }
+                }
+            }
+            $logger->info($responseData);
+            return $responseData;
+        } catch (\Exception $e) {
+            $this->logger->critical('getAvailableNumbers Error message', ['exception' => $e]);
+            $logger->info("getAvailableNumbers Error message", ['exception' => $e]);
+        }
+        $availableNumbers = [
+            "Result" => [
+                ["CLASS_ID" => 6.0, "CLASS_NAME" => "Regular-Normal", "CLASS_NAME_EN" => "Regular Line", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021391"],
+                ["CLASS_ID" => 209.0, "CLASS_NAME" => "Gold", "CLASS_NAME_EN" => "Gold", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021392"],
+                ["CLASS_ID" => 768.0, "CLASS_NAME" => "Platinum", "CLASS_NAME_EN" => "Platinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021393"],
+                ["CLASS_ID" => 211.0, "CLASS_NAME" => "Yakoot", "CLASS_NAME_EN" => "Yakoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021394"],
+                ["CLASS_ID" => 8.0, "CLASS_NAME" => "YoozRegular", "CLASS_NAME_EN" => "Yooz", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021395"],
+                ["CLASS_ID" => 9.0, "CLASS_NAME" => "YoozSilver", "CLASS_NAME_EN" => "Silver YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021396"],
+                ["CLASS_ID" => 10.0, "CLASS_NAME" => "Gold", "CLASS_NAME_EN" => "Gold YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021397"],
+                ["CLASS_ID" => 11.0, "CLASS_NAME" => "YoozGold+", "CLASS_NAME_EN" => "Gold+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021398"],
+                ["CLASS_ID" => 12.0, "CLASS_NAME" => "YoozPlatinum", "CLASS_NAME_EN" => "Platinum YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021399"],
+                ["CLASS_ID" => 13.0, "CLASS_NAME" => "YoozPlatinum+", "CLASS_NAME_EN" => "Platinum+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021491"],
+                ["CLASS_ID" => 14.0, "CLASS_NAME" => "YoozYaqoot", "CLASS_NAME_EN" => "Yaqoot YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021492"],
+                ["CLASS_ID" => 15.0, "CLASS_NAME" => "YoozYaqoot+", "CLASS_NAME_EN" => "Yaqoot+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021493"],
+                ["CLASS_ID" => 16.0, "CLASS_NAME" => "YoozYaqoot++", "CLASS_NAME_EN" => "Yaqoot++ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021494"],
+                ["CLASS_ID" => 13600.0, "CLASS_NAME" => "EliteRegular", "CLASS_NAME_EN" => "EliteRegular", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021495"],
+                ["CLASS_ID" => 13601.0, "CLASS_NAME" => "EliteSilver", "CLASS_NAME_EN" => "EliteSilver", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021496"],
+                ["CLASS_ID" => 13602.0, "CLASS_NAME" => "EliteGold", "CLASS_NAME_EN" => "EliteGold", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021497"],
+                ["CLASS_ID" => 13603.0, "CLASS_NAME" => "EliteGold+", "CLASS_NAME_EN" => "EliteGold+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021498"],
+                ["CLASS_ID" => 13604.0, "CLASS_NAME" => "ElitePlatinum", "CLASS_NAME_EN" => "ElitePlatinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021499"],
+                ["CLASS_ID" => 13605.0, "CLASS_NAME" => "ElitePlatinum+", "CLASS_NAME_EN" => "ElitePlatinum+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021500"],
+                ["CLASS_ID" => 13609.0, "CLASS_NAME" => "EliteUpfrontPlatinum", "CLASS_NAME_EN" => "EliteUpfrontPlatinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021501"],
+                ["CLASS_ID" => 13606.0, "CLASS_NAME" => "EliteYakoot", "CLASS_NAME_EN" => "EliteYakoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021502"],
+                ["CLASS_ID" => 13607.0, "CLASS_NAME" => "EliteYakoot+", "CLASS_NAME_EN" => "EliteYakoot+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021503"],
+                ["CLASS_ID" => 13608.0, "CLASS_NAME" => "EliteYakoot++", "CLASS_NAME_EN" => "EliteYakoot++", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021504"],
+                ["CLASS_ID" => 13611.0, "CLASS_NAME" => "EliteUpfrontYaqoot", "CLASS_NAME_EN" => "Elite 120 yearly Yaqoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021505"],
+            ]
+        ];
+        if (isset($availableNumbers['Result']) && !empty($availableNumbers['Result'])) {
+            foreach ($availableNumbers['Result'] as $key => $availableNumber) {
+                $responseData[$key]['CLASS_ID'] = $availableNumber['CLASS_ID'];
+                $responseData[$key]['CLASS_NAME'] = $availableNumber['CLASS_NAME'];
+                $responseData[$key]['CLASS_NAME_EN'] = $availableNumber['CLASS_NAME_EN'];
+                $responseData[$key]['CLASS_NAME_AR'] = $availableNumber['CLASS_NAME_AR'];
+                $responseData[$key]['CLASS_NAME_KU'] = $availableNumber['CLASS_NAME_KU'];
+                $responseData[$key]['msisdn'] = $availableNumber['msisdn'];
+            }
+        }
+        return $responseData;
+        
+            /*$apiUrl = '';
             $xml_post_string = '';
             /* if (isset($params['number_search']) && trim($params['number_search']) != '') {
                 $queryParam = "MNM_MOBILE_NUMBER LIKE '%".$params['number_search']."%'";
@@ -113,7 +292,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                 $child = $xml->xpath('//ser:getAvailableNumbersBeanIn')[0]->addChild('ser:QUERY_PATTERN', $queryParam);
                 $xml_post_string = $xml->asXML();
             } */
-            try {
+            /*try {
                 $response = '';
                 $logger->info('apiUrl');
                 $logger->info($apiUrl);
@@ -122,7 +301,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                 /* $this->curlClient->addHeader("Content-Type", "text/xml");
                 $this->curlClient->post($apiUrl, $xml_post_string);
                 $response = $this->curlClient->getBody(); */
-                $logger->info('response');
+                /*$logger->info('response');
                 $logger->info($response);
                     $response = '<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
                         <env:Header/>
@@ -230,6 +409,6 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
         }
         $logger->info('+++++++++++++++++++++++++++++++++++++');
 
-        return $result;
+        return $result;*/
     }
 }
