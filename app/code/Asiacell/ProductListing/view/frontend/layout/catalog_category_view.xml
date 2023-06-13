@@ -32,9 +32,9 @@
             </container>
         </referenceContainer>
         <referenceContainer name="content">
-            <block class="Magento\Catalog\Block\Category\View" name="category.oneee"
-                   template="Asiacell_ProductListing::footer_content.phtml">
-            </block>
+<!--            <block class="Magento\Catalog\Block\Category\View" name="category.oneee"-->
+<!--                   template="Asiacell_ProductListing::footer_content.phtml">-->
+<!--            </block>-->
             <block class="Asiacell\ProductListing\Block\Category\View" name="category.products"
                    template="Asiacell_ProductListing::category/products.phtml">
                 <block class="Magento\Catalog\Block\Product\ListProduct" name="category.products.list" as="product_list"
@@ -61,6 +61,10 @@
                         <item name="compareProductLink" xsi:type="string">.action.tocompare</item>
                     </argument>
                 </arguments>
+            </block>
+
+            <block class="Magento\Catalog\Block\Category\View" name="category.backtotop"
+                   template="Asiacell_ProductListing::product/back_to_top.phtml">
             </block>
         </referenceContainer>
         <referenceBlock name="category.products.list">

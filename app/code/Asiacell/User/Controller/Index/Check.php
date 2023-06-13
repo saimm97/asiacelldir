@@ -91,10 +91,10 @@ class Check extends Action
             $customer->loadByEmail($email);
                 if ($customer->getId()) {
                      $result=true;
-                     $message= "";
+                     $message= "Customer already registered with email";
                 }else{
                     $result=false;
-                    $message= "Enter a valid register email";
+                    $message= "Customer not registered";
                 }
         
         }

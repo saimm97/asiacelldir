@@ -8,11 +8,13 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
     $(".resend_otp").click(function(e) {
         // e.preventDefault();
+        jQuery('#responce').text(' ');
+        jQuery('#responce').empty();
         resendOTP();
         return false;
     });
     function SetOTPTimer() {
-        $("#otp_timer").text('');
+        document.getElementById("otp_timer").innerHTML = " ";
         // Set the date we're counting down to
         var currentDate = new Date();
         var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
@@ -37,9 +39,10 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             document.getElementById("otp_timer").innerHTML = seconds + ' seconds';
 
             // If the count down is finished, write some text
+
             if (distance < 0) {
                 clearInterval(interval);
-                document.getElementById("otp_timer").innerHTML = "EXPIRED";
+                document.getElementById("otp_timer").innerHTML = " ";
                 $('.resend_otp').show();
                 var message = 'PIN expired.';
                 jQuery('#responce').text(message);

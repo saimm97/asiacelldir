@@ -85,12 +85,13 @@
                                     <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
                                     <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
                                     <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
+                                    <input type="hidden" class="user-prepaid-payment" name=user-prepaid-payment" value='' />
 
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
                                             <div class="">
-                                                <input id="number-search" type="number" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                <input id="number-search" type="number" onKeyPress="if(this.value.length==11) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
                                                 <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 11 numbers of your choice')); ?></label>
                                             </div>
@@ -107,7 +108,7 @@
                                                 <h1>Start</h1>
                                             </div>
                                         </div>
-                                        <div class="purchase_options" style="display:none;">
+                                        <div class="purchase_options number_purchase_options" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Options')) ?></div>
                                             <div class="radio_options">
                                                 <div class="poption reserve_radio selected_purchase_option">
@@ -124,8 +125,23 @@
                                         </div>
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
-                                            <input id="contact_num" type="number" maxlength="10" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                             <div class="error field-error contact-number-error d-none"><?= $block->escapeHtmlAttr(__('Enter Asiacell Number')); ?></div>
+                                        </div>
+                                        <div class="payment_method purchase_options" style="display:none;">
+                                            <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
+                                            <div class="radio_options">
+                                                <div class="poption ccard selected_purchase_option">
+                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('card')) ?>" checked />
+                                                    <span class="checkmark"></span>
+                                                    <label><?= $block->escapeHtml(__('Credit Card')) ?></label>
+                                                </div>
+                                                <div class="poption cash">
+                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Cash')) ?>" />
+                                                    <span class="checkmark"></span>
+                                                    <label><?= $block->escapeHtml(__('Cash')) ?></label>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="back_proceed_buttons">
                                             <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
@@ -298,16 +314,35 @@
                 //$(this).find('.sp_order_summary .product-reservation-price').show();
                 //$(this).find('.sp_order_summary .product-main-price').show();
             });
-
+            $(document).on('click','.number_options_buttons button',function(){
+                $('.number_options_buttons button.active').removeClass('active');
+                $(this).addClass('active');
+                var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
+                var ele = $(this),
+                search_val = 7730;
+                getNumbers(ele,'free',pid,search_val);
+                $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
+                $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
+                $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
+                $('.spcat_content.tab-active').find('.sp_order_summary').show();
+            });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content.tab-active').find('.cat_pro_details').hide();
                 $(this).closest('.spcat_content.tab-active').find('.spcat_desc').hide();
                 $(this).closest('.spcat_content.tab-active').find('.number_order_details').show();
+                var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
+                var ele = $(this),
+                search_val = 7730;
+                getNumbers(ele,'free',pid,search_val);
+                $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
+                $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
+                $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
+                $('.spcat_content.tab-active').find('.sp_order_summary').show();
             });
 
             $(document).on('click','.sp_continue',function(){
                 $(this).closest('.spcat_content.tab-active').find('.purchase_options').show();
-                $(this).closest('.spcat_content.tab-active').find('.purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
+                $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
                 $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
                 $('.spcat_content.tab-active .poption buy_radio').addClass('selected_purchase_option');
                 $(this).hide();
@@ -316,7 +351,7 @@
 
             $(document).on('click','.sp_proceed',function(){
                 var contactNum = $(this).closest('.spcat_content.tab-active').find('#contact_num').val();
-                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".purchase_options input[name='purchase_option_val']:checked").val();
+                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
@@ -378,15 +413,14 @@
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber); 
             });
 
-            $(document).on('click','.poption',function(){
+            $(document).on('click','.number_purchase_options .poption',function(){
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.poption').removeClass('selected_purchase_option');
                 $(this).closest('.spcat_content.tab-active').find('.radio_options').find('.purchase_option_val').prop("checked",0);
                 $(this).closest('.spcat_content.tab-active').find('.radio_options').find('.purchase_option_val').removeAttr("checked");
                 $(this).addClass('selected_purchase_option');
                 $(this).find('.purchase_option_val').prop("checked", 1);
-                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".purchase_options input[name='purchase_option_val']:checked").val();
+                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-prepaid-option').val(selectedOpt.toLowerCase());
-                
                 if(selectedOpt){
                     var selectedprice = '';
                     var finalCalculatedPrice = '';
@@ -395,12 +429,13 @@
                         $('.spcat_content.tab-active .product-reservation-price').hide();
                         selectedprice = $('.spcat_content.tab-active .product-main-price .order-number-price').val();
                         $(this).closest('.spcat_content.tab-active').find('.contact_number_div').hide();
+                        $(this).closest('.spcat_content.tab-active').find('.payment_method').hide();
                     } else {
                         $('.spcat_content.tab-active .product-main-price').hide();
                         $('.spcat_content.tab-active .product-reservation-price').show();
                         selectedprice = $('.product-reservation-price .order-number-reservation').val();
                         $(this).closest('.spcat_content.tab-active').find('.contact_number_div').show();
-                        
+                        $(this).closest('.spcat_content.tab-active').find('.payment_method').show();
                     }
 
                     finalCalculatedPrice = parseInt(selectedprice);
@@ -427,6 +462,14 @@
                     $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
                 }
             });
+
+            $(document).on('click','.payment_method .poption',function(){
+                $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.payment_method .poption').removeClass('selected_purchase_option');
+                $(this).addClass('selected_purchase_option');
+                $(this).find('.payment_option_val').prop("checked", 1);
+                var selectedOpt = $('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").val();
+                $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-prepaid-payment').val(selectedOpt.toLowerCase());
+            });
         });
 
         function addCommas(price) {
@@ -446,15 +489,16 @@
         var numberCarouselDotTodisplay = 5;
         
         function getNumbers(ele, number_type = 'free', productId, number_search = '') {
-            var numberCarousel = ele.closest('.create_own_number_container').find('.numbers-list-container');
-            ele.closest('.create_own_number_container').find('.number-selected').val(0);
-            ele.closest('.create_own_number_container').find('.numbers-list-container').html('');
+            var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
+            $('.create_own_number_container').find('.number-selected').val(0);
+            $('.create_own_number_container').find('.numbers-list-container').html('');
             var postData = [];
             postData.push(
                 { name: 'number_type', value: number_type },
                 { name: 'number_search', value: number_search },
                 { name: 'product_id', value: productId }
             );
+            
             $.ajax({
                 url: urlBuilder.build('simpurchase/index/getnumbers'),
                 type: 'POST',
@@ -469,19 +513,20 @@
                             itemToCombine = 10;
                             numberCarouselDotTodisplay = 3;
                         }
+                        console.log('numbersResponse',numbersResponse);
                         updateNumberCarousel(ele, numbersResponse, itemToCombine, numberCarouselDotTodisplay);
                     } else {
                         
                     }
                 },
                 error: function (data) {
-                    ele.closest('.create_own_number_container').find('.numbers-list-container').html('');
+                    $('.create_own_number_container').find('.numbers-list-container').html('');
                 }
             });
         }
 
         function updateNumberCarousel(ele, data, itemToCombine, dotTodisplay) {
-            var numberCarousel = ele.closest('.create_own_number_container').find('.numbers-list-container');
+            var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
             if (data) {
                 var totalCount = data.message.length,
                     checkedAttr = '',
@@ -496,7 +541,7 @@
                     if (i == 0) {
                         checkedAttr = 'checked';
                         selectedClass = ' selected-number';
-                        ele.closest('.create_own_number_container').find('.number-selected').val(1);
+                        $('.create_own_number_container').find('.number-selected').val(1);
                         firstNumber = numberData.msisdn;
                     }
                     if(n%itemToCombine == 1){optStrs +='<div class="item">';}
@@ -505,7 +550,7 @@
                     if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
                     n++;
                 }
-                ele.closest('.create_own_number_container').find('.user-selected-number').text(firstNumber);
+                $('.create_own_number_container').find('.user-selected-number').text(firstNumber);
                 numberCarousel.trigger('destroy.owl.carousel');
                 numberCarousel.html(optStrs);
                 numberCarousel.owlCarousel({
@@ -515,20 +560,20 @@
                     dots: true,
                     margin: 10
                 });
-                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');
+                $('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');
                 var j = 1;
-                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function() {
+                $('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function() {
                     $(this).text(j);
                     j++;
                 });
                 var curIndex = 0;
                 var calcIndex = 0;
-                var totalLength = ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').length;
+                var totalLength = $('.create_own_number_container').find('.numbers-list-container .owl-dot').length;
                 var owlCarouselInterval;
                 owlCarouselInterval = setInterval(function() {
                     if (totalLength > 0) {
                         calcIndex = dotTodisplay + curIndex;
-                        ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function(i, el) {
+                        $('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function(i, el) {
                             if (calcIndex <= totalLength) {
                                 if (i >= curIndex && i < calcIndex) {
                                     $(el).removeClass('d-none');
@@ -546,9 +591,9 @@
                         clearInterval(owlCarouselInterval);
                     }
                 }, 100);
-                ele.closest('.create_own_number_container').find('.numbers-list-container .owl-dots').removeClass('d-none');
-                ele.closest('.create_own_number_container').find('.numbers-list-block').removeClass('d-none');
-                ele.closest('.create_own_number_container').find('.number-item-container.selected-number .toggle-number-select').trigger('click');
+                $('.create_own_number_container').find('.numbers-list-container .owl-dots').removeClass('d-none');
+                $('.create_own_number_container').find('.numbers-list-block').removeClass('d-none');
+                $('.create_own_number_container').find('.number-item-container.selected-number .toggle-number-select').trigger('click');
             }
         }
 
@@ -556,6 +601,7 @@
             $('.number-selection-confirm').attr('disabled', true);
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
+            var paytype = $('.spcat_content.tab-active').find('.user-prepaid-payment').val();
             postData.push(
                 { name: 'form_key', value: formKey },
                 { name: 'product_id', value: pid },
@@ -567,7 +613,8 @@
                 { name: 'sim_type', value: simtype },
                 { name: 'offer_price', value: offerPrice },
                 { name: 'discount_price', value: discountPrice },
-                { name: 'vat_price', value: vatPrice }
+                { name: 'vat_price', value: vatPrice },
+                { name: 'pay_type', value: paytype }
             );
             if ($('.is-postpaid-user').val() == 1) {
                 postData.push({
@@ -612,63 +659,6 @@
                         }
                     }
                     $('.number-selection-confirm').removeAttr('disabled');
-                    
-                    /********GTM script***********/
-                    if (typeof dataLayer !== 'undefined') {
-                        var productSku = $('.selected-child-product-sku').val(),
-                            productName = $('.selected-child-product-name').val(),
-                            productBrand = '',
-                            categoryName = '',
-                            productPrice = $('.product-upfront-price').val();
-                        console.log("productSku:"+productSku);
-                        console.log("productName:"+productName);
-                        console.log("productPrice:"+productPrice);
-                        dataLayer.push({ ecommerce: null });  // Clear the previous ecommerce object.
-                        dataLayer.push({
-                          event: "view_item",
-                          ecommerce: {
-                              currency: "IQD",
-                              value: productPrice,
-                            items: [
-                            {
-                              item_id: productSku,
-                              item_name: productName,
-                              currency: "IQD",
-                              discount: 0,
-                              index: 0,
-                              item_brand: productBrand,
-                              item_category: categoryName,
-                              item_list_name: categoryName,
-                              price: productPrice,
-                              quantity: 1
-                            }
-                            ]
-                          }
-                        });
-                        dataLayer.push({
-                            ecommerce: null
-                        }); // Clear the previous ecommerce object.
-                        dataLayer.push({
-                            event: "add_to_cart",
-                            ecommerce: {
-                                currency: "KWD",
-                                value: productPrice,
-                                items: [{
-                                    item_id: productSku,
-                                    item_name: productName,
-                                    currency: "KWD",
-                                    discount: 0,
-                                    index: 0,
-                                    item_brand: productBrand,
-                                    item_category: categoryName,
-                                    item_list_name: categoryName,
-                                    price: productPrice,
-                                    quantity: 1
-                                }]
-                            }
-                        });
-                    }
-                    /********GTM script***********/
                 },
                 error: function (data) {
                 }
