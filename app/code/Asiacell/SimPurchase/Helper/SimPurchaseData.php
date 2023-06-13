@@ -17,9 +17,19 @@ use Magento\Framework\Pricing\PriceCurrencyInterface;
  */
 class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
 {
-    const SIM_PURCHASE_CATEGORY_ID = 'sim_purchase/general/sim_category_id';
+    const SIM_PURCHASE_CATEGORY_ID = 'discovery_api/general/sim_category_id';
 
-    const SIM_PURCHASE_RESERVATION_FEE = 'sim_purchase/general/sim_reservation_fee';
+    const NUMBER_RESERVATION_API_URL = 'discovery_api/reservenumber_settings/api_url';
+
+    const NUMBER_RESERVATION_OPERATION_NAME = 'discovery_api/reservenumber_settings/operation_name';
+
+    const NUMBER_RESERVATION_PRODUCT_ID = 'discovery_api/reservenumber_settings/product_id';
+
+    const NUMBER_RESERVATION_CHANNEL_ID = 'discovery_api/reservenumber_settings/channel_id';
+
+    const NUMBER_RESERVATION_ORIGIN_NODE_TYPE = 'discovery_api/reservenumber_settings/origin_node_type';
+
+    const SIM_PURCHASE_RESERVATION_FEE = 'discovery_api/reservenumber_settings/sim_reservation_fee';
   
     /**
      * @var StoreManagerInterface
@@ -77,6 +87,76 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
             $this->storeManager->getStore()->getId()
         );
     }
+
+    /**
+     * Return number reservation api url
+     * 
+     * @return null|string
+     */
+    public function getNumberReservationApiUrl()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_RESERVATION_API_URL,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return number reservation operation name
+     * 
+     * @return null|string
+     */
+    public function getNumberReservationOperationName()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_RESERVATION_OPERATION_NAME,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return number reservation product id
+     * 
+     * @return null|number
+     */
+    public function getNumberReservationProductId()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_RESERVATION_PRODUCT_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return number reservation channel id
+     * 
+     * @return null|number
+     */
+    public function getNumberReservationChannelId()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_RESERVATION_CHANNEL_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return number reservation origin node type
+     * 
+     * @return null|string
+     */
+    public function getNumberReservationOriginNodeType()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_RESERVATION_ORIGIN_NODE_TYPE,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
     
     /**
      * Return store base url
@@ -106,5 +186,15 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     public function getFormatedPrice($amount)
     {
         return $this->priceCurrency->format($amount, true, false);
+    }
+
+    /**
+     * get URL
+     *
+     * @return URL
+     */
+    public function getUrl($route, $params = [])
+    {
+        return $this->_getUrl($route, $params);
     }
 }
