@@ -58,7 +58,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             $('#privacyError').hide();
         }
 
-        var code = $('.iti__selected-dial-code').html() ;
+       var code = $('.iti__selected-dial-code').html() ;
         var iraq = '764' ;
         $('#privacyStatement').after(`<input type='hidden' name='country_code1' id='country_code1' value=${iraq}>`);
     });

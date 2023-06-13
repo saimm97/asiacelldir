@@ -74,7 +74,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             jQuery('#responce').text(message);
         } else {
             // if (otps != "" && $.isNumeric(otps) && otps > 0) {
-            validatesOtp(otps);
+                validatesOtp(otps);
             // } else {
             //     var message = 'Please enter a valid number.';
             //     jQuery('#responce').text(message);
@@ -117,7 +117,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 console.log(result)
                 if (result.success) {
                     $('#response').text(result.message);
-                    window.location.href = result.url ;
+                   window.location.href = result.url ;
                 } else if (result.error) {
                     $('#response').text(result.message);
                     sendMobileOtpAjax();
@@ -134,7 +134,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     function resendOTP() {
         $('.submit_otp').show();
         // if (!$('.resend_otp').hasClass('disabled')) {
-        sendMobileOtpAjax(1);
+            sendMobileOtpAjax(1);
         document.getElementById("otp_timer").innerHTML = '';
         SetOTPTimer();
         // }
@@ -179,7 +179,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
                 console.log(result)
                 if(result.success )
-                    $('.check_otp').removeProp('disabled');
+                $('.check_otp').removeProp('disabled');
                 // window.location.href = $('#otp_verify').val();
                 $('#form-validate').hide();
                 $('#OTPcontainer').show();
