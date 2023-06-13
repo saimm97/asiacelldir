@@ -25,7 +25,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            if ( inputValue.length == 0){ $(".register").hide(); $(".new-customer").show();}
+            /*if ( inputValue.length == 0){ $(".register").hide(); $(".new-customer").show();}*/
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -37,7 +37,7 @@ define([
                 $(this).removeAttr('validate-mobile-number');
                 $(this).attr('email', true);   
                  $('#login-label').html(label).css('color', '#999999');
-                var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{2,4}/.test(inputValue);
+                var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{3,4}/.test(inputValue);
                 if(!re) {
                     //$('.error').show().html("Enter a valid register email");  
                 } else {
@@ -99,7 +99,7 @@ define([
                           },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
-                    $(".error").html(""); $(".register").hide();$(".new-customer").show();
+                    $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
                 }
@@ -136,16 +136,21 @@ define([
                             $('#login-label').html('MOBILE NUMBER').css('color', 'red');
                             $('#email').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
-                            $(".register").show();
-                            $(".new-customer").hide();
+                            setTimeout(function() {
+                            var type ="mobile";    
+                            var emailredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + cmobile;  
+                            window.location.replace(emailredirect);
+                            }, 2000);
+                            /*$(".register").show();
+                            $(".new-customer").hide();*/
                         }else{  
                            console.log(" mobile exist");
                             $('.error').html(''); 
                             $('.user_number').text(cmobile);
                             //$myModal.modal('openModal');
                             var otpapiresponce = otpapisend();
-                            $(".register").hide();
-                            $(".new-customer").show();
+                            /*$(".register").hide();
+                            $(".new-customer").show();*/
                             $("#user-login").css("display", "none");
                             $("#otp_wrap").css("display", "block");
                         }    
@@ -194,16 +199,18 @@ define([
             type: 'POST',
             data:{emailId:inputValue},
             success: function(data){
-                //console.log(data);
-                if (data.customer== true) {
-                    $(".display").show(); $(".error").html(""); 
-                    $(".register").hide();
-                    $(".new-customer").show();
-                }else{ 
+                console.log(data);
+                if (data.customer != true) { 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
-                    $(".register").show();
-                    $(".new-customer").hide();
-                } 
+                    setTimeout(function() {
+                        var type ="email";    
+                        var emailredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + inputValue;  
+                        window.location.replace(emailredirect);
+                    }, 2000); 
+                }else{
+                    $(".display").show(); $(".error").html("");
+                }
+
 
             }
           }); 
