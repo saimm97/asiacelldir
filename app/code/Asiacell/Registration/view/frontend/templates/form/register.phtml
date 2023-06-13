@@ -76,19 +76,19 @@ if ($logintypes=='email') {
 
             <div id="userProfile">
 
-                <?php if (isset($type) && $type == 'mobile'): ?>
-                    <div class="field">
-                        <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
-                        <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                    </div>
+            <?php if (isset($type) && $type == 'mobile'): ?>
+                <div class="field">
+                    <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
+                    <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                </div>
 
-                <?php else : ?>
-                    <div class="field">
-                        <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
-                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                    </div>
+            <?php else : ?>
+                <div class="field">
+                    <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
+                    <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                </div>
 
-                <?php endif;?>
+            <?php endif;?>
 
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
@@ -111,8 +111,8 @@ if ($logintypes=='email') {
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                     <?php else : ?>
-                        <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
-                        <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
+                    <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
+                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
                     <?php endif ?>
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
@@ -153,7 +153,7 @@ if ($logintypes=='email') {
                             <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
                         </div>
                         <div id="responce"></div>
-                        <!--                    <div id="responce1"></div>-->
+    <!--                    <div id="responce1"></div>-->
                     </div>
                 </div>
             </div>

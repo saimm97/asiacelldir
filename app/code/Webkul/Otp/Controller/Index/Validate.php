@@ -420,9 +420,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('email', $emailAddress, 'eq')
-                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                ->create();
+                    ->addFilter('email', $emailAddress, 'eq')
+                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                    ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
@@ -441,9 +441,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('mobile_number', $mobileNumber, 'eq')
-                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                ->create();
+                    ->addFilter('mobile_number', $mobileNumber, 'eq')
+                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                    ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
@@ -462,9 +462,9 @@ class Validate extends Action
         $existingCustomer = null;
         try {
             $searchCriteria = $this->searchCriteriaBuilder
-                ->addFilter('secondary_mobile_number', $mobileNumber, 'eq')
-                ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
-                ->create();
+                    ->addFilter('secondary_mobile_number', $mobileNumber, 'eq')
+                    ->addFilter('website_id', $this->storeManager->getStore()->getWebsiteId(), 'eq')
+                    ->create();
             $customersList = $this->customerRepository->getList($searchCriteria)->getItems();
             if ($customersList) {
                 foreach ($customersList as $customer) {
