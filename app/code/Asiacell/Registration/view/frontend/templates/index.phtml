@@ -71,12 +71,13 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 
 </form>
 
-<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
+<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5 test">
     <p class="help-tip row">
-        <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
-        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+        <a class="resend_otp"><?= __('Resend PIN') ?></a>
+        <span class="otp-time text-align-right" id="otp_timer"></span>
+        <div id="responce"></div>
 </div>
-<div id="responce"></div>
+
 
 
 <!--    --><?php //$optionElements = [
