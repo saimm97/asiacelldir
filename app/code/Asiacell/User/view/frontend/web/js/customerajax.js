@@ -25,7 +25,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            /*if ( inputValue.length == 0){ $(".register").hide(); $(".new-customer").show();}*/
+            if ( inputValue.length == 0){ $(".display").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -99,6 +99,7 @@ define([
                           },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
+                         $(".iti__flag.iti__ir").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 
