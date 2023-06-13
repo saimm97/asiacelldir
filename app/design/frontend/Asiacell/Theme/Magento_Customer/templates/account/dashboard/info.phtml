@@ -35,6 +35,7 @@
 
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
                     </div>
+                    <div id="mobilenotvalid"></div>
                     <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
                         <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
                         <a href="javascript:void(0);" id="savedatamobile" class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
@@ -121,8 +122,7 @@
             </p>
             <p>
                 <span><?= $block->escapeHtml(__('Mobile Number')) ?></span>
-                <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>
-                               
+                <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>               
             </p>
                 <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
             </div>
@@ -353,13 +353,7 @@
             $('#mobile_number').after('<span class="error"><?=$block->escapeHtml(__('Please first update mobile number.'))?></span>');
             return false;
         }
-        //$("#popup-modal").modal("openModal");
-        jQuery("#popup-modal").css("display", "block");  
-        jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
-        $('.user_number').text(old_mobile);
-
-        var otpapiresponce = otpapisend();
-
+        var checkmobile=checkCustomerMobile(); console.log(checkmobile);
     });
     $('.check_otp1').click(function(e) {
         $(".error").remove();
@@ -405,7 +399,30 @@
             otpapisend(1);
         }
     });
-
+    function checkCustomerMobile(){
+        var customerCheckUrl=url.build('user/account/checkusermobile');
+        var mobilenumber = jQuery('#mobile_number').val();
+        var old_mobile = $("#old_mobile").val();
+        var countrycode = jQuery("#country_code").val();
+           $.ajax({
+            method:"POST",
+            url: customerCheckUrl,
+            type: 'POST',
+            data:{countrycode:countrycode,mobile:mobilenumber},
+            success: function(data){
+                console.log(data);
+              if (data.customer == true) {
+                 $('#mobilenotvalid').html('<span class="error message"><?=$block->escapeHtml(__('Mobile number already registered.'))?></span>');
+                 return false;
+              }else{
+                jQuery("#popup-modal").css("display", "block");  
+                jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
+                $('.user_number').text(old_mobile);
+                var otpapiresponce = otpapisend();
+              } 
+            }
+          }); 
+    }
     function otpapisend(resendFlag = 0) {
         if (ajaxRequest && ajaxRequest.readyState != 4) {
             ajaxRequest.abort();
@@ -430,7 +447,8 @@
             data: {
                 countrycode: countrycode,
                 cmobilenumber: cmobilenumber,
-                resend: resendFlag
+                resend: resendFlag,
+                userloggedin:true
             },
             async: true,
             dataType: 'json',
