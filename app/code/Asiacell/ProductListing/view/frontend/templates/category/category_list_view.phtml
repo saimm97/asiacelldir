@@ -82,10 +82,16 @@ $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
                 $brandUrl = (strpos($url, '?cat') !== false) ? strtok($url, "&") . "&brand=" . $brand->getData()['value'] : strtok($url, "&") . "?brand=" . $brand->getData()['value'] ?>
-                <a href="<?php echo $brandUrl?>">
-                    <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
-                    <img src="<?php echo $logoUrl?>" alt="logo" width="120" height="200">
-                </a>
+                <?php if ($brand->getData()["label"] == "All"): ?>
+                    <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html' ?>">
+                        <h2>All Phones</h2>
+                    </a>
+                <?php else: ?>
+                    <a href="<?php echo $brandUrl ?>">
+                        <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
+                        <img src="<?php echo $logoUrl?>" alt="logo" width="120" height="200">
+                    </a>
+                <?php endif ?>
             </div>
         <?php endif ?>
     <?php endforeach ?>
