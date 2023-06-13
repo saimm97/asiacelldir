@@ -66,6 +66,12 @@ if ($logintypes=='email') {
     .iti__flag {
         display: none;
     }
+
+    #showConfirmPassword , #showPassword {
+        position: absolute;
+    }
+
+
 </style>
 
 <section class="new-customer-account">
@@ -76,19 +82,19 @@ if ($logintypes=='email') {
 
             <div id="userProfile">
 
-            <?php if (isset($type) && $type == 'mobile'): ?>
-                <div class="field">
-                    <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
-                    <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                </div>
+                <?php if (isset($type) && $type == 'mobile'): ?>
+                    <div class="field">
+                        <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
+                        <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                    </div>
 
-            <?php else : ?>
-                <div class="field">
-                    <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
-                    <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                </div>
+                <?php else : ?>
+                    <div class="field">
+                        <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
+                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                    </div>
 
-            <?php endif;?>
+                <?php endif;?>
 
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
@@ -99,10 +105,12 @@ if ($logintypes=='email') {
                 <div class="field">
                     <label class="labels d-block" for="form3Example4cg"><?= __('PASSWORD') ?></label>
                     <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
+                    <a id="showPassword" class="fa fa-eye"></a>
                 </div>
                 <div class="field mb-5">
                     <label class="labels d-block" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
                     <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confirm Password" />
+                    <a id="showConfirmPassword" class="fa fa-eye"></a>
                 </div>
 
 
@@ -111,8 +119,8 @@ if ($logintypes=='email') {
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                     <?php else : ?>
-                    <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
-                    <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
+                        <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
+                        <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
                     <?php endif ?>
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
@@ -153,7 +161,7 @@ if ($logintypes=='email') {
                             <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
                         </div>
                         <div id="responce"></div>
-    <!--                    <div id="responce1"></div>-->
+                        <!--                    <div id="responce1"></div>-->
                     </div>
                 </div>
             </div>
@@ -169,5 +177,7 @@ if ($logintypes=='email') {
             "Asiacell_Registration/js/registration": {}
 
         }
+
+
  }
 </script>
