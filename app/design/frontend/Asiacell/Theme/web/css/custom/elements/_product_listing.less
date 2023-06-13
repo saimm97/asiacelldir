@@ -350,18 +350,62 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
 .categorycustombox {
     max-width: 1170px;
     margin: auto;
+    display: flex;
+    justify-content: space-between;
     .div1 {
         text-align: center;
         border: solid 1px #E0E0E0;
         border-radius: 10px;
+        transition: .5s all ease;
+        &:hover {
+            border: solid 1px #E82228;
+        }
+        &.active {
+            border: solid 2px #E82228;
+        }
         a {
             display: block;
             color: #221E20;
             font-size: 1.4rem;
             font-family: @font_family_IRANYekanRd_Medium;
+            padding: 19px 0;
+            line-height: 15px;
         }
         i {
             display: block;
+            font-size: 26px !important;
+            height: 40px;
         }
     }
+}
+.scroll-content.brandcustombox {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.scroll-content.brandcustombox .div1 {
+    height: auto;
+    border-radius: 50px;
+    width: 24%;
+    margin-right: 20px;
+    border: solid 1px #E0E0E0;
+    padding: 8px 0;
+    transition: .5s all ease;
+    &:hover {
+        border: solid 1px #E82228;
+    }
+    &.active {
+        border: solid 2px #E82228;
+    }
+}
+
+.scroll-content.brandcustombox .div1 img {
+    width: 50%;
+    margin: auto;
+}
+
+.scroll-content.brandcustombox .div1 a {
+    display: block;
+    text-align: center;
 }
