@@ -82,7 +82,7 @@ if ($logintypes=='email') {
 
             <div id="userProfile">
 
-                <?php if (isset($type) && $type == 'mobile'): ?>
+                <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default')): ?>
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
@@ -95,27 +95,26 @@ if ($logintypes=='email') {
                     </div>
 
                 <?php endif;?>
-
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
                     <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
-                    <p style='color: red;' id='nameError'>Enter a Valid Name</p>
+                    <!--                        <p style='color: red;' id='nameError'>Enter a Valid Name</p>-->
                 </div>
+                <?php if ((isset($type) && $type == 'email') || (isset($type) && $type == 'default')): ?>
+                    <div class="field">
+                        <label class="labels d-block passLabel" for="form3Example4cg"><?= __('PASSWORD') ?></label>
+                        <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
+                        <a id="showPassword" class="fa fa-eye"></a>
+                    </div>
+                    <div class="field mb-5">
+                        <label class="labels d-block confirmLabel" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
+                        <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confirm Password" />
+                        <a id="showConfirmPassword" class="fa fa-eye"></a>
+                    </div>
+                <?php endif; ?>
 
                 <div class="field">
-                    <label class="labels d-block" for="form3Example4cg"><?= __('PASSWORD') ?></label>
-                    <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
-                    <a id="showPassword" class="fa fa-eye"></a>
-                </div>
-                <div class="field mb-5">
-                    <label class="labels d-block" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
-                    <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confirm Password" />
-                    <a id="showConfirmPassword" class="fa fa-eye"></a>
-                </div>
-
-
-                <div class="field">
-                    <?php if (isset($type) && $type == 'mobile') : ?>
+                    <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default')) : ?>
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                     <?php else : ?>
@@ -126,7 +125,6 @@ if ($logintypes=='email') {
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
                     <input type="hidden" id="type_reg" name="type_reg" value="<?php echo $type; ?>" />
                 </div>
-
 
                 <div class="form-check justify-content-center mb-5">
                     <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
@@ -144,27 +142,27 @@ if ($logintypes=='email') {
                 <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Next') ?></button>
             </div>
 
-            <div id="OTPcontainer">
-                <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
-                    <p class="help-tip row">
-                        <a class="resend_otp col-4" href="#"><span><?= __('Resend PIN') ?></span></a>
-                        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
-                </div>
+            <!--            <div id="OTPcontainer">-->
+            <!--                <div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">-->
+            <!--                    <p class="help-tip row">-->
+            <!--                        <a class="resend_otp col-4" href="#"><span>--><?php //= __('Resend PIN')?><!--</span></a>-->
+            <!--                        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>-->
+            <!--                </div>-->
 
 
-                <div class="row">
-                    <div class="col-4">
-                        <div class="otp-title"><?= __("Enter OTP") ?></div>
-                    </div>
-                    <div class="col-8">
-                        <div class="opt_fields field-set otp-fields-box">
-                            <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
-                        </div>
-                        <div id="responce"></div>
-                        <!--                    <div id="responce1"></div>-->
-                    </div>
-                </div>
-            </div>
+            <!--                <div class="row">-->
+            <!--                    <div class="col-4">-->
+            <!--                        <div class="otp-title">--><?php //= __("Enter OTP")?><!--</div>-->
+            <!--                    </div>-->
+            <!--                    <div class="col-8">-->
+            <!--                        <div class="opt_fields field-set otp-fields-box">-->
+            <!--                            <input type="text" class="otp_input" name="otps[]"  class="input-text" data-validate="{required:true}"  maxlength="1"  oninput="this.value=this.value.replace(/[^0-9]/g,'');" />-->
+            <!--                        </div>-->
+            <!--                        <div id="responce"></div>-->
+            <!--                       <div id="responce1"></div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--            </div>-->
 
         </form>
     </div>

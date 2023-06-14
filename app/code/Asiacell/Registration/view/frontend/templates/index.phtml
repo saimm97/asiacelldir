@@ -62,7 +62,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
     <p> <b>Enter the PIN: </b> </p>
     <input type="hidden" id="verifyAction"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
 
-    <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
+    <input type="text" id="otp1" class="otp_verify" pattern="^[0-9]*$" name="otp_verify" maxlength="1">
     <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
     <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
     <input type="text" id="otp4" class="otp_verify"  name="otp_verify" maxlength="1">
@@ -75,7 +75,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
     <input type="hidden" name="mobile_number" id="mobile_number" value="<?php echo $currentCustomer->getData()['mobile_number'];?>">
     <input type="hidden" name="country_code" id="country_code" value="<?php echo $this->getRequest()->getParam('country_code');?>">
 
-    <p>Enter the OTP received on your mobile number</p>
+    <p>Enter the OTP received on your mobile number.</p>
     <button type="button" class="submit_otp" name="otp_verify_btn"> Verify </button>
 
     <p id="response"></p>
@@ -90,23 +90,6 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
         <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 </div>
 <div id="responce"></div>
-
-
-<!--    --><?php //$optionElements = [
-//    'resendText' => __("didn't receive the code? Click here to resend"),
-//    'validateNumberError' => __("Please enter a valid number."),
-//    'otpAction' => $otpAction,
-//    'otpValidateAction' => $otpValidateAction
-//];
-//    $serializedData = $otpBlock->helper(\Magento\Framework\Json\Helper\Data::class)->jsonEncode($optionElements);?>
-<!--    <script type="text/x-magento-init">-->
-<!--    {-->
-<!--    "*":{-->
-<!--            "verifyOtp": --><?php //= /* @noEscape */ $serializedData;?>
-<!--        }-->
-<!--    }-->
-<!--    </script>-->
-<!--<script>-->
 
 <script type="text/x-magento-init">
  {

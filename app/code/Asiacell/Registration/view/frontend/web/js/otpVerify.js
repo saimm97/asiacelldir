@@ -60,8 +60,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     //     validatesOtp()
     // })
     //
-
-
     function checkOTP() {
         // var otps = $("input[name='otp_verify_btn[]']").map(function() {
         //     return $(this).val();
@@ -82,7 +80,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             // }
         }
     }
-
     function validatesOtp(otps = '') {
         if (ajaxValidate && ajaxValidate.readyState != 4) {
             ajaxValidate.abort();
@@ -198,4 +195,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         });
     }
 
+    function numberCheck(selector,e) {
+        if(/^\d+$/.test(selector.val())) {
+            return true;
+        } else {
+            alert('Please Enter digits only for OTP.')
+            e.preventDefault();
+        }
+    }
 });

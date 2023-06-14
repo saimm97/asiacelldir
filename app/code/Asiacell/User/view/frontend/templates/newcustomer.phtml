@@ -20,9 +20,7 @@
         <input type="radio" id="customer" name="fav_language" value="customer">
         <label for="customer">Public Profile Registration</label><br>
     </div>
-
     <p id='selectRegistrationError' style='text-align: center;color: red;' >Please Select a Profile Type Registration</p>
-
 </div>
 <input type="hidden" value="<?php echo $block->getCreateAccountUrl() . '?type=default';?>" id="accountUrl">
 <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">
