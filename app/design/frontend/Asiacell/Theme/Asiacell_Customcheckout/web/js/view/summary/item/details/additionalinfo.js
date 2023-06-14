@@ -222,7 +222,7 @@ define([
                 if (v.item_id == quoteItem.item_id) {
                     var itemOptions = JSON.parse(v.options);
                     $.each(itemOptions, function(m, n) {
-                        if (n.label == 'Number Price' || n.label == 'Reservation Price') {
+                        if (n.label == 'Number Price' || n.label == 'Reservation Fee') {
                             price = n.value;
                         }
                     });
@@ -236,7 +236,7 @@ define([
             var itemOptions = JSON.parse(quoteItem.options);
             var confirmedNumberPriceLabel = '';
             $.each(itemOptions, function(index, v) {
-                if (v.label == 'Number Price' || v.label == 'Reservation Price') {
+                if (v.label == 'Number Price' || v.label == 'Reservation Fee') {
                     confirmedNumberPriceLabel = v.label;
                 }
             });

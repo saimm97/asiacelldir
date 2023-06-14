@@ -114,7 +114,7 @@
                                                             <item name="children" xsi:type="array">
                                                                 <item name="discount" xsi:type="array">
                                                                     <item name="config" xsi:type="array">
-                                                                        <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                                        <item name="componentDisabled" xsi:type="boolean">false</item>
                                                                     </item>
                                                                 </item>
                                                                 <item name="block-totals" xsi:type="array">
@@ -166,6 +166,7 @@
                                         <item name="summary" xsi:type="array">
                                             <item name="children" xsi:type="array">
                                                 <item name="cart_items" xsi:type="array">
+                                                    <item name="sortOrder" xsi:type="number">0</item>
                                                     <item name="children" xsi:type="array">
                                                         <item name="details" xsi:type="array">
                                                             <item name="children" xsi:type="array">
@@ -188,21 +189,59 @@
                                                         </item>
                                                     </item>
                                                 </item>
+                                                <item name="totals" xsi:type="array">
+                                                    <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/totals</item>
+                                                    <item name="displayArea" xsi:type="string">totals</item>
+                                                    <item name="config" xsi:type="array">
+                                                        <item name="template" xsi:type="string">Magento_Checkout/summary/totals</item>
+                                                    </item>
+                                                    <item name="children" xsi:type="array">
+                                                        <!-- sort order for this totals is configured on admin panel-->
+                                                        <!-- Stores->Configuration->SALES->Sales->General->Checkout Totals Sort Order -->
+                                                        <item name="subtotal" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="shipping" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="discount" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Magento_SalesRule/js/view/summary/discount</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="title" xsi:type="string" translate="true">Discount In Percentage</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="grand-total" xsi:type="array">
+                                                            <item name="component" xsi:type="string">Magento_Checkout/js/view/summary/grand-total</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="title" xsi:type="string" translate="true">Order</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="tax" xsi:type="array">
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="componentDisabled" xsi:type="boolean">true</item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
                                                 <item name="itemsAfter" xsi:type="array">
                                                     <item name="children" xsi:type="array">
                                                         <item name="discount" xsi:type="array">
                                                             <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/discount</item>
                                                             <item name="children" xsi:type="array">
                                                                 <item name="errors" xsi:type="array">
-                                                                    <item name="sortOrder" xsi:type="string">0</item>
+                                                                    <item name="sortOrder" xsi:type="number">0</item>
                                                                     <item name="component" xsi:type="string">Magento_SalesRule/js/view/payment/discount-messages</item>
                                                                     <item name="displayArea" xsi:type="string">messages</item>
                                                                 </item>
                                                             </item>
                                                         </item>
-                                                        <item name="sidebar-grand-total" xsi:type="array">
+                                                        <!-- <item name="sidebar-grand-total" xsi:type="array">
                                                             <item name="component" xsi:type="string">Asiacell_Customcheckout/js/view/summary/sidebar-grand-total</item>
-                                                        </item>
+                                                        </item> -->
                                                     </item>
                                                 </item>
                                             </item>

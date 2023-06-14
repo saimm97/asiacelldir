@@ -20,6 +20,10 @@ define([
             return this.getDiscountValue() != 0; //eslint-disable-line eqeqeq
         },
 
+        getFormatedDiscountValue: function () {
+            return priceUtils.formatPrice(this.getDiscountValue(), quote.getPriceFormat());
+        },
+
         getDiscountValue: function () {
             var price = 0;
 
@@ -27,7 +31,7 @@ define([
                 price = parseFloat(this.totals()['discount_amount']);
             }
 
-            return priceUtils.formatPrice(price, quote.getPriceFormat());
+            return price;
         },
 
         getValue: function () {
