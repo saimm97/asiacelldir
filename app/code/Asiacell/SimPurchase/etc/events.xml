@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_SimPurchase
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="additional_options_quote_to_order" instance="Asiacell\SimPurchase\Observer\QuoteToOrderItemAdditionalOptions" />
+    </event>
+    <event name="checkout_submit_all_after">
+        <observer name="numberReservation" instance="Asiacell\SimPurchase\Observer\NumberReservationObserver" />
+    </event>
+</config>

@@ -33,11 +33,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     // AVAILNUMBERS_POOL_TYPE = 'discovery_api/availnumbers_settings/pool_type';
     //const AVAILNUMBERS_POOL_TYPE_PREMIUM = 'discovery_api/availnumbers_settings/pool_type_premium';
     const LOCKNUMBERS_API_URL = 'discovery_api/lock_unlock_numbers_settings/locknumbers_url';
-    const LOCKNUMBERS_CHANNEL_ID = 'discovery_api/lock_unlock_numbers_settings/channelid';  
-    const NUMBER_RESERVATION_API_URL = 'discovery_api/reservenumber_settings/api_url';
-    const NUMBER_RESERVATION_OPERATION_NAME = 'discovery_api/reservenumber_settings/operation_name';
-    const NUMBER_RESERVATION_CHANNEL_ID = 'discovery_api/reservenumber_settings/channelid';
-    const NUMBER_RESERVATION_ORIGIN_NODE_ID = 'discovery_api/reservenumber_settings/origin_node_type';
+    const LOCKNUMBERS_CHANNEL_ID = 'discovery_api/lock_unlock_numbers_settings/channelid';
+
     //const NUMBER_RESERVATION_DEALER_LOCATOR_ID = 'discovery_api/reservenumber_settings/dealer_locator_id';
     //const NUMBER_RESERVATION_ACTUAL_DEALER_ID = 'discovery_api/reservenumber_settings/actual_dealer_id';
     const GET_BILL_DETAILS_API_URL = 'discovery_api/getbilldetails_settings/api_url';
