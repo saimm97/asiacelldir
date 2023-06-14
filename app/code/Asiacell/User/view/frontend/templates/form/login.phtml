@@ -54,7 +54,7 @@ $baseUrl=$this->getBaseUrl();?>
                         <span id="login-label"><?php echo $block->escapeHtml(__('Mobile Number or Email')) ?></span>
                     </label>
                     <div class="controls d-block">
-                        <input type="hidden" name="country_code" value="98" id="country_code">
+                        <input type="hidden" name="country_code" value="+964" id="country_code">
                         <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
                                id="email" type="text" class="input-text mb-0"
