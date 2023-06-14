@@ -29,9 +29,9 @@
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                    $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
+                    /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
-                    $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false;
+                    $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -187,7 +187,7 @@
                                                         <span class="order-info-data"><?= $reservationFee." ".$currencyCode; ?></span>
                                                         <input type="hidden" value="<?= $reservationFee ?>" class="order-number-reservation" />
                                                     </div>
-                                                    <?php if ($isOffer): ?>
+                                                    <?php /*if ($isOffer): ?>
                                                         <div class="col col-5 row-title">
                                                             <div class="order-info-title"><?= $block->escapeHtml(__('Offer')) ?></div>
                                                         </div>
@@ -216,7 +216,7 @@
                                                             <input type="hidden" value="<?= $sCategory['productData']['vat']; ?>" class="order-number-vat" />
                                                         </div>
                                                         <?php $totalAmount += $sCategory['productData']['vat']; ?>
-                                                    <?php endif; ?>
+                                                    <?php endif; */ ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -273,9 +273,9 @@
         'owl-carousel'
     ], function($,urlBuilder) {
         'use strict';
-        var offerPrice = parseInt(0);
+        /* var offerPrice = parseInt(0);
         var discountPrice = parseInt(0);
-        var vatPrice = parseInt(0);
+        var vatPrice = parseInt(0); */
         $(document).ready(function() {
             var currencyCode = $("#buysim .currency_code").val();
             
@@ -440,7 +440,7 @@
 
                     finalCalculatedPrice = parseInt(selectedprice);
 
-                    var offerElement = $('.spcat_content.tab-active .order-number-offer');
+                    /* var offerElement = $('.spcat_content.tab-active .order-number-offer');
                     if ($(offerElement).length !== 0 && $(offerElement).val() !== null) {
                         offerPrice = $(offerElement).val();
                         finalCalculatedPrice += parseInt(offerPrice);
@@ -456,7 +456,7 @@
                     if ($(vatElement).length !== 0 && $(vatElement).val() !== null) {
                         vatPrice = $(vatElement).val();
                         finalCalculatedPrice += parseInt(vatPrice);
-                    }
+                    } */
 
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
@@ -611,9 +611,9 @@
                 { name: (simPurchaseOpt=='buy' ? 'number_price': 'reservation_price'), value: selNumberPrice },
                 { name: 'upfront_price', value: selNumberPrice },
                 { name: 'sim_type', value: simtype },
-                { name: 'offer_price', value: offerPrice },
-                { name: 'discount_price', value: discountPrice },
-                { name: 'vat_price', value: vatPrice },
+                //{ name: 'offer_price', value: offerPrice },
+                //{ name: 'discount_price', value: discountPrice },
+                //{ name: 'vat_price', value: vatPrice },
                 { name: 'pay_type', value: paytype }
             );
             if ($('.is-postpaid-user').val() == 1) {
