@@ -76,8 +76,8 @@ if ($helper->getPageLayout() == 2) {
             </div>
             <div class="col-md-5 field required">
                 <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
-                <input type="text" id="mobile_number" maxlength="8" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
-                <input type="hidden" id="country_code" name="country_code" value="98">
+                <input type="text" id="mobile_number" maxlength="7" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                <input type="hidden" id="country_code" name="country_code" value="964">
                 <div class="available message" id="check"></div>
             </div>
             
@@ -322,4 +322,9 @@ script;
         }
     }
 </script>
+<style type="text/css">
+    .iti__flag.iti__iq {
+        display: none;
+    }
+</style>    
 

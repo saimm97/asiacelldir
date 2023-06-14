@@ -25,7 +25,7 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            /*if ( inputValue.length == 0){ $(".register").hide(); $(".new-customer").show();}*/
+            if ( inputValue.length == 0){ $(".display").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
              console.log("email");
              $('.d-block .iti__flag-container').css('display', 'none');
@@ -62,13 +62,13 @@ define([
 
             } else {
                 $(this).attr('number', true);
-                $(this).attr('maxlength','8');
+                $(this).attr('maxlength','7');
                 $(this).attr('validate-mobile-number', true);
                 $(this).removeAttr('email');
                 $('.dropdown_wrap .iti__flag-container').css('display', 'block');
                 var countryCodeValue=$("#country_code").val(); 
-                var regex = new RegExp('^(\\+98|0)?9\\d{9}$');
-                var mob = regex.test(countryCodeValue+inputValue);
+                let regex = /\+964\d\d\d\d\d\d\d/i;
+                var mob = regex.test(countryCodeValue+inputValue); 
                 if(!mob) {
                             $(".otp-send").hide(); 
                             $('#login-label').html('MOBILE NUMBER');
@@ -90,7 +90,7 @@ define([
                             formatOnDisplay: false,
                             preventInvalidNumbers: true,
                             preferredCountries: [],  
-                            initialCountry:"ir",
+                            initialCountry:"iq",
                           geoIpLookup: function (success, failure) {
                             $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
                               var countryCode = (resp && resp.country) ? resp.country : "";
@@ -99,6 +99,7 @@ define([
                           },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
                         });
                         /*ends*/ 
+                         $(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();$(".otp-send").show(); 
 

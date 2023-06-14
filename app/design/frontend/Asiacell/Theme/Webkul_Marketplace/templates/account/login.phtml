@@ -68,7 +68,7 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
                         <span id="login-label"><?= $escaper->escapeHtml(__('Mobile Number')) ?></span>
                     </label>
                     <div class="control d-block">
-                        <input type="hidden" name="country_code" value="98" id="country_code">
+                        <input type="hidden" name="country_code" value="+964" id="country_code">
                         <input name="login[username]" 
                         value="<?= $escaper->escapeHtml($block->getUsername()) ?>" 
                         <?php if ($block->isAutocompleteDisabled()): ?> 
