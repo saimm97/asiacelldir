@@ -20,13 +20,18 @@ $submitButtonText = __("Submit");
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $customerEmail = $this->getRequest()->getParam('email');
 
+
 $customerModel = $objectManager->create('Magento\Customer\Model\Customer');
 $customerModel->setWebsiteId(1); //Here 1 means Store ID**
 $currentCustomer = $customerModel->loadByEmail($customerEmail);
 
 //if ($isModuleEnable && $enableAtRegistration):
-    $otpAction = $block->getUrl('otp');
-    $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
+$otpAction = $block->getUrl('otp');
+$otpValidateAction = $block->getUrl('otp/index/validate'); ?>
+
+
+
+
 <!--    <div class="wk-otp-loading-mask">-->
 <!--        <div class="wk-otp-loader"></div>-->
 <!--    </div>-->
@@ -50,10 +55,18 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 
 <form type="post" name="verify_otp" class="verify_otp" >
 
-    <p> Enter the Received OTP </p>
+    <h1>Verification PIN Sent to:</h1>
+
+    <i class="fa fa-mobile" aria-hidden="true"> *******876</i>
+
+    <p> <b>Enter the PIN: </b> </p>
     <input type="hidden" id="verifyAction"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
 
-    <input type="number" class="otp_verify" placeholder="Enter OTP" name="otp_verify" maxlength="4">
+    <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
+    <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
+    <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
+    <input type="text" id="otp4" class="otp_verify"  name="otp_verify" maxlength="1">
+
     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
 
@@ -62,8 +75,8 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
     <input type="hidden" name="mobile_number" id="mobile_number" value="<?php echo $currentCustomer->getData()['mobile_number'];?>">
     <input type="hidden" name="country_code" id="country_code" value="<?php echo $this->getRequest()->getParam('country_code');?>">
 
-
-    <button type="button" class="submit_otp" name="otp_verify_btn"> Submit </button>
+    <p>Enter the OTP received on your mobile number</p>
+    <button type="button" class="submit_otp" name="otp_verify_btn"> Verify </button>
 
     <p id="response"></p>
 
@@ -71,13 +84,12 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 
 </form>
 
-<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5 test">
+<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
     <p class="help-tip row">
-        <a class="resend_otp"><?= __('Resend PIN') ?></a>
-        <span class="otp-time text-align-right" id="otp_timer"></span>
-        <div id="responce"></div>
+        <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
+        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 </div>
-
+<div id="responce"></div>
 
 
 <!--    --><?php //$optionElements = [

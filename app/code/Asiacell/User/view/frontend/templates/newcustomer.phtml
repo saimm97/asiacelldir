@@ -24,7 +24,7 @@
     <p id='selectRegistrationError' style='text-align: center;color: red;' >Please Select a Profile Type Registration</p>
 
 </div>
-<input type="hidden" value="<?php echo $block->getCreateAccountUrl();?>" id="accountUrl">
+<input type="hidden" value="<?php echo $block->getCreateAccountUrl() . '?type=default';?>" id="accountUrl">
 <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">
 
 <script type="text/x-magento-init">
