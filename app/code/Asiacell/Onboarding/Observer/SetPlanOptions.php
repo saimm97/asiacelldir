@@ -73,7 +73,7 @@ class SetPlanOptions implements ObserverInterface
                         }
                         if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
                             $additionalOptions['selected_number_reserve'] = [
-                                'label' => 'Reservation Price',
+                                'label' => 'Reservation Fee',
                                 'value' => $selectedNumberReserve
                             ];
                         }
