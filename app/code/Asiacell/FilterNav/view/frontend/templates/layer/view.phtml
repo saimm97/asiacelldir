@@ -69,3 +69,13 @@
         }
  }
 </script>
+
+<script>
+    var spanElement = document.querySelectorAll('.filter-value');
+    var anchorElement = document.querySelectorAll('.remove');
+
+    for (var i=0; i<spanElement.length; i++){
+        spanElement[i].appendChild(document.createTextNode(' '));
+        spanElement[i].appendChild(anchorElement[i]);
+    }
+</script>
