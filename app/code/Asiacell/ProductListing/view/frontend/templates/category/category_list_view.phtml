@@ -11,11 +11,9 @@ $atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\
 $categoryUrl = [];
 
 $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
-?>
+$categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
 
-<head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
+?>
 
 <style>
     .div1 {
@@ -44,31 +42,24 @@ $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
         max-width: 1170px;
         margin: auto;
     }
+
+    .category-icon{
+        width: 15%;
+        height: 15%;
+        margin-left: auto;
+        margin-right: auto;
+    }
 </style>
 
 <div class="categorycustombox">
-
     <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
         <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
         $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
 
         <div class="div1 <?php echo $activeCategory  ?>">
             <a href="<?php echo $categoryUrl[$category->getId()] ?>">
-                <?php if ($category->getName() == "Mobile") { ?>
-                    <i class="fa fa-mobile-screen" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "Accessories") { ?>
-                    <i class="fa fa-headphones" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "Routers") { ?>
-                    <i class="fa-solid fa-tablet-screen-button" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "Mi-fi devices") { ?>
-                    <i class="fa-solid fa-sim-card" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "Lifestyle products") { ?>
-                    <i class="fa-regular fa-clock" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "Virtual products/digital vouchers") { ?>
-                    <i class="fa fa-laptop" style="font-size: 42px;"></i>
-                <?php } elseif ($category->getName() == "B2B Products") { ?>
-                    <i class="fa-solid fa-tablet-screen-button" style="font-size: 42px;"></i>
-                <?php } ?>
+                <?php $categoryicon = $categoryObject->get($category->getId())->getData() ?>
+                <div class="category-icon"><img src="<?php echo isset($categoryicon['category_icon']) ? $block->getBaseUrl().$categoryicon['category_icon'] : '' ?>"></img></div><br>
                 <?php echo $category->getName() ?>
             </a>
         </div>
@@ -84,7 +75,7 @@ $logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
                 $brandUrl = (strpos($url, '?cat') !== false) ? strtok($url, "&") . "&brand=" . $brand->getData()['value'] : strtok($url, "&") . "?brand=" . $brand->getData()['value'] ?>
                 <?php if ($brand->getData()["label"] == "All"): ?>
                     <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html' ?>">
-                        <h2>All Phones</h2>
+                        <h3>All Phones</h3>
                     </a>
                 <?php else: ?>
                     <a href="<?php echo $brandUrl ?>">
