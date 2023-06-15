@@ -128,7 +128,6 @@ class Index extends Action
                 if (isset($data['mobile']) && !empty($data['mobile'])) {
                     $password = rand(1000, 9999);
                     $mobile = $data['mobile'];
-
                     if (isset($data['country_code']) && !empty($data['country_code'])) {
                         $callingCode = $data['country_code'];
                         $mobile = $callingCode . $mobile;
