@@ -43,7 +43,7 @@ $cookieManager = $objectManager->get('Magento\Framework\Stdlib\CookieManagerInte
 $country_code='';
 $email='';
 $type = $this->getRequest()->getParam('type');
-
+$validate = $this->getRequest()->getParam('validate');
 $logintypes=$cookieManager->getCookie('logintypes');
 if ($logintypes=='email') {
     $email=$cookieManager->getCookie('mobile');
@@ -71,7 +71,6 @@ if ($logintypes=='email') {
         position: absolute;
     }
 
-
 </style>
 
 <section class="new-customer-account">
@@ -82,7 +81,7 @@ if ($logintypes=='email') {
 
             <div id="userProfile">
 
-                <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default')): ?>
+                <?php if (isset($type) && ($type == 'mobile' && $validate=true) || (isset($type) && $type == 'default')): ?>
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
@@ -100,7 +99,7 @@ if ($logintypes=='email') {
                     <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
                     <!--                        <p style='color: red;' id='nameError'>Enter a Valid Name</p>-->
                 </div>
-                <?php if ((isset($type) && $type == 'email') || (isset($type) && $type == 'default')): ?>
+                <?php if ((isset($type) && $type == 'email')): ?>
                     <div class="field">
                         <label class="labels d-block passLabel" for="form3Example4cg"><?= __('PASSWORD') ?></label>
                         <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
@@ -114,7 +113,7 @@ if ($logintypes=='email') {
                 <?php endif; ?>
 
                 <div class="field">
-                    <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default')) : ?>
+                    <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default'))  : ?>
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
                     <?php else : ?>
@@ -126,17 +125,16 @@ if ($logintypes=='email') {
                     <input type="hidden" id="type_reg" name="type_reg" value="<?php echo $type; ?>" />
                 </div>
 
-                <div class="form-check justify-content-center mb-5 ps-0">
-                    <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
-                        <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
-                        <span class="tickmark"></span>
+                <div class="form-check justify-content-center mb-5">
+                    <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
+                    <label class="form-check-label" for="privacyStatement" id="terms">
+                        <p></p>
+                        <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
                     </label>
                     <p id='privacyError' style='color: red;'>You need to agree to the AsiaCell's Privacy Statements First</p>
                 </div>
             </div>
-
             <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />
-
             <div class="d-flex justify-content-center">
                 <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Next') ?></button>
             </div>

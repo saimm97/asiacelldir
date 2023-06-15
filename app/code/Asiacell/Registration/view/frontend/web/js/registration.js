@@ -4,20 +4,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     $(document).ready(function(){
         $('.iti__selected-dial-code').text('+964');
     })
-    $("#privacyError").hide();
-
-
-    if($('#type_reg').val() == 'mobile') {
-        // $('#password')[0].type = 'hidden';
-        // $('#password')[0].value = 'Password123/'
-        // $('#confirmPassword')[0].type = 'hidden';
-        // $('#confirmPassword')[0].value = 'Password123/'
-        $('#showPassword').hide();
-        $('#showConfirmPassword').hide()
-        $('#passLabel').hide();
-        $('#confirmLabel').hide();
-        $('.d-block').hide();
-    }
 
     $('#OTPcontainer').hide();
     $("#privacyError").hide();
@@ -53,17 +39,22 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if (emptyCheck('email', e)) {
                 IsEmail('email', e);
             }
-            if ((emptyCheck('password', e))) {
-                if (emptyCheck('confirmPassword', e)) {
-                    passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
-                }
+        } else if  ($('#type_reg').val() == 'mobile') {
+            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
+            {
+                $('#form-validate').submit();
             }
-            emptyCheck('confirmPassword',e);
+        } else if  ($('#type_reg').val() == 'default') {
+            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
+            {
+                $('#form-validate').submit();
+            }
+        }
 
-        } else if  ($('#type_reg').val() == 'mobile' || $('#type_reg').val() == 'default') {
-            emptyCheck('mobile_number', e)
-            mobileNumberCheck($('#mobile_number').val(),e);
-            $('#form-validate').submit();
+        if ((emptyCheck('password', e))) {
+            if (emptyCheck('confirmPassword', e)) {
+                passwordCheck($('#password').val(), $('#confirmPassword').val(), e);
+            }
         }
 
         let nameReg = /^[A-Za-z ]+$/ ;
@@ -74,6 +65,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             $('#nameError').hide();
         }
 
+        emptyCheck('confirmPassword',e);
         mobileNumberCheck($('#mobile_number').val(),e);
         if (!($("input[id='privacyStatement']").prop('checked'))) {
             $("#privacyError").show();
@@ -93,8 +85,10 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if(phoneNo.length > 7) {
                 $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 7</p>`);
                 e.preventDefault();
+                return false;
             } else {
                 $(".mobile_numbererror").empty();
+                return true;
             }
         }
     }

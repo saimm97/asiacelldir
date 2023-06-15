@@ -420,7 +420,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                 $params = ['1' => '2'];
                 if ($this->getRequest()->getParam('type_reg') == 'default') {
                     $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $this->getRequest()->getParam('country_code1'), -1);
-                    $resultRedirect->setUrl($this->_redirect->success($baseUrl));
+                    $resultRedirect->setUrl($this->_redirect->success($urlTwo));
                     return $resultRedirect;
                 } else {
                     $this->session->setCustomerDataAsLoggedIn($customer);
