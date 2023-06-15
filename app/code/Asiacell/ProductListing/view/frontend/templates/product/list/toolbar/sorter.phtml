@@ -32,13 +32,37 @@ $selectedFilter = $block->getRequest()->getParam('product_list_dir');
     </button>
 </div>
 
+
 <script>
     require(['jquery'], function($) {
         $('.toolbar-sorter button').click(function() {
             $('.toolbar-sorter button').removeClass('active');
             $(this).addClass('active');
             var direction = $(this).data("value");
-            window.location.search = '?product_list_order=price&product_list_dir='+ direction;
+
+            var params = new URLSearchParams(window.location.search);
+            var existingParams = Array.from(params.keys());
+            var allowedParams = ['product_list_order', 'product_list_dir'];
+
+            if (
+                existingParams.length === allowedParams.length &&
+                existingParams.every(param => allowedParams.includes(param))
+            ) {
+                window.location.search = '?product_list_order=price&product_list_dir=' + direction;
+            } else {
+                var updatedParams = new URLSearchParams();
+
+                updatedParams.set('product_list_order', 'price');
+                updatedParams.set('product_list_dir', direction);
+
+                existingParams.forEach(param => {
+                    if (!allowedParams.includes(param)) {
+                        updatedParams.set(param, params.get(param));
+                    }
+                });
+                window.location.search = updatedParams.toString();
+            }
         });
     });
+
 </script>
