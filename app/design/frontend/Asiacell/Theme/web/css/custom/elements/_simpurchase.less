@@ -443,6 +443,13 @@ figure {
                 display: flex;
                 font-size: 1.4rem;
                 margin-right: 30px;
+                padding-left: 20px;
+                position: relative;
+                .checkmark {
+                    top: 2px;
+                    width: 24px !important;
+                    height: 24px !important;
+                }
                 &:last-child {
                     margin-right: 0;
                 }
@@ -450,9 +457,10 @@ figure {
                     .checkmark {
                         background: @redbutton;
                         &::after {
-                            margin-top: 6px;
+                            margin-top: 4px;
                             height: 12px;
                             width: 8px;
+                            left: -3px;
                         }
                     }
                 }
@@ -504,6 +512,7 @@ figure {
                     font-family: @font_family_IRANYekanRd_Bold;
                 }
                 .edit-icon {
+                     background: none;
                     a {
                         font-size: 0;
                         width: 18px;
