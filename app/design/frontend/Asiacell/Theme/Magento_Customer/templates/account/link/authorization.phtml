@@ -19,15 +19,11 @@ $customerSession = $om->get('Magento\Customer\Model\Session');
 if($customerSession->isLoggedIn()) {
  $customerFirstName=$customerSession->getCustomer()->getFirstname(); ?>
  <div class="login-customer">
-     
+     <span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
      <ul class="navigation">
-     <li>
-         <span class="customer-show">
-             <?php echo __("Hi,");?> 
-             <?php echo $customerFirstName; ?>
-         </span>
-         <a href="<?php echo $this->getUrl("customer/account/");?>"></a>
+     <li><a href="<?php echo $this->getUrl("customer/account/");?>"><span class="avatar"></span></a>
             <ul class="dropdown">
+                <li><a class= "header_account_link" href="<?php echo $this->getUrl("sales/order/history/");?>"><?php echo __('My Orders'); ?></a></li>
                 <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/logout");?>"><?php echo __('Signout'); ?></a></li>
             </ul>
     </li>

@@ -149,7 +149,12 @@ class Generateotp extends Action
                 $result = ['status' => 'success', 'status_code' => 200 , 'message' => $message];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();
             }else{
-                $result = ['status' => 'fail', 'status_code' => 0 , 'message' => 'Mobile number not found'];
+                if ($resend == 1) {
+                    $message = __("Otp has been sent again. Please Enter the Otp.");
+                } else {    
+                    $message = __("Enter the OTP received on your mobile number");
+                }
+                $result = ['status' => 'success', 'status_code' => 200 , 'message' => $message];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();    
             } 
             } 

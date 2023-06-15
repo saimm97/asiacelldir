@@ -90,12 +90,12 @@ class Validateotp extends Action
          $is_vendor= $this->getRequest()->getPost('vendor'); 
          $cmobile_number =  $mobile_number;
          
-         $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); 
+         $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); //echo "<pre>"; print_r($otpData->getData()); exit();
             if (is_array($otpData->getData() && count($otpData->getData()))) {
                 $updated_at = $otpData->getUpdatedAt(); 
                 $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
-                $today = date("Y-m-d H:i:s");
-                if ($otpData->getOtp() == $otp) {
+                $today = date("Y-m-d H:i:s");  
+                if ($otpData->getOtp() == $otp) {  
                     if (strtotime($newTime) >= strtotime($today)) {
                         try {
                             $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
@@ -113,9 +113,15 @@ class Validateotp extends Action
 
                 }
             } else {
-                $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
-                $result = ['error' => true, 'success' => false, 'message' => __('Something Went Wrong.')];
-                $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                $collection=$this->customerFactory->create()->addAttributeToSelect("*")
+                ->addAttributeToFilter("mobile_number", $mobile_number)->load()->getFirstItem(); 
+                $coll=$collection->getData();  
+                if (is_array($coll) && !empty($coll)) { 
+                     $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
+                }else{
+                    $newCustomerMob=$country_code.$mobile_number;
+                    $this->newCustomer($newCustomerMob,$otp);  
+                }
 
             }
 
@@ -157,13 +163,39 @@ class Validateotp extends Action
     {
         if ($customerOtp == $otp) {
             $this->_customerSession->setCustomerAsLoggedIn($customer);
-            $result = ['error' => false, 'success' => true, 'message' => __('Login Successfull')];
+            $result = ['error' => false,'newcustomer'=>'false', 'success' => true, 'message' => __('Login Successfull')];
        }else{
             $result = ['error' => true, 'success' => false, 'message' => __('Verification Failed! Incorrect PIN')];
        }  
        return $result;
     }
+    public function newCustomer($newCustomerMob,$otp)
+    {
+        if ($newCustomerMob && $otp) { 
+            $otpData = $this->otpRepositoryInterface->getByEmail($newCustomerMob); //echo "<pre>"; print_r($otpData->getData()); exit();
+            if (is_array($otpData->getData())) { 
+                $updated_at = $otpData->getUpdatedAt(); 
+                $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
+                $today = date("Y-m-d H:i:s"); 
+                if ($otpData->getOtp() == $otp) {   
+                    if (strtotime($newTime) >= strtotime($today)) {
+                        try {
+                            $result = ['error' => false,'newcustomer'=>'true', 'verified'=>'true', 'success' => true, 'message' => __('OTP verified.')];
+                        } catch (\Exception $e) {
+                            $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
+                        }
+                    } else {
+                        $result = ['error' => true, 'success' => false, 'message' => __('OTP expired.')];
+                    }
+                    $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                } else {
+                    $result = ['error' => true,'newcustomer'=>'true', 'success' => false, 'message' => __('You have entered a wrong code. Please try again.')];
+                    $this->getResponse()->setBody(json_encode($result))->sendResponse();
 
+                }
+            }
+        }
+    }
     
 
 }
