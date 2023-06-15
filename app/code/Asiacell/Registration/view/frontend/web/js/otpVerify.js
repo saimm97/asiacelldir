@@ -65,7 +65,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     return $(this).val();
         // }).get();
         var otps = $('#otp1').val() + $('#otp2').val() + $('#otp3').val() + $('#otp4').val() ;
-        alert(otps);
         // otps = otps.join('');
         if ($('#otp_timer').text() == 'EXPIRED') {
             $('.resend_otp').removeClass('disabled');
