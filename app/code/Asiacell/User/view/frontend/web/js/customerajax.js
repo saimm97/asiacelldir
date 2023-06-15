@@ -137,11 +137,7 @@ define([
                             $('#login-label').html('MOBILE NUMBER').css('color', 'red');
                             $('#email').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
-                            setTimeout(function() {
-                            var type ="mobile";    
-                            var emailredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + cmobile;  
-                            window.location.replace(emailredirect);
-                            }, 2000);
+       
                             /*$(".register").show();
                             $(".new-customer").hide();*/
                         }else{  
@@ -203,11 +199,9 @@ define([
                 console.log(data);
                 if (data.customer != true) { 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
-                    setTimeout(function() {
-                        var type ="email";    
-                        var emailredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + inputValue;  
-                        window.location.replace(emailredirect);
-                    }, 2000); 
+                    if (data.newcustomer == 'true') {
+                    openPopUp(inputValue);
+                     }
                 }else{
                     $(".display").show(); $(".error").html("");
                 }
@@ -215,7 +209,40 @@ define([
 
             }
           }); 
-    }
+    }   
+    function openPopUp(inputValue){
+        var type ="email";
+            var options = {
+                type: 'popup',
+                responsive: true,
+                modalClass: 'registration-type-modal',
+                buttons: [{
+                text: $.mage.__('Back'),
+                class: 'action primary back-btn',
+                click: function () {
+                this.closeModal();
+            }},
+                {
+                    text: $.mage.__('Continue'),
+                    id: 'continueBtn',
+                    class: 'action primary continue-select',
+                    click: function ()
+                    {
+                        if($('input[type="radio"]:checked').val() == 'customernew')
+                        {
+                            window.location.href =  url.build('customer/account/create/')+ "?type=" + type+ "&value=" + inputValue; 
+                        }
+                        else if ($('input[type="radio"]:checked').val() == 'vendornew')
+                        {
+                            window.location.href =  url.build('marketplace/')+ "?type=" + type+ "&value=" + inputValue;
+                        }
+
+                   }
+                }]
+                };
+        var popup = modal(options, $('#modalregister'));    
+        $('#modalregister').modal('openModal'); 
+    }  
         $('.check_otp1').click(function(e) {
             $(".error").remove();
             $("#nameresponce6").html('');
@@ -369,7 +396,17 @@ define([
                     $("#user-login").css("display", "block"); //console.log(result.message); 
                     $("#nameresponce").html('<p class="success message">' + result.message + '</p>');
                     setTimeout(function() {
-                        if (is_vendor == 1) { location.reload(true); } else { window.location.replace(baseurl);}
+                        if (is_vendor == 1) { 
+                            location.reload(true); 
+                        } else {
+                            if (result.newcustomer == 'true') {
+                            var type ="mobile";   
+                            var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
+                            window.location.replace(mobileredirect);
+                            }else{
+                               window.location.replace(baseurl);
+                            } 
+                        }
                         
                     }, 2000);
 

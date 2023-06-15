@@ -92,11 +92,13 @@ class Check extends Action
                 if ($customer->getId()) {
                      $result=true;
                      $message= "Customer already registered with email";
+                     $newCustomer="false";
                 }else{
                     $result=false;
                     $message= "Customer not registered";
+                    $newCustomer="true";
                 }
-        
+            $resultJson->setData(['customer' => $result,'message' => $message ,'newcustomer' => $newCustomer]);
         }
         if (!empty($mobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
@@ -121,11 +123,12 @@ class Check extends Action
                 } 
             //exit();
             }else{
-               $result=false;
-               $message= "Enter a valid register mobile number";
+               $result=true;
+               $message= "";
             } 
+            $resultJson->setData(['customer' => $result,'message' => $message ]);
         }
-        $resultJson->setData(['customer' => $result,'message' => $message ]);
+        
         return $resultJson;
         
     }
