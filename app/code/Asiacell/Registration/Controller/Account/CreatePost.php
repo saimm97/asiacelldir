@@ -353,6 +353,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
      */
     public function execute()
     {
+
         /** @var Redirect $resultRedirect */
         $resultRedirect = $this->resultRedirectFactory->create();
         if ($this->session->isLoggedIn() || !$this->registration->isAllowed()) {
@@ -376,20 +377,25 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $customer = $this->customerExtractor->extract('customer_account_create', $this->_request);
             $password = $this->getRequest()->getParam('password');
             $confirmation = $this->getRequest()->getParam('password_confirmation');
+            $baseUrl = $this->storeManager->getStore()->getBaseUrl();
+
+            if ($this->getRequest()->getParam('type_reg') =='mobile' || $this->getRequest()->getParam('type_reg') =='default') {
+                $password = $password ? $password : 'Asiacell123/';
+                $confirmation = $confirmation ? $confirmation : 'Asiacell123/';
+                if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
+                    $customer->setEmail($mobile . '@asiacell.com');
+                }
+            }
+
             $redirectUrl = $this->session->getBeforeAuthUrl();
             $this->checkPasswordConfirmation($password, $confirmation);
+
             if ($customer->getFirstname() == null) {
                 $customer->setFirstname(" ");
             }
             if ($customer->getLastname() == null) {
-                $customer->setLastname("  ");
+                $customer->setLastname(" ");
             }
-            if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
-                $customer->setEmail($mobile . '@asiacell.com');
-            }
-//            if ($mobile) {
-//                $redirectUrl = $this->getRequest()->getParam('otp_url');
-//            }
 
             $customer = $this->accountManagement
                 ->createAccount($customer, $password, $redirectUrl);
@@ -409,12 +415,12 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                 );
 
                 $url = $this->urlModel->getUrl('*/*/index', ['_secure' => true]);
-                $resultRedirect->setUrl($this->_redirect->success($url));
+                $resultRedirect->setUrl($this->_redirect->success($baseUrl));
             } else {
                 $params = ['1' => '2'];
-                if ($mobile) {
-                    $urlTwo =  substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $this->getRequest()->getParam('country_code1'), -1);
-                    $resultRedirect->setUrl($this->_redirect->success($urlTwo));
+                if ($this->getRequest()->getParam('type_reg') == 'default') {
+                    $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $this->getRequest()->getParam('country_code1'), -1);
+                    $resultRedirect->setUrl($this->_redirect->success($baseUrl));
                     return $resultRedirect;
                 } else {
                     $this->session->setCustomerDataAsLoggedIn($customer);
@@ -425,15 +431,15 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                         $this->accountRedirect->clearRedirectCookie();
                         return $resultRedirect;
                     }
-                    $resultRedirect = $this->accountRedirect->getRedirect();
+//                    $resultRedirect = $this->accountRedirect->getRedirect();
+                    $resultRedirect->setUrl($this->_redirect->success($baseUrl));
+                }
+                if ($this->getCookieManager()->getCookie('mage-cache-sessid')) {
+                    $metadata = $this->getCookieMetadataFactory()->createCookieMetadata();
+                    $metadata->setPath('/');
+                    $this->getCookieManager()->deleteCookie('mage-cache-sessid', $metadata);
                 }
             }
-            if ($this->getCookieManager()->getCookie('mage-cache-sessid')) {
-                $metadata = $this->getCookieMetadataFactory()->createCookieMetadata();
-                $metadata->setPath('/');
-                $this->getCookieManager()->deleteCookie('mage-cache-sessid', $metadata);
-            }
-
             return $resultRedirect;
         } catch (StateException $e) {
             $this->messageManager->addComplexErrorMessage(
@@ -489,7 +495,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                     'If you are a registered VAT customer, please <a href="%1">click here</a> to enter your shipping address for proper VAT calculation.',
                     $this->urlModel->getUrl('customer/address/edit')
                 );
-            // @codingStandardsIgnoreEnd
+                // @codingStandardsIgnoreEnd
             } else {
                 // @codingStandardsIgnoreStart
                 $message = __(
