@@ -126,11 +126,10 @@ if ($logintypes=='email') {
                     <input type="hidden" id="type_reg" name="type_reg" value="<?php echo $type; ?>" />
                 </div>
 
-                <div class="form-check justify-content-center mb-5">
-                    <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
-                    <label class="form-check-label" for="privacyStatement" id="terms">
-                        <p></p>
-                        <?= __("I agree AsiaCell's") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
+                <div class="form-check justify-content-center mb-5 ps-0">
+                    <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
+                        <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
+                        <span class="tickmark"></span>
                     </label>
                     <p id='privacyError' style='color: red;'>You need to agree to the AsiaCell's Privacy Statements First</p>
                 </div>

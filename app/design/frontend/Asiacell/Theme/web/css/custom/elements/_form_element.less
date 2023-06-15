@@ -584,4 +584,73 @@ input[type="radio"]:checked + *::after {
     height: 16px;
     width: 8px;
     transform: rotate(45deg);
-} 
+}
+
+/* Custom checkbox css*/
+.checkbox {
+  display: block;
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+/* Hide the browser's default checkbox */
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+/* Create a custom checkbox */
+.tickmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  background-color: #fff;
+  border: 1px solid #E0E0E0;
+}
+/* On mouse-over, add a grey background color */
+.checkbox:hover input ~ .tickmark {
+  background-color: #fff;
+  border: 1px solid #62d98c;
+}
+/* When the checkbox is checked, add a blue background */
+.checkbox input:checked ~ .tickmark {
+  background-color: #62d98c;
+  border: 1px solid #62d98c;
+}
+/* Create the tickmark/indicator (hidden when not checked) */
+.tickmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+/* Show the tickmark when checked */
+.checkbox input:checked ~ .tickmark:after {
+  display: block;
+}
+/* Style the tickmark/indicator */
+.checkbox .tickmark:after {
+  left: 6px;
+  top: 2px;
+  width: 4px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+.checkbox.form-check-label a.text-body {
+    font-size: 15px;
+    margin-left: 10px;
+}
+/* Custom checkbox css end*/

@@ -143,6 +143,7 @@
         .filter-current {
             position: absolute;
             top: 30px;
+            width: 700px;
             .filter-current-subtitle {
                 display: none;
             }
@@ -152,6 +153,8 @@
                     float: left;
                     position: relative;
                     margin-right: 12px;
+                    width: 25%;
+                    display: flex;
                     .action {
                         &.remove {
                             font-size: 0;
@@ -182,7 +185,9 @@
                         }
                     }
                     .filter-label {
-                        display: none;
+                        font-weight: normal;
+                        margin-right: 10px;
+                        padding-top: 7px;
                     }
                     .filter-value {
                         background: #FFFFFF 0% 0% no-repeat padding-box;
@@ -193,8 +198,10 @@
                         letter-spacing: 0.35px;
                         color: #141414;
                         text-align: center;
-                        padding: 8px 30px 8px 12px;
+                        padding: 8px 40px 8px 30px;
                         text-transform: none;
+                        border-radius: 30px;
+                        position: relative;
                     }
                 }
             }
@@ -263,6 +270,9 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
     font-family: @font_family_IRANYekanRd_Regular;
     .sorter-label {
         font-size: 1.6rem;
+        padding-top: 6px;
+        display: inline-block;
+        vertical-align: text-top;
     }
     button {
         font-size: 1.4rem;
@@ -391,7 +401,7 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
     width: 24%;
     margin-right: 20px;
     border: solid 1px #E0E0E0;
-    padding: 8px 0;
+    padding: 4px 0;
     transition: .5s all ease;
     &:hover {
         border: solid 1px #E82228;
@@ -410,7 +420,7 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
     display: block;
     text-align: center;
     font-size: 14px;
-    padding-top: 10px;
+    padding-top: 0px;
     font-family: @font_family_IRANYekanRd_Bold;
 }
 .page-bottom {
@@ -419,3 +429,7 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
     padding-bottom: 40px;
 }
 .category-description [data-content-type='row'][data-appearance='contained'] {background:#fff;padding-bottom: 40px;}
+.scroll-content.brandcustombox .div1 h3 {
+    font-size: 1.4rem;
+    padding-top: 10px;
+}

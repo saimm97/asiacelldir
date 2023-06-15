@@ -69,3 +69,18 @@
         }
  }
 </script>
+
+<script>
+    var spanElement = document.querySelectorAll('.filter-value');
+    var anchorElement = document.querySelectorAll('.remove');
+
+    for (var i=0; i<spanElement.length; i++){
+        spanElement[i].appendChild(document.createTextNode(' '));
+        spanElement[i].appendChild(anchorElement[i]);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var element = document.getElementById('m_show_in_stock_only[1]');
+        element.classList.add('toggle-btn');
+    });
+</script>

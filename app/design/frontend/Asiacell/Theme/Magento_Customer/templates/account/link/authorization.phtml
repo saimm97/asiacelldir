@@ -22,7 +22,7 @@ if($customerSession->isLoggedIn()) {
      
      <ul class="navigation">
      <li><a href="<?php echo $this->getUrl("customer/account/");?>"><span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
-     <span class="avatar"><i class="fa fa-user-circle-o" aria-hidden="true" style='font-size:36px'></i></span>▾</a>
+     <span class="avatar"></span></a>
             <ul class="dropdown">
                 <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/logout");?>"><?php echo __('Signout'); ?></a></li>
             </ul>
