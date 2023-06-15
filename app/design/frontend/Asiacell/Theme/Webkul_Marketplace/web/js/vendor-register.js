@@ -45,7 +45,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                 var status = dataForm.validation('isValid');
                 var mobile = $("#mobile_number").val();
                 var country= $("#country_code").val();
-                if (status && mobile.length == 8 && mobile != "") {
+                if (status && mobile.length == 7 && mobile != "") {
                     $('#mobile').val(mobile);
                    $("#vendor-reg").css("display", "none");
                    $("#otp_wrap").css("display", "block");
