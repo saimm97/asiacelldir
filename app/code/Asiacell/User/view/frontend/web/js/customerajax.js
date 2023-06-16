@@ -394,7 +394,7 @@ define([
                     $(".otp-send").hide(); 
                     $(".new-customer").hide();
                     $("#user-login").css("display", "block"); //console.log(result.message); 
-                    $("#nameresponce").html('<p class="success message">' + result.message + '</p>');
+                    $("#nameresponce").html('<p class="success message">' + result.message + '</p>').delay(3000).fadeOut(300);;
                     setTimeout(function() {
                         if (is_vendor == 1) { 
                             location.reload(true); 
@@ -402,7 +402,8 @@ define([
                             if (result.newcustomer == 'true') {
                             var type ="mobile";   
                             var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
-                            window.location.replace(mobileredirect);
+                            $(".reg-link").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
+                            $(".reg-link").css("display", "block");   
                             }else{
                                window.location.replace(baseurl);
                             } 

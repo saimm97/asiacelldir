@@ -19,7 +19,7 @@ $baseUrl=$this->getBaseUrl();?>
         <div class="mb-set mbs-1">
             <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
             <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
-            <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
+            <!-- <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?=// __('Change Number') ?></a></p> -->
         </div>
         <div class="mb-set mbs-2">
             <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
@@ -69,9 +69,7 @@ $baseUrl=$this->getBaseUrl();?>
                 <div class="actions-toolbar otp-send" style="display:none;">
                     <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
                 </div>  
-                <!-- <div class="primary actions-toolbar register" style="display:none;">
-                   <a class="reg-link" href="<?php //echo $registerUrl; ?>" target="_blank"><?php //echo __("Register Here"); ?></a>
-                </div> -->   
+                <span class="reg-link"></span> 
                 <div class="field password required display" style="display:none;">
                     <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="controls d-block">
