@@ -127,6 +127,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     // $('#response').text(result.message);
                     $('.resend_otp').hide();
                     $('.failingVerification').show();
+                    $('.loading-mask').hide();
                     // sendMobileOtpAjax();
                 }
             },
