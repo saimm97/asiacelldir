@@ -669,5 +669,35 @@
                 }
             });
         }
+
+         $('.home-delivery-options-container').hide();
+         $('.new-address-fields-container').hide();
+
+         $('#home-delivery').click(function() {
+             if($('.home-delivery-options-container').is(':visible')){
+                 $('.home-delivery-options-container').hide();
+             }else{
+                 $('.home-delivery-options-container').show();
+             }
+         });
+
+         $('#pickup-from-store').click(function() {
+             if($('.home-delivery-options-container').is(':visible')){
+                 $('.home-delivery-options-container').hide();
+             }
+         });
+
+         $('#add-new-address').click(function() {
+             if (!$('.new-address-fields-container').is(':visible')){
+                 $('.new-address-fields-container').show();
+             }
+         });
+
+         $('.home-delivery-options').click(function() {
+             if($('.new-address-fields-container').is(':visible')){
+                 $('.new-address-fields-container').hide();
+             }
+         });
+
     });
 </script>
