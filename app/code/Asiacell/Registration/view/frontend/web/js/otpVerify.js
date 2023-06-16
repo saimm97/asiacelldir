@@ -20,6 +20,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             $(this).next('.otp_verify').focus();
         }
     });
+
+    $(".resend_otp_failed").click(function(e) {
+        $('.loading-mask').hide();
+    })
+
+
     function SetOTPTimer() {
         document.getElementById("otp_timer").innerHTML = " ";
         // Set the date we're counting down to
@@ -128,6 +134,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     $('.resend_otp').hide();
                     $('.failingVerification').show();
                     $('.loading-mask').hide();
+                    $('#otpMessage').hide();
                     // sendMobileOtpAjax();
                 }
             },
