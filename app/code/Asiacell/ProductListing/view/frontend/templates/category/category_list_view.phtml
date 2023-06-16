@@ -72,7 +72,11 @@ $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryReposit
             <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
-                $brandUrl = (strpos($url, '?cat') !== false) ? strtok($url, "&") . "&brand=" . $brand->getData()['value'] : strtok($url, "&") . "?brand=" . $brand->getData()['value'] ?>
+                    if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                        $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
+                    else:
+                        $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
+                    endif ?>
                 <?php if ($brand->getData()["label"] == "All"): ?>
                     <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html' ?>">
                         <h3>All Phones</h3>
