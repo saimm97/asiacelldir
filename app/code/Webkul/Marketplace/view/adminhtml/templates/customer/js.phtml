@@ -11,8 +11,9 @@
 ?>
 <?php
 $sellerData = $block->getSellerData();
+if(array_key_exists('attachment',$sellerData)){
 $attachments = explode(',',$sellerData['attachment']);
-if(is_array($attachments) && count($attachments)>0){
+if(is_array($attachments) && count($attachments)>1){
 ?>
     <div class="admin__fieldset">
         <div class="admin__field ">
@@ -27,7 +28,7 @@ if(is_array($attachments) && count($attachments)>0){
             </div>
         </div>
     </div>  
-<?php } ?>      
+<?php } }?>      
 <div id="messages" class="success_profile_msg123" style="display:none;margin-bottom:0px;margin-top:2px;">
     <div class="messages">
         <div class="message message-success success">

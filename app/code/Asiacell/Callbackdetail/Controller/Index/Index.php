@@ -126,7 +126,8 @@ class Index extends \Magento\Framework\App\Action\Action
             $uplodefile2 = 'customer/'.substr($file2,0,1).'/'.substr($file2,1,1).'/'.$file2;
         }
 
-        $date=date("Y-m-d H:i:s"); 
+        $date=date("Y-m-d H:i:s");
+        $custmerId=''; 
         $current_quote = $this->checkoutSession->getQuote();
         $quoteid=$current_quote->getId();
         if ($this->customerSession->isLoggedIn()) 
