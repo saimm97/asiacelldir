@@ -6,7 +6,7 @@
     } else {
         $reservationFee = 0;
     }
-    
+
 ?>
 <div class="tab-container asiamalltabing tab-active" id="buysim">
     <input type="hidden" value="<?= $currencyCode; ?>" name="currency_code" class="currency_code" />
@@ -14,7 +14,7 @@
         <div class="tabouter">
             <div class="tab-menu container">
               <ul>
-                <?php $j=0; foreach($subcats as $sCategory){ 
+                <?php $j=0; foreach($subcats as $sCategory){
                     $activeCls = $j==0 ? ' active-a' : '';
                 ?>
                     <li class="spcat_title">
@@ -35,39 +35,44 @@
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
-                            <div class = "col-xl-7 leftsectiondata">
-                                <div class="sp_img_desc">
-                                    <?php if($sCategory['imageurl'] != '') { ?>
-                                        <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
-                                    <?php } ?>
+                            <?php if ($sCategory['name'] == "Sim Swap"): ?>
+                                <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
+                            <?php else: ?>
+                                <div class = "col-xl-7 leftsectiondata">
+                                    <div class="sp_img_desc">
+                                        <?php if($sCategory['imageurl'] != '') { ?>
+                                            <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
+                                        <?php } ?>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class = "col-xl-5 prepaidsim">
-                                <?php if(isset($sCategory['productData'])){ ?>
-                                    <div class="spproduct_details">
-                                        <div class="innersection">
-                                            <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
-                                            <div class="spextra_details_price pricebox">
-                                                <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
-                                                    <span class="price-container price-final_price tax weee">
-                                                        <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
-                                                            <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
+                                <div class = "col-xl-5 prepaidsim">
+                                    <?php if(isset($sCategory['productData'])){ ?>
+                                        <div class="spproduct_details">
+                                            <div class="innersection">
+                                                <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
+                                                <div class="spextra_details_price pricebox">
+                                                    <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
+                                                        <span class="price-container price-final_price tax weee">
+                                                            <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                                <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
+                                                                <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
+                                                            </span>
                                                         </span>
-                                                    </span>
+                                                    </div>
+                                                </div>
+                                                <div class="sp_select_addtobag buttonbox">
+                                                    <a href="javascript:void(0);" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></a>
+                                                    <a href="javascript:void(0);" class="spadd_to_bag addtocart"><?= $block->escapeHtml(__('Add to bag')) ?></a>
                                                 </div>
                                             </div>
-                                            <div class="sp_select_addtobag buttonbox">
-                                                <a href="javascript:void(0);" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></a>
-                                                <a href="javascript:void(0);" class="spadd_to_bag addtocart"><?= $block->escapeHtml(__('Add to bag')) ?></a>
-                                            </div>
                                         </div>
-                                    </div>
-                                <?php } ?>
-                            </div>
-                            <div class="spcat_desc col-xl-11 mx-auto">
-                                <?= $sCategory['description'] ?>
-                            </div>
+                                    <?php } ?>
+                                </div>
+                                <div class="spcat_desc col-xl-11 mx-auto">
+                                    <?= $sCategory['description'] ?>
+                                </div>
+                            <?php endif ?>
+
                         </div>
                         <div class="row col-xl-10 mx-auto justify-content-between number_order_details" style="display:none;">
                             <div class="col-xl-12 select_number_container choosnumbercount">
@@ -237,7 +242,7 @@
                                                         } else {
                                                             $totalAmountFormated = $totalAmount." ".$currencyCode;
                                                         }
-                                                        
+
                                                     ?>
                                                     <span class="order-info-data final-price"><?= $totalAmountFormated ?></span>
                                                 </div>
@@ -267,7 +272,7 @@
 </style>
 <script type="text/javascript">
      require([
-        'jquery',        
+        'jquery',
         'mage/url',
         'mage/mage',
         'owl-carousel'
@@ -278,12 +283,12 @@
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
             var currencyCode = $("#buysim .currency_code").val();
-            
+
             $(document).on('click','.toptabcount.sim-device a',function(){
                 $('.toptabcount.sim-device a').removeClass('active-a');
                 $(this).addClass('active-a');
                 var curId = $(this).attr('data-id');
-                console.log(curId);                
+                console.log(curId);
                 $('.asiamalltabing').removeClass('tab-active');
                 $("#"+curId).addClass("tab-active");
                 console.log($("#"+curId).attr('class'));
@@ -357,7 +362,7 @@
                 var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
                 var simPurchaseOpt = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option').val();
                 var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
-                
+
                 //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
                 if(selectedOpt){
                     if(contactNum=="" && selectedOpt=='reservation'){
@@ -410,7 +415,7 @@
                 $(this).closest('.spcat_content.tab-active').find('.toggle-number-select').prop("checked",1);
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
-                $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber); 
+                $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
             });
 
             $(document).on('click','.number_purchase_options .poption',function(){
@@ -487,7 +492,7 @@
         var numbersResponse = null;
         var mediaQuery = '(max-width: 360px)';
         var numberCarouselDotTodisplay = 5;
-        
+
         function getNumbers(ele, number_type = 'free', productId, number_search = '') {
             var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
             $('.create_own_number_container').find('.number-selected').val(0);
@@ -498,7 +503,7 @@
                 { name: 'number_search', value: number_search },
                 { name: 'product_id', value: productId }
             );
-            
+
             $.ajax({
                 url: urlBuilder.build('simpurchase/index/getnumbers'),
                 type: 'POST',
@@ -516,7 +521,7 @@
                         console.log('numbersResponse',numbersResponse);
                         updateNumberCarousel(ele, numbersResponse, itemToCombine, numberCarouselDotTodisplay);
                     } else {
-                        
+
                     }
                 },
                 error: function (data) {
@@ -647,7 +652,7 @@
                                 }else{
                                     window.location.href = urlBuilder.build('checkout/cart');
                                 }
-                                
+
                             }
                             /* $('.ana-step').addClass('d-none');
                             $('.personalinfo-main, .confirmed-number-container').removeClass('d-none'); */
