@@ -51,7 +51,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 clearInterval(interval);
                 document.getElementById("otp_timer").innerHTML = " ";
                 $('.resend_otp').show();
-                var message = 'PIN expired.';
+                var message = 'EXPIRED.';
                 jQuery('#responce').text(message);
                 $('.check_otp').prop('disabled', true);
             }
