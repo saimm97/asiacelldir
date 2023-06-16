@@ -79,7 +79,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
         <input type="hidden" name="country_code" id="country_code"
                value="<?php echo $this->getRequest()->getParam('country_code'); ?>">
 
-        <p>Enter the OTP received on your mobile number.</p>
+        <p id="otpMessage">Enter the OTP received on your mobile number.</p>
 
         <p id="response"></p>
         <p class="help-tip row">
@@ -88,6 +88,11 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
         <div id="responce" style="text-align: end;"></div>
         <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 
+        <div class="failingVerification" style="text-align: center;">
+            <h3 id="failedPin">Verification Failed!</h3>
+            <p>Incorrect PIN</p>
+            <a class="resend_otp_failed col-4"><?= __('Resend PIN') ?></a>
+        </div>
         <button type="button" class="submit_otp" name="otp_verify_btn"> Verify</button>
     </div>
 
