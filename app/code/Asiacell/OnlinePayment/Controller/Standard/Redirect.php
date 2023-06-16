@@ -152,8 +152,6 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $order_entity_id = $orderData['entity_id'];
 
-        
-
         $requestData = [];
         $requestData['msisdn'] = $msisdn;
         $requestData['ordernumber'] = $this->order_id;
@@ -173,6 +171,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $requestData['description'] = $this->_json->serialize($description);
         $requestData['channelid'] = $this->_paymentMethod->getChannelId();
         $requestData = $this->_json->serialize($requestData);
+        $this->saveLog("Online Payment Request Data");
         $this->saveLog($requestData);
 
         $order->setPaymentRequestBody($requestData);
@@ -184,7 +183,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $error = '';
         /** START CURL Execution for payment */
         if ($token) {
-            $merchantUrl = "https://".$hostURL."/v1/apigee/payment/apsregister";
+            $merchantUrl = $hostURL."/v1/apigee/payment/apsregister";
             $curl = curl_init();
             $authToken = "Bearer ".$token;
             curl_setopt_array($curl, array(
@@ -192,7 +191,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 30,
+                CURLOPT_TIMEOUT => 5,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
                 CURLOPT_POSTFIELDS => $requestData,
@@ -205,6 +204,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             ));
             $response = curl_exec($curl);
             $error = curl_error($curl);
+            $this->saveLog("Online Payment Response Data");
             $this->saveLog($response);
 
             if (!$response) {
@@ -274,7 +274,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
     }
 
     public function saveLog($data) {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentRedirect.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OnlinePaymentRedirect.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Request data => ' . print_r($data, true));

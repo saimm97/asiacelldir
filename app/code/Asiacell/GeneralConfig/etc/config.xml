@@ -10,8 +10,9 @@
         <asiacell_general_configuration>
             <general_configuration>
                 <channel_id>ASIAMALL</channel_id>
-                <production_url>api.asiacell.com</production_url>
-                <sandbox_url>sandbox.asiacell.com</sandbox_url>
+                <environment>production</environment>
+                <production_url>https://api.asiacell.com</production_url>
+                <sandbox_url>https://sandbox.asiacell.com</sandbox_url>
             </general_configuration>
         </asiacell_general_configuration>
     </default>
