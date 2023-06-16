@@ -134,7 +134,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     $('.resend_otp').hide();
                     $('.failingVerification').show();
                     $('.loading-mask').hide();
-                    $('#otpMessage').hide();
                     // sendMobileOtpAjax();
                 }
             },
