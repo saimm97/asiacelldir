@@ -30,20 +30,6 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 $otpAction = $block->getUrl('otp');
 $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 
-
-<!--    <div class="wk-otp-loading-mask">-->
-<!--        <div class="wk-otp-loader"></div>-->
-<!--    </div>-->
-<!--    <div id="otp_modal">-->
-<!--        <div class= "otp_popup">-->
-<!--            <div class="otp_response"></div>-->
-<!--            <div class="otp_action">-->
-<!--                <input name="otp" type="password" class="user_otp" id="user_otp" autocomplete="off">-->
-<!--                <button class="submit_otp" style="margin-bottom:4px;">--><?php //= /* @noEscape */ $submitButtonText;?><!--</button>-->
-<!--            </div>-->
-<!---->
-<!--        </div>-->
-<!--    </div>-->
 <style>
     .verify_otp {
         margin-top: 132px;
@@ -55,7 +41,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 
     <div class="otp-header-section">
         <h1>Verification PIN Sent to:</h1>
-        <i class="fa fa-mobile" aria-hidden="true"> *******876</i>
+        <i class="fa fa-mobile" aria-hidden="true"> ****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></i>
     </div>
 
     <div class="otp-main-section">

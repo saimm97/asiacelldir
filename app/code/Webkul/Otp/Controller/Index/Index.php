@@ -126,26 +126,31 @@ class Index extends Action
                 $message = '';
 
                 if (isset($data['mobile']) && !empty($data['mobile'])) {
-                    $password = rand(1000, 9999);
+                    $customerEmail = $this->getRequest()->getParam('customerEmail');
+                    if (isset($customerEmail)) {
+                        $customerModel = $this->_objectManager->create('Magento\Customer\Model\Customer');
+                        $customerModel->setWebsiteId(1); //Here 1 means Store ID**
+                        $currentCustomer = $customerModel->loadByEmail($customerEmail);
+                    }
+
+                    if ($this->getRequest()->getParam('resend') == 1) {
+                        $password = $currentCustomer->getData()['customer_otp'];
+                    } else {
+                        $password = rand(1000, 9999);
+                    }
+
                     $mobile = $data['mobile'];
                     if (isset($data['country_code']) && !empty($data['country_code'])) {
                         $callingCode = $data['country_code'];
                         $mobile = $callingCode . $mobile;
                     }
                     $collection = $this->otpRepositoryInterface->getByEmail($mobile);
-                    $customerEmail = $this->getRequest()->getParam('customerEmail');
-                    if (isset($customerEmail)) {
-                        $customerModel = $this->_objectManager->create('Magento\Customer\Model\Customer');
-                        $customerModel->setWebsiteId(1); //Here 1 means Store ID**
-                        $currentCustomer = $customerModel->loadByEmail($customerEmail);
-
-                        if (isset($currentCustomer)) {
-                            $currentCustomer->setCustomerOtp($password);
-                            $customerModel->save($currentCustomer);
-                            $result = ['error'=> false, 'success'=> true, 'message' => __('OTP saved in Database')];
-                        } else {
-                            $result = ['error'=> true, 'success'=> false, 'message' => __("Customer hasn't registered. Please Register first")];
-                        }
+                    if (isset($currentCustomer)) {
+                        $currentCustomer->setCustomerOtp($password);
+                        $customerModel->save($currentCustomer);
+                        $result = ['error'=> false, 'success'=> true, 'message' => __('OTP saved in Database')];
+                    } else {
+                        $result = ['error'=> true, 'success'=> false, 'message' => __("Customer hasn't registered. Please Register first")];
                     }
 
                     if (is_array($collection->getData())) {

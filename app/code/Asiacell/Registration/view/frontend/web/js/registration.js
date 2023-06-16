@@ -32,6 +32,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         }
     });
     var interval = null;
+    var countryCodeSelected = $('.iti__selected-flag').text();
 
     $('#registerBtnTest').click(function (e) {
         if ($('#type_reg').val() == 'email')
@@ -42,11 +43,13 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         } else if  ($('#type_reg').val() == 'mobile') {
             if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
             {
+                $('#country_code_selected').val(countryCodeSelected);
                 $('#form-validate').submit();
             }
         } else if  ($('#type_reg').val() == 'default') {
             if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
             {
+                $('#country_code_selected').val(countryCodeSelected);
                 $('#form-validate').submit();
             }
         }
