@@ -34,29 +34,36 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
     .verify_otp {
         margin-top: 132px;
     }
-
+    .verification-pin-section .field-set.otp-fields-box input {
+        border: none;
+        border-radius: 0;
+        border-bottom: 1px solid #000;
+        margin: 0 5px;
+    }
 </style>
 
 <form type="post" name="verify_otp" class="verify_otp">
 
     <div class="otp-header-section">
-        <h1>Verification PIN Sent to:</h1>
+        <h1><?= $block->escapeHtmlAttr(__('Verification PIN Sent to:')) ?></h1>
         <i class="fa fa-mobile" aria-hidden="true"> ****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></i>
     </div>
 
-    <div class="otp-main-section">
-        <h3>Enter the PIN:</h3>
-        <input type="hidden" id="verifyAction" name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
-
-        <div class="field-set otp-fields-box">
-            <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
-            <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
-            <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
-            <input type="text" id="otp4" class="otp_verify" name="otp_verify" maxlength="1">
+    <div class="otp-main-section verification-pin-section">
+        <div class="d-flex mb-4">
+            <div class="col-4">
+                <h3 class="et-ping"><?= $block->escapeHtmlAttr(__('Enter the PIN:')) ?></h3>
+                <input type="hidden" id="verifyAction" name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
+            </div>
+            <div class="field-set otp-fields-box d-flex col-8">
+                <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp4" class="otp_verify" name="otp_verify" maxlength="1">
+            </div>
         </div>
         <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>"/>
         <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>"/>
-
 
         <input type="hidden" name="customerEmail" id="customerEmail"
                value="<?php echo $this->getRequest()->getParam('email'); ?>">
@@ -65,21 +72,24 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
         <input type="hidden" name="country_code" id="country_code"
                value="<?php echo $this->getRequest()->getParam('country_code'); ?>">
 
-        <p id="otpMessage">Enter the OTP received on your mobile number.</p>
+        <p id="otpMessage"><?= $block->escapeHtmlAttr(__('Enter the OTP received on your mobile number.')) ?></p>
 
         <p id="response"></p>
-        <p class="help-tip row">
-            <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
-            <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
-        <div id="responce" style="text-align: end;"></div>
+        <div class="d-flex">
+            <p class="help-tip col-6">
+                <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
+                <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+            </p>
+            <div id="responce" style="text-align: end;" class="col-6"></div>
+        </div>
         <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 
         <div class="failingVerification" style="text-align: center;">
-            <h3 id="failedPin">Verification Failed!</h3>
-            <p>Incorrect PIN</p>
+            <h3 id="failedPin"><?= $block->escapeHtmlAttr(__('Verification Failed!')) ?></h3>
+            <p><?= $block->escapeHtmlAttr(__('Incorrect PIN')) ?></p>
             <a class="resend_otp_failed col-4"><?= __('Resend PIN') ?></a>
         </div>
-        <button type="button" class="submit_otp" name="otp_verify_btn"> Verify</button>
+        <button type="button" class="submit_otp" name="otp_verify_btn"><?= $block->escapeHtmlAttr(__('Verify')) ?></button>
     </div>
 
 </form>
