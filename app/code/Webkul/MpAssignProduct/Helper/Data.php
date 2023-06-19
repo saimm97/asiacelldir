@@ -569,7 +569,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function getQueryString()
     {
         $queryString = $this->_request->getParam('query');
-        $queryString = strip_tags(trim($queryString));
+        $queryString = strip_tags(@trim($queryString));
         return str_replace('%', '', $queryString);
     }
 
