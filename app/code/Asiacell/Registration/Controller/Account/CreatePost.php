@@ -381,7 +381,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $countryCode = $this->getRequest()->getParam('country_code_selected');
             $registerType = $this->getRequest()->getParam('type_reg');
 
-            if ($registerType =='mobile' || $registerType =='default') {
+            if (($registerType =='mobile' || $registerType =='default')) {
                 $password = $password ? $password : 'Asiacell123/';
                 $confirmation = $confirmation ? $confirmation : 'Asiacell123/';
                 if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
@@ -399,50 +399,56 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
                 $customer->setLastname(" ");
             }
 
-            $customer = $this->accountManagement
-                ->createAccount($customer, $password, $redirectUrl);
+            if (!$this->checkForMobileNumber($mobile)) {
+                $urlTwo = $baseUrl . 'customer/account/create?type=' . $registerType;
+                $resultRedirect->setUrl($this->_redirect->success($urlTwo));
+                return $resultRedirect;
+            } else {
+                $customer = $this->accountManagement
+                    ->createAccount($customer, $password, $redirectUrl);
 
-            $this->_eventManager->dispatch(
-                'customer_register_success',
-                ['account_controller' => $this, 'customer' => $customer]
-            );
-
-            $confirmationStatus = $this->accountManagement->getConfirmationStatus($customer->getId());
-            if ($confirmationStatus === AccountManagementInterface::ACCOUNT_CONFIRMATION_REQUIRED && $registerType == 'email') {
-                $this->messageManager->addComplexSuccessMessage(
-                    'confirmAccountSuccessMessage',
-                    [
-                        'url' => $this->customerUrl->getEmailConfirmationUrl($customer->getEmail()),
-                    ]
+                $this->_eventManager->dispatch(
+                    'customer_register_success',
+                    ['account_controller' => $this, 'customer' => $customer]
                 );
 
-                $url = $this->urlModel->getUrl('*/*/index', ['_secure' => true]);
-                $resultRedirect->setUrl($this->_redirect->success($baseUrl));
-            } else {
-                $params = ['1' => '2'];
-                if ($this->getRequest()->getParam('type_reg') == 'default') {
-                    $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $countryCode, -1);
-                    $resultRedirect->setUrl($this->_redirect->success($urlTwo));
-                    return $resultRedirect;
-                } else {
-                    $this->session->setCustomerDataAsLoggedIn($customer);
-                    $this->messageManager->addMessage($this->getMessageManagerSuccessMessage());
-                    $requestedRedirect = $this->accountRedirect->getRedirectCookie();
-                    if (!$this->scopeConfig->getValue('customer/startup/redirect_dashboard') && $requestedRedirect) {
-                        $resultRedirect->setUrl($this->_redirect->success($requestedRedirect));
-                        $this->accountRedirect->clearRedirectCookie();
-                        return $resultRedirect;
-                    }
-//                    $resultRedirect = $this->accountRedirect->getRedirect();
+                $confirmationStatus = $this->accountManagement->getConfirmationStatus($customer->getId());
+                if ($confirmationStatus === AccountManagementInterface::ACCOUNT_CONFIRMATION_REQUIRED && $registerType == 'email') {
+                    $this->messageManager->addComplexSuccessMessage(
+                        'confirmAccountSuccessMessage',
+                        [
+                            'url' => $this->customerUrl->getEmailConfirmationUrl($customer->getEmail()),
+                        ]
+                    );
+
+                    $url = $this->urlModel->getUrl('*/*/index', ['_secure' => true]);
                     $resultRedirect->setUrl($this->_redirect->success($baseUrl));
+                } else {
+                    $params = ['1' => '2'];
+                    if ($registerType == 'default') {
+                        $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $countryCode, -1);
+                        $resultRedirect->setUrl($this->_redirect->success($urlTwo));
+                        return $resultRedirect;
+                    } else {
+                        $this->session->setCustomerDataAsLoggedIn($customer);
+                        $this->messageManager->addMessage($this->getMessageManagerSuccessMessage());
+                        $requestedRedirect = $this->accountRedirect->getRedirectCookie();
+                        if (!$this->scopeConfig->getValue('customer/startup/redirect_dashboard') && $requestedRedirect) {
+                            $resultRedirect->setUrl($this->_redirect->success($requestedRedirect));
+                            $this->accountRedirect->clearRedirectCookie();
+                            return $resultRedirect;
+                        }
+//                    $resultRedirect = $this->accountRedirect->getRedirect();
+                        $resultRedirect->setUrl($this->_redirect->success($baseUrl));
+                    }
+                    if ($this->getCookieManager()->getCookie('mage-cache-sessid')) {
+                        $metadata = $this->getCookieMetadataFactory()->createCookieMetadata();
+                        $metadata->setPath('/');
+                        $this->getCookieManager()->deleteCookie('mage-cache-sessid', $metadata);
+                    }
                 }
-                if ($this->getCookieManager()->getCookie('mage-cache-sessid')) {
-                    $metadata = $this->getCookieMetadataFactory()->createCookieMetadata();
-                    $metadata->setPath('/');
-                    $this->getCookieManager()->deleteCookie('mage-cache-sessid', $metadata);
-                }
+                return $resultRedirect;
             }
-            return $resultRedirect;
         } catch (StateException $e) {
             $this->messageManager->addComplexErrorMessage(
                 'customerAlreadyExistsErrorMessage',
@@ -543,5 +549,17 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
         }
 
         return $message;
+    }
+
+    public function checkForMobileNumber($mobileNumber)
+    {
+        $existingUsers =  $this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobileNumber);
+
+        if ($existingUsers->load()->getItems() != null) {
+            $this->messageManager->addErrorMessage("The Mobile Number you entered is already Associated with Another User!");
+            return false;
+        }
+
+        return true;
     }
 }
