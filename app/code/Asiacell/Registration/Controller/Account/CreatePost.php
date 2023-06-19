@@ -379,8 +379,9 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $confirmation = $this->getRequest()->getParam('password_confirmation');
             $baseUrl = $this->storeManager->getStore()->getBaseUrl();
             $countryCode = $this->getRequest()->getParam('country_code_selected');
+            $registerType = $this->getRequest()->getParam('type_reg');
 
-            if ($this->getRequest()->getParam('type_reg') =='mobile' || $this->getRequest()->getParam('type_reg') =='default') {
+            if ($registerType =='mobile' || $registerType =='default') {
                 $password = $password ? $password : 'Asiacell123/';
                 $confirmation = $confirmation ? $confirmation : 'Asiacell123/';
                 if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
@@ -407,7 +408,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             );
 
             $confirmationStatus = $this->accountManagement->getConfirmationStatus($customer->getId());
-            if ($confirmationStatus === AccountManagementInterface::ACCOUNT_CONFIRMATION_REQUIRED) {
+            if ($confirmationStatus === AccountManagementInterface::ACCOUNT_CONFIRMATION_REQUIRED && $registerType == 'email') {
                 $this->messageManager->addComplexSuccessMessage(
                     'confirmAccountSuccessMessage',
                     [
