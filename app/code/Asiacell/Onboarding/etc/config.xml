@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_Onboarding
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <discovery_api>
+            <search_available_numbers_settings>
+                <api_url>/v1/apigee/vanity/iscesearchnumber</api_url>
+                <action>ODP_SEARCH_VANITY</action>
+                <page>1</page>
+                <limit>10</limit>
+                <channel_id>ASIAMALL</channel_id>
+            </search_available_numbers_settings>
+            <lock_unlock_number_settings>
+                <api_url>/v1/apigee/vanity/isceservices</api_url>
+                <lock_action>LOCK</lock_action>
+                <unlock_action>UNLOCK</unlock_action>
+                <channel_id>ASIAMALL</channel_id>
+            </lock_unlock_number_settings>
+            <reserve_number_settings>
+                <api_url>/v1/apigee/services/ocservices</api_url>
+                <operation_name>reserveVanityNumber</operation_name>
+                <product_id>8</product_id>
+                <channel_id>19</channel_id>
+                <origin_node_type>ASIAMALL</origin_node_type>
+            </reserve_number_settings>
+        </discovery_api>
+    </default>
+</config>

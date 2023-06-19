@@ -66,7 +66,7 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentCancel.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OnlinePaymentCancel.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Cancel data => ' . print_r($data, true));

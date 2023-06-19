@@ -49,10 +49,10 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 $unseriallizedPostData['payment_response_data']['Id'] = "7601a55849b546458a63cbd8d37b63f2";
                 $unseriallizedPostData['payment_response_data']['resultdesc'] = "successfully";
                 $unseriallizedPostData['payment_response_data']['Result'] = '{"errorCode":0,"orderId":"5954ad63-ff27-40df-b5a2-21f3ba0dc3c8","formUrl":"https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8"}';
-                //$this->saveLog($unseriallizedPostData);
+                $this->saveLog($unseriallizedPostData);
             } else {
                 $unseriallizedPostData = $this->_json->unserialize($unseriallizedPostData);
-                //$this->saveLog($unseriallizedPostData);
+                $this->saveLog($unseriallizedPostData);
             }
 
             if (isset($unseriallizedPostData['payment_response_data']) && $this->getOrder()->getId() != '') {
@@ -63,6 +63,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         $id = $this->getOrder()->getId();
                         $_order = $this->_orderFactory->create();
                         $_order->load($id,'entity_id');
+                        $this->saveLog("Unseriallized Post Data");
                         $this->saveLog($unseriallizedPostData);
                         $_order->setOnlinePaymentCcDcTxnId($unseriallizedPostData['payment_response_data']['Id']);
                         $_order->save();
@@ -93,6 +94,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                             $this->messageManager->addExceptionMessage($this->localizedException, __('Your transaction has been declined!'));    
                         }
                     } catch (\Magento\Framework\Exception\LocalizedException $e) {
+                        $this->saveLog("Online Payment Exception");
                         $this->saveLog($e);
                         $this->messageManager->addExceptionMessage($e, 'Your order has been Placed, We will send you a confirmation mail when the order will be processed!');
                     }
@@ -149,7 +151,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
     */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentResponse.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OnlinePaymentResponse.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Response data => ' . print_r($data, true));

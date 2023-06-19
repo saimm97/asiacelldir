@@ -47,11 +47,11 @@
 
 <!--Shipping method template-->
 <li id="opc-shipping_method"
-    class="checkout-shipping-method d-none"
+    class="checkout-shipping-method"
     data-bind="fadeVisible: visible(), blockLoader: isLoading"
     role="presentation">
     <div class="checkout-shipping-method">
-        <div class="step-title"
+        <div class="step-title d-none"
              translate="'Shipping Methods'"
              data-role="title"></div>
 
@@ -68,20 +68,20 @@
                   submit="setShippingInformation"
                   novalidate="novalidate">
 
-                <render args="shippingMethodListTemplate"></render>
+                <!-- <render args="shippingMethodListTemplate"></render> -->
 
-                <div id="onepage-checkout-shipping-method-additional-load">
+                <div id="onepage-checkout-shipping-method-additional-load" class="d-none">
                     <each args="getRegion('shippingAdditional')" render="" ></each>
                 </div>
                 <div role="alert"
                      if="errorValidationMessage().length"
-                     class="message notice">
+                     class="message notice d-none">
                     <span text="errorValidationMessage()"></span>
                 </div>
                 <div class="actions-toolbar" id="shipping-method-buttons-container">
                     <div class="primary">
                         <button data-role="opc-continue" type="submit" class="button action continue primary">
-                            <span translate="'Next'"></span>
+                            <span translate="'Continue'"></span>
                         </button>
                     </div>
                 </div>

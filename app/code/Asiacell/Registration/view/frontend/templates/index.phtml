@@ -8,6 +8,7 @@
  * @copyright Copyright (c) Webkul Software Private Limited (https://webkul.com)
  * @license   https://store.webkul.com/license.html
  */
+
 /** @var Template $block */
 
 use Magento\Framework\View\Element\Template;
@@ -29,67 +30,60 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 $otpAction = $block->getUrl('otp');
 $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 
-
-
-
-<!--    <div class="wk-otp-loading-mask">-->
-<!--        <div class="wk-otp-loader"></div>-->
-<!--    </div>-->
-<!--    <div id="otp_modal">-->
-<!--        <div class= "otp_popup">-->
-<!--            <div class="otp_response"></div>-->
-<!--            <div class="otp_action">-->
-<!--                <input name="otp" type="password" class="user_otp" id="user_otp" autocomplete="off">-->
-<!--                <button class="submit_otp" style="margin-bottom:4px;">--><?php //= /* @noEscape */ $submitButtonText;?><!--</button>-->
-<!--            </div>-->
-<!---->
-<!--        </div>-->
-<!--    </div>-->
 <style>
-    .verify_otp
-    {
+    .verify_otp {
         margin-top: 132px;
     }
 
 </style>
 
-<form type="post" name="verify_otp" class="verify_otp" >
+<form type="post" name="verify_otp" class="verify_otp">
 
-    <h1>Verification PIN Sent to:</h1>
+    <div class="otp-header-section">
+        <h1>Verification PIN Sent to:</h1>
+        <i class="fa fa-mobile" aria-hidden="true"> ****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></i>
+    </div>
 
-    <i class="fa fa-mobile" aria-hidden="true"> *******876</i>
+    <div class="otp-main-section">
+        <h3>Enter the PIN:</h3>
+        <input type="hidden" id="verifyAction" name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
 
-    <p> <b>Enter the PIN: </b> </p>
-    <input type="hidden" id="verifyAction"  name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
-
-    <input type="text" id="otp1" class="otp_verify" pattern="^[0-9]*$" name="otp_verify" maxlength="1">
-    <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
-    <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
-    <input type="text" id="otp4" class="otp_verify"  name="otp_verify" maxlength="1">
-
-    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
-    <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
+        <div class="field-set otp-fields-box">
+            <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
+            <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
+            <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
+            <input type="text" id="otp4" class="otp_verify" name="otp_verify" maxlength="1">
+        </div>
+        <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>"/>
+        <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>"/>
 
 
-    <input type="hidden" name="customerEmail" id="customerEmail" value="<?php echo $this->getRequest()->getParam('email');?>">
-    <input type="hidden" name="mobile_number" id="mobile_number" value="<?php echo $currentCustomer->getData()['mobile_number'];?>">
-    <input type="hidden" name="country_code" id="country_code" value="<?php echo $this->getRequest()->getParam('country_code');?>">
+        <input type="hidden" name="customerEmail" id="customerEmail"
+               value="<?php echo $this->getRequest()->getParam('email'); ?>">
+        <input type="hidden" name="mobile_number" id="mobile_number"
+               value="<?php echo $currentCustomer->getData()['mobile_number']; ?>">
+        <input type="hidden" name="country_code" id="country_code"
+               value="<?php echo $this->getRequest()->getParam('country_code'); ?>">
 
-    <p>Enter the OTP received on your mobile number.</p>
-    <button type="button" class="submit_otp" name="otp_verify_btn"> Verify </button>
+        <p id="otpMessage">Enter the OTP received on your mobile number.</p>
 
-    <p id="response"></p>
+        <p id="response"></p>
+        <p class="help-tip row">
+            <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
+            <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+        <div id="responce" style="text-align: end;"></div>
+        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 
-    <span class="otp-time col-8 text-align-right" id="otp_timer" ></span>
+        <div class="failingVerification" style="text-align: center;">
+            <h3 id="failedPin">Verification Failed!</h3>
+            <p>Incorrect PIN</p>
+            <a class="resend_otp_failed col-4"><?= __('Resend PIN') ?></a>
+        </div>
+        <button type="button" class="submit_otp" name="otp_verify_btn"> Verify</button>
+    </div>
 
 </form>
 
-<div class="field-set otp-resend-box resend_otp_wrap mb-5 mt-5">
-    <p class="help-tip row">
-        <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
-        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
-</div>
-<div id="responce"></div>
 
 <script type="text/x-magento-init">
  {
@@ -98,4 +92,5 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
             }
         }
  }
+
 </script>

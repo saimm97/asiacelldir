@@ -1,17 +1,31 @@
 define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils'],function($){
 
+    $('.failingVerification').hide();
     $('.resend_otp').hide();
     sendMobileOtpAjax()
     SetOTPTimer();
     var interval = null;
 
-    $(".resend_otp").click(function(e) {
+    $(".resend_otp,.resend_otp_failed").click(function(e) {
         // e.preventDefault();
         jQuery('#responce').text(' ');
         jQuery('#responce').empty();
+        $('#otpMessage').text('OTP has been sent again. Please Enter the OTP.')
         resendOTP();
         return false;
     });
+
+    $(".otp_verify").keyup(function () {
+        if (this.value.length == this.maxLength) {
+            $(this).next('.otp_verify').focus();
+        }
+    });
+
+    $(".resend_otp_failed").click(function(e) {
+        $('.loading-mask').hide();
+    })
+
+
     function SetOTPTimer() {
         document.getElementById("otp_timer").innerHTML = " ";
         // Set the date we're counting down to
@@ -43,7 +57,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 clearInterval(interval);
                 document.getElementById("otp_timer").innerHTML = " ";
                 $('.resend_otp').show();
-                var message = 'PIN expired.';
+                var message = 'EXPIRED.';
                 jQuery('#responce').text(message);
                 $('.check_otp').prop('disabled', true);
             }
@@ -68,7 +82,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         // otps = otps.join('');
         if ($('#otp_timer').text() == 'EXPIRED') {
             $('.resend_otp').removeClass('disabled');
-            var message = 'PIN expired.';
+            var message = 'EXPIRED.';
             jQuery('#responce').text(message);
         } else {
             // if (otps != "" && $.isNumeric(otps) && otps > 0) {
@@ -116,8 +130,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     $('#response').text(result.message);
                     window.location.href = result.url ;
                 } else if (result.error) {
-                    $('#response').text(result.message);
-                    sendMobileOtpAjax();
+                    // $('#response').text(result.message);
+                    $('.resend_otp').hide();
+                    $('.failingVerification').show();
+                    $('.loading-mask').hide();
+                    // sendMobileOtpAjax();
                 }
             },
             error: function(result) {

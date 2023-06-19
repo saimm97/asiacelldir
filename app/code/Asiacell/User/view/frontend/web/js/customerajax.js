@@ -165,6 +165,11 @@ define([
         $(".otp-send").hide();
 
     });
+    $(".myinputs").keyup(function () {
+        if (this.value.length == this.maxLength) {
+            $(this).next('.myinputs').focus();
+        }
+    });
     function authenticate(inputValue,pass){
         var customerAuthenticate=url.build('user/index/authenticate/');
         $.ajax({

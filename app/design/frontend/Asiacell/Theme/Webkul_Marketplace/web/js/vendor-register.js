@@ -178,6 +178,11 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
             }
 
         });
+        $(".myinputs").keyup(function () {
+            if (this.value.length == this.maxLength) {
+                $(this).next('.myinputs').focus();
+            }
+        });
         function validatesOtp(otps) {
         if (ajaxValidate && ajaxValidate.readyState != 4) {
             ajaxValidate.abort();
