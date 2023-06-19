@@ -378,6 +378,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $password = $this->getRequest()->getParam('password');
             $confirmation = $this->getRequest()->getParam('password_confirmation');
             $baseUrl = $this->storeManager->getStore()->getBaseUrl();
+            $countryCode = $this->getRequest()->getParam('country_code_selected');
 
             if ($this->getRequest()->getParam('type_reg') =='mobile' || $this->getRequest()->getParam('type_reg') =='default') {
                 $password = $password ? $password : 'Asiacell123/';
@@ -419,7 +420,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             } else {
                 $params = ['1' => '2'];
                 if ($this->getRequest()->getParam('type_reg') == 'default') {
-                    $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $this->getRequest()->getParam('country_code1'), -1);
+                    $urlTwo = substr_replace($this->urlModel->getUrl('otp_form'), "?email=" . $customer->getEmail() . "&country_code=" . $countryCode, -1);
                     $resultRedirect->setUrl($this->_redirect->success($urlTwo));
                     return $resultRedirect;
                 } else {
