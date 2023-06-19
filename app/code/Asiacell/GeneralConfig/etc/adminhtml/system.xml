@@ -18,13 +18,25 @@
                     <label>Merchant Api Key</label>
                     <validate>required-entry</validate>
                 </field>
-                <field id="channel_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="channel_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                     <label>Channel Id</label>
                      <validate>required-entry</validate>
                 </field>
-                <field id="environment" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="environment" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                     <label>Environment</label>
                     <source_model>Asiacell\GeneralConfig\Model\Environment</source_model>
+                </field>
+                <field id="production_url" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Production URL</label>
+                    <depends>
+                        <field id="environment">production</field>
+                    </depends>
+                </field>
+                <field id="sandbox_url" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Sandbox URL</label>
+                    <depends>
+                        <field id="environment">sandbox</field>
+                    </depends>
                 </field>
             </group>
             <group id="token_configuration" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">

@@ -12,4 +12,10 @@
     <event name="checkout_submit_all_after">
         <observer name="numberReservation" instance="Asiacell\SimPurchase\Observer\NumberReservationObserver" />
     </event>
+    <event name="checkout_cart_product_add_before">
+        <observer name="lock_number" instance="Asiacell\SimPurchase\Observer\LockNumberObserver" />
+    </event>
+    <event name="sales_quote_remove_item">
+        <observer name="unlock_number" instance="Asiacell\SimPurchase\Observer\UnlockNumberObserver" />
+    </event>
 </config>

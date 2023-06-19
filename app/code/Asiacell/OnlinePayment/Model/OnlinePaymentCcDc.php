@@ -260,6 +260,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc["return_url"]       = $this->getReturnUrl();
         $onlinePaymentCcDc["redirect_url"]     = $this->getRedirectUrl();
 
+        $this->saveLog("Online Payment Model Data");
         $this->saveLog($onlinePaymentCcDc);
         return $onlinePaymentCcDc;     
     }
@@ -280,7 +281,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/onlinePaymentModel.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OnlinePaymentModel.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Request data model => '.json_encode($data));

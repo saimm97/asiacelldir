@@ -16,6 +16,7 @@ use Magento\Framework\HTTP\Client\Curl;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Customer\Model\Session;
 use Magento\Framework\Serialize\Serializer\Json;
+use Asiacell\SimPurchase\Helper\SimPurchaseData;
 
 /**
  * Search Vanity Number
@@ -58,6 +59,11 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
     protected $_json;
 
     /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseHelperData;
+
+    /**
      * @param Context $context
      * @param ResultFactory $resultFactory,
      * @param PsrLoggerInterface $logger,
@@ -66,6 +72,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
      * @param GeneralConfig $generalConfigHelper,
      * @param Session $customerSession
      * @param Json $json
+     * @param SimPurchaseData $simPurchaseHelperData
      */
     public function __construct(
         Context $context,
@@ -75,7 +82,8 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
         Curl $curlClient,
         GeneralConfig $generalConfigHelper,
         Session $customerSession,
-        Json $json
+        Json $json,
+        SimPurchaseData $simPurchaseHelperData
     ) {
         $this->resultFactory = $resultFactory;
         $this->logger = $logger;
@@ -83,7 +91,8 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
         $this->_curlClient = $curlClient;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_customerSession = $customerSession;
-        $this->_json = $json; 
+        $this->_json = $json;
+        $this->_simPurchaseHelperData = $simPurchaseHelperData;
         parent::__construct($context);
     }
 
@@ -195,15 +204,16 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
                     $authToken = "Bearer ".$token;
                     $hostURL = $this->_generalConfigHelper->getHostURL();
-                    $searchNumberAPI = "https://".$hostURL."/v1/apigee/vanity/iscesearchnumber";
+                    $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
+                    $searchNumberAPI = $hostURL.$searchAPI;
     
                     $requestData['msisdn'] = $this->getCustomerNumber();
-                    $requestData['action'] = "ODP_SEARCH_VANITY";
+                    $requestData['action'] = $this->_simPurchaseHelperData->getSearchAvailableNumberAction();
                     $requestData['submsisdn'] = $params['number_search'];
                     $requestData['classid'] = "null";
-                    $requestData['page'] = "1";
-                    $requestData['limit'] = "10";
-                    $requestData['channelid'] = $this->_generalConfigHelper->getChannelId();
+                    $requestData['page'] = $this->_simPurchaseHelperData->getSearchAvailableNumberPage();
+                    $requestData['limit'] = $this->_simPurchaseHelperData->getSearchAvailableNumberLimit();
+                    $requestData['channelid'] = $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId();
                     $requestDataJson = $this->_json->serialize($requestData);
     
                     $headers = [
@@ -217,7 +227,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     $this->_curlClient->setOption(CURLOPT_ENCODING, "");
                     $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
                     $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-                    $this->_curlClient->setTimeout(5);
+                    $this->_curlClient->setTimeout(1);
                     $this->_curlClient->setHeaders($headers);
                     $this->_curlClient->post($searchNumberAPI, $requestDataJson);
                     $response = $this->_curlClient->getBody();

@@ -13,7 +13,6 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
 {
     const EN_STORE_ID = 'store_settings/store_settings/en_store_id'; 
     const AR_STORE_ID = 'store_settings/store_settings/ar_store_id';
-    
     const ENABLE_API = 'api_settings/general_settings/enabled';
     const API_URL = 'api_settings/general_settings/api_url';
     const API_USERNAME = 'api_settings/general_settings/username';
@@ -27,16 +26,6 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     const DISCOVERY_API_OFFERCATEGORY = 'discovery_api/general/offer_category';
     const DISCOVERY_API_CHANNELIDENTIFIER = 'discovery_api/general/channel_identifier';
     const DISCOVERY_API_CUSTOMIZEDPLANPRODUCTID = 'discovery_api/general/customized_plan_product_id';
-    const AVAILNUMBERS_URL = 'discovery_api/availnumbers_settings/availnumbers_url';
-    const AVAILNUMBERS_ACTION = 'discovery_api/availnumbers_settings/action';
-    //const AVAILNUMBERS_DEALER_ID = 'discovery_api/availnumbers_settings/dealer_id';
-    // AVAILNUMBERS_POOL_TYPE = 'discovery_api/availnumbers_settings/pool_type';
-    //const AVAILNUMBERS_POOL_TYPE_PREMIUM = 'discovery_api/availnumbers_settings/pool_type_premium';
-    const LOCKNUMBERS_API_URL = 'discovery_api/lock_unlock_numbers_settings/locknumbers_url';
-    const LOCKNUMBERS_CHANNEL_ID = 'discovery_api/lock_unlock_numbers_settings/channelid';
-
-    //const NUMBER_RESERVATION_DEALER_LOCATOR_ID = 'discovery_api/reservenumber_settings/dealer_locator_id';
-    //const NUMBER_RESERVATION_ACTUAL_DEALER_ID = 'discovery_api/reservenumber_settings/actual_dealer_id';
     const GET_BILL_DETAILS_API_URL = 'discovery_api/getbilldetails_settings/api_url';
     const GET_BILL_DETAILS_CHANNEL = 'discovery_api/getbilldetails_settings/channel';
     const DISCOVERY_API_OUTSTANDINGBILLPRODUCTID = 'discovery_api/general/outstanding_bill_product_id';
