@@ -85,6 +85,7 @@ if ($logintypes=='email') {
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <p class='mobileFormatError' style='color: red;'>Digits Allowed Only</p>
                     </div>
 
                 <?php else : ?>
