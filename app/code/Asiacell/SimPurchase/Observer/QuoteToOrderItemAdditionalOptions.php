@@ -44,12 +44,14 @@ class QuoteToOrderItemAdditionalOptions implements ObserverInterface
                 $quoteItem = $quoteItems[$quoteItemId];
                 $additionalOptions = $quoteItem->getOptionByCode('additional_options');
                 
-                if ($additionalOptions->getValue()) {
-                    // Get Order Item's other options
-                    $options = $orderItem->getProductOptions();
-                    // Set additional options to Order Item
-                    $options['additional_options'] = json_decode($additionalOptions->getValue());
-                    $orderItem->setProductOptions($options);
+                if (!empty($additionalOptions)) {
+                    if ($additionalOptions->getValue()) {
+                        // Get Order Item's other options
+                        $options = $orderItem->getProductOptions();
+                        // Set additional options to Order Item
+                        $options['additional_options'] = json_decode($additionalOptions->getValue());
+                        $orderItem->setProductOptions($options);
+                    }
                 }
             }
         } catch (\Exception $e) {
