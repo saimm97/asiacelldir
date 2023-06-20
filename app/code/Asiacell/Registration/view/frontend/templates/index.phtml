@@ -34,19 +34,13 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
     .verify_otp {
         margin-top: 132px;
     }
-    .verification-pin-section .field-set.otp-fields-box input {
-        border: none;
-        border-radius: 0;
-        border-bottom: 1px solid #000;
-        margin: 0 5px;
-    }
 </style>
 
 <form type="post" name="verify_otp" class="verify_otp">
 
     <div class="otp-header-section">
-        <h1><?= $block->escapeHtmlAttr(__('Verification PIN Sent to:')) ?></h1>
-        <i class="fa fa-mobile" aria-hidden="true"> ****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></i>
+        <h1 class="title-txt"><?= $block->escapeHtmlAttr(__('Verification PIN Sent to:')) ?></h1>
+        <i class="fa fa-mobile" aria-hidden="true"><span class="mobile-number-text">****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></span></i>
     </div>
 
     <div class="otp-main-section verification-pin-section">
@@ -71,25 +65,26 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
                value="<?php echo $currentCustomer->getData()['mobile_number']; ?>">
         <input type="hidden" name="country_code" id="country_code"
                value="<?php echo $this->getRequest()->getParam('country_code'); ?>">
-
-        <p id="otpMessage"><?= $block->escapeHtmlAttr(__('Enter the OTP received on your mobile number.')) ?></p>
-
-        <p id="response"></p>
-        <div class="d-flex">
-            <p class="help-tip col-6">
-                <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
-                <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
-            </p>
-            <div id="responce" style="text-align: end;" class="col-6"></div>
+        
+        <div class="otp-msg-box"> <!-- if verification fail then need to hide this otp-msg-box -->
+            <p id="otpMessage" class="success message"><?= $block->escapeHtmlAttr(__('Enter the OTP received on your mobile number.')) ?></p>
+            <p id="response"></p>
+            <div class="d-flex">
+                <p class="help-tip col-6">
+                    <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
+                    <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
+                </p>
+                <div id="responce" class="col-6 text-align-right"></div>
+            </div>
+            <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
         </div>
-        <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
 
-        <div class="failingVerification" style="text-align: center;">
+        <div class="failingVerification failing-verification-box t-center">
             <h3 id="failedPin"><?= $block->escapeHtmlAttr(__('Verification Failed!')) ?></h3>
             <p><?= $block->escapeHtmlAttr(__('Incorrect PIN')) ?></p>
             <a class="resend_otp_failed col-4"><?= __('Resend PIN') ?></a>
         </div>
-        <button type="button" class="submit_otp" name="otp_verify_btn"><?= $block->escapeHtmlAttr(__('Verify')) ?></button>
+        <button type="button" class="submit_otp" name="otp_verify_btn"><?= $block->escapeHtmlAttr(__('Verify')) ?></button> <!-- if verification fail then need to hide this submit_otp button -->
     </div>
 
 </form>
