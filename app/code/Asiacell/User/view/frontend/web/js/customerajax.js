@@ -143,7 +143,8 @@ define([
                         }else{  
                            console.log(" mobile exist");
                             $('.error').html(''); 
-                            $('.user_number').text(cmobile);
+                            var hidemobile=cmobile.replace(/(\d{1})(.*)(\d{3})/, '****$3')
+                            $('.user_number').text(hidemobile);
                             //$myModal.modal('openModal');
                             var otpapiresponce = otpapisend();
                             /*$(".register").hide();
@@ -205,7 +206,9 @@ define([
                 if (data.customer != true) { 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
                     if (data.newcustomer == 'true') {
-                    openPopUp(inputValue);
+                    setTimeout(function() {    
+                      openPopUp(inputValue);
+                    }, 2000);
                      }
                 }else{
                     $(".display").show(); $(".error").html("");
@@ -245,6 +248,7 @@ define([
                    }
                 }]
                 };
+        $( "input[type='radio']" ).css( "display", "block" );        
         var popup = modal(options, $('#modalregister'));    
         $('#modalregister').modal('openModal'); 
     }  
