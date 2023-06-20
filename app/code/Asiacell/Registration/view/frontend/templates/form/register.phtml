@@ -99,7 +99,8 @@ if ($logintypes=='email') {
                     <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
                     <!--                        <p style='color: red;' id='nameError'>Enter a Valid Name</p>-->
                 </div>
-                <?php if ((isset($type) && $type == 'email')): ?>
+                <?php ?>
+                <?php if ((isset($type) && $type == 'email') || !$type): ?>
                     <div class="field">
                         <label class="labels d-block passLabel" for="form3Example4cg"><?= __('PASSWORD') ?></label>
                         <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
@@ -131,6 +132,7 @@ if ($logintypes=='email') {
                         <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
                         <span class="tickmark"></span>
                     </label>
+                    <p id="privacyError" style="color: red;">You need to agree Asiacell's Terms and Conditions</p>
                 </div>
             </div>
             <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />

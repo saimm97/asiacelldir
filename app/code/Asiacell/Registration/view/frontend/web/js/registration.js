@@ -41,13 +41,13 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 IsEmail('email', e);
             }
         } else if  ($('#type_reg').val() == 'mobile') {
-            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
+            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e) && privacyCheck(e))
             {
                 $('#country_code_selected').val(countryCodeSelected);
                 $('#form-validate').submit();
             }
         } else if  ($('#type_reg').val() == 'default') {
-            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e))
+            if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e) && privacyCheck(e))
             {
                 $('#country_code_selected').val(countryCodeSelected);
                 $('#form-validate').submit();
@@ -70,11 +70,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
         emptyCheck('confirmPassword',e);
         mobileNumberCheck($('#mobile_number').val(),e);
-        if (!($("input[id='privacyStatement']").prop('checked'))) {
-            $("#privacyError").show();
-        } else if($("input[id='privacyStatement']").prop('checked')) {
-            $('#privacyError').hide();
-        }
+        privacyCheck(e);
 
         var code = $('.iti__selected-dial-code').html() ;
         var iraq = '764' ;
@@ -124,7 +120,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             var format=  /^(?=.*\d)(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
 
             if (format.test(password) == false) {
-                $(`#password`).after("<p id='passwordError' style='color: red;'> Password should contain: <br>  - Atleast 8 characters <br> - An Alphabet <br> - A Number <br> - A Special Character</p>");
+                $(`#password`).after("<p id='passwordError' style='color: red;'> Password should contain: <br>  - At least 8 characters <br> - An Alphabet <br> - A Number <br> - A Special Character</p>");
                 e.preventDefault();
                 return false;
             } else {
@@ -310,6 +306,18 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             selector[0].type = 'text' ;
         } else {
             selector[0].type = 'password';
+        }
+    }
+
+    function privacyCheck(e)
+    {
+        if (!($("input[id='privacyStatement']").prop('checked'))) {
+            $("#privacyError").show();
+            e.preventDefault();
+            return false;
+        } else if($("input[id='privacyStatement']").prop('checked')) {
+            $('#privacyError').hide();
+            return true;
         }
     }
 
