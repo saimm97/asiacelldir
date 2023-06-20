@@ -206,9 +206,7 @@ define([
                 if (data.customer != true) { 
                     $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300); 
                     if (data.newcustomer == 'true') {
-                    setTimeout(function() {    
-                      openPopUp(inputValue);
-                    }, 2000);
+                        $(".reg-link").html('<a id="new-cus" href="#">Register</a>');
                      }
                 }else{
                     $(".display").show(); $(".error").html("");
@@ -218,8 +216,9 @@ define([
             }
           }); 
     }   
-    function openPopUp(inputValue){
-        var type ="email";
+        $(".reg-link").on('click',function(e){
+                var type ="email";
+            var inputValue =$("#email").val();
             var options = {
                 type: 'popup',
                 responsive: true,
@@ -248,10 +247,10 @@ define([
                    }
                 }]
                 };
-        $( "input[type='radio']" ).css( "display", "block" );        
-        var popup = modal(options, $('#modalregister'));    
-        $('#modalregister').modal('openModal'); 
-    }  
+            $( "input[type='radio']" ).css( "display", "block" );     
+            modal(options, $('#modalregister'));
+            $("#modalregister").modal("openModal");
+            });
         $('.check_otp1').click(function(e) {
             $(".error").remove();
             $("#nameresponce6").html('');
