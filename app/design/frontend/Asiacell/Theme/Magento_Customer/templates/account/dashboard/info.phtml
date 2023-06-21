@@ -26,7 +26,7 @@
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
                         <div class="control countryflage">
                             <input type="hidden" id="country_code" name="country_code" value="964">
-                            <input type="text" name="mobile_number" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="7" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="number" name="mobile_number" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="7" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
                         </div>
 
                         <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>">

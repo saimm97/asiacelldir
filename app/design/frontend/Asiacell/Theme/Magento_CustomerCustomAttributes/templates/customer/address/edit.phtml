@@ -49,44 +49,47 @@ $regionProvider = $block->getRegionProvider();
         <?= $block->getNameBlockHtml() ?>
         <?php if ($addressHelper->isAttributeVisible('company')): ?>
             <?php $requiredCompany = in_array('company', $requiredAttributesPrechecked) ? 'required' : ''; ?>
-        <div class="field company <?= $block->escapeHtmlAttr($requiredCompany);?>">
-            <label class="label" for="company"><span><?= $block->escapeHtml(__('Company')) ?></span></label>
+        <div class="field form-floating company <?= $block->escapeHtmlAttr($requiredCompany);?>">
             <div class="control">
                 <?php $companyValidationClass = $addressHelper->getAttributeValidationClass('company'); ?>
                 <input type="text"
                        name="company"
                        id="company"
                        title="<?= $block->escapeHtml(__('Company')) ?>"
+                       placeholder="Company"
                        value="<?= $block->escapeHtml($block->getAddress()->getCompany()) ?>"
                        class="input-text <?= $block->escapeHtmlAttr($companyValidationClass) ?>"/>
+                 <label class="label" for="company"><span><?= $block->escapeHtml(__('Company')) ?></span></label>       
             </div>
         </div>
         <?php endif; ?>
         <?php if ($addressHelper->isAttributeVisible('telephone')): ?>
             <?php $requiredPhone = in_array('telephone', $requiredAttributesPrechecked) ? 'required' : ''; ?>
-            <div class="field telephone <?= $block->escapeHtmlAttr($requiredPhone);?>">
-            <label class="label" for="telephone"><span><?= $block->escapeHtml(__('Phone Number')) ?></span></label>
+            <div class="field form-floating telephone <?= $block->escapeHtmlAttr($requiredPhone);?>">
             <div class="control">
                 <?php $phoneValidationClass = $addressHelper->getAttributeValidationClass('telephone'); ?>
                 <input type="text"
                        name="telephone"
+                       placeholder="Phone Number"
                        value="<?= $block->escapeHtml($block->getAddress()->getTelephone()) ?>"
                        title="<?= $block->escapeHtml(__('Phone Number')) ?>"
                        class="input-text <?= /* @noEscape */ $phoneValidationClass ?>"
                        id="telephone"/>
+                <label class="label" for="telephone"><span><?= $block->escapeHtml(__('Phone Number')) ?></span></label>       
             </div>
         </div>
         <?php endif; ?>
         <?php if ($addressHelper->isAttributeVisible('fax')): ?>
-        <div class="field fax">
-            <label class="label" for="fax"><span><?= $block->escapeHtml(__('Fax')) ?></span></label>
+        <div class="field form-floating field fax">
             <div class="control">
                 <input type="text"
                        name="fax"
                        id="fax"
+                       placeholder="Fax"
                        title="<?= $block->escapeHtmlAttr(__('Fax')) ?>"
                        value="<?= $block->escapeHtml($block->getAddress()->getFax()) ?>"
                        class="input-text <?= /* @noEscape */ $addressHelper->getAttributeValidationClass('fax') ?>"/>
+                <label class="label" for="fax"><span><?= $block->escapeHtml(__('Fax')) ?></span></label>       
             </div>
         </div>
         <?php endif; ?>
@@ -94,24 +97,26 @@ $regionProvider = $block->getRegionProvider();
     <fieldset class="fieldset">
         <legend class="legend"><span><?= $block->escapeHtml(__('Address')) ?></span></legend><br>
         <?php $_streetValidationClass = $addressHelper->getAttributeValidationClass('street'); ?>
-        <div class="field street required">
+        <div class="field form-floating street required">
             <label for="street_1" class="label">
                 <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('street') ?></span>
             </label>
             <div class="control">
                 <div class="field primary">
+                    <input type="text"
+                       name="street[0]"
+                       placeholder="street"
+                       value="<?= $block->escapeHtml($block->getStreetLine(1)) ?>"
+                       title="<?= $block->escapeHtmlAttr(__('Street Address')) ?>"
+                       id="street_1"
+                       class="input-text <?= /* @noEscape */ $_streetValidationClass ?>"/>
                     <label for="street_1" class="label">
                         <span>
                             <?= $block->escapeHtml(__('Street Address: Line %1', 1)) ?>
                         </span>
                     </label>
                 </div>
-                <input type="text"
-                       name="street[0]"
-                       value="<?= $block->escapeHtml($block->getStreetLine(1)) ?>"
-                       title="<?= $block->escapeHtmlAttr(__('Street Address')) ?>"
-                       id="street_1"
-                       class="input-text <?= /* @noEscape */ $_streetValidationClass ?>"/>
+
                 <div class="nested">
                     <?php $_streetValidationClass = trim(str_replace('required-entry', '', $_streetValidationClass)); ?>
                     <?php for ($_i = 2, $_n = $addressHelper->getStreetLines(); $_i <= $_n; $_i++): ?>
@@ -134,7 +139,7 @@ $regionProvider = $block->getRegionProvider();
         </div>
 
         <?php if ($addressHelper->isVatAttributeVisible()): ?>
-            <div class="field taxvat">
+            <div class="field form-floating taxvat">
                 <label class="label" for="vat_id">
                     <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('vat_id') ?></span>
                 </label>
@@ -142,6 +147,7 @@ $regionProvider = $block->getRegionProvider();
                     <?php $taxvatValidationClass = $addressHelper->getAttributeValidationClass('vat_id'); ?>
                     <input type="text"
                            name="vat_id"
+                           placeholder="vat_id"
                            value="<?= $block->escapeHtml($block->getAddress()->getVatId()) ?>"
                            title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('vat_id') ?>"
                            class="input-text <?= /* @noEscape */ $taxvatValidationClass ?>"
@@ -149,23 +155,23 @@ $regionProvider = $block->getRegionProvider();
                 </div>
             </div>
         <?php endif; ?>
-        <div class="field city required">
-            <label class="label" for="city">
-                <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('city') ?></span>
-            </label>
+        <div class="field form-floating city required">
+
             <div class="control">
                 <input type="text"
                        name="city"
+                       placeholder="city"
                        value="<?= $block->escapeHtml($block->getAddress()->getCity()) ?>"
                        title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('city') ?>"
                        class="input-text <?= /* @noEscape */ $addressHelper->getAttributeValidationClass('city') ?>"
                        id="city"/>
+                <label class="label" for="city">
+                    <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('city') ?></span>
+                </label>       
             </div>
         </div>
-        <div class="field region required">
-            <label class="label" for="region_id">
-                <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('region') ?></span>
-            </label>
+        <div class="field form-floating region required">
+            
             <div class="control">
                 <select id="region_id"
                         name="region_id"
@@ -179,24 +185,30 @@ $regionProvider = $block->getRegionProvider();
                 <input type="text"
                        id="region"
                        name="region"
+                       placeholder="region"
                        value="<?= $block->escapeHtml($block->getRegion()) ?>"
                        title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('region') ?>"
                        class="input-text <?= /* @noEscape */ $addressHelper->getAttributeValidationClass('region') ?>"
                         <?= (!$displayAllRegions) ? ' disabled="disabled"' : '';?>/>
+                <label class="label" for="region_id">
+                    <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('region') ?></span>
+                </label>        
             </div>
         </div>
-        <div class="field zip required">
-            <label class="label" for="zip">
-                <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('postcode') ?></span>
-            </label>
+        <div class="field form-floating zip required">
+
             <div class="control">
                 <?php $postCodeValidationClass = $addressHelper->getAttributeValidationClass('postcode'); ?>
                 <input type="text"
                        name="postcode"
+                       placeholder="postcode"
                        value="<?= $block->escapeHtml($block->getAddress()->getPostcode()) ?>"
                        title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('postcode') ?>"
                        id="zip"
                        class="input-text validate-zip-international <?= /* @noEscape */ $postCodeValidationClass ?>"/>
+                <label class="label" for="zip">
+                    <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('postcode') ?></span>
+                </label>       
                 <div role="alert" class="message warning">
                     <span></span>
                 </div>
@@ -209,12 +221,13 @@ $regionProvider = $block->getRegionProvider();
                     ); ?>
             </div>
         </div>
-        <div class="field country required">
+        <div class="field form-floating country required">
+
+            <div class="control">
+                <?= $block->getCountryHtmlSelect() ?>
             <label class="label" for="country">
                 <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('country_id') ?></span>
             </label>
-            <div class="control">
-                <?= $block->getCountryHtmlSelect() ?>
             </div>
         </div>
 
