@@ -9,6 +9,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     $("#privacyError").hide();
     $('#nameError').hide();
     $('.mobileFormatError').hide();
+    $('.mobileLengthError').hide();
+    $('#emailError').hide();
+
 
     $('#showConfirmPassword').click(function () {
         showPassword($('#confirmPassword'));
@@ -41,6 +44,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if (emptyCheck('email', e)) {
                 IsEmail('email', e);
             }
+            mobileNumberCheck($('#mobile_number').val(),e)
         } else if  ($('#type_reg').val() == 'mobile') {
             if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e) && privacyCheck(e))
             {
@@ -83,12 +87,12 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if (phoneNo!="")
         {
             var numbers = /^[0-9]+$/ ;
-
             if(phoneNo.length > 7) {
-                $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Length of Mobile Number can't be greater then 7</p>`);
+                $('.mobileLengthError').show();
                 e.preventDefault();
                 return false;
             } else if (phoneNo.length === 7) {
+                $('.mobileLengthError').hide();
                 if (!numbers.test(phoneNo)) {
                     $('.mobileFormatError').show();
                     e.preventDefault();
@@ -98,8 +102,8 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     $(".mobileFormatError").hide();
                     return true;
                 }
-            } else {
-                $('#mobile_number').after(`<p class='mobile_numbererror' style='color: red;'>Digits Length cannot be  less than 7</p>`);
+            } else  if (phoneNo.length < 7) {
+                $('.mobileLengthError').show();
                 e.preventDefault();
                 return false;
             }
@@ -107,14 +111,14 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     }
 
     function IsEmail(email,e) {
-        $(`#emailError`).hide()
         var regex = /^([a-zA-Z0-9+])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+        alert(regex.test($('#email').val()));
         if(!regex.test($('#email').val())) {
-            $(`#email`).after("<p style='color: red;' id='emailError'>Enter a Valid Email</p>");
+            $('#emailError').show();
             e.preventDefault();
             return false;
         } else{
-            $(`#emailError`).empty();
+            $('#emailError').hide();
             return true;
         }
     }
