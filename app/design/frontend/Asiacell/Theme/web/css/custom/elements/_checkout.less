@@ -1,4 +1,7 @@
 /*radio button*/
+td.col.col-method input.radio {
+    display: block;
+}
 .radiobutton {
     display: block;
     position: relative;
@@ -340,6 +343,25 @@ tr.totals.discount span.title {
     overflow-y: hidden;
     max-height: inherit;
 }
+fieldset#customer-email-fieldset {
+    margin: 0;
+    padding-bottom: 0;
+}
+
+fieldset#customer-email-fieldset .control._with-tooltip {
+    width: 100%;
+}
+
+fieldset#customer-email-fieldset .control._with-tooltip .field-tooltip.toggle {
+    display: none;
+}
+
+fieldset#customer-email-fieldset .control._with-tooltip input#customer-email {
+    margin-right: 0;
+    width: 100%;
+    padding-right: 0;
+}
+
 
 @media screen and (min-width: 993px){
     body .can-toggle label .can-toggle__switch:after {
