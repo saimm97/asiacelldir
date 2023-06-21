@@ -95,7 +95,7 @@ class Check extends Action
                      $newCustomer="false";
                 }else{
                     $result=false;
-                    $message= "Customer not registered";
+                    $message= "Enter a valid registered customer email";
                     $newCustomer="true";
                 }
             $resultJson->setData(['customer' => $result,'message' => $message ,'newcustomer' => $newCustomer]);
