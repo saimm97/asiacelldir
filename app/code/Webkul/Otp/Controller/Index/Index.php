@@ -133,11 +133,7 @@ class Index extends Action
                         $currentCustomer = $customerModel->loadByEmail($customerEmail);
                     }
 
-                    if ($this->getRequest()->getParam('resend') == 1) {
-                        $password = $currentCustomer->getData()['customer_otp'];
-                    } else {
-                        $password = rand(1000, 9999);
-                    }
+                    $password = rand(1000, 9999);
 
                     $mobile = $data['mobile'];
                     if (isset($data['country_code']) && !empty($data['country_code'])) {
