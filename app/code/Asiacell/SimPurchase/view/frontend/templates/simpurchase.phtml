@@ -1,4 +1,19 @@
 <?php
+    /** @var \Magento\Framework\Escaper $escaper */
+    /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+
+    $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
+
+    /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
+
+    $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
+    //$regionProvider = $block2->getRegionProvider();
+
+    /** @var \Magento\Directory\Helper\Data $directoryHelper */
+    $directoryHelper = $block2->getData('directoryHelper');
+
     $subcats = $block->getSimPurchaseSubCats();
     $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
@@ -699,5 +714,53 @@
              }
          });
 
+         $('#form-validate').submit(function(){
+             if (!$('#add-new-address').is(':checked')) {
+                 let selectedValue = $("input[name='home-delivery-options']:checked");
+                 $("#company").val(selectedValue.data("company"));
+                 $("#telephone").val(selectedValue.data("telephone"));
+                 $("#street_1").val(selectedValue.data("street"));
+                 $("#country").val(selectedValue.data("country_id"));
+                 $("#region_id").val(selectedValue.data("region_id"));
+                 $("#city").val(selectedValue.data("city"));
+                 $("#zip").val(selectedValue.data("postcode"));
+             }
+
+         });
+
     });
+</script>
+
+
+<?php
+$regionJson = /* @noEscape */ $regionProvider->getRegionJson();
+//    $regionId = (int) $formData->getRegionId();
+$countriesWithOptionalZip = /* @noEscape */ $directoryHelper->getCountriesWithOptionalZip(true);
+?>
+
+<?php // phpcs:ignore Magento2.Legacy.PhtmlTemplate?>
+<script type="text/x-magento-init">
+    {
+        "#country": {
+            "directoryRegionUpdater": {
+                "optionalRegionAllowed": <?=  'true'  ?>,
+                "regionListId": "#region_id",
+                "regionInputId": "#region",
+                "postcodeId": "#zip",
+                "form": "#form-validate",
+                "regionJson": <?= /* @noEscape */ $regionJson ?>,
+                "countriesWithOptionalZip": <?=  /* @noEscape */ $countriesWithOptionalZip ?>
+            }
+        }
+    }
+
+</script>
+
+
+<script type="text/x-magento-init">
+    {
+     "#form-validate": {
+         "validation": {}
+      }
+    }
 </script>

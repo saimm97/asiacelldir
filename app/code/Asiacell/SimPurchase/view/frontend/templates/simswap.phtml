@@ -7,6 +7,7 @@
 /** @var \Magento\Framework\Escaper $escaper */
 /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 
+
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $block = $objectManager->get('\Magento\Customer\Block\Form\Register');
 
@@ -16,8 +17,6 @@ $addressHelper = $block->getData('addressHelper');
 /** @var \Magento\Directory\Helper\Data $directoryHelper */
 $directoryHelper = $block->getData('directoryHelper');
 
-/** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
-$regionProvider = $block->getRegionProvider();
 $formData = $block->getFormData();
 
 /** @var \Magento\Customer\ViewModel\CreateAccountButton $createAccountButtonViewModel */
@@ -44,7 +43,7 @@ if ($customerLoggedIn) {
 <p>Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only 3,000 IDQ through delivery service from Asiacell for limited fees.</p>
 
 <form class="form sim-swap-form row col-xl-12"
-      action=""
+      action=<?php echo $this->getUrl('simpurchase/index/simswap'); ?>
       method="post"
       id="form-validate"
       data-mage-init='{"validation": {}}'
@@ -56,8 +55,8 @@ if ($customerLoggedIn) {
 
         <fieldset>
             <?php if($customerLoggedIn){
-                $formData["firstname"] = $customerData['firstname'];
-                $formData["lastname"] = $customerData['lastname'];
+                $formData["firstname"] = isset($customerData['firstname']) ? $customerData['firstname'] : '';
+                $formData["lastname"] = isset($customerData['lastname']) ? $customerData['lastname'] : '';
             } ?>
             <?= $block->getLayout()
                 ->createBlock(\Magento\Customer\Block\Widget\Name::class)
@@ -72,7 +71,7 @@ if ($customerLoggedIn) {
                            name="email"
                            autocomplete="email"
                            id="email_address"
-                           value="<?= $customerLoggedIn ? $customerData['email'] : '' ?>"
+                           value="<?= $customerLoggedIn ? (isset($customerData['email']) ? $customerData['email'] : '') : '' ?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
                            class="input-text"
                            data-mage-init='{"mage/trim-input":{}}'
@@ -83,28 +82,27 @@ if ($customerLoggedIn) {
             <div class="field required">
                 <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 <div class="control">
-                    <input type="number"
+                    <input type="text"
                            name="swap-number"
                            autocomplete="swap-number"
                            id="swap-number"
                            value=""
                            title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
                            class="input-text"
-                           data-validate="{required:true, 'validate-email':true}">
+                           data-validate="{required:true}">
                 </div>
             </div>
-
             <div class="field required">
                 <label for="telephone" class="label"><span><?= $escaper->escapeHtml(__('TELEPHONE')) ?></span></label>
                 <div class="control">
-                    <input type="number"
-                           name="telephone"
-                           autocomplete="telephone"
-                           id="telephone"
-                           value="<?=  '' ?>"
-                           title="<?= $escaper->escapeHtmlAttr(__('Telehone')) ?>"
+                    <input type="text"
+                           name="civil-id"
+                           autocomplete="civil-id"
+                           id="civil-id"
+                           value="<?= $customerLoggedIn ? (isset($customerData['phone']) ? $customerData['phone'] : '') : '' ?>"
+                           title="<?= $escaper->escapeHtmlAttr(__('Telephone')) ?>"
                            class="input-text"
-                           data-validate="{required:true, 'validate-email':true}">
+                           data-validate="{required:true}">
                 </div>
             </div>
         </fieldset>
@@ -156,8 +154,8 @@ if ($customerLoggedIn) {
                         class="action submit primary"
                         title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
                         id="swap-submit"
-<!--                        --><?php //if ($createAccountButtonViewModel->disabled()): ?><!-- disabled="disabled" --><?php //endif; ?>
-                    <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
+                <!--                        --><?php //if ($createAccountButtonViewModel->disabled()): ?><!-- disabled="disabled" --><?php //endif; ?>
+                <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
                 </button>
             </div>
 
@@ -177,7 +175,6 @@ if ($customerLoggedIn) {
                            id="pickup-from-store"
                            value="Pickup from Store"
                            title="Pickup from Store"
-                           checked
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
@@ -186,27 +183,35 @@ if ($customerLoggedIn) {
                            name="delivery-options"
                            autocomplete="delivery-options"
                            id="home-delivery"
-                           value="Pickup from Store"
-                           title="Pickup from Store"
+                           value="Home delivery"
+                           title="Home delivery"
                     >
                     <label for="home-delivery" class="label"><span><?= $escaper->escapeHtml(__('Home delivery')) ?></span></label>
                 </div>
 
                 <div class="home-delivery-options-container">
                     <?php if ($customerLoggedIn):
-                             foreach ($customerAddresses as $address) {
-                        ?>
-                        <div class="control">
-                            <input type="radio"
-                                   name="home-delivery-options"
-                                   class="home-delivery-options"
-                                   autocomplete="home-delivery-options"
-                                   id="home-delivery-options-multiple"
-                                   title="customeraddress"
-                            >
-                            <label for="home-delivery-options-multiple" class="label"><span><?php echo implode(', ', $address->getStreet()) .', '. $address->getCity()  ?></span></label>
-                        </div>
-                    <?php } endif ?>
+                        foreach ($customerAddresses as $address) {
+//                                 dd($address->getStreet());
+                            ?>
+                            <div class="control">
+                                <input type="radio"
+                                       name="home-delivery-options"
+                                       class="home-delivery-options"
+                                       autocomplete="home-delivery-options"
+                                       id="home-delivery-options-multiple-<?php echo $address->getPostcode(); ?>"
+                                       title="customeraddress"
+                                       data-company = "<?php echo $address->getCompany() ?>"
+                                       data-telephone = "<?php echo $address->getTelephone() ?>"
+                                       data-street = "<?php echo implode(", ", $address->getStreet()) ?>"
+                                       data-country_id = "<?php echo $address->getCountryId() ?>"
+                                       data-region_id = "<?php echo $address->getRegionId() ?>"
+                                       data-city = "<?php echo $address->getCity() ?>"
+                                       data-postcode = "<?php echo $address->getPostcode() ?>"
+                                >
+                                <label for="home-delivery-options-multiple-<?php echo $address->getPostcode(); ?>" class="label"><span><?php echo implode(', ', $address->getStreet()) .', '. $address->getCity()  ?></span></label>
+                            </div>
+                        <?php } endif ?>
 
 
                     <div class="control">
