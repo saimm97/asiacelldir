@@ -56,7 +56,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             if (distance < 0) {
                 clearInterval(interval);
                 document.getElementById("otp_timer").innerHTML = " ";
-                $('.resend_otp').show();
+                if ($('.resend_otp_failed').is(':hidden')) {
+                    $('.resend_otp').show();
+                }
                 var message = 'EXPIRED.';
                 jQuery('#responce').text(message);
                 $('.check_otp').prop('disabled', true);
@@ -215,7 +217,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         if(/^\d+$/.test(selector.val())) {
             return true;
         } else {
-            alert('Please Enter digits only for OTP.')
             e.preventDefault();
         }
     }
