@@ -98,7 +98,7 @@ if ($logintypes=='email') {
 
                 <?php endif;?>
                 <div class="field">
-                    <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
+                    <label class="labels d-block" for="hello"><?= __('NAME') ?></label>
                     <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
                     <p style='color: red;' id='nameError'>Enter a Valid Name</p>
                 </div>
@@ -120,6 +120,7 @@ if ($logintypes=='email') {
                     <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default'))  : ?>
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
+                        <p style='color: red;' id='emailError'>Enter a Valid Email</p>
                     <?php else : ?>
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
                         <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
