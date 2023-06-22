@@ -85,19 +85,22 @@ if ($logintypes=='email') {
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <p class='mobileFormatError' style='color: red;'>Digits Allowed Only</p>
+                        <p class='mobileLengthError' style='color: red;'>Mobile Number Digits Length should be  7</p>
                     </div>
 
                 <?php else : ?>
                     <div class="field">
                         <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
                         <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <p style='color: red;' id='emailError'>Enter a Valid Email</p>
                     </div>
 
                 <?php endif;?>
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME(OPTIONAL)') ?></label>
                     <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
-                    <!--                        <p style='color: red;' id='nameError'>Enter a Valid Name</p>-->
+                    <p style='color: red;' id='nameError'>Enter a Valid Name</p>
                 </div>
                 <?php ?>
                 <?php if ((isset($type) && $type == 'email') || !$type): ?>
@@ -120,6 +123,8 @@ if ($logintypes=='email') {
                     <?php else : ?>
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
                         <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
+                        <p class='mobileFormatError' style='color: red;'>Digits Allowed Only</p>
+                        <p class='mobileLengthError' style='color: red;'>Mobile Number Digits Length should be  7</p>
                     <?php endif ?>
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
@@ -150,7 +155,6 @@ if ($logintypes=='email') {
             "Asiacell_Registration/js/registration": {}
 
         }
-
 
  }
 </script>
