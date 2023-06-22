@@ -91,14 +91,14 @@ if ($customerLoggedIn) {
                 </div>
             </div>
             <div class="field required">
-                <label for="telephone" class="label"><span><?= $escaper->escapeHtml(__('TELEPHONE')) ?></span></label>
+                <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
                 <div class="control">
                     <input type="text"
                            name="civil-id"
                            autocomplete="civil-id"
                            id="civil-id"
-                           value="<?= $customerLoggedIn ? (isset($customerData['phone']) ? $customerData['phone'] : '') : '' ?>"
-                           title="<?= $escaper->escapeHtmlAttr(__('Telephone')) ?>"
+                           value=""
+                           title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
                            class="input-text"
                            data-validate="{required:true}">
                 </div>
