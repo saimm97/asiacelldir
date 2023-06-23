@@ -1,0 +1,60 @@
+<?php 
+
+namespace Asiacell\User\Block;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\App\Http\Context as HttpContext;
+
+class Customer extends Template
+{
+	/**
+ 	* @var  \Magento\Customer\Model\Session
+ 	*/
+	public $customerSession;
+	   /**
+     * @var HttpContext
+     */
+    private HttpContext $httpContext;
+	protected $_customers;
+	public function __construct(
+	 \Magento\Framework\View\Element\Template\Context $context,	
+	 \Magento\Customer\Model\Session $customerSession,
+	  \Magento\Customer\Api\CustomerRepositoryInterface $customerRepository, 
+	  HttpContext $httpContext,
+	 \Magento\Customer\Model\Customer $customers)
+	{   
+		parent::__construct($context);
+	    $this->customerSession = $customerSession;
+	    $this->customerRepository = $customerRepository;
+	    $this->httpContext = $httpContext;
+	    $this->_customers = $customers;
+	}
+	public function getCustomerid()
+	{
+	    if($this->customerSession->isLoggedIn()) {
+		  return $customerId=$this->customerSession->getCustomer()->getId();
+		} 
+	}
+	public function getcustomerFirstName()
+	{   
+
+	    $customerId=$this->getCusId(); 
+	    $customer = $this->customerRepository->getById($customerId);
+		if ($customer) {
+			return $customer->getFirstname();
+		}
+
+	}
+	 /**
+     * Check if customer is logged
+     *
+     * @return bool
+     */
+    public function isCustomerLoggedId()
+    {
+        return (bool)$this->httpContext->getValue(Context::CONTEXT_AUTH);
+    }
+    public function getCusId()
+    {
+     return	 $this->httpContext->getValue('customer_id');
+    }
+} ?>
