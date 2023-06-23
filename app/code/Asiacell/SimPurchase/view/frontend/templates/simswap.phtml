@@ -91,14 +91,14 @@ if ($customerLoggedIn) {
                 </div>
             </div>
             <div class="field required">
-                <label for="telephone" class="label"><span><?= $escaper->escapeHtml(__('TELEPHONE')) ?></span></label>
+                <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
                 <div class="control">
                     <input type="text"
                            name="civil-id"
                            autocomplete="civil-id"
                            id="civil-id"
-                           value="<?= $customerLoggedIn ? (isset($customerData['phone']) ? $customerData['phone'] : '') : '' ?>"
-                           title="<?= $escaper->escapeHtmlAttr(__('Telephone')) ?>"
+                           value=""
+                           title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
                            class="input-text"
                            data-validate="{required:true}">
                 </div>
@@ -116,7 +116,7 @@ if ($customerLoggedIn) {
                            name="payment-mode"
                            autocomplete="payment-mode-cod"
                            id="payment-mode-cod"
-                           value="Cash On Delivery"
+                           value="cashondelivery"
                            title="Cash On Delivery"
                            data-validate="{required:true, 'validate-email':true}"
                            checked
@@ -173,6 +173,7 @@ if ($customerLoggedIn) {
                            id="pickup-from-store"
                            value="Pickup from Store"
                            title="Pickup from Store"
+                           checked
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
@@ -229,7 +230,7 @@ if ($customerLoggedIn) {
                         <?php $regionValidationClass = $addressHelper->getAttributeValidationClass('region'); ?>
                         <fieldset class="fieldset address">
                             <legend class="legend"><span><?= $escaper->escapeHtml(__('Address Information')) ?></span></legend><br>
-                            <input type="hidden" name="create_address" value="1" />
+                            <input type="hidden" name="create_address" id="create_address" value="true" />
 
                             <?php $_company = $simswapblock->getLayout()->createBlock(\Magento\Customer\Block\Widget\Company::class) ?>
                             <?php if ($_company->isEnabled()): ?>
@@ -361,9 +362,24 @@ if ($customerLoggedIn) {
                                            title="Postcode"
                                            id="zip"
                                            class="input-text validate-zip-international
-                        <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
+                                <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
                                 </div>
                             </div>
+
+                            <?php if($customerLoggedIn): ?>
+                                <div class="field choice">
+                                    <input type="checkbox"
+                                           name="save_address_book"
+                                           title="<?= $escaper->escapeHtmlAttr(__('Save to Address book')) ?>"
+                                           value="1"
+                                           id="save_address_book"
+                                           class="checkbox"
+                                           checked
+                                    <label for="save_address_book" class="label">
+                                        <small>Save to Address book</small>
+                                    </label>
+                                </div>
+                            <?php endif ?>
 
                             <?php $addressAttributes = $simswapblock->getChildBlock('customer_form_address_user_attributes');?>
                             <?php if ($addressAttributes): ?>
