@@ -1570,7 +1570,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $productData = [];
                 $productData['id'] = $assignProduct->getId();
                 $productData['description'] = $assignProduct->getDescription();
-                $productData['price'] = (float) $assignProduct->getProductPrice();
+                $productData['price'] = (float) $assignProduct->getPrice();
                 $productData['qty'] = (int) $assignProduct->getAssignQty();
                 $productData['assign_id'] = $assignProduct->getId();
                 $productData['seller_id'] = $assignProduct->getSellerId();
@@ -2571,7 +2571,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $info = [
                     'id' => $item->getId(),
                     'qty' => $item->getAssignQty(),
-                    'price' => number_format($item->getProductPrice(), 2),
+                    'price' => number_format($item->getPrice(), 2),
                     'assign_product_id' => $item->getAssignProductId()
                 ];
             $result[$item->getProductId()] = $info;
@@ -2618,7 +2618,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $info = [
                         'id' => $item->getId(),
                         'qty' => $item->getAssignQty(),
-                        'price' => number_format($this->convertPriceFromBase($item->getProductPrice()), 2)
+                        'price' => number_format($this->convertPriceFromBase($item->getPrice()), 2)
                     ];
                 $productId = $item->getProductId();
                 $itemProductId = $associateData[$productId] ?? $item->getProductId();
@@ -2656,7 +2656,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $productInfo[$item->getProductId()] = [
                 'id' => 0,
                 'qty' => $item->getAssignQty(),
-                'price' => number_format($this->convertPriceFromBase($item->getProductPrice()), 2)
+                'price' => number_format($this->convertPriceFromBase($item->getPrice()), 2)
                 ];
             }
         }
