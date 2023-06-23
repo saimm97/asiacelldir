@@ -15,8 +15,7 @@ if ($block->isLoggedIn()) {
 ?>
 <?php
  $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
- $customerFirstName=$customerBlock->getcustomerFirstName();
-if($block->isLoggedIn()) {?>
+ if($block->isLoggedIn()) { $customerFirstName=$customerBlock->getcustomerFirstName(); ?>
  <div class="login-customer">
      <span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
      <ul class="navigation">

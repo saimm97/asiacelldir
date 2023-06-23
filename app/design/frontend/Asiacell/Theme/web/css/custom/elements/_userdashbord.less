@@ -199,14 +199,15 @@ body.account {
         .block-title {
             display: none;
         }
-        .block-content, .box.box-information {
+        .box.box-information {
             background: #FFFFFF 0% 0% no-repeat padding-box;
             box-shadow: 0px 1px 3px #eee;
             padding: 30px;
             padding-top: 15px;
-            border-radius: 4px;
-            width: 100%;
+            border-radius: 8px;
+            width: 100% !important;
             margin-bottom: 40px;
+            clear: both;
             .box.box-information {
                 border: none;
                 box-shadow: none;
@@ -265,14 +266,14 @@ body.account {
                     }
                 }
             }
-            .box-title {
+            .box-title, strong {
                 position: relative;
                 border-bottom: solid 1px #eee;
                 padding-bottom: 10px;
                 width: 100%;
                 display: block;
-                margin-bottom: 40px;
-                span {
+                margin-bottom: 25px;
+                span, h3 {
                   font-size: 2.8rem;
                   font-weight: 600;
                   font-family: @font_family_IRANYekanRd_Bold; 
@@ -300,6 +301,38 @@ body.account {
                         }
                     }
                 }
+            }
+            .account-details {
+                .editcta {
+                    a {
+                        font-size: 1.2rem;
+                        font-family: @font_family_IRANYekanRd_Bold;
+                        border-bottom: solid 1px #ED1C24;
+                    }
+                }
+                .userfield, .mobilenumberb, .password .password1 {
+                    display: flex;
+                    padding-bottom: 20px;
+                    font-size: 1.6rem;
+                    font-family: @font_family_IRANYekanRd_Regular;
+                    label {
+                        width: 20%;
+                    }
+                    .userdata {
+                        font-family: @font_family_IRANYekanRd_Bold;
+                    }
+                }
+            }
+            .box-content {
+                p {
+                    font-family: @font_family_IRANYekanRd_Bold;
+                    font-size: 1.6rem;
+                    span {
+                         width: 20%;
+                        display: inline-block;
+                        font-family: @font_family_IRANYekanRd_Regular;
+                    }
+                }              
             }
         }
         .box-actions {
@@ -380,6 +413,7 @@ body.account {
                 line-height: 40px;
                 font-weight: normal;
                 transition: .5s all ease;
+                border-radius: 4px;
                 &:hover {
                     background: #fff;
                     color: @redbutton;
@@ -393,6 +427,8 @@ body.account {
                 background: none;
                 border: solid 1px @redbutton;
                 color: @redbutton;
+                border-radius: 4px;
+                text-align: center;
                 &:hover {
                     background:@redbutton;
                     border: solid 1px @redbutton;
@@ -411,6 +447,10 @@ body.account {
             .labelcustom {
                 z-index: 99999;
             }
+        }
+        .actions-toolbar {
+            display: flex;
+            justify-content: right;
         }
     }
     #emailupdate {
@@ -491,6 +531,31 @@ body.account {
 body.account.customer-account-index {
     .block.block-dashboard-orders {
         display: none;
+    }
+}
+.personalInformation {
+    h3 {
+        position: relative;
+        border-bottom: solid 1px #eee;
+        padding-bottom: 10px;
+        width: 100%;
+        display: block;
+        margin-bottom: 25px;
+        font-size: 2.8rem;
+        font-weight: 600;
+        font-family: 'IRANYekanRd Bold', sans-serif;
+    }
+}
+body.customer-account-edit {
+    .personalInformation {
+        .form.form-edit-account {
+            .label {
+                margin: 0;
+                padding: 0;
+                margin-bottom: 10px !important;
+                top: -2px;
+            }
+        }
     }
 }
 body.account {
@@ -657,7 +722,6 @@ body.account {
 .field.choice.set.shipping {
   position: relative;
   display: inline-block;
-  width: 190px;
   input {
       opacity: 0;
       width: 0;
@@ -1008,6 +1072,37 @@ ul.sortby_arrow {
     margin-left: 60px;
 }
 #wk-vender-login-box a {font-size: 12px;}
+
+.account.customer-address-form {
+    .column.main {
+        width: 834px !important;
+        background: #fff;
+        padding: 20px;
+        margin-bottom: 40px;
+        border-radius: 8px;
+        .map-show {
+            iframe {
+                width: 540px;
+                border-radius: 8px;
+            }
+        }
+        .form-address-edit {
+            max-width: 540px;
+            padding-top: 40px;
+            .control.field.form-floating {
+                width: 100% !important;
+            }
+        }
+        .field.choice.set.billing {
+            display: flex;
+            padding-top: 20px;
+            label.label {
+                padding-top: 5px;
+            }
+        }
+    }
+}
+
 @media (max-width: 767px) {
     body.account .column.main {padding-left: 0;}
     body.account .page-title-wrapper h1.page-title {font-size: 1.8rem; margin-bottom: 20px;}
