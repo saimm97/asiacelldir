@@ -76,7 +76,7 @@ if ($helper->getPageLayout() == 2) {
             </div>
             <div class="col-md-5 field required">
                 <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
-                <input type="number" id="mobile_number" maxlength="7" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" maxlength="7" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                 <input type="hidden" id="country_code" name="country_code" value="964">
                 <div class="available message" id="check"></div>
             </div>
@@ -86,7 +86,7 @@ if ($helper->getPageLayout() == 2) {
             <div class="col-md-7">
                 <div class="col-md-10 field required">
                     <label class="label"><?= /* @noEscape */ __('Owner Email');?></label>
-                    <input type="text" id="email" name="email" value="" title="<?= $escaper->escapeHtml(__('Owner Email')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                    <input type="email" id="email" name="email" value="" title="<?= $escaper->escapeHtml(__('Owner Email')) ?>" class="input-text required-entry" data-validate="{required:true,'validate-email':true, equalTo:'#email'}" autocomplete="off" aria-required="true">
                 </div>
             </div>
             <div class="col-md-5 field required">
@@ -145,7 +145,6 @@ if ($helper->getPageLayout() == 2) {
                 </div>
             </div>
         </div>
-        <
         <span>allowed file type (pdf,doc,xls,docx) 2Mb </span>
         <div class="d-flex flex-wrap mt-5 mb-5">
             <div class="col-md-12">
@@ -241,14 +240,13 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
 <script>
     require(['jquery','mage/url','mage/validation'], function($, url){
         $(document).ready(function(){
-          
             var i=1;
             var maxField = 4;
             var minField = 1;
             $('#add').click(function(){
                 if(i < maxField){ 
                     i++;
-                    $("#file_div .col-md-7").append("<div class='col-md-12'><input required='' class='required-entry' type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
+                    $("#file_div .col-md-7").append("<div class='col-md-12'><input type='file' name='upload_document_file[0]' class='upload_document_file required-entry' data-validate='{required:true}'><span class='file-error'></span><button type='button' class='btn_remove'>Remove</button></div>");
                     $('.btn_remove').show();
                 }
             });
@@ -262,30 +260,6 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
                     $('.btn_remove').hide();
                 }
             });
-            $('.upload_document_file').bind('change', function() {
-                const size = (this.files[0].size / 1024 / 1024).toFixed(2);
-                var ext = $('.upload_document_file').val().split('.').pop().toLowerCase();
-                if ($.inArray(ext, ['pdf','doc','xls','docx']) == -1){
-                    $(this).next().text("Invalid Format! Format Must Be pdf, doc, xls or docx.").show();
-                    $(this).replaceWith($(this).val('').clone(true));
-                }else{
-                    if (size > 2) {
-                        if ($(".mage-error").length) {
-                            $(this).next().next().text("Sorry!! Max allowed file size is 2MB").show();
-                        } else {
-                            $(this).next().text("Sorry!! Max allowed file size is 2MB").show();
-                        }
-                        $(this).replaceWith($(this).val('').clone(true));
-                    } else {
-                        if ($(".mage-error").length) {
-                            $(this).next().next('.file-error').hide();
-                        } else {
-                            $(this).next('.file-error').hide();
-                        }
-                    }
-                }
-            });
-            
 
         }); 
     });

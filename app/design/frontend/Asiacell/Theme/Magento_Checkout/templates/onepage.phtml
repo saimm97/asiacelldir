@@ -7,6 +7,11 @@
 /** @var $block \Magento\Checkout\Block\Onepage */
 /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 ?>
+<?php $map = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map.phtml")->toHtml(); ?>
+
+<script type="text/javascript">
+    var map_phtml = <?php echo json_encode($map); ?>;
+</script>
 
 <div id="checkout" data-bind="scope:'checkout'" class="checkout-container">
     <div id="checkout-loader" data-role="checkout-loader" class="loading-mask" data-mage-init='{"checkoutLoader": {}}'>

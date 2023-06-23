@@ -4,6 +4,40 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
     return function () {
         url.setBaseUrl(BASE_URL);
             var interval  = null;
+        var dtToday = new Date();
+        var month = dtToday.getMonth() + 1;
+        var day = dtToday.getDate();
+        var year = dtToday.getFullYear();
+        if(month < 10)
+            month = '0' + month.toString();
+        if(day < 10)
+            day = '0' + day.toString();
+        var maxDate = year + '-' + month + '-' + day;
+        $('#validity_registration').attr('max', maxDate);
+
+        $(document).on("change",'.upload_document_file', function(){ 
+        var fileExtension = ['pdf','doc','xls','docx'];
+        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+            $(this).next().text("Invalid Format! Format Must Be pdf, doc, xls or docx.").show();
+            $(this).replaceWith($(this).val('').clone(true));
+        }else{
+            if (this.files[0].size > 2097152) {
+                if ($(".mage-error").length) {
+                    $(this).next().next().text("Sorry!! Max allowed file size is 2MB").show();
+                } else {
+                    $(this).next().text("Sorry!! Max allowed file size is 2MB").show();
+                }
+                $(this).replaceWith($(this).val('').clone(true));
+            } else {
+                if ($(".mage-error").length) {
+                    $(this).next().next('.file-error').hide();
+                } else {
+                    $(this).next('.file-error').hide();
+                }
+            }
+        }  
+        });
+
              $(document).on("input", "#mobile_number", function(event) {
                 event.preventDefault();
                 var mobileCheckUrl =url.build('user/vendor/mobilecheck/');

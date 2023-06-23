@@ -84,7 +84,9 @@
             </div>
             <div id="opc-new-shipping-address"
                  visible="isFormPopUpVisible()"
-                 render="shippingFormTemplate"></div>
+                 render="shippingFormTemplate">
+            <div class="opc-help-cms" data-bind="html:map_phtml"></div>         
+                 </div>
         </if>
 
         <each args="getRegion('before-form')" render="" ></each>
