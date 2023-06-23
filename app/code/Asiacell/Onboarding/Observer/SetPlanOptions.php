@@ -1,5 +1,10 @@
 <?php
-
+/**
+ * @category   Asiacell
+ * @package    Asiacell_Onboarding
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
 namespace Asiacell\Onboarding\Observer;
 
 use Magento\Framework\Event\Observer;
@@ -7,29 +12,49 @@ use Magento\Framework\Event\ObserverInterface;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Serialize\Serializer\Json;
+use Asiacell\SimPurchase\Helper\SimPurchaseData;
 
+/**
+ * It will set different options of various sim plan
+ */
 class SetPlanOptions implements ObserverInterface
 {
+    /**
+     * @var PsrLoggerInterface
+     */
     private $logger;
 
+    /**
+     * @var RequestInterface
+     */
     private $request;
 
+    /**
+     * @var Json
+     */
     private $_serializer;
 
-    private $simonboarding;
-    
-    protected $_date;
+    /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseHelperData;
 
+    /**
+     * @param PsrLoggerInterface $logger
+     * @param RequestInterface $request
+     * @param Json $_serializer
+     * @param SimPurchaseData $simPurchaseHelperData
+     */
     public function __construct(
         PsrLoggerInterface $logger,
         RequestInterface $request,
         Json $_serializer,
-        \Magento\Framework\Stdlib\DateTime\TimezoneInterface $date
+        SimPurchaseData $simPurchaseHelperData
     ) {
         $this->logger = $logger;
         $this->request = $request;
         $this->_serializer = $_serializer;
-        $this->_date =  $date;
+        $this->_simPurchaseHelperData = $simPurchaseHelperData;
     }
 
     public function execute(
@@ -46,6 +71,7 @@ class SetPlanOptions implements ObserverInterface
             $portinNumber = isset($reqeustPost['portin_number']) ? $reqeustPost['portin_number'] : '';
             $simId = isset($reqeustPost['sim_id']) ? $reqeustPost['sim_id'] : '';
             $additionalSimNumbers = isset($reqeustPost['additional_sim_numbers']) ? $reqeustPost['additional_sim_numbers'] : '';
+            $simCatId = $this->_simPurchaseHelperData->getSPCatId();
             
             $quote = $observer->getQuote();
             if ($productId != ''  && ($selectedNumber != '')
@@ -99,6 +125,12 @@ class SetPlanOptions implements ObserverInterface
                             $additionalOptions['additional_sim_numbers'] = [
                                 'label' => 'Additional Sim Numbers',
                                 'value' => $additionalSimNumbers
+                            ];
+                        }
+                        if ($simCatId != '') {
+                            $additionalOptions['sim_purchase_cat_id'] = [
+                                'label' => 'Sim Cat Id',
+                                'value' => $simCatId
                             ];
                         }
                         if (count($additionalOptions) > 0) {
