@@ -466,7 +466,7 @@ define([
          * Display call back form or not based on products
          */
         isDisplayCallBackForm: function () {
-            var result = true;
+            var result = false;
             $.each(cartItems, function(index, v) {
                 $.each(v.options, function(m, n) {
                     if (m == 'sim_purchase_cat_id') {
