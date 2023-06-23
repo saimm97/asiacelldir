@@ -15,10 +15,10 @@ if ($block->isLoggedIn()) {
 ?>
 <?php
  $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
- $customerFirstName=$customerBlock->getcustomerFirstName();
+ //$customerFirstName=$customerBlock->getcustomerFirstName();
 if($block->isLoggedIn()) {?>
  <div class="login-customer">
-     <span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
+     <span class="customer-show"><?php echo __("Hi,");?> <?php //echo $customerFirstName; ?></span>
      <ul class="navigation">
      <li><a href="<?php echo $this->getUrl("customer/account/");?>"><span class="avatar"></span></a>
             <ul class="dropdown">
