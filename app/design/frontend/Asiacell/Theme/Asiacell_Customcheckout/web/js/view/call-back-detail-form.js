@@ -11,7 +11,8 @@ define([
     'Magento_Customer/js/model/address-list',
     'Magento_Checkout/js/model/cart/totals-processor/default',
     'Magento_Checkout/js/model/cart/cache',
-    'mage/calendar'
+    'mage/calendar',
+    'Magento_Checkout/js/model/quote'
 ], function(
     Component,
     uiRegistry,
@@ -23,7 +24,8 @@ define([
     $t,
     addressList,
     defaultTotal,
-    cartCache
+    cartCache,
+    quote
 ) {
     'use strict';
     var formKey = window.checkoutConfig.formKey,
@@ -135,6 +137,7 @@ define([
                 this.saveCallbackData(postData);
             }
         },
+
         uploaddata: function() {
             setTimeout(function() {
               $("#submitajax").click(function(){
@@ -205,6 +208,7 @@ define([
              });
             }, 5000);
         },
+
         saveCallbackData(postData){
             postData.push({
                 name: 'savedata',
@@ -218,13 +222,32 @@ define([
                 showLoader: true,
                 success: function (data) {
                     if (data.success && data.error == false) {
-                        $('#shipping-method-buttons-container button.continue').trigger('click');
+                        //$('#shipping-method-buttons-container button.continue').trigger('click');
+                        $('#co-shipping-method-form').trigger('submit');
                     }
                 },
                 error: function (data) {
                     console.log(data);
                 }
             });
+        },
+
+        showShippingWithAddressForm: function(element) {
+            var methodCode = this.source.get('params.methodCode');
+            if (methodCode != '') {
+                if (methodCode == 'flatrate') {
+                    $('#checkout-step-shipping .field.addresses').hide();
+                    $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                } else {
+                    $('#checkout-step-shipping .field.addresses').show();
+                }
+            }
+            $("#callbackdetail").addClass('d-none');
+            $("#shipping .step-title").show();
+            //$("#checkout-step-shipping .addresses").show();
+            $("#checkout-step-shipping .new-address-popup").show();
+            $("#opc-shipping_method").show();
+            $('#shipping-step-title').show();
         }
     });
 });
