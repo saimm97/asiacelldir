@@ -27,6 +27,7 @@ use Magento\Framework\HTTP\Client\Curl;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Stdlib\DateTime\DateTimeFormatterInterface;
 use Magento\Framework\Stdlib\DateTime\DateTime;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 /**
  * Home delivery shipping method
@@ -36,7 +37,7 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
     /**
      * Custom Date and Time format
      */
-    const FORMAT_DATE_TIME = 'Y-m-d h:m';
+    const FORMAT_DATE_TIME = 'Y-m-d H:i';
 
     /**
      * @var string
@@ -94,6 +95,11 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
     protected $_date;
 
     /**
+     * @var TimezoneInterface
+     */
+    protected $_timezoneInterface;
+
+    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
@@ -106,6 +112,7 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
      * @param Json $json
      * @param DateTimeFormatterInterface $dateTimeFormatterInterface
      * @param DateTime $date
+     * @param TimezoneInterface $timezoneInterface
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -120,6 +127,7 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
         Json $json,
         DateTimeFormatterInterface $dateTimeFormatterInterface,
         DateTime $date,
+        TimezoneInterface $timezoneInterface,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
@@ -131,6 +139,7 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
         $this->_json = $json;
         $this->_dateTimeFormatterInterface = $dateTimeFormatterInterface;
         $this->_date = $date;
+        $this->_timezoneInterface = $timezoneInterface;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -211,10 +220,9 @@ class HomeDelivery extends AbstractCarrier implements CarrierInterface
             $requestCustomerLocation['longitude'] = 44.363944572642886;
             $requestData['customer_location'] = $this->_json->serialize($requestCustomerLocation);
             $requestData['lang'] = $language;
-            $date = $this->_date->date('Y-m-d'); // current date
+            $date = $this->_timezoneInterface->date()->format(self::FORMAT_DATE_TIME); // current date
             $exDeliveryDataTime = $this->_date->date(self::FORMAT_DATE_TIME, strtotime($date." +7 days")); //date after 7 days
             $this->saveLog($exDeliveryDataTime);
-            //$requestData['expected_delivery_datetime'] = $this->_dateTimeFormatterInterface->formatObject($exDeliveryDataTime, self::FORMAT_DATE_TIME, $language);
             $requestData['expected_delivery_datetime'] = $exDeliveryDataTime;
             $requestDataJson = $this->_json->serialize($requestData);
             $this->saveLog('Requested Data');
