@@ -410,8 +410,8 @@ define([
                             if (result.newcustomer == 'true') {
                             var type ="mobile";   
                             var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
-                            $(".reg-link").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
-                            $(".reg-link").css("display", "block");   
+                            $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
+                            $(".reg-link-mob").css("display", "block");   
                             }else{
                                window.location.replace(baseurl);
                             } 
