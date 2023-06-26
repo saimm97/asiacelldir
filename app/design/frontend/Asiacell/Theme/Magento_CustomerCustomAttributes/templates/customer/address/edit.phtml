@@ -307,6 +307,7 @@ $regionProvider = $block->getRegionProvider();
 </script>
 <script type="text/javascript">
     require(['jquery', 'mage/url'], function($, url) { 
+        $("#country").addClass("form-control");
     function initAutocomplete() {
           const map = new google.maps.Map(document.getElementById("map"), {
             center: { lat: 29.3796532, lng: 47.9734174},
