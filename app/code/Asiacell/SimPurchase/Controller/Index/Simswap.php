@@ -83,7 +83,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 $customer = $this->customerRepository->getById($customerId);
                 $quote->assignCustomer($customer);
             }{
-                $guestEmail = 'guest_' . uniqid() . '@asiacell.com';
+                $guestEmail = $simswapDetails['email'];
                 $quote->setCustomerEmail($guestEmail);
                 $quote->setCustomerIsGuest(1);
             }
