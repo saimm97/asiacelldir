@@ -64,7 +64,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                     $('#form-validate').submit();
                 }
             }
-            if ($('#email').val()!="") {
+            if ($('#email').val()!="" && mobileNumberCheck($('#mobile_number').val(),e)) {
                 if(IsEmail('email', e)) {
                     $('#form-validate').submit();
                 }
