@@ -236,7 +236,7 @@ define([
         showFormPopUp: function () {
             //this.isFormPopUpVisible(true);
             $("#opc-new-shipping-address").show();
-            $("#checkout-step-shipping .addresses").hide();
+            //$("#checkout-step-shipping .addresses").hide();
             $("#checkout-step-shipping .new-address-popup").hide();
         },
 
@@ -244,12 +244,17 @@ define([
          * Show Callback form
          */
         showCallbackform: function () {
+            if (quote.shippingMethod()) {
+                this.source.set('params.methodCode', quote.shippingMethod()['method_code']);
+            }
             //this.isFormPopUpVisible(true);
             $("#callbackdetail").removeClass('d-none');
             $("#shipping .step-title").hide();
             $("#opc-new-shipping-address").hide();
             $("#checkout-step-shipping .addresses").hide();
             $("#checkout-step-shipping .new-address-popup").hide();
+            $("#opc-shipping_method").hide();
+            $('#shipping-step-title').hide();
         },
 
         /**
@@ -257,7 +262,7 @@ define([
          */
         hideNewAddressform: function () {
             $("#opc-new-shipping-address").hide();
-            $("#checkout-step-shipping .addresses").show();
+            //$("#checkout-step-shipping .addresses").show();
             $("#checkout-step-shipping .new-address-popup").show();
         },
 
@@ -283,6 +288,9 @@ define([
                 checkoutData.setNewCustomerShippingAddress($.extend(true, {}, addressData));
                 this.isFormPopUpVisible(false);
                 this.isNewAddressAdded(true);
+                $("#opc-new-shipping-address").hide();
+                //$("#checkout-step-shipping .addresses").show();
+                $("#checkout-step-shipping .new-address-popup").show();
             }
         },
 
@@ -292,6 +300,24 @@ define([
         rates: shippingService.getShippingRates(),
         isLoading: shippingService.isLoading,
         isSelected: ko.computed(function () {
+            if (quote.shippingMethod()) {
+                if (quote.shippingMethod()['method_code'] == 'flatrate') {
+                    if (!$('#shipping.checkout-shipping-address').length) {
+                        var interval = setInterval(function(){
+                            if ($('#shipping.checkout-shipping-address').length) {
+                                clearInterval(interval);
+                                $('#checkout-step-shipping .field.addresses').hide();
+                                $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                            }
+                        }, 100);
+                    } else {
+                        $('#checkout-step-shipping .field.addresses').hide();
+                        $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                    }
+                } else {
+                    $('#checkout-step-shipping .field.addresses').show();
+                }
+            }
             $(".action-hide-popup").trigger("click");
             return quote.shippingMethod() ?
                 quote.shippingMethod()['carrier_code'] + '_' + quote.shippingMethod()['method_code'] :
@@ -435,5 +461,27 @@ define([
                 this.source.trigger('shippingAddress.custom_attributes.data.validate');
             }
         },
+
+        /**
+         * Display call back form or not based on products
+         */
+        isDisplayCallBackForm: function () {
+            var result = false;
+            $.each(cartItems, function(index, v) {
+                $.each(v.options, function(m, n) {
+                    if (m == 'sim_purchase_cat_id') {
+                        if (n.label == 'Sim Cat Id' && n.value != '') {
+                            result = true;  
+                        }
+                    }
+                });
+            });
+            return result;
+        },
+
+        triggerFormSubmit: function () {
+            $('#shipping-step-title').hide();
+            $('#co-shipping-method-form').trigger('submit');
+        }
     });
 });
