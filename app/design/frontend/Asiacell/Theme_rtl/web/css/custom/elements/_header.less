@@ -330,6 +330,114 @@ div#switcher-language ul li a {
     color: #221E20;
 }
 
+.header.content {
+    .login-customer {
+        float: left;
+        .navigation {
+            padding: 0;
+            margin-top: 8px;
+            border-radius: 50%;
+            list-style: none;
+            .customer-show {
+                font-family: @font_noto_kufi_arabic;
+                color: #000;
+                vertical-align: text-top;
+                display: inline-block;
+                font-weight: normal;
+                margin-top: -10px;
+            }
+            .dropdown {
+                position: absolute;
+                width: 204px;
+                background: #FFFFFF 0% 0% no-repeat padding-box;
+                box-shadow: 0px 1px 3px #fafafa;
+                border-radius: 0px 0px 5px 5px;
+                color: #000;
+                left: -160px;
+                padding: 20px;
+                top: 63px;
+                li {
+                    text-align: left;
+                    &::marker {
+                        display: none !important;
+                        color: #fff;
+                    }
+                    &:last-child {
+                        border-top: solid 1px #ddd;
+                        padding-top: 7px;
+                        margin-top: 20px !important;
+                        a {
+                            background-image: url("data:image/svg+xml,%3Csvg id='Component_1582_27' data-name='Component 1582 – 27' xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect id='Rectangle_75829' data-name='Rectangle 75829' width='16' height='16' fill='none'/%3E%3Cg id='Icon_feather-log-out' data-name='Icon feather-log-out' transform='translate(-2.5 -2.254)'%3E%3Cpath id='Path_186741' data-name='Path 186741' d='M8.663,16.99H5.888A1.388,1.388,0,0,1,4.5,15.6V5.888A1.388,1.388,0,0,1,5.888,4.5H8.663' transform='translate(0 -0.245)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'/%3E%3Cpath id='Path_186742' data-name='Path 186742' d='M24,17.439l3.47-3.47L24,10.5' transform='translate(-10.97 -3.224)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'/%3E%3Cpath id='Path_186743' data-name='Path 186743' d='M21.827,18H13.5' transform='translate(-5.327 -7.255)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-linejoin='round' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E%0A");
+                            background-repeat: no-repeat;
+                            padding-left: 25px;
+                            background-position-y: 5px;
+                        }
+                    }
+                    a {
+                        color: #221E20;
+                        font-family: @font_noto_kufi_arabic;
+                        display: block;
+                        text-decoration: none;
+                        font-weight: normal;
+                        font-size: 1.4rem;
+                        width: 100%;
+                        height: auto;
+                        line-height: normal;
+                        &:hover {
+                            color: @redbutton;
+                        }
+                    }
+                }
+            }
+            .fa-user-circle-o:before {
+                font-size: 24px;
+                background: #ddd;
+                position: relative;
+                left: 8px;
+                top: -4px;
+            }
+        }
+    }
+}
+.header.content .login-customer {
+    span.customer-show {
+        font-size: 1.2rem;
+        padding-right: 10px;
+        padding-left: 20px;
+        padding-top: 18px;
+        display: inline-block;
+    }
+}
+.header.content .login-customer .navigation {
+    width: auto;
+    background: none;
+    text-align: right;
+    float: left;
+    a {
+        width: 36px;
+        height: 36px;
+        display: inline-block;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg id='Icon_-_Profile_Photo' data-name='Icon - Profile Photo' transform='translate(0 2.682)'%3E%3Ccircle id='Background' cx='18' cy='18' r='18' transform='translate(0 -2.682)' fill='%23f4f4f4'/%3E%3Cg id='User' transform='translate(9.11 5.227)'%3E%3Ccircle id='Ellipse_35' data-name='Ellipse 35' cx='4' cy='4' r='4' transform='translate(5.103)' fill='%23999'/%3E%3Cpath id='Path_96' data-name='Path 96' d='M9,0a9,9,0,0,1,9,9C17.884,8.884.327,8.912,0,9A9,9,0,0,1,9,0Z' transform='translate(0 10.067)' fill='%23999'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        float: left;
+        i {
+            display: none;
+        }
+    }
+    .dropdown {
+        display: none;
+        li {
+            &::marker {
+                display: none;
+            }
+        }
+        a {
+            background: none;
+        }
+    }
+}
+
+
 @media (min-width: 1024px) {
     li.level0.category-item.level-top.ext.first.dropdown.my-account-link {display: none;}
 }

@@ -1,7 +1,7 @@
 
 .asiamalltabing {
     .tabouter {
-        box-shadow: 0px 5px 10px #ddd;
+//        box-shadow: 0px 5px 10px #ddd;
         .tab {
             border-bottom: 1px transparent;
             &.tab-active {
@@ -13,26 +13,29 @@
                 list-style-type: none;
                 text-align: center;
                 padding: 0;
+                margin: 0;
                 li {
                     display: inline-block;
                     margin: 0;
                     border-left: solid 1px #eee;
-                    &:last-child {
+                    &:first-child {
                         border-right: solid 1px #eee;
                     }
                     a {
                         color: #221E20;
-                        font-size: 1.6rem;
+                        font-size: 1.4rem;
                         text-transform: uppercase;
                         padding: 20px 80px;
                         display: inline-block;
                         border-bottom: 2px transparent;
+                        font-family: @font_noto_kufi_arabic;
                         &:hover {
                             text-decoration: none;
                             border-bottom: solid 2px #E82228;
                         }
                         &.active-a {
                             border-bottom: solid 2px #E82228;
+                            color: #E82228;
                         }
                     }
                 }
@@ -98,6 +101,11 @@ figure {
             }
             .pricebox {
                 padding-top: 20px;
+                span.months_label {
+                    font-size: 1.9rem;
+                    color: #666666;
+                    font-family: @font_noto_kufi_arabic;
+                }
                 .leftbox {
                     color: #666666;
                     font-size: 1.2rem;
@@ -107,7 +115,6 @@ figure {
                         color: #ED1C24;
                         font-size: 2.7rem;
                         font-family: @font_noto_kufi_arabic;
-                        font-weight: 600;
                         span {
                             display: block;
                             color: #666666;
@@ -131,7 +138,6 @@ figure {
                     transition: .5s all ease;
                     font-family: @font_noto_kufi_arabic;
                     border-radius: 3px;
-                    font-weight: 600;
                     &:hover {
                         background:@redbutton;
                         color: #fff;
@@ -177,17 +183,19 @@ figure {
 
 .tab-menu.toptabcount li a {
     color: #221E20;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     text-transform: uppercase;
     padding: 15px 0;
     display: block;
     border-right: solid 1px #ddd !important;
     border-bottom: 2px transparent;
+    font-family: @font_noto_kufi_arabic;
     &:last-child {
         border-right: none;
     }
     &.active-a {
         border-bottom: solid 2px #e82228;
+        color: #e82228;
     }
 }
 .choosnumbercount {
@@ -200,10 +208,14 @@ figure {
         padding-top: 30px;
         padding-bottom: 40px;
         margin-top: 10px;
+        font-size: 1.6rem;
+        color: #676767;
+        font-family: @font_noto_kufi_arabic;
+        padding-left: 0;
     }
 }
 .select_number_container {
-    padding: 50px 0 20px 0;
+    padding: 20px 0 20px 0;
     .number-search {
         width: 220px;
     }
@@ -214,7 +226,7 @@ figure {
         text-align: center;
         border-bottom: solid 1px #ddd;
         padding-bottom: 35px;
-        margin-bottom: 35px;
+        margin-bottom: 20px;
         margin-left: 40px;
         margin-right: 40px;
         .choose_number_title {
@@ -227,26 +239,22 @@ figure {
                 font-family: @font_noto_kufi_arabic !important;
                 font-size: 1.4rem !important;
                 border: none;
-                background: @redbutton;
-                color: #fff;
                 text-transform: uppercase;
-                border: solid 1px @redbutton;
                 transition: .5s all ease;
                 box-shadow: 0px 2px 6px #ddd;
                 padding: 6px 12px;
                 line-height: normal;
+                background: #fff;
+                color: @redbutton;
+                margin-left: 10px;
+                border: solid 1px @redbutton;
+                &.active {
+                    background: @redbutton;
+                    color: #fff;
+                }
                 &:hover {
                     background: #fff;
                     color: @redbutton;
-                }
-                &.elite_regular {
-                    background: #fff;
-                    color: @redbutton;
-                    margin-left: 10px;
-                    &:hover {
-                        background: @redbutton;
-                        color: #fff;
-                    }
                 }
             }
         }
@@ -265,6 +273,7 @@ figure {
             color: #898989;
             font-size: 1.2rem;
             font-family: @font_noto_kufi_arabic;
+            padding-top: 10px;
         }
     }
     input {
@@ -272,6 +281,7 @@ figure {
         height: 42px !important;
         border-radius: 0 !important;
         box-shadow: none;
+        text-align: center;
     }
     .actions {
         button {
@@ -282,7 +292,6 @@ figure {
                 font-family: @font_noto_kufi_arabic;
                 font-size: 1.4rem;
                 text-transform: uppercase;
-                font-weight: 600;
             }
         }
     }
@@ -294,6 +303,7 @@ figure {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
+            padding-right: 0;
             .number-item-container {
                 float: left;
                 width: 31%;
@@ -307,7 +317,8 @@ figure {
                 position: relative;
                 .checkmark {
                     position: absolute;
-                    top: 4px;
+                    top: 0px;
+                    opacity: 0;
                 }
                 label {
                     font-size: 1.6rem;
@@ -345,7 +356,6 @@ figure {
             font-family: @font_noto_kufi_arabic !important;
             padding: 8px 30px;
             line-height: normal;
-            font-weight: 600;
             &:hover {
                 background: #fff;
                 color: @redbutton;
@@ -353,7 +363,7 @@ figure {
             &.spback {
                 background: #fff;
                 color: @redbutton;
-                margin-right: 20px;
+                margin-left: 20px;
                 &:hover {
                     background: @redbutton;
                     color: #fff;
@@ -400,23 +410,101 @@ figure {
             }
         }
     }
+    .contact_number_div {
+        padding-bottom: 40px;
+        text-align: center;
+        border-top: solid 1px #ddd;
+        padding-top: 30px;
+        margin-left: 30px;
+        margin-right: 30px;
+        .buy_option_title {
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            font-family: @font_noto_kufi_arabic;
+            font-size: 1.4rem;
+        }
+        input {
+            width: 200px;
+            margin: auto !important;
+            border-radius: 4px !important;
+        }
+    }
+    .purchase_options {
+        padding-bottom: 30px;
+        .buy_option_title {
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            font-family: @font_noto_kufi_arabic;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .radio_options {
+            display: flex;
+            justify-content: center;
+            .poption {
+                display: flex;
+                font-size: 1.4rem;
+                margin-left: 30px;
+                padding-left: 20px;
+                position: relative;
+                .checkmark {
+                    top: 2px;
+                    width: 24px !important;
+                    height: 24px !important;
+                }
+                &:last-child {
+                    margin-right: 0;
+                }
+                &.selected_purchase_option {
+                    .checkmark {
+                        background: @redbutton;
+                        &::after {
+                            margin-top: 4px;
+                            height: 12px;
+                            width: 8px;
+                            left: -3px;
+                        }
+                    }
+                }
+                .checkmark {
+                    width: 30px;
+                    height: 30px;
+                    display: block;
+                    background: #fff;
+                    border: solid 1px #E0E0E0;
+                    border-radius: 100%;
+                    padding: 0;
+                }
+                label {
+                    margin: 0;
+                    padding-left: 10px;
+                    padding-top: 5px;
+                    color: #333333;
+                    font-size: 1.4rem;
+                    font-family: @font_noto_kufi_arabic;
+                }
+            }
+        }
+    }
 }
 .sp_order_summary {
     .innersection {
         background: #eee;
-        margin-left: 20px;
+        margin-right: 20px;
         border-radius: 8px;
-        padding: 25px;
+        padding: 20px;
         text-align: left !important;
+        padding-bottom: 10px;
         .step-title {
             font-size: 2rem;
             text-transform: uppercase;
             font-family: @font_noto_kufi_arabic;
-            font-weight: 600;
+            margin-bottom: 16px !important;
         }
         .sectionbox {
             background: #fff;
             padding: 15px;
+            border-radius: 8px;
             .order-name-container {
                 display: flex;
                 justify-content: space-between;
@@ -424,9 +512,9 @@ figure {
                 .order-name {
                     font-size: 1.8rem;
                     font-family: @font_noto_kufi_arabic;
-                    font-weight: 600;
                 }
                 .edit-icon {
+                     background: none;
                     a {
                         font-size: 0;
                         width: 18px;
@@ -443,31 +531,57 @@ figure {
                     font-size: 1.6rem;
                     font-family: @font_noto_kufi_arabic;
                     line-height: 34px;
+                    text-align: right;
                 }
                 .row-values {
                     font-size: 1.6rem;
                     font-family: @font_noto_kufi_arabic;
                     line-height: 34px;
-                    font-weight: 600;
                 }
             }
         }
         .order-total-wrapper {
-            padding-top: 30px;
+            padding-top: 10px;
             .dashed-border {
                 border-top: dashed 1px #a5a2a2;
+                padding-bottom: 0px;
+                border-bottom: none;
+                border-left: none;
+                border-right: none;
                 padding-bottom: 20px;
+                padding-top: 10px;
             }
             .pit-total {
                 font-size: 1.8rem;
                 padding-top: 5px;
+                text-align: right;
             }
             .final-price {
                 font-size: 2.6rem;
                 color: @redbutton;
                 font-family: @font_noto_kufi_arabic;
-                font-weight: 600;
             }
         }
+    }
+}
+.canceltheorder {
+    background: #BCFAED;
+    text-align: center;
+    border-radius: 10px 0px 0px 10px;
+    font-family:@font_noto_kufi_arabic;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    padding-top: 10px;
+    .cta {
+        padding: 15px 0 10px 0;
+        a {
+            font-size: 1.8rem;
+            border-bottom: solid 1px @redbutton;
+            color: @redbutton;
+            text-decoration: none;
+        }
+    }
+    p {
+        font-size: 1.2rem;
     }
 }
