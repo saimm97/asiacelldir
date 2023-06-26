@@ -84,7 +84,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         // }).get();
         var otps = $('#otp1').val() + $('#otp2').val() + $('#otp3').val() + $('#otp4').val() ;
 
-        if (!isNumber(otps)) {
+        if (/\D/.test(otps)) {
             alert("Please Enter Digits only in OTP ");
         }
         else {
