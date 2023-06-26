@@ -25,9 +25,9 @@ define([
          $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            if ( inputValue.length == 0){ $(".display").hide(); $(".new-customer").show();}
+            if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
-             console.log("email");
+             console.log("email"); $(".reg-link").html('');
              $('.d-block .iti__flag-container').css('display', 'none');
              $('#mobile-main').css('display', 'none');
              $('#email').css('border', '');
@@ -209,6 +209,7 @@ define([
                         $(".reg-link").html('<a id="new-cus" href="#">Register</a>');
                      }
                 }else{
+                    $(".reg-link").html('');
                     $(".display").show(); $(".error").html("");
                 }
 
@@ -410,8 +411,8 @@ define([
                             if (result.newcustomer == 'true') {
                             var type ="mobile";   
                             var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
-                            $(".reg-link").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
-                            $(".reg-link").css("display", "block");   
+                            $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
+                            $(".reg-link-mob").css("display", "block");   
                             }else{
                                window.location.replace(baseurl);
                             } 
