@@ -3,17 +3,25 @@
 namespace Asiacell\SimPurchase\Block;
 
 use Magento\Framework\View\Element\Template;
+use Magento\Customer\Model\SessionFactory;
+use Magento\Customer\Api\CustomerRepositoryInterface;
+
 
 class SimSwap extends Template
 {
-    private $customerSession;
+    protected $customerSessionFactory;
+    protected $customerRepository;
+
 
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
-        \Magento\Customer\Model\Session $customerSession
+        SessionFactory $customerSessionFactory,
+        CustomerRepositoryInterface $customerRepository,
+        array $data = []
     ){
-        $this->customerSession = $customerSession;
-        parent::__construct($context);
+        $this->customerSessionFactory = $customerSessionFactory;
+        $this->customerRepository = $customerRepository;
+        parent::__construct($context, $data);
     }
 
     protected function _prepareLayout()
@@ -23,26 +31,22 @@ class SimSwap extends Template
 
     public function isCustomerLoggedIn()
     {
-        if($this->customerSession->isLoggedIn()) {
-            return true;
-        } else {
-            return false;
-        }
+        $customerSession = $this->customerSessionFactory->create();
+        return $customerSession->isLoggedIn();
     }
 
-    public function getCustomerId(){
-        if($this->isCustomerLoggedIn()) {
-            return $this->customerSession->getCustomer()->getId();
-        } else{
-            return null;
-        }
+    public function getCustomerId()
+    {
+        $customerSession = $this->customerSessionFactory->create();
+        return $customerSession->getCustomerId();
     }
 
-    public function getCustomerData(){
-        if($this->isCustomerLoggedIn()) {
-            return $this->customerSession->getCustomer()->getData();
-        } else{
-            return null;
+    public function getCustomerData()
+    {
+        $customerId = $this->getCustomerId();
+        if ($customerId) {
+            return $this->customerRepository->getById($customerId);
         }
+        return null;
     }
 }
