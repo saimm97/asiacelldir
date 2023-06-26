@@ -16,8 +16,10 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
     });
 
     $(".otp_verify").keyup(function () {
-        if (this.value.length == this.maxLength) {
-            $(this).next('.otp_verify').focus();
+        if(isNumber(this.value)) {
+            if (this.value.length == this.maxLength) {
+                $(this).next('.otp_verify').focus();
+            }
         }
     });
 
@@ -81,18 +83,24 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         //     return $(this).val();
         // }).get();
         var otps = $('#otp1').val() + $('#otp2').val() + $('#otp3').val() + $('#otp4').val() ;
-        // otps = otps.join('');
-        if ($('#otp_timer').text() == 'EXPIRED') {
-            $('.resend_otp').removeClass('disabled');
-            var message = 'EXPIRED.';
-            jQuery('#responce').text(message);
-        } else {
-            // if (otps != "" && $.isNumeric(otps) && otps > 0) {
-            validatesOtp(otps);
-            // } else {
-            //     var message = 'Please enter a valid number.';
-            //     jQuery('#responce').text(message);
-            // }
+
+        if (!isNumber(otps)) {
+            alert("Please Enter Digits only in OTP ");
+        }
+        else {
+            // otps = otps.join('');
+            if ($('#otp_timer').text() == 'EXPIRED') {
+                $('.resend_otp').removeClass('disabled');
+                var message = 'EXPIRED.';
+                jQuery('#responce').text(message);
+            } else {
+                // if (otps != "" && $.isNumeric(otps) && otps > 0) {
+                validatesOtp(otps);
+                // } else {
+                //     var message = 'Please enter a valid number.';
+                //     jQuery('#responce').text(message);
+                // }
+            }
         }
     }
     function validatesOtp(otps = '') {
@@ -218,6 +226,18 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
             return true;
         } else {
             e.preventDefault();
+            return false;
         }
     }
+
+    function isNumber(number) {
+        var numberRegex =  /^([0-9+])/ ;
+        if(numberRegex.test(number)) {
+            return true ;
+        } else {
+            return false ;
+        }
+
+    }
+
 });
