@@ -9,99 +9,106 @@
     <div class="step-title" translate="'Delivery Options'" data-role="title"></div>
 </li>
 
-<!--Shipping method template-->
-<li id="opc-shipping_method"
-    class="checkout-shipping-method"
-    data-bind="fadeVisible: visible(), blockLoader: isLoading"
-    role="presentation">
-    <div class="checkout-shipping-method">
+<li id="email-address" class="checkout-shipping-email-address">
+    <each if="!quoteIsVirtual" args="getRegion('customer-email')" render="" ></each>
+</li>
 
-        <each args="getRegion('before-shipping-method-form')" render="" ></each>
 
-        <div id="checkout-step-shipping_method"
-            class="step-content"
-            data-role="content"
-            role="tabpanel"
-            aria-hidden="false">
-            <form id="co-shipping-method-form"
-                class="form methods-shipping"
-                if="rates().length"
-                submit="setShippingInformation"
-                novalidate="novalidate">
+<!-- ko if: (isCustomerLoggedIn) -->
+    <!--Shipping method template-->
+    <li id="opc-shipping_method"
+        class="checkout-shipping-method"
+        data-bind="fadeVisible: visible(), blockLoader: isLoading"
+        role="presentation">
+        <div class="checkout-shipping-method">
 
-                <render args="shippingMethodListTemplate"></render>
+            <each args="getRegion('before-shipping-method-form')" render="" ></each>
 
-                <div id="onepage-checkout-shipping-method-additional-load" class="d-none">
-                    <each args="getRegion('shippingAdditional')" render="" ></each>
-                </div>
-                <div role="alert"
-                    if="errorValidationMessage().length"
-                    class="message notice d-none">
-                    <span text="errorValidationMessage()"></span>
-                </div>
-                <!-- <div class="actions-toolbar" id="shipping-method-buttons-container">
-                    <div class="primary">
-                        <button data-role="opc-continue" type="submit" class="button action continue primary">
-                            <span translate="'Continue'"></span>
-                        </button>
+            <div id="checkout-step-shipping_method"
+                class="step-content"
+                data-role="content"
+                role="tabpanel"
+                aria-hidden="false">
+                <form id="co-shipping-method-form"
+                    class="form methods-shipping"
+                    if="rates().length"
+                    submit="setShippingInformation"
+                    novalidate="novalidate">
+
+                    <render args="shippingMethodListTemplate"></render>
+
+                    <div id="onepage-checkout-shipping-method-additional-load" class="d-none">
+                        <each args="getRegion('shippingAdditional')" render="" ></each>
                     </div>
-                </div> -->
-            </form>
-            <div class="no-quotes-block"
-                ifnot="rates().length > 0"
-                translate="'Sorry, no quotes are available for this order at this time'"></div>
-        </div>
-    </div>
-</li>
-
-<li id="shipping" class="checkout-shipping-address" data-bind="fadeVisible: visible()">
-    <!-- <div class="step-title" translate="'Shipping Address'" data-role="title"></div> -->
-    <div id="checkout-step-shipping"
-        class="step-content"
-        data-role="content">
-
-        <each if="!quoteIsVirtual" args="getRegion('customer-email')" render="" ></each>
-        <each args="getRegion('address-list')" render="" ></each>
-        <each args="getRegion('address-list-additional-addresses')" render="" ></each>
-
-        <!-- Address form pop up -->
-        <if args="!isFormInline">
-            <div class="new-address-popup">
-                <button type="button"
-                        class="action action-show-popup new-address"
-                        click="showFormPopUp"
-                        visible="!isNewAddressAdded()">
-                    <span translate="'Add New Address'"></span>
-                </button>
-                <!-- <button type="button"
-                        class="action action-show-popup">
-                    <span translate="'Back'"></span>
-                </button> -->
-                <!-- ko if: (isDisplayCallBackForm()) -->
-                <button type="button"
-                        click="showCallbackform"
-                        class="action action-show-popup">
-                    <span translate="'Continue'"></span>
-                </button>
-                <!-- /ko -->
-                <!-- ko ifnot: (isDisplayCallBackForm()) -->
-                <button type="button"
-                        click="triggerFormSubmit"
-                        class="action action-show-popup">
-                    <span translate="'Continue'"></span>
-                </button>
-                <!-- /ko -->
+                    <div role="alert"
+                        if="errorValidationMessage().length"
+                        class="message notice d-none">
+                        <span text="errorValidationMessage()"></span>
+                    </div>
+                    <!-- <div class="actions-toolbar" id="shipping-method-buttons-container">
+                        <div class="primary">
+                            <button data-role="opc-continue" type="submit" class="button action continue primary">
+                                <span translate="'Continue'"></span>
+                            </button>
+                        </div>
+                    </div> -->
+                </form>
+                <div class="no-quotes-block"
+                    ifnot="rates().length > 0"
+                    translate="'Sorry, no quotes are available for this order at this time'"></div>
             </div>
-            <div id="opc-new-shipping-address"
-                visible="isFormPopUpVisible()"
-                render="shippingFormTemplate">
-            <div class="opc-help-cms" data-bind="html:map_phtml"></div>         
-                 </div>
-        </if>
+        </div>
+    </li>
 
-        <each args="getRegion('before-form')" render="" ></each>
+    <li id="shipping" class="checkout-shipping-address" data-bind="fadeVisible: visible()">
+        <!-- <div class="step-title" translate="'Shipping Address'" data-role="title"></div> -->
+        <div id="checkout-step-shipping"
+            class="step-content"
+            data-role="content">
 
-        <!-- Inline address form -->
-        <render if="isFormInline" args="shippingFormTemplate"></render>
-    </div>
-</li>
+            <!--<each if="!quoteIsVirtual" args="getRegion('customer-email')" render="" ></each>-->
+            <each args="getRegion('address-list')" render="" ></each>
+            <each args="getRegion('address-list-additional-addresses')" render="" ></each>
+
+            <!-- Address form pop up -->
+            <if args="!isFormInline">
+                <div class="new-address-popup">
+                    <button type="button"
+                            class="action action-show-popup new-address"
+                            click="showFormPopUp"
+                            visible="!isNewAddressAdded()">
+                        <span translate="'Add New Address'"></span>
+                    </button>
+                    <!-- <button type="button"
+                            class="action action-show-popup">
+                        <span translate="'Back'"></span>
+                    </button> -->
+                    <!-- ko if: (isDisplayCallBackForm()) -->
+                    <button type="button"
+                            click="showCallbackform"
+                            class="action action-show-popup continue-button">
+                        <span translate="'Continue'"></span>
+                    </button>
+                    <!-- /ko -->
+                    <!-- ko ifnot: (isDisplayCallBackForm()) -->
+                    <button type="button"
+                            click="triggerFormSubmit"
+                            class="action action-show-popup continue-button">
+                        <span translate="'Continue'"></span>
+                    </button>
+                    <!-- /ko -->
+                </div>
+                <div id="opc-new-shipping-address"
+                    visible="isFormPopUpVisible()"
+                    render="shippingFormTemplate">
+                <div class="opc-help-cms" data-bind="html:map_phtml"></div>         
+                    </div>
+            </if>
+
+            <each args="getRegion('before-form')" render="" ></each>
+
+            <!-- Inline address form -->
+            <render if="isFormInline" args="shippingFormTemplate"></render>
+        </div>
+    </li>
+<!-- /ko -->

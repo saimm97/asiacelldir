@@ -308,14 +308,23 @@ define([
                                 clearInterval(interval);
                                 $('#checkout-step-shipping .field.addresses').hide();
                                 $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                                $("#checkout-step-shipping .new-address-popup").show();
+                                $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                                $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                             }
                         }, 100);
                     } else {
                         $('#checkout-step-shipping .field.addresses').hide();
                         $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                        $("#checkout-step-shipping .new-address-popup").show();
+                        $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                        $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     }
                 } else {
                     $('#checkout-step-shipping .field.addresses').show();
+                    $("#checkout-step-shipping .new-address-popup").show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                 }
             }
             $(".action-hide-popup").trigger("click");
