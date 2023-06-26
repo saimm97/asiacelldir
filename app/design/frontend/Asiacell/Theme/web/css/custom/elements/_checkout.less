@@ -728,14 +728,48 @@ body .verify-type-paci-only .can-toggle label .can-toggle__switch:after {
 }
 
 
-.opc-wrapper .shipping-address-item.selected-item:after {
-    left: 10px;
-    position: absolute;
-    content: '';
-    background-color: inherit;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg id='Group_86781' data-name='Group 86781' transform='translate(-905 -919)'%3E%3Cg id='deselect' transform='translate(905 919)'%3E%3Cg id='Ellipse_68' data-name='Ellipse 68' fill='%23fff' stroke='%23ed1c24' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='10' stroke='none'/%3E%3Ccircle cx='10' cy='10' r='9' fill='none'/%3E%3C/g%3E%3C/g%3E%3Ccircle id='Ellipse_7193' data-name='Ellipse 7193' cx='5.24' cy='5.24' r='5.24' transform='translate(910.001 924)' fill='%23ed1c24'/%3E%3C/g%3E%3C/svg%3E%0A");
-    background-repeat: no-repeat;
-    top: 10px;
+.opc-wrapper .shipping-address-item {
+    position: relative;
+    overflow: visible;
+    .address {
+        line-height: normal;
+        color: #5D5E62;
+        font-size: 1.4rem;
+        font-family: @font_family_IRANYekanRd_Regular;
+    }
+    &::before {
+        content: '' !important;
+        position: absolute !important;
+        width: 59px !important;
+        height: 2px !important;
+        background: #E0E0E0 !important;
+        left: -60px !important;
+        top: 50% !important;
+        display: block !important;
+        z-index: 9;
+    }
+    &::after {
+        position: absolute;
+        content: '';
+        background-color: inherit;
+        background-image: url("data:image/svg+xml,%3Csvg id='deselect' xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg id='Ellipse_68' data-name='Ellipse 68' fill='%23fff' stroke='%23e0e0e0' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='10' stroke='none'/%3E%3Ccircle cx='10' cy='10' r='9' fill='none'/%3E%3C/g%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        top: 45%;
+        width: 20px;
+        height: 20px;
+        left: 10px;
+    }
+    &.selected-item {
+        &::after {
+         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg id='Group_86781' data-name='Group 86781' transform='translate(-905 -919)'%3E%3Cg id='deselect' transform='translate(905 919)'%3E%3Cg id='Ellipse_68' data-name='Ellipse 68' fill='%23fff' stroke='%23ed1c24' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='10' stroke='none'/%3E%3Ccircle cx='10' cy='10' r='9' fill='none'/%3E%3C/g%3E%3C/g%3E%3Ccircle id='Ellipse_7193' data-name='Ellipse 7193' cx='5.24' cy='5.24' r='5.24' transform='translate(910.001 924)' fill='%23ed1c24'/%3E%3C/g%3E%3C/svg%3E%0A");
+         background-repeat: no-repeat;
+        top: 45%;
+        width: 20px;
+        height: 20px;
+        content: '';
+        background-color: inherit;
+        }
+    }
 }
 .checkout-container {
     margin: 0 0 20px;
@@ -745,6 +779,55 @@ body .verify-type-paci-only .can-toggle label .can-toggle__switch:after {
 }
 .checkout-index-index ul.opc-progress-bar {
     margin-bottom: 20px;
+}
+
+table.table-checkout-shipping-method tr.row {
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    box-shadow: none;
+    margin-bottom: 30px;
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+table.table-checkout-shipping-method tr.row td {
+    border: none !important;
+}
+table.table-checkout-shipping-method thead tr.row {
+    margin: 0;
+    border: none;
+}
+.table-checkout-shipping-method {
+    min-width: 100% !important;
+}
+.opc-wrapper .shipping-address-items {
+    margin-left: 110px;
+    position: relative;
+}
+
+#checkout-step-shipping {
+    .field.addresses {
+        position: relative;
+        &::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            width: 1px;
+            height: 100%;
+            border: solid 1px #eee;
+            top: -40px;
+        }
+    }
+    .shipping-address-item {
+        padding-bottom: 0;
+        span {
+            &:first-child {
+                font-family: @font_family_IRANYekanRd_Bold;
+                font-size: 1.6rem;
+            }
+        }
+    }
 }
 
 @media (min-width: 768px) {
