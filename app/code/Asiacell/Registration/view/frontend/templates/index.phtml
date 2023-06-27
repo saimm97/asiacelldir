@@ -50,10 +50,10 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
                 <input type="hidden" id="verifyAction" name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
             </div>
             <div class="field-set otp-fields-box d-flex col-8">
-                <input type="number" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
-                <input type="number" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
-                <input type="number" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
-                <input type="number" id="otp4" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp1" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp2" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp3" class="otp_verify" name="otp_verify" maxlength="1">
+                <input type="text" id="otp4" class="otp_verify" name="otp_verify" maxlength="1">
             </div>
         </div>
         <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>"/>

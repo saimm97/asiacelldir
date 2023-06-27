@@ -24,10 +24,10 @@ $baseUrl=$this->getBaseUrl();?>
         <div class="mb-set mbs-2">
             <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
             <div class="field-set otp-fields-box">
-                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
-                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
-                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
-                <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
+                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
+                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
+                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
+                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
                 <input type="hidden" id="mobile" name="mobile" value="">
             </div>
              <div id="nameresponce6"></div>
@@ -61,15 +61,15 @@ $baseUrl=$this->getBaseUrl();?>
                                title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
-                        <span class="merror" style="color: red;"></span>       
+                        <span class="merror" style="color: #ED1C24;"></span>       
                     </div>
                 </div>
                 <div id="nameresponce"></div>
-                <span class="error" style="color: red;"></span>
+                <p class="error" style="color: #ED1C24;"></p>
                 <div class="actions-toolbar otp-send" style="display:none;">
-                    <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
-                </div>  <br>
-                <span class="reg-link"></span><span class="reg-link-mob"></span> 
+                    <button id="otp-send" class="mb-4" type="submit"><?php echo __("Send OTP"); ?></button>
+                </div>
+                <p class="reg-link mb-0"></p><span class="reg-link-mob"></span> 
                 <div class="field password required display" style="display:none;">
                     <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="controls d-block">
@@ -100,12 +100,17 @@ $baseUrl=$this->getBaseUrl();?>
         <?= ($block->getChildHtml('customer.new')); ?>
     </div>  
 <!-- modal for select --> 
+<style type="text/css">
+.registration-type-modal input[type="radio"] {
+    display: none !important;
+}
+</style>
 <div id="modalregister" style="display: none;">
     <div class="modal-body-content">
         <input type="radio" id="vendor-reg" name="registercustomer" value="vendornew">
-        <label for="vendor">Vendor Profile Registration</label><br>
+        <label for="vendor-reg"><?= $block->escapeHtml(__('Vendor Profile Registration')) ?></label>
         <input type="radio" id="customer-reg" name="registercustomer" value="customernew">
-        <label for="customer">Public Profile Registration</label><br>
+        <label for="customer-reg"><?= $block->escapeHtml(__('Public Profile Registration')) ?></label>
     </div>
 </div>
 <!-- ends --> 
