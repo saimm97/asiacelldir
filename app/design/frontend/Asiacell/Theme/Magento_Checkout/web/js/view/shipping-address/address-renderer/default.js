@@ -116,6 +116,7 @@ define([
          */
         editAddress: function () {
             //formPopUpState.isVisible(true);
+            $.localStorage.set('is-address-editable', true);
             this.showPopup();
 
         },

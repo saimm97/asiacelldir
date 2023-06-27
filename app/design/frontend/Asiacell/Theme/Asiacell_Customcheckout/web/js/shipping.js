@@ -261,9 +261,18 @@ define([
          * hide New Address form
          */
         hideNewAddressform: function () {
+            if (quote.shippingAddress().isEditable()) {
+                $.localStorage.set('is-address-editable', true);
+            } else {
+                $.localStorage.set('is-address-editable', false);
+            }
             $("#opc-new-shipping-address").hide();
             //$("#checkout-step-shipping .addresses").show();
             $("#checkout-step-shipping .new-address-popup").show();
+            if (quote.shippingAddress().isEditable()) {
+                $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                $.localStorage.set('is-address-editable', false);
+            }
         },
 
         /**
@@ -273,6 +282,7 @@ define([
             var addressData,
                 newShippingAddress;
 
+            $.localStorage.set('is-address-editable', true);
             this.source.set('params.invalid', false);
             this.triggerShippingDataValidateEvent();
 
@@ -291,6 +301,7 @@ define([
                 $("#opc-new-shipping-address").hide();
                 //$("#checkout-step-shipping .addresses").show();
                 $("#checkout-step-shipping .new-address-popup").show();
+                $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
             }
         },
 
@@ -300,38 +311,56 @@ define([
         rates: shippingService.getShippingRates(),
         isLoading: shippingService.isLoading,
         isSelected: ko.computed(function () {
-            if (quote.shippingMethod()) {
-                if (quote.shippingMethod()['method_code'] == 'flatrate') {
-                    if (!$('#shipping.checkout-shipping-address').length) {
-                        var interval = setInterval(function(){
-                            if ($('#shipping.checkout-shipping-address').length) {
-                                clearInterval(interval);
-                                $('#checkout-step-shipping .field.addresses').hide();
-                                $('#checkout-step-shipping #opc-new-shipping-address').hide();
-                                $("#checkout-step-shipping .new-address-popup").show();
-                                $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
-                                $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
-                            }
-                        }, 100);
+            if (!$.localStorage.get('is-address-editable')) {
+                console.log("asdadada");
+                if (quote.shippingMethod()) {
+                    if (quote.shippingMethod()['method_code'] === 'flatrate') {
+                        if (!$('#shipping.checkout-shipping-address').length) {
+                            var interval = setInterval(function(){
+                                if ($('#shipping.checkout-shipping-address').length) {
+                                    clearInterval(interval);
+                                    $('#checkout-step-shipping .field.addresses').hide();
+                                    $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                                    $("#checkout-step-shipping .new-address-popup").show();
+                                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                                }
+                            }, 100);
+                        } else {
+                            $('#checkout-step-shipping .field.addresses').hide();
+                            $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                            $("#checkout-step-shipping .new-address-popup").show();
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                        }
                     } else {
-                        $('#checkout-step-shipping .field.addresses').hide();
-                        $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                        $('#checkout-step-shipping .field.addresses').show();
                         $("#checkout-step-shipping .new-address-popup").show();
-                        $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                        if (quote.shippingAddress().isEditable()) {
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                        } else {
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+                        }
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     }
-                } else {
-                    $('#checkout-step-shipping .field.addresses').show();
-                    $("#checkout-step-shipping .new-address-popup").show();
-                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
-                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                 }
             }
+
+            $.localStorage.set('is-address-editable', false);
             $(".action-hide-popup").trigger("click");
             return quote.shippingMethod() ?
                 quote.shippingMethod()['carrier_code'] + '_' + quote.shippingMethod()['method_code'] :
                 null;
         }),
+
+        isAddressEditable: function () {
+            var shippingAddress = quote.shippingAddress();
+            if (shippingAddress.isEditable()) {
+                return true;
+            } else {
+                return false;
+            }
+        },
 
         /**
          * @param {Object} shippingMethod
@@ -478,8 +507,8 @@ define([
             var result = false;
             $.each(cartItems, function(index, v) {
                 $.each(v.options, function(m, n) {
-                    if (m == 'sim_purchase_cat_id') {
-                        if (n.label == 'Sim Cat Id' && n.value != '') {
+                    if (m === 'sim_purchase_cat_id') {
+                        if (n.label === 'Sim Cat Id' && n.value != '') {
                             result = true;  
                         }
                     }
