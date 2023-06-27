@@ -52,34 +52,6 @@ if (count($customOptions) > 0) {
 $btnHtml = "";
 ?>
 <?php if (count($allProducts) > 0):?>
-<div class="wk-ap-list-header" id="wk_list_header">
-    <?php if ($totalSellers): ?>
-        <?= /* @noEscape */ __("Sold by %1 more Seller(s)", $totalSellersHtml); ?>
-    <?php endif; ?>
-  <div class="toolbar-sorter sorter">
-      <label class="sorter-label" for="sorter">Sort By</label>
-      <select id="list_sorter" class="sorter-options">
-          <?php foreach ($sortOrders as $code => $sOrder):?>
-                <?php if ($sortOrder == $code): ?>
-                  <option selected value="<?= /* @noEscape */ $code?>"><?= /* @noEscape */ __($sOrder); ?></option>
-                <?php else:?>
-                  <option value="<?= /* @noEscape */ $code?>"><?= /* @noEscape */ __($sOrder); ?></option>
-                <?php endif; ?>
-            <?php endforeach; ?>
-      </select>
-      <?php if ($dir == "asc"): ?>
-          <a id="list_dir_desc" title="<?= /* @noEscape */ __('Set Descending Direction'); ?>"
-           href="#" class="action sorter-action sort-asc">
-              <span><?= /* @noEscape */ __('Set Descending Direction'); ?></span>
-          </a>
-        <?php else: ?>
-          <a id="list_dir_asc" title="<?= /* @noEscape */ __('Set Ascending Direction'); ?>" 
-          href="#" class="action sorter-action sort-desc">
-              <span><?= /* @noEscape */ __('Set Ascending Direction'); ?></span>
-          </a>
-        <?php endif; ?>
-  </div>
-</div>
 <div id="product_list" class="wk-ap-product-list wk-ap-fieldset">
   <table class="data table wk-table-product-list">
       <thead>
@@ -211,14 +183,15 @@ $btnHtml = "";
            product-url="<?= /* @noEscape */$productUrl?>">
               <td class="col wk-ap-img-col3">
                   <div class="wk-ap-seller-info">
-                  <?php if ($showProfile && $sellerId): ?>
-                          <a class="wk-ap-shop-link" title="<?= /* @noEscape */ $shopTitle; ?>"
-                           target="_blank" href="<?= /* @noEscape */ $shopUrl; ?>">
-                              <img src="<?= /* @noEscape */ $logo; ?>" />
+                    <input type="radio" name="seller_id" class="seller_id" value="<?= $sellerId ?>" />
+                  <?php /* if ($showProfile && $sellerId): ?>
+                          <a class="wk-ap-shop-link" title="<?= /* @noEscape / $shopTitle; ?>"
+                           target="_blank" href="<?= /* @noEscape / $shopUrl; ?>">
+                              <img src="<?= /* @noEscape / $logo; ?>" />
                           </a>
                         <?php else: ?>
-                          <img src="<?= /* @noEscape */ $logo; ?>" />
-                        <?php endif; ?>
+                          <img src="<?= /* @noEscape / $logo; ?>" />
+                        <?php endif; */ ?>
                   </div>
               </td>
               <td class="col col wk-ap-img-col2">
@@ -230,11 +203,6 @@ $btnHtml = "";
                                 <?= /* @noEscape */ $shopTitle; ?>
                             </a>
                         </span>
-                        <span class="wk-ap-shop-products">
-                            <a class="wk-ap-shop-link" target="_blank" href="<?= /* @noEscape */ $collectionUrl; ?>">
-                                <?= /* @noEscape */ __("View Products"); ?>
-                            </a>
-                        </span>
                     <?php else: ?>
                       <span class="wk-ap-shop-title">
                           <span class="wk-ap-shop-link" title="<?= /* @noEscape */ __('Admin'); ?>">
@@ -244,63 +212,6 @@ $btnHtml = "";
                     <?php endif; ?>
                 <?php endif; ?>
             </td>
-            <?php if ($showProfile): ?>
-                  <td class="col">
-                      <?= /* @noEscape */ $reviewHtml; ?>
-                  </td>
-                <?php endif; ?>
-              <td class="col wk-ap-product-avl"><?= /* @noEscape */ $availability; ?></td>
-              <td class="col wk-ap-info-wrap">
-                  <div class="wk-ap-condition-label <?= /* @noEscape */ "wk-ap-".$condition.$availabilityClass; ?>">
-                  <?= /* @noEscape */ __($condition); ?>
-                  </div>
-                  <div class="wk-ap-product-info">
-                      &#8505;
-                      <div class="wk-ap-product-info-content">
-                      <?= $block->escapeHtml($description); ?>
-                      </div>
-                  </div>
-              <?php if ($galleryCount > 0): ?>
-                      <div class="wk-ap-product-image-panel">
-                          <div class="wk-ap-product-image">
-                              <div class="wk-ap-product-image-inner"></div>
-                          </div>
-                          <div class="wk-ap-product-image-content">
-                              <div class="wk-close mp-assign">
-                                  <span>X</span>
-                              </div>
-                              <div class="wk-ap-product-showcase">
-                                  <div class="wk-ap-product-showcase-main">
-                                      <?= /* @noEscape */ $mainHtml; ?>
-                                  </div>
-                                  <?php if ($galleryCount > 1): ?>
-                                      <div class="wk-ap-product-showcase-gallery">
-                                          <?php if ($showNavigation): ?>
-                                              <div class="wk-ap-gallery-navigation wk-gallery-left">
-                                                  <div class="wk-ap-gallery-navigation-left"></div>
-                                              </div>
-                                            <?php endif; ?>
-                                          <div class="wk-ap-product-showcase-gallery-viewport">
-                                              <div data-count="<?= /* @noEscape */ $galleryCount; ?>" 
-                                              class="wk-ap-product-showcase-gallery-wrap" 
-                                              style="width:<?= /* @noEscape */ $width; ?>px; 
-                                              left:-<?= /* @noEscape */ $left; ?>px;"
-                                              >
-                                                  <?= /* @noEscape */ $galleryHtml; ?>
-                                              </div>
-                                          </div>
-                                          <?php if ($showNavigation): ?>
-                                              <div class="wk-ap-gallery-navigation wk-gallery-right">
-                                                  <div class="wk-ap-gallery-navigation-right"></div>
-                                              </div>
-                                            <?php endif; ?>
-                                      </div>
-                                    <?php endif; ?>
-                              </div>
-                          </div>
-                      </div>
-                    <?php endif; ?>
-              </td>
               <td class="col">
                   <span class="wk-ap-product-price"><?= /* @noEscape */ $price; ?></span>
               </td>

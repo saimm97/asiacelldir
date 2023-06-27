@@ -25,6 +25,7 @@ $customerId = $block->getCustomerId();
 $customerLoggedIn = $block->isCustomerLoggedIn();
 $customerData = $block->getCustomerData();
 
+
 $addressRepository = $objectManager->get('Magento\Customer\Api\AddressRepositoryInterface');
 
 if ($customerLoggedIn) {
@@ -53,8 +54,8 @@ if ($customerLoggedIn) {
 
         <fieldset>
             <?php if($customerLoggedIn){
-                $formData["firstname"] = isset($customerData['firstname']) ? $customerData['firstname'] : '';
-                $formData["lastname"] = isset($customerData['lastname']) ? $customerData['lastname'] : '';
+                $formData["firstname"] = $customerData->getFirstName();
+                $formData["lastname"] = $customerData->getLastName();
             } ?>
             <?= $simswapblock->getLayout()
                 ->createBlock(\Magento\Customer\Block\Widget\Name::class)
@@ -69,7 +70,7 @@ if ($customerLoggedIn) {
                            name="email"
                            autocomplete="email"
                            id="email_address"
-                           value="<?= $customerLoggedIn ? (isset($customerData['email']) ? $customerData['email'] : '') : '' ?>"
+                           value="<?= $customerLoggedIn ? $customerData->getEmail() : '' ?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
                            class="input-text"
                            data-mage-init='{"mage/trim-input":{}}'

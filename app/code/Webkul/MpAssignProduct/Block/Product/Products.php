@@ -99,11 +99,8 @@ class Products extends \Magento\Framework\View\Element\Template
         $collection = $this->getAssignedProducts();
         $productsArray = [];
         $productsArray['headings'] = [
-           0 => __('Seller'),
-           1 => '',
-           2 => __('Rating'),
-           3 => __('Availability'),
-           4 => __('Information'),
+           0 => '',
+           1 => __('Seller'),
            5 => __('Price'),
            6 => '',
         ];
