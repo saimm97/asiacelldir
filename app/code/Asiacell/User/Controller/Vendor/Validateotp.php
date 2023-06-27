@@ -112,7 +112,6 @@ class Validateotp extends Action
 
                 }
             } else {
-                $this->verifyOtpLocally($mobile_number,$otp);
                 $result = ['error' => true, 'success' => false, 'message' => __('Something Went Wrong.')];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();
 
