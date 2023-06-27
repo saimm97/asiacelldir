@@ -49,85 +49,92 @@ if ($customerLoggedIn) {
       enctype="multipart/form-data"
       autocomplete="off">
 
-    <div class = "col-xl-7">
+    <div class = "col-xl-7 left-section">
         <h2>ENTER PERSONAL DETAILS</h2>
+        <div class=personal-details-container>
+            <fieldset>
+                <?php if($customerLoggedIn){
+                    $formData["firstname"] = $customerData->getFirstName();
+                    $formData["lastname"] = $customerData->getLastName();
+                } ?>
+                <?= $simswapblock->getLayout()
+                    ->createBlock(\Magento\Customer\Block\Widget\Name::class)
+                    ->setObject($formData)
+                    ->setForceUseCustomerAttributes(true)
+                    ->toHtml() ?>
 
-        <fieldset>
-            <?php if($customerLoggedIn){
-                $formData["firstname"] = $customerData->getFirstName();
-                $formData["lastname"] = $customerData->getLastName();
-            } ?>
-            <?= $simswapblock->getLayout()
-                ->createBlock(\Magento\Customer\Block\Widget\Name::class)
-                ->setObject($formData)
-                ->setForceUseCustomerAttributes(true)
-                ->toHtml() ?>
-
-            <div class="field required">
-                <label for="email_address" class="label"><span><?= $escaper->escapeHtml(__('EMAIL')) ?></span></label>
-                <div class="control">
-                    <input type="email"
-                           name="email"
-                           autocomplete="email"
-                           id="email_address"
-                           value="<?= $customerLoggedIn ? $customerData->getEmail() : '' ?>"
-                           title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
-                           class="input-text"
-                           data-mage-init='{"mage/trim-input":{}}'
-                           data-validate="{required:true, 'validate-email':true}">
+                <div class="field required email-container">
+                    <label for="email_address" class="label"><span><?= $escaper->escapeHtml(__('EMAIL')) ?></span></label>
+                    <div class="control">
+                        <input type="email"
+                               name="email"
+                               autocomplete="email"
+                               id="email_address"
+                               value="<?= $customerLoggedIn ? $customerData->getEmail() : '' ?>"
+                               title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
+                               class="input-text"
+                               data-mage-init='{"mage/trim-input":{}}'
+                               data-validate="{required:true, 'validate-email':true}">
+                    </div>
                 </div>
-            </div>
 
-            <div class="field required">
-                <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
-                <div class="control">
-                    <input type="text"
-                           name="swap-number"
-                           autocomplete="swap-number"
-                           id="swap-number"
-                           value=""
-                           title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
-                           class="input-text"
-                           data-validate="{required:true}">
+                <div class="field required sim-number-container">
+                    <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
+                    <div class="control">
+                        <input type="text"
+                               name="swap-number"
+                               autocomplete="swap-number"
+                               id="swap-number"
+                               value=""
+                               title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
+                               class="input-text"
+                               maxlength="8"
+                               data-validate="{required:true}">
+                    </div>
                 </div>
-            </div>
-            <div class="field required">
-                <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
-                <div class="control">
-                    <input type="text"
-                           name="civil-id"
-                           autocomplete="civil-id"
-                           id="civil-id"
-                           value=""
-                           title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
-                           class="input-text"
-                           data-validate="{required:true}">
+                <div class="field required civil-id-container">
+                    <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
+                    <div class="control">
+                        <input type="text"
+                               name="civil-id"
+                               autocomplete="civil-id"
+                               id="civil-id"
+                               value=""
+                               maxlength="7"
+                               title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
+                               class="input-text"
+                               data-validate="{required:true}">
+                    </div>
                 </div>
-            </div>
-        </fieldset>
+            </fieldset>
+        </div>
 
-        <fieldset>
-            <h2>You are eligible to use</h2>
-            <small>Pay rest from the following mode</small>
 
-            <div class="field required">
-                <small class="label"><span><?= $escaper->escapeHtml(__('Payment mode')) ?></span></small>
-                <div class="control">
-                    <input type="radio"
-                           name="payment-mode"
-                           autocomplete="payment-mode-cod"
-                           id="payment-mode-cod"
-                           value="cashondelivery"
-                           title="Cash On Delivery"
-                           data-validate="{required:true}"
-                           checked
-                    >
-                    <label for="payment-mode-cod" class="label"><span><?= $escaper->escapeHtml(__('Cash On Delivery')) ?></span></label>
+        <div class="payment-mode-container">
+            <fieldset>
+                <h2>You are eligible to use</h2>
+                <small>Pay rest from the following mode</small>
+
+                <div class="field required">
+                    <small class="label"><span><?= $escaper->escapeHtml(__('Payment mode')) ?></span></small>
+                    <div class="control">
+                        <input type="radio"
+                               name="payment-mode"
+                               autocomplete="payment-mode-cod"
+                               id="payment-mode-cod"
+                               value="cashondelivery"
+                               title="Cash On Delivery"
+                               data-validate="{required:true}"
+                               checked
+                        >
+                        <label for="payment-mode-cod" class="label"><span><?= $escaper->escapeHtml(__('Cash On Delivery')) ?></span></label>
+                    </div>
                 </div>
-            </div>
-        </fieldset>
+            </fieldset>
+        </div>
 
-        <div class="field choice">
+
+        <div class="field choice terms-agreed-container">
             <input type="checkbox"
                    name="terms_agreed"
                    title="<?= $escaper->escapeHtmlAttr(__('I Agree with Asiacell')) ?>"
@@ -140,15 +147,15 @@ if ($customerLoggedIn) {
             </label>
         </div>
 
-        <div class="actions-toolbar">
-            <div class="primary">
+        <div class="actions-toolbar actions-btn-container">
+            <div class="primary back-btn-container">
                 <a class="action back"
                    href="<?= $escaper->escapeUrl($simswapblock->getBackUrl()) ?>">
                     <span><?= $escaper->escapeHtml(__('Back')) ?></span>
                 </a>
             </div>
 
-            <div class="primary">
+            <div class="primary continue-btn-container">
                 <button type="submit"
                         class="action submit primary"
                         title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
@@ -163,11 +170,11 @@ if ($customerLoggedIn) {
     </div>
 
 
-    <div class = "col-xl-5">
+    <div class = "col-xl-5 right-section">
         <h2>Delivery Options</h2>
         <fieldset>
             <div class="field required" id="delivery-options-container">
-                <div class="control">
+                <div class="control pickup-from-store-container">
                     <input type="radio"
                            name="delivery-options"
                            autocomplete="delivery-options"
@@ -178,7 +185,7 @@ if ($customerLoggedIn) {
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
-                <div class="control">
+                <div class="control home-delivery-container">
                     <input type="radio"
                            name="delivery-options"
                            autocomplete="delivery-options"
@@ -194,7 +201,7 @@ if ($customerLoggedIn) {
                         foreach ($customerAddresses as $address) {
 //                                 dd($address->getStreet());
                             ?>
-                            <div class="control">
+                            <div class="control customer-delivery-address-container">
                                 <input type="radio"
                                        name="home-delivery-options"
                                        class="home-delivery-options"
@@ -214,7 +221,7 @@ if ($customerLoggedIn) {
                         <?php } endif ?>
 
 
-                    <div class="control">
+                    <div class="control add-new-address-container">
                         <input type="radio"
                                name="home-delivery-options"
                                autocomplete="home-delivery-options"
@@ -403,5 +410,3 @@ if ($customerLoggedIn) {
     </div>
 
 </form>
-
-
