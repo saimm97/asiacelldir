@@ -11,6 +11,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         jQuery('#responce').text(' ');
         jQuery('#responce').empty();
         $('#otpMessage').text('OTP has been sent again. Please Enter the OTP.')
+        var interval = null;
         resendOTP();
         return false;
     });
@@ -33,7 +34,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         // Set the date we're counting down to
         var currentDate = new Date();
         var countDownDate = new Date(currentDate.getTime() + 60000).getTime();
-
+        window.clearInterval(interval);
         // Update the count down every 1 second
         interval = setInterval(function() {
 
@@ -212,6 +213,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 $('#OTPcontainer').show();
                 // if (!result.error) {
                 SetOTPTimer();
+                $('.loading-mask').hide();
                 //     jQuery("#notmobileotp").css("display", "none");
                 //     jQuery("#otp_wrap").css("display", "block");
                 //     var mobilenew = mobile.replace(/(\d{3})(.*)(\d{3})/, '$1******$3');
