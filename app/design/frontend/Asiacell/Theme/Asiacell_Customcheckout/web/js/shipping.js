@@ -312,7 +312,7 @@ define([
         isLoading: shippingService.isLoading,
         isSelected: ko.computed(function () {
             if (!$.localStorage.get('is-address-editable')) {
-                console.log("asdadada");
+                //console.log("call isSelected");
                 if (quote.shippingMethod()) {
                     if (quote.shippingMethod()['method_code'] === 'flatrate') {
                         if (!$('#shipping.checkout-shipping-address').length) {
