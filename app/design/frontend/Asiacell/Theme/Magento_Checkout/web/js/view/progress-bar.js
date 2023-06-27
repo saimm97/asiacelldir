@@ -25,11 +25,14 @@ define([
 
         /** @inheritdoc */
         initialize: function () {
+            if (window.location.hash === '#payment') {
+                $("#shipping-step-title.checkout-shipping-step-title").hide();
+            }
             var stepsValue;
 
             this._super();
             window.addEventListener('hashchange', _.bind(stepNavigator.handleHash, stepNavigator));
-
+            
             if (!window.location.hash) {
                 stepsValue = stepNavigator.steps();
 
@@ -57,7 +60,7 @@ define([
             if (step.code === 'shipping') {
                 billingAddress().needCancelBillingAddressChanges();
                 if (quote.shippingMethod()) {
-                    if (quote.shippingMethod()['method_code'] == 'flatrate') {
+                    if (quote.shippingMethod()['method_code'] === 'store_pickup') {
                         if (!$('#shipping.checkout-shipping-address').length) {
                             var interval = setInterval(function(){
                                 if ($('#shipping.checkout-shipping-address').length) {
