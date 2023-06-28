@@ -91,7 +91,7 @@
                                 <div id="password-strength-meter-container" data-role="strength-meter" aria-live="polite">
                                     <div id="password-strength-meter" class="password-strength-meter">
                                         <span id="password-strength-meter-label" data-role="strength-meter-label">
-                                            No Password
+                                            
                                         </span>
                                     </div>
                                 </div>
@@ -161,10 +161,10 @@
             <p id="optsendnumber"><?php echo $block->escapeHtml(__('OTP has been sent to')) ?> <span class="user_number"></span></p>
             <div id="nameresponce6"></div>
             <div class="field-set otp-fields-box">
-                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs1">
-                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs2">
-                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs3">
-                <input type="number" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs3">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
             </div>
             <div class="field-set otp-resend-box">
          <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
