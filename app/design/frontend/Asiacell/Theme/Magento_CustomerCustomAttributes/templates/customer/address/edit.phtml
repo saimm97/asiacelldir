@@ -11,12 +11,16 @@ $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
 <div class="map-show">
-   <!-- <input id="pac-input" class="controls" type="text" placeholder="Search Box" /> -->
+   <input id="pac-input" class="controls" type="text" placeholder="Search Box" />
     <div id="map"></div>
-    <?php if ($googleMapsApiKey != '') { ?>
-    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
-<?php }?> 
-  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=&libraries=places"></script>
+    <?php //if ($googleMapsApiKey != '') { ?>
+    <script async defer  src="https://maps.googleapis.com/maps/api/js?key=&callback=initAutocomplete"></script>
+    <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
+</script>
+<?php //}else{ ?>
+  <div id="google-map" ></div>  
+ <?php //} ?>   
 </div>
     
 
@@ -380,3 +384,37 @@ $regionProvider = $block->getRegionProvider();
 window.initAutocomplete = initAutocomplete;
     });
 </script>
+
+<?php
+    $google_map_api_key  = '';
+    $google_map_latitude     = 29.37643877595628;
+    $google_map_longitude    = 47.977961406085015;
+    $google_map_zoom         = 12;
+?>
+<style>
+    #google-map {
+      height: 350px;
+      width: 80%;
+    }
+</style>
+
+<script>
+    function initMap() {
+        const uluru = { lat: <?= $google_map_latitude ?>, lng: <?= $google_map_longitude ?> };
+        const map = new google.maps.Map(
+            document.getElementById( 'google-map' ), { 
+                zoom: <?= $google_map_zoom ?>, 
+                center: uluru 
+            });
+        const marker = new google.maps.Marker( { 
+            position: uluru, 
+            map: map, 
+        } );
+    }
+</script>
+<script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
+</script>
+
+
+
