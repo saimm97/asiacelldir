@@ -98,7 +98,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],
                 'telephone' => $simswapDetails['telephone'],
-                'region_id' => '1'
+                'region_id' => ""
             ];
 
             $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
@@ -121,7 +121,6 @@ class Simswap extends \Magento\Framework\App\Action\Action
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
-            dd($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }

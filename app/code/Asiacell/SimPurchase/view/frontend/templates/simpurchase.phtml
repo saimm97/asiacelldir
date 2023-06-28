@@ -49,6 +49,12 @@
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
+                        <?php if ($sCategory['name'] == "Sim Swap"){ ?>
+                            <div class="sim-swap-header">
+                                <h1 class="sim-swap-header">SIM SWAP</h1>
+                                <p class="sim-swap-desc">Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only 3,000 IDQ through delivery service from Asiacell for limited fees.</p>
+                            </div>
+                        <?php } ?>
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
                             <?php if ($sCategory['name'] == "Sim Swap"): ?>
                                 <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
@@ -687,11 +693,21 @@
 
          $('.home-delivery-options-container').hide();
          $('.new-address-fields-container').hide();
+         $('.swapNumberFormatError').hide();
+         $('.swapNumberLengthError').hide();
+         $('.civilIdFormatError').hide();
+         $('.civilIdLengthError').hide();
 
          $('#home-delivery').click(function() {
              if($('.home-delivery-options-container').is(':visible')){
                  $('.home-delivery-options-container').hide();
              }else{
+                 if(($("#customer_loggedin").val()) && $("#customer_addresses_count").val() > 0){
+                     $('.home-delivery-options:first').prop('checked', true);
+                 }else{
+                     $('#add-new-address').prop('checked', true);
+                     $('.new-address-fields-container').show();
+                 }
                  $('.home-delivery-options-container').show();
              }
          });
@@ -711,26 +727,54 @@
          $('.home-delivery-options').click(function() {
              if($('.new-address-fields-container').is(':visible')){
                  $('.new-address-fields-container').hide();
+             }else{
+                 $('#add-new-address').prop('checked', true);
              }
          });
 
-         $('#form-validate').submit(function(){
+         $('#form-validate').submit(function(e){
+             let swapNumber = $("#swap-number").val();
+             let civilId = $("#civil-id").val();
+
+             if(swapNumber != ""){
+                 if(/\D/.test(swapNumber)) {
+                     $('.swapNumberFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }else if(swapNumber < '7'){
+                     $('.swapNumberLengthError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if(civilId != ""){
+                 if(/\D/.test(civilId)) {
+                     $('.civilIdFormatError').show();
+                     e.preventDefault();
+                 }else if(swapNumber < '8'){
+                     $('.civilIdLengthError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+
              if (!$('#add-new-address').is(':checked')) {
                  let selectedValue = $("input[name='home-delivery-options']:checked");
                  $("#company").val(selectedValue.data("company"));
                  $("#telephone").val(selectedValue.data("telephone"));
                  $("#street_1").val(selectedValue.data("street"));
                  $("#country").val(selectedValue.data("country_id"));
-                 $("#region_id").val(selectedValue.data("region_id"));
+                 // $("#region_id").val(selectedValue.data("region_id"));
                  $("#city").val(selectedValue.data("city"));
                  $("#zip").val(selectedValue.data("postcode"));
              }
 
          });
 
-    });
+     });
 </script>
-
 
 <?php
 $regionJson = /* @noEscape */ $regionProvider->getRegionJson();
