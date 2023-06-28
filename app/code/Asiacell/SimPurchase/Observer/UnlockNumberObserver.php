@@ -165,69 +165,91 @@ class UnlockNumberObserver implements ObserverInterface
                     }
                     $logger->info('additionalOptions');
                     $logger->info(print_r($additionalOptions, true));
-                    $validatePostData = $this->validatePostData($additionalOptions);
-                    if ($validatePostData) {
-                        try {
-                            $requestData = [];
-                            $responseData = [];
-                            
-                            $token = $this->_generalConfigHelper->getGeneratedToken();
-                            $authToken = "Bearer ".$token;
-                            $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
-                            $hostURL = $this->_generalConfigHelper->getHostURL();
-                            $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
-                            $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
-        
-                            $requestData['msisdn'] = $this->_simPurchaseHelperData->getCustomerNumber();
-                            $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
-                            $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();
-        
-                            $requestExtraData['VANITY_MSISDN'] = $additionalOptions['selected_number']['value'];
-                            $requestExtraData['REASON'] = 'The payment is declined';
-                            $requestData['extra_data'] = $this->_json->serialize($requestExtraData);
-                            $requestDataJson = $this->_json->serialize($requestData);
-                            $logger->info('Request Data Json');
-                            $logger->info(print_r($requestDataJson, true));
-        
-                            $headers = [
-                                'Authorization: '.$authToken,
-                                'x-apikey: '.$merchantApiKey,
-                                'Content-Type: application/json; charset=utf-8',
-                                'Content-Length: '.strlen($requestDataJson)
-                            ];
-                            
-                            /* $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
-                            $this->_curlClient->setOption(CURLOPT_ENCODING, "");
-                            $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
-                            $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-                            $this->_curlClient->setTimeout(1);
-                            $this->_curlClient->setHeaders($headers);
-                            $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
-                            $response = $this->_curlClient->getBody();
-                            $logger->info('Response Data Json');
-                            $logger->info(print_r($response, true)); */
+                    if (!empty($additionalOptions)) {
+                        $validatePostData = $this->validatePostData($additionalOptions);
+                        if ($validatePostData) {
+                            try {
+                                $requestData = [];
+                                $responseData = [];
+                                
+                                $token = $this->_generalConfigHelper->getGeneratedToken();
+                                $authToken = "Bearer ".$token;
+                                $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                                $hostURL = $this->_generalConfigHelper->getHostURL();
+                                $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
+                                $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
+            
+                                $requestData['msisdn'] = $this->_simPurchaseHelperData->getCustomerNumber();
+                                $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
+                                $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();
+            
+                                $requestExtraData['VANITY_MSISDN'] = $additionalOptions['selected_number']['value'];
+                                $requestExtraData['REASON'] = 'The payment is declined';
+                                $requestData['extra_data'] = $this->_json->serialize($requestExtraData);
+                                $requestDataJson = $this->_json->serialize($requestData);
+                                $logger->info('Request Data Json');
+                                $logger->info(print_r($requestDataJson, true));
+            
+                                $headers = [
+                                    'Authorization: '.$authToken,
+                                    'x-apikey: '.$merchantApiKey,
+                                    'Content-Type: application/json; charset=utf-8',
+                                    'Content-Length: '.strlen($requestDataJson)
+                                ];
+                                
+                                /* $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
+                                $this->_curlClient->setOption(CURLOPT_ENCODING, "");
+                                $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
+                                $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+                                $this->_curlClient->setTimeout(1);
+                                $this->_curlClient->setHeaders($headers);
+                                $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
+                                $response = $this->_curlClient->getBody();
+                                $logger->info('Response Data Json');
+                                $logger->info(print_r($response, true)); */
 
-                            $response = true;
-                            return $this;
-                            
-                            if ($response) {
-                                $responseDataDecoded = $this->_json->unserialize($response);
-                                $logger->info($responseDataDecoded);
-                                if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                                    $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been removed.", $data['number']));
+                                $curl = curl_init();
+                                curl_setopt_array($curl, array(
+                                    CURLOPT_URL => $numberLockUnlockAPI,
+                                    CURLOPT_RETURNTRANSFER => true,
+                                    CURLOPT_ENCODING => "",
+                                    CURLOPT_MAXREDIRS => 10,
+                                    CURLOPT_TIMEOUT => 1,
+                                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                                    CURLOPT_CUSTOMREQUEST => "POST",
+                                    CURLOPT_POSTFIELDS => $requestDataJson,
+                                    CURLOPT_HTTPHEADER => $headers
+                                ));
+                                $response = curl_exec($curl);
+                                $logger->info('Response Data Json');
+                                $logger->info(print_r($response, true));
+                                $error = curl_error($curl);
+                                $logger->info('Response Data Error');
+                                $logger->info(print_r($error, true));
+    
+                                if ($error) {
+                                    return $this;
                                 } else {
-                                    $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                                    if ($response) {
+                                        $responseDataDecoded = $this->_json->unserialize($response);
+                                        $logger->info($responseDataDecoded);
+                                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                                            $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been removed.", $data['number']));
+                                        } else {
+                                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                                        }
+                                    } else {
+                                        $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                                    }
+                                    return $this;
                                 }
-                            } else {
-                                $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                            } catch (\Exception $e) {
+                                $this->messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
+                                $this->logger->critical('UnLock Number error!');
+                                $this->logger->critical($e);
+                                $logger->info('UnLock Number error!', ['exception' => $e]);
+                                return $this;
                             }
-                            return $this;
-                        } catch (\Exception $e) {
-                            $this->messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
-                            $this->logger->critical('UnLock Number error!');
-                            $this->logger->critical($e);
-                            $logger->info('UnLock Number error!', ['exception' => $e]);
-                            return $this;
                         }
                     }
                 }
