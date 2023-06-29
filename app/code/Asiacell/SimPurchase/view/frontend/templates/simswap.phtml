@@ -108,19 +108,20 @@ if ($customerLoggedIn) {
             <fieldset>
                 <h2>You are eligible to use</h2>
                 <small>Pay rest from the following mode</small>
-
-                <div class="field required">
+                <div class="paymentmode">
                     <small class="label"><span><?= $escaper->escapeHtml(__('Payment mode')) ?></span></small>
-                    <input type="radio"
-                           name="payment-mode"
-                           autocomplete="payment-mode-cod"
-                           id="payment-mode-cod"
-                           value="cashondelivery"
-                           title="Cash On Delivery"
-                           data-validate="{required:true}"
-                           checked
-                    >
-                    <label for="payment-mode-cod" class="label"><span><?= $escaper->escapeHtml(__('Cash On Delivery')) ?></span></label>
+                    <div class="field required">
+                        <input type="radio"
+                               name="payment-mode"
+                               autocomplete="payment-mode-cod"
+                               id="payment-mode-cod"
+                               value="cashondelivery"
+                               title="Cash On Delivery"
+                               data-validate="{required:true}"
+                               checked
+                        >
+                        <label for="payment-mode-cod" class="label"><span><?= $escaper->escapeHtml(__('Cash On Delivery')) ?></span></label>
+                    </div>
                 </div>
             </fieldset>
         </div>
@@ -275,9 +276,6 @@ if ($customerLoggedIn) {
                             ?>
 
                             <div class="field street required form-floating">
-                                <label for="street_1" class="label">
-                                    <span>Street</span>
-                                </label>
                                 <div class="control">
                                     <input type="text"
                                            name="street[0]"
@@ -285,7 +283,11 @@ if ($customerLoggedIn) {
                                            title="Street"
                                            id="street_1"
                                            class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
-                                    <div class="nested">
+                                    
+                                <label for="street_1" class="label">
+                                    <span>Street</span>
+                                </label>
+                                    <div class="nested" style="display:none;">
                                         <?php
                                         $_streetValidationClass = $_streetValidationClass !== null ?
                                             trim(str_replace('required-entry', '', $_streetValidationClass)) : '';

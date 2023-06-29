@@ -50,8 +50,8 @@
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <?php if ($sCategory['name'] == "Sim Swap"){ ?>
-                            <div class="sim-swap-header">
-                                <h1 class="sim-swap-header">SIM SWAP</h1>
+                            <div class="sim-swap-header row col-xl-10 mx-auto">
+                                <h1>SIM SWAP</h1>
                                 <p class="sim-swap-desc">Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only 3,000 IDQ through delivery service from Asiacell for limited fees.</p>
                             </div>
                         <?php } ?>
@@ -649,6 +649,9 @@
                 });
             }
             console.log('postData',postData);
+
+            <?php $redirectUrl = $this->getUrl('simpurchase/index/simpurchase'); ?>
+
             $.ajax({
                 url: urlBuilder.build('buy-asiacell/index/addplantocart'),
                 type: 'POST',
@@ -669,7 +672,8 @@
 								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
 							} else {
                                 if(simPurchaseOpt=='reservation'){
-                                    window.location.href = urlBuilder.build('checkout');
+                                    var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
+                                    window.location.href = redirectUrl;
                                 }else{
                                     window.location.href = urlBuilder.build('checkout/cart');
                                 }
@@ -697,6 +701,8 @@
          $('.swapNumberLengthError').hide();
          $('.civilIdFormatError').hide();
          $('.civilIdLengthError').hide();
+
+         $('#country').addClass('form-floating');
 
          $('#home-delivery').click(function() {
              if($('.home-delivery-options-container').is(':visible')){
