@@ -8,17 +8,25 @@ declare(strict_types=1);
 namespace Asiacell\User\Helper;
 use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\ScopeInterface;
+use Magento\Customer\Model\Session;
+use Magento\Framework\App\Http\Context as AuthContext;
 
 class Data extends AbstractHelper
-{
+{   
+    protected $authContext;
+    protected $_customerSession;
     const XML_CONFIG_PATH = 'details/google/api'; 
     /**
      * @param \Magento\Framework\App\Helper\Context $context
      */
     public function __construct(
-        \Magento\Framework\App\Helper\Context $context
+        \Magento\Framework\App\Helper\Context $context,
+         Session $customerSession,
+        AuthContext $authContext
     ) {
         parent::__construct($context);
+        $this->authContext = $authContext;
+        $this->_customerSession = $customerSession;
     }
 
     /**
@@ -32,6 +40,15 @@ class Data extends AbstractHelper
     {
         $configValue = $this->scopeConfig->getValue(self::XML_CONFIG_PATH,ScopeInterface::SCOPE_STORE);
         return $configValue;
+    }
+    public function getCurrentCustomer()
+    {
+        $isLoggedIn = $this->authContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
+        if ($isLoggedIn) {
+            return $this->_customerSession;
+        } else {
+            return false;
+        }
     }
 
 }
