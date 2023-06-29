@@ -649,6 +649,9 @@
                 });
             }
             console.log('postData',postData);
+
+            <?php $redirectUrl = $this->getUrl('simpurchase/index/simpurchase'); ?>
+
             $.ajax({
                 url: urlBuilder.build('buy-asiacell/index/addplantocart'),
                 type: 'POST',
@@ -669,7 +672,8 @@
 								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
 							} else {
                                 if(simPurchaseOpt=='reservation'){
-                                    window.location.href = urlBuilder.build('checkout');
+                                    var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
+                                    window.location.href = redirectUrl;
                                 }else{
                                     window.location.href = urlBuilder.build('checkout/cart');
                                 }
