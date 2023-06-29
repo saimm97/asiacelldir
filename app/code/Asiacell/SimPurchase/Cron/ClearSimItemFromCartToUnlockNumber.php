@@ -105,7 +105,8 @@ class ClearSimItemFromCartToUnlockNumber
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date." -120 minutes")); //before 2 hours
         $this->saveLog('fromDateTime');
         $this->saveLog($fromDateTime);
-        $quoteCollection = $this->_quoteCollectionFactory->create(); 
+        $quoteCollection = $this->_quoteCollectionFactory->create();
+        $quoteCollection->addFieldToFilter('is_unlock', false);
         $quoteCollection->addFieldToFilter('created_at', ['lteq' => $fromDateTime]);
  
         if($quoteCollection->getSize() > 0) {
