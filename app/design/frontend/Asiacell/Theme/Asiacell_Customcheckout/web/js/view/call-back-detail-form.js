@@ -12,7 +12,8 @@ define([
     'Magento_Checkout/js/model/cart/totals-processor/default',
     'Magento_Checkout/js/model/cart/cache',
     'mage/calendar',
-    'Magento_Checkout/js/model/quote'
+    'Magento_Checkout/js/model/quote',
+    'Magento_Customer/js/model/customer'
 ], function(
     Component,
     uiRegistry,
@@ -25,7 +26,9 @@ define([
     addressList,
     defaultTotal,
     cartCache,
-    quote
+    calendar,
+    quote,
+    customer
 ) {
     'use strict';
     var formKey = window.checkoutConfig.formKey,
@@ -36,6 +39,9 @@ define([
     cartItems = window.checkoutConfig.quoteItemData;
 
     return Component.extend({
+        isCustomerLoggedIn: customer.isLoggedIn,
+        customerFirstName: isCustomerLoggedIn ? customer.customerData.firstname : '',
+        customerLastName: isCustomerLoggedIn ? customer.customerData.lastname : '',
         initialize: function () {
             this._super();
             // component initialization logic
@@ -232,7 +238,7 @@ define([
             });
         },
 
-        showShippingWithAddressForm: function(element) {
+        showShippingWithAddressForm: function() {
             var methodCode = this.source.get('params.methodCode');
             if (methodCode !== '') {
                 if (methodCode === 'flatrate') {

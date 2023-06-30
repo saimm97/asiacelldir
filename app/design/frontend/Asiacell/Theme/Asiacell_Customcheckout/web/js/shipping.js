@@ -263,7 +263,6 @@ define([
             if (quote.shippingMethod()) {
                 this.source.set('params.methodCode', quote.shippingMethod()['method_code']);
             }
-            console.log("callbackdetail");
             //this.isFormPopUpVisible(true);
             $("#callbackdetail").removeClass('d-none');
             $("#shipping .step-title").hide();
