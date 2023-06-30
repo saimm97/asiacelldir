@@ -15,6 +15,7 @@ use Magento\Quote\Api\CartItemRepositoryInterface;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Quote\Model\QuoteIdMaskFactory;
+use Asiacell\SimPurchase\Helper\SimPurchaseData;
 
 class ClearSimItemFromCartToUnlockNumber
 {
@@ -59,6 +60,11 @@ class ClearSimItemFromCartToUnlockNumber
     protected $_quoteIdMaskFactory;
 
     /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseData;
+
+    /**
      * @param QuoteRepository $quoteRepository
      * @param CollectionFactory $quoteCollectionFactory
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
@@ -67,6 +73,7 @@ class ClearSimItemFromCartToUnlockNumber
      * @param DateTime $date
      * @param TimezoneInterface $timezoneInterface
      * @param QuoteIdMaskFactory $quoteIdMaskFactory
+     * @param SimPurchaseData $simPurchaseData
      */
     public function __construct(
         QuoteRepository $quoteRepository,
@@ -76,7 +83,8 @@ class ClearSimItemFromCartToUnlockNumber
         CartItemRepositoryInterface $cartItemRepository,
         DateTime $date,
         TimezoneInterface $timezoneInterface,
-        QuoteIdMaskFactory $quoteIdMaskFactory
+        QuoteIdMaskFactory $quoteIdMaskFactory,
+        SimPurchaseData $simPurchaseData
     ) {
         $this->_quoteRepository = $quoteRepository;
         $this->_quoteCollectionFactory = $quoteCollectionFactory;
@@ -86,6 +94,7 @@ class ClearSimItemFromCartToUnlockNumber
         $this->_date = $date;
         $this->_timezoneInterface = $timezoneInterface;
         $this->_quoteIdMaskFactory = $quoteIdMaskFactory;
+        $this->_simPurchaseData = $simPurchaseData;
     }
 
     /**
@@ -101,8 +110,10 @@ class ClearSimItemFromCartToUnlockNumber
         $this->saveLog('fromDate');
         $this->saveLog($fromDateTime);
         exit; */
+        $timeAllocation = $this->_simPurchaseData->getNumberUnlockTimeAllocation();
+        $formatedTimeAllocation = " -".$timeAllocation." minutes";
         $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
-        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date." -120 minutes")); //before 2 hours
+        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 2 hours
         $this->saveLog('fromDateTime');
         $this->saveLog($fromDateTime);
         $quoteCollection = $this->_quoteCollectionFactory->create();
@@ -113,37 +124,44 @@ class ClearSimItemFromCartToUnlockNumber
             foreach ($quoteCollection as $quote) {
                 if ($quote->getIsActive()) {
                     $quoteFullObject = $this->_quoteRepository->get($quote->getId());
-                    foreach ($quoteFullObject->getAllVisibleItems() as $quoteItem) {
-                        $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
-                        if($optionCollection->getSize() > 0){
-                            $options = $optionCollection->getOptionsByItem($quoteItem);
-                            if ($options) {
-                                $additionalOptions = [];
-                                foreach ($options as $option) {
-                                    if ($option->getCode() === 'additional_options') {
-                                        $additionalOptions = $this->_json->unserialize($option->getValue());
+                    $quoteItems = $quoteFullObject->getAllVisibleItems();
+                    if (!is_null($quoteItems)) {
+                        foreach ($quoteFullObject->getAllVisibleItems() as $quoteItem) {
+                            $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                            if($optionCollection->getSize() > 0){
+                                $this->saveLog('optionCollection passed');
+                                $options = $optionCollection->getOptionsByItem($quoteItem);
+                                if ($options) {
+                                    $additionalOptions = [];
+                                    foreach ($options as $option) {
+                                        if ($option->getCode() === 'additional_options') {
+                                            $additionalOptions = $this->_json->unserialize($option->getValue());
+                                        }
                                     }
-                                }
-                                if (count($additionalOptions) > 0) {
-                                    $validatePostData = $this->validatePostData($additionalOptions);
-                                    if ($validatePostData) {
-                                        $this->saveLog('additionalOptions');
-                                        $this->saveLog($additionalOptions, true);
-                                        $this->saveLog('Quote Id');
-                                        $this->saveLog($quote->getId(), true);
-                                        $this->saveLog('Quote Item Id');
-                                        $this->saveLog($quoteItem->getItemId(), true);
-                                        try {
-                                            $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
-                                        } catch (\Exception $e) {
-                                            $this->saveLog($e->getMessage());
-                                            $this->saveLog($e);
+                                    $this->saveLog('option foreach passed');
+                                    if (count($additionalOptions) > 0) {
+                                        $validatePostData = $this->validatePostData($additionalOptions);
+                                        if ($validatePostData) {
+                                            $this->saveLog('additionalOptions');
+                                            $this->saveLog($additionalOptions, true);
+                                            $this->saveLog('Quote Id');
+                                            $this->saveLog($quote->getId(), true);
+                                            $this->saveLog('Quote Item Id');
+                                            $this->saveLog($quoteItem->getItemId(), true);
+                                            try {
+                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                            } catch (\Exception $e) {
+                                                $this->saveLog($e->getMessage());
+                                                $this->saveLog($e);
+                                            }
                                         }
                                     }
                                 }
                             }
                         }
                     }
+                    $quoteFullObject->setIsUnlock(true);
+                    $quoteFullObject->save($quote);
                 }
             }
         }
@@ -156,15 +174,12 @@ class ClearSimItemFromCartToUnlockNumber
     {
         $validate = false;
         if (!empty($data)
-            && array_key_exists('config_product_id', $data)
-            && array_key_exists('selected_number', $data)
-            && array_key_exists('selected_number_price', $data)
-            && isset($data['config_product_id'])
-            && trim($data['config_product_id']['value']) !== '' 
-            && isset($data['selected_number'])
-            && trim($data['selected_number']['value']) !== ''
-            && isset($data['selected_number_price'])
-            && trim($data['selected_number_price']['value']) !== ''
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            )
         ) {
             $validate = true;
         }

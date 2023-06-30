@@ -88,18 +88,13 @@ class NumberReservationObserver implements ObserverInterface
     /**
      * Validate the add to cart request
      */
-    protected function validatePostData($additionalOptions)
+    protected function validatePostData($data)
     {
         $validate = false;
-        if (!empty($additionalOptions)
-            && array_key_exists('selected_number', $additionalOptions)
-            && array_key_exists('selected_number_reserve', $additionalOptions)
-            && !empty($additionalOptions['selected_number'])
-            && !empty($additionalOptions['selected_number_reserve'])
-            && isset($additionalOptions['selected_number']['value'])
-            && trim($additionalOptions['selected_number']['value']) !== '' 
-            && isset($additionalOptions['selected_number_reserve']['value'])
-            && trim($additionalOptions['selected_number_reserve']['value']) !== ''
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
         ) {
             $validate = true;
         }
@@ -167,23 +162,44 @@ class NumberReservationObserver implements ObserverInterface
                     $this->_curlClient->post($numberReservationAPI, $requestDataJson);
                     $response = $this->_curlClient->getBody();
                     $logger->info(print_r($response, true)); */
-                    $response = true;
-                    return $this;
+
+                    $curl = curl_init();
+                    curl_setopt_array($curl, array(
+                        CURLOPT_URL => $numberReservationAPI,
+                        CURLOPT_RETURNTRANSFER => true,
+                        CURLOPT_ENCODING => "",
+                        CURLOPT_MAXREDIRS => 10,
+                        CURLOPT_TIMEOUT => 1,
+                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                        CURLOPT_CUSTOMREQUEST => "POST",
+                        CURLOPT_POSTFIELDS => $requestDataJson,
+                        CURLOPT_HTTPHEADER => $headers
+                    ));
+                    $response = curl_exec($curl);
+                    $logger->info('Response Data Json');
+                    $logger->info(print_r($response, true));
+                    $error = curl_error($curl);
+                    $logger->info('Response Data Error');
+                    $logger->info(print_r($error, true));
                     
-                    if ($response) {
-                        $responseDataDecoded = $this->_json->unserialize($response);
-                        $logger->info($responseDataDecoded);
-                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                            $this->messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                        } else {
-                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Asiacell Team will contact you soon"));
-                        }
+                    if ($error) {
+                        return $this;
                     } else {
-                        $this->messageManager->addErrorMessage(__("Something Went Wrong. Asiacell Team will contact you soon."));
+                        if ($response) {
+                            $responseDataDecoded = $this->_json->unserialize($response);
+                            $logger->info($responseDataDecoded);
+                            if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                                $this->messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
+                            } else {
+                                $this->messageManager->addErrorMessage(__("Something Went Wrong. Asiacell Team will contact you soon"));
+                            }
+                        } else {
+                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Asiacell Team will contact you soon."));
+                        }
+                        return $this;
                     }
                 }
             }
-            return $this;
         } catch (\Exception $e) {
             $this->messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
             $this->logger->critical('Number Reservation error!');

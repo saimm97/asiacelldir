@@ -92,15 +92,12 @@ class LockNumberObserver implements ObserverInterface
     {
         $validate = false;
         if (!empty($data)
-            && array_key_exists('product_id', $data)
-            && array_key_exists('number', $data)
-            && array_key_exists('number_price', $data)
-            && isset($data['product_id'])
-            && trim($data['product_id']) !== '' 
-            && isset($data['number'])
-            && trim($data['number']) !== ''
-            && isset($data['number_price'])
-            && trim($data['number_price']) !== ''
+            && (isset($data['config_product_id']) && trim($data['config_product_id']) !== '')
+            && (isset($data['number']) &&  trim($data['number']) !== '')
+            && (
+                (isset($data['number_price']) && trim($data['number_price']) !== '')
+                || (isset($data['reservation_price']) && trim($data['reservation_price']) !== '')
+            )
         ) {
             $validate = true;
         }
@@ -162,29 +159,52 @@ class LockNumberObserver implements ObserverInterface
                 $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
                 $response = $this->_curlClient->getBody();
                 $logger->info(print_r($response, true)); */
-                $response = true;
-                return $this;
+
+                $curl = curl_init();
+                curl_setopt_array($curl, array(
+                    CURLOPT_URL => $numberLockUnlockAPI,
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_ENCODING => "",
+                    CURLOPT_MAXREDIRS => 10,
+                    CURLOPT_TIMEOUT => 1,
+                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                    CURLOPT_CUSTOMREQUEST => "POST",
+                    CURLOPT_POSTFIELDS => $requestDataJson,
+                    CURLOPT_HTTPHEADER => $headers
+                ));
+                $response = curl_exec($curl);
+                $logger->info('Response Data Json');
+                $logger->info(print_r($response, true));
+                $error = curl_error($curl);
+                $logger->info('Response Data Error');
+                $logger->info(print_r($error, true));
                 
-                if ($response) {
-                    $responseDataDecoded = $this->_json->unserialize($response);
-                    $logger->info($responseDataDecoded);
-                    if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                        $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been added suceessfully.", $data['number']));
-                        return $this;
+                if ($error) {
+                    return $this;
+                } else {
+                    if ($response) {
+                        $responseDataDecoded = $this->_json->unserialize($response);
+                        $logger->info($responseDataDecoded);
+                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                            $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been added suceessfully.", $data['number']));
+                            //return $this;
+                        } else {
+                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                            //exit();
+                        }
                     } else {
                         $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
-                        exit();
+                        //exit();
                     }
-                } else {
-                    $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
-                    exit();
+                    return $this;
                 }
             } catch (\Exception $e) {
                 $this->messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
                 $this->logger->critical('Number Lock error!');
                 $this->logger->critical($e);
                 $logger->info('Number Lock error!', ['exception' => $e]);
-                exit();
+                //exit();
+                return $this;
             }
         }
     }

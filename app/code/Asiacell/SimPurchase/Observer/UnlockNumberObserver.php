@@ -109,15 +109,12 @@ class UnlockNumberObserver implements ObserverInterface
     {
         $validate = false;
         if (!empty($data)
-            && array_key_exists('config_product_id', $data)
-            && array_key_exists('selected_number', $data)
-            && array_key_exists('selected_number_price', $data)
-            && isset($data['config_product_id'])
-            && trim($data['config_product_id']['value']) !== '' 
-            && isset($data['selected_number'])
-            && trim($data['selected_number']['value']) !== ''
-            && isset($data['selected_number_price'])
-            && trim($data['selected_number_price']['value']) !== ''
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            )
         ) {
             $validate = true;
         }
