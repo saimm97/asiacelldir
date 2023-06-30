@@ -126,7 +126,7 @@ class ClearSimItemFromCartToUnlockNumber
                     $quoteFullObject = $this->_quoteRepository->get($quote->getId());
                     $quoteItems = $quoteFullObject->getAllVisibleItems();
                     if (!is_null($quoteItems)) {
-                        foreach ($quoteFullObject->getAllVisibleItems() as $quoteItem) {
+                        foreach ($quoteItems as $quoteItem) {
                             $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
                             if($optionCollection->getSize() > 0){
                                 $this->saveLog('optionCollection passed');
