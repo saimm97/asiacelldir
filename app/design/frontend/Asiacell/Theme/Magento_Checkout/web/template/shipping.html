@@ -101,14 +101,35 @@
                 <div id="opc-new-shipping-address"
                     visible="isFormPopUpVisible()"
                     render="shippingFormTemplate">
-                    <div class="opc-help-cms" data-bind="html:map_phtml"></div>         
+                    <div class="opc-help-cms" data-bind="html:map_phtml"></div>
                 </div>
             </if>
 
+            <ifnot args="!isFormInline">
+                <div class="new-address-popup">
+                    <!-- ko if: (isDisplayCallBackForm()) -->
+                    <button type="button"
+                        click="showCallbackform"
+                        class="action action-show-popup continue-button" visible="isAnyAddressEditable()">
+                        <span translate="'Continue'"></span>
+                    </button>
+                    <!-- /ko -->
+                    <!-- ko ifnot: (isDisplayCallBackForm()) -->
+                    <button type="button"
+                            click="triggerFormSubmit"
+                            class="action action-show-popup continue-button" visible="isAnyAddressEditable()">
+                        <span translate="'Continue'"></span>
+                    </button>
+                    <!-- /ko -->
+                </div>
+            </ifnot>
+
             <each args="getRegion('before-form')" render="" ></each>
 
-            <!-- Inline address form -->
-            <render if="isFormInline" args="shippingFormTemplate"></render>
+            <div class="inline-address-form" visible="!isAnyAddressEditable()">
+                <!-- Inline address form -->
+                <render if="isFormInline" args="shippingFormTemplate"></render>
+            </div>
         </div>
     </li>
 <!-- /ko -->

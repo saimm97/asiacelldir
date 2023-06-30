@@ -60,18 +60,20 @@ define([
             if (step.code === 'shipping') {
                 billingAddress().needCancelBillingAddressChanges();
                 if (quote.shippingMethod()) {
-                    if (quote.shippingMethod()['method_code'] === 'store_pickup') {
+                    if (quote.shippingMethod()['method_code'] === 'flatrate') {
                         if (!$('#shipping.checkout-shipping-address').length) {
                             var interval = setInterval(function(){
                                 if ($('#shipping.checkout-shipping-address').length) {
                                     clearInterval(interval);
                                     $('#checkout-step-shipping .field.addresses').hide();
                                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                                    $('#checkout-step-shipping #shipping-new-address-form').hide();
                                 }
                             }, 100);
                         } else {
                             $('#checkout-step-shipping .field.addresses').hide();
                             $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                            $('#checkout-step-shipping #shipping-new-address-form').hide();
                         }
                     } else {
                         $('#checkout-step-shipping .field.addresses').show();

@@ -19,7 +19,7 @@
                 <span data-bind="i18n: 'Save in address book'"></span>
             </label>
         </div>
-        <button type="button" click="hideNewAddressform" class="action action-select-shipping-item">
+        <button type="button" data-bind="visible: !isFormInline" click="hideNewAddressform" class="action action-select-shipping-item">
             <span data-bind="i18n: 'Back'"></span>
         </button>
         <button type="button" click="saveNewAddress" class="action action-select-shipping-item">

@@ -234,10 +234,11 @@ define([
 
         showShippingWithAddressForm: function(element) {
             var methodCode = this.source.get('params.methodCode');
-            if (methodCode != '') {
-                if (methodCode == 'flatrate') {
+            if (methodCode !== '') {
+                if (methodCode === 'flatrate') {
                     $('#checkout-step-shipping .field.addresses').hide();
                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                    $('#checkout-step-shipping #shipping-new-address-form').hide();
                 } else {
                     $('#checkout-step-shipping .field.addresses').show();
                 }
