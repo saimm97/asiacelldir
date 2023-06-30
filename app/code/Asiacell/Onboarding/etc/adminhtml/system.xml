@@ -74,6 +74,15 @@
                 <field id="channel_id" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                     <label>Channel Id</label>
                 </field>
+                <field id="frequency" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Unlock Number Frequency</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="time_allocation" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Time to unlock number</label>
+                    <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
+                    <comment>Please enter valid number in minutes.</comment>
+                </field>
             </group>
             <group id="reserve_number_settings" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                 <label>Number Reservation API Configuration</label>

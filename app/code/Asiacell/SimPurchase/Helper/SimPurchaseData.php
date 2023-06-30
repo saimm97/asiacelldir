@@ -32,6 +32,7 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const NUMBER_LOCK_ACTION = 'discovery_api/lock_unlock_number_settings/lock_action';
     const NUMBER_UNLOCK_ACTION = 'discovery_api/lock_unlock_number_settings/unlock_action';
     const NUMBER_LOCK_UNLOCK_CHANNEL_ID = 'discovery_api/lock_unlock_number_settings/channel_id';
+    const NUMBER_UNLOCK_TIME_ALLOCATION = 'discovery_api/lock_unlock_number_settings/time_allocation';
 
     // Number Reservation Configuration
     const NUMBER_RESERVATION_API_URL = 'discovery_api/reserve_number_settings/api_url';
@@ -214,6 +215,20 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->scopeConfig->getValue(
             self::NUMBER_LOCK_UNLOCK_CHANNEL_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return time to unlock number
+     * 
+     * @return number
+     */
+    public function getNumberUnlockTimeAllocation()
+    {
+        return $this->scopeConfig->getValue(
+            self::NUMBER_UNLOCK_TIME_ALLOCATION,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );
