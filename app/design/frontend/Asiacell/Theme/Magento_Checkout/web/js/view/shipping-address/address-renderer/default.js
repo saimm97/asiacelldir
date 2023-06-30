@@ -12,8 +12,9 @@ define([
     'Magento_Checkout/js/model/quote',
     'Magento_Checkout/js/model/shipping-address/form-popup-state',
     'Magento_Checkout/js/checkout-data',
-    'Magento_Customer/js/customer-data'
-], function ($, ko, Component, _, selectShippingAddressAction, quote, formPopUpState, checkoutData, customerData) {
+    'Magento_Customer/js/customer-data',
+    'Magento_Customer/js/model/address-list',
+], function ($, ko, Component, _, selectShippingAddressAction, quote, formPopUpState, checkoutData, customerData, addressList) {
     'use strict';
 
     var countryData = customerData.get('directory-data');
@@ -109,6 +110,25 @@ define([
         selectAddress: function () {
             selectShippingAddressAction(this.address());
             checkoutData.setSelectedShippingAddress(this.address().getKey());
+            var editable = false;
+            $.each(addressList(), function(index, v) {
+                if (v.isEditable()) {
+                    editable = true;
+                }
+            });
+            $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+            $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+            $('#checkout-step-shipping #opc-new-shipping-address').hide();
+            $('#checkout-step-shipping #shipping-new-address-form').hide();
+            if (editable) {
+                $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+            }
+            if ($.localStorage.get('is-address-editable')) {
+                $('#checkout-step-shipping #opc-new-shipping-address').show();
+                $('#checkout-step-shipping #shipping-new-address-form').show();
+                $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
+                $.localStorage.set('is-address-editable', false);
+            }
         },
 
         /**
@@ -125,10 +145,10 @@ define([
          * Show popup.
          */
         showPopup: function () {
-            //$('.new-address-popup button.action-show-popup.new-address').trigger('click');
-            $("#opc-new-shipping-address").show();
-            //$("#checkout-step-shipping .addresses").hide();
-            $("#checkout-step-shipping .new-address-popup").hide();
+            //$('[data-open-modal="opc-new-shipping-address"]').trigger('click');
+            $('#checkout-step-shipping #opc-new-shipping-address').show();
+            $('#checkout-step-shipping #shipping-new-address-form').show();
+            $('#checkout-step-shipping .inline-address-form').show();
         }
     });
 });
