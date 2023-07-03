@@ -1,7 +1,7 @@
 <?php
 /**
  * @category   Asiacell
- * @package    Asiacell_OnlinePayment
+ * @package    Asiacell_SimPurchase
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
@@ -24,12 +24,12 @@ class LockNumberObserver implements ObserverInterface
     /**
      * @var PsrLoggerInterface
      */
-    private $logger;
+    private $_logger;
     
     /**
      * @var ManagerInterface
      */
-    protected $messageManager;
+    protected $_messageManager;
 
     /**
      * @var Curl
@@ -76,8 +76,8 @@ class LockNumberObserver implements ObserverInterface
         SimPurchaseData $simPurchaseHelperData,
         RequestInterface $request
     ) {
-        $this->logger = $logger;
-        $this->messageManager = $messageManager;
+        $this->_logger = $logger;
+        $this->_messageManager = $messageManager;
         $this->_curlClient = $curlClient;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
@@ -112,18 +112,13 @@ class LockNumberObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/LockNumberApi.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('NumberLock');
-        $this->logger->debug('NumberLock');
-
         $data = $this->_request->getParams();
         $validatePostData = $this->validatePostData($data);
 
+        // To unlock Number
         if ($validatePostData) {
-            $logger->info('Number Lock Request Data');
-            $logger->info(print_r($data, true));
+            $this->saveLog("Number Lock Request Data");
+            $this->saveLog($data);
             try {
                 $requestData = [];
                 $responseData = [];
@@ -158,7 +153,7 @@ class LockNumberObserver implements ObserverInterface
                 $this->_curlClient->setHeaders($headers);
                 $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
                 $response = $this->_curlClient->getBody();
-                $logger->info(print_r($response, true)); */
+                $this->saveLog($response); */
 
                 $curl = curl_init();
                 curl_setopt_array($curl, array(
@@ -173,39 +168,53 @@ class LockNumberObserver implements ObserverInterface
                     CURLOPT_HTTPHEADER => $headers
                 ));
                 $response = curl_exec($curl);
-                $logger->info('Response Data Json');
-                $logger->info(print_r($response, true));
+                $this->saveLog('Response Data Json');
+                $this->saveLog($response);
                 $error = curl_error($curl);
-                $logger->info('Response Data Error');
-                $logger->info(print_r($error, true));
+                $this->saveLog('Response Data Error');
+                $this->saveLog($error);
                 
                 if ($error) {
                     return $this;
                 } else {
                     if ($response) {
                         $responseDataDecoded = $this->_json->unserialize($response);
-                        $logger->info($responseDataDecoded);
+                        $this->saveLog($responseDataDecoded);
                         if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                            $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been added suceessfully.", $data['number']));
+                            $this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been added suceessfully.", $data['number']));
                             //return $this;
                         } else {
-                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
                             //exit();
                         }
                     } else {
-                        $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                        $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
                         //exit();
                     }
                     return $this;
                 }
             } catch (\Exception $e) {
-                $this->messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
-                $this->logger->critical('Number Lock error!');
-                $this->logger->critical($e);
-                $logger->info('Number Lock error!', ['exception' => $e]);
+                $this->_messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
+                $this->_logger->critical('Number Lock error!');
+                $this->_logger->critical($e);
+                $this->saveLog('Number Lock Exception!');
+                $this->saveLog($e);
                 //exit();
                 return $this;
             }
         }
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/LockNumberApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Lock Number => ' . print_r($data, true));
     }
 }
