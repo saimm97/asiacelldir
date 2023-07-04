@@ -78,6 +78,7 @@ class UnlockNumberObserver implements ObserverInterface
      * @param SimPurchaseData $simPurchaseHelperData
      * @param RequestInterface $request
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
+     * @param CategoryFactory $categoryFactory
      */
     public function __construct(
         Context $context,
