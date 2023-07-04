@@ -36,7 +36,7 @@
         display: none;
     }
     .sidebar.sidebar-main {
-        padding-top: 130px;
+        padding-top: 90px;
         padding-right: 10px;
         .filter-title {
             strong {
@@ -501,4 +501,16 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
 }
 .toolbar.toolbar-products:first-child .back-to-top-btn {
     display: none;
+}
+
+@media (max-width: 767px) {
+    .products.wrapper.grid.products-grid {padding: 0 15px;}
+    .products.wrapper.grid.products-grid .item.product-item .product-item-info button.action.tocart.primary {width: 100%;}
+    .products.wrapper.grid.products-grid .item.product-item .product-item-info .price-box .price {display: block; padding: 10px 0; font-size: 2rem;}
+    .products.wrapper.grid.products-grid .item.product-item {padding-left: 0px; padding-right: 0px;}
+    .page-products .products-grid li.item.product.product-item .product-item-actions .actions-primary {padding: 0 15px;}
+    .products.wrapper.grid.products-grid .item.product-item {margin-bottom: 20px;}
+    .toolbar-products {padding-left: 20px; margin-bottom: 0;}
+    .toolbar-sorter.sorter .sorter-label {display: block; text-align: left; padding-bottom: 10px;}
+    .toolbar-sorter.sorter button {float: left; margin-left: 0;}
 }
