@@ -254,6 +254,7 @@ define([
             $('#checkout-step-shipping #shipping-new-address-form').show();
             $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
             $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
+            $('#checkout-step-shipping .opc-help-cms').show();
         },
 
         /**
@@ -336,6 +337,7 @@ define([
                         $('#checkout-step-shipping #shipping-new-address-form').hide();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                        $('#checkout-step-shipping .opc-help-cms').hide();
                     }
                 }
                 $.localStorage.set('is-initial-loading', false);
@@ -361,6 +363,7 @@ define([
             $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
             $('#checkout-step-shipping #opc-new-shipping-address').hide();
             $('#checkout-step-shipping #shipping-new-address-form').hide();
+            $('#checkout-step-shipping .opc-help-cms').hide();
             if (shippingMethod) {
                 if (shippingMethod['method_code'] === 'flatrate') {
                     $.localStorage.set('is-not-display-address-method-clicked', true);
@@ -373,6 +376,7 @@ define([
                                 $('#checkout-step-shipping #shipping-new-address-form').hide();
                                 $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                                 $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                                $('#checkout-step-shipping .opc-help-cms').hide();
                             }
                         }, 100);
                     } else {
@@ -381,6 +385,7 @@ define([
                         $('#checkout-step-shipping #shipping-new-address-form').hide();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                        $('#checkout-step-shipping .opc-help-cms').hide();
                     }
                 } else {
                     if ($.localStorage.get('is-not-display-address-method-clicked')) {
@@ -399,6 +404,7 @@ define([
                         $('#checkout-step-shipping #opc-new-shipping-address').show();
                         $('#checkout-step-shipping #shipping-new-address-form').show();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
+                        $('#checkout-step-shipping .opc-help-cms').show();
                     }
                 }
             }

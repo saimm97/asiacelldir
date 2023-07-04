@@ -14,9 +14,8 @@
       method="post">
     <fieldset id="customer-email-fieldset" class="fieldset" data-bind="blockLoader: isLoading">
         <div class="field required">
-            <label class="label" for="customer-email"><span data-bind="i18n: 'Email'"></span></label>
-            <div class="control _with-tooltip">
-                <input class="input-text"
+            <div class="control _with-tooltip form-floating">
+                <input class="input-text form-control"
                        type="email"
                        data-bind="
                             textInput: email,
@@ -29,6 +28,7 @@
                        name="username"
                        data-validate="{required:true, 'validate-email':true}"
                        id="customer-email" />
+                <label class="label" for="customer-email"><span data-bind="i18n: 'Email'"></span></label>
                 <!-- ko ifnot: isPasswordVisible()-->
                     <div class="actions-toolbar create-account">
                         <span data-bind="i18n: 'You do not Have an Account. Please'"></span>
@@ -44,9 +44,8 @@
         <!--Hidden fields -->
         <fieldset class="fieldset hidden-fields" data-bind="fadeVisible: isPasswordVisible">
             <div class="field">
-                <label class="label" for="customer-password"><span data-bind="i18n: 'Password'"></span></label>
-                <div class="control">
-                    <input class="input-text"
+                <div class="control form-floating">
+                    <input class="input-text form-control"
                            data-bind="
                                 attr: {
                                     placeholder: $t('Password'),
@@ -55,6 +54,7 @@
                            name="password"
                            id="customer-password"
                            data-validate="{required:true}" autocomplete="off"/>
+                    <label class="label" for="customer-password"><span data-bind="i18n: 'Password'"></span></label>
                     <span class="note" data-bind="i18n: 'You already have an account with us. Please Sign in to continue proceed at checkout.'"></span>
                 </div>
 
