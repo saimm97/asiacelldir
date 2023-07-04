@@ -149,6 +149,7 @@ define([
             $('#checkout-step-shipping #opc-new-shipping-address').show();
             $('#checkout-step-shipping #shipping-new-address-form').show();
             $('#checkout-step-shipping .inline-address-form').show();
+            $('#checkout-step-shipping .opc-help-cms').show();
         }
     });
 });
