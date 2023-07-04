@@ -3,13 +3,13 @@ $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
 <?php
-    $google_map_api_key  = '';
+    $google_map_api_key  = $googleMapsApiKey;
     $google_map_latitude     = 29.37643877595628;
     $google_map_longitude    = 47.977961406085015;
     $google_map_zoom         = 14;
 ?>
 <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
+    src="https://maps.googleapis.com/maps/api/js?key=<?= $google_map_api_key; ?>&callback=initMap">
 </script>
 <div id="google-map" style="height: 350px; width: 80%;" ></div>
 <script>
