@@ -16,6 +16,7 @@ class Data extends AbstractHelper
     protected $authContext;
     protected $_customerSession;
     const XML_CONFIG_PATH = 'details/google/api'; 
+    const CART_ITEMS = 'details/cart/items'; 
     /**
      * @param \Magento\Framework\App\Helper\Context $context
      */
@@ -40,6 +41,15 @@ class Data extends AbstractHelper
     {
         $configValue = $this->scopeConfig->getValue(self::XML_CONFIG_PATH,ScopeInterface::SCOPE_STORE);
         return $configValue;
+    }
+    public function getMaxCartItems()
+    {
+        $maxCartItems = $this->scopeConfig->getValue(self::CART_ITEMS,ScopeInterface::SCOPE_STORE);
+        if ($maxCartItems) {
+           return $maxCartItems;
+        } else {
+           return 10;
+        }
     }
     public function getCurrentCustomer()
     {
