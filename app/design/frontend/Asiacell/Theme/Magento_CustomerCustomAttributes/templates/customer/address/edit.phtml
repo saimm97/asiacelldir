@@ -10,20 +10,33 @@
 $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
-<div class="map-show">
-   <input id="pac-input" class="controls" type="text" placeholder="Search Box" />
-    <div id="map"></div>
-    <?php //if ($googleMapsApiKey != '') { ?>
-    <script async defer  src="https://maps.googleapis.com/maps/api/js?key=&callback=initAutocomplete"></script>
-    <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
-</script>
-<?php //}else{ ?>
-  <div id="google-map" ></div>  
- <?php //} ?>   
-</div>
-    
 
+
+<?php if (trim($googleMapsApiKey) != '') { ?>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
+<?php } ?>
+
+<?php
+if ($block->getAddress()->getId()) {
+    $title = __('Edit Address');
+} else {
+    $title = __('Add New Address');
+}
+?>
+<div class="block-title">
+    <div class="block-title-container">
+        <div class="block-title-main">
+            <strong><?= $block->escapeHtml($title) ?></strong>
+        </div>
+        <div class="block-title-sub">
+            <span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')) ?></span>
+        </div>
+    </div>
+</div>  
+<div class="map-wrapper">
+    <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
+    <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
+</div>  
 <?php
 /**
  * Edit customer address template
@@ -308,113 +321,188 @@ $regionProvider = $block->getRegionProvider();
         }
     }
 </script>
+
+
+
 <script type="text/javascript">
-    require(['jquery', 'mage/url'], function($, url) { 
-        $("#country").addClass("form-control");
-    function initAutocomplete() {
-          const map = new google.maps.Map(document.getElementById("map"), {
-            center: { lat: 29.3796532, lng: 47.9734174},
-            zoom: 13,
-            mapTypeId: "roadmap",
-          });
-          // Create the search box and link it to the UI element.
-          const input = document.getElementById("pac-input");
-          const searchBox = new google.maps.places.SearchBox(input);
-
-          map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-          // Bias the SearchBox results towards current map's viewport.
-          map.addListener("bounds_changed", () => {
-            searchBox.setBounds(map.getBounds());
-          });
-
-          let markers = [];
-
-          // Listen for the event fired when the user selects a prediction and retrieve
-          // more details for that place.
-          searchBox.addListener("places_changed", () => {
-            const places = searchBox.getPlaces();
-
-            if (places.length == 0) {
-              return;
-            }
-
-            // Clear out the old markers.
-            markers.forEach((marker) => {
-              marker.setMap(null);
+    require(['jquery', 'mage/url'], function($, url) {
+        $(document).ready(function() {
+            // Creating map object
+            var map = new google.maps.Map(document.getElementById('map_canvas'), {
+                zoom: 13,
+                center: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+                mapTypeId: google.maps.MapTypeId.ROADMAP
             });
-            markers = [];
-
-            // For each place, get the icon, name and location.
-            const bounds = new google.maps.LatLngBounds();
-
-            places.forEach((place) => {
-              if (!place.geometry || !place.geometry.location) {
-                console.log("Returned place contains no geometry");
-                return;
-              }
-
-              const icon = {
-                url: place.icon,
-                size: new google.maps.Size(71, 71),
-                origin: new google.maps.Point(0, 0),
-                anchor: new google.maps.Point(17, 34),
-                scaledSize: new google.maps.Size(25, 25),
-              };
-
-              // Create a marker for each place.
-              markers.push(
-                new google.maps.Marker({
-                  map,
-                  icon,
-                  title: place.name,
-                  position: place.geometry.location,
-                })
-              );
-              if (place.geometry.viewport) {
-                // Only geocodes have viewport.
-                bounds.union(place.geometry.viewport);
-              } else {
-                bounds.extend(place.geometry.location);
-              }
+            /*search map marker*/
+            var input = document.getElementById('searchTextField');
+            const searchBox = new google.maps.places.SearchBox(input);
+            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+            // Bias the SearchBox results towards current map's viewport.
+            map.addListener("bounds_changed", () => {
+                searchBox.setBounds(map.getBounds());
             });
-            map.fitBounds(bounds);
-          });
-        }
+            let markers = [];
+            // creates a draggable marker to the given coords
+            var vMarker = new google.maps.Marker({
+                position: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+                draggable: true
+            });
+            markers.push(vMarker);
+            google.maps.event.addListener(vMarker, 'dragend', function(evt) { console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
+                $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                /*location drage*/
+                var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+                var geocoder = geocoder = new google.maps.Geocoder();
+                var  infowindow = new google.maps.InfoWindow();
+                geocoder.geocode({
+                    'latLng': latlng
+                }, function(results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        console.log(results);
+                   if (results[0]) {
+                        var address_components = results[0].address_components;
+                        var components={};
+                        jQuery.each(address_components, function(k,v1) {jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});});
+                        var street;
+                        var city;
+                        var postal_code;
+                        var state;
+                        var country;
+                        if(components.plus_code) {
+                            street = components.plus_code;
+                        }
+                        if(components.locality) {
+                            city = components.locality;
+                        }
+                        if(!city) {
+                            city = components.administrative_area_level_1;
+                        }
+                        if(components.postal_code) {
+                            postal_code = components.postal_code;
+                        }
+                        if(components.administrative_area_level_1) {
+                            state = components.administrative_area_level_1;
+                        }
+                        if(components.country) {
+                            country = components.country;
+                        }
+                        console.log(city+postal_code+state+country); 
+                        $('#street_1').first().val(street);
+                        $('#city').val(city);
+                        $('#zip').val(postal_code);
+                        $('#region').val(state);
+                        //infowindow.setContent(results[0].formatted_address);
+                        //infowindow.open(map, vMarker);
+                    }
+                        if (results[1]) {
+                            if (results[1].address_components[0].types[0] == 'plus_code') {
+                                var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
+                                var plus_code = str.replace(',', '');
+                                $('input[name="street[]"]').first().val(plus_code).keyup();
+                            } else {
+                                $('input[name="street[]"]').first().val(results[1].formatted_address).keyup();
+                            }
+                        }
+                    }
+                });
+                /*close*/
+                map.panTo(evt.latLng);
+            });
+            // centers the map on markers coords
+            map.setCenter(vMarker.position);
+            // adds the marker on the map
+            vMarker.setMap(map);
+            // Listen for the event fired when the user selects a prediction and retrieve
+            // more details for that place.
+            searchBox.addListener("places_changed", () => {
+                const places = searchBox.getPlaces();
+                if (places.length == 0) {
+                    return;
+                }
+                // Clear out the old markers.
+                markers.forEach((marker) => {
+                    marker.setMap(null);
+                });
+                markers = [];
 
-window.initAutocomplete = initAutocomplete;
+                // For each place, get the icon, name and location.
+                const bounds = new google.maps.LatLngBounds();
+
+                places.forEach((place) => {
+                    if (!place.geometry || !place.geometry.location) {
+                        console.log("Returned place contains no geometry");
+                        return;
+                    }
+
+                    // Create a marker for each place.
+                    var vMarker = new google.maps.Marker({
+                        position: place.geometry.location,
+                        draggable: true
+                    });
+                    markers.push(vMarker);
+                    var latlng = new google.maps.LatLng(place.geometry.location);
+                    var geocoder = geocoder = new google.maps.Geocoder();
+                    geocoder.geocode({
+                        'latLng': latlng
+                    }, function(results, status) {
+                        if (status == google.maps.GeocoderStatus.OK) {
+                            if (results[1]) {
+                                var inputserchboxval = jQuery("#searchTextField").val();
+                                $('input[name="street[]"]').first().val(inputserchboxval).keyup();
+                            }
+                        }
+                    });
+                    google.maps.event.addListener(vMarker, 'dragend', function(evt) {
+                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                        $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                        /*location drage*/
+                        var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+                        var geocoder = geocoder = new google.maps.Geocoder();
+                        geocoder.geocode({
+                            'latLng': latlng
+                        }, function(results, status) {
+                            if (status == google.maps.GeocoderStatus.OK) {
+                                 alert(results[0].formatted_address);
+                                if (results[1]) {
+                                    if (results[1].address_components[0].types[0] == 'plus_code') {
+                                        var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
+                                        var plus_code = str.replace(',', '');
+                                        $('input[name="street[]"]').first().val(plus_code).keyup();
+                                    } else {
+                                        $('input[name="street[]"]').first().val(results[1].formatted_address).keyup();
+                                    }
+                                }
+                            }
+                        });
+                        /*close*/
+                        map.panTo(evt.latLng);
+                    });
+                    // centers the map on markers coords
+                    map.setCenter(markers.position);
+                    // adds the marker on the map
+                    vMarker.setMap(map);
+                    if (place.geometry.viewport) {
+                        // Only geocodes have viewport.
+                        bounds.union(place.geometry.viewport);
+                    } else {
+                        bounds.extend(place.geometry.location);
+                    }
+                });
+                map.fitBounds(bounds);
+            });
+
+            $(document).on('change', "select[name='governorate']", function() {
+                getAreaCityOptions();
+            });
+
+            $(document).on('change', "select[name='area_city']", function() {
+                $("input[name='city']").val($(this).val());
+            });
+            $(document).on('change', "#primary_shipping", function() {
+                $("#primary_billing").prop('checked', this.checked);
+            });
+        });
     });
 </script>
-
-<?php
-    $google_map_api_key  = '';
-    $google_map_latitude     = 29.37643877595628;
-    $google_map_longitude    = 47.977961406085015;
-    $google_map_zoom         = 12;
-?>
-<style>
-    #google-map {
-      height: 350px;
-      width: 80%;
-    }
-</style>
-
-<script>
-    function initMap() {
-        const uluru = { lat: <?= $google_map_latitude ?>, lng: <?= $google_map_longitude ?> };
-        const map = new google.maps.Map(
-            document.getElementById( 'google-map' ), { 
-                zoom: <?= $google_map_zoom ?>, 
-                center: uluru 
-            });
-        const marker = new google.maps.Marker( { 
-            position: uluru, 
-            map: map, 
-        } );
-    }
-</script>
-<script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=&callback=initMap">
-</script>
-
-
 

@@ -1,17 +1,24 @@
 <?xml version="1.0" ?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
   <system>
-    <tab id="user" translate="label" sortOrder="999">
-      <label>Google Map Api</label>
+     <tab id="asiacell" translate="label" >
+            <label>Asiacell</label>
     </tab>
     <section id="details" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
       <label>Configurations</label>
-      <tab>user</tab>
+      <tab>asiacell</tab>
       <resource>Asiacell_User::config_asiacell_user</resource>
       <group id="google" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
-        <label>Google</label>
+        <label>Google Map Api</label>
         <field id="api" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
           <label>Api Key</label>
+          <comment/>
+        </field>
+      </group>
+      <group id="cart" sortOrder="11" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+        <label>Cart Items</label>
+        <field id="items" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+          <label>Maximum Configurable Products add to cart</label>
           <comment/>
         </field>
       </group>
