@@ -53,15 +53,16 @@ $btnHtml = "";
 ?>
 <?php if (count($allProducts) > 0):?>
 <div id="product_list" class="wk-ap-product-list wk-ap-fieldset">
+<div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
   <table class="data table wk-table-product-list">
       <thead>
-          <?php
+          <?php /*
             if (isset($assignProducts['headings'])) {
                 foreach ($assignProducts['headings'] as $heading) {
                     ?>
-                      <th><?= /* @noEscape */ $heading ?></th>
+                      <th><?= /* @noEscape / $heading ?></th>
             <?php   }
-            }
+            } */
             ?>
       </thead>
       <?php
@@ -184,6 +185,7 @@ $btnHtml = "";
               <td class="col wk-ap-img-col3">
                   <div class="wk-ap-seller-info">
                     <input type="radio" name="seller_id" class="seller_id" value="<?= $sellerId ?>" />
+                    <label></label>
                   <?php /* if ($showProfile && $sellerId): ?>
                           <a class="wk-ap-shop-link" title="<?= /* @noEscape / $shopTitle; ?>"
                            target="_blank" href="<?= /* @noEscape / $shopUrl; ?>">
