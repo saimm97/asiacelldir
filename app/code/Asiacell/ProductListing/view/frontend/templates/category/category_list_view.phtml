@@ -10,7 +10,7 @@ $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brand')->getOptions();
 $categoryUrl = [];
 
-$logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
+//$logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
 $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
 
 ?>
@@ -72,19 +72,25 @@ $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryReposit
             <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
-                    if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
-                        $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
-                    else:
-                        $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
-                    endif ?>
+                if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                    $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
+                else:
+                    $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
+                endif ?>
                 <?php if ($brand->getData()["label"] == "All"): ?>
                     <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html' ?>">
                         <h3>All Phones</h3>
                     </a>
                 <?php else: ?>
                     <a href="<?php echo $brandUrl ?>">
-                        <?php $logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
-                        <img src="<?php echo $logoUrl?>" alt="logo" width="120" height="200">
+                        <?php foreach($block->getData()['current_category']->getCategories(43) as $brandCategory): ?>
+                            <?php if($brand->getData()["label"] == $brandCategory->getName()): ?>
+                                <?php $brandIcon = $categoryObject->get($brandCategory->getId())->getData() ?>
+                                <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl().$brandIcon['category_icon'] : '' ?>" alt="logo" width="120" height="200"/></div>
+                            <?php endif ?>
+                        <?php endforeach ?>
+                        <!--                        --><?php //$logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
+                        <!--                        <img src="--><?php //echo $logoUrl?><!--" alt="logo" width="120" height="200">-->
                     </a>
                 <?php endif ?>
             </div>
