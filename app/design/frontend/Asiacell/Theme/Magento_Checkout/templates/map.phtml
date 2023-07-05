@@ -7,8 +7,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
     <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
 </div> 
-<?php if (trim($googleMapsApiKey) != '') { ?>
-   
+<?php if (!empty($googleMapsApiKey)) { ?>
 
 <script type="text/javascript">
     require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
