@@ -2,16 +2,17 @@
 $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
-<?php if (trim($googleMapsApiKey) != '') { ?>
-    <script src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
-<?php } ?>
+
 <div class="map-wrapper">
     <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
 </div> 
+<?php if (trim($googleMapsApiKey) != '') { ?>
+   
+
 <script type="text/javascript">
-    require(['jquery', 'mage/url'], function($, url) {
-        $(document).ready(function() {
+    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
+        
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas'), {
                 zoom: 13,
@@ -74,10 +75,10 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                             country = components.country;
                         }
                         console.log(city+postal_code+state+country); 
-                        $('input[name="street[0]"]').val(street);
-                        $('input[name="region"]').val(city);
-                        $('input[name="postcode"]').val(postal_code);
-                        $('input[name="city"]').val(state);
+                        $('input[name="street[0]"]').val(street).keyup();
+                        $('input[name="region"]').val(city).keyup();
+                        $('input[name="postcode"]').val(postal_code).keyup();
+                        $('input[name="city"]').val(state).keyup();
                         //infowindow.setContent(results[0].formatted_address);
                         //infowindow.open(map, vMarker);
                     }
@@ -188,6 +189,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
             $(document).on('change', "#primary_shipping", function() {
                 $("#primary_billing").prop('checked', this.checked);
             });
-        });
+       
     });
 </script>
+<?php } ?>
