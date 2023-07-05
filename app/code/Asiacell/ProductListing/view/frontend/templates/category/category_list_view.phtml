@@ -27,15 +27,12 @@ $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryReposit
         display: none;
     }
 
-    .scroll-content {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-
     .scroll-content{
         overflow-x: scroll;
         width: 100%;
         white-space: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 
     .brandcustombox{
@@ -49,9 +46,20 @@ $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryReposit
         margin-left: auto;
         margin-right: auto;
     }
+
+    @media screen and (max-width: 769px) {
+        .categorycustombox, .brandcustombox{
+            display: block !important;
+        }
+        .div1{
+            width: 16% !important;
+        }
+    }
+
+
 </style>
 
-<div class="categorycustombox">
+<div class="scroll-content categorycustombox">
     <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
         <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
         $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
