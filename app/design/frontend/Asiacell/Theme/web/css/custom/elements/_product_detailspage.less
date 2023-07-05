@@ -398,7 +398,73 @@ body.catalog-product-view main.page-main {
 }
 .owl-theme .owl-dots .owl-dot.active span {width: 36px !important; padding: 0;  border-radius: 30px; background: @redbutton;}
 .owl-theme .owl-dots .owl-dot span {background: #eee; width: 12px !important; height: 12px !important;
-    border: none; margin-left: 5px; border-radius: 50%; padding: 0;}
+border: none; margin-left: 5px; border-radius: 50%; padding: 0;}
+
+.product.info.detailed {
+    .data.item.content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+.overviewheadsection {
+    padding: 0 25px;
+}
+
+.product.attribute.description {
+    color: #221E20;
+    font-family: @font_family_IRANYekanRd_Regular;
+    h2 {
+        font-family: @font_family_IRANYekanRd_Bold;
+        font-size: 2.2rem !important;
+        padding-bottom: 15px;
+    }
+    p {
+        font-size: 1.6rem;
+    }
+    .productoverview {
+        border-top: solid 1px #ddd;
+        padding-top: 40px;
+        margin-top: 40px;
+    }
+    .productoverview figure {
+        background: #F9F9F9;
+        text-align: center;
+        padding: 40px 0;
+        border-radius: 4px;
+    }
+
+    .overviewcustom {
+        display: flex;
+        padding-bottom: 40px;
+        justify-content: space-between;
+        .left {
+            width: 70%;
+        }
+        .right {
+            width: 25%;
+            img {
+                width: 100%;
+            }
+        }
+    }
+
+    .overviewcustom h3 {
+        font-size: 18px;
+        font-family: @font_family_IRANYekanRd_Bold;
+    }
+
+    .overviewcustom p {
+        font-size: 1.4rem;
+        color: #898989 !important;
+        font-family: @font_family_IRANYekanRd_Regular;
+    }
+
+    .overviewcustom .cta a {
+        font-size: 1.4rem;
+        color: #ED1C24;
+        border-bottom: solid 1px;
+    }
+}
 
 @media (min-width: 768px), print {
     .catalog-product-view .column.main .product.media {
