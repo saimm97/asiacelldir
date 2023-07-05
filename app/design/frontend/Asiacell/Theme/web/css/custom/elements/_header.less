@@ -345,11 +345,15 @@ div#switcher-language ul {
     padding: 0;
     margin: 0;
     list-style: none;
+    display: flex;
 }
 
 div#switcher-language ul li {
     margin: 0;
     margin-left: 25px;
+}
+div#switcher-language ul li:last-child {
+    margin-top: 2px;
 }
 
 div#switcher-language ul li a {
@@ -532,7 +536,7 @@ div#switcher-language ul li a {
     .search-autocomplete {margin-top: 4px !important; border: solid 1px #ddd; border-radius: 10px;}
     .search-autocomplete ul li {border-left: none; border-right: none;}
     .search-autocomplete ul li:not(:empty) {border-bottom: none;}
-    .header.content .sections.nav-sections .navigation {overflow-y: scroll; height: 550px;}
+    .header.content .sections.nav-sections .navigation {overflow-y: scroll; height: 550px; background: #fff;}
     .panel.wrapper .other_links_right {display: none;}
     .header.content {padding-top: 0 !important;}
     .page-header .logo {margin-left: 60px !important;}
