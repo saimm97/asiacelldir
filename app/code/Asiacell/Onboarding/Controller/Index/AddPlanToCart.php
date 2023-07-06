@@ -1,7 +1,7 @@
 <?php
 /**
  * @category   Asiacell
- * @package    Asiacell_SimPurchase
+ * @package    Asiacell_Onboarding
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */

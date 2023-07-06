@@ -11,7 +11,7 @@
             <class>separator-top</class>
             <label>General Configuration</label>
             <tab>asiacell</tab>
-            <resource>Asiacell_OnlinePayment::general_configuration</resource>
+            <resource>Asiacell_GeneralConfig::general_configuration</resource>
             <group id="general_configuration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                 <label>General Configuration</label>
                 <field id="merchant_api_key" translate="label" type="obscure" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
