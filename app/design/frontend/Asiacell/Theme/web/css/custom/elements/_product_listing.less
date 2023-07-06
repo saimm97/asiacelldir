@@ -525,6 +525,54 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
 .catalog-category-view .sidebar.sidebar-main .filter-options .filter-options-title {
     cursor: pointer;
 }
+dd.filter-options-content li.toggle-btn {
+    position: relative;
+    height: auto;
+    clear: both;
+}
+
+dd.filter-options-content li.toggle-btn span.count {
+    display: none;
+}
+
+dd.filter-options-content li.toggle-btn a {
+    width: 60px;
+    background: #309F00;
+    border-radius: 30px;
+    height: auto;
+    padding: 2px 0;
+    position: absolute;
+    top: -30px;
+    right: -4px;
+}
+dd.filter-options-content li.toggle-btn label {
+    position: relative;
+    font-size: 0px !important;
+    width: 100% !important;
+}
+
+dd.filter-options-content li.toggle-btn label::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    left: 10px;
+    top: 2px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+dd.filter-options-content li.toggle-btn input {
+    width: 70px !important;
+    height: 60px;
+    position: absolute !important;
+    top: 5px !important;
+    visibility: hidden;
+}
+dd.filter-options-content li.toggle-btn._checked._highlight label::before {
+    left: auto;
+    right: 5px;
+}
 
 @media (max-width: 767px) {
     .products.wrapper.grid.products-grid {padding: 0 15px;}

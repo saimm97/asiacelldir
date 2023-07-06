@@ -393,8 +393,16 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
         margin: 0;
         padding: 8px 0 0 0;
     }
+    .toolbar.bottom-products p {
+        float: right;
+    }
+    .toolbar.bottom-products a.back-to-top-btn {
+        float: left;
+    }
     .pages {
         width: 70%;
+        float: right;
+        text-align: center;
     }
     .pages .action {
         border: none;
@@ -510,4 +518,64 @@ body #m-navigation-product-list-wrapper span.price-container.price-final_price.t
 }
 .toolbar.toolbar-products:first-child .back-to-top-btn {
     display: none;
+}
+dd.filter-options-content li.toggle-btn {
+    position: relative;
+    height: auto;
+    clear: both;
+}
+
+dd.filter-options-content li.toggle-btn span.count {
+    display: none;
+}
+
+dd.filter-options-content li.toggle-btn a {
+    width: 60px;
+    background: #309F00;
+    border-radius: 30px;
+    height: auto;
+    padding: 2px 0;
+    position: absolute;
+    top: -30px;
+    left: -4px;
+}
+dd.filter-options-content li.toggle-btn label {
+    position: relative;
+    font-size: 0px !important;
+    width: 100% !important;
+}
+
+dd.filter-options-content li.toggle-btn label::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    position: absolute;
+    left: 10px;
+    top: 2px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+dd.filter-options-content li.toggle-btn input {
+    width: 70px !important;
+    height: 60px;
+    position: absolute !important;
+    top: 5px !important;
+    visibility: hidden;
+}
+dd.filter-options-content li.toggle-btn._checked._highlight label::before {
+    left: auto;
+    right: 5px;
+}
+
+@media (max-width: 767px) {
+    .products.wrapper.grid.products-grid {padding: 0 15px;}
+    .products.wrapper.grid.products-grid .item.product-item .product-item-info button.action.tocart.primary {width: 100%;}
+    .products.wrapper.grid.products-grid .item.product-item .product-item-info .price-box .price {display: block; padding: 10px 0; font-size: 2rem;}
+    .products.wrapper.grid.products-grid .item.product-item {padding-left: 0px; padding-right: 0px;}
+    .page-products .products-grid li.item.product.product-item .product-item-actions .actions-primary {padding: 0 15px;}
+    .products.wrapper.grid.products-grid .item.product-item {margin-bottom: 20px;}
+    .toolbar-products {padding-left: 20px; margin-bottom: 0;}
+    .toolbar-sorter.sorter .sorter-label {display: block; text-align: left; padding-bottom: 10px;}
+    .toolbar-sorter.sorter button {float: left; margin-left: 0;}
 }
