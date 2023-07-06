@@ -5,12 +5,6 @@
             <values>
                 <value id="cdnjs-cloudflare" type="host">http://cdnjs.cloudflare.com</value>
             </values>
-            <values>
-                <value id="google-googleapis" type="host">https://maps.googleapis.com/</value>
-            </values>
-            <values>
-                <value id="google-gstatic" type="host">https://maps.gstatic.com/</value>
-            </values>
         </policy>
     </policies>
 </csp_whitelist>
