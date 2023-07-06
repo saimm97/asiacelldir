@@ -24,19 +24,19 @@ if ($productId) {
     $mpProductCartLimit = '';
 }
 ?>
-<?php if ($productTypeId != 'downloadable' && $productTypeId != 'virtual'): ?>
-    <div class="field">
-        <label class="label"><?= $escaper
-        ->escapeHtml(__('Allowed Product Qty on Product Purchase for Customer')) ?>:</label>
-        <div class="control">
-            <input type="text" class="input-text validate-number" name="product[mp_product_cart_limit]" 
-            id="mp_product_cart_limit" value="<?= $escaper->escapeHtml($mpProductCartLimit); ?>"/>
-            <span>
-                <?= $escaper->escapeHtml(__(
-                    "By default %1 qty will be allowed for customer to add in cart.",
-                    $globalProductLimitQty
-                ));?>
-            </span>
-        </div>
-    </div>
-<?php endif; ?>
+<?php //if ($productTypeId != 'downloadable' && $productTypeId != 'virtual'): ?>
+<!--    <div class="field">-->
+<!--        <label class="label">--><?php //= $escaper
+//        ->escapeHtml(__('Allowed Product Qty on Product Purchase for Customer')) ?><!--:</label>-->
+<!--        <div class="control">-->
+<!--            <input type="text" class="input-text validate-number" name="product[mp_product_cart_limit]" -->
+<!--            id="mp_product_cart_limit" value="--><?php //= $escaper->escapeHtml($mpProductCartLimit); ?><!--"/>-->
+<!--            <span>-->
+<!--                --><?php //= $escaper->escapeHtml(__(
+//                    "By default %1 qty will be allowed for customer to add in cart.",
+//                    $globalProductLimitQty
+//                ));?>
+<!--            </span>-->
+<!--        </div>-->
+<!--    </div>-->
+<?php //endif; ?>
