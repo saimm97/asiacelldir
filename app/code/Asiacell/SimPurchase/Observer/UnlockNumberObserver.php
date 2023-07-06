@@ -1,7 +1,7 @@
 <?php
 /**
  * @category   Asiacell
- * @package    Asiacell_SimPurchase
+ * @package    Asiacell_OnlinePayment
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
@@ -177,7 +177,7 @@ class UnlockNumberObserver implements ObserverInterface
                                 $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
                                 $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
             
-                                $requestData['msisdn'] = $this->_simPurchaseHelperData->getCustomerNumber();
+                                $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
                                 $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
                                 $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();
             

@@ -8,7 +8,7 @@
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
     <table name="online_payment_cc_dc" resource="default" engine="innodb" comment="Online Payment through Credit/Debit Card Table">
-        <column xsi:type="smallint" name="entity_id" unsigned="true" nullable="false" identity="true"
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
                 comment="Entity ID"/>
         <column xsi:type="varchar" name="order_id" nullable="false" length="25" comment="Order ID"/>
         <column xsi:type="text" name="order_reference_number" comment="Order Reference Number"/>

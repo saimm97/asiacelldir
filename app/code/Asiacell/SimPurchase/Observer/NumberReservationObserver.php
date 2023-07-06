@@ -1,7 +1,7 @@
 <?php
 /**
  * @category   Asiacell
- * @package    Asiacell_SimPurchase
+ * @package    Asiacell_OnlinePayment
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
@@ -132,7 +132,7 @@ class NumberReservationObserver implements ObserverInterface
                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                     $numberReservationAPI = $hostURL.$reservationAPI;
     
-                    $requestData['msisdn'] = $this->_simPurchaseHelperData->getCustomerNumber();
+                    $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
                     $requestData['operation_name'] = $this->_simPurchaseHelperData->getNumberReservationOperationName();
                     $requestData['product_id'] = $this->_simPurchaseHelperData->getNumberReservationProductId();
                     $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberReservationChannelId();
