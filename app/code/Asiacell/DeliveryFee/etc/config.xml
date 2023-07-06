@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_DeliveryFee
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <delivery_fee>
+                <active>1</active>
+                <sallowspecific>0</sallowspecific>
+                <model>Asiacell\DeliveryFee\Model\Carrier\DeliveryFee</model>
+                <title>Delivery Fee</title>
+                <name>Delivery Fee</name>
+                <fee>300</fee>
+                <showmethod>0</showmethod>
+                <specificerrmsg>This shipping method is not available. To use this shipping method, please contact us.</specificerrmsg>
+                <handling_type>F</handling_type>
+            </delivery_fee>
+        </carriers>
+    </default>
+</config>
