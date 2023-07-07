@@ -85,7 +85,7 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
                 'street' => "Test Street",
                 'city' => "Test City",
                 'postcode' => "12345",
-                'country_id' => "QA",
+                'country_id' => "IQ",
                 'telephone' => "12345678",
                 'region_id' => ""
             ];
@@ -107,7 +107,6 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
-            echo($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }
