@@ -50,6 +50,7 @@ if (count($customOptions) > 0) {
     $customOptionsAvail = 1;
 }
 $btnHtml = "";
+$addbtnHtml = "";
 ?>
 <?php if (count($allProducts) > 0):?>
 <div id="product_list" class="wk-ap-product-list wk-ap-fieldset">
@@ -131,6 +132,11 @@ $btnHtml = "";
                 " title="'.$btnLabel.'" type="button">';
                 $btnHtml .= '<span>'.$btnLabel.'</span>';
                 $btnHtml .= '</button>';
+                
+                $addbtnHtml = '<button class="seller-add-to-cart action primary tocart" title="'.$btnLabel.'" type="button">';
+                $addbtnHtml .= '<span>'.$btnLabel.'</span>';
+                $addbtnHtml .= '</button>';
+
                 $jsonResult = (isset($product['jsonResult'])) ? $product['jsonResult'] : '';
                 $associatedOptions = $jsonResult;
             }
@@ -184,7 +190,7 @@ $btnHtml = "";
            product-url="<?= /* @noEscape */$productUrl?>">
               <td class="col wk-ap-img-col3">
                   <div class="wk-ap-seller-info">
-                    <input type="radio" name="seller_id" class="seller_id" value="<?= $sellerId ?>" />
+                    <input type="radio" name="seller_product" class="seller_product" value="<?= $sellerId ?>" />
                     <label></label>
                   <?php /* if ($showProfile && $sellerId): ?>
                           <a class="wk-ap-shop-link" title="<?= /* @noEscape / $shopTitle; ?>"
@@ -240,6 +246,13 @@ $btnHtml = "";
           </tr>
         <?php endforeach; ?>
   </table>
+  <div class="cust-add-to-cart">
+    <button class="seller-add-to-cart action primary tocart"
+            title="<?= /* @noEscape */ __('Add to Cart'); ?>" 
+            type="button">
+        <span><?= /* @noEscape */ __('Add to Cart'); ?></span>
+    </button>
+    </div>
 </div>
     <?php
     $min = [];
@@ -285,6 +298,7 @@ $btnHtml = "";
     $data["defaultUrl"] = $defaultUrl;
     $data["sortOrder"] = $sortOrder;
     $data["btnHtml"] = $btnHtml;
+    $data["addbtnHtml"] = $addbtnHtml;
     $data["jsonResult"] = $jsonResult;
     $data["symbol"] = 'IQD';
     $data["itemWidth"] = $itemWidth;

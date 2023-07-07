@@ -28,6 +28,7 @@ define([
                     var defaultUrl = self.options.defaultUrl;
                     var sortOrder = self.options.sortOrder;
                     var btnHtml = self.options.btnHtml;
+                    var addbtnHtml = self.options.addbtnHtml;
                     var jsonResult = self.options.jsonResult;
                     var symbol = self.options.symbol;
                     var itemWidth = self.options.itemWidth;
@@ -141,6 +142,7 @@ define([
                                                         } else {
                                                             var avl = $.mage.__("IN STOCK");
                                                             $(this).find(".wk-ap-action-col").html(btnHtml);
+                                                            $(".cust-add-to-cart").html(addbtnHtml);
                                                             $(this).find(".wk-ap-add-to-cart").attr('data-id', id);
                                                             $(this).find(".wk-ap-add-to-cart").attr('addtocart-url', productUrl);
                                                             $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[productId][id]['id']);
@@ -157,6 +159,7 @@ define([
                                                     } else {
                                                         var avl = $.mage.__("IN STOCK");
                                                         $(this).find(".wk-ap-action-col").html(btnHtml);
+                                                        $(".cust-add-to-cart").html(addbtnHtml);
                                                         $(this).find(".wk-ap-add-to-cart").attr('data-id', '');
                                                         $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', '');
                                                     }
@@ -254,6 +257,7 @@ define([
                                             } else {
                                                 var avl = $.mage.__("IN STOCK");
                                                 $(this).find(".wk-ap-action-col").html(btnHtml);
+                                                $(".cust-add-to-cart").html(addbtnHtml);
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-id', id);
                                                 $(this).find(".wk-ap-add-to-cart").attr('addtocart-url', productUrl);
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[product_id][id]['id']);
@@ -269,6 +273,7 @@ define([
                                         } else {
                                             var avl = $.mage.__("IN STOCK");
                                             $(this).find(".wk-ap-action-col").html(btnHtml);
+                                            $(".cust-add-to-cart").html(addbtnHtml);
                                             $(this).find(".wk-ap-add-to-cart").attr('data-id', '');
                                             $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', '');
                                         }
@@ -312,6 +317,7 @@ define([
                                             } else {
                                                 var avl = $.mage.__("IN STOCK");
                                                 $(this).find(".wk-ap-action-col").html(btnHtml);
+                                                $(".cust-add-to-cart").html(addbtnHtml);
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-id', id);
                                                 $(this).find(".wk-ap-add-to-cart").attr('addtocart-url', productUrl);
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[product_id][id]['id']);
@@ -327,6 +333,7 @@ define([
                                         } else {
                                             var avl = $.mage.__("IN STOCK");
                                             $(this).find(".wk-ap-action-col").html(btnHtml);
+                                            $(".cust-add-to-cart").html(addbtnHtml);
                                             $(this).find(".wk-ap-add-to-cart").attr('data-id', '');
                                             $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', '');
                                         }
@@ -335,6 +342,16 @@ define([
                                 });
                             }
                         });
+                    });
+                    $(document).on('click', '.cust-add-to-cart .seller-add-to-cart', function () {
+                        $('.wk-ap-action-col .wk-ap-add-to-cart').hasClass('selected_addtocart').each(function(i) {
+                            $('.selected_addtocart').trigger('click');
+                        });                        
+                    });
+                    $(document).on('click','.wk-ap-seller-info',function(){
+                        $(this).removeClass('selected_purchase_option');
+                        $(this).parent().parent().find('.wk-ap-action-col .wk-ap-add-to-cart').addClass('selected_addtocart');
+                        $(this).find('.seller_product').prop("checked", 1);
                     });
                 });
                 function resetData(symbol)
