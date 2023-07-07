@@ -168,6 +168,7 @@
                                                     <label><?= $block->escapeHtml(__('Cash')) ?></label>
                                                 </div>
                                             </div>
+                                            <div class="error field-error payment-method-error text-center d-none"><?= $block->escapeHtmlAttr(__('Select payment method')); ?></div>
                                         </div>
                                         <div class="back_proceed_buttons">
                                             <button type="button" class="spback"><?= $block->escapeHtml(__('Back')) ?></button>
@@ -386,9 +387,18 @@
 
                 //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
                 if(selectedOpt){
+                    var validationErr = 0;
                     if(contactNum=="" && selectedOpt=='reservation'){
                         $('.contact-number-error').removeClass('d-none');
-                    }else{
+                        validationErr = 1;
+                    }
+
+                    if (!$('#card_opt').is(':checked') && !$('#cash_opt').is(':checked') && selectedOpt=='reservation'){
+                        $('.payment-method-error').removeClass('d-none');
+                        validationErr = 1;
+                    }
+
+                    if(validationErr == 0){
                         addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
                     }
                 }
