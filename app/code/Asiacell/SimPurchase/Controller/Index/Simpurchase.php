@@ -107,7 +107,6 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
-            echo($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }
