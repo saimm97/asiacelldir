@@ -130,7 +130,7 @@ class LockNumberObserver implements ObserverInterface
                 $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
                 $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
 
-                $requestData['msisdn'] = $this->_simPurchaseHelperData->getCustomerNumber();
+                $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
                 $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
                 $requestData['action'] = $this->_simPurchaseHelperData->getNumberLockAction();
 

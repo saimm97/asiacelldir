@@ -168,20 +168,6 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
     }
 
     /**
-     * Get customer phone number
-     * 
-     */
-    public function getCustomerNumber()
-    {
-        $msisdn = '';
-        if ($this->_customerSession->isLoggedIn()) {
-            $customer = $this->_customerSession->getCustomer();
-            $msisdn = $customer->getMobileNumber();
-        }
-        return $msisdn;
-    }
-
-    /**
      * Get available numbers
      */
     public function getAvailableNumbers($params = [])
@@ -207,7 +193,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
                     $searchNumberAPI = $hostURL.$searchAPI;
     
-                    $requestData['msisdn'] = $this->getCustomerNumber();
+                    $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
                     $requestData['action'] = $this->_simPurchaseHelperData->getSearchAvailableNumberAction();
                     $requestData['submsisdn'] = $params['number_search'];
                     $requestData['classid'] = "null";
