@@ -85,7 +85,7 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
                 'street' => "Test Street",
                 'city' => "Test City",
                 'postcode' => "12345",
-                'country_id' => "QA",
+                'country_id' => "IQ",
                 'telephone' => "12345678",
                 'region_id' => ""
             ];
