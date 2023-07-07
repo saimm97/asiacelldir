@@ -38,8 +38,8 @@ if (!empty($data['set'])) {
                  type="submit" id="save-btn">
                     <span><span><?= $escaper->escapeHtml(__('Save')) ?></span></span>
                 </button>
-                <button class="button wk-mp-btn" 
-                title="<?= $escaper->escapeHtml(__('Save & Duplicate')) ?>" 
+                <button class="button wk-mp-btn"
+                title="<?= $escaper->escapeHtml(__('Save & Duplicate')) ?>"
                 type="button" id="wk-mp-save-duplicate-btn">
                     <span><span><?= $escaper->escapeHtml(__('Save & Duplicate')) ?></span></span>
                 </button>
@@ -64,7 +64,7 @@ if (!empty($data['set'])) {
                 </div>
             <?php else: ?>
                 <?php $allowedSets = $helper->getAllowedSets(); ?>
-                <input type="hidden" name="set" id="attribute-set-id" 
+                <input type="hidden" name="set" id="attribute-set-id"
                 value="<?= $escaper->escapeHtml($allowedSets[0]['value']) ?>" />
             <?php endif; ?>
 
@@ -104,7 +104,7 @@ if (!empty($data['set'])) {
                             <?php
                             $categories = $data['product']['category_ids'];
                             foreach ($categories as $value) { ?>
-                                <input type="hidden" name="product[category_ids][]" 
+                                <input type="hidden" name="product[category_ids][]"
                                 value="<?= $escaper->escapeHtml($value); ?>"
                                  id="wk-cat-hide<?= $escaper->escapeHtml($value); ?>"/>
                             <?php } ?>
@@ -122,13 +122,13 @@ if (!empty($data['set'])) {
                                             </span>
                                             <?php
                                             if (in_array($cat_model["entity_id"], $categories)) {?>
-                                                <input class="wk-elements" type="checkbox" 
-                                                name="product[category_ids][]" 
+                                                <input class="wk-elements" type="checkbox"
+                                                name="product[category_ids][]"
                                                 value=<?= $escaper->escapeHtml($cat_model['entity_id']) ?> checked />
                                                 <?php
                                             } else { ?>
-                                                <input class="wk-elements" type="checkbox" 
-                                                name="product[category_ids][]" 
+                                                <input class="wk-elements" type="checkbox"
+                                                name="product[category_ids][]"
                                                 value='<?= $escaper->escapeHtml($cat_model['entity_id']) ?>'/>
                                                 <?php
                                             } ?>
@@ -153,13 +153,13 @@ if (!empty($data['set'])) {
                                             </span>
                                             <?php
                                             if (in_array($_category["entity_id"], $categories)) {?>
-                                                <input class="wk-elements" type="checkbox" 
+                                                <input class="wk-elements" type="checkbox"
                                                 name="product[category_ids][]"
                                                  value=<?= $escaper->escapeHtml($_category['entity_id']) ?> checked />
                                                 <?php
                                             } else { ?>
-                                                <input class="wk-elements" type="checkbox" 
-                                                name="product[category_ids][]" 
+                                                <input class="wk-elements" type="checkbox"
+                                                name="product[category_ids][]"
                                                 value='<?= $escaper->escapeHtml($_category['entity_id']) ?>'/>
                                                 <?php
                                             } ?>
@@ -172,13 +172,13 @@ if (!empty($data['set'])) {
                                                 <?= $escaper->escapeHtml($_category->getName()) ?></span>
                                             <?php
                                             if (in_array($_category["entity_id"], $categories)) {?>
-                                                <input class="wk-elements" type="checkbox" 
-                                                name="product[category_ids][]" 
+                                                <input class="wk-elements" type="checkbox"
+                                                name="product[category_ids][]"
                                                 value=<?= $escaper->escapeHtml($_category['entity_id']) ?> checked />
                                                 <?php
                                             } else { ?>
                                                 <input class="wk-elements" type="checkbox"
-                                                 name="product[category_ids][]" 
+                                                 name="product[category_ids][]"
                                                  value='<?= $escaper->escapeHtml($_category['entity_id']) ?>'/>
                                                 <?php
                                             } ?>
@@ -210,12 +210,12 @@ if (!empty($data['set'])) {
                 <?php
                 if ($product_hint_status && $helper->getProductHintDesc()) {?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?=  $escaper->escapeHtml($helper->getProductHintDesc()) ?>"/>
                     <?php
                 } ?>
                 <div class="control wk-border-box-sizing">
-                    <textarea name="product[description]" class="required-entry input-text" 
+                    <textarea name="product[description]" class="required-entry input-text"
                     id="description" rows="5" cols="75" >
                     <?= /* @noEscape */  $data['product']['description']?></textarea>
                     <?php if ($helper->isWysiwygEnabled()): ?>
@@ -232,7 +232,7 @@ if (!empty($data['set'])) {
                                     "plugins" : [{"name":"image"}],
                                     "tinymce" : {
                                         "toolbar":"formatselect | bold italic underline | "+
-                                        "alignleft aligncenter alignright |" + 
+                                        "alignleft aligncenter alignright |" +
                                         "bullist numlist |"+
                                         "link table charmap","plugins":"advlist "+
                                         "autolink lists link charmap media noneditable table "+
@@ -272,7 +272,7 @@ if (!empty($data['set'])) {
                                     "plugins" : [{"name":"image"}],
                                     "tinymce" : {
                                         "toolbar":"formatselect | bold italic underline | "+
-                                        "alignleft aligncenter alignright |" + 
+                                        "alignleft aligncenter alignright |" +
                                         "bullist numlist |"+
                                         "link table charmap","plugins":"advlist "+
                                         "autolink lists link charmap media noneditable table "+
@@ -296,12 +296,12 @@ if (!empty($data['set'])) {
                     ?>
                     <?php if ($product_hint_status && $helper->getProductHintSku()): ?>
                         <img src="<?= $escaper->escapeUrl($block
-                        ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                        ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                         title="<?= $escaper->escapeHtml($helper->getProductHintSku()) ?>"/>
                     <?php endif; ?>
                     <div class="control">
-                        <input name="product[sku]" id="sku" 
-                        class="required-entry validate-length maximum-length-64 input-text" type="text" 
+                        <input name="product[sku]" id="sku"
+                        class="required-entry validate-length maximum-length-64 input-text" type="text"
                         value="<?= $escaper->escapeHtml($data['product']['sku'])?>"/>
                     </div>
                     <div id="skuavail" >
@@ -318,11 +318,11 @@ if (!empty($data['set'])) {
                     <?= /* @noEscape */ " (".$currency_symbol.")"; ?></b>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintPrice()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintPrice()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
-                    <input type="text" class="required-entry validate-zero-or-greater input-text" 
+                    <input type="text" class="required-entry validate-zero-or-greater input-text"
                     name="product[price]" id="price" value="<?= /* @noEscape */ $data['product']['price']?>"/>
                 </div>
             </div>
@@ -331,12 +331,12 @@ if (!empty($data['set'])) {
                     <?= /* @noEscape */ " (".$currency_symbol.")"; ?></b>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintSpecialPrice()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintSpecialPrice()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
                     <input type="text" class="widthinput input-text validate-zero-or-greater"
-                     name="product[special_price]" id="special-price" 
+                     name="product[special_price]" id="special-price"
                      value="<?= /* @noEscape */ $data['product']['special_price']?>"/>
                 </div>
             </div>
@@ -344,11 +344,11 @@ if (!empty($data['set'])) {
                 <label class="label"><?= $escaper->escapeHtml(__('Special Price From')) ?>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintStartDate()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintStartDate()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
-                    <input type="text" name="product[special_from_date]" id="special-from-date" 
+                    <input type="text" name="product[special_from_date]" id="special-from-date"
                     class="input-text" value="<?= /* @noEscape */ $data['product']['special_from_date']?>"/>
                 </div>
             </div>
@@ -356,27 +356,27 @@ if (!empty($data['set'])) {
                 <label class="label"><?= $escaper->escapeHtml(__('Special Price To')) ?>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintEndDate()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintEndDate()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
-                    <input type="text" name="product[special_to_date]" id="special-to-date" 
+                    <input type="text" name="product[special_to_date]" id="special-to-date"
                     class="input-text" value="<?= /* @noEscape */ $data['product']['special_to_date']?>"/>
                 </div>
             </div>
             <input id="inventory_manage_stock" type="hidden" name="product[stock_data][manage_stock]" value="1">
-            <input type="hidden" value="1" name="product[stock_data][use_config_manage_stock]" 
+            <input type="hidden" value="1" name="product[stock_data][use_config_manage_stock]"
             id="inventory_use_config_manage_stock">
             <div class="field required">
                 <label class="label"><?= $escaper->escapeHtml(__('Stock')) ?>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintQty()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintQty()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
-                    <input type="text" class="required-entry validate-number input-text" 
-                    name="product[quantity_and_stock_status][qty]" id="qty" 
+                    <input type="text" class="required-entry validate-number input-text"
+                    name="product[quantity_and_stock_status][qty]" id="qty"
                     value="<?= /* @noEscape */ $data['product']['quantity_and_stock_status']['qty']?>"/>
                 </div>
             </div>
@@ -384,7 +384,7 @@ if (!empty($data['set'])) {
                 <label class="label"><?= $escaper->escapeHtml(__('Stock Availability')) ?>:</label>
                 <?php if ($product_hint_status && $helper->getProductHintStock()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>"
                     class='questimg' title="<?= $escaper->escapeHtml($helper->getProductHintStock()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
@@ -404,7 +404,7 @@ if (!empty($data['set'])) {
                         <?php $product_visibility = $helper->getVisibilityOptionArray(); ?>
                         <?php foreach ($product_visibility as $key => $value): ?>
                             <option value="<?= /* @noEscape */ $key ?>"
-                             <?php if ($key==$data['product']['visibility']) {
+                                <?php if ($value == 'Catalog, Search') {
                                     echo "selected='selected'";}?>><?=  /* @noEscape */ $value?></option>
                         <?php endforeach; ?>
                     </select>
@@ -418,12 +418,12 @@ if (!empty($data['set'])) {
                      class='questimg' title="<?= $escaper->escapeHtml($helper->getProductHintTax()) ?>"/>
                 <?php endif; ?>
                 <div class="control">
-                    <select id="tax-class-id" class=" required-entry required-entry select" 
+                    <select id="tax-class-id" class=" required-entry required-entry select"
                     name="product[tax_class_id]">
                         <option value="0"><?= $escaper->escapeHtml(__('None'))?></option>
                         <?php $taxes = $helper->getTaxClassModel(); ?>
                         <?php foreach ($taxes as $tax): ?>
-                            <option value="<?= $escaper->escapeHtml($tax->getId()) ?>" 
+                            <option value="<?= $escaper->escapeHtml($tax->getId()) ?>"
                             <?php if ($tax->getId()==$data['product']['tax_class_id']) { echo "selected='selected'";}?>>
                             <?= $escaper->escapeHtml($tax->getClassName())?></option>
                         <?php endforeach; ?>
@@ -435,7 +435,7 @@ if (!empty($data['set'])) {
                 ->escapeHtml($weightUnit)?>):</label>
                 <?php if ($product_hint_status && $helper->getProductHintWeight()): ?>
                     <img src="<?= $escaper->escapeUrl($block
-                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg' 
+                    ->getViewFileUrl('Webkul_Marketplace::images/quest.png')); ?>" class='questimg'
                     title="<?= $escaper->escapeHtml($helper->getProductHintWeight()) ?>"/>
                 <?php endif; ?>
                 <div data-role="weight-switcher">
@@ -447,14 +447,14 @@ if (!empty($data['set'])) {
                         <div class="control">
                             <input type="radio" <?php if ($type!='virtual' || $type!='downloadable' ||
                              $data['product']['product_has_weight']==1) { ?> checked="checked" <?php } ?>
-                              class="weight-switcher" id="weight-switcher1" value="1" 
+                              class="weight-switcher" id="weight-switcher1" value="1"
                               name="product[product_has_weight]">
                             <label for="weight-switcher1">
                                 <span><?= $escaper->escapeHtml(__('Yes'))?></span>
                             </label>
                         </div>
                         <div class="control">
-                            <input type="radio" class="weight-switcher" id="weight-switcher0" value="0" 
+                            <input type="radio" class="weight-switcher" id="weight-switcher0" value="0"
                             name="product[product_has_weight]" <?php if ($type=='virtual' || $type=='downloadable' ||
                              $data['product']['product_has_weight']==0) { ?> checked="checked" <?php } ?>>
                             <label for="weight-switcher0">
@@ -464,14 +464,14 @@ if (!empty($data['set'])) {
                     </div>
                 </div>
                 <div class="control">
-                    <input type="text" class="validate-zero-or-greater input-text" name="product[weight]" 
+                    <input type="text" class="validate-zero-or-greater input-text" name="product[weight]"
                     id="weight" value="<?= /* @noEscape */ $data['product']['weight']?>"/>
                 </div>
             </div>
             <div class="field">
                 <label class="label"><?= $escaper->escapeHtml(__('Url Key')) ?>:</label>
                 <div class="control">
-                    <input type="text" class="input-text" name="product[url_key]" id="meta_title" 
+                    <input type="text" class="input-text" name="product[url_key]" id="meta_title"
                      value="<?= /* @noEscape */ $data['product']['url_key']?>"/>
                 </div>
             </div>
@@ -492,7 +492,7 @@ if (!empty($data['set'])) {
             <div class="field">
                 <label class="label"><?= $escaper->escapeHtml(__('Meta Title')) ?>:</label>
                 <div class="control">
-                    <input type="text" class="input-text" name="product[meta_title]" id="meta_title" 
+                    <input type="text" class="input-text" name="product[meta_title]" id="meta_title"
                      value="<?= /* @noEscape */ $data['product']['meta_title']?>"/>
                 </div>
             </div>

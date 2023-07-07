@@ -8,7 +8,7 @@
 // phpcs:disable Generic.Files.LineLength
 
 /** @var $block \Magento\Checkout\Block\Cart\Item\Renderer */
-
+$_visible=false;
 $_item = $block->getItem();
 $product = $_item->getProduct();
 $isVisibleProduct = $product->isVisibleInSiteVisibility();
@@ -139,9 +139,10 @@ $checkForLabel='';
                 <?php if ($addInfoBlock): ?>
                     <?= $addInfoBlock->setItem($_item)->toHtml() ?>
                 <?php endif; ?>
+                <a href="<?php echo $this->getBaseUrl().'checkout/cart/configure/id/'.$_item->getId().'/product_id/'.$product->getId(); ?>" id="pro_id">Edit</a>
             </div>
         </td>
-
+        <?php if ($_visible): ?>
         <?php if ($canApplyMsrp): ?>
             <td class="col msrp" data-th="<?= $block->escapeHtml(__('Price')) ?>">
                 <span class="pricing msrp">
@@ -166,6 +167,11 @@ $checkForLabel='';
                 <?= $block->getUnitPriceHtml($_item) ?>
             </td>
         <?php endif; ?>
+        <?php endif; ?>
+        <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
+            <?= /* @noEscape */ $block->getActions($_item) ?>
+        </td>
+         <?php if ($_visible): ?>
         <td class="col qty" data-th="<?= $block->escapeHtml(__('Qty')) ?>">
             <div class="field qty">
                 <div class="control qty">
@@ -189,9 +195,7 @@ $checkForLabel='';
                 </div>
             </div>
         </td>
-        <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
-            <?= /* @noEscape */ $block->getActions($_item) ?>
-        </td>    
+         <?php endif; ?>    
         <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>">
             <?php if ($canApplyMsrp): ?>
                 <span class="cart msrp subtotal">--</span>
@@ -202,3 +206,4 @@ $checkForLabel='';
     </tr>
     <?php } ?>    
 </tbody>
+

@@ -29,7 +29,7 @@ if ($productId) {
         <label class="label"><?= $escaper
         ->escapeHtml(__('Allowed Product Qty on Product Purchase for Customer')) ?>:</label>
         <div class="control">
-            <input type="text" class="input-text validate-number" name="product[mp_product_cart_limit]" 
+            <input type="text" class="input-text validate-number" name="product[mp_product_cart_limit]"
             id="mp_product_cart_limit" value="<?= $escaper->escapeHtml($mpProductCartLimit); ?>"/>
             <span>
                 <?= $escaper->escapeHtml(__(
