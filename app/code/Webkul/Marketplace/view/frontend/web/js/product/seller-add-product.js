@@ -160,15 +160,15 @@ define([
                         name=newdata[i].name;
                         if ($('#wk-cat-hide'+id).length) {
                             if (newdata[i].counting === 0) {
-                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-no"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" checked name="product[category_ids][]" value='+ id +'></div>');
+                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container' + (thisthis.parent(".wk-cat-container").hasClass("asiamall-cat") ? ' asiamall-subcat' : ' simpurchase-subcat') + '" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-no"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" checked name="product[category_ids][]" value='+ id +'></div>');
                             } else {
-                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-plusend"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" checked name="product[category_ids][]" value='+ id +'></div>');
+                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container' + (thisthis.parent(".wk-cat-container").hasClass("asiamall-cat") ? ' asiamall-subcat' : ' simpurchase-subcat') + '" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-plusend"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" checked name="product[category_ids][]" value='+ id +'></div>');
                             }
                         } else {
                             if (newdata[i].counting === 0) {
-                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-no"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" name="product[category_ids][]" value='+ id +'></div>');
+                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container' + (thisthis.parent(".wk-cat-container").hasClass("asiamall-cat") ? ' asiamall-subcat' : ' simpurchase-subcat') + '" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-no"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" name="product[category_ids][]" value='+ id +'></div>');
                             } else {
-                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-plusend"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" name="product[category_ids][]" value='+ id +'></div>');
+                                thisthis.parent(".wk-cat-container").after('<div class="wk-removable wk-cat-container' + (thisthis.parent(".wk-cat-container").hasClass("asiamall-cat") ? ' asiamall-subcat' : ' simpurchase-subcat') + '" style="display:none;margin-left:'+pxl+'px;"><span  class="wk-plusend"></span><span class="wk-foldersign"></span><span class="wk-elements wk-cat-name">'+ name +'</span><input class="wk-elements" type="checkbox" name="product[category_ids][]" value='+ id +'></div>');
                             }
                         }
                     }
@@ -205,5 +205,31 @@ define([
             }
         }
     });
+
+    $(document).ready(function() {
+        var selectedOption = "";
+        selectedOption = $('#attribute-set-id').find(":selected").text().trim();
+        setProductCategory(selectedOption);
+
+        $('#attribute-set-id').change(function() {
+            selectedOption = $('#attribute-set-id').find(":selected").text().trim();
+            setProductCategory(selectedOption);
+        });
+
+        function setProductCategory(selectedOption){
+            if (selectedOption.indexOf("Devices (Mobile)") !== -1) {
+                $('.asiamall-cat').show();
+                $('.simpurchase-cat').hide();
+                $('.simpurchase-subcat').hide();
+            }
+
+            if(selectedOption.indexOf("Sim Purchase") !== -1) {
+                $('.asiamall-cat').hide();
+                $('.asiamall-subcat').hide();
+                $('.simpurchase-cat').show();
+            }
+        }
+    });
+
     return $.mage.sellerAddProduct;
 });

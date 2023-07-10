@@ -21,7 +21,7 @@ $totalProductTypes = count($allowedProducts);
         <strong><?= $escaper->escapeHtml(__('Warning'))?>!</strong>
         <span><?= $escaper->escapeHtml(__('Please Complete'))?></span>
         <a href="<?= $escaper->escapeUrl($block
-        ->getUrl('marketplace/account/editprofile', ['_secure' => $block->getRequest()->isSecure()]))?>" 
+        ->getUrl('marketplace/account/editprofile', ['_secure' => $block->getRequest()->isSecure()]))?>"
         style="color: inherit;">
             <?= $escaper->escapeHtml(__('Your Profile'))?>
         </a>
@@ -29,7 +29,7 @@ $totalProductTypes = count($allowedProducts);
     </div>
 <?php endif; ?>
 <form action="<?= $escaper->escapeUrl($block->getUrl('marketplace/product/create', ['_secure' => $block
-->getRequest()->isSecure()])) ?>" enctype="multipart/form-data" 
+->getRequest()->isSecure()])) ?>" enctype="multipart/form-data"
 method="post" id="form-customer-product-new" data-mage-init='{"validation":{}}'>
     <div class="wk-mp-design">
         <fieldset class="fieldset info wk-mp-fieldset">
@@ -46,7 +46,7 @@ method="post" id="form-customer-product-new" data-mage-init='{"validation":{}}'>
                     <div class="field required">
                         <label class="label"><?= $escaper->escapeHtml(__('Attribute Set')) ?>:</label>
                         <div class="control">
-                            <select name="set" class="required-entry">
+                            <select id="attribute-set" name="set" class="required-entry">
                             <?php foreach ($allowedSets as $set): ?>
                                 <option value="<?= $escaper->escapeHtml($set['value']) ?>">
                                 <?= $escaper->escapeHtml($set['label'])?></option>
@@ -63,11 +63,11 @@ method="post" id="form-customer-product-new" data-mage-init='{"validation":{}}'>
                     <div class="field required">
                         <label class="label"><?= $escaper->escapeHtml(__('Product Type')) ?>:</label>
                         <div class="control">
-                            <select name="type" class="required-entry">
-                            <?php foreach ($allowedProducts as $type): ?>
-                                <option value="<?= $escaper->escapeHtml($type['value']) ?>">
-                                <?= $escaper->escapeHtml($type['label'])?></option>
-                            <?php endforeach; ?>
+                            <select id="product-type" name="type" class="required-entry">
+<!--                            --><?php //foreach ($allowedProducts as $type): ?>
+<!--                                <option value="--><?php //= $escaper->escapeHtml($type['value']) ?><!--">-->
+<!--                                --><?php //= $escaper->escapeHtml($type['label'])?><!--</option>-->
+<!--                            --><?php //endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -82,7 +82,7 @@ method="post" id="form-customer-product-new" data-mage-init='{"validation":{}}'>
 <div class="buttons-set">
     <p class="required">* <?= $escaper->escapeHtml(__('Required Fields')) ?></p>
     <p class="back-link">
-        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo; 
+        <a href="javascript:;" onclick="javascript: window.history.back();" class="left">&laquo;
         <?= $escaper->escapeHtml(__('Back')) ?></a>
     </p>
 </div>
@@ -91,5 +91,22 @@ method="post" id="form-customer-product-new" data-mage-init='{"validation":{}}'>
       $('.wk-close').click(function(e) {
         $('.wk-profile-alert').hide();
       });
+
+        $(document).ready(function() {
+            $('#product-type').append('<option value="simple">Simple</option>');
+            $('#product-type').append('<option value="configurable">Configurable</option>');
+
+            $('#attribute-set').change(function() {
+                var selectedOption = $(this).find(":selected").text().trim();
+                $('#product-type').empty();
+
+                if (selectedOption === 'Devices (Mobile)') {
+                    $('#product-type').append('<option value="simple">Simple</option>');
+                    $('#product-type').append('<option value="configurable">Configurable</option>');
+                } else {
+                    $('#product-type').append('<option value="simple">Simple</option>');
+                }
+            });
+        });
     })
 </script>
