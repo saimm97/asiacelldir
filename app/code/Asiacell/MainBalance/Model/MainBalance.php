@@ -70,6 +70,11 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
      */
     protected $_mainBalanceHelper;
 
+    /**
+     * @var \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+
     protected $_supportedCurrencyCodes = array (
         'USD', 'IQD'
     );
@@ -88,6 +93,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
      * @param \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
      * @param \Magento\Framework\Serialize\Serializer\Json $json
      * @param \Magento\Checkout\Model\Cart $checkoutCart
+     * @param \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory
      * @param array $data
      */
       public function __construct(
@@ -103,7 +109,8 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         \Magento\Directory\Model\CountryFactory $countryFactory,
         \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper,
         \Magento\Framework\Serialize\Serializer\Json $json,
-        \Magento\Checkout\Model\Cart $checkoutCart
+        \Magento\Checkout\Model\Cart $checkoutCart,
+        \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory,
     ) {
         $this->_mainBalanceHelper = $mainBalanceHelper;
         $this->_checkoutSession = $checkoutSession;
@@ -111,6 +118,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
         $this->_checkoutCart = $checkoutCart;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
 
         parent::__construct(
             $context,
@@ -292,6 +300,23 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
     }
 
     /**
+     * Validate the add to cart request
+     */
+    protected function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            )
+        ) {
+            $validate = true;
+        }
+        return $validate;
+    }
+
+    /**
      * Check whether payment method can be used
      *
      * @param \Magento\Quote\Api\Data\CartInterface|null $quote
@@ -301,6 +326,37 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
     {
         if (!$this->isActive($quote ? $quote->getStoreId() : null)) {
             return false;
+        }
+
+        if ($quote) {
+            $validate = false;
+            if ($quote->getItemsCount() > 0) {
+                $quoteItems = $quote->getAllItems();
+                foreach ($quoteItems as $quoteItem) {
+                    $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                    if ($optionCollection->getSize() > 0) {
+                        $options = $optionCollection->getOptionsByItem($quoteItem);
+                        if ($options) {
+                            $additionalOptions = [];
+                            foreach ($options as $option) {
+                                if ($option->getCode() === 'additional_options') {
+                                    $additionalOptions = $this->_json->unserialize($option->getValue());
+                                }
+                            }
+                            if (count($additionalOptions) > 0) {
+                                $validatePostData = $this->validatePostData($additionalOptions);
+                                if ($validatePostData) {
+                                    $validate = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!$validate) {
+                return $validate;
+            }
         }
 
         if (!$this->isEnoughBalanceAvailable()) {
