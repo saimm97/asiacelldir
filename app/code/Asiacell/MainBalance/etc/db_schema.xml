@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_MainBalance
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="main_balance" resource="default" engine="innodb" comment="Asiacell User Main Balance Paymet Table">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"
+                comment="Entity Id"/>
+        <column xsi:type="varchar" name="transaction_id" comment="Transaction Id"/>
+        <column xsi:type="varchar" name="order_id" nullable="false" length="25" comment="Order ID"/>
+        <column xsi:type="varchar" name="order_status" nullable="false" length="25" comment="Order Status"/>
+        <column xsi:type="varchar" name="msisdn" nullable="false" length="15" comment="Asiacell User Msisdn"/>
+        <column xsi:type="float" name="available_balance" comment="Available Balance"/>
+        <column xsi:type="float" name="available_balance_after_order" comment="Available Balance After Order"/>
+        <column xsi:type="varchar" name="result_code" length="10" comment="Result Code"/>
+        <column xsi:type="text" name="result_description" comment="Result Description"/>
+        <column xsi:type="text" name="balance_response_id" comment="Balance Response Id"/>
+        <column xsi:type="varchar" name="currency" length="15" comment="currency"/>
+        <column xsi:type="varchar" name="amount" length="15" comment="amount"/>
+        <column xsi:type="varchar" name="billing_name" length="50" comment="Billing Name"/>
+        <column xsi:type="text" name="billing_address" comment="Billing Address"/>
+        <column xsi:type="varchar" name="billing_city" length="35" comment="Billing City"/>
+        <column xsi:type="varchar" name="billing_state" length="35" comment="Billing State"/>
+        <column xsi:type="varchar" name="billing_zip" length="10" comment="Billing Zip"/>
+        <column xsi:type="varchar" name="billing_country" length="35" comment="Billing Country"/>
+        <column xsi:type="varchar" name="billing_tel" length="15" comment="Billing Telephone"/>
+        <column xsi:type="varchar" name="billing_email" length="35" comment="Billing Email"/>
+        <column xsi:type="varchar" name="delivery_name" length="35" comment="Delivery Name"/>
+        <column xsi:type="text" name="delivery_address" comment="Delivery Address"/>
+        <column xsi:type="varchar" name="delivery_city" length="35" comment="Delivery City"/>
+        <column xsi:type="varchar" name="delivery_state" length="35" comment="Delivery State"/>
+        <column xsi:type="varchar" name="delivery_zip" length="10" comment="Delivery Zip"/>
+        <column xsi:type="varchar" name="delivery_country" length="35" comment="Delivery Country"/>
+        <column xsi:type="varchar" name="delivery_tel" length="15" comment="Delivery Telephone"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Creation Time"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Modification Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAINBALANCE_TRANSACTION_ID">
+            <column name="transaction_id"/>
+        </constraint>
+    </table>
+    <table name="sales_order" resource="default" engine="innodb" comment="Add transaction id column to order table">
+        <column xsi:type="varchar" name="main_balance_txn_id" length="25" comment="Main Balance Transaction Id"/>
+        <column xsi:type="varchar" name="main_balance_response_id" comment="Main Balance Response Id"/>
+    </table>
+</schema>

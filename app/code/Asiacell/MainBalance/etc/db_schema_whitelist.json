@@ -1,0 +1,45 @@
+{
+    "main_balance": {
+        "column": {
+            "entity_id": true,
+            "transaction_id": true,
+            "order_id": true,
+            "order_status": true,
+            "msisdn": true,
+            "available_balance": true,
+            "available_balance_after_order": true,
+            "result_code": true,
+            "result_description": true,
+            "balance_response_id": true,
+            "currency": true,
+            "amount": true,
+            "billing_name": true,
+            "billing_address": true,
+            "billing_city": true,
+            "billing_state": true,
+            "billing_zip": true,
+            "billing_country": true,
+            "billing_tel": true,
+            "billing_email": true,
+            "delivery_name": true,
+            "delivery_address": true,
+            "delivery_city": true,
+            "delivery_state": true,
+            "delivery_zip": true,
+            "delivery_country": true,
+            "delivery_tel": true,
+            "discount_value": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MAIN_BALANCE_TRANSACTION_ID": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "main_balance_txn_id": true
+        }
+    }
+}
