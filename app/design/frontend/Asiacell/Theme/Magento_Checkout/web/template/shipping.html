@@ -5,9 +5,11 @@
  */
 -->
 
+<!--ko ifnot: quoteIsVirtual-->
 <li id="shipping-step-title" class="checkout-shipping-step-title">
     <div class="step-title" translate="'Delivery Options'" data-role="title"></div>
 </li>
+<!--/ko-->
 
 <li id="email-address" class="checkout-shipping-email-address">
     <each if="!quoteIsVirtual" args="getRegion('customer-email')" render="" ></each>

@@ -11,6 +11,10 @@ use Magento\Quote\Api\CartManagementInterface;
 use Magento\Quote\Model\QuoteRepository;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\App\RequestInterface;
+use Magento\Customer\Helper\Address;
+use Magento\Customer\Api\AddressRepositoryInterface;
+use Magento\Customer\Model\AddressFactory;
+
 
 
 class Simpurchase extends \Magento\Framework\App\Action\Action
@@ -23,6 +27,11 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
     protected $response;
     protected $quoteRepository;
     protected $addressInterfaceFactory;
+    protected $addressHelper;
+    protected $addressRepository;
+    protected $addressFactory;
+
+
 
 
     public function __construct(
@@ -34,8 +43,12 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
         CartManagementInterface $orderManagement,
         StoreManagerInterface $storeManager,
         AddressInterfaceFactory $addressInterfaceFactory,
+        Address $addressHelper,
         ResponseInterface $response,
         RequestInterface $request,
+        AddressRepositoryInterface $addressRepository,
+        AddressFactory $addressFactory
+
 
     ) {
         $this->productRepository = $productRepository;
@@ -43,10 +56,14 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
         $this->orderManagement = $orderManagement;
         $this->storeManager = $storeManager;
         $this->addressInterfaceFactory = $addressInterfaceFactory;
+        $this->addressHelper = $addressHelper;
         $this->customerRepository = $customerRepository;
         $this->quoteRepository = $quoteRepository;
         $this->response = $response;
         $this->request = $request;
+        $this->addressRepository = $addressRepository;
+        $this->addressFactory = $addressFactory;
+
 
         parent::__construct($context);
     }
@@ -76,30 +93,79 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
 
             $quoteItem = $quote->getAllVisibleItems();
             $product = $this->productRepository->getById($quoteItem[0]->getProductId());
+            $quote->removeAllItems();
             $quote->addProduct($product);
 
             // Dummy data for addresses
-            $addressData = [
+            $dummyAddressData = [
                 'firstname' => "Test first name",
                 'lastname' => "Test last name",
                 'street' => "Test Street",
                 'city' => "Test City",
                 'postcode' => "12345",
-                'country_id' => "QA",
+                'country_id' => "IQ",
                 'telephone' => "12345678",
                 'region_id' => ""
             ];
 
-            $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
+            if($this->customerSession->isLoggedIn()){
+                $defaultShippingAddressId = $customer->getDefaultShipping();
+                if($defaultShippingAddressId){
+                    //Customer default shipping address
+                    $shippingAddressDetails = $this->addressFactory->create()->load($defaultShippingAddressId);
+                    $shippingAddressData = [
+                        'firstname' => $shippingAddressDetails->getFirstname(),
+                        'lastname' => $shippingAddressDetails->getLastname(),
+                        'street' => $shippingAddressDetails->getStreet(),
+                        'city' => $shippingAddressDetails->getCity(),
+                        'postcode' => $shippingAddressDetails->getPostcode(),
+                        'country_id' => $shippingAddressDetails->getCountryId(),
+                        'telephone' => $shippingAddressDetails->getTelephone(),
+                        'region_id' => $shippingAddressDetails->getRegionId()
+                    ];
+                    $shippingAddress = $this->addressInterfaceFactory->create(['data' => $shippingAddressData]);
+                }else{
+                    // Customer saved address
+                    $customer = $this->customerRepository->getById($customerId);
+                    $addresses = $customer->getAddresses();
+                    if(sizeof($addresses) > 0){
+                        $shippingAddressDetails = $this->addressFactory->create()->load($addresses[0]->getId());
+                        $shippingAddressData = [
+                            'firstname' => $shippingAddressDetails->getFirstname(),
+                            'lastname' => $shippingAddressDetails->getLastname(),
+                            'street' => $shippingAddressDetails->getStreet(),
+                            'city' => $shippingAddressDetails->getCity(),
+                            'postcode' => $shippingAddressDetails->getPostcode(),
+                            'country_id' => $shippingAddressDetails->getCountryId(),
+                            'telephone' => $shippingAddressDetails->getTelephone(),
+                            'region_id' => $shippingAddressDetails->getRegionId()
+                        ];
+                        $shippingAddress = $this->addressInterfaceFactory->create(['data' => $shippingAddressData]);
+                    }else{
+                        // Dummy address when no address is added
+                        $shippingAddress = $this->addressInterfaceFactory->create(['data' => $dummyAddressData]);
+                    }
+                }
+            }else{
+                // Dummy address when Customer not logged in
+                $shippingAddress = $this->addressInterfaceFactory->create(['data' => $dummyAddressData]);
+            }
 
-            $quote->getShippingAddress()->importCustomerAddressData($address);
-            $quote->getBillingAddress()->importCustomerAddressData($address);
+            $quote->getShippingAddress()->importCustomerAddressData($shippingAddress);
+            $quote->getBillingAddress()->importCustomerAddressData($shippingAddress);
 
-            $shippingMethod = 'flatrate_flatrate';
+            $shippingMethod = 'home_delivery_home_delivery';
             $paymentMethod = 'cashondelivery';
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
+
+//            $quoteShippingAddress = $quote->getShippingAddress();
+//            $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
+//            $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
+//            $quoteShippingAddress->setShippingAmount(0);
+//            $quoteShippingAddress->setBaseShippingAmount(0);
+
             $quote->collectTotals()->save();
 
             $order = $this->orderManagement->placeOrder($quote->getId());
@@ -107,7 +173,6 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
-            echo($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }

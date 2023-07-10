@@ -367,8 +367,10 @@ class Createpost extends Action
                         $value->setData('company_locality', $fields['company']);
                         $value->setData('seller_id', $sellerId);
                         $value->setData('type_firm', $fields['company']);
-                        $value->setData('location', $fields['location']);                        
-                        $value->setData('document_ministry', $fields['document_ministry']);
+                        $value->setData('location', $fields['location']);   
+                        if (isset($fields['document_ministry']) ) {
+                            $value->setData('document_ministry', $fields['document_ministry']);
+                         }                     
                         //$value->setData('allowed_categories',$subIds);
                         $value->setCreatedAt($this->_date->gmtDate());
                         $value->setUpdatedAt($this->_date->gmtDate());

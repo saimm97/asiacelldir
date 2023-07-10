@@ -4,23 +4,13 @@
  * See COPYING.txt for license details.
  */
 /** @var $block \Magento\Catalog\Block\Category\View */
-//dd($block4);
 $currentCategoryId = $block->getData()['current_category']->getId();
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brand')->getOptions();
 $categoryUrl = [];
 
-//$logoPath = $objectManager->create('\Magento\Framework\View\Asset\Repository');
 $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
-
-$brandParentCatName = "Mobile";
-$subcategoryCollection = $objectManager->create('Magento\Catalog\Model\ResourceModel\Category\Collection');
-$subcategoryCollection->addAttributeToFilter('name', $brandParentCatName)
-    ->addAttributeToFilter('parent_id', $currentCategoryId)
-    ->setPageSize(1);
-
-$subcategory = $subcategoryCollection->getFirstItem();
-$brandsParentCatId = $subcategory->getId();
+$categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory');
 
 ?>
 
@@ -100,14 +90,14 @@ $brandsParentCatId = $subcategory->getId();
                     </a>
                 <?php else: ?>
                     <a href="<?php echo $brandUrl ?>">
-                        <?php foreach($block->getData()['current_category']->getCategories($brandsParentCatId) as $brandCategory): ?>
-                            <?php if($brand->getData()["label"] == $brandCategory->getName()): ?>
-                                <?php $brandIcon = $categoryObject->get($brandCategory->getId())->getData() ?>
-                                <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl().$brandIcon['category_icon'] : '' ?>" alt="logo" width="120" height="200"/></div>
-                            <?php endif ?>
-                        <?php endforeach ?>
-                        <!--                        --><?php //$logoUrl =  $logoPath->getUrl('Asiacell_ProductListing::images/logo/' . $brand->getData()["label"] . '.png')?>
-                        <!--                        <img src="--><?php //echo $logoUrl?><!--" alt="logo" width="120" height="200">-->
+                        <?php $brandSubCat = $categoryFactory->create()->getCollection()
+                            ->addAttributeToFilter('name', $brand->getData()["label"])
+                            ->getFirstItem(); ?>
+
+                        <?php if($brandSubCat->getId()): ?>
+                            <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
+                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl().$brandIcon['category_icon'] : '' ?>" alt="logo" width="120" height="200"/></div>
+                        <?php endif ?>
                     </a>
                 <?php endif ?>
             </div>

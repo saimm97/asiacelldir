@@ -344,14 +344,20 @@ define([
                         });
                     });
                     $(document).on('click', '.cust-add-to-cart .seller-add-to-cart', function () {
-                        $('.wk-ap-action-col .wk-ap-add-to-cart').hasClass('selected_addtocart').each(function(i) {
+                        if ($('.wk-ap-action-col .wk-ap-add-to-cart').hasClass('selected_addtocart')){
                             $('.selected_addtocart').trigger('click');
-                        });                        
+                        } else {
+                            $('.box-tocart .actions .action.tocart').trigger('click');
+                        }                      
                     });
                     $(document).on('click','.wk-ap-seller-info',function(){
                         $(this).removeClass('selected_purchase_option');
                         $(this).parent().parent().find('.wk-ap-action-col .wk-ap-add-to-cart').addClass('selected_addtocart');
                         $(this).find('.seller_product').prop("checked", 1);
+                    });
+                    $(document).on('click','.input-group .input-group__addon',function(){
+                        var prodqty = $("#custom-qty .input-group input[name='qty']").val();
+                        $('.wk-ap-qty.qty').val(prodqty);
                     });
                 });
                 function resetData(symbol)
