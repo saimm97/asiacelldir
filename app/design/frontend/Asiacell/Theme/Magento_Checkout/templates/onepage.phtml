@@ -9,8 +9,10 @@
 ?>
 <?php $map = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map.phtml")->toHtml(); ?>
 
+
 <script type="text/javascript">
     var map_phtml = <?php echo json_encode($map); ?>;
+    var customContentPayment = '<?php echo __('Pay rest from following modes'); ?>';
 </script>
 
 <div id="checkout" data-bind="scope:'checkout'" class="checkout-container">
