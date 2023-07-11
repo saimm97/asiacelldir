@@ -168,6 +168,20 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
     }
 
     /**
+     * Get customer phone number
+     * 
+     */
+    public function getCustomerNumber()
+    {
+        $msisdn = '';
+        if ($this->_customerSession->isLoggedIn()) {
+            $customer = $this->_customerSession->getCustomer();
+            $msisdn = $customer->getMobileNumber();
+        }
+        return $msisdn;
+    }
+
+    /**
      * Get available numbers
      */
     public function getAvailableNumbers($params = [])
@@ -179,56 +193,31 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
         $this->logger->debug('getAvailableNumbers');
 
         $result = [];
-        $requestData = [];
         $responseData = [];
         try {
             if (is_array($params) && !empty($params)) {
                 $this->logger->debug('params');
                 $this->logger->debug(print_r($params, true));
                 if (isset($params['number_search']) && trim($params['number_search']) != '') {
-                    $token = $this->_generalConfigHelper->getGeneratedToken();
-                    $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
-                    $authToken = "Bearer ".$token;
-                    $hostURL = $this->_generalConfigHelper->getHostURL();
-                    $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
-                    $searchNumberAPI = $hostURL.$searchAPI;
-    
-                    $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
-                    $requestData['action'] = $this->_simPurchaseHelperData->getSearchAvailableNumberAction();
-                    $requestData['submsisdn'] = $params['number_search'];
-                    $requestData['classid'] = "null";
-                    $requestData['page'] = $this->_simPurchaseHelperData->getSearchAvailableNumberPage();
-                    $requestData['limit'] = $this->_simPurchaseHelperData->getSearchAvailableNumberLimit();
-                    $requestData['channelid'] = $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId();
-                    $requestDataJson = $this->_json->serialize($requestData);
-    
-                    $headers = [
-                        'Authorization: '.$authToken,
-                        'x-apikey: '.$merchantApiKey,
-                        'Content-Type: application/json; charset=utf-8',
-                        'Content-Length: '.strlen($this->_json->serialize($requestDataJson))
-                    ];
-                    
-                    $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
-                    $this->_curlClient->setOption(CURLOPT_ENCODING, "");
-                    $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
-                    $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-                    $this->_curlClient->setTimeout(1);
-                    $this->_curlClient->setHeaders($headers);
-                    $this->_curlClient->post($searchNumberAPI, $requestDataJson);
-                    $response = $this->_curlClient->getBody();
-                    $logger->info($response);
-                    $responseDataDecoded = $this->_json->unserialize($requestData);
-                    $logger->info($responseDataDecoded);
-                    if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                        foreach ($responseDataDecoded['Result'] as $key => $availableNumber) {
-                            $responseData[$key]['CLASS_ID'] = $availableNumber['CLASS_ID'];
-                            $responseData[$key]['CLASS_NAME'] = $availableNumber['CLASS_NAME'];
-                            $responseData[$key]['CLASS_NAME_EN'] = $availableNumber['CLASS_NAME_EN'];
-                            $responseData[$key]['CLASS_NAME_AR'] = $availableNumber['CLASS_NAME_AR'];
-                            $responseData[$key]['CLASS_NAME_KU'] = $availableNumber['CLASS_NAME_KU'];
-                            $responseData[$key]['msisdn'] = $availableNumber['msisdn'];
-                        }
+                    $api_request = '{
+                        "msisdn": "9647702119995", //$this->_generalConfigHelper->getCustomerNumber(),
+                        "action":  "'. $this->_simPurchaseHelperData->getSearchAvailableNumberAction() .'",
+                        "submsisdn": "'.$params['number_search'].'",
+                        "classid": "208",
+                        "page": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberPage() .'",
+                        "limit": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberLimit() .'",
+                        "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
+                    }';
+                    $numberResponse = $this->_generalConfigHelper->callAPIRequest($api_request);
+                    $responseDataDecoded = (array)json_decode($numberResponse);
+                    $result = (array)$responseDataDecoded['Result'];
+                    $temp = (array)$result['s:Envelope'];
+                    $temp2 = (array)$temp['s:Body']->BwfRQResponse->BwfRQResult;
+                    $numData = (array)$temp2['a:RESPONSE_RESULT'];
+                    $totalnumber = (array)json_decode($numData[0]);
+                    foreach($totalnumber['Data'] as $key => $number){
+                        $responseData[$key]['msisdn'] = $number->MSISDN;
+                        $responseData[$key]['class_id'] = $number->CLASS_ID;
                     }
                 }
             }
@@ -277,134 +266,5 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
             }
         }
         return $responseData;
-        
-            /*$apiUrl = '';
-            $xml_post_string = '';
-            /* if (isset($params['number_search']) && trim($params['number_search']) != '') {
-                $queryParam = "MNM_MOBILE_NUMBER LIKE '%".$params['number_search']."%'";
-                $xml = new \SimpleXMLElement($xml_post_string);
-                $nmOpts = $xml->getNamespaces(true);
-                $xml->registerXPathNamespace('ser', $nmOpts['ser']);
-                $child = $xml->xpath('//ser:getAvailableNumbersBeanIn')[0]->addChild('ser:QUERY_PATTERN', $queryParam);
-                $xml_post_string = $xml->asXML();
-            } */
-            /*try {
-                $response = '';
-                $logger->info('apiUrl');
-                $logger->info($apiUrl);
-                $logger->info('xml_post_string');
-                $logger->info($xml_post_string);
-                /* $this->curlClient->addHeader("Content-Type", "text/xml");
-                $this->curlClient->post($apiUrl, $xml_post_string);
-                $response = $this->curlClient->getBody(); */
-                /*$logger->info('response');
-                $logger->info($response);
-                    $response = '<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
-                        <env:Header/>
-                        <env:Body>
-                            <GetAvailableNumbersResponse xmlns="http://services.nil.wataniya.com/">
-                                <getAvailableNumbers>
-                                    <listOfAvailableNumbers>
-                                        <AvailableNumbers MSISDN="60021391" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="60026753" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="65589831" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="66904132" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="67016775" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="67019730" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649391" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649392" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649393" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649394" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649395" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649396" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649397" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649398" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649399" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649490" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649491" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649492" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649493" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649494" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649495" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649496" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649497" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649498" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649499" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649590" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649591" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649592" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649593" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649594" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649595" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649596" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649597" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649598" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649599" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649690" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649691" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649692" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649693" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649694" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649695" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649696" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649697" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649698" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <AvailableNumbers MSISDN="69649699" CLASS_TYPE="NORMAL" PRICE="0.0" POOL_TYPE="Ooredoo Postpaid Pool"/>
-                                        <Status>SUCCESS</Status>
-                                        <ErrorCode>NIL1001</ErrorCode>
-                                        <ErrorMessage>Positive NMS Response - Order(s) can be processed sucessfully.</ErrorMessage>
-                                    </listOfAvailableNumbers>
-                                </getAvailableNumbers>
-                            </GetAvailableNumbersResponse>
-                        </env:Body>
-                    </env:Envelope>';
-
-                if ($response != '') {
-                    $doc = new \DOMDocument();
-                    $doc->loadXML($response);
-                    $availableNumbers = $doc->getElementsByTagName("AvailableNumbers");
-                    $i = 0;
-                    foreach ($availableNumbers as $availableNumber) {
-                        $result[$i]['msisdn'] = $availableNumber->getAttribute('MSISDN');
-                        $result[$i]['price'] = $availableNumber->getAttribute('PRICE');
-                        $i++;
-                    }
-                    shuffle($result);
-                }
-                $logger->info('reserveRandomNumber: '.$reserveRandomNumber);
-                if (is_array($result) && !empty($result) && $reserveRandomNumber && $routerProduct) {
-                    $s = 1;
-                    $selectedNumber = '';
-                    foreach ($result as $availableNumber) {
-                        $reserveNumResponse = '';
-                        $logger->info('availableNumber');
-                        $logger->info('availableNumber: '.$availableNumber['msisdn']);
-                        $logger->info('s: '.$s);
-                        if ($s <= 1) {
-                            $params['additional_number'] = $availableNumber['msisdn'];
-                            $reserveNumResponse = $this->getAdditionalReservednumber($params);
-                            $logger->info('reserveNumResponse');
-                            $logger->info(print_r($reserveNumResponse, 1));
-                            if (is_array($reserveNumResponse) && !empty($reserveNumResponse) && isset($reserveNumResponse['status']) && $reserveNumResponse['status'] != 'FAILED') {
-                                $selectedNumber = $availableNumber['msisdn'];
-                                $s++;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                    $logger->info('selectedNumber == '.$selectedNumber);
-                    if (trim($selectedNumber) != '') {
-                        $result['reserved_number'] = $selectedNumber;
-                    }
-                }
-            } catch (\Exception $e) {
-                $this->logger->critical('getAvailableNumbers Error message', ['exception' => $e]);
-                $logger->info('getAvailableNumbers Error message', ['exception' => $e]);
-            }
-        }
-        $logger->info('+++++++++++++++++++++++++++++++++++++');
-
-        return $result;*/
     }
 }
