@@ -1,0 +1,114 @@
+//**
+// * Magedelight
+// * Copyright (C) 2019 Magedelight <info@magedelight.com>
+// *
+// * @category Magedelight
+// * @package Magedelight_Storepickup
+// * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+// * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+// * @author Magedelight <info@magedelight.com>
+// */
+
+
+& when (@media-common = true) {
+    #onepage-checkout-shipping-method-additional-load{
+        max-width: 500px;
+        .store-container-inner{
+            .pickup-store-label{
+                border-bottom: 1px solid #ccc;
+                padding-bottom: @indent__s;
+                color: #333;
+                font-weight: 300;
+                .lib-font-size(26);
+                margin: 0 0 @indent__base - 5;
+                display: block;
+            }
+        }
+        .shipping-information-content{
+            .store-name{
+                background: #f5f5f5;
+                padding: @indent__s @indent__base;
+                margin: @indent__s 0;
+            }
+            .store-address{
+                .store-map-url{
+                    a{
+                        float: right;
+                    }
+                    margin-top: 10px;
+                }
+                background: #f5f5f5;
+                padding: @indent__base;
+            }
+        }
+    }
+    #pickup-date-block{
+        max-width: 500px;
+        .label{
+            border-bottom: 1px solid #ccc;
+            padding-bottom: @indent__s;
+            color: #333;
+            font-weight: 300;
+            .lib-font-size(20);
+            margin: 0 0 @indent__base - 5;
+            display: block;
+        }
+        .store-time{
+            margin: @indent__s 0 0;
+        }
+    }
+
+    .store-column{
+        width: 25%;
+        float: left;
+        margin: 0 0 @indent__s;
+        .store-inner-column{
+            border: 1px solid #c1c1c1;
+            margin: 0 2px;
+            text-align: center;
+            min-height: 200px;
+        }
+    }
+
+    #store-information-list{
+        display: none;
+    }
+
+    #store-information-button{
+        margin-top: 25px;
+        cursor: pointer;
+    }
+    #store-information-button{
+        span{
+            background: #1979c3;
+            color: #ffffff;
+            padding: 10px;
+        }
+    }
+    .store-popup-address{
+        margin: 0 0 @indent__base;
+        .store-popup-image{
+            display: inline-block;
+            vertical-align: top;
+            width: 20%;
+        }
+        .store-popup-name{
+            display: inline-block;
+            vertical-align: top;
+            width: 78%;
+            .store-title{
+                font-size: 25px;
+                color: #333;
+                font-weight: 600;
+                border-bottom: 1px solid #ccc;
+                margin: 0 0 @indent__s;
+            }
+            address{
+                color: #333;
+                margin: 0 0 @indent__s;
+            }
+        }
+    }
+
+    
+}

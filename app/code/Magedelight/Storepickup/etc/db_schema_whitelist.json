@@ -1,0 +1,90 @@
+{
+    "magedelight_storelocator": {
+        "column": {
+            "storelocator_id": true,
+            "storename": true,
+            "url_key": true,
+            "description": true,
+            "website_url": true,
+            "facebook_url": true,
+            "twitter_url": true,
+            "address": true,
+            "city": true,
+            "region": true,
+            "country_id": true,
+            "zipcode": true,
+            "longitude": true,
+            "latitude": true,
+            "telephone": true,
+            "storeimage": true,
+            "storetime": true,
+            "meta_title": true,
+            "meta_keywords": true,
+            "meta_description": true,
+            "is_active": true,
+            "region_id": true,
+            "conditions_serialized": true,
+            "storeemail": true
+        },
+        "index": {
+            "MAGEDELIGHT_STORELOCATOR_STORENAME": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MAGEDELIGHT_STORELOCATOR_URL_KEY": true
+        }
+    },
+    "magedelight_store_holiday": {
+        "column": {
+            "holiday_id": true,
+            "holiday_name": true,
+            "holiday_applied_stores": true,
+            "holiday_date_from": true,
+            "holiday_date_to": true,
+            "holiday_comment": true,
+            "is_repetitive": true,
+            "is_active": true,
+            "all_store": true
+        },
+        "index": {
+            "MAGEDELIGHT_STORE_HOLIDAY_HOLIDAY_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "quote": {
+        "column": {
+            "pickup_store": true,
+            "pickup_date": true,
+            "pickup_store_email": true,
+            "delivery_pin": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "pickup_store": true,
+            "pickup_date": true,
+            "pickup_store_email": true,
+            "delivery_pin": true,
+            "is_verified_pin": true
+        }
+    },
+    "sales_order_grid": {
+        "column": {
+            "pickup_store": true,
+            "pickup_date": true
+        }
+    },
+    "magedelight_storelocator_store": {
+        "column": {
+            "storelocator_id": true,
+            "store_ids": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_2B734E600A5E74CA3D35445F87F8D3A2": true,
+            "MAGEDELIGHT_STORELOCATOR_STORE_STORE_IDS_STORE_STORE_ID": true
+        }
+    }
+}

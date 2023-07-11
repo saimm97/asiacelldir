@@ -60,7 +60,7 @@ define([
             if (step.code === 'shipping') {
                 billingAddress().needCancelBillingAddressChanges();
                 if (quote.shippingMethod()) {
-                    if (quote.shippingMethod()['method_code'] === 'flatrate') {
+                    if (quote.shippingMethod()['method_code'] === 'storepickup') {
                         if (!$('#shipping.checkout-shipping-address').length) {
                             var interval = setInterval(function(){
                                 if ($('#shipping.checkout-shipping-address').length) {
