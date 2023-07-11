@@ -58,20 +58,23 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 
 </style>
 
-<div class="scroll-content categorycustombox">
-    <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
-        <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
-        $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
+<?php if ($categoryObject->get($currentCategoryId)->getData()["name"] == "AsiaMall"): ?>
+    <div class="scroll-content categorycustombox">
+        <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
+            <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
+            $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
 
-        <div class="div1 <?php echo $activeCategory  ?>">
-            <a href="<?php echo $categoryUrl[$category->getId()] ?>">
-                <?php $categoryicon = $categoryObject->get($category->getId())->getData() ?>
-                <div class="category-icon"><img src="<?php echo isset($categoryicon['category_icon']) ? $block->getBaseUrl().$categoryicon['category_icon'] : '' ?>"></img></div><br>
-                <?php echo $category->getName() ?>
-            </a>
-        </div>
-    <?php endforeach ?>
-</div>
+            <div class="div1 <?php echo $activeCategory  ?>">
+                <a href="<?php echo $categoryUrl[$category->getId()] ?>">
+                    <?php $categoryicon = $categoryObject->get($category->getId())->getData() ?>
+                    <div class="category-icon"><img src="<?php echo isset($categoryicon['category_icon']) ? $block->getBaseUrl().$categoryicon['category_icon'] : '' ?>"></img></div><br>
+                    <?php echo $category->getName() ?>
+                </a>
+            </div>
+        <?php endforeach ?>
+    </div>
+<?php endif ?>
+
 
 <div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $brand):?>
