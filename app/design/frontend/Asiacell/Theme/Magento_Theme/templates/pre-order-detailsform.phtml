@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="row">
+        <div class="col-xl-8 mx-auto preordertoptext">
+            <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('preorder_topinfo')->toHtml();?> 
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-6 mx-auto">
+            <div class="shareyourdetils">
+                <div class="headsection">
+                    <h2>Share your details</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ac porta torto</p>
+                </div>
+                <form>
+                    <div class="control _with-tooltip form-floating">
+                         <input class="input-text form-control" type="text">
+                        <label class="label">First Name</label>
+                    </div>
+                    <div class="control _with-tooltip form-floating">
+                         <input class="input-text form-control" type="text">
+                        <label class="label">Last Name</label>
+                    </div>
+                    <div class="control _with-tooltip form-floating">
+                         <input class="input-text form-control" type="text">
+                        <label class="label">Email</label>
+                    </div>
+                    <div class="control _with-tooltip form-floating">
+                         <input class="input-text form-control" type="tel">
+                        <label class="label">Phone Number</label>
+                    </div>
+                    <div class="control _with-tooltip form-floating">
+                         <input class="input-text form-control" type="tel">
+                        <label class="label">CIVIL ID</label>
+                    </div>
+                    <div class="cta">
+                        <input type="submit" value="save">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('Pre_Order_Staticinfor')->toHtml();?> 
+
+<div class="container">
+    <div class="preorderbottom">
+        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('cart_bottom')->toHtml();?> 
+    </div>
+</div>
