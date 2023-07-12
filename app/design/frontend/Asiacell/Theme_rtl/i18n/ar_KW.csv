@@ -15317,3 +15317,5 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Please enter a date from the past.","Please enter a date from the past.",lib,web
 "custom.definition","custom.definition",lib,web
 "component.behaviours","component.behaviours",lib,web
+"Subscribe","سەبسکرایب بکەن"
+"Add to Cart","زیادی بکە بۆ کارتەکە"
