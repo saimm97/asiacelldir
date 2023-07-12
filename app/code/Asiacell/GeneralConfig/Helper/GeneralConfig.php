@@ -14,6 +14,7 @@ use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Customer\Model\Session;
+use Asiacell\SimPurchase\Helper\SimPurchaseData;
 
 /**
  * General Configuration Helper
@@ -21,15 +22,10 @@ use Magento\Customer\Model\Session;
 class GeneralConfig extends AbstractHelper
 {
     const GENERATED_TOKEN = 'asiacell_general_configuration/token_configuration/token';
-
     const MERCHANT_API_KEY = 'asiacell_general_configuration/general_configuration/merchant_api_key';
-
     const CHANNEL_ID = 'asiacell_general_configuration/general_configuration/channel_id';
-
     const ENVIRONMENT_MODE = 'asiacell_general_configuration/general_configuration/environment';
-
     const PRODUCTION_URL = 'asiacell_general_configuration/general_configuration/production_url';
-
     const SANDBOX_URL = 'asiacell_general_configuration/general_configuration/sandbox_url';
 
     /**
@@ -48,20 +44,28 @@ class GeneralConfig extends AbstractHelper
     protected $_customerSession;
 
     /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseHelperData;
+
+    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
-     * @param Session
+     * @param Session $customerSession
+     * @param SimPurchaseData $simPurchaseHelperData
      */
     public function __construct(
         Context $context,
         WriterInterface $configWriter,
         TypeListInterface $cacheTypeList,
         Session $customerSession,
+        SimPurchaseData $simPurchaseHelperData
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
         $this->_customerSession = $customerSession;
+        $this->_simPurchaseHelperData = $simPurchaseHelperData;
         parent::__construct($context);
     }
 
@@ -184,5 +188,34 @@ class GeneralConfig extends AbstractHelper
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Token Authentication Data => ' . print_r($data, true));
+    }
+
+    public function callAPIRequest($api_request = '')
+    {
+        $token = $this->getGeneratedToken();
+        $merchantApiKey = $this->getMerchantApiKey();
+        $authToken = "Bearer ".$token;
+        $hostURL = $this->getHostURL();
+        $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
+        $searchNumberAPI = $hostURL.$searchAPI;
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+        CURLOPT_URL => $searchNumberAPI,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => $api_request,
+        CURLOPT_HTTPHEADER => array(
+            'Content-Type: application/json; charset=utf-8',
+            'x-apikey: '.$merchantApiKey,
+            'Authorization: '.$authToken
+          ),
+        ));
+        
+        return $response = curl_exec($curl);
     }
 }

@@ -15,6 +15,7 @@ require(['jquery'], function($) {
     });
 
     if (screen.width <= 769) {
+        $('.filter-content').hide();
         $('.filter-title').click(function () {
             if($('.filter-content').is(':hidden')) {
                 $('.filter-content').show();

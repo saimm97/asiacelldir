@@ -241,7 +241,7 @@ define([
         showShippingWithAddressForm: function() {
             var methodCode = this.source.get('params.methodCode');
             if (methodCode !== '') {
-                if (methodCode === 'flatrate') {
+                if (methodCode === 'storepickup') {
                     $('#checkout-step-shipping .field.addresses').hide();
                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                     $('#checkout-step-shipping #shipping-new-address-form').hide();

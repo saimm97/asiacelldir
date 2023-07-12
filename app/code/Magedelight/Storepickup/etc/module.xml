@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+
+<!--
+/**
+* Magedelight
+* Copyright (C) 2019 Magedelight <info@magedelight.com>
+*
+* @category Magedelight
+* @package Magedelight_Storepickup
+* @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+* @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+* @author Magedelight <info@magedelight.com>
+*/
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="Magedelight_Storepickup" setup_version="1.0.5">
+        <sequence>
+        	<module name="Magedelight_Base"/>
+            <module name="Magento_Theme"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_Core"/>
+            <module name="Magento_Backend"/>
+            <module name="Magento_Sales"/>
+            <module name="Magento_Shipping"/>
+        </sequence>
+    </module>
+</config>

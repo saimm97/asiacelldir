@@ -1,0 +1,52 @@
+<?php
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundThis
+// phpcs:disable Magento2.Files.LineLength.MaxExceeded
+// phpcs:disable Magento2.Security.LanguageConstruct.DirectOutput
+// phpcs:disable
+$enabled = $block->getViewModel()->showProductAvailability();
+$stores = $block->getViewModel()->getAllValidateStoreIds();
+if ($enabled && count($stores)):
+    ?>
+<div class="store-information">
+    <div id="store-information-button">
+        <span><?=/* @noEscape */ __('View Pickup Points') ?></span>
+    </div>
+    <div id="store-information-list" >
+        <?php foreach ($stores as $store):?>
+            <div class="store-column">
+                <div class="store-inner-column">
+                    <div class="store-name">
+                        <h3><?= /* @noEscape */__($store->getStorename()) ?></h3>
+                    </div>
+                    <div class="store-address">
+                        <p><?=/* @noEscape */__($block->getViewModel()->filterOutputHtml($store->getAddress()).', '.$store->getCity().', '.$store->getRegion().', '.$store->getZipcode()) ?></p>
+                        <p><?=/* @noEscape */__($block->getViewModel()->getCountryByCode($store->getCountryId())) ?></p>
+                    </div>
+                    <?php if ($store->getPhoneFrontendStatus()): ?>
+                    <div class="store-contact">
+                        <p><?=/* @noEscape */ __($store->getTelephone()) ?></p>
+                    </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+<?php endif ?>
+<script type="text/x-magento-init">
+{
+    "#store-information-button": {
+        "Magedelight_Storepickup/js/product/view/list" : {}
+    }
+}
+</script>

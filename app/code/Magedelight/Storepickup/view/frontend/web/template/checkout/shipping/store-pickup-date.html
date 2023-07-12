@@ -1,0 +1,40 @@
+<!--
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+-->
+
+<div id="pickup-date-block" data-bind="visible: canVisibleDateBlock">
+    <label class="pickup-date-label">
+        <span id="pickup-date-label" data-bind="i18n: 'Pickup Date'"></span>
+    </label>
+    <input class="field required"
+           data-validate="{required:true}"
+           type="text"
+           id="pickup-date"
+           data-bind="datepicker: true, event: {change: changeStoreTime()}"
+           name="pickup_date"
+           placeholder="Select Pickup Date"
+           readonly="true"/><br>
+
+    <div class="store-time" data-bind="visible: canVisibleTimeBlock">
+        <label class="store-time-label" ><span id="store-time" data-bind="i18n: 'Select Time'"></span></label>
+        <select name="store_time"
+                class="field required"
+                data-validate="{required:true}"
+                data-bind="
+                          options: getStoreTimeOption(),
+                          optionsValue: 'value',
+                          optionsText: 'label',
+                          optionsCaption: $t('Select a Time Slot'),
+                          value: storeTimeOptionValue">
+        </select>
+    </div>
+</div>

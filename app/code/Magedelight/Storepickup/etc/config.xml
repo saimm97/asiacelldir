@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+
+<!--
+/**
+* Magedelight
+* Copyright (C) 2019 Magedelight <info@magedelight.com>
+*
+* @category Magedelight
+* @package Magedelight_Storepickup
+* @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+* @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+* @author Magedelight <info@magedelight.com>
+*/
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+	<default>
+		<magedelight_storepickup>
+			<general>
+				<enable>1</enable>
+				<allowguestcustomer>1</allowguestcustomer>
+			</general>
+			<timesloat>
+				<enable_pickup_date>1</enable_pickup_date>
+				<timesloatenable>1</timesloatenable>
+				<timeratio>30</timeratio>
+			</timesloat>
+		</magedelight_storepickup>
+		<carriers>
+			<storepickup>
+				<model>Magedelight\Storepickup\Model\Carrier\Storepickup</model>
+				<active>1</active>
+				<title>Storepickup</title>
+				<name>StorePickup</name>
+				<price>5.00</price>
+				<specificerrmsg>This shipping method is not available. To use this shipping method, please contact us.</specificerrmsg>
+				<sallowspecific>0</sallowspecific>
+			</storepickup>
+		</carriers>
+	</default>
+</config>

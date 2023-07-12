@@ -95,8 +95,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
 
         $method->setMethod($this->_code);
         $method->setMethodTitle($this->getConfigData('name'));
-        //$shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('price');
-        $shippingCost = (float)$this->getConfigData('fee');
+        $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
+        //$shippingCost = (float)$this->getConfigData('fee');
         $method->setPrice($shippingCost);
         $method->setCost($shippingCost);
 

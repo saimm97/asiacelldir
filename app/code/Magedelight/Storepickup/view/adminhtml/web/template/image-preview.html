@@ -1,0 +1,42 @@
+<!--
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+-->
+
+<div class="file-uploader-summary">
+    <div class="file-uploader-preview">
+        <a attr="href: $parent.getFilePreview($file)" target="_blank">
+            <img
+                    class="preview-image"
+                    tabindex="0"
+                    event="load: $parent.onPreviewLoad.bind($parent)"
+                    attr="
+                    src: $parent.getFilePreview($file),
+                    alt: $file.name">
+        </a>
+
+        <div class="actions">
+            <button
+                    type="button"
+                    class="action-remove"
+                    data-role="delete-button"
+                    attr="title: $t('Delete image')"
+                    click="$parent.removeFile.bind($parent, $file)">
+                <span translate="'Delete image'"/>
+            </button>
+        </div>
+    </div>
+
+    <div class="file-uploader-filename" text="$file.name"/>
+    <div class="file-uploader-meta">
+        <text args="$file.previewWidth"/>x<text args="$file.previewHeight"/>
+    </div>
+</div>
