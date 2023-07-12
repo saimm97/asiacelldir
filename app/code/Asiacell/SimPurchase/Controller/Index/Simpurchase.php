@@ -159,12 +159,13 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
+            $quote->collectTotals()->save();
 
-//            $quoteShippingAddress = $quote->getShippingAddress();
-//            $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
-//            $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
-//            $quoteShippingAddress->setShippingAmount(0);
-//            $quoteShippingAddress->setBaseShippingAmount(0);
+            $quoteShippingAddress = $quote->getShippingAddress();
+            $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
+            $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
+            $quoteShippingAddress->setShippingAmount(0);
+            $quoteShippingAddress->setBaseShippingAmount(0);
 
             $quote->collectTotals()->save();
 

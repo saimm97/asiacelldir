@@ -757,7 +757,7 @@
                      $('.swapNumberFormatError').show();
                      e.preventDefault();
                      return false;
-                 }else if(swapNumber < '7'){
+                 }else if(swapNumber.length < '8'){
                      $('.swapNumberLengthError').show();
                      e.preventDefault();
                      return false;
@@ -768,7 +768,7 @@
                  if(/\D/.test(civilId)) {
                      $('.civilIdFormatError').show();
                      e.preventDefault();
-                 }else if(swapNumber < '8'){
+                 }else if(civilId.length < '7'){
                      $('.civilIdLengthError').show();
                      e.preventDefault();
                      return false;
