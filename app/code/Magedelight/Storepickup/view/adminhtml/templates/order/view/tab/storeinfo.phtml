@@ -1,0 +1,47 @@
+<?php
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundThis
+// phpcs:disable Magento2.Files.LineLength.MaxExceeded
+// phpcs:disable Magento2.Security.LanguageConstruct.DirectOutput
+// phpcs:disable
+?>
+
+<section class="admin__page-section" id="pickup-date-content">
+    <div class="admin__page-section-title">
+        <span class="title"><?=/* @noEscape */ $block->escapeHtml(__('Store Pickup Information')) ?></span>
+    </div>
+
+    <table class="admin__table-secondary order-account-information-table">
+        <tbody><tr>
+            <th><strong><?=/* @noEscape */__('Store Name') ?></strong></th>
+            <td><span><?=/* @noEscape */ __($block->getStoreName()) ?></span></td>
+        </tr>
+        <tr>
+            <th><strong><?=/* @noEscape */__('Pickup Address') ?></strong></th>
+            <td><span><?=/* @noEscape */ __($block->getStoreAddress()) ?></span></td>
+        </tr>
+        <tr>
+            <th><strong><?=/* @noEscape */__('Pickup Date') ?></strong></th>
+            <td><span><?=/* @noEscape */ __($block->getPickupDate()) ?></span></td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+<script type="text/javascript">
+    require(
+        ['jquery'],
+        function($) {
+            $('#pickup-date-content').insertAfter($('.order-view-billing-shipping'));
+        }
+    );
+</script>

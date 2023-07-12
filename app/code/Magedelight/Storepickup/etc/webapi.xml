@@ -1,0 +1,87 @@
+<?xml version="1.0" ?>
+
+<!--
+/**
+* Magedelight
+* Copyright (C) 2019 Magedelight <info@magedelight.com>
+*
+* @category Magedelight
+* @package Magedelight_Storepickup
+* @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+* @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+* @author Magedelight <info@magedelight.com>
+*/
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- Save store locator -->
+    <route method="POST" url="/V1/magedelight-storelocator/storelocator">
+        <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="save"/>
+        <resources>
+            <resource ref="Magedelight_Storelocator::Storelocator_save"/>
+        </resources>
+    </route>
+
+    <!-- Get store locator view -->
+    <route method="GET" url="/V1/magedelight-storelocator/storelocator/search">
+        <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="Magedelight_Storelocator::Storelocator_view"/>
+        </resources>
+    </route>
+
+    <!-- Get store locator view by id -->
+    <route method="GET" url="/V1/magedelight-storelocator/storelocator/:storelocatorId">
+        <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="getById"/>
+        <resources>
+            <resource ref="Magedelight_Storelocator::Storelocator_view"/>
+        </resources>
+    </route>
+
+    <!-- Save store locator by id -->
+<!--    <route method="PUT" url="/V1/magedelight-storelocator/storelocator/:storelocatorId">-->
+<!--        <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="save"/>-->
+<!--        <resources>-->
+<!--            <resource ref="Magedelight_Storelocator::Storelocator_update"/>-->
+<!--        </resources>-->
+<!--    </route>-->
+
+    <!-- Delete store locator -->
+    <route method="DELETE" url="/V1/magedelight-storelocator/storelocator/:storelocatorId">
+        <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="deleteById"/>
+        <resources>
+            <resource ref="Magedelight_Storelocator::Storelocator_delete"/>
+        </resources>
+    </route>
+
+    <!-- Get all store information -->
+    <route url="/V1/magedelight_storepickup/guest-carts/get-store-information" method="GET">
+        <service class="Magedelight\Storepickup\Api\StoreInformationManagementInterface" method="getStoreInformation"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <!-- Get store information by id -->
+    <route url="/V1/magedelight_storepickup/guest-carts/:storeloctorId/get-store-information-by-id" method="POST">
+        <service class="Magedelight\Storepickup\Api\StoreInformationManagementInterface" method="getStoreInformationById"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <!-- Get store holiday information -->
+    <route url="/V1/magedelight_storepickup/guest-carts/:storeloctorId/get-store-holiday-information" method="POST">
+        <service class="Magedelight\Storepickup\Api\StoreInformationManagementInterface" method="getStoreHolidayInformation"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+
+    <!-- Get store Time information -->
+    <route url="/V1/magedelight_storepickup/guest-carts/:storeloctorId/get-store-time-information" method="POST">
+        <service class="Magedelight\Storepickup\Api\StoreInformationManagementInterface" method="getStoreTimeInformation"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+</routes>

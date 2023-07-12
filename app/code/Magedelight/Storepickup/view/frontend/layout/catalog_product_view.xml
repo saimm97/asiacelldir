@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+-->
+
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <referenceContainer name="product.info.stock.sku" >
+        <block name="product.view.store" template="Magedelight_Storepickup::product/view/store.phtml" ifconfig="magedelight_storepickup/general/enable">
+            <arguments>
+                <argument name="view_model" xsi:type="object">Magedelight\Storepickup\ViewModel\StoreList</argument>
+            </arguments>
+        </block>
+    </referenceContainer>
+</page>

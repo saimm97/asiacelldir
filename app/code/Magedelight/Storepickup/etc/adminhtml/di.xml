@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+* Magedelight
+* Copyright (C) 2017 Magedelight <info@Magedelight.com>
+*
+* @category Magedelight
+* @package Magedelight_Storepickup
+* @copyright Copyright (c) 2017 Mage Delight (http://www.Magedelight.com/)
+* @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+* @author Magedelight <info@Magedelight.com>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Backend\Model\Menu\Item">
+        <plugin name="md_storepickup_menu_item_newtab" type="Magedelight\Storepickup\Plugin\Magento\Backend\Model\Menu\Item" />
+    </type>
+
+    <type name="Magento\Sales\Block\Adminhtml\Order\View\History">
+        <plugin name="md_storepickup_remove_order_statua" type="Magedelight\Storepickup\Plugin\Order\View\History" />
+    </type>
+</config>
