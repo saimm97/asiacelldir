@@ -13,6 +13,7 @@ use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Cache\TypeListInterface;
+use Magento\Customer\Model\Session;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
 
 /**
@@ -38,6 +39,11 @@ class GeneralConfig extends AbstractHelper
     protected $_cacheTypeList;
 
     /**
+     * @var Session
+     */
+    protected $_customerSession;
+
+    /**
      * @var SimPurchaseData
      */
     protected $_simPurchaseHelperData;
@@ -46,15 +52,19 @@ class GeneralConfig extends AbstractHelper
      * @param Context $context,
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
+     * @param Session $customerSession
+     * @param SimPurchaseData $simPurchaseHelperData
      */
     public function __construct(
         Context $context,
         WriterInterface $configWriter,
         TypeListInterface $cacheTypeList,
+        Session $customerSession,
         SimPurchaseData $simPurchaseHelperData
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
+        $this->_customerSession = $customerSession;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
         parent::__construct($context);
     }
@@ -149,6 +159,22 @@ class GeneralConfig extends AbstractHelper
         } else {
             return 'OTHER DEVICE';
         }
+    }
+
+    /**
+     * Get customer phone number
+     * 
+     */
+    public function getCustomerNumber()
+    {
+        $msisdn = '';
+        if ($this->_customerSession->isLoggedIn()) {
+            $customer = $this->_customerSession->getCustomer();
+            $msisdn = $customer->getMobileNumber();
+        } else {
+            $msisdn = '9647702119995';
+        }
+        return $msisdn;
     }
 
     /**
