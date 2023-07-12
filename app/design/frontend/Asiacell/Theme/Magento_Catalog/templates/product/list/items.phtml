@@ -188,7 +188,7 @@ $_item = null;
                 <?php if ($type == 'related' && $canItemsAddToCart):?>
                 <?php endif; ?>
                 <div class="products wrapper grid products-grid  products-<?= $block->escapeHtmlAttr($type) ?>">
-                    <div class="products list items product-items related-products owl-carousel owl-theme">
+                    <div id="relatedproducts" class="products list items product-items owl-carousel owl-theme">
                         <?php foreach ($items as $_item):?>
                             <?php $available = ''; ?>
                             <?php if (!$_item->isComposite() && $_item->isSaleable() && $type == 'related'):?>
@@ -300,10 +300,10 @@ $_item = null;
                                 </div>
                             </div>
                             </div>
-                            <!-- </li> -->
+                           
                         <?php endforeach ?>
                     </div>
-                    <!-- </ol> -->
+                   
                 </div>
             </div>
         </div>
@@ -319,29 +319,33 @@ $_item = null;
             </script>
         <?php endif;?>
         <?php endif;?>
+
 <script>
-    require(
-    ['jquery', 'owl-carousel'], 
-    function($) {
-        $('.related-products').owlCarousel({
-            loop:false,
-            margin:22,
-            nav:false,
-            dots:true,
-            responsive:{
-                0:{
-                    items:2
-                },
-                600:{
-                    items:3
-                },
-                1024:{
-                    items:4
-                },
-                1139:{
-                    items:4
-                }
-            }
-        })
+    require(['jquery', 'owl-carousel'], function($) {
+    $(document).ready(function() {
+        $('#relatedproducts').owlCarousel({
+  margin: 22,
+  responsiveClass: true,
+  nav: false,
+  dots:true,
+  responsive: {
+    0: {
+      items: 1
+    },
+
+    600: {
+      items: 3
+    },
+
+    1024: {
+      items: 4
+    },
+
+    1366: {
+      items: 4
+    }
+  }
+        });
     });
+});
 </script>
