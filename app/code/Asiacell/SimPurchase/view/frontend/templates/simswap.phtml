@@ -24,18 +24,9 @@ $formData = $simswapblock->getFormData();
 $customerId = $block->getCustomerId();
 $customerLoggedIn = $block->isCustomerLoggedIn();
 $customerData = $block->getCustomerData();
-
-
-$addressRepository = $objectManager->get('Magento\Customer\Api\AddressRepositoryInterface');
-
-if ($customerLoggedIn) {
-    $searchCriteria = $objectManager->get('Magento\Framework\Api\SearchCriteriaBuilder')
-        ->addFilter('parent_id', $customerId)
-        ->create();
-    $customerAddresses = $addressRepository->getList($searchCriteria)->getItems();
-}
-
+$customerAddresses = $block->getCustomerAddresses();
 ?>
+
 <form class="form sim-swap-form row col-xl-12"
       action=<?php echo $this->getUrl('simpurchase/index/simswap'); ?>
       method="post"
@@ -81,7 +72,7 @@ if ($customerLoggedIn) {
                            class="input-text form-control"
                            maxlength="8"
                            data-validate="{required:true}">
-                    <small class='swapNumberFormatError' style='color: red;'>Digits Allowed Only</small>
+                    <small class='swapNumberFormatError' style='color: red;'>Digits Allowed Only</small><br>
                     <small class='swapNumberLengthError' style='color: red;'>Sim Number Digits Length should be  8</small>
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 </div>
@@ -259,10 +250,13 @@ if ($customerLoggedIn) {
                                        value="<?= $escaper->escapeHtmlAttr($formData->getTelephone()) ?>"
                                        title="telephone"
                                        id="telephone"
+                                       maxlength="10"
                                        class="input-text validate-zip-international form-control" >
                                 <label for="telephone" class="label">
                                     <span>Telephone</span>
                                 </label>
+                                <small class='telephoneFormatError' style='color: red;'>Digits Allowed Only</small><br>
+                                <small class='telephoneLengthError' style='color: red;'>Telephone Digits Length should be 10</small>
                             </div>
 
 
@@ -284,9 +278,9 @@ if ($customerLoggedIn) {
                                            id="street_1"
                                            class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
 
-                                <label for="street_1" class="label">
-                                    <span>Street</span>
-                                </label>
+                                    <label for="street_1" class="label">
+                                        <span>Street</span>
+                                    </label>
                                     <div class="nested" style="display:none;">
                                         <?php
                                         $_streetValidationClass = $_streetValidationClass !== null ?
