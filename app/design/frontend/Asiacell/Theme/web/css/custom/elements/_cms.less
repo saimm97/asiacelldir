@@ -64,3 +64,78 @@
     background: #000;
     color: #fff;
 }
+
+.opc-payment .payment-group .actions-toolbar {
+    display: flex !important;
+    justify-content: space-between;
+}
+.opc-payment .payment-group .actions-toolbar::before, .opc-payment .payment-group .actions-toolbar::after {display:none;}
+.opc-payment .payment-group .actions-toolbar button.action {border:none}
+.opc-payment .payment-group .actions-toolbar button.action.action-cancel {
+    border: solid 1px #E82228;
+    color: #E82228;
+        margin-top:0;
+}
+
+.customer-account-forgotpassword {
+    .page-title-wrapper {
+        display: none;
+    }
+}
+
+.forgetpasscustom {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    box-shadow: 0 2px 6px #aaa;
+    border-radius: 4px;
+    margin-top: 70px;
+    padding: 50px;
+    margin-bottom: 40px;
+    .headsection {
+        h2 {
+            color: #000000;
+            font-size: 2.8rem;
+            line-height: 5.5rem;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+    }
+    .form.password.forget {
+        min-width: 100%;
+        .field.note {
+            font-size: 1.4rem;
+            padding-bottom: 30px;
+        }
+        .field {
+            margin: 0;
+        }
+        label.label {
+            width: 100%;
+            text-align: left;
+            float: none;
+            display: block;
+            span {
+                color: #999999;
+                font: 12px/21px 'IRANYekanRd Black', sans-serif;
+                margin-bottom: 5px;
+                text-transform: uppercase;
+            }
+        }
+        .control {
+            width: 100%;
+        }
+        .actions-toolbar {
+            .primary {
+                width: 100%;
+                button {
+                    cursor: pointer;
+                    font-family: 'IRANYekanRd Regular', sans-serif;
+                    font-size: 1.6rem;
+                    font-weight: 500;
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
