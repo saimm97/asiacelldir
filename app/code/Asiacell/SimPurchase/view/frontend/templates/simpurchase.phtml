@@ -782,9 +782,12 @@
                  $("#telephone").val(selectedValue.data("telephone"));
                  $("#street_1").val(selectedValue.data("street"));
                  $("#country").val(selectedValue.data("country_id"));
-                 // $("#region_id").val(selectedValue.data("region_id"));
                  $("#city").val(selectedValue.data("city"));
                  $("#zip").val(selectedValue.data("postcode"));
+             }
+
+             if ($('#save_address_book').is(':checked')) {
+                 $('#save_to_address_book_flag').val("true");
              }
 
          });
