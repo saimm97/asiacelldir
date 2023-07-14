@@ -116,7 +116,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],
                 'telephone' => $simswapDetails['telephone'],
-                'region_id' => "6"
+                'region_id' => ""
             ];
 
             $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
