@@ -711,6 +711,8 @@
          $('.swapNumberLengthError').hide();
          $('.civilIdFormatError').hide();
          $('.civilIdLengthError').hide();
+         $('.telephoneFormatError').hide();
+         $('.telephoneLengthError').hide();
 
          $('#country').addClass('form-floating');
 
@@ -749,8 +751,17 @@
          });
 
          $('#form-validate').submit(function(e){
+             $('.swapNumberFormatError').hide();
+             $('.swapNumberLengthError').hide();
+             $('.civilIdFormatError').hide();
+             $('.civilIdLengthError').hide();
+             $('.telephoneFormatError').hide();
+             $('.telephoneLengthError').hide();
+
+
              let swapNumber = $("#swap-number").val();
              let civilId = $("#civil-id").val();
+             let telephoneNumber = $("#telephone").val();
 
              if(swapNumber != ""){
                  if(/\D/.test(swapNumber)) {
@@ -770,6 +781,18 @@
                      e.preventDefault();
                  }else if(civilId.length < '7'){
                      $('.civilIdLengthError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if(telephoneNumber != ""){
+                 if(/\D/.test(telephoneNumber)) {
+                     $('.telephoneFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }else if(telephoneNumber.length < '10'){
+                     $('.telephoneLengthError').show();
                      e.preventDefault();
                      return false;
                  }
