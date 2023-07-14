@@ -118,20 +118,23 @@ class AddAsiacellStores
                         "resultdesc": "successfully",
                         "Id": "7601a55849b546458a63cbd8d37b63f2",
                         "Result": [
-                            {"id":11020,"open":true,"name":{"ar":"متجر اسيا سليمانية","en":"ASIA store / Sulaymaniyah","ku":"ASIA store / Sulaymaniyah","sw":null},"city_id":5013,"city":{"ar":"سليمانية","en":"Sulaymaniyah","ku":"سلێمانیە","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}}
-                            {"id":10817,"open":true,"name":{"ar":"متجر اسيا بغداد","en":"ASIA store / Baghdad","ku":"ASIA store / Baghdad","sw":null},"city_id":1,"city":{"ar":"بغداد","en":"Baghdad","ku":"به غدا","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}}
+                            {"id":11020,"open":true,"name":{"ar":"متجر اسيا سليمانية","en":"ASIA store / Sulaymaniyah","ku":"ASIA store / Sulaymaniyah","sw":null},"city_id":5013,"city":{"ar":"سليمانية","en":"Sulaymaniyah","ku":"سلێمانیە","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}},
+                            {"id":10817,"open":true,"name":{"ar":"متجر اسيا بغداد","en":"ASIA store / Baghdad","ku":"ASIA store / Baghdad","sw":null},"city_id":1,"city":{"ar":"بغداد","en":"Baghdad","ku":"به غدا","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}},
                             {"id":11015,"open":true,"name":{"ar":"متجر اسيا نجف","en":"ASIA store / Najaf","ku":"ASIA store / Najaf","sw":null},"city_id":5007,"city":{"ar":"نجف","en":"Al Najaf","ku":"نجف","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}}
                         ]
                     }';
                     $responseDataDecoded = $this->_json->unserialize($testJson); */
                     //$this->saveLog($responseDataDecoded);
-                    $result = $this->prepareData($responseDataDecoded, $shopIds);
-                    $this->saveLog("result");
-                    $this->saveLog($result);
-                    $model->loadPost($result);
-                    $model->save();
-                    $this->saveLog("Store has been saved.");
-                    $this->saveLog($model->getData());
+                    $storesResult = $this->prepareData($responseDataDecoded, $shopIds);
+                    if (!empty($storesResult)) {
+                        foreach ($storesResult as $store) {
+                            $storeLocator = $this->_storelocatorFactory->create();
+                            $storeLocator->loadPost($store);
+                            $storeLocator->save();
+                            $this->saveLog("Store has been saved.");
+                            $this->saveLog($model->getData());
+                        }
+                    }
                 } catch (LocalizedException $e) {
                     $this->saveLog("Localized Error");
                     $this->saveLog($e->getMessage());
@@ -163,11 +166,10 @@ class AddAsiacellStores
             $this->saveLog($allShopData);
             foreach ($allShopData as $key => $shopData) {
                 if (isset($shopData["id"])) {
-                    $resultData['shopid'] = $shopData["id"];
                     if (!empty($shopIds)) {
-                        $this->saveLog($shopIds);
                         foreach ($shopIds as $shopId) {
-                            if ($shopId['shopid'] === $shopData["id"]) {
+                            if ($shopId['shopid'] == $shopData["id"]) {
+                                $this->saveLog($shopData);
                                 unset($allShopData[$key]);
                             }
                         }
@@ -177,75 +179,76 @@ class AddAsiacellStores
 
             $this->saveLog("Shop data after filter");
             $this->saveLog($allShopData);
+            //exit;
             if (!empty($allShopData)) {
-                foreach ($allShopData as $shopData) {
+                foreach ($allShopData as $key => $shopData) {
                     if (isset($shopData["id"])) {
-                        $resultData['shopid'] = $shopData["id"];
+                        $resultData[$key]['shopid'] = $shopData["id"];
                     }
                     if (isset($shopData["open"])) {
-                        $resultData['is_active'] = (boolean)$shopData["open"];
+                        $resultData[$key]['is_active'] = (boolean)$shopData["open"];
                     }
                     if (isset($shopData["name"])) {
                         //$storeName = $this->_json->unserialize($shopData['name']);
                         $storeName = $shopData['name'];
                         if (isset($storeName['en'])) {
-                            $resultData['storename'] = $storeName['en'];
-                            $resultData['address'] = $storeName['en'];
+                            $resultData[$key]['storename'] = $storeName['en'];
+                            $resultData[$key]['address'] = $storeName['en'];
                             $urlKey = preg_replace('/\s+/', ' ', strtolower($storeName['en']));
                             $urlKey = str_replace(array( '\'', '/', '"', ',' , ';', '<', '>' ), '', $urlKey);
                             $urlKey = str_replace(" ", '-', $urlKey);
                             $urlKey = str_replace(" ", '', $urlKey);
                             $urlKey = str_replace("--", '-', $urlKey);
-                            $resultData['url_key'] = $urlKey;
+                            $resultData[$key]['url_key'] = $urlKey;
                             $storeEmail = str_replace("-", '', $urlKey);
-                            $resultData['storeemail'] = $storeEmail."@asiacell.com";
+                            $resultData[$key]['storeemail'] = $storeEmail."@asiacell.com";
                         }
                         if (isset($storeName['ar'])) {
-                            $resultData['storename_ar'] = $storeName['ar'];
+                            $resultData[$key]['storename_ar'] = $storeName['ar'];
                         }
                         if (isset($storeName['ku'])) {
-                            $resultData['storename_ku'] = $storeName['ku'];
+                            $resultData[$key]['storename_ku'] = $storeName['ku'];
                         }
                     }
                     if (isset($shopData["city"])) {
                         //$storeCity = $this->_json->unserialize($shopData['city']);
                         $storeCity = $shopData['city'];
                         if (isset($storeCity['en'])) {
-                            $resultData['city'] = $storeCity['en'];
+                            $resultData[$key]['city'] = $storeCity['en'];
                         }
                         if (isset($storeCity['ar'])) {
-                            $resultData['city_ar'] = $storeCity['ar'];
+                            $resultData[$key]['city_ar'] = $storeCity['ar'];
                         }
                         if (isset($storeCity['ku'])) {
-                            $resultData['city_ku'] = $storeCity['ku'];
+                            $resultData[$key]['city_ku'] = $storeCity['ku'];
                         }
                     }
                     if (isset($shopData["city_id"])) {
-                        $resultData['city_id'] = $shopData['city_id'];
+                        $resultData[$key]['city_id'] = $shopData['city_id'];
                     }
                     if (isset($shopData["location"])) {
                         //$location = $this->_json->unserialize($shopData['location']);
                         $location = $shopData['location'];
                         if (isset($location['latitude'])) {
-                            $resultData['latitude'] = $location['latitude'];
+                            $resultData[$key]['latitude'] = $location['latitude'];
                         }
                         if (isset($location['longitude'])) {
-                            $resultData['longitude'] = $location['longitude'];
+                            $resultData[$key]['longitude'] = $location['longitude'];
                         }
                     }
+                    $resultData[$key]['conditions_serialized'] = json_encode(array(
+                        "type" => "Magento\\CatalogRule\\Model\\Rule\\Condition\\Combine",
+                        "attribute" => null,
+                        "operator"=> null,
+                        "value" => "1",
+                        "is_value_processed"=> null,
+                        "aggregator" => "all"
+                    ));
+                    $resultData[$key]['_first_store_id'] = 0;
+                    $resultData[$key]['store_code'] = "admin";
+                    $resultData[$key]['store_ids'][0] = 0;
+                    $resultData[$key]['country_id'] = 'IQ';
                 }
-                $resultData['conditions_serialized'] = json_encode(array(
-                    "type" => "Magento\\CatalogRule\\Model\\Rule\\Condition\\Combine",
-                    "attribute" => null,
-                    "operator"=> null,
-                    "value" => "1",
-                    "is_value_processed"=> null,
-                    "aggregator" => "all"
-                ));
-                $resultData['_first_store_id'] = 0;
-                $resultData['store_code'] = "admin";
-                $resultData['store_ids'][0] = 0;
-                $resultData['country_id'] = 'IQ';
                 $this->saveLog("Before return result data");
                 $this->saveLog($resultData);
             }
