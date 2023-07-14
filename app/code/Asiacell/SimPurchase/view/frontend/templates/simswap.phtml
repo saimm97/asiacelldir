@@ -372,11 +372,13 @@ $customerAddresses = $block->getCustomerAddresses();
                                        value="<?= $escaper->escapeHtmlAttr($formData->getPostcode()) ?>"
                                        title="Postcode"
                                        id="zip"
+                                       maxlength="6"
                                        class="input-text validate-zip-international form-control
                                 <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
                                 <label for="zip" class="label">
                                     <span>Postcode</span>
                                 </label>
+                                <small class='postcodeFormatError' style='color: red;'>Digits Allowed Only</small>
                             </div>
 
                             <?php if($customerLoggedIn): ?>

@@ -713,6 +713,7 @@
          $('.civilIdLengthError').hide();
          $('.telephoneFormatError').hide();
          $('.telephoneLengthError').hide();
+         $('.postcodeFormatError').hide();
 
          $('#country').addClass('form-floating');
 
@@ -757,6 +758,7 @@
              $('.civilIdLengthError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
+             $('.postcodeFormatError').hide();
 
 
              let swapNumber = $("#swap-number").val();
@@ -798,6 +800,13 @@
                  }
              }
 
+             if(postcode != ""){
+                 if(/\D/.test(postcode)) {
+                     $('.postcodeFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
 
              if (!$('#add-new-address').is(':checked')) {
                  let selectedValue = $("input[name='home-delivery-options']:checked");
