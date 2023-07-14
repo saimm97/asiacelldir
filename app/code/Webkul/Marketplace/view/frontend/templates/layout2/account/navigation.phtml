@@ -10,14 +10,14 @@
  */
 ?>
 <?php
-    $_helper = $block->getMpHelper();
-    $isPartner= $_helper->isSeller();
-    $magentoCurrentUrl = $block->getCurrentUrl();
-    $allow_pro_type=$_helper->getAllowedProductType();
-    $isSellerGroup = $_helper->isSellerGroupModuleInstalled();
-    $productNotificationCount = $block->getProductNotificationCount();
-    $orderNotificationCount = $block->getOrderNotificationCount();
-    $transactionCount = $block->getTransactionNotificationCount();
+$_helper = $block->getMpHelper();
+$isPartner= $_helper->isSeller();
+$magentoCurrentUrl = $block->getCurrentUrl();
+$allow_pro_type=$_helper->getAllowedProductType();
+$isSellerGroup = $_helper->isSellerGroupModuleInstalled();
+$productNotificationCount = $block->getProductNotificationCount();
+$orderNotificationCount = $block->getOrderNotificationCount();
+$transactionCount = $block->getTransactionNotificationCount();
 ?>
 <nav data-mage-init='{"Webkul_Marketplace/js/sellerNavigation": {}}' class="wk-mp-menu wk-mp-main">
     <ul id="wk-mp-nav">
@@ -25,12 +25,12 @@
             <?php if ($_helper->isAllowed('marketplace/account/dashboard')): ?>
                 <li class="wk-mp-item-dashboard level-0
                 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/account/dashboard')
-                ? "current active" : "";?>" id="wk-mp-menu-dashboard" >
+                    ? "current active" : "";?>" id="wk-mp-menu-dashboard" >
                     <a href="<?= $escaper->escapeUrl($block
-                    ->getUrl('marketplace/account/dashboard', ['_secure' => $block
-                    ->getRequest()->isSecure()])); ?>"
-                    class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/account/dashboard')
-                    ? "active" : "";?>">
+                        ->getUrl('marketplace/account/dashboard', ['_secure' => $block
+                            ->getRequest()->isSecure()])); ?>"
+                       class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/account/dashboard')
+                           ? "active" : "";?>">
                         <span><?= /* @noEscape */ __('Dashboard') ?></span>
                     </a>
                 </li>
@@ -39,24 +39,24 @@
                 <li class="nav item notification-link wk-mp-item-order level-0
                 <?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/order')
                 && (!strpos($magentoCurrentUrl, 'marketplace/order/shipping/'))
-                ? "current active" : "";?>" id="wk-mp-menu-order" >
+                    ? "current active" : "";?>" id="wk-mp-menu-order" >
                     <a href="<?= $escaper->escapeUrl($block
-                    ->getUrl('marketplace/order/history', ['_secure' => $block
-                    ->getRequest()->isSecure()])); ?>"
-                    class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/order')
-                     && (!strpos($magentoCurrentUrl, 'marketplace/order/shipping/')) ? "active" : "";?>">
+                        ->getUrl('marketplace/order/history', ['_secure' => $block
+                            ->getRequest()->isSecure()])); ?>"
+                       class="<?= /* @noEscape */ strpos($magentoCurrentUrl, 'marketplace/order')
+                       && (!strpos($magentoCurrentUrl, 'marketplace/order/shipping/')) ? "active" : "";?>">
                         <span><?= /* @noEscape */ __('Orders') ?></span>
                     </a>
                 </li>
             <?php endif; ?>
             <?php
-                $actions = ["marketplace/product/add", "marketplace/product/productlist",
+            $actions = ["marketplace/product/add", "marketplace/product/productlist",
                 "marketplace/product_attribute/new"];
-                ?>
+            ?>
             <?php if ($_helper->isAllowed($actions)): ?>
                 <li class="wk-mp-item-product level-0 <?= /* @noEscape */
                 strpos($magentoCurrentUrl, 'marketplace/product/') ? "current active" : "";?>"
-                 id="wk-mp-menu-product">
+                    id="wk-mp-menu-product">
                     <a href="#" onclick="return false;" class="">
                         <span><?= /* @noEscape */ __('Products')?></span>
                     </a>
@@ -73,8 +73,8 @@
                                         <?php if ($_helper->isAllowed('marketplace/product/add')): ?>
                                             <li class="level-2">
                                                 <a href="<?= $escaper->escapeUrl($block
-                                                ->getUrl('marketplace/product/add', ['_secure' => $block
-                                                ->getRequest()->isSecure()])); ?>">
+                                                    ->getUrl('marketplace/product/add', ['_secure' => $block
+                                                        ->getRequest()->isSecure()])); ?>">
                                                     <span><?= /* @noEscape */ __('Add Products') ?></span>
                                                 </a>
                                             </li>
@@ -82,8 +82,8 @@
                                         <?php if ($_helper->isAllowed('marketplace/product/productlist')): ?>
                                             <li class="level-2">
                                                 <a href="<?= $escaper->escapeUrl($block
-                                                ->getUrl('marketplace/product/productlist', ['_secure' => $block
-                                                ->getRequest()->isSecure()])); ?>">
+                                                    ->getUrl('marketplace/product/productlist', ['_secure' => $block
+                                                        ->getRequest()->isSecure()])); ?>">
                                                     <span><?= /* @noEscape */ __('My Products List') ?></span>
                                                 </a>
                                             </li>
@@ -92,8 +92,8 @@
                                             <?php if (strpos($allow_pro_type, 'configurable') !== false): ?>
                                                 <li class="level-2">
                                                     <a href="<?= $escaper->escapeUrl($block
-                                                    ->getUrl('marketplace/product_attribute/new', ['_secure' => $block
-                                                    ->getRequest()->isSecure()])); ?>">
+                                                        ->getUrl('marketplace/product_attribute/new', ['_secure' => $block
+                                                            ->getRequest()->isSecure()])); ?>">
                                                         <span><?= /* @noEscape */ __('Configurable Attribute') ?></span>
                                                     </a>
                                                 </li>
@@ -106,14 +106,15 @@
                     </div>
                 </li>
             <?php endif; ?>
+            <?= $block->getChildHtml('layout2_seller_account_navigation');?>
         <?php else: ?>
             <?= $block->getChildHtml('layout2_seller_account_navigation');?>
             <li class="wk-mp-item-order-shipping level-0 <?= /* @noEscape */
             strpos($magentoCurrentUrl, 'marketplace/account/becomeseller')
-            ? "current active" : "";?>" id="wk-mp-menu-becomeseller" >
+                ? "current active" : "";?>" id="wk-mp-menu-becomeseller" >
                 <a href="<?= $escaper->escapeUrl($block
-                ->getUrl('marketplace/account/becomeseller/', ['_secure' => $block
-                ->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */
+                    ->getUrl('marketplace/account/becomeseller/', ['_secure' => $block
+                        ->getRequest()->isSecure()])); ?>" class="<?= /* @noEscape */
                 strpos($magentoCurrentUrl, 'marketplace/account/becomeseller') ? "active" : "";?>">
                     <span><?= /* @noEscape */ __('Become Seller') ?></span>
                 </a>
