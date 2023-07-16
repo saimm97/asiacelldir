@@ -84,34 +84,34 @@ if ($logintypes=='email') {
                 <?php if (isset($type) && ($type == 'mobile' && $validate=true) || (isset($type) && $type == 'default')): ?>
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
-                        <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                        <p class='mobileFormatError' style='color: red;'>Digits Allowed Only</p>
-                        <p class='mobileLengthError' style='color: red;'>Mobile Number Digits Length should be  7</p>
+                        <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="<?= __("Enter Phone Number") ?>" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <p class='mobileFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></p>
+                        <p class='mobileLengthError' style='color: red;'><?= __("Mobile Number Digits Length should be 7") ?></p>
                     </div>
 
                 <?php else : ?>
                     <div class="field">
                         <label class="labels d-block" for="form3Example4cg"><?= __('EMAIL') ?></label>
-                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
-                        <p style='color: red;' id='emailError'>Enter a Valid Email</p>
+                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="<?= __("Enter Email") ?>" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <p style='color: red;' id='emailError'><?= __("Enter a Valid Email") ?></p>
                     </div>
 
                 <?php endif;?>
                 <div class="field">
                     <label class="labels d-block" for="hello"><?= __('NAME') ?></label>
-                    <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="Enter Name" />
-                    <p style='color: red;' id='nameError'>Enter a Valid Name</p>
+                    <input  type="text" id="firstname" name="firstname"  class="input-text mb-0" placeholder="<?= __("Enter Name") ?>" />
+                    <p style='color: red;' id='nameError'><?= __("Enter a Valid Name") ?></p>
                 </div>
                 <?php ?>
                 <?php if ((isset($type) && $type == 'email') || !$type): ?>
                     <div class="field">
                         <label class="labels d-block passLabel" for="form3Example4cg"><?= __('PASSWORD') ?></label>
-                        <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="Enter Password" />
+                        <input type="password" id="password" name="password"  class="input-text mb-0" placeholder="<?= __("Enter Password") ?>" />
                         <a id="showPassword" class="fa fa-eye"></a>
                     </div>
                     <div class="field mb-5">
                         <label class="labels d-block confirmLabel" for="form3Example4cg"><?= __('CONFIRM PASSWORD') ?></label>
-                        <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="Confirm Password" />
+                        <input type="password" id="confirmPassword" name="password_confirmation"  class="input-text mb-0" placeholder="<?= __("Confirm Password") ?>" />
                         <a id="showConfirmPassword" class="fa fa-eye"></a>
                     </div>
                 <?php endif; ?>
@@ -119,13 +119,13 @@ if ($logintypes=='email') {
                 <div class="field">
                     <?php if (isset($type) && $type == 'mobile' || (isset($type) && $type == 'default'))  : ?>
                         <label class="labels d-block" for="hello"><?= __('EMAIL(OPTIONAL)') ?></label>
-                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="Enter Email" />
-                        <p style='color: red;' id='emailError'>Enter a Valid Email</p>
+                        <input type="email" id="email" name="email"  class="input-text mb-0" placeholder="<?= __("Enter Email") ?>" />
+                        <p style='color: red;' id='emailError'><?= __("Enter a Valid Email") ?></p>
                     <?php else : ?>
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER(OPTIONAL)') ?></label>
-                        <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="Enter Phone Number" />
-                        <p class='mobileFormatError' style='color: red;'>Digits Allowed Only</p>
-                        <p class='mobileLengthError' style='color: red;'>Mobile Number Digits Length should be  7</p>
+                        <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="7" placeholder="<?= __("Enter Phone Number") ?>" />
+                        <p class='mobileFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></p>
+                        <p class='mobileLengthError' style='color: red;'><?= __("Mobile Number Digits Length should be 7") ?></p>
                     <?php endif ?>
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />
@@ -138,7 +138,7 @@ if ($logintypes=='email') {
                         <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
                         <span class="tickmark"></span>
                     </label>
-                    <p id="privacyError" style="color: red;">You need to agree Asiacell's Terms and Conditions</p>
+                    <p id="privacyError" style="color: red;"><?= __("You need to agree Asiacell's Terms and Conditions") ?></p>
                 </div>
             </div>
             <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />

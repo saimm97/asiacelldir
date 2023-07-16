@@ -20,7 +20,7 @@
         <div class="toolbar bottom-products" data-mage-init='{"productListToolbarForm":<?= /* @noEscape */ $widgetOptions?>}'>
             <?= $block->fetchView($block->getTemplateFile('Asiacell_ProductListing::product/list/toolbar/amount.phtml')) ?>
             <?= $block->getPagerHtml()?>
-            <a class="back-to-top-btn">Back to Top</a>
+            <a class="back-to-top-btn"><?= $block->escapeHtml(__('Back to Top')) ?></a>
         </div>
     <?php endif?>
 

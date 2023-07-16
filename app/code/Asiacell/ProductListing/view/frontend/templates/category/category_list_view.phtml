@@ -89,7 +89,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
                 endif ?>
                 <?php if ($brand->getData()["label"] == "All"): ?>
                     <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html' ?>">
-                        <h3>All Phones</h3>
+                        <h3><?= $block->escapeHtml(__('All Phones')) ?></h3>
                     </a>
                 <?php else: ?>
                     <a href="<?php echo $brandUrl ?>">

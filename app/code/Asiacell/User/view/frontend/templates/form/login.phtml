@@ -12,7 +12,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
 $blockinfo= $block->getLayout()->createBlock('\Magento\Customer\Block\Form\Login\Info');
 $registerUrl=$blockinfo->getCreateAccountUrl();
 ?>
-<?php $label='Mobile Number or Email'; 
+<?php $label='Mobile Number or Email';
 $baseUrl=$this->getBaseUrl();?>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
@@ -32,12 +32,12 @@ $baseUrl=$this->getBaseUrl();?>
             </div>
              <div id="nameresponce6"></div>
             <div class="field-set otp-resend-box">
-         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend PIN')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend PIN')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
             </div>
             <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
-    </div> 
- <!-- Ends --> 
+    </div>
+ <!-- Ends -->
 <div class="block block-customer-login " id="user-login">
     <div class="block-content" aria-labelledby="block-customer-login-heading">
         <form class="form form-login"
@@ -45,7 +45,7 @@ $baseUrl=$this->getBaseUrl();?>
               method="post"
               id="login-form"
               data-mage-init='{"validation":{}}'>
-            <?= $block->getBlockHtml('formkey') ?> 
+            <?= $block->getBlockHtml('formkey') ?>
             <h3 id="mobile-main" style="display: none;"><?php echo __("We need to verify you with a PIN number"); ?></h3>
             <fieldset class="fieldset login">
                  <div class="title-txt"><?= $block->escapeHtml(__('Login')) ?></div>
@@ -55,13 +55,13 @@ $baseUrl=$this->getBaseUrl();?>
                     </label>
                     <div class="controls d-block">
                         <input type="hidden" name="country_code" value="+964" id="country_code">
-                        <input name="login[username]" placeholder="Enter Mobile Number or Email" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
+                        <input name="login[username]" placeholder="<?php echo $block->escapeHtml(__('Enter Mobile Number or Email')) ?>" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
                                id="email" type="text" class="input-text mb-0"
                                title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
-                        <span class="merror" style="color: #ED1C24;"></span>       
+                        <span class="merror" style="color: #ED1C24;"></span>
                     </div>
                 </div>
                 <div id="nameresponce"></div>
@@ -69,7 +69,7 @@ $baseUrl=$this->getBaseUrl();?>
                 <div class="actions-toolbar otp-send" style="display:none;">
                     <button id="otp-send" class="mb-4" type="submit"><?php echo __("Send OTP"); ?></button>
                 </div>
-                <p class="reg-link mb-0"></p><span class="reg-link-mob"></span> 
+                <p class="reg-link mb-0"></p><span class="reg-link-mob"></span>
                 <div class="field password required display" style="display:none;">
                     <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
                     <div class="controls d-block">
@@ -95,11 +95,11 @@ $baseUrl=$this->getBaseUrl();?>
             </fieldset>
             <input type="hidden" id="is_vendor" name="vendor_login" value="0"/>
         </form>
-    </div>           
+    </div>
     <div class="new-customer" id="new-customer">
         <?= ($block->getChildHtml('customer.new')); ?>
-    </div>  
-<!-- modal for select --> 
+    </div>
+<!-- modal for select -->
 <style type="text/css">
 .registration-type-modal input[type="radio"] {
     display: none !important;
@@ -113,7 +113,7 @@ $baseUrl=$this->getBaseUrl();?>
         <label for="customer-reg"><?= $block->escapeHtml(__('Public Profile Registration')) ?></label>
     </div>
 </div>
-<!-- ends --> 
+<!-- ends -->
 
     <script type="text/x-magento-init">
         {
@@ -142,6 +142,6 @@ $baseUrl=$this->getBaseUrl();?>
                 }
             }
         }
-</script>  
+</script>
 
 
