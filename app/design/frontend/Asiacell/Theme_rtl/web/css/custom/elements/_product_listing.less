@@ -11,10 +11,20 @@
         width: 75.333333%;
         padding-right: 10px;
         float: left;
+        padding-left: 0;
     }
     .catalog-category-view.page-layout-2columns-left .sidebar-main {
         width: 280px !important;
     }
+    .catalog-category-view .toolbar-sorter.sorter {
+        float: left;
+    }
+}
+.catalog-category-view.page-layout-2columns-left .sidebar-main {
+    padding-top: 90px;
+}
+.catalog-category-view .toolbar.top-products.top-bar {
+    padding-top: 70px;
 }
 
 .catalog-category-view {
@@ -89,10 +99,11 @@
                     top: 26px;
                     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12.936' height='12.936' viewBox='0 0 12.936 12.936'%3E%3Cg id='Group_127297' data-name='Group 127297' transform='translate(-591.5 -783.211)'%3E%3Cpath id='Path_185911' data-name='Path 185911' d='M-20587-8373.791h10.936' transform='translate(21179.5 9163.469)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3Cpath id='Path_185912' data-name='Path 185912' d='M-20587-8373.791h10.936' transform='translate(-7775.824 21371.211) rotate(90)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
                 }
-                &.content_hidden {
+                &.content_hidden,
+                &.active {
                     &::before {
-                         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12.936' height='2' viewBox='0 0 12.936 2'%3E%3Cpath id='Path_185914' data-name='Path 185914' d='M-20587-8373.791h10.936' transform='translate(20588 8374.791)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3C/svg%3E%0A");
-                         width: 16px;
+                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12.936' height='2' viewBox='0 0 12.936 2'%3E%3Cpath id='Path_185914' data-name='Path 185914' d='M-20587-8373.791h10.936' transform='translate(20588 8374.791)' fill='none' stroke='%23221e20' stroke-linecap='round' stroke-width='2'/%3E%3C/svg%3E%0A");
+                        width: 16px;
                         height: 14px;
                         top: 28px;
                     }
@@ -233,6 +244,7 @@
 }
 .block.filter {
     .all-devices {
+        float: left;
         a {
             font-family: @font_noto_kufi_arabic;
             font-size: 1.4rem;
