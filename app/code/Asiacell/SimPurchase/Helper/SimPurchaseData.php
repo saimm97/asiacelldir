@@ -7,6 +7,7 @@
  */
 namespace Asiacell\SimPurchase\Helper;
 
+use Magento\Framework\App\Helper\Context;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -63,12 +64,14 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     protected $_customerSession;
 
     /**
-     * @param StoreManagerInterface
-     * @param ScopeConfigInterface
-     * @param PriceCurrencyInterface
-     * @param Session
+     * @param Context $context
+     * @param StoreManagerInterface $storeManager
+     * @param ScopeConfigInterface $scopeConfig
+     * @param PriceCurrencyInterface $priceCurrency
+     * @param Session $customerSession
      */
     public function __construct(
+        Context $context,
         StoreManagerInterface $storeManager,
         ScopeConfigInterface $scopeConfig,
         PriceCurrencyInterface $priceCurrency,
@@ -78,6 +81,7 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
         $this->scopeConfig = $scopeConfig;
         $this->priceCurrency = $priceCurrency;
         $this->_customerSession = $customerSession;
+        parent::__construct($context);
     }     
     
     /**

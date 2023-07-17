@@ -16,11 +16,11 @@
 <div id="modal">
     <div class="modal-body-content">
         <input type="radio" id="vendor" name="fav_language" value="vendor">
-        <label for="vendor">Vendor Profile Registration</label><br>
+        <label for="vendor"><?= $block->escapeHtml(__('Vendor Profile Registration')) ?></label><br>
         <input type="radio" id="customer" name="fav_language" value="customer">
-        <label for="customer">Public Profile Registration</label><br>
+        <label for="customer"><?= $block->escapeHtml(__('Public Profile Registration')) ?></label><br>
     </div>
-    <p id='selectRegistrationError' style='text-align: center;color: red;' >Please Select a Profile Type Registration</p>
+    <p id='selectRegistrationError' style='text-align: center;color: red;' ><?= $block->escapeHtml(__('Please Select a Profile Type Registration')) ?></p>
 </div>
 <input type="hidden" value="<?php echo $block->getCreateAccountUrl() . '?type=default';?>" id="accountUrl">
 <input type="hidden" value="<?php echo $this->getUrl() . 'marketplace/';?>" id="vendorRegistrationUrl">

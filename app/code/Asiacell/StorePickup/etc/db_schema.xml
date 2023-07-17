@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_StorePickup
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magedelight_storelocator" resource="default" engine="innodb" comment="Add Asiacell Specific Data">
+        <column xsi:type="int" name="shopid" nullable="false" comment="Shop Id"/>
+        <column xsi:type="int" name="city_id" nullable="true" comment="City Id"/>
+        <column xsi:type="varchar" name="storename_ar" nullable="true" length="255" comment="Stores Name AR"/>
+        <column xsi:type="varchar" name="storename_ku" nullable="true" length="255" comment="Stores Name KU"/>
+        <column xsi:type="varchar" name="city_ar" nullable="true" length="20" comment="Stores City AR"/>
+        <column xsi:type="varchar" name="city_ku" nullable="true" length="20" comment="Stores City KU"/>
+        <index referenceId="MAGEDELIGHT_STORELOCATOR_STORENAME_AR" indexType="fulltext">
+            <column name="storename_ar"/>
+        </index>
+        <index referenceId="MAGEDELIGHT_STORELOCATOR_STORENAME_KU" indexType="fulltext">
+            <column name="storename_ku"/>
+        </index>
+    </table>
+</schema>

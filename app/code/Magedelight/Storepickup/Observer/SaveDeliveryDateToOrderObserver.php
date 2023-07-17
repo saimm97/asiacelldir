@@ -149,9 +149,6 @@ class SaveDeliveryDateToOrderObserver implements ObserverInterface
     public function getRegionName($region_id)
     {
         $regionArray = $this->regionOptions->getOptions();
-        if (isset($regionArray[$region_id])) {
-            return $regionArray[$region_id];
-        }
-        return 'Babil';
+        return $regionArray[$region_id];
     }
 }

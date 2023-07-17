@@ -157,8 +157,8 @@
                                         <div class="payment_method purchase_options" style="display:none;">
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
                                             <div class="radio_options">
-                                                <div class="poption ccard selected_purchase_option">
-                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('card')) ?>" checked />
+                                                <div class="poption ccard">
+                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('card')) ?>" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Credit Card')) ?></label>
                                                 </div>
@@ -393,7 +393,7 @@
                         validationErr = 1;
                     }
 
-                    if (!$('#card_opt').is(':checked') && !$('#cash_opt').is(':checked') && selectedOpt=='reservation'){
+                    if ($(this).closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").length < 1  && selectedOpt=='reservation'){
                         $('.payment-method-error').removeClass('d-none');
                         validationErr = 1;
                     }
@@ -711,6 +711,9 @@
          $('.swapNumberLengthError').hide();
          $('.civilIdFormatError').hide();
          $('.civilIdLengthError').hide();
+         $('.telephoneFormatError').hide();
+         $('.telephoneLengthError').hide();
+         $('.postcodeFormatError').hide();
 
          $('#country').addClass('form-floating');
 
@@ -749,15 +752,26 @@
          });
 
          $('#form-validate').submit(function(e){
+             $('.swapNumberFormatError').hide();
+             $('.swapNumberLengthError').hide();
+             $('.civilIdFormatError').hide();
+             $('.civilIdLengthError').hide();
+             $('.telephoneFormatError').hide();
+             $('.telephoneLengthError').hide();
+             $('.postcodeFormatError').hide();
+
+
              let swapNumber = $("#swap-number").val();
              let civilId = $("#civil-id").val();
+             let telephoneNumber = $("#telephone").val();
+             let postcode = $("#zip").val();
 
              if(swapNumber != ""){
                  if(/\D/.test(swapNumber)) {
                      $('.swapNumberFormatError').show();
                      e.preventDefault();
                      return false;
-                 }else if(swapNumber < '7'){
+                 }else if(swapNumber.length < '8'){
                      $('.swapNumberLengthError').show();
                      e.preventDefault();
                      return false;
@@ -768,13 +782,32 @@
                  if(/\D/.test(civilId)) {
                      $('.civilIdFormatError').show();
                      e.preventDefault();
-                 }else if(swapNumber < '8'){
+                 }else if(civilId.length < '7'){
                      $('.civilIdLengthError').show();
                      e.preventDefault();
                      return false;
                  }
              }
 
+             if(telephoneNumber != ""){
+                 if(/\D/.test(telephoneNumber)) {
+                     $('.telephoneFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }else if(telephoneNumber.length < '10'){
+                     $('.telephoneLengthError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if(postcode != ""){
+                 if(/\D/.test(postcode)) {
+                     $('.postcodeFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
 
              if (!$('#add-new-address').is(':checked')) {
                  let selectedValue = $("input[name='home-delivery-options']:checked");
@@ -782,9 +815,12 @@
                  $("#telephone").val(selectedValue.data("telephone"));
                  $("#street_1").val(selectedValue.data("street"));
                  $("#country").val(selectedValue.data("country_id"));
-                 // $("#region_id").val(selectedValue.data("region_id"));
                  $("#city").val(selectedValue.data("city"));
                  $("#zip").val(selectedValue.data("postcode"));
+             }
+
+             if ($('#save_address_book').is(':checked')) {
+                 $('#save_to_address_book_flag').val("true");
              }
 
          });

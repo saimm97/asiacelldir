@@ -20,7 +20,7 @@ switch ($type = $block->getType()) {
             $class = $type;
 
             $image = 'related_products_list';
-            $title = __('');
+            $title = __('Products related to this item');
             $items = $block->getAllItems();
             $limit = $block->getPositionLimit();
             $shuffle = (int) $block->isShuffled();
@@ -49,7 +49,7 @@ switch ($type = $block->getType()) {
             $canItemsAddToCart = $block->canItemsAddToCart();
 
             $showAddTo = true;
-            $showCart = true;
+            $showCart = false;
             $templateType = null;
             $description = false;
         }
@@ -103,7 +103,7 @@ switch ($type = $block->getType()) {
             $class = $type;
 
             $image = 'cart_cross_sell_products';
-            $title = __('More Choices:');
+            $title = __("Make sure you've got everything you need:");
             $items = $block->getItemCollection();
 
             $showAddTo = true;
@@ -121,7 +121,7 @@ switch ($type = $block->getType()) {
             $class = $type;
 
             $image = 'cart_cross_sell_products';
-            $title = __('More Choices:');
+            $title = __("Make sure you've got everything you need:");
             $items = $block->getItems();
 
             $showAddTo = true;
@@ -156,6 +156,7 @@ switch ($type = $block->getType()) {
         $exist = null;
 }
 $_item = null;
+$addToCartTitle = $block->escapeHtml(__('Add to Cart'));
 ?>
 
 <?php if ($exist):?>
@@ -177,18 +178,20 @@ $_item = null;
         <?php else:?>
         <div class="block <?= $block->escapeHtmlAttr($class) ?>">
             <?php endif; ?>
-            <div class="block-title title">
-                <strong id="block-<?= $block->escapeHtmlAttr($class) ?>-heading" role="heading"
-                        aria-level="2"><?= $block->escapeHtml($title) ?></strong>
-            </div>
+
             <?php if ($type == 'related' && $canItemsAddToCart):?>
             <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('related_products_pdp')->toHtml();?>
             <?php endif; ?>
             <div class="block-content content" aria-labelledby="block-<?= $block->escapeHtmlAttr($class) ?>-heading">
                 <?php if ($type == 'related' && $canItemsAddToCart):?>
+                    <!-- <div class="block-actions">
+                        <?= $block->escapeHtml(__('Check items to add to the cart or')) ?>
+                        <button type="button" class="action select"
+                                data-role="select-all"><span><?= $block->escapeHtml(__('select all')) ?></span></button>
+                    </div> -->
                 <?php endif; ?>
-                <div class="products wrapper grid products-grid  products-<?= $block->escapeHtmlAttr($type) ?>">
-                    <div class="products list items product-items related-products owl-carousel owl-theme">
+                <div class="products wrapper grid products-grid products-<?= $block->escapeHtmlAttr($type) ?>">
+                    <ol class="products list items product-items related-products owl-carousel owl-theme">
                         <?php foreach ($items as $_item):?>
                             <?php $available = ''; ?>
                             <?php if (!$_item->isComposite() && $_item->isSaleable() && $type == 'related'):?>
@@ -197,17 +200,15 @@ $_item = null;
                                 <?php endif; ?>
                             <?php endif; ?>
                             <?php if ($type == 'related' || $type == 'upsell'):?>
-                                <div class="item product product-item"
-                                id="product-item_<?= /* @noEscape */ $_item->getId() ?>"
-                                data-shuffle-group="<?= $block->escapeHtmlAttr($_item->getPriority()) ?>" >
-                                <?= /* @noEscape */ $secureRenderer->renderStyleAsTag(
-                                    'display:none;',
-                                    'li#product-item_' . $_item->getId()
-                                ) ?>
+                                <li class="item product-item product-item-r-u"
+                                id="product-item_<?= /* @noEscape */ $_item->getId() ?>" >
                             <?php else:?>
-                                <div class="item product product-item">
+                                <li class="item product-item product-item-n">
                             <?php endif; ?>
                             <div class="product-item-info <?= /* @noEscape */ $available ?>">
+                                <?php $online_exclusive_tab=$_item->getData('online_exclusive_tab'); if($online_exclusive_tab==1){ ?>
+                                <div class="online_exclusive"><?= $escaper->escapeHtml(__('Online Exclusive')) ?></div>
+                               <?php } ?>
                                 <?= /* @noEscape */ '<!-- ' . $image . '-->' ?>
                                 <a href="<?= $block->escapeUrl($block->getProductUrl($_item)) ?>"
                                    class="product photo product-item-photo">
@@ -223,16 +224,6 @@ $_item = null;
 
                                     <?= /* @noEscape */ $block->getProductPrice($_item) ?>
 
-                                    <?php if ($templateType):?>
-                                        <?= $block->getReviewsSummaryHtml($_item, $templateType) ?>
-                                    <?php endif; ?>
-
-                                    <?php if ($canItemsAddToCart && !$_item->isComposite() && $_item->isSaleable()
-                                        && $type == 'related'):?>
-                                        <?php if (!$_item->getRequiredOptions()):?>
-                                        <?php endif; ?>
-                                    <?php endif; ?>
-
                                     <?php if ($showAddTo || $showCart):?>
                                         <?php // phpcs:disable ?>
                                         <div class="product actions product-item-actions">
@@ -242,8 +233,8 @@ $_item = null;
                                                     <?php if (!$_item->getTypeInstance()->isPossibleBuyFromList($_item)):?>
                                                         <button
                                                                 class="action tocart primary"
-                                                                data-mage-init='{"redirectUrl": {"url": "<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"}}' type="button" title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>">
-                                                            <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                                                data-mage-init='{"redirectUrl": {"url": "<?= $block->escapeUrl($block->getAddToCartUrl($_item)) ?>"}}' type="button" title="<?= $addToCartTitle ?>">
+                                                            <span><?= $addToCartTitle ?></span>
                                                         </button>
                                                     <?php else :?>
                                                         <?php
@@ -266,14 +257,14 @@ $_item = null;
                                                                    value="<?= /* @noEscape */ $value ?>">
                                                             <?= $block->getBlockHtml('formkey') ?>
                                                             <button type="submit"
-                                                                    title="<?= $block->escapeHtmlAttr(__('Add to Cart')) ?>"
+                                                                    title="<?= $addToCartTitle ?>"
                                                                     class="action tocart primary">
-                                                                <span><?= $block->escapeHtml(__('Add to Cart')) ?></span>
+                                                                <span><?= $addToCartTitle ?></span>
                                                             </button>
                                                         </form>
                                                     <?php endif; ?>
                                                 <?php else:?>
-                                                    <?php if ($_item->isAvailable()):?>
+                                                    <?php if ($_item->getIsSalable()):?>
                                                         <div class="stock available">
                                                             <span><?= $block->escapeHtml(__('In stock')) ?></span>
                                                         </div>
@@ -285,25 +276,14 @@ $_item = null;
                                                 <?php endif; ?>
                                                 </div>
                                             <?php endif; ?>
-
-                                            <?php if ($showAddTo):?>
-                                                <div class="secondary-addto-links actions-secondary"
-                                                     data-role="add-to-links">
-                                                    <?php if ($addToBlock = $block->getChildBlock('addto')):?>
-                                                        <?= $addToBlock->setProduct($_item)->getChildHtml() ?>
-                                                    <?php endif; ?>
-                                                </div>
-                                            <?php endif; ?>
                                         </div>
                                         <?php // phpcs:enable ?>
                                     <?php endif; ?>
                                 </div>
                             </div>
-                            </div>
-                            <!-- </li> -->
+                            </li>
                         <?php endforeach ?>
-                    </div>
-                    <!-- </ol> -->
+                    </ol>
                 </div>
             </div>
         </div>
@@ -319,11 +299,12 @@ $_item = null;
             </script>
         <?php endif;?>
         <?php endif;?>
+        
 <script>
     require(
     ['jquery', 'owl-carousel'], 
     function($) {
-        $('.related-products').owlCarousel({
+        $('.owl-carousel').owlCarousel({
             loop:false,
             margin:22,
             nav:false,
@@ -335,10 +316,7 @@ $_item = null;
                 600:{
                     items:3
                 },
-                1024:{
-                    items:4
-                },
-                1139:{
+                1000:{
                     items:4
                 }
             }

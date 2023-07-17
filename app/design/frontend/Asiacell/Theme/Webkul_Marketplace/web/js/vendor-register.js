@@ -240,13 +240,15 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
             dataType: 'json',
             success: function(result) {
                 console.log(result);
-                $('.check_otp1').prop('disabled', true);
+                
                 if (!result.error) {
+                    $('.check_otp1').prop('disabled', true);
                     $("#otp_wrap").css("display", "none");
                       $("#vendor-reg").css("display", "block");
                     $("#otp-verify").html('<p class="success message">' + result.message + '</p>');
                     $("#send2").click()
                 } else {
+                    $('.check_otp1').prop('disabled', false);
                     $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
                 }
             },

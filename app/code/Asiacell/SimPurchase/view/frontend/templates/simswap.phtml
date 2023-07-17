@@ -24,18 +24,9 @@ $formData = $simswapblock->getFormData();
 $customerId = $block->getCustomerId();
 $customerLoggedIn = $block->isCustomerLoggedIn();
 $customerData = $block->getCustomerData();
-
-
-$addressRepository = $objectManager->get('Magento\Customer\Api\AddressRepositoryInterface');
-
-if ($customerLoggedIn) {
-    $searchCriteria = $objectManager->get('Magento\Framework\Api\SearchCriteriaBuilder')
-        ->addFilter('parent_id', $customerId)
-        ->create();
-    $customerAddresses = $addressRepository->getList($searchCriteria)->getItems();
-}
-
+$customerAddresses = $block->getCustomerAddresses();
 ?>
+
 <form class="form sim-swap-form row col-xl-12"
       action=<?php echo $this->getUrl('simpurchase/index/simswap'); ?>
       method="post"
@@ -259,10 +250,13 @@ if ($customerLoggedIn) {
                                        value="<?= $escaper->escapeHtmlAttr($formData->getTelephone()) ?>"
                                        title="telephone"
                                        id="telephone"
+                                       maxlength="10"
                                        class="input-text validate-zip-international form-control" >
                                 <label for="telephone" class="label">
                                     <span>Telephone</span>
                                 </label>
+                                <small class='telephoneFormatError' style='color: red;'>Digits Allowed Only</small>
+                                <small class='telephoneLengthError' style='color: red;'>Telephone Digits Length should be 10</small>
                             </div>
 
 
@@ -283,10 +277,10 @@ if ($customerLoggedIn) {
                                            title="Street"
                                            id="street_1"
                                            class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
-                                    
-                                <label for="street_1" class="label">
-                                    <span>Street</span>
-                                </label>
+
+                                    <label for="street_1" class="label">
+                                        <span>Street</span>
+                                    </label>
                                     <div class="nested" style="display:none;">
                                         <?php
                                         $_streetValidationClass = $_streetValidationClass !== null ?
@@ -378,11 +372,13 @@ if ($customerLoggedIn) {
                                        value="<?= $escaper->escapeHtmlAttr($formData->getPostcode()) ?>"
                                        title="Postcode"
                                        id="zip"
+                                       maxlength="6"
                                        class="input-text validate-zip-international form-control
                                 <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
                                 <label for="zip" class="label">
                                     <span>Postcode</span>
                                 </label>
+                                <small class='postcodeFormatError' style='color: red;'>Digits Allowed Only</small>
                             </div>
 
                             <?php if($customerLoggedIn): ?>
@@ -390,10 +386,8 @@ if ($customerLoggedIn) {
                                     <input type="checkbox"
                                            name="save_address_book"
                                            title="<?= $escaper->escapeHtmlAttr(__('Save to Address book')) ?>"
-                                           value="1"
                                            id="save_address_book"
                                            class="checkbox form-control"
-                                           checked
                                     <label for="save_address_book" class="label">
                                         <small>Save to Address book</small>
                                     </label>
@@ -411,6 +405,7 @@ if ($customerLoggedIn) {
                             <input type="hidden" name="default_shipping" value="1">
                             <input type="hidden" id="customer_loggedin" value="<?php echo $customerLoggedIn ?>">
                             <input type="hidden" id="customer_addresses_count" value="<?php echo $customerLoggedIn ? count($customerAddresses) : 0 ?>">
+                            <input type="hidden" id="save_to_address_book_flag" name="save_to_address_book_flag" value="false">
                         </fieldset>
 
                     </div>

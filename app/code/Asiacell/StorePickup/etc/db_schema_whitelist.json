@@ -1,0 +1,19 @@
+{
+    "magedelight_storelocator": {
+        "column": {
+            "shopid": true,
+            "city_id": true,
+            "storename_ar": true,
+            "storename_ku": true,
+            "city_ar": true,
+            "city_ku": true
+        },
+        "index": {
+            "MAGEDELIGHT_STORELOCATOR_STORENAME_AR": true,
+            "MAGEDELIGHT_STORELOCATOR_STORENAME_KU": true
+        },
+        "constraint": {
+            "MAGEDELIGHT_STORELOCATOR_SHOPID": true
+        }
+    }
+}

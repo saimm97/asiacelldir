@@ -10,7 +10,7 @@ namespace Asiacell\ShippingMethodRestriction\Plugin\Model;
 /**
  * Shipping method restriction
  */
-class ShippingMethodManagement
+class Shipping
 {
     /**
      * @var \Webkul\Marketplace\Helper\Data
@@ -36,30 +36,21 @@ class ShippingMethodManagement
     }
 
     /**
-     * Estimate by address
-     */
-    public function afterEstimateByExtendedAddress($shippingMethodManagement, $output)
-    {
-        return $this->filterOutput($output);
-    }
-
-    /**
      * Filter out the shipping method based on products
      */
-    private function filterOutput($output)
+    public function aroundCollectCarrierRates(
+        \Magento\Shipping\Model\Shipping $subject,
+        \Closure $proceed,
+        $carrierCode,
+        $request
+    )
     {
-        $allowedShipping = [];
-        foreach ($output as $shippingMethod) {
-            if ($this->isOtherVendor()) {
-                if ($shippingMethod->getCarrierCode() !== 'storepickup' && $shippingMethod->getMethodCode() !== 'storepickup') {
-                    $allowedShipping[] = $shippingMethod;
-                }
+        if ($this->isOtherVendor()) {
+            if ($carrierCode === 'storepickup') {
+                return false;
             }
         }
-        if ($allowedShipping) {
-            return $allowedShipping;
-        }
-        return $output;
+        return $proceed($carrierCode, $request);
     }
 
     /**
