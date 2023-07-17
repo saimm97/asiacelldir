@@ -39,7 +39,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 <form type="post" name="verify_otp" class="verify_otp">
 
     <div class="otp-header-section">
-        <h1 class="title-txt"><?= $block->escapeHtmlAttr(__('Verification PIN Sent to:')) ?></h1>
+        <h1 class="title-txt"><?= $block->escapeHtmlAttr(__('Verification PIN sent to :')) ?></h1>
         <i class="fa fa-mobile" aria-hidden="true"><span class="mobile-number-text">****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></span></i>
     </div>
 
