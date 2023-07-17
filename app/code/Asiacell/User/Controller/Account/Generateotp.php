@@ -95,16 +95,6 @@ class Generateotp extends Action
             $mobile_number = $countrycode.$mobilenumber;
             $om = \Magento\Framework\App\ObjectManager::getInstance(); 
                          
-            $collection = $this->otpRepositoryInterface->getByEmail($mobile_number);
-            if (is_array($collection->getData())) {
-                $collection->setEmail($mobile_number);
-                $collection->setOtp($password);
-                $collection->save($collection);
-            } else {
-                $this->otpInterface->setEmail($mobile_number);
-                $this->otpInterface->setOtp($password);
-                $this->otpRepositoryInterface->save($this->otpInterface);
-            }
             $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
             $results = $OtpController->sendOTPToPhone($mobile_number, $password);
 
@@ -117,7 +107,7 @@ class Generateotp extends Action
                         $message = __("Enter the OTP received on your mobile number");
                     }
                 }else{
-                    $this->generateOtpLocally($mobilenumber,$randomOtp, $resend);
+                    $this->generateOtpLocally($mobilenumber,$randomOtp, $resend,$mobile_number,$password);
                     $message =  $results['error_msg'];
                     $status_code = 0;
                     $status = 'fail';
@@ -130,7 +120,7 @@ class Generateotp extends Action
             $this->getResponse()->setBody(json_encode($result))->sendResponse();
         }    
     }
-    public function generateOtpLocally($mobilenumber,$randomOtp, $resend)
+    public function generateOtpLocally($mobilenumber,$randomOtp, $resend,$mobile_number,$password)
     {
         if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
@@ -149,6 +139,16 @@ class Generateotp extends Action
                 $result = ['status' => 'success', 'status_code' => 200 , 'message' => $message];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();
             }else{
+                $collection = $this->otpRepositoryInterface->getByEmail($mobile_number); 
+            if (is_array($collection->getData())) {
+                $collection->setEmail($mobile_number);
+                $collection->setOtp($password);
+                $collection->save($collection);
+            } else {
+                $this->otpInterface->setEmail($mobile_number);
+                $this->otpInterface->setOtp($password);
+                $this->otpRepositoryInterface->save($this->otpInterface);
+            }
                 if ($resend == 1) {
                     $message = __("Otp has been sent again. Please Enter the Otp.");
                 } else {    
