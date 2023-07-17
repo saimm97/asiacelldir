@@ -1103,6 +1103,57 @@ ul.sortby_arrow {
     }
 }
 
+div#password-strength-meter {display: none;}
+.password .field {padding-bottom: 15px;}
+.password .editcta {display: flex; flex-wrap: wrap; justify-content: space-between;}
+
+
+.account .modal.modalcustom::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background: rgba(0,0,0, 0.7);
+    height: 100%;
+}
+
+.account .modal.modalcustom .close.arrow-left {
+    background: none;
+    padding: 0;
+    border: none;
+    color: #000;
+    font-size: 3rem;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+
+.account .modal.modalcustom 
+ .modal-header {
+    border: none;
+}
+
+.account .modal.modalcustom 
+ .field-set.otp-fields-box {
+    display: flex;
+    justify-content: space-between;
+}
+
+.account .modal.modalcustom .field-set.otp-fields-box input {
+    border: none;
+    border-bottom: solid 1px #000;
+    border-radius: 0;
+    width: 21%;
+}
+
+.account .modal.modalcustom 
+ .modal-body {
+    width: 100%;
+}
+
+
 @media (max-width: 767px) {
     body.account .column.main {padding-left: 0;}
     body.account .page-title-wrapper h1.page-title {font-size: 1.8rem; margin-bottom: 20px;}
