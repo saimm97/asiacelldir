@@ -198,9 +198,12 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
             if (is_array($params) && !empty($params)) {
                 $this->logger->debug('params');
                 $this->logger->debug(print_r($params, true));
+                $hostURL = $this->_generalConfigHelper->getHostURL();
+                $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
+                $searchNumberAPI = $hostURL.$searchAPI;
                 if (isset($params['number_search']) && trim($params['number_search']) != '') {
                     $api_request = '{
-                        "msisdn": "9647702119995", //$this->_generalConfigHelper->getCustomerNumber(),
+                        "msisdn": "9647702119995",
                         "action":  "'. $this->_simPurchaseHelperData->getSearchAvailableNumberAction() .'",
                         "submsisdn": "'.$params['number_search'].'",
                         "classid": "208",
@@ -208,7 +211,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "limit": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberLimit() .'",
                         "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
                     }';
-                    $numberResponse = $this->_generalConfigHelper->callAPIRequest($api_request);
+                    $numberResponse = $this->_generalConfigHelper->callAPIRequest($searchNumberAPI, $api_request);
                     $responseDataDecoded = (array)json_decode($numberResponse);
                     $result = (array)$responseDataDecoded['Result'];
                     $temp = (array)$result['s:Envelope'];
@@ -220,7 +223,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         $responseData[$key]['class_id'] = $number->CLASS_ID;
                     }
                 }
-            }
+            }    
             $logger->info($responseData);
             return $responseData;
         } catch (\Exception $e) {

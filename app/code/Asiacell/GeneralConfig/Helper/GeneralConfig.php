@@ -190,17 +190,15 @@ class GeneralConfig extends AbstractHelper
         $logger->info('Token Authentication Data => ' . print_r($data, true));
     }
 
-    public function callAPIRequest($api_request = '')
+    public function callAPIRequest($apiurl, $api_request = '')
     {
         $token = $this->getGeneratedToken();
         $merchantApiKey = $this->getMerchantApiKey();
         $authToken = "Bearer ".$token;
-        $hostURL = $this->getHostURL();
-        $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
-        $searchNumberAPI = $hostURL.$searchAPI;
+        
         $curl = curl_init();
         curl_setopt_array($curl, array(
-        CURLOPT_URL => $searchNumberAPI,
+        CURLOPT_URL => $apiurl,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING => '',
         CURLOPT_MAXREDIRS => 10,
