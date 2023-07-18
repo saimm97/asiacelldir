@@ -3067,8 +3067,7 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Edit item parameters","تعديل خصائص المنتج",module,Magento_Checkout
 "Edit","تعديل",module,Magento_Checkout
 "Remove item","أزل المنتج",module,Magento_Checkout
-"You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك.,module,Magento_Checkout
-",module,Magento_Checkout
+"You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك.",module,Magento_Checkout
 "Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">اضفط هنا</a> لمواصلة التسوق.",module,Magento_Checkout
 "Estimate Tax","تقدير الضريبة",module,Magento_Checkout
 "Estimate Shipping and Tax","تقدير الشحن والضريبة",module,Magento_Checkout
@@ -15427,3 +15426,17 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Seller is not Approved","البائع غير معتمد"
 "MOBILE NUMBER","رقم الموبايل"
 "Sending the OTP to your Mobile Number","إرسال OTP إلى رقم الهاتف المحمول الخاص بك"
+"Type of Firm","نوع الشركة"
+"Yes, I agree to ","نعم، أوافق على ذلك"
+"Already have account! click here to login","لديك حساب بالفعل! انقر هنا لتسجيل الدخول"
+"Mobile number avaliable","رقم الهاتف المحمول متوافرة"
+"Mobile number already exist","رقم الهاتف المحمول موجود بالفعل"
+"Congratulations! Shop name is available.","تهانينا! اسم المتجر متاح."
+"Sorry! But this shop name is not available, please set another shop name.","عذرا! ولكن هذا الاسم المتجر غير متوفر ، يرجى تعيين اسم متجر آخر."
+"Remove","إزالة"
+"5 Attachment (2 Mandatory)","5 مرفق (2 إلزامي)"
+"allowed file type (pdf,doc,xls,docx) 2Mb","نوع الملف المسموح به (pdf,doc,xls,docx) 2Mb"
+"Change Number","تغيير الرقم"
+"Resend OTP","إعادة إرسال OTP"
+"Otp has been sent again. Please Enter the Otp","تم إرسال Otp مرة أخرى. الرجاء إدخال Otp"
+"You have entered a wrong code. Please try again","لقد دخلت رمز خاطئ. يرجى المحاولة مرة أخرى"

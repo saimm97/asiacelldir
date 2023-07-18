@@ -22,187 +22,187 @@ if ($helper->getPageLayout() == 2) {
 ?>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
-        <div class="mb-set mbs-1">
-            <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
-            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
-            <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
+    <div class="mb-set mbs-1">
+        <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
+        <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
+        <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
+    </div>
+    <div class="mb-set mbs-2">
+        <h3><?php echo $block->escapeHtml(__('Enter the PIN:')) ?></h3>
+        <div class="field-set otp-fields-box">
+            <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
+            <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
+            <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs3">
+            <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
+            <input type="hidden" id="mobile" name="mobile" value="">
         </div>
-        <div class="mb-set mbs-2">
-            <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
-            <div class="field-set otp-fields-box">
-                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
-                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
-                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs3">
-                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
-                <input type="hidden" id="mobile" name="mobile" value="">
-            </div>
-             <div id="nameresponce6"></div>
-            <div class="field-set otp-resend-box">
-         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
-            </div>
-            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+        <div id="nameresponce6"></div>
+        <div class="field-set otp-resend-box">
+            <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
         </div>
-    </div> 
- <!-- Ends --> 
- <div id="vendor-reg">
-<form action="<?php echo $block->getUrl('acvendor/account/createpost', ["_secure" => $this->getRequest()->isSecure()]) ?>" 
-    enctype="multipart/form-data"
-    class="form create account-1 form-create-account"
-    method="post"
-    data-role="form-profile-validate"
-    id="form-validate"
-    autocomplete="off">
-    <?php echo $block->getBlockHtml('seller.formkey')?>
-    <?php echo $block->getBlockHtml('formkey')?>
-    <div class="seller-account-box fieldset">
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="col-md-10 field required">
-                    <label class="label"><?= /* @noEscape */ __('Company Name');?></label>
-                    <input type="text" id="company" name="company" value="" title="<?= $escaper->escapeHtml(__('Company Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+        <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+    </div>
+</div>
+<!-- Ends -->
+<div id="vendor-reg">
+    <form action="<?php echo $block->getUrl('acvendor/account/createpost', ["_secure" => $this->getRequest()->isSecure()]) ?>"
+          enctype="multipart/form-data"
+          class="form create account-1 form-create-account"
+          method="post"
+          data-role="form-profile-validate"
+          id="form-validate"
+          autocomplete="off">
+        <?php echo $block->getBlockHtml('seller.formkey')?>
+        <?php echo $block->getBlockHtml('formkey')?>
+        <div class="seller-account-box fieldset">
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="col-md-10 field required">
+                        <label class="label"><?= /* @noEscape */ __('Company Name');?></label>
+                        <input type="text" id="company" name="company" value="" title="<?= $escaper->escapeHtml(__('Company Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                    </div>
+                </div>
+                <div class="col-md-5 field required">
+                    <label class="label"><?= /* @noEscape */ __('Owner First Name');?></label>
+                    <input type="text" id="firstname" name="firstname" value="" title="<?= $escaper->escapeHtml(__('Owner First Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                 </div>
             </div>
-            <div class="col-md-5 field required">
-                <label class="label"><?= /* @noEscape */ __('Owner First Name');?></label>
-                <input type="text" id="firstname" name="firstname" value="" title="<?= $escaper->escapeHtml(__('Owner First Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="col-md-10 field required">
+                        <label class="label"><?= /* @noEscape */ __('Owner Last Name');?></label>
+                        <input type="text" id="lastname" name="lastname" value="" title="<?= $escaper->escapeHtml(__('Owner Last Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                    </div>
+                </div>
+                <div class="col-md-5 field required">
+                    <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
+                    <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" maxlength="7" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                    <input type="hidden" id="country_code" name="country_code" value="964">
+                    <div class="available message" id="check"></div>
+                </div>
+
             </div>
-        </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="col-md-10 field required">
-                    <label class="label"><?= /* @noEscape */ __('Owner Last Name');?></label>
-                    <input type="text" id="lastname" name="lastname" value="" title="<?= $escaper->escapeHtml(__('Owner Last Name')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="col-md-10 field required">
+                        <label class="label"><?= /* @noEscape */ __('Owner Email');?></label>
+                        <input type="email" id="email" name="email" value="" title="<?= $escaper->escapeHtml(__('Owner Email')) ?>" class="input-text required-entry" data-validate="{required:true,'validate-email':true, equalTo:'#email'}" autocomplete="off" aria-required="true">
+                    </div>
+                </div>
+                <div class="col-md-5 field required">
+                    <label class="label"><?= /* @noEscape */ __('Type of Firm');?></label>
+                    <input type="text" id="firm" name="firm" value="" title="<?= $escaper->escapeHtml(__('Type of Firm')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                 </div>
             </div>
-            <div class="col-md-5 field required">
-                <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
-                <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" maxlength="7" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
-                <input type="hidden" id="country_code" name="country_code" value="964">
-                <div class="available message" id="check"></div>
-            </div>
-            
-        </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="col-md-10 field required">
-                    <label class="label"><?= /* @noEscape */ __('Owner Email');?></label>
-                    <input type="email" id="email" name="email" value="" title="<?= $escaper->escapeHtml(__('Owner Email')) ?>" class="input-text required-entry" data-validate="{required:true,'validate-email':true, equalTo:'#email'}" autocomplete="off" aria-required="true">
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="col-md-10 field required">
+                        <label class="label"><?= /* @noEscape */ __('Location');?></label>
+                        <input type="text" id="location" name="location" value="" title="<?= $escaper->escapeHtml(__('Location')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
+                    </div>
+                </div>
+                <div class="col-md-5 field required">
+                    <label class="label"><?= /* @noEscape */ __('Validity of Registration (Date)');?></label>
+                    <input type="date" max="2050-12-30" id="validity_registration" name="validity_registration" value="" title="<?= $escaper->escapeHtml(__('Validity of Registration (Date)')) ?>" class="input-text" data-validate="{required:true}" autocomplete="off" aria-required="true">
                 </div>
             </div>
-            <div class="col-md-5 field required">
-                <label class="label"><?= /* @noEscape */ __('Type of Firm');?></label>
-                <input type="text" id="firm" name="firm" value="" title="<?= $escaper->escapeHtml(__('Type of Firm')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
-            </div>
-        </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="col-md-10 field required">
-                    <label class="label"><?= /* @noEscape */ __('Location');?></label>
-                    <input type="text" id="location" name="location" value="" title="<?= $escaper->escapeHtml(__('Location')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
-                </div>
-            </div>
-            <div class="col-md-5 field required">
-                <label class="label"><?= /* @noEscape */ __('Validity of Registration (Date)');?></label>
-                <input type="date" max="2050-12-30" id="validity_registration" name="validity_registration" value="" title="<?= $escaper->escapeHtml(__('Validity of Registration (Date)')) ?>" class="input-text" data-validate="{required:true}" autocomplete="off" aria-required="true">
-            </div>
-        </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-5">
-                <div class="field required profileurl" id="wantptr">
-                    <label class="label">
-                        <?= /* @noEscape */ __('Shop URL');?>
-                    </label>
-                    <div class="control" id="wk-mp-become-seller-box-wrapper" data-role="wk-mp-become-seller-box-wrapper">
-                        <input type="hidden" name="is_seller" value='1'/>
-                        <input type="hidden" name="error_url" value='<?= /* @noEscape */ $block->getUrl('marketplace')?>'/>
-                        
-                        <input type="text" class="input-text required-entry" maxlength="50" name="profileurl" id="profileurl"
-                        data-role="shop-url" placeholder="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>"
-                        title="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>" value=""/>
+            <div class="d-flex flex-wrap">
+                <div class="col-md-5">
+                    <div class="field required profileurl" id="wantptr">
+                        <label class="label">
+                            <?= /* @noEscape */ __('Shop URL');?>
+                        </label>
+                        <div class="control" id="wk-mp-become-seller-box-wrapper" data-role="wk-mp-become-seller-box-wrapper">
+                            <input type="hidden" name="is_seller" value='1'/>
+                            <input type="hidden" name="error_url" value='<?= /* @noEscape */ $block->getUrl('marketplace')?>'/>
+
+                            <input type="text" class="input-text required-entry" maxlength="50" name="profileurl" id="profileurl"
+                                   data-role="shop-url" placeholder="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>"
+                                   title="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>" value=""/>
+                            <div id="wk-load" class="no-display">
+                                <img height="16px" width="16px" src="<?= /* @noEscape */
+                                $block->getViewFileUrl('Webkul_Marketplace::images/ajax-loader-tr.gif');?>" />
+                            </div>
+                        </div>
                         <div id="wk-load" class="no-display">
                             <img height="16px" width="16px" src="<?= /* @noEscape */
                             $block->getViewFileUrl('Webkul_Marketplace::images/ajax-loader-tr.gif');?>" />
                         </div>
                     </div>
-                    <div id="wk-load" class="no-display">
-                        <img height="16px" width="16px" src="<?= /* @noEscape */
-                        $block->getViewFileUrl('Webkul_Marketplace::images/ajax-loader-tr.gif');?>" />
-                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="d-flex flex-wrap mt-5 mb-5" id="file_div">
-            <label for="password" class="label"><span>5 Attachment (2 Mandatory)</span></label>   
-            <div class="col-md-7">
-                <div class="col-md-12">
-                    <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
-                    <sapn class="file-error"></sapn>
-                </div>
-                <div class="col-md-12">
-                    <input type="file" name="upload_document_file[1]" class="upload_document_file required-entry" data-validate="{required:true}">
-                    <sapn class="file-error"></sapn>
-                </div>
-            </div>
-        </div>
-        <span>allowed file type (pdf,doc,xls,docx) 2Mb </span>
-        <div class="d-flex flex-wrap mt-5 mb-5">
-            <div class="col-md-12">
-                <button type="button" name="add" id="add" class="btn"><?= $escaper->escapeHtml(__('Add')) ?></button>
-            </div>
-        </div>    
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">   
-                <div class="field required mb-4" id="wk-termsconditions-box">
-                    <div class="input-box">
-                        <input type="checkbox" name="wk_termsconditions" 
-                        class="checkbox required-entry validation-failed" id="wk-termsconditions">
-                        <label for="wk-termsconditions"><?= /* @noEscape */ __('Yes, I agree to ')?>
-                        <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here" 
-                        target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a></label>
+            <div class="d-flex flex-wrap mt-5 mb-5" id="file_div">
+                <label for="password" class="label"><span><?= __("5 Attachment (2 Mandatory)") ?></span></label>
+                <div class="col-md-7">
+                    <div class="col-md-12">
+                        <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
+                        <sapn class="file-error"></sapn>
+                    </div>
+                    <div class="col-md-12">
+                        <input type="file" name="upload_document_file[1]" class="upload_document_file required-entry" data-validate="{required:true}">
+                        <sapn class="file-error"></sapn>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7">
-                <div class="actions-toolbar">
-                    <div class="primary">
-                        <button id="otp-send" > <span><?= $escaper->escapeHtml(__('Continue')) ?></span></button>
-                        <button type="submit" style="display: none;"
-                                class="action submit btn"
-                                title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
-                                id="send2">
-                            <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
-                        </button>
+            <span><?= __("allowed file type (pdf,doc,xls,docx) 2Mb") ?> </span>
+            <div class="d-flex flex-wrap mt-5 mb-5">
+                <div class="col-md-12">
+                    <button type="button" name="add" id="add" class="btn"><?= $escaper->escapeHtml(__('Add')) ?></button>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="field required mb-4" id="wk-termsconditions-box">
+                        <div class="input-box">
+                            <input type="checkbox" name="wk_termsconditions"
+                                   class="checkbox required-entry validation-failed" id="wk-termsconditions">
+                            <label for="wk-termsconditions"><?= /* @noEscape */ __('Yes, I agree to ')?>
+                                <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
+                                   target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a></label>
+                        </div>
                     </div>
-                    <div class="secondary">
-                        <a class="action back"
-                           href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>">
-                            <span><?= $escaper->escapeHtml(__('Back')) ?></span>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7">
+                    <div class="actions-toolbar">
+                        <div class="primary">
+                            <button id="otp-send" > <span><?= $escaper->escapeHtml(__('Continue')) ?></span></button>
+                            <button type="submit" style="display: none;"
+                                    class="action submit btn"
+                                    title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
+                                    id="send2">
+                                <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
+                            </button>
+                        </div>
+                        <div class="secondary">
+                            <a class="action back"
+                               href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>">
+                                <span><?= $escaper->escapeHtml(__('Back')) ?></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap">
+                <div class="col-md-7 mt-4" id="wk-vender-login-box">
+                    <?php if ($helper->getIsSeparatePanel()) { ?>
+                        <a href="<?= $escaper->escapeUrl($block
+                            ->getUrl("marketplace/account/login", ["_secure" => $block->getRequest()->isSecure()]))?>">
+                            <?= /* @noEscape */ __('Already have account! click here to login')?>
                         </a>
-                    </div>
+                    <?php } else { ?>
+                        <a href="<?= $escaper->escapeUrl($block
+                            ->getUrl("marketplace/account/dashboard", ["_secure" => $block->getRequest()->isSecure()]))?>">
+                            <?= /* @noEscape */ __('Already have account! click here to login')?>
+                        </a>
+                    <?php } ?>
                 </div>
             </div>
         </div>
-        <div class="d-flex flex-wrap">
-            <div class="col-md-7 mt-4" id="wk-vender-login-box">
-                <?php if ($helper->getIsSeparatePanel()) { ?>
-                    <a href="<?= $escaper->escapeUrl($block
-                    ->getUrl("marketplace/account/login", ["_secure" => $block->getRequest()->isSecure()]))?>">
-                        <?= /* @noEscape */ __('Already have account! click here to login')?>
-                    </a>
-                <?php } else { ?>
-                    <a href="<?= $escaper->escapeUrl($block
-                    ->getUrl("marketplace/account/dashboard", ["_secure" => $block->getRequest()->isSecure()]))?>">
-                        <?= /* @noEscape */ __('Already have account! click here to login')?>
-                    </a>
-                <?php } ?>
-            </div>
-        </div>
-    </div>
-</form>
-<div id="otp-verify"></div>
+    </form>
+    <div id="otp-verify"></div>
 </div>
 <script type="text/x-magento-init">
 {
@@ -221,7 +221,7 @@ if ($helper->getPageLayout() == 2) {
 <?php
 $formData = [
     'ajaxSaveUrl' => $block->getUrl("marketplace/seller/usernameverify", ["_secure" => $block
-    ->getRequest()->isSecure()]),
+        ->getRequest()->isSecure()]),
     'successMessage' => __("Congratulations! Shop name is available."),
     'errorMessage' => __("Sorry! But this shop name is not available, please set another shop name."),
     'loaderImage' => $block->getViewFileUrl('Webkul_Marketplace::images/ajax-loader-tr.gif'),
@@ -238,19 +238,19 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
     }
 </script>
 <script>
-    require(['jquery','mage/url','mage/validation'], function($, url){
+    require(['jquery','mage/url','mage/validation','mage/translate'], function($, url){
         $(document).ready(function(){
             var i=1;
             var maxField = 4;
             var minField = 1;
             $('#add').click(function(){
-                if(i < maxField){ 
+                if(i < maxField){
                     i++;
-                    $("#file_div .col-md-7").append("<div class='col-md-12'><input type='file' name='upload_document_file[0]' class='upload_document_file required-entry' data-validate='{required:true}'><span class='file-error'></span><button type='button' class='btn_remove'>Remove</button></div>");
+                    $("#file_div .col-md-7").append(`<div class='col-md-12'><input type='file' name='upload_document_file[0]' class='upload_document_file required-entry' data-validate='{required:true}'><span class='file-error'></span><button type='button' class='btn_remove'>${$.mage.__("Remove")}</button></div>`);
                     $('.btn_remove').show();
                 }
             });
-                
+
             $(document).on('click', '.btn_remove', function(){
                 if(i > minField){
                     i--;
@@ -261,7 +261,7 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
                 }
             });
 
-        }); 
+        });
     });
 </script>
 <?php
@@ -307,5 +307,5 @@ script;
     .iti__flag.iti__iq {
         display: none;
     }
-</style>    
+</style>
 
