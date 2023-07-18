@@ -110,9 +110,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
     public function getSimPurchaseSubCats()
     {
         $catId = $this->getSPcatId();
-        $subcats = [
-
-        ];
+        $subcats = [];
         if($catId != '')
         {
             $category = $this->categoryFactory->create()->load($catId);
