@@ -148,6 +148,9 @@ define([
                                                             $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[productId][id]['id']);
                                                         }
                                                         $(this).find(".wk-ap-product-avl").html(avl);
+                                                        if ($(this).find(".wk-ap-seller-info .seller_product").is(':checked')) {
+                                                            $(this).find('td.wk-ap-action-col button.wk-ap-add-to-cart').addClass('selected_addtocart');
+                                                        }
                                                     }
                                                 } else {
                                                     var configChild = getConfigChild(mainConfigChilds, productId, 'getRow');
@@ -263,6 +266,9 @@ define([
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[product_id][id]['id']);
                                             }
                                             $(this).find(".wk-ap-product-avl").html(avl);
+                                            if ($(this).find(".wk-ap-seller-info .seller_product").is(':checked')) {
+                                                $(this).find('td.wk-ap-action-col button.wk-ap-add-to-cart').addClass('selected_addtocart');
+                                            }
                                         }
                                     } else {
                                         var configChild = getConfigChild(mainConfigChilds, product_id, 'getRow');
@@ -323,6 +329,9 @@ define([
                                                 $(this).find(".wk-ap-add-to-cart").attr('data-associate-id', jsonResult[product_id][id]['id']);
                                             }
                                             $(this).find(".wk-ap-product-avl").html(avl);
+                                            if ($(this).find(".wk-ap-seller-info .seller_product").is(':checked')) {
+                                                $(this).find('td.wk-ap-action-col button.wk-ap-add-to-cart').addClass('selected_addtocart');
+                                            }
                                         }
                                     } else {
                                         var configChild = getConfigChild(mainConfigChilds, product_id, 'getRow');
@@ -347,13 +356,25 @@ define([
                         if ($('.wk-ap-action-col .wk-ap-add-to-cart').hasClass('selected_addtocart')){
                             $('.selected_addtocart').trigger('click');
                         } else {
-                            $('.box-tocart .actions .action.tocart').trigger('click');
-                        }                      
+                            console.log("adadasdasdad");
+                            //$('.box-tocart .actions .action.tocart').trigger('click');
+                            $('.actions.main-product-addtocart button.action').trigger('click');
+                        }
                     });
                     $(document).on('click','.wk-ap-seller-info',function(){
                         $(this).removeClass('selected_purchase_option');
+                        $('.wk-ap-action-col .wk-ap-add-to-cart').removeClass('selected_addtocart');
+                        $(".asiacell-table-product-list .main-product-addtocart .action.tocart").removeClass("selected_addtocart");
+                        $(".asiacell-table-product-list .main-product-info .asiacell_main_product").removeAttr("checked");
                         $(this).parent().parent().find('.wk-ap-action-col .wk-ap-add-to-cart').addClass('selected_addtocart');
                         $(this).find('.seller_product').prop("checked", 1);
+                    });
+                    $(document).on('click','.asiacell-table-product-list .main-product-info',function(){
+                        $(".wk-ap-seller-info").removeClass('selected_purchase_option');
+                        $('.wk-ap-action-col .wk-ap-add-to-cart').removeClass('selected_addtocart');
+                        $("#product_list.wk-ap-product-list .wk-ap-seller-info .seller_product").removeAttr('checked');
+                        $(this).find(".asiacell_main_product").prop("checked", 1);
+                        $(this).parent().parent().find('.main-product-addtocart .action.tocart').addClass('selected_addtocart');
                     });
                     $(document).on('click','.input-group .input-group__addon',function(){
                         var prodqty = $("#custom-qty .input-group input[name='qty']").val();
