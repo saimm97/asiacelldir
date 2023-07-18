@@ -52,10 +52,6 @@
                     </argument>
                 </arguments>
             </block>
-
-            <block class="Magento\Catalog\Block\Category\View" name="category.backtotop"
-                   template="Asiacell_ProductListing::product/back_to_top.phtml">
-            </block>
         </referenceContainer>
         <referenceBlock name="category.products.list">
             <arguments>
