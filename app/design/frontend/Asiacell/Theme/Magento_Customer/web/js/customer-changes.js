@@ -11,7 +11,151 @@ define([
                 $(this).next('.myinputs').focus();
             }
         });
+      
+           /*Changed new Email*/
 
+      $('.editfieldemail').hide();
+      $('.savedataemail').hide();
+      $(document).on('click','.profileeditemail',function(){
+          $(this).hide();
+          $(this).parents('.field').find('.editfieldemail').show();
+          $(this).parents('.field').find('.savedataemail').show();
+          $(this).parents('.field').find('.userdataemail').hide();
+
+        });
+      $("#savedataemail").click(function(e) {
+                //e.preventDefault();
+                var siteurl = url.build('user/index/changeuseremail');
+                var newemail= $('#editfieldemail').val();
+                var old_email= $('#old_email').val();
+                var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{3,4})+$/;
+                $(".error").remove();
+                if (!regex.test(newemail)) {
+                   $('#editfieldemail').after('<span class="error">Please add valid email</span>');
+                  return false; 
+                }
+                if(newemail == "") {
+                  $('#editfieldemail').after('<span class="error">Email is required</span>');
+                  return false;
+                }
+                if (newemail == old_email) {
+                  $('#editfieldemail').after('<span class="error">Please update email</span>');
+                  return false;
+                }
+                var checkemail=checkCustomerEmail();
+
+          }); 
+        function checkCustomerEmail(){
+            var customerCheckUrl=url.build('user/account/checkuseremail');
+               var newemail= $('#editfieldemail').val();
+               var old_mobile=$("#old_mobile").val();
+               var country_code=$("#old_country_code").val();   
+               var main_mobile= country_code + old_mobile;
+               $.ajax({
+                method:"POST",
+                url: customerCheckUrl,
+                type: 'POST',
+                data:{newemail:newemail},
+                success: function(data){
+                    console.log(data);
+                  if (data.customer == true) {
+                     $('#emailnotvalid').html('<span class="error message">Email already registered.</span>');
+                     return false;
+                  }else{
+                    jQuery("#popup-modal").css("display", "block");  
+                    jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
+                    $('.user_number').text(main_mobile);
+                    jQuery(".check_otp2").css("display", "block");
+                    var otpapiresponce = otpapisend();
+                  } 
+                }
+              }); 
+        }
+        $('.check_otp2').click(function(e) {
+            $(".error").remove();
+            $("#nameresponce6").html('');
+            var otp1 = $('#myinputs1').val();
+            var otp2 = $('#myinputs2').val();
+            var otp3 = $('#myinputs3').val();
+            var otp4 = $('#myinputs4').val();
+
+            if (otp1 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp2 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp3 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            if (otp4 == "") {
+                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                return false;
+            }
+            var otp = otp1 + otp2 + otp3 + otp4;
+            if ($('#otp_timers').text() == 'EXPIRED') {
+                $('.resend_otps').removeClass('disabled');
+                $('.otp-fields-box').after('<span class="error">OTP expired.</span>');
+                return false;
+            } else {
+                if (otp != "" && $.isNumeric(otp) && otp > 0) {
+                    validatesOtpEmail(otp);
+                } else {
+                    $('.otp-fields-box').after('<span class="error">Please enter a valid number.</span>');
+                }
+            }
+
+        });
+        function validatesOtpEmail(otps) {
+        if (ajaxValidate && ajaxValidate.readyState != 4) {
+            ajaxValidate.abort();
+        }
+        $('.check_otp2').prop('disabled', true);
+        $("#nameresponce6").html('');
+        $(".error").remove();
+
+        var country_code = $('#country_code').val();
+        var newemail= $('#editfieldemail').val();
+        var mobile_number = $('#old_mobile').val();
+        var cus_id =$('#customerid').val();
+        //var is_mobile = $('#is_mobile').val();
+        var siteurl = url.build('user/account/changeuseremail');
+        var ajaxValidate = jQuery.ajax({
+            url: siteurl,
+            data: {
+                'mobile_number': mobile_number,
+                'user_otp': otps,
+                'customerid':cus_id,
+                //'is_mobile':is_mobile,
+                'country_code': country_code,
+                'email': newemail
+            },
+            async: true,
+            type: 'POST',
+            dataType: 'json',
+            success: function(result) {
+                console.log(result);
+                $('.check_otp2').prop('disabled', true);
+                if (!result.error) {
+                    $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
+                    setTimeout(function() {
+                        location.reload(true);
+                    }, 1000);
+
+                } else {
+                    $('.check_otp2').prop('disabled', false);
+                    $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+                }
+            },
+            error: function(result) {
+                $('.check_otp2').removeProp('disabled');
+                $("#nameresponce6").html('<p class="error message">' + result.message + '</p>');
+            }
+        });
+    }
      /*Changed new password jquery*/
 
       $('.editfieldpassword').hide();
@@ -248,6 +392,7 @@ define([
                 jQuery("#popup-modal").css("display", "block");  
                 jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
                 $('.user_number').text(ccode+old_mobile);
+                jQuery(".check_otp1").css("display", "block");
                 var otpapiresponce = otpapisend();
               } 
             }

@@ -15,13 +15,13 @@
           <comment/>
         </field>
       </group>
-      <group id="cart" sortOrder="11" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+<!--       <group id="cart" sortOrder="11" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
         <label>Cart Items</label>
         <field id="items" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
           <label>Maximum Configurable Products add to cart</label>
           <comment/>
         </field>
-      </group>
+      </group> -->
     </section>
   </system>
 </config>

@@ -1,7 +1,8 @@
-<?php if ($block->getMobileNumber()) {
-   $is_mobile="true";
+<?php if ($block->getMobileNumber()) { $is_mobile="true"; } else { $is_mobile="false"; }?>
+<?php if ($block->getCustomer()->getEmail()) {
+    $is_email="true";
 } else {
-    $is_mobile="false";
+    $is_email="false";
 }
  ?>
 <div id="nameresponce4"></div>
@@ -18,7 +19,15 @@
                         <div id="nameresponce3"></div>
                         <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
+                        </div>    
+                            <input type="email" class="editfieldemail" name="email" id="editfieldemail">
+                            <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
+                        <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
+                             <div id="emailnotvalid"></div>
+                            <a href="javascript:void(0);" class="profileeditemail"><?php echo $block->escapeHtml(__('Edit')) ?></a>
+                            <a href="javascript:void(0);" id="savedataemail" class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
                         </div>
+                        
                     </div>
 
                 </div>
@@ -169,7 +178,8 @@
             <div class="field-set otp-resend-box">
          <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
             </div>
-            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+            <button type="button" style="display: none;" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+            <button type="button" style="display: none;" class="check_otp2 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
     </div>  
 </div>
