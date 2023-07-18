@@ -1,5 +1,5 @@
 <?php /** @var $block \Asiacell\Order\Block\Details */ ?>
-<?php 
+<?php
 $order = $block->getOrder();
 $payment = $order->getPayment();
 $method = $payment->getMethodInstance();
@@ -13,16 +13,16 @@ $formatdate = $block->formatDate($date);
         <div class="col-xl-5">
             <div class="successpagetop">
                 <div class="placeholder"><img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'></div>
-                <h4>Thank you for Choosing AsiaCell!!</h4>
-                <div class="ordertext">Your order has been placed</div>
-                <div class="status">Status: <span>Order Received</span></div>
+                <h4><?= __("Thank you for Choosing AsiaCell!!") ?></h4>
+                <div class="ordertext"><?= __("Your order has been placed") ?></div>
+                <div class="status"><?= __("Status:") ?> <span><?= __("Order Received") ?></span></div>
                 <div class="cta item-modal">
-                    <a href="#">Click here to view the ordered product</a>    
+                    <a href="#"><?= __("Click here to view the ordered product") ?></a>
                 </div>
-                <div class="ordersum">Your Order Summary</div>
+                <div class="ordersum"><?= __("Your Order Summary") ?> </div>
                 <div class="odernumber">
-                    <p>Your Reference Number is:</p>
-                    <span>  
+                    <p><?= __("Your Reference Number is:") ?></p>
+                    <span>
                        <?php if($order->getIncrementId()):?>
                         <?php if ($block->getCustomerId()) :?>
                             <?php echo $order->getIncrementId(); ?>
@@ -56,11 +56,11 @@ $formatdate = $block->formatDate($date);
                 <div class="icon">
                     <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
                 </div>
-                <div class="cta"><a href="#">Cancel the Order</a></div>
-                <p>Kindly select the link within 30 Sec to cancel the order</p>
+                <div class="cta"><a href="#"><?= __("Cancel the Order") ?></a></div>
+                <p><?= __("Kindly select the link within 30 Sec to cancel the order") ?></p>
             </div>
             <div class="innersection" style="margin-left:0;">
-                <div class="col step-title mb-5">Order Summary</div>
+                <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
                 <div class="sectionbox">
                     <div class="order-summary-container">
  <!--                    <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
@@ -130,9 +130,9 @@ $formatdate = $block->formatDate($date);
 
 <div id="order-items" style="display:none;">
     <div class="item-details">
-        <?php 
-                $items = $order->getItemsCollection(); 
-                foreach ($items as $item) : ?> 
+        <?php
+                $items = $order->getItemsCollection();
+                foreach ($items as $item) : ?>
                 <?php  if($item->getParentItem()) continue; ?>
                    <div class="product-name">
                         <strong class="product-details">
@@ -146,9 +146,9 @@ $formatdate = $block->formatDate($date);
 
                        <?php $options = $block->getItemOptions($item);
                         if($options): foreach($options as  $option): ?>
-                       <strong class="option-label"><?php echo $option['label'] ?></strong> 
-                       <span class="option-value"><?php echo $option['value'] ?></span> 
-                       <br>                  
+                       <strong class="option-label"><?php echo $option['label'] ?></strong>
+                       <span class="option-value"><?php echo $option['value'] ?></span>
+                       <br>
                         <?php endforeach ?>
                         <?php endif ?>
                     </div>
@@ -173,16 +173,16 @@ $formatdate = $block->formatDate($date);
                     $count = 0;
                     foreach($attArray as  $att):
                     ?>
-                        
+
                             <?php //echo $att['label'] ?>
-                          
+
                         <?php foreach($att['value'] as $at ): $count++ ?>
-                            
+
                             <?php //echo $at['qty'].' x '.$at['title'].' x '.$block->formatPrice($at['price']) ?>
                             <?php //echo $sku[$count]; ?>
                             <?php //echo __('Ordered: ').$at['qty'] * $item->getQtyOrdered(); ?>
-                            
-                        <?php endforeach ?>         
+
+                        <?php endforeach ?>
                     <?php endforeach ?>
                     <?php endif ?>
             <?php endforeach ?>
@@ -206,7 +206,7 @@ $formatdate = $block->formatDate($date);
                 innerScroll: true
             };
             var popup = modal(options, $('#order-items'));
-            $(".item-modal").on('click',function(){ 
+            $(".item-modal").on('click',function(){
                 $("#order-items").modal("openModal");
             });
         }

@@ -51,8 +51,8 @@
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <?php if ($sCategory['name'] == "Sim Swap"){ ?>
                             <div class="sim-swap-header row col-xl-10 mx-auto">
-                                <h1>SIM SWAP</h1>
-                                <p class="sim-swap-desc">Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only 3,000 IDQ through delivery service from Asiacell for limited fees.</p>
+                                <h1><?= __("SIM SWAP") ?></h1>
+                                <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
                             </div>
                         <?php } ?>
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -138,7 +138,8 @@
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Options')) ?></div>
                                             <div class="radio_options">
                                                 <div class="poption reserve_radio selected_purchase_option">
-                                                    <input type="radio" id="reservation_opt" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('reservation')) ?>" checked />
+                                                    <input type="radio" id="reservation_opt" name="purchase_option_val" class="purchase_option_val" value="<?= $block->escapeHtml(__('
+                                                    ')) ?>" checked />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Reservation')) ?></label>
                                                 </div>
@@ -183,7 +184,7 @@
                             </div>
                             <div class = "prepaidsim sp_order_summary" style="display:none;">
                                 <div class="innersection">
-                                    <div class="col step-title mb-5">Order Summary</div>
+                                    <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
                                     <div class="sectionbox">
                                         <div class="order-summary-container">
                                         <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
@@ -681,7 +682,8 @@
                             }else if ($("body").hasClass('mobile-app')) {
 								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
 							} else {
-                                if(simPurchaseOpt=='reservation'){
+                                var selectedPaymentOption = $('.sp_proceed').closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked")
+                                if(simPurchaseOpt=='reservation' && selectedPaymentOption.is('#cash_opt')){
                                     var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
                                     window.location.href = redirectUrl;
                                 }else{

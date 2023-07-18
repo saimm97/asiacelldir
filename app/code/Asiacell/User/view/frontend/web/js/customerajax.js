@@ -207,7 +207,7 @@ define([
                     if (data.customer != true) {
                         $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);
                         if (data.newcustomer == 'true') {
-                            $(".reg-link").html('<a id="new-cus" href="#">Register</a>');
+                            $(".reg-link").html(`<a id="new-cus" href="#">${$.mage.__("Register")}</a>`);
                         }
                     }else{
                         $(".reg-link").html('');
@@ -412,7 +412,7 @@ define([
                                 if (result.newcustomer == 'true') {
                                     var type ="mobile";
                                     var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;
-                                    $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
+                                    $(".reg-link-mob").html(`<a class="reg-link" href="+mobileredirect+">${$.mage.__("Register")}</a>`);
                                     $(".reg-link-mob").css("display", "block");
                                 }else{
                                     window.location.replace(baseurl);

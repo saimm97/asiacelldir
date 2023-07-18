@@ -20,17 +20,17 @@ use Magento\Catalog\Model\CategoryFactory;
 class SimPurchase extends \Magento\Framework\View\Element\Template
 {
     private $helperData;
-    
+
     /**
      * @var CategoryRepository
      */
     protected $categoryRepository;
-    
+
     /**
      * @var ProductRepository
      */
     protected $productRepository;
-    
+
     /**
      * @var CatalogHelper
      */
@@ -65,12 +65,12 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $this->categoryFactory = $categoryFactory;
         parent::__construct($context, $data);
     }
-    
+
     public function getSPcatId()
     {
         return $this->helperData->getSPCatId();
     }
-    
+
     /**
      * Return currency code
      */
@@ -94,7 +94,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
     {
         return $this->helperData->getSimPurchaseReservationFee();
     }
-    
+
     public function getSPBanner()
     {
         $catId = $this->getSPcatId();
@@ -106,11 +106,14 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         }
         return $spBanner;
     }
-    
+
     public function getSimPurchaseSubCats()
     {
-        $catId = $this->getSPcatId();
-        $subcats = [];
+//        $catId = $this->getSPcatId();
+        $catId = 53;
+        $subcats = [
+
+        ];
         if($catId != '')
         {
             $category = $this->categoryFactory->create()->load($catId);
