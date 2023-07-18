@@ -12,7 +12,7 @@ $loginButtonViewModel = $block->getData('login_button_view_model');
 $blockinfo= $block->getLayout()->createBlock('\Magento\Customer\Block\Form\Login\Info');
 $registerUrl=$blockinfo->getCreateAccountUrl();
 ?>
-<?php $label='Mobile Number or Email';
+<?php $label= __('Mobile Number or Email');
 $baseUrl=$this->getBaseUrl();?>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">

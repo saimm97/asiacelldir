@@ -1,4 +1,4 @@
-define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils'],function($){
+define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils','mage/translate'],function($){
 
     $('.failingVerification').hide();
     $('.resend_otp').hide();
@@ -10,7 +10,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         $('#otp_timer').empty();
         jQuery('#responce').text(' ');
         jQuery('#responce').empty();
-        $('#otpMessage').text('OTP has been sent again. Please Enter the OTP.')
+        $('#otpMessage').text(`${$.mage.__("OTP has been sent again. Please Enter the OTP.")}`);
         var interval = null;
         resendOTP();
         return false;
@@ -52,7 +52,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
 
             // Display the result in the element with id="otp_timer"
             // document.getElementById("otp_timer").innerHTML = minutes + "." + seconds;
-            document.getElementById("otp_timer").innerHTML = seconds + ' seconds';
+            document.getElementById("otp_timer").innerHTML = seconds + $.mage.__("seconds");
 
             // If the count down is finished, write some text
 
@@ -62,7 +62,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
                 if ($('.resend_otp_failed').is(':hidden')) {
                     $('.resend_otp').show();
                 }
-                var message = 'EXPIRED.';
+                var message = $.mage.__("EXPIRED");
                 jQuery('#responce').text(message);
                 $('.check_otp').prop('disabled', true);
             }
@@ -90,9 +90,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils']
         }
         else {
             // otps = otps.join('');
-            if ($('#otp_timer').text() == 'EXPIRED') {
+            if ($('#otp_timer').text() == $.mage.__("EXPIRED")) {
                 $('.resend_otp').removeClass('disabled');
-                var message = 'EXPIRED.';
+                var message = $.mage.__("EXPIRED");
                 jQuery('#responce').text(message);
             } else {
                 // if (otps != "" && $.isNumeric(otps) && otps > 0) {
