@@ -15529,4 +15529,5 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Mobile number already registered.","رقم الهاتف المحمول المسجل بالفعل."
 "Choose your Vendor","اختر البائع الخاص بك"
 "OTP verified. Thankyou for registering with us","تم التحقق من OTP. شكرا لتسجيل معنا"
-
+"You do not Have an Account. Please","ليس لديك حساب. من فضلك"
+"to proceed further.","للمضي قدما."
