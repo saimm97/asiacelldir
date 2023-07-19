@@ -12,7 +12,7 @@ use Webkul\Otp\Api\OtpRepositoryInterface;
 use Webkul\Otp\Api\Data\OtpInterface;
 
 class Generateotp extends Action
-{   
+{
     /**
      * @var AccountManagementInterface
      */
@@ -31,12 +31,12 @@ class Generateotp extends Action
      * @var PageFactory
      */
     protected $_resultPageFactory;
- 
+
     /**
      * @var JsonFactory
      */
     protected $_resultJsonFactory;
- 
+
      /**
      * @var \Magento\Customer\Model\Customer
      */
@@ -51,9 +51,9 @@ class Generateotp extends Action
      * @param PageFactory $resultPageFactory
      * @param JsonFactory $resultJsonFactory
      */
-    public function __construct(Context $context, 
-        PageFactory $resultPageFactory, 
-        JsonFactory $resultJsonFactory,  
+    public function __construct(Context $context,
+        PageFactory $resultPageFactory,
+        JsonFactory $resultJsonFactory,
         AccountManagementInterface $customerAccountManagement,
         StoreManagerInterface $storeManager,
         \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
@@ -64,13 +64,13 @@ class Generateotp extends Action
         OtpRepositoryInterface $otpRepositoryInterface,
         OtpInterface $otpInterface)
     {
- 
+
         $this->_resultPageFactory = $resultPageFactory;
         $this->_resultJsonFactory = $resultJsonFactory;
         $this->customerAccountManagement = $customerAccountManagement;
         $this->storeManager = $storeManager;
         $this->customer = $customer;
-        $this->_customerSession = $customerSession; 
+        $this->_customerSession = $customerSession;
         $this->resultRedirectFactory = $resultRedirectFactory;
         $this->customerFactory = $customerFactory;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
@@ -78,8 +78,8 @@ class Generateotp extends Action
         $this->otpInterface = $otpInterface;
         parent::__construct($context);
     }
- 
- 
+
+
     /**
      * @return \Magento\Framework\Controller\Result\Json
      */
@@ -90,11 +90,11 @@ class Generateotp extends Action
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
-            $randomOtp=mt_rand(1000,9999); 
-            $password = rand(1000, 9999); 
+            $randomOtp=mt_rand(1000,9999);
+            $password = rand(1000, 9999);
             $mobile_number = $countrycode.$mobilenumber;
             $otp_local=true;
-            $om = \Magento\Framework\App\ObjectManager::getInstance(); 
+            $om = \Magento\Framework\App\ObjectManager::getInstance();
 
             $collection = $this->otpRepositoryInterface->getByEmail($mobile_number);
             if (is_array($collection->getData())) {
@@ -113,8 +113,8 @@ class Generateotp extends Action
                     $status_code = 200;
                     $status = 'success';
                     if ($resend == 1) {
-                        $message = __("Otp has been sent again. Please Enter the Otp.");
-                    } else {    
+                        $message = __("OTP has been sent again. Please Enter the OTP.");
+                    } else {
                         $message = __("Enter the OTP received on your mobile number");
                     }
                 }else{
@@ -122,8 +122,8 @@ class Generateotp extends Action
                         $status_code = 200;
                         $status = 'success';
                         if ($resend == 1) {
-                            $message = __("Otp has been sent again. Please Enter the Otp.");
-                        } else {    
+                            $message = __("OTP has been sent again. Please Enter the OTP.");
+                        } else {
                             $message = __("Enter the OTP received on your mobile number");
                         }
                     } else {
@@ -131,16 +131,16 @@ class Generateotp extends Action
                         $status_code = 0;
                         $status = 'fail';
                     }
-                    
-                    
+
+
                 }
-                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code]; 
+                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code];
                  $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
-         
+
         } catch (Exception $e) {
              $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
             $this->getResponse()->setBody(json_encode($result))->sendResponse();
-        }    
+        }
     }
 
 }

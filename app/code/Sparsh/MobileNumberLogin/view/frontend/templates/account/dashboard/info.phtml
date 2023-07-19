@@ -5,7 +5,7 @@
         <div class="box box-information">
         <strong><h3><?php echo __("Account Details"); ?></h3></strong>
           <div class="account-details">
-            <div class="email">        
+            <div class="email">
                 <div class="field d-flex">
                     <div class="col-10 col-sm-10 col-md-10 col-xl-10 userfield">
                         <label><?php echo $block->escapeHtml(__('Email Address')) ?></label>
@@ -146,11 +146,11 @@
                 <input type="text" minlength="1" maxlength="1" class="myinputs" id="myinputs4">
             </div>
             <div class="field-set otp-resend-box">
-         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
             </div>
             <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
-    </div>  
+    </div>
 </div>
 </div>
 </div>
@@ -337,7 +337,7 @@
             return false;
         }
         //$("#popup-modal").modal("openModal");
-        jQuery("#popup-modal").css("display", "block");  
+        jQuery("#popup-modal").css("display", "block");
         jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
         $('.user_number').text(old_mobile);
 
@@ -369,7 +369,7 @@
             return false;
         }
         var otp = otp1 + otp2 + otp3 + otp4;
-        if ($('#otp_timers').text() == 'EXPIRED') {
+        if ($('#otp_timers').text() == $.mage.__("EXPIRED")) {
             $('.resend_otps').removeClass('disabled');
             $('.otp-fields-box').after('<span class="error"><?=$block->escapeHtml(__('OTP expired.'))?></span>');
             return false;
@@ -457,12 +457,12 @@
 
             // Display the result in the element with id="otp_timer"
             // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
-            document.getElementById("otp_timers").innerHTML = seconds + ' seconds';
+            document.getElementById("otp_timers").innerHTML = seconds + $.mage.__(" seconds ");
 
             // If the count down is finished, write some text
             if (distance < 0) {
                 clearInterval(interval);
-                document.getElementById("otp_timers").innerHTML = "EXPIRED";
+                document.getElementById("otp_timers").innerHTML = $.mage.__("EXPIRED");
                 $('.resend_otps').removeClass('disabled');
             }
 

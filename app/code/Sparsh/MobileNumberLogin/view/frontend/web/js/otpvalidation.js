@@ -34,7 +34,7 @@ define([
         }
     });
     var interval = null;
-    
+
 
     $("#createpass").click(function(e) {
         e.preventDefault();
@@ -72,7 +72,7 @@ define([
         var message = $t('1-Number character');
         errors.push("&#10004;"+ message +" &nbsp;");
         }
-        
+
         if (errors.length > 0) {
             var messageerror = errors.join("\n");
             var message = $t(messageerror);
@@ -121,7 +121,7 @@ define([
         var lastname = $('#lastname').val();
         var nationality = $('#nationality').val();
         var email_address = $('#email_address').val();
-        var password = $('#password').val();        
+        var password = $('#password').val();
         var civil_id = $('#civil_id').val();
         var civil_id_expires = $('#civil_id_expires').val();
         var itemId = jQuery(".iti__selected-flag").text();
@@ -131,7 +131,7 @@ define([
         var countrycode = $('.iti__selected-dial-code').html().replace('+', '');;
         var exmobile = $('#existing_mn').val();
         var excountrycode = $('#existing_cc').val();
-                
+
         $(".error").remove();
         $(".success1").remove();
         if (!firstname) {
@@ -157,10 +157,10 @@ define([
             var message = $t('field must be exactly 12 digits');
             errors.push("&#10004; "+message);
         }
-        
+
         if(civil_id.match(/^[0-9]+$/) == null) {
             var message = $t('enter only numeric values');
-            errors.push("&#10004; "+message);   
+            errors.push("&#10004; "+message);
         }
 
         if (errors.length > 0) {
@@ -170,17 +170,17 @@ define([
             $('#civil-sec').addClass('input-validation-error');
             return false;
         }
-        
+
         var errors_mobile = [];
 
         if (mobile!= '' && mobile.length != 8) {
             var message = $t('field must be exactly 8 digits');
             errors_mobile.push("&#10004; "+message);
         }
-        
+
         if(mobile!= '' && mobile.match(/^[0-9]+$/) == null) {
             var message = $t('enter only numeric values');
-            errors_mobile.push("&#10004; "+message);   
+            errors_mobile.push("&#10004; "+message);
         }
 
         if (errors_mobile.length > 0) {
@@ -193,7 +193,7 @@ define([
 
         if(mobile != '' && (countrycode != excountrycode || mobile != exmobile)){
             sendMobileOtpAjax();
-            $("#otp_wrap").show();   
+            $("#otp_wrap").show();
         } else{
             $('#form-validate').submit();
         }
@@ -338,7 +338,7 @@ define([
                     jQuery("#otp_wrap").css("display", "none");
                     $('#form-validate').submit();
                 } else {
-                    jQuery('#responce').text(response.message);    
+                    jQuery('#responce').text(response.message);
                 }
                 $('.check_otp').removeProp('disabled');
                 $('body').trigger('processStop');
@@ -468,12 +468,12 @@ define([
 
             // Display the result in the element with id="otp_timer"
             // document.getElementById("otp_timer").innerHTML = minutes + "." + seconds;
-            document.getElementById("otp_timer").innerHTML = seconds + ' seconds';
+            document.getElementById("otp_timer").innerHTML = seconds + $.mage.__(" seconds ");
 
             // If the count down is finished, write some text
             if (distance < 0) {
                 clearInterval(interval);
-                document.getElementById("otp_timer").innerHTML = "EXPIRED";
+                document.getElementById("otp_timer").innerHTML = $.mage.__("EXPIRED");
                 $('.resend_otp').removeClass('disabled');
                 var message = $t('OTP expired.');
                 jQuery('#responce').text(message);

@@ -1,4 +1,4 @@
-define(['jquery','mage/url','mage/validation'], function ($, url) {
+define(['jquery','mage/url','mage/validation','mage/translate'], function ($, url) {
     'use strict';
 
     return function () {
@@ -15,7 +15,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
         var maxDate = year + '-' + month + '-' + day;
         $('#validity_registration').attr('max', maxDate);
 
-        $(document).on("change",'.upload_document_file', function(){ 
+        $(document).on("change",'.upload_document_file', function(){
         var fileExtension = ['pdf','doc','xls','docx'];
         if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
             $(this).next().text("Invalid Format! Format Must Be pdf, doc, xls or docx.").show();
@@ -35,7 +35,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                     $(this).next('.file-error').hide();
                 }
             }
-        }  
+        }
         });
 
              $(document).on("input", "#mobile_number", function(event) {
@@ -57,23 +57,23 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                         },
                         success: function(data){
                             console.log(data);
-                        if (data.customer == true) { 
+                        if (data.customer == true) {
                             console.log(" mobile not exist");
                             $('#check').removeClass("success");
                             $('#check').addClass("error");
                             $('#check').empty().show().html(data.message).delay(3000).fadeOut(300);
-                        }else{  
+                        }else{
                            console.log(" mobile exist");
                            $('#check').removeClass("error");
                            $('#check').addClass("success");
-                        $('#check').empty().show().html(data.message).delay(3000).fadeOut(300);     
-                        }    
+                        $('#check').empty().show().html(data.message).delay(3000).fadeOut(300);
                         }
-                      }); 
+                        }
+                      });
                 }
             });
             $("#otp-send").click(function(e) {
-                e.preventDefault(); 
+                e.preventDefault();
                 var dataForm = $('#form-validate');
                 dataForm.mage('validation', {});
                 var status = dataForm.validation('isValid');
@@ -86,13 +86,13 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                    $('.user_number').text(mobile);
                    var otpapiresponce = otpapisend();
                 }
-                
+
             });
         $(".change_number").click(function(e) {
             e.preventDefault();
             $("#otp_wrap").css("display", "none");
             $("#vendor-reg").css("display", "block");
-        });    
+        });
         $(".resend_otps").click(function(e) {
             if (!$('.resend_otps').hasClass('disabled')) {
                 otpapisend(1);
@@ -103,8 +103,8 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                 ajaxRequest.abort();
             }
             //$(".error").remove();
-            $("#nameresponce6").html(''); 
-            clearInterval(interval); 
+            $("#nameresponce6").html('');
+            clearInterval(interval);
             document.getElementById("otp_timers").innerHTML = "";
             $('.resend_otps').addClass('disabled');
             var mobilenumber = $('#mobile_number').val(); console.log(mobilenumber);
@@ -163,12 +163,12 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
 
                 // Display the result in the element with id="otp_timer"
                 // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
-                document.getElementById("otp_timers").innerHTML = seconds + ' seconds';
+                document.getElementById("otp_timers").innerHTML = seconds + $.mage.__(" seconds ");
 
                 // If the count down is finished, write some text
                 if (distance < 0) {
                     clearInterval(interval);
-                    document.getElementById("otp_timers").innerHTML = "EXPIRED";
+                    document.getElementById("otp_timers").innerHTML = $.mage.__("EXPIRED");
                     $('.resend_otps').removeClass('disabled');
                 }
 
@@ -183,31 +183,31 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
             var otp4 = $('#myinputs4').val();
 
             if (otp1 == "") {
-                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp2 == "") {
-                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp3 == "") {
-                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp4 == "") {
-                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             var otp = otp1 + otp2 + otp3 + otp4;
-            if ($('#otp_timers').text() == 'EXPIRED') {
+            if ($('#otp_timers').text() == $.mage.__("EXPIRED")) {
                 $('.resend_otps').removeClass('disabled');
-                $('.otp-fields-box').after('<span class="error">otp is required</span>');
+                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             } else {
                 if (otp != "" && $.isNumeric(otp) && otp > 0) {
                     validatesOtp(otp);
                 } else {
-                    $('.otp-fields-box').after('<span class="error">Please enter a valid number</span>');
+                    $('.otp-fields-box').after(`<span class="error">${$.mage.__("Please enter a valid number.")}</span>`);
                 }
             }
 
@@ -240,7 +240,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
             dataType: 'json',
             success: function(result) {
                 console.log(result);
-                
+
                 if (!result.error) {
                     $('.check_otp1').prop('disabled', true);
                     $("#otp_wrap").css("display", "none");
