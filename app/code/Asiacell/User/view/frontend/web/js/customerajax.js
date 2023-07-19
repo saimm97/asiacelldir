@@ -204,7 +204,6 @@ define([
                 data:{emailId:inputValue},
                 success: function(data){
                     console.log(data);
-                    debugger
                     if (data.customer != true) {
                         $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);
                         if (data.newcustomer == 'true') {
