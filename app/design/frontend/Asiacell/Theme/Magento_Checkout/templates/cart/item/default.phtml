@@ -22,7 +22,7 @@ $checkForLabel='';
         <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option);
         $checkForLabel = strtolower($block->escapeHtml($_option['label']));
 		$checkForValue = strtolower($block->escapeHtml($_option['value'])); ?>
-        <?php if($checkForLabel == 'number'){ 
+        <?php if($checkForLabel == 'number'){
             break;
          } ?>
     <?php endforeach; ?>
@@ -42,7 +42,7 @@ $checkForLabel='';
                     <?php if ($_options = $block->getOptionList()): ?>
                         <dl class="item-options">
                             <?php foreach ($_options as $_option): ?>
-                                <?php 
+                                <?php
 							$checkForLabel = strtolower($block->escapeHtml($_option['label']));
 							$checkForValue = strtolower($block->escapeHtml($_option['value']));
                             if (
@@ -66,7 +66,7 @@ $checkForLabel='';
                                     <?php else : ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
                                     <?php endif; ?>
-                                    
+
                                 </dd>
                             <?php } } ?>
                             <?php endforeach; ?>
@@ -86,8 +86,8 @@ $checkForLabel='';
                 </div>
             </td>
         </tr>
-    
-        
+
+
     <?php }else{ ?>
         <tr class="item-info">
         <td data-th="<?= $block->escapeHtml(__('Item')) ?>" class="col item">
@@ -139,7 +139,7 @@ $checkForLabel='';
                 <?php if ($addInfoBlock): ?>
                     <?= $addInfoBlock->setItem($_item)->toHtml() ?>
                 <?php endif; ?>
-                <a href="<?php echo $this->getBaseUrl().'checkout/cart/configure/id/'.$_item->getId().'/product_id/'.$product->getId(); ?>" id="pro_id">Edit</a>
+                <a href="<?php echo $this->getBaseUrl().'checkout/cart/configure/id/'.$_item->getId().'/product_id/'.$product->getId(); ?>" id="pro_id"><?= __("Edit") ?></a>
             </div>
         </td>
         <?php if ($_visible): ?>
@@ -190,12 +190,12 @@ $checkForLabel='';
                                data-validate="{required:true,'validate-greater-than-zero':true}"
                                data-item-qty="<?= $block->escapeHtmlAttr($block->getQty()) ?>"
                                data-role="cart-item-qty"/>
-                        <a class="increment_qty" href="javascript:void(0)">+</a>       
+                        <a class="increment_qty" href="javascript:void(0)">+</a>
                     </label>
                 </div>
             </div>
         </td>
-         <?php endif; ?>    
+         <?php endif; ?>
         <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>">
             <?php if ($canApplyMsrp): ?>
                 <span class="cart msrp subtotal">--</span>
@@ -204,6 +204,6 @@ $checkForLabel='';
             <?php endif; ?>
         </td>
     </tr>
-    <?php } ?>    
+    <?php } ?>
 </tbody>
 

@@ -14,7 +14,7 @@
            <div  class="tab tab-active" data-id="tab1">
                  <div class="row col-xl-10 mx-auto justify-content-between">
                     <div class="col-xl-7 leftsectiondata">
-                        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('asiamall_Prepaidsim_section')->toHtml();?> 
+                        <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('asiamall_Prepaidsim_section')->toHtml();?>
                      </div>
                      <div class="col-xl-5 prepaidsim">
                         <div class="innersection">
@@ -50,11 +50,11 @@
            </div>
           <div  class="tab " data-id="tab3">
               <h2>heading of tab three</h2>
-             <p>Content of tab three</p>     
+             <p>Content of tab three</p>
            </div>
           <div  class="tab " data-id="tab4">
               <h2>heading of tab 4</h2>
-             <p>Content of tab three</p>     
+             <p>Content of tab three</p>
            </div>
         </div>
     </div>
@@ -62,10 +62,10 @@
 
 <script>
     require([
-        'jquery'        
+        'jquery'
     ], function ($) {
-        $(document).ready(function(){ 
-            $('.tab-a').click(function(){  
+        $(document).ready(function(){
+            $('.tab-a').click(function(){
               $(".tab").removeClass('tab-active');
               $(".tab[data-id='"+$(this).attr('data-id')+"']").addClass("tab-active");
               $(".tab-a").removeClass('active-a');

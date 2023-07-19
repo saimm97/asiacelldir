@@ -18,10 +18,13 @@
 		<referenceContainer name="content">
 			
 		</referenceContainer>
-		<referenceContainer name="product.info.main">
-		<block class="Webkul\MpAssignProduct\Block\Product\Products" name="assignproduct_list" template="Webkul_MpAssignProduct::assignproduct.phtml" after="-" />
+		<!-- <referenceContainer name="product.info.main">
+			<block class="Webkul\MpAssignProduct\Block\Product\Products" name="assignproduct_list" template="Webkul_MpAssignProduct::assignproduct.phtml" after="-" />
 			<block class="Magento\Catalog\Block\Product\View" name="assignproduct_price" template="Webkul_MpAssignProduct::price.phtml" after="product.info.price" />
-		</referenceContainer>
-		
+		</referenceContainer> -->
+		<referenceBlock name="product.info.options.wrapper.bottom">
+			<block class="Webkul\MpAssignProduct\Block\Product\Products" name="assignproduct_list" as="asiacell_assignproduct_list" template="Webkul_MpAssignProduct::assignproduct.phtml" after="-" />
+			<!-- <block class="Magento\Catalog\Block\Product\View" name="assignproduct_price" template="Webkul_MpAssignProduct::price.phtml" after="product.info.price" /> -->
+		</referenceBlock>
 	</body>
 </page>

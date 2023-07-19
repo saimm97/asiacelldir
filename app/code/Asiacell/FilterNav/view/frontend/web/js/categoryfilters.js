@@ -1,5 +1,5 @@
-require(['jquery'], function($) {
-    $('.filter-current').prepend("<strong>Catalogue</strong>" );
+require(['jquery','mage/translate'], function($) {
+    $('.filter-current').prepend(`<strong>${$.mage.__("Catalogue")}</strong>`);
     $('.filter-label').css('display','block');
     $('.filter-options-content').hide();
 

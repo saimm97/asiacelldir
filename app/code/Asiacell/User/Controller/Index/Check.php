@@ -10,7 +10,7 @@ use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
 class Check extends Action
-{   
+{
     /**
      * @var AccountManagementInterface
      */
@@ -29,13 +29,13 @@ class Check extends Action
      * @var PageFactory
      */
     protected $_resultPageFactory;
- 
+
     /**
      * @var JsonFactory
      */
     protected $_resultJsonFactory;
- 
-     /**
+
+    /**
      * @var \Magento\Customer\Model\Customer
      */
     private $customer;
@@ -49,27 +49,27 @@ class Check extends Action
      * @param PageFactory $resultPageFactory
      * @param JsonFactory $resultJsonFactory
      */
-    public function __construct(Context $context, 
-        PageFactory $resultPageFactory, 
-        JsonFactory $resultJsonFactory,  
-        AccountManagementInterface $customerAccountManagement,
-        StoreManagerInterface $storeManager,
-        \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
-        \Webkul\Marketplace\Helper\Data $helperData,
-       \Magento\Customer\Model\Customer $customer)
+    public function __construct(Context $context,
+                                PageFactory $resultPageFactory,
+                                JsonFactory $resultJsonFactory,
+                                AccountManagementInterface $customerAccountManagement,
+                                StoreManagerInterface $storeManager,
+                                \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
+                                \Webkul\Marketplace\Helper\Data $helperData,
+                                \Magento\Customer\Model\Customer $customer)
     {
- 
+
         $this->_resultPageFactory = $resultPageFactory;
         $this->_resultJsonFactory = $resultJsonFactory;
         $this->customerAccountManagement = $customerAccountManagement;
         $this->storeManager = $storeManager;
         $this->customer = $customer;
         $this->helperData = $helperData;
-        $this->customerFactory = $customerFactory; 
+        $this->customerFactory = $customerFactory;
         parent::__construct($context);
     }
- 
- 
+
+
     /**
      * @return \Magento\Framework\Controller\Result\Json
      */
@@ -85,52 +85,52 @@ class Check extends Action
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $websiteId = (int)$this->storeManager->getWebsite()->getId();
             $customer = $this->customer;
-                if ($websiteId) {
-                    $customer->setWebsiteId($websiteId);
-                }
+            if ($websiteId) {
+                $customer->setWebsiteId($websiteId);
+            }
             $customer->loadByEmail($email);
-                if ($customer->getId()) {
-                     $result=true;
-                     $message= "Customer already registered with email";
-                     $newCustomer="false";
-                }else{
-                    $result=false;
-                    $message= "Enter a valid registered customer email";
-                    $newCustomer="true";
-                }
+            if ($customer->getId()) {
+                $result=true;
+                $message= __("Customer already registered with email");
+                $newCustomer="false";
+            }else{
+                $result=false;
+                $message= __("Enter a valid registered customer email");
+                $newCustomer="true";
+            }
             $resultJson->setData(['customer' => $result,'message' => $message ,'newcustomer' => $newCustomer]);
         }
         if (!empty($mobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
-            $coll=$collection->getData(); 
-            if (!empty($coll)) { 
+            $coll=$collection->getData();
+            if (!empty($coll)) {
                 if ($isVendor == 1) {
-                    $_customerid=$coll['entity_id']; 
-                    $checkVendor=$this->helperData->getSellerStatus($_customerid); 
+                    $_customerid=$coll['entity_id'];
+                    $checkVendor=$this->helperData->getSellerStatus($_customerid);
                     if ($checkVendor) {
-                        $result=true; 
+                        $result=true;
                         $message= " ";
-                    } else { 
+                    } else {
                         $result=false;
-                        $message= "Seller is not Approved";
+                        $message= __("Seller is not Approved");
                     }
-                    
+
                 }else{
                     if ($coll['entity_id']) {
-                        $result=true; 
+                        $result=true;
                         $message= "";
-                    }   
-                } 
-            //exit();
+                    }
+                }
+                //exit();
             }else{
-               $result=true;
-               $message= "";
-            } 
+                $result=true;
+                $message= "";
+            }
             $resultJson->setData(['customer' => $result,'message' => $message ]);
         }
-        
+
         return $resultJson;
-        
+
     }
 
 }

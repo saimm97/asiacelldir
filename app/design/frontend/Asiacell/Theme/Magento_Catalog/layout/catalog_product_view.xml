@@ -11,10 +11,10 @@
             <block class="Magento\Catalog\Block\Product\View" name="product.before.title" template="Magento_Catalog::product/view/brand.phtml" before="-"/>
         </referenceContainer>
         <move element="page.main.title" destination="product.info.main" after="product.before.title" />
-        <move element="product.info.overview" destination="product.info.main"  after="page.main.title"/> 
+        <move element="product.info.overview" destination="product.info.main"  after="page.main.title"/>
         <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
         <move element="catalog.product.related" destination="content" before="product.info.details"/>
-        <move element="product.info.price" destination="product.info.options.wrapper.bottom" before="-"/>
+        <move element="product.info.price" destination="product.info.options.wrapper.bottom" before="product.info.addtocart"/>
         <referenceBlock name="product.info.review" remove="true" />
         <referenceBlock name="product.info.addto" remove="true" />
         <referenceBlock name="reviews.tab" remove="true" />
@@ -29,6 +29,9 @@
             <arguments>
                 <argument translate="true" name="title" xsi:type="string">Specifications</argument>
             </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.info.options.wrapper.bottom">
+            <block class="Magento\Catalog\Block\Product\View" name="product.info.addtocart.additional.qty" as="product.info.addtocart.qty" template="Magento_Catalog::product/view/qty.phtml" before="-"/>
         </referenceBlock>
     </body>
 </page>

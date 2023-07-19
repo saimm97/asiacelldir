@@ -223,7 +223,7 @@ $addbtnHtml = "";
               <td class="col">
                   <span class="wk-ap-product-price"><?= /* @noEscape */ $price; ?></span>
               </td>
-              <td class="col wk-ap-action-col">
+              <td class="col wk-ap-action-col d-none">
               <?php if ($displyAddToCart): ?>
                       <input type="number" class="wk-ap-qty input-text qty" 
                       title="<?= /* @noEscape */ __('Qty'); ?>" value="1" maxlength="12" 
@@ -245,13 +245,13 @@ $addbtnHtml = "";
                 <?php } ?>
           </tr>
         <?php endforeach; ?>
-  </table>
-  <div class="cust-add-to-cart">
-    <button class="seller-add-to-cart action primary tocart"
-            title="<?= /* @noEscape */ __('Add to Cart'); ?>" 
-            type="button">
-        <span><?= /* @noEscape */ __('Add to Cart'); ?></span>
-    </button>
+    </table>
+    <div class="cust-add-to-cart">
+        <button class="seller-add-to-cart action primary tocart"
+                title="<?= /* @noEscape */ __('Add to Cart'); ?>" 
+                type="button">
+            <span><?= /* @noEscape */ __('Add to Cart'); ?></span>
+        </button>
     </div>
 </div>
     <?php

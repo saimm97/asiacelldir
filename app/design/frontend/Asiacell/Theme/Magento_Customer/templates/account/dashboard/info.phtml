@@ -1,7 +1,8 @@
-<?php if ($block->getMobileNumber()) {
-   $is_mobile="true";
+<?php if ($block->getMobileNumber()) { $is_mobile="true"; } else { $is_mobile="false"; }?>
+<?php if ($block->getCustomer()->getEmail()) {
+    $is_email="true";
 } else {
-    $is_mobile="false";
+    $is_email="false";
 }
  ?>
 <div id="nameresponce4"></div>
@@ -18,14 +19,22 @@
                         <div id="nameresponce3"></div>
                         <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
+                        </div>    
+                            <input type="email" class="editfieldemail" name="email" id="editfieldemail">
+                            <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
+                        <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
+                             <div id="emailnotvalid"></div>
+                            <a href="javascript:void(0);" class="profileeditemail"><?php echo $block->escapeHtml(__('Edit')) ?></a>
+                            <a href="javascript:void(0);" id="savedataemail" class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
                         </div>
+                        
                     </div>
 
                 </div>
             </div>
             <div class="mobile">
                 <div class="field d-flex">
-                    <div class="col-10 col-sm-10 col-md-10 col-xl-10 mobilenumberb">
+                    <div class="col-9 col-sm-9 col-md-9 col-xl-9 mobilenumberb">
                         <label><?= $block->escapeHtml(__('Mobile Number')) ?></label>
                         <div id="nameresponce5"></div>
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
@@ -43,7 +52,7 @@
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
                     </div>
                     <div id="mobilenotvalid"></div>
-                    <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta">
                         <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
                         <a href="javascript:void(0);" id="savedatamobile" class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
                     </div>
@@ -51,7 +60,7 @@
             </div>
             <div class="password">
                 <div class="field d-flex" style="border: none;margin-bottom: 0;">
-                    <div class="col-10 col-sm-10 col-md-10 col-xl-10 ">
+                    <div class="col-9 col-sm-9 col-md-9 col-xl-9">
                         <div class="password1">
                         <label><?php echo $block->escapeHtml(__('Password')) ?></label>
 
@@ -60,7 +69,7 @@
                         <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
                     </div>
                     </div>
-                    <div class="col-4 col-sm-4 col-md-4 col-xl-4 editcta">
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta">
                         <div class="profileeditpassword"><a href="javascript:void(0);"><?php echo $block->escapeHtml(__('Change Password')) ?></a></div>
                         <div class="savedatapassword"><a href="javascript:void(0);" id="savedatapassword"><?php echo $block->escapeHtml(__('Save Password')) ?></a></div>
                         <div class="cancelpassword"><a href="javascript:void(0);" id="cancelpassword"><?php echo $block->escapeHtml(__('Cancel')) ?></a></div>
@@ -169,7 +178,8 @@
             <div class="field-set otp-resend-box">
          <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
             </div>
-            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+            <button type="button" style="display: none;" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+            <button type="button" style="display: none;" class="check_otp2 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
     </div>  
 </div>
