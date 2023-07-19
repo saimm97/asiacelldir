@@ -36,7 +36,7 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
             <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
         </div>
         <div class="mb-set mbs-2">
-            <h3><?php echo $block->escapeHtml(__('Enter the PIN')) ?></h3>
+            <h3><?php echo $block->escapeHtml(__('Enter the PIN:')) ?></h3>
             <div class="field-set otp-fields-box">
                 <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
                 <input type="text" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
@@ -46,12 +46,12 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
             </div>
              <div id="nameresponce6"></div>
             <div class="field-set otp-resend-box">
-         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
             </div>
             <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
-    </div> 
- <!-- Ends --> 
+    </div>
+ <!-- Ends -->
  <div class="block block-customer-login " id="user-login">
     <div class="block-content" aria-labelledby="block-customer-login-heading">
         <form class="form form-login"
@@ -69,20 +69,20 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
                     </label>
                     <div class="control d-block">
                         <input type="hidden" name="country_code" value="+964" id="country_code">
-                        <input name="login[username]" 
-                        value="<?= $escaper->escapeHtml($block->getUsername()) ?>" 
-                        <?php if ($block->isAutocompleteDisabled()): ?> 
-                            autocomplete="off"<?php endif; ?> id="email" type="email" 
+                        <input name="login[username]"
+                        value="<?= $escaper->escapeHtml($block->getUsername()) ?>"
+                        <?php if ($block->isAutocompleteDisabled()): ?>
+                            autocomplete="off"<?php endif; ?> id="email" type="email"
                             class="input-text" title="<?= $escaper->escapeHtml(__('Email')) ?>"
                              data-validate="{required:true, 'validate-email':true}">
-                         <span class="merror" style="color: red;"></span>     
+                         <span class="merror" style="color: red;"></span>
                     </div>
                 </div>
                     <div id="nameresponce"></div>
                     <span class="error" style="color: red;"></span>
                     <div class="actions-toolbar otp-send" style="display:none;">
                         <button id="otp-send" type="submit"><?php echo __("Send OTP"); ?></button>
-                    </div> 
+                    </div>
                 <?= $block->getChildHtml('form_additional_info') ?>
                 <div class="form-actions ">
                     <div class="secondary"><span class="vendor-login"><?= $escaper->escapeHtml(__("Don't have account?")) ?></span>
@@ -105,7 +105,7 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
                 }
             }
         }
-</script>  
+</script>
 
- 
+
 

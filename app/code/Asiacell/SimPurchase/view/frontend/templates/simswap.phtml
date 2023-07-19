@@ -36,7 +36,7 @@ $customerAddresses = $block->getCustomerAddresses();
       autocomplete="off">
 
     <div class = "col-xl-7 left-section">
-        <h2>ENTER PERSONAL DETAILS</h2>
+        <h2><?= __("ENTER PERSONAL DETAILS") ?></h2>
         <div class=personal-details-container>
             <fieldset>
                 <?php if($customerLoggedIn){
@@ -72,8 +72,8 @@ $customerAddresses = $block->getCustomerAddresses();
                            class="input-text form-control"
                            maxlength="8"
                            data-validate="{required:true}">
-                    <small class='swapNumberFormatError' style='color: red;'>Digits Allowed Only</small>
-                    <small class='swapNumberLengthError' style='color: red;'>Sim Number Digits Length should be  8</small>
+                    <small class='swapNumberFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
+                    <small class='swapNumberLengthError' style='color: red;'><?= __("Sim Number Digits Length should be 8") ?></small>
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 </div>
 
@@ -87,8 +87,8 @@ $customerAddresses = $block->getCustomerAddresses();
                            title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
                            class="input-text form-control"
                            data-validate="{required:true}">
-                    <small class='civilIdFormatError' style='color: red;'>Digits Allowed Only</small>
-                    <small class='civilIdLengthError' style='color: red;'>Civil ID Digits Length should be  7</small>
+                    <small class='civilIdFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
+                    <small class='civilIdLengthError' style='color: red;'><?= __("Civil ID Digits Length should be 7") ?></small>
                     <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
                 </div>
             </fieldset>
@@ -97,8 +97,8 @@ $customerAddresses = $block->getCustomerAddresses();
 
         <div class="payment-mode-container">
             <fieldset>
-                <h2>You are eligible to use</h2>
-                <small>Pay rest from the following mode</small>
+                <h2><?= __("You are eligible to use") ?></h2>
+                <small><?= __("Pay rest from the following mode") ?></small>
                 <div class="paymentmode">
                     <small class="label"><span><?= $escaper->escapeHtml(__('Payment mode')) ?></span></small>
                     <div class="field required">
@@ -127,7 +127,7 @@ $customerAddresses = $block->getCustomerAddresses();
                    <?php if ($formData->getTermsAgreed()): ?>checked="checked"<?php endif; ?>
                    class="checkbox">
             <label for="terms_agreed" class="label">
-                <small>I agree with Asiacell <span style="color: red;">Terms and Conditions</span></small>
+                <small><?= __("I agree with AsiaCell") ?><span style="color: red;"><?= __("Terms and Conditions") ?></span></small>
             </label>
         </div>
 
@@ -155,7 +155,7 @@ $customerAddresses = $block->getCustomerAddresses();
 
 
     <div class = "col-xl-5 right-section">
-        <h2>Delivery Options</h2>
+        <h2><?= $escaper->escapeHtml(__('Delivery Options')) ?></h2>
         <fieldset>
             <div class="field required" id="delivery-options-container">
                 <div class="control pickup-from-store-container">
@@ -177,7 +177,7 @@ $customerAddresses = $block->getCustomerAddresses();
                            value="Home delivery"
                            title="Home delivery"
                     >
-                    <label for="home-delivery" class="label"><span><?= $escaper->escapeHtml(__('Home delivery')) ?></span></label>
+                    <label for="home-delivery" class="label"><span><?= $escaper->escapeHtml(__('Home Delivery')) ?></span></label>
                 </div>
 
                 <div class="home-delivery-options-container">
@@ -235,7 +235,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                        id="company"
                                        class="input-text validate-zip-international form-control" >
                                 <label for="company" class="label">
-                                    <span>Company</span>
+                                    <span><?= __("Company") ?></span>
                                 </label>
                             </div>
 
@@ -253,10 +253,10 @@ $customerAddresses = $block->getCustomerAddresses();
                                        maxlength="10"
                                        class="input-text validate-zip-international form-control" >
                                 <label for="telephone" class="label">
-                                    <span>Telephone</span>
+                                    <span><?= __("Telephone") ?></span>
                                 </label>
-                                <small class='telephoneFormatError' style='color: red;'>Digits Allowed Only</small>
-                                <small class='telephoneLengthError' style='color: red;'>Telephone Digits Length should be 10</small>
+                                <small class='telephoneFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
+                                <small class='telephoneLengthError' style='color: red;'><?= __("Telephone Digits Length should be 10") ?></small>
                             </div>
 
 
@@ -279,7 +279,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                            class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
 
                                     <label for="street_1" class="label">
-                                        <span>Street</span>
+                                        <span><?= __("Street") ?></span>
                                     </label>
                                     <div class="nested" style="display:none;">
                                         <?php
@@ -326,7 +326,7 @@ $customerAddresses = $block->getCustomerAddresses();
                             <div class="field country required form-floating">
                                 <?= $simswapblock->getCountryHtmlSelect() ?>
                                 <label for="country" class="label">
-                                    Country
+                                    <?= __("Country") ?>
                                 </label>
                             </div>
 
@@ -362,7 +362,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                        class="input-text form-control <?= $escaper->escapeHtmlAttr($cityValidationClass) ?>"
                                        id="city">
                                 <label for="city" class="label">
-                                    <span>City</span>
+                                    <span><?= __("City") ?></span>
                                 </label>
                             </div>
 
@@ -376,9 +376,9 @@ $customerAddresses = $block->getCustomerAddresses();
                                        class="input-text validate-zip-international form-control
                                 <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
                                 <label for="zip" class="label">
-                                    <span>Postcode</span>
+                                    <span><?= __("Postcode") ?></span>
                                 </label>
-                                <small class='postcodeFormatError' style='color: red;'>Digits Allowed Only</small>
+                                <small class='postcodeFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
                             </div>
 
                             <?php if($customerLoggedIn): ?>
@@ -389,7 +389,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                            id="save_address_book"
                                            class="checkbox form-control"
                                     <label for="save_address_book" class="label">
-                                        <small>Save to Address book</small>
+                                        <small><?= __("Save to Address book") ?></small>
                                     </label>
                                 </div>
                             <?php endif ?>

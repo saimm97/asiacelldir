@@ -653,8 +653,8 @@ $refererUrl = $viewModel->getRefererUrl();
                 </div>
                 <div class="plan-info-container col col-12">
                     <div class="row row-cols-1 row-cols-lg-2">
-                        <?php 
-						
+                        <?php
+
 						$addtion_attribute = false;
 						if ($_additional = $viewModel->getVisibleProductAttributes($selectedProduct)) : ?>
                             <?php foreach ($_additional as $_data) : ?>
@@ -664,12 +664,12 @@ $refererUrl = $viewModel->getRefererUrl();
                                 <div class="col col-7 row-values text-align-right <?= $block->escapeHtml($_data['code']) ?>">
                                     <span class="plan-info-data"><?= /* @noEscape */ $_helper->productAttribute($selectedProduct, $_data['value'], $_data['code']) ?></span>
                                 </div>
-                            <?php 
+                            <?php
 									if($block->escapeHtml($_data['code']) == 'special_benefits'){
 										$addtion_attribute = true;
 									}
-								endforeach; 
-								
+								endforeach;
+
 							if($addtion_attribute == false){
 							?>
 								<div class="col col-5 row-title special_benefits" style="display: none;">
@@ -812,7 +812,7 @@ $refererUrl = $viewModel->getRefererUrl();
                                         </div>
                                     <?php } ?>
                                 <?php } ?>
-                                <?php // Product Image 
+                                <?php // Product Image
                                 ?>
                                 <div class="product photo product-item-photo" tabindex="-1">
                                     <?= $viewModel->getProductImage($_product, 'category_page_grid')->toHtml() ?>
@@ -904,7 +904,7 @@ $refererUrl = $viewModel->getRefererUrl();
             <p class="mb-5"><i class="fa fa-mobile" aria-hidden="true"></i>&nbsp;&nbsp;<span class="user_number"><?= $block->escapeHtml(__('OTP has been sent to')) ?> <span></span></span> <a class="change-existing-number" href="javascript:void(0);"><?= __('Change Number') ?></a></p>
             <div class="row">
                 <div class="col-4">
-                    <div class="otp-title"><?= $block->escapeHtml(__('Enter the PIN')) ?></div>
+                    <div class="otp-title"><?= $block->escapeHtml(__('Enter the PIN:')) ?></div>
                 </div>
                 <div class="col-8">
                     <div class="opt_fields field-set otp-fields-box">
