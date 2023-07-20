@@ -15533,3 +15533,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "OTP verified. Thankyou for registering with us","تم التحقق من OTP. شكرا لتسجيل معنا"
 "You do not Have an Account. Please","ليس لديك حساب. من فضلك"
 "to proceed further.","للمضي قدما."
+"Home delivery","توصيل المنزل"
+"Customer Service","خدمة العملاء"
+"Business","الأعمال"
