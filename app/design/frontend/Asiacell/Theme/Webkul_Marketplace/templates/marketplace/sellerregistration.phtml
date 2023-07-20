@@ -154,13 +154,22 @@ if ($helper->getPageLayout() == 2) {
             <div class="d-flex flex-wrap">
                 <div class="col-md-7">
                     <div class="field required mb-4" id="wk-termsconditions-box">
-                        <div class="input-box">
+                        
+                        <label for="wk-termsconditions" class="checkbox form-check-label"><?= /* @noEscape */ __('Yes, I agree to ')?> <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
+                                   target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a>
                             <input type="checkbox" name="wk_termsconditions"
                                    class="checkbox required-entry validation-failed" id="wk-termsconditions">
-                            <label for="wk-termsconditions"><?= /* @noEscape */ __('Yes, I agree to ')?>
-                                <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
-                                   target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a></label>
-                        </div>
+                            <span class="tickmark"></span>
+                        </label>
+
+                        <!-- <div class="input-box">
+                            <input type="checkbox" name="wk_termsconditions"
+                                   class="checkbox required-entry validation-failed" id="wk-termsconditions">
+                            <label for="wk-termsconditions"><?= /* @noEscape */ // __('Yes, I agree to ')?>
+                                <a href="<?= // $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
+                                   target="_blank"><?= /* @noEscape */ // __('Terms and Conditions')?></a></label>
+                        </div> -->
+
                     </div>
                 </div>
             </div>
