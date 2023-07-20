@@ -15525,6 +15525,8 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Save","حفظ"
 "Specifications","المواصفات"
 "Product Overview","نظرة عامة على المنتج"
+"Showing","عرض"
+"of","من"
 "otp is required","مطلوب Otp"
 "Mobile number already registered.","رقم الهاتف المحمول المسجل بالفعل."
 "Choose your Vendor","اختر البائع الخاص بك"
