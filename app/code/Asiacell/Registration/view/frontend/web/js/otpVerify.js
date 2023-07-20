@@ -52,7 +52,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
 
             // Display the result in the element with id="otp_timer"
             // document.getElementById("otp_timer").innerHTML = minutes + "." + seconds;
-            document.getElementById("otp_timer").innerHTML = seconds + $.mage.__("seconds");
+            document.getElementById("otp_timer").innerHTML = seconds + $.mage.__(" seconds ");
 
             // If the count down is finished, write some text
 

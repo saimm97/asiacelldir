@@ -165,7 +165,7 @@ class Index extends Action
                     $msg = 'mobile number';
                     if ($results['error_msg'] == '') {
                         if (isset($data['resend']) && $data['resend'] == 1) {
-                            $message = __("Otp has been sent again. Please Enter the Otp.");
+                            $message = __("OTP has been sent again. Please Enter the OTP.");
                         } else {
                             $message = __("Enter the OTP received on your " . $msg);
                         }

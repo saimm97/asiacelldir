@@ -362,7 +362,7 @@ define([
 
                 // Display the result in the element with id="otp_timer"
                 // document.getElementById("otp_timers").innerHTML = minutes + "." + seconds;
-                document.getElementById("otp_timers").innerHTML = seconds + $.mage.__("seconds");
+                document.getElementById("otp_timers").innerHTML = seconds + $.mage.__(" seconds ");
 
                 // If the count down is finished, write some text
                 if (distance < 0) {

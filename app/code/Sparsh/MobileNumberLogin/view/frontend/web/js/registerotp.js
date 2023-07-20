@@ -18,7 +18,7 @@ define([
            event.preventDefault(); //stop character from entering input
        }
 
-   }); 
+   });
     let mobileNumber = $('#mobile_number'),
         countryCodeInput = $('input[name="country_code"]');
     let mobileCodeInput = $('input[name="mobile_code"]');
@@ -192,7 +192,7 @@ define([
                     /*if (grecaptcha.getResponse() == "") {
                         var message = $t('<div class="error field-error">recaptcha required</div>');
                         $('.g-recaptcha').after(message);
-                        return false; 
+                        return false;
                     } */
                     if (mobile) {
                         if ($.trim(mobileNumber.val())) {
@@ -328,7 +328,7 @@ define([
             return $(this).val();
         }).get();
         otps = otps.join('');
-        if ($('#otp_timer').text() == 'EXPIRED') {
+        if ($('#otp_timer').text() == $.mage.__("EXPIRED")) {
             $('.resend_otp').removeClass('disabled');
             var message = $t('PIN expired.');
             jQuery('#responce').text(message);
@@ -554,12 +554,12 @@ define([
 
             // Display the result in the element with id="otp_timer"
             // document.getElementById("otp_timer").innerHTML = minutes + "." + seconds;
-            document.getElementById("otp_timer").innerHTML = seconds + ' seconds';
+            document.getElementById("otp_timer").innerHTML = seconds + $.mage.__(" seconds ");
 
             // If the count down is finished, write some text
             if (distance < 0) {
                 clearInterval(interval);
-                document.getElementById("otp_timer").innerHTML = "EXPIRED";
+                document.getElementById("otp_timer").innerHTML = $.mage.__("EXPIRED");
                 $('.resend_otp').removeClass('disabled');
                 var message = $t('PIN expired.');
                 jQuery('#responce').text(message);
