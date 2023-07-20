@@ -70,7 +70,7 @@ $regionProvider = $block->getRegionProvider();
         <div class=" company <?= $block->escapeHtmlAttr($requiredCompany);?>">
             <div class="control field form-floating">
                 <?php $companyValidationClass = $addressHelper->getAttributeValidationClass('company'); ?>
-                <input type="text"
+                <input type="hidden"
                        name="company"
                        id="company"
                        title="<?= $block->escapeHtml(__('Company')) ?>"
