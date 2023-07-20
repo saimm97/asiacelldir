@@ -17,8 +17,10 @@
     <?php if ($block->getLastPageNum() > 1):?>
         <?= $block->escapeHtml(
             __(
-                'Showing %2 of %3',
+                '%1 %2 %3 %4',
+                __('Showing'),
                 '<span class="toolbar-number">' . $localeFormatter->formatNumber($block->getFirstNum()) . '</span>',
+                __('of'),
                 '<span class="toolbar-number">' . $localeFormatter->formatNumber($block->getLastNum()) . '</span>',
                 '<span class="toolbar-number">' . $localeFormatter->formatNumber($block->getTotalNum()) . '</span>'
             ),

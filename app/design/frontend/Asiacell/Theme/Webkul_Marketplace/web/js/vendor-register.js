@@ -37,7 +37,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
             }
         }  
         });
-
+             var reg = /^\+?[1-9][0-9]{6,14}$/;
              $(document).on("input", "#mobile_number", function(event) {
                 event.preventDefault();
                 var mobileCheckUrl =url.build('user/vendor/mobilecheck/');
@@ -45,9 +45,13 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                 if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
                     console.log("input not valid mobile number");
                 }else{
+                   
+                    var checkmobile=reg.test(inputValue);
+                    console.log(checkmobile);
                     var country= $("#country_code").val();
                     var vmobile = $("#mobile_number").val();
-                    $.ajax({
+                    if (checkmobile) {
+                   $.ajax({
                         method:"POST",
                         url: mobileCheckUrl,
                         type: 'POST',
@@ -70,7 +74,7 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                         }    
                         }
                       }); 
-                }
+                } }
             });
             $("#otp-send").click(function(e) {
                 e.preventDefault(); 
@@ -79,6 +83,13 @@ define(['jquery','mage/url','mage/validation'], function ($, url) {
                 var status = dataForm.validation('isValid');
                 var mobile = $("#mobile_number").val();
                 var country= $("#country_code").val();
+                if(!reg.test(mobile)) {
+                         $('#check').removeClass("success");
+                         $('#check').addClass("error");
+                         $('#check').empty().show().html('Mobile number is not valid').delay(3000).fadeOut(300);
+                      return false;
+                    }else{ $("#check").css("display", "none"); }
+
                 if (status && mobile.length == 7 && mobile != "") {
                     $('#mobile').val(mobile);
                    $("#vendor-reg").css("display", "none");

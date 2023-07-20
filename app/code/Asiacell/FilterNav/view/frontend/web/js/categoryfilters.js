@@ -1,5 +1,5 @@
 require(['jquery','mage/translate'], function($) {
-    $('.filter-current').prepend(`<strong>${$.mage.__("Catalogue")}</strong>`);
+    $('.mst-nav__state-filter').prepend(`<strong>${$.mage.__("Catalogue")}</strong>`);
     $('.filter-label').css('display','block');
     $('.filter-options-content').hide();
 
@@ -24,5 +24,13 @@ require(['jquery','mage/translate'], function($) {
             }
         })
     }
+
+    $(document).ready(function() {
+        let childElement = $('#m_show_in_stock_only\\[1\\]');
+        if (childElement.length > 0) {
+            let parentElement = childElement.parents().eq(4);
+            parentElement.css('display', 'block');
+        }
+    });
 
 });
