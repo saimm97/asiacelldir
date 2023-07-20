@@ -12,22 +12,22 @@
     $allProducts = $wkSellerProductAssign->getAssignedProducts();
 ?>
 <?php $buttonTitle = __('Add to Cart'); ?>
-<?php if ($_product->isSaleable()) :?>
-<div class="box-tocart">
-    <div class="fieldset">
-        <?php if (count($allProducts) === 0):?>
-            <div class="actions">
-                <button type="submit"
-                        title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
-                        class="action primary tocart"
-                        id="product-addtocart-button">
-                    <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
-                </button>
-                <?php echo $block->getChildHtml('', true) ?>
+<?php if (count($allProducts) === 0):?>
+    <?php if ($_product->isSaleable()) :?>
+        <div class="box-tocart">
+            <div class="fieldset">
+                <div class="actions">
+                    <button type="submit"
+                            title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
+                            class="action primary tocart"
+                            id="product-addtocart-button">
+                        <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
+                    </button>
+                    <?php echo $block->getChildHtml('', true) ?>
+                </div>
             </div>
-        <?php endif; ?>
-    </div>
-</div>
+        </div>
+    <?php endif; ?>
 <?php endif; ?>
 <script type="text/x-magento-init">
     {
