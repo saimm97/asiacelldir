@@ -13,10 +13,12 @@ $idSuffix = $block->getIdSuffix() ? $block->getIdSuffix() : '';
 $schema = ($block->getZone() == 'item_view') ? true : false;
 $product = $this->getSaleableItem();
 $requestType = $this->getRequest()->getFullActionName();
-$productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
-$allProducts = $productListBlock->getAssignedProducts();
 ?>
 <?php if ($requestType === 'catalog_product_view'): ?>
+    <?php
+        $productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
+        $allProducts = $productListBlock->getAssignedProducts();
+    ?>
     <?php if (count($allProducts) > 0): ?>
         <div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
     <?php endif; ?>

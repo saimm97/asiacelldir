@@ -1,0 +1,86 @@
+<?php
+/**
+ * @category   Asiacell
+ * @package    Asiacell_Acvendor
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
+
+/** @var $block \Webkul\Marketplace\Block\Product\Create */
+
+$viewModel = $block->getViewModel();
+$storeId = 4; 
+$productId = $this->getRequest()->getParam('id');
+$name = '';
+$description = '';
+$shortDescription = '';
+if ($productId) {
+    $data = $viewModel->getProductData($storeId, $productId);
+    if (isset($data['product']['name'])) {
+        $name = $data['product']['name'];
+    }
+    if (isset($data['product']['description'])) {
+        $description = $data['product']['description'];
+    }
+    if (isset($data['product']['short_description'])) {
+        $shortDescription = $data['product']['short_description'];
+    }
+}
+?>
+<div class="wk-mp-design" id="wk-bodymain-arabic-product language-section">
+    <div class="arabic-title">
+        <h1 class="title">
+            <?= /* @noEscape */ $escaper->escapeHtml(__('Arabic Section')); ?>
+        </h1>
+        <span><?= /* @noEscape */ $escaper->escapeHtml(__('Add required information of product in arabic language.')); ?></span>
+    </div>
+    <fieldset class="fieldset info wk-mp-fieldset">
+        <div class="field required">
+            <label class="label"><?= $escaper->escapeHtml(__('Product Name')) ?>:</label>
+            <div class="control">
+                <input type="text" class="required-entry input-text" name="product[arabic_name]"
+                    id="arabic_name" value="<?= $escaper->escapeHtml($name)?>"/>
+            </div>
+        </div>
+        <div class="field required">
+            <label class="label"><?= $escaper->escapeHtml(__('Description')) ?>:</label>
+            <div class="control wk-border-box-sizing">
+                <textarea name="product[arabic_description]" class="required-entry input-text" id="arabic_description" rows="5" cols="75"><?= /* @noEscape */  $description ?></textarea>
+            </div>
+        </div>
+        <div class="field required">
+            <label class="label"><?= $escaper->escapeHtml(__('Short Description')) ?>:</label>
+            <div class="control wk-border-box-sizing">
+                <textarea name="product[arabic_short_description]" class="required-entry input-text" id="arabic_short_description" rows="5" cols="75" ><?= /* @noEscape */ $shortDescription ?></textarea>
+            </div>
+        </div>
+    </fieldset>
+    <script id="product-arabic" type="text/x-magento-template">
+        <div id="arabic-product-record">
+            <div id="name">
+                <input name="product[arabic_name]" type="hidden" value="<%- data.arabic_name %>">
+            </div>
+            <div id="description">
+                <input name="product[arabic_description]" type="hidden" value="<%- data.arabic_description %>">
+            </div>
+            <div id="short_description">
+                <input name="product[arabic_short_description]" type="hidden" value="<%- data.arabic_short_description %>">
+            </div>
+        </div>
+    </script>
+</div>
+<?php
+$formData = [
+    'mainProductId' => '#wk-bodymain',
+    'templateId' => '#product-arabic',
+    'arabicSectionId' => '#arabic-product-record'
+];
+$serializedFormData = $viewModel->getJsonHelper()->jsonEncode($formData);
+?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "productArabic": <?= /* @noEscape */ $serializedFormData; ?>
+        }
+    }
+</script>
