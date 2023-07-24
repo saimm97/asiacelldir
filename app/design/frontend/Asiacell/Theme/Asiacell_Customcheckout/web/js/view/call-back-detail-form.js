@@ -46,7 +46,7 @@ define([
             this._super();
             // component initialization logic
             this.uploaddata();
-            ko.bindingHandlers.datepicker = {
+            ko.bindingHandlers.datepickerCallback = {
                 init: function (element, valueAccessor, allBindingsAccessor) {
                     var $el = $(element);
                     var options = {
