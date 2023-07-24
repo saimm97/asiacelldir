@@ -7,4 +7,16 @@
         </argument>
     </arguments>
 </type>
+    <type name="Magento\Framework\Pricing\PriceCurrencyInterface">
+        <plugin name="Asiacell_price_decimal_price_currency" type="Asiacell\User\Plugin\Framework\Pricing\PriceCurrency" sortOrder="10" disabled="false"/>
+    </type>
+    <type name="Magento\Framework\Locale\FormatInterface">
+        <plugin name="Asiacell_price_decimal_local_format" type="Asiacell\User\Plugin\Framework\Pricing\Local\Format" sortOrder="10" disabled="false"/>
+    </type>
+    <type name="Magento\Sales\Api\Data\OrderInterface">
+        <plugin name="Asiacell_price_decimal_for_orders" type="Asiacell\User\Plugin\Sales\Model\Order" sortOrder="10" disabled="false"/>
+    </type>
+    <type name="Magento\Framework\CurrencyInterface">
+        <plugin name="Asiacell_price_decimal_for_currency" type="Asiacell\User\Plugin\Framework\Pricing\Currency" sortOrder="10" disabled="false"/>
+    </type>
 </config>

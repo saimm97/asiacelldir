@@ -60,5 +60,31 @@ class Data extends AbstractHelper
             return false;
         }
     }
-
+        /**
+     * Retrieve the enable
+     *
+     * @return boolean
+     */
+    public function isEnable()
+    {
+        return true;
+    }
+    /**
+     * Retrieve the show decimal
+     *
+     * @return boolean
+     */
+    public function showDecimal()
+    {
+        return true;
+    }
+       /**
+     * Retrieve the decimal length
+     *
+     * @return int
+     */
+    public function getDecimalLength()
+    {
+        return 2;
+    }
 }
