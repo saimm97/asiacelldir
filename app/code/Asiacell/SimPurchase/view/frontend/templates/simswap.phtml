@@ -127,7 +127,8 @@ $customerAddresses = $block->getCustomerAddresses();
                    <?php if ($formData->getTermsAgreed()): ?>checked="checked"<?php endif; ?>
                    class="checkbox">
             <label for="terms_agreed" class="label">
-                <small><?= __("I agree with AsiaCell") ?><span style="color: red;"><?= __("Terms and Conditions") ?></span></small>
+                <small><?= __("I agree with AsiaCell") ?> <span style="color: red;"><?= __("Terms and Conditions") ?></span></small><br>
+                <small class='termsAgreedError text-nowrap' style='color: red;'><?= __("You need to agree Asiacell's Terms and Conditions") ?></small>
             </label>
         </div>
 
@@ -269,8 +270,8 @@ $customerAddresses = $block->getCustomerAddresses();
                             $_streetValidationClass = $addressHelper->getAttributeValidationClass('street');
                             ?>
 
-                            <div class="field street required form-floating">
-                                <div class="control">
+                            <div class="field street required">
+                                <div class="control form-floating">
                                     <input type="text"
                                            name="street[0]"
                                            value="<?= $escaper->escapeHtmlAttr($formData->getStreet(0)) ?>"

@@ -129,7 +129,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 $this->addressRepository->save($address);
             }
 
-            $shippingMethod = 'home_delivery_home_delivery';
+            $shippingMethod = 'freeshipping_freeshipping';
             $paymentMethod = $simswapDetails['payment-mode'];
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
