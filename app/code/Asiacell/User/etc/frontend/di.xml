@@ -19,4 +19,7 @@
     <type name="Magento\Framework\CurrencyInterface">
         <plugin name="Asiacell_price_decimal_for_currency" type="Asiacell\User\Plugin\Framework\Pricing\Currency" sortOrder="10" disabled="false"/>
     </type>
+    <type name="Magento\Checkout\Block\Checkout\AttributeMerger">
+        <plugin name="asiacell_checkout_phone_number" type="Asiacell\User\Plugin\Block\Checkout\PhonePlugin" sortOrder="10"/>
+    </type>
 </config>

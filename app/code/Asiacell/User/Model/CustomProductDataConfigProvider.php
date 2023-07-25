@@ -23,12 +23,21 @@ class CustomProductDataConfigProvider implements ConfigProviderInterface
         $quoteItems=$this->_checkoutSession->getQuote()->getAllVisibleItems();
         foreach ($quoteItems as $quoteItem) {
             $product = $quoteItem->getProduct();
-            $customProductData[$quoteItem->getItemId()] = [
+            if ($product->getTypeId() == 'simple' && str_contains($product->getName(), 'sim')) {
+                $customProductData[$quoteItem->getItemId()] = [
+                'producturl' => $baseUrl
+            ];
+            } else {
+              $customProductData[$quoteItem->getItemId()] = [
                 'producturl' => $baseUrl.'checkout/cart/configure/id/'.$quoteItem->getItemId().'/product_id/'.$product->getId()
             ];
+            }
+            
+            
         }
          return ['customProductData' => $customProductData];
 
 
     }
+
 }
