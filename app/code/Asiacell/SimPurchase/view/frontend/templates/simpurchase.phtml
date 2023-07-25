@@ -305,6 +305,7 @@
         var discountPrice = parseInt(0);
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
+            $('#country').addClass('form-control');
             var currencyCode = $("#buysim .currency_code").val();
 
             $(document).on('click','.toptabcount.sim-device a',function(){
@@ -723,6 +724,7 @@
          $('.telephoneFormatError').hide();
          $('.telephoneLengthError').hide();
          $('.postcodeFormatError').hide();
+         $('.termsAgreedError').hide();
 
          $('#country').addClass('form-floating');
 
@@ -768,6 +770,7 @@
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
              $('.postcodeFormatError').hide();
+             $('.termsAgreedError').hide();
 
 
              let swapNumber = $("#swap-number").val();
@@ -816,6 +819,20 @@
                      e.preventDefault();
                      return false;
                  }
+             }
+
+             if(postcode != ""){
+                 if(/\D/.test(postcode)) {
+                     $('.postcodeFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if (!$('#terms_agreed').is(':checked')) {
+                 $('.termsAgreedError').show();
+                 e.preventDefault();
+                 return false;
              }
 
              if (!$('#add-new-address').is(':checked')) {
