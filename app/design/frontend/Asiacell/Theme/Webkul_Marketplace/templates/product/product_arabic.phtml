@@ -14,6 +14,9 @@ $productId = $this->getRequest()->getParam('id');
 $name = '';
 $description = '';
 $shortDescription = '';
+$metaTitle = '';
+$metaKeyword = '';
+$metaDescription = '';
 if ($productId) {
     $data = $viewModel->getProductData($storeId, $productId);
     if (isset($data['product']['name'])) {
@@ -24,6 +27,15 @@ if ($productId) {
     }
     if (isset($data['product']['short_description'])) {
         $shortDescription = $data['product']['short_description'];
+    }
+    if (isset($data['product']['meta_title'])) {
+        $metaTitle = $data['product']['meta_title'];
+    }
+    if (isset($data['product']['meta_keyword'])) {
+        $metaKeyword = $data['product']['meta_keyword'];
+    }
+    if (isset($data['product']['meta_description'])) {
+        $metaDescription = $data['product']['meta_description'];
     }
 }
 ?>
@@ -54,18 +66,33 @@ if ($productId) {
                 <textarea name="product[arabic_short_description]" class="required-entry input-text" id="arabic_short_description" rows="5" cols="75" ><?= /* @noEscape */ $shortDescription ?></textarea>
             </div>
         </div>
+        <div class="field">
+            <label class="label"><?= $escaper->escapeHtml(__('Meta Title')) ?>:</label>
+            <div class="control">
+                <input type="text" class="input-text" name="product[arabic_meta_title]" id="arabic_meta_title" value="<?= /* @noEscape */ $metaTitle ?>"/>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label"><?= $escaper->escapeHtml(__('Meta Keywords')) ?>:</label>
+            <div class="control">
+                <textarea class="textarea" id="arabic_meta_keyword" name="product[arabic_meta_keyword]"><?= /* @noEscape */ $metaKeyword ?></textarea>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label"><?= $escaper->escapeHtml(__('Meta Description')) ?>:</label>
+            <div class="control">
+                <textarea class="textarea" id="arabic_meta_description" name="product[arabic_meta_description]"><?= /* @noEscape */ $metaDescription ?></textarea>
+            </div>
+        </div>
     </fieldset>
     <script id="product-arabic" type="text/x-magento-template">
         <div id="arabic-product-record">
-            <div id="name">
-                <input name="product[arabic_name]" type="hidden" value="<%- data.arabic_name %>">
-            </div>
-            <div id="description">
-                <input name="product[arabic_description]" type="hidden" value="<%- data.arabic_description %>">
-            </div>
-            <div id="short_description">
-                <input name="product[arabic_short_description]" type="hidden" value="<%- data.arabic_short_description %>">
-            </div>
+            <input name="product[arabic_name]" type="hidden" value="<%- data.arabic_name %>">
+            <input name="product[arabic_description]" type="hidden" value="<%- data.arabic_description %>">
+            <input name="product[arabic_short_description]" type="hidden" value="<%- data.arabic_short_description %>">
+            <input name="product[arabic_meta_title]" type="hidden" value="<%- data.arabic_meta_title %>">
+            <input name="product[arabic_meta_keyword]" type="hidden" value="<%- data.arabic_meta_keyword %>">
+            <input name="product[arabic_meta_description]" type="hidden" value="<%- data.arabic_meta_description %>">
         </div>
     </script>
 </div>
