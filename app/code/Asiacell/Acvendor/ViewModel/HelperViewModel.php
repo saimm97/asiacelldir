@@ -50,17 +50,13 @@ class HelperViewModel implements \Magento\Framework\View\Element\Block\ArgumentI
      */
     public function getProductData($storeId, $productId)
     {
-        $productCollection = $this->_productFactory->create()
-            ->setStoreId($storeId)
-            ->getCollection()
-            ->addFieldToFilter('entity_id', ['in' => array($productId)])
-            ->addAttributeToSelect(['name', 'description', 'short_description']);
-        $productData = [];
-        foreach($productCollection as $product) {
-            $productData['product']['name'] = trim($product->getName());
-            $productData['product']['description'] = trim($product->getDescription());
-            $productData['product']['short_description'] = trim($product->getShortDescription());
-        }
+        $product = $this->_productFactory->create()->setStoreId($storeId)->load($productId);
+        $productData['product']['name'] = trim($product->getName());
+        $productData['product']['description'] = trim($product->getDescription());
+        $productData['product']['short_description'] = trim($product->getShortDescription());
+        $productData['product']['meta_title'] = trim($product->getName());
+        $productData['product']['meta_keyword'] = trim($product->getDescription());
+        $productData['product']['meta_description'] = trim($product->getShortDescription());
         return $productData;
     }
 }

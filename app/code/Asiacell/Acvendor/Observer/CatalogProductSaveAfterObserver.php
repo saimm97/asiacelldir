@@ -100,11 +100,10 @@ class CatalogProductSaveAfterObserver implements ObserverInterface
      */
     public function execute(\Magento\Framework\Event\Observer $observer)
     {
+        //exit("sadadda");
         try {
-            $params = $this->_request->getParams();
-            $product = $observer->getProduct();
-            $productId = $product->getId();
-            $productRowId = $product->getRowId();
+            $params = $observer->getData()[0];
+            $productId = $params['id'];
             $productFactory = $this->_catalogProductFactory->create()->load($productId);
 
             // For Arabic
@@ -118,6 +117,15 @@ class CatalogProductSaveAfterObserver implements ObserverInterface
             if (isset($params['product']['arabic_short_description']) && trim($params['product']['arabic_short_description'] !== '')) {
                 $productFactory->addAttributeUpdate("short_description", $params['product']['arabic_short_description'], $arabicStoreId);
             }
+            if (isset($params['product']['arabic_meta_title']) && trim($params['product']['arabic_meta_title'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_title", $params['product']['arabic_meta_title'], $arabicStoreId);
+            }
+            if (isset($params['product']['arabic_meta_keyword']) && trim($params['product']['arabic_meta_keyword'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_keyword", $params['product']['arabic_meta_keyword'], $arabicStoreId);
+            }
+            if (isset($params['product']['arabic_meta_description']) && trim($params['product']['arabic_meta_description'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_description", $params['product']['arabic_meta_description'], $arabicStoreId);
+            }
 
             // For Kurdish
             $kurdishStoreId = 5;
@@ -129,6 +137,15 @@ class CatalogProductSaveAfterObserver implements ObserverInterface
             }
             if (isset($params['product']['kurdish_short_description']) && trim($params['product']['kurdish_short_description'] !== '')) {
                 $productFactory->addAttributeUpdate("short_description", $params['product']['kurdish_short_description'], $kurdishStoreId);
+            }
+            if (isset($params['product']['kurdish_meta_title']) && trim($params['product']['kurdish_meta_title'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_title", $params['product']['kurdish_meta_title'], $kurdishStoreId);
+            }
+            if (isset($params['product']['kurdish_meta_keyword']) && trim($params['product']['kurdish_meta_keyword'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_keyword", $params['product']['kurdish_meta_keyword'], $kurdishStoreId);
+            }
+            if (isset($params['product']['kurdish_meta_description']) && trim($params['product']['kurdish_meta_description'] !== '')) {
+                $productFactory->addAttributeUpdate("meta_description", $params['product']['kurdish_meta_description'], $kurdishStoreId);
             }
         } catch (\Exception $e) {
             $this->mpHelper->logDataInLogger(
