@@ -60,7 +60,7 @@ $regionProvider = $block->getRegionProvider();
       enctype="multipart/form-data"
       data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>">
     <fieldset class="fieldset">
-        <legend class="legend"><span><?= $block->escapeHtml(__('Contact Information')) ?></span></legend><br>
+        <legend class="legend"><span><?php  //echo $block->escapeHtml(__('Contact Information')) ?></span></legend><br>
         <?= $block->getBlockHtml('formkey') ?>
         <input type="hidden" name="success_url" value="<?= $block->escapeUrl($block->getSuccessUrl()) ?>"/>
         <input type="hidden" name="error_url" value="<?= $block->escapeUrl($block->getErrorUrl()) ?>"/>
@@ -77,7 +77,7 @@ $regionProvider = $block->getRegionProvider();
                        placeholder="Company"
                        value="<?= $block->escapeHtml($block->getAddress()->getCompany()) ?>"
                        class="input-text form-control <?= $block->escapeHtmlAttr($companyValidationClass) ?>"/>
-                 <label class="label" for="company"><span><?= $block->escapeHtml(__('Company')) ?></span></label>       
+                 <label class="label" for="company"><span><?php //echo $block->escapeHtml(__('Company')) ?></span></label>       
             </div>
         </div>
         <?php endif; ?>
@@ -86,14 +86,14 @@ $regionProvider = $block->getRegionProvider();
             <div class="telephone <?= $block->escapeHtmlAttr($requiredPhone);?>">
             <div class="control field form-floating">
                 <?php $phoneValidationClass = $addressHelper->getAttributeValidationClass('telephone'); ?>
-                <input type="text"
+                <input type="hidden"
                        name="telephone"
                        placeholder="Phone Number"
                        value="<?= $block->escapeHtml($block->getAddress()->getTelephone()) ?>"
                        title="<?= $block->escapeHtml(__('Phone Number')) ?>"
                        class="input-text form-control <?= /* @noEscape */ $phoneValidationClass ?>"
                        id="telephone"/>
-                <label class="label" for="telephone"><span><?= $block->escapeHtml(__('Phone Number')) ?></span></label>       
+                <label class="label" for="telephone"><span><?php //echo $block->escapeHtml(__('Phone Number')) ?></span></label>       
             </div>
         </div>
         <?php endif; ?>
