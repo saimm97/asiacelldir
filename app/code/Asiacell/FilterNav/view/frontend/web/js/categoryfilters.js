@@ -31,6 +31,38 @@ require(['jquery','mage/translate'], function($) {
             let parentElement = childElement.parents().eq(4);
             parentElement.css('display', 'block');
         }
+
+        const swatchOptionElement = document.querySelector(".swatch-option-tooltip");
+        if (swatchOptionElement) {
+            swatchOptionElement.remove();
+        }
+
+        function showTooltip(event) {
+            const target = $(event.target);
+            const tooltipText = target.attr("option-label");
+
+            let tooltipElement = target.next(".custom-color-tooltip");
+            if (tooltipElement.length === 0) {
+                tooltipElement = $("<div class='custom-color-tooltip'></div>");
+                target.after(tooltipElement);
+            }
+
+            tooltipElement.text(tooltipText);
+            const position = target.position();
+            tooltipElement.css({
+                top: position.top - tooltipElement.outerHeight() - 10,
+                left: position.left - tooltipElement.outerWidth() / 2 + target.outerWidth() / 2,
+            });
+            tooltipElement.show();
+        }
+
+        function hideTooltip() {
+            $(".custom-color-tooltip").hide();
+        }
+
+        // Attach event handlers
+        $(".swatch-option").on("mouseenter", showTooltip);
+        $(".swatch-option").on("mouseleave", hideTooltip);
     });
 
 });
