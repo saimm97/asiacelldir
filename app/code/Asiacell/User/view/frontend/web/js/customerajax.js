@@ -2,11 +2,10 @@ define([
     "jquery",
     'Magento_Ui/js/modal/modal',
     'mage/url',
-    'intlTelInput',
-    'countryCode',
+    'countryCode', 'intlTelInput', 'intlTelInputUtils',
     'mage/validation',
     'mage/translate'
-], function($,modal,url,intlTelInput,countryCode){
+], function($,modal,url){
     "use strict";
 
     function main(config, element) {
@@ -83,22 +82,11 @@ define([
                     /*country flag select start*/
                     var countryCodeValue=$("#country_code").val();
                     var input = document.querySelector("#email");
-                    window.intlTelInput(input, {
-                        allowDropdown: false,
-                        showFlags:false,
-                        separateDialCode: true,
-                        autoPlaceholder: false,
-                        formatOnDisplay: false,
-                        preventInvalidNumbers: true,
-                        preferredCountries: [],
-                        initialCountry:"iq",
-                        geoIpLookup: function (success, failure) {
-                            $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
-                                var countryCode = (resp && resp.country) ? resp.country : "";
-                                success(countryCode);
-                            });
-                        },utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/utils.min.js",
-                    });
+
+                    let mobileNumber = $('#email'),
+                    countryCodeInput = $('input[name="country_code"]');
+                    setCountryDropdown(mobileNumber, countryCodeInput);
+                    validateMobileNumber(mobileNumber, countryCodeInput);
                     /*ends*/
                     $(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
@@ -158,6 +146,42 @@ define([
                 });
             });
         });
+        
+        function setCountryDropdown(telInput, countryCode) {
+        let countryCodeValue = countryCode.val();
+        telInput.intlTelInput({
+            separateDialCode: true,
+            autoPlaceholder: false,
+            formatOnDisplay: false,
+            preventInvalidNumbers: true,
+            preferredCountries: [],
+            excludeCountries: ["il"],
+            initialCountry: "964",
+            // geoIpLookup: function(success, failure) {
+            //     $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+            //         var countryCode = (resp && resp.country) ? resp.country : '';
+            //         success(countryCode);
+            //     });
+            // },
+            utilsScript: intlTelInputUtils
+        });
+    }
+
+    function validateMobileNumber(telInput, countryCode) {
+        $.validator.addMethod(
+            'validate-mobile-number',
+            function (value, element) {
+                if ($.trim(telInput.val())) {
+                    if (telInput.intlTelInput('isValidNumber')) {
+                        countryCode.val(telInput.intlTelInput('getSelectedCountryData').dialCode);
+                        return true;
+                    }
+                    return false;
+                }
+            },
+            $.mage.__('Please enter a valid mobile number.')
+        );
+    }
 
         $(".change_number").click(function(e) {
             e.preventDefault();
@@ -411,8 +435,8 @@ define([
                             } else {
                                 if (result.newcustomer == 'true') {
                                     var type ="mobile";
-                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;
-                                    $(".reg-link-mob").html(`<a class="reg-link" href="+mobileredirect+">${$.mage.__("Register")}</a>`);
+                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
+                                    $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
                                     $(".reg-link-mob").css("display", "block");
                                 }else{
                                     window.location.replace(baseurl);
