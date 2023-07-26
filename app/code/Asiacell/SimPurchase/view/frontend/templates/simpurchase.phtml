@@ -117,7 +117,7 @@
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
                                             <div class="">
-                                                <input id="number-search" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                <input id="number-search" type="number" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
                                                 <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 10 numbers of your choice')); ?></label>
                                             </div>
@@ -307,6 +307,15 @@
         $(document).ready(function() {
             $('#country').addClass('form-control');
             var currencyCode = $("#buysim .currency_code").val();
+
+            $(document).on('keypress', '#number-search', function(event) {
+                if(event.keyCode === 101) {
+                    return false;
+                }
+                if (event.keyCode === 13) {
+                    $(this).parents(".number-search-container").find('.action.search').trigger('click');
+                }
+            });
 
             $(document).on('click','.toptabcount.sim-device a',function(){
                 $('.toptabcount.sim-device a').removeClass('active-a');
