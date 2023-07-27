@@ -13,7 +13,6 @@ use Magento\Customer\Api\Data\AddressInterface;
 use Magento\Customer\Api\Data\AddressInterfaceFactory;
 use Magento\Customer\Api\Data\CustomerInterfaceFactory;
 use Magento\Customer\Api\Data\RegionInterfaceFactory;
-use Magento\Customer\Controller\AbstractAccount;
 use Magento\Customer\Helper\Address;
 use Magento\Customer\Model\Account\Redirect as AccountRedirect;
 use Magento\Customer\Model\CustomerExtractor;
@@ -24,12 +23,8 @@ use Magento\Customer\Model\Session;
 use Magento\Customer\Model\Url as CustomerUrl;
 use Magento\Framework\Api\DataObjectHelper;
 use Magento\Framework\App\Action\Context;
-use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\ObjectManager;
-use Magento\Framework\App\Request\InvalidRequestException;
-use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\Redirect;
 use Magento\Framework\Data\Form\FormKey\Validator;
 use Magento\Framework\Escaper;
@@ -37,7 +32,6 @@ use Magento\Framework\Exception\InputException;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\StateException;
 use Magento\Framework\Message\MessageInterface;
-use Magento\Framework\Phrase;
 use Magento\Framework\UrlFactory;
 use Magento\Newsletter\Model\SubscriberFactory;
 use Magento\Store\Model\StoreManagerInterface;
@@ -48,7 +42,7 @@ use Magento\Store\Model\StoreManagerInterface;
  * @SuppressWarnings(PHPMD.TooManyFields)
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, HttpPostActionInterface
+class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
 {
     /**
      * @var \Magento\Customer\Api\AccountManagementInterface
@@ -176,7 +170,7 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
      * @param DataObjectHelper $dataObjectHelper
      * @param AccountRedirect $accountRedirect
      * @param CustomerRepository $customerRepository
-     * @param CollectionFactory $customerRepository
+     * @param CollectionFactory $customerFactory
      * @param Validator $formKeyValidator
      *
      * @SuppressWarnings(PHPMD.ExcessiveParameterList)
@@ -204,28 +198,13 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
         CollectionFactory $customerFactory,
         Validator $formKeyValidator = null
     ) {
-        $this->session = $customerSession;
-        $this->scopeConfig = $scopeConfig;
-        $this->storeManager = $storeManager;
-        $this->accountManagement = $accountManagement;
-        $this->addressHelper = $addressHelper;
-        $this->formFactory = $formFactory;
-        $this->subscriberFactory = $subscriberFactory;
-        $this->regionDataFactory = $regionDataFactory;
-        $this->addressDataFactory = $addressDataFactory;
-        $this->customerDataFactory = $customerDataFactory;
-        $this->customerUrl = $customerUrl;
-        $this->registration = $registration;
-        $this->escaper = $escaper;
-        $this->customerExtractor = $customerExtractor;
-        $this->urlModel = $urlFactory->create();
-        $this->dataObjectHelper = $dataObjectHelper;
         $this->accountRedirect = $accountRedirect;
-        $this->formKeyValidator = $formKeyValidator ?: ObjectManager::getInstance()->get(Validator::class);
-        $this->customerRepository = $customerRepository;
         $this->customerFactory = $customerFactory;
+        $this->formKeyValidator = $formKeyValidator ?: ObjectManager::getInstance()->get(Validator::class);
 
-        parent::__construct($context);
+        parent::__construct($context,$customerSession,$scopeConfig,$storeManager,$accountManagement,$addressHelper,$urlFactory,$formFactory,
+            $subscriberFactory,$regionDataFactory,$addressDataFactory,$customerDataFactory,$customerUrl,$registration,$escaper,
+            $customerExtractor,$dataObjectHelper,$accountRedirect,$customerRepository);
     }
 
     /**
@@ -317,31 +296,6 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
             $this->getRequest()->getParam('default_shipping', false)
         );
         return $addressDataObject;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function createCsrfValidationException(
-        RequestInterface $request
-    ): ?InvalidRequestException {
-        /** @var Redirect $resultRedirect */
-        $resultRedirect = $this->resultRedirectFactory->create();
-        $url = $this->urlModel->getUrl('*/*/create', ['_secure' => true]);
-        $resultRedirect->setUrl($this->_redirect->error($url));
-
-        return new InvalidRequestException(
-            $resultRedirect,
-            [new Phrase('Invalid Form Key. Please refresh the page.')]
-        );
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function validateForCsrf(RequestInterface $request): ?bool
-    {
-        return null;
     }
 
     /**
@@ -487,36 +441,6 @@ class CreatePost extends AbstractAccount implements CsrfAwareActionInterface, Ht
         }
     }
 
-    /**
-     * Retrieve success message
-     *
-     * @deprecated 102.0.4
-     * @see getMessageManagerSuccessMessage()
-     * @return string
-     */
-    protected function getSuccessMessage()
-    {
-        if ($this->addressHelper->isVatValidationEnabled()) {
-            if ($this->addressHelper->getTaxCalculationAddressType() == Address::TYPE_SHIPPING) {
-                // @codingStandardsIgnoreStart
-                $message = __(
-                    'If you are a registered VAT customer, please <a href="%1">click here</a> to enter your shipping address for proper VAT calculation.',
-                    $this->urlModel->getUrl('customer/address/edit')
-                );
-                // @codingStandardsIgnoreEnd
-            } else {
-                // @codingStandardsIgnoreStart
-                $message = __(
-                    'If you are a registered VAT customer, please <a href="%1">click here</a> to enter your billing address for proper VAT calculation.',
-                    $this->urlModel->getUrl('customer/address/edit')
-                );
-                // @codingStandardsIgnoreEnd
-            }
-        } else {
-            $message = __('Thank you for registering with %1.', $this->storeManager->getStore()->getFrontendName());
-        }
-        return $message;
-    }
 
     /**
      * Retrieve success message manager message
