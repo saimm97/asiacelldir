@@ -27,6 +27,13 @@ $customerData = $block->getCustomerData();
 $customerAddresses = $block->getCustomerAddresses();
 ?>
 
+<style>
+    .custom-form-validation{
+        color: #e02b27;
+        font-size: 1.2rem;
+    }
+</style>
+
 <form class="form sim-swap-form row col-xl-12"
       action=<?php echo $this->getUrl('simpurchase/index/simswap'); ?>
       method="post"
@@ -39,15 +46,29 @@ $customerAddresses = $block->getCustomerAddresses();
         <h2><?= __("ENTER PERSONAL DETAILS") ?></h2>
         <div class=personal-details-container>
             <fieldset>
-                <?php if($customerLoggedIn){
-                    $formData["firstname"] = $customerData->getFirstName();
-                    $formData["lastname"] = $customerData->getLastName();
-                } ?>
-                <?= $simswapblock->getLayout()
-                    ->createBlock(\Magento\Customer\Block\Widget\Name::class)
-                    ->setObject($formData)
-                    ->setForceUseCustomerAttributes(true)
-                    ->toHtml() ?>
+                <div class="field field-name-firstname required form-floating">
+                    <input type="text"
+                           name="firstname"
+                           autocomplete="firstname"
+                           id="firstname"
+                           value="<?= $customerLoggedIn ? $customerData->getFirstName() : '' ?>"
+                           title="<?= $escaper->escapeHtmlAttr(__('First Name')) ?>"
+                           class="input-text form-control"
+                           data-validate="{required:true}">
+                    <label for="firstname" class="label"><span><?= $escaper->escapeHtml(__('FIRST NAME')) ?></span></label>
+                </div>
+
+                <div class="field field-name-lastname required form-floating">
+                    <input type="text"
+                           name="lastname"
+                           autocomplete="lastname"
+                           id="lastname"
+                           value="<?= $customerLoggedIn ? $customerData->getLastName() : '' ?>"
+                           title="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>"
+                           class="input-text form-control"
+                           data-validate="{required:true}">
+                    <label for="lastname" class="label"><span><?= $escaper->escapeHtml(__('LAST NAME')) ?></span></label>
+                </div>
 
                 <div class="field required form-floating email-container">
                     <input type="email"
@@ -72,8 +93,8 @@ $customerAddresses = $block->getCustomerAddresses();
                            class="input-text form-control"
                            maxlength="8"
                            data-validate="{required:true}">
-                    <small class='swapNumberFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
-                    <small class='swapNumberLengthError' style='color: red;'><?= __("Sim Number Digits Length should be 8") ?></small>
+                    <small class='swapNumberFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
+                    <small class='swapNumberLengthError custom-form-validation'><?=__("Sim Number Digits Length should be 8") ?></small>
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 </div>
 
@@ -87,8 +108,8 @@ $customerAddresses = $block->getCustomerAddresses();
                            title="<?= $escaper->escapeHtmlAttr(__('Civil ID')) ?>"
                            class="input-text form-control"
                            data-validate="{required:true}">
-                    <small class='civilIdFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
-                    <small class='civilIdLengthError' style='color: red;'><?= __("Civil ID Digits Length should be 7") ?></small>
+                    <small class='civilIdFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
+                    <small class='civilIdLengthError custom-form-validation'><?=__("Civil ID Digits Length should be 7") ?></small>
                     <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('CIVIL ID')) ?></span></label>
                 </div>
             </fieldset>
@@ -128,7 +149,7 @@ $customerAddresses = $block->getCustomerAddresses();
                    class="checkbox">
             <label for="terms_agreed" class="label">
                 <small><?= __("I agree with AsiaCell") ?> <span style="color: red;"><?= __("Terms and Conditions") ?></span></small><br>
-                <small class='termsAgreedError text-nowrap' style='color: red;'><?= __("You need to agree Asiacell's Terms and Conditions") ?></small>
+                <small class='termsAgreedError text-nowrap custom-form-validation'><?=__("You need to agree Asiacell's Terms and Conditions") ?></small>
             </label>
         </div>
 
@@ -238,12 +259,8 @@ $customerAddresses = $block->getCustomerAddresses();
                                 <label for="company" class="label">
                                     <span><?= __("Company") ?></span>
                                 </label>
+                                <small class='companyEmptyError custom-form-validation'><?=__("This is a required field.") ?></small>
                             </div>
-
-                            <!--                            --><?php //$_telephone = $simswapblock->getLayout()->createBlock(\Magento\Customer\Block\Widget\Telephone::class) ?>
-                            <!--                            --><?php //if ($_telephone->isEnabled()): ?>
-                            <!--                                --><?php //= $_telephone->setTelephone($formData->getTelephone())->toHtml() ?>
-                            <!--                            --><?php //endif ?>
 
                             <div class="field telephone required form-floating">
                                 <input type="text"
@@ -256,15 +273,10 @@ $customerAddresses = $block->getCustomerAddresses();
                                 <label for="telephone" class="label">
                                     <span><?= __("Telephone") ?></span>
                                 </label>
-                                <small class='telephoneFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
-                                <small class='telephoneLengthError' style='color: red;'><?= __("Telephone Digits Length should be 10") ?></small>
+                                <small class='telephoneEmptyError custom-form-validation'><?=__("This is a required field.") ?></small>
+                                <small class='telephoneFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></small>
+                                <small class='telephoneLengthError custom-form-validation'><?= __("Telephone Digits Length should be 10") ?></small>
                             </div>
-
-
-                            <!--                            --><?php //$_fax = $simswapblock->getLayout()->createBlock(\Magento\Customer\Block\Widget\Fax::class) ?>
-                            <!--                            --><?php //if ($_fax->isEnabled()): ?>
-                            <!--                                --><?php //= $_fax->setFax($formData->getFax())->toHtml() ?>
-                            <!--                            --><?php //endif ?>
 
                             <?php
                             $_streetValidationClass = $addressHelper->getAttributeValidationClass('street');
@@ -306,23 +318,6 @@ $customerAddresses = $block->getCustomerAddresses();
                                     </div>
                                 </div>
                             </div>
-
-                            <!--                            --><?php //if ($addressHelper->isVatAttributeVisible()): ?>
-                            <!--                                --><?php //$_vatidValidationClass = $addressHelper->getAttributeValidationClass('vat_id'); ?>
-                            <!--                                <div class="field taxvat form-floating">-->
-                            <!--                                    <div class="control">-->
-                            <!--                                        <input type="text"-->
-                            <!--                                               name="vat_id"-->
-                            <!--                                               value="--><?php //= $escaper->escapeHtmlAttr($formData->getVatId()) ?><!--"-->
-                            <!--                                               title="--><?php //= /* @noEscape */ $simswapblock->getAttributeData()->getFrontendLabel('vat_id') ?><!--"-->
-                            <!--                                               class="input-text form-control --><?php //= $escaper->escapeHtmlAttr($_vatidValidationClass) ?><!--"-->
-                            <!--                                               id="vat_id">-->
-                            <!--                                    </div>-->
-                            <!--                                    <label class="label" for="vat_id">-->
-                            <!--                                        <span>--><?php //= /* @noEscape */ $simswapblock->getAttributeData()->getFrontendLabel('vat_id') ?><!--</span>-->
-                            <!--                                    </label>-->
-                            <!--                                </div>-->
-                            <!--                            --><?php //endif; ?>
 
                             <div class="field country required form-floating">
                                 <?= $simswapblock->getCountryHtmlSelect() ?>
@@ -379,7 +374,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                 <label for="zip" class="label">
                                     <span><?= __("Postcode") ?></span>
                                 </label>
-                                <small class='postcodeFormatError' style='color: red;'><?= __("Digits Allowed Only") ?></small>
+                                <small class='postcodeFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
                             </div>
 
                             <?php if($customerLoggedIn): ?>
@@ -388,7 +383,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                            name="save_address_book"
                                            title="<?= $escaper->escapeHtmlAttr(__('Save to Address book')) ?>"
                                            id="save_address_book"
-                                           class="checkbox form-control"
+                                           class="checkbox form-control">
                                     <label for="save_address_book" class="label">
                                         <small><?= __("Save to Address book") ?></small>
                                     </label>
