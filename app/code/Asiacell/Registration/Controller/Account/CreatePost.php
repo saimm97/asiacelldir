@@ -240,65 +240,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
     }
 
     /**
-     * Add address to customer during create account
-     *
-     * @return AddressInterface|null
-     */
-    protected function extractAddress()
-    {
-        if (!$this->getRequest()->getPost('create_address')) {
-            return null;
-        }
-
-        $addressForm = $this->formFactory->create('customer_address', 'customer_register_address');
-        $allowedAttributes = $addressForm->getAllowedAttributes();
-
-        $addressData = [];
-
-        $regionDataObject = $this->regionDataFactory->create();
-        $userDefinedAttr = $this->getRequest()->getParam('address') ?: [];
-        foreach ($allowedAttributes as $attribute) {
-            $attributeCode = $attribute->getAttributeCode();
-            if ($attribute->isUserDefined()) {
-                $value = array_key_exists($attributeCode, $userDefinedAttr) ? $userDefinedAttr[$attributeCode] : null;
-            } else {
-                $value = $this->getRequest()->getParam($attributeCode);
-            }
-
-            if ($value === null) {
-                continue;
-            }
-            switch ($attributeCode) {
-                case 'region_id':
-                    $regionDataObject->setRegionId($value);
-                    break;
-                case 'region':
-                    $regionDataObject->setRegion($value);
-                    break;
-                default:
-                    $addressData[$attributeCode] = $value;
-            }
-        }
-        $addressData = $addressForm->compactData($addressData);
-        unset($addressData['region_id'], $addressData['region']);
-
-        $addressDataObject = $this->addressDataFactory->create();
-        $this->dataObjectHelper->populateWithArray(
-            $addressDataObject,
-            $addressData,
-            \Magento\Customer\Api\Data\AddressInterface::class
-        );
-        $addressDataObject->setRegion($regionDataObject);
-
-        $addressDataObject->setIsDefaultBilling(
-            $this->getRequest()->getParam('default_billing', false)
-        )->setIsDefaultShipping(
-            $this->getRequest()->getParam('default_shipping', false)
-        );
-        return $addressDataObject;
-    }
-
-    /**
      * Create customer account action
      *
      * @return \Magento\Framework\Controller\Result\Redirect
@@ -425,22 +366,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
         $defaultUrl = $this->urlModel->getUrl('*/*/create', ['_secure' => true]);
         return $resultRedirect->setUrl($this->_redirect->error($defaultUrl));
     }
-
-    /**
-     * Make sure that password and password confirmation matched
-     *
-     * @param string $password
-     * @param string $confirmation
-     * @return void
-     * @throws InputException
-     */
-    protected function checkPasswordConfirmation($password, $confirmation)
-    {
-        if ($password != $confirmation) {
-            throw new InputException(__('Please make sure your passwords match.'));
-        }
-    }
-
 
     /**
      * Retrieve success message manager message
