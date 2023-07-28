@@ -11,6 +11,7 @@
 namespace Webkul\Otp\Helper;
 
 use Magento\Framework\App\Helper\AbstractHelper;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
 
 /**
  * Otp data helper
@@ -33,6 +34,8 @@ class Data extends AbstractHelper
     const SMS_USERNAME = 'sms_settings/sms_settings/username';
     const SMS_PASSWORD = 'sms_settings/sms_settings/password';
     const SMS_CHANNEL = 'sms_settings/sms_settings/channel';
+    const SMS_SENDERID = 'sms_settings/sms_settings/senderid';
+    const SMS_COMMENT = 'sms_settings/sms_settings/comment';
     const SMS_ORIGINATOR = 'sms_settings/sms_settings/originator';
 
     /**
@@ -71,7 +74,8 @@ class Data extends AbstractHelper
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         \Magento\Customer\Model\Session $customerSession,
         \Magento\Framework\Filesystem\Driver\Http $driver,
-        \Psr\Log\LoggerInterface $logger
+        \Psr\Log\LoggerInterface $logger,
+        GeneralConfig $generalConfigHelper
     ) {
         $this->storeScope = \Magento\Store\Model\ScopeInterface::SCOPE_STORE;
         $this->paymentHelper = $paymentHelper;
@@ -81,6 +85,7 @@ class Data extends AbstractHelper
         $this->customerSession = $customerSession;
         $this->enc = $enc;
         $this->logger = $logger;
+        $this->_generalConfigHelper = $generalConfigHelper;
     }
 
     /**
@@ -220,105 +225,45 @@ class Data extends AbstractHelper
      */
     public function sendMessage($reciver, $message = null)
     {
-        $this->logger->info("enter in function.");
         $step = 1;
         $result = ['error_msg' => '', 'error' => false, 'success' => true, 'response' => '', 'step' => $step];
         try {
-            $this->logger->info("enter in try.");
             $step = 2;
             $sms_api_url = $this->scopeConfig->getValue(self::SMS_API_URL, $this->storeScope);
-            $username = $this->scopeConfig->getValue('api_settings/general_settings/username', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
-            $password = $this->scopeConfig->getValue('api_settings/general_settings/password', \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
-            $channel = $this->scopeConfig->getValue(self::SMS_CHANNEL, $this->storeScope);
-            $originator = $this->scopeConfig->getValue(self::SMS_ORIGINATOR, $this->storeScope);
             $sender_name = $this->scopeConfig->getValue(self::SENDER_NAME, $this->storeScope);
             if (empty($message)) {
                 $message = $this->scopeConfig->getValue(self::SMS_MESSAGE, $this->storeScope);
             }
-            $this->logger->info("Get config data.");
             $step = 3;
-            $xml_post_string = '<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
-            <soap:Header xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-                <wataniya:auth xmlns:wataniya="http://osb.wataniya.com">
-                    <username>' . $username . '</username>
-                    <password>' . $password . '</password>
-                </wataniya:auth>
-            </soap:Header>
-            <soapenv:Body>
-                <unif:UnifySendSMSRequest xmlns:unif="http://www.ooredoo.com.kw/UnifySendSMS">
-                    <unif:Msisdn>' . $reciver . '</unif:Msisdn>
-                    <unif:Originator>' . $originator . '</unif:Originator>
-                    <unif:Message>' . $message . '</unif:Message>
-                    <unif:Channel>' . $channel . '</unif:Channel>
-                    <unif:SecondaryOriginator>Fasttelco</unif:SecondaryOriginator>
-                    <unif:RequestMetas>
-                        <unif:Meta>
-                            <unif:key/>
-                            <unif:value/>
-                        </unif:Meta>
-                    </unif:RequestMetas>
-                </unif:UnifySendSMSRequest>
-            </soapenv:Body>
-        </soapenv:Envelope>';
-            $curl = curl_init();
-            curl_setopt_array($curl, array(
-                CURLOPT_URL => $sms_api_url,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_ENCODING => "",
-                CURLOPT_MAXREDIRS => 10,
-                CURLOPT_TIMEOUT => 0,
-                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                CURLOPT_CUSTOMREQUEST => "POST",
-                CURLOPT_POSTFIELDS => $xml_post_string,
-                CURLOPT_HTTPHEADER => array(
-                    "cache-control: no-cache",
-                    "content-type: text/xml",
-                ),
-            ));
-            $this->logger->info('SMS API xml reqest: ' . $xml_post_string);
-            $error_msg = '';
-            $response = curl_exec($curl);
-            $this->logger->info('SMS API xml response: ' . $response);
-            $err = curl_error($curl);
-            if (curl_errno($curl)) {
-                $error_msg = curl_error($curl);
-                $this->logger->info("Curl Error.");
-                $this->logger->info($error_msg);
-                $step = 6;
-            }
-
-            curl_close($curl);
-            $this->logger->info("Curl Close.");
+            $api_request = '{ 
+                "msisdn": "9647701180504", 
+                "senderid": "'.$sender_name.'", 
+                "languageid": "3",
+                "comment": "ihorizone-service",
+                "messagerequest": "'.$message.'",
+                "channel": "'.$sender_name.'",
+                "messageid": -1 
+              }';
+              $response = $this->_generalConfigHelper->callAPIRequest($sms_api_url, $api_request);
+              
+            $this->saveLog("SMS API Response Data");
+            $this->saveLog($response);
             $step = 7;
-            if ($error_msg == '') {
-                $p = xml_parser_create();
-                xml_parse_into_struct($p, $response, $vals, $index);
-                xml_parser_free($p);
-
-                if (isset($vals['5']['value'])) {
-
-                    $this->logger->info("Success API CALL");
-                    $step = 10;
-                    $result = ['error_msg' => $error_msg, 'error' => false, 'success' => true, 'response' => $response, 'step' => $step];
-                    $this->logger->info(print_r($result, true));
+            if ($response) {
+                $responseDataDecoded = (array)json_decode($response);
+                $result = (array)$responseDataDecoded['Result'];
+                if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                    $respond = (array)$result['respond'];
+                    $result = ['error_msg' => false,'error' => false, 'success' => true, 'response' => $respond, 'step' => $step];
                 } else {
-                    $error_msg = $vals['4']['value'];
-                    $step = 10;
-                    $result = ['error_msg' => $error_msg, 'error' => true, 'success' => false, 'response' => $response, 'step' => $step];
-                    $this->logger->info(print_r($result, true));
-                    $this->logger->info("after error");
-                    $step = 9;
+                    $result = ['error_msg' => 'SMS Api Error','error' => true, 'success' => false, 'response' => $respond, 'step' => $step];
                 }
-
             } else {
-                $this->logger->info($error_msg);
-                $this->logger->info("Curl Error");
-                $step = 13;
-                $result = ['error_msg' => $error_msg, 'error' => false, 'success' => true, 'response' => '', 'step' => $step];
-                $this->logger->info(print_r($result, true));
+                $result = ['error_msg' => 'SMS Api Error','error' => true, 'success' => false, 'response' => $response, 'step' => $step];
             }
-
-        } catch (\Exception $e) {
+            return $result;
+            }
+        catch (\Exception $e) {
             $this->logger->info("error in API call");
             $step = 11;
             $this->logger->info($e->getMessage());
@@ -358,5 +303,12 @@ class Data extends AbstractHelper
     public function isGuestCheckout()
     {
         return $this->customerSession->isLoggedIn();
+    }
+
+    public function saveLog($data) {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SMSAPI.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Request data => ' . print_r($data, true));
     }
 }
