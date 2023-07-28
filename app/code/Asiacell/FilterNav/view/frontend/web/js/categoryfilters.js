@@ -32,12 +32,10 @@ require(['jquery','mage/translate'], function($) {
             parentElement.css('display', 'block');
         }
 
-        const swatchOptionElement = document.querySelector(".swatch-option-tooltip");
-        if (swatchOptionElement) {
-            swatchOptionElement.remove();
-        }
+
 
         function showTooltip(event) {
+            removeSwatchElement();
             const target = $(event.target);
             const tooltipText = target.attr("option-label");
 
@@ -57,28 +55,19 @@ require(['jquery','mage/translate'], function($) {
         }
 
         function hideTooltip() {
+            removeSwatchElement();
             $(".custom-color-tooltip").hide();
+        }
+
+        function removeSwatchElement(){
+            const swatchOptionElement = document.querySelector(".swatch-option-tooltip");
+            if (swatchOptionElement) {
+                swatchOptionElement.remove();
+            }
         }
 
         // Attach event handlers
         $(".swatch-option").on("mouseenter", showTooltip);
         $(".swatch-option").on("mouseleave", hideTooltip);
     });
-
-});
-
-var spanElement = document.querySelectorAll('.filter-value');
-var anchorElement = document.querySelectorAll('.remove');
-
-for (var i=0; i<spanElement.length; i++){
-    spanElement[i].appendChild(document.createTextNode(' '));
-    spanElement[i].appendChild(anchorElement[i]);
-}
-document.addEventListener('DOMContentLoaded', function() {
-    let childElement = document.getElementById('m_show_in_stock_only[1]');
-    if (childElement){
-        let parentElement = childElement.parentNode;
-        let secondParentElement = parentElement.parentNode;
-        secondParentElement.classList.add('toggle-btn');
-    }
 });
