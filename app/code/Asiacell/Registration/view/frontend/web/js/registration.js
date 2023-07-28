@@ -45,7 +45,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
             if (emptyCheck('email', e)) {
                 IsEmail('email', e);
             }
-            mobileNumberCheck($('#mobile_number').val(),e)
+            if(emptyCheck('mobile_number', e)){
+                mobileNumberCheck($('#mobile_number').val(),e)
+            }
         } else if  ($('#type_reg').val() == 'mobile') {
             if (emptyCheck('mobile_number', e) && mobileNumberCheck($('#mobile_number').val(),e) && privacyCheck(e))
             {
@@ -64,7 +66,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
                     $('#form-validate').submit();
                 }
             }
-            if ($('#email').val()!="" && mobileNumberCheck($('#mobile_number').val(),e)) {
+            if ($('#email').val()!="" && mobileNumberCheck($('#mobile_number').val(),e) && privacyCheck(e)) {
                 if(IsEmail('email', e)) {
                     $('#form-validate').submit();
                 }
