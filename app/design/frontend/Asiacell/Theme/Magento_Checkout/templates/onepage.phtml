@@ -7,13 +7,14 @@
 /** @var $block \Magento\Checkout\Block\Onepage */
 /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 ?>
-<?php $map = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map.phtml")->toHtml(); ?>
-
-
+<?php
+$mapshipping = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-shipping.phtml")->toHtml(); 
+$mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-billing.phtml")->toHtml(); 
+?>
 <script type="text/javascript">
-    var map_phtml = <?php echo json_encode($map); ?>;
-    var customContentPayment = '<?php echo __('Pay rest from following modes'); ?>';
-</script>
+    var map_shipping = <?php echo json_encode($mapshipping); ?>;
+    var map_billing =  <?php echo json_encode($mapbilling); ?>;
+</script> 
 
 <div id="checkout" data-bind="scope:'checkout'" class="checkout-container">
     <div id="checkout-loader" data-role="checkout-loader" class="loading-mask" data-mage-init='{"checkoutLoader": {}}'>

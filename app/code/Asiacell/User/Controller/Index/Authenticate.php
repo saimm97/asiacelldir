@@ -43,8 +43,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
 
     try {
          $Authenticate=$this->accountManagementInterface->authenticate($email, $password);
-
-        if ($Authenticate->getEmail() == $email) {
+        if ( strtolower($Authenticate->getEmail())  == strtolower($email) ) {
             $result=true; $message= " ";
         } else {
             $result=false; $message= __("Wrong Password");

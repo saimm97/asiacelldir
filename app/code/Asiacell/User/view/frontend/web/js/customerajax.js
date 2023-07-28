@@ -19,7 +19,7 @@ define([
 
         $('#email').on('keyup', function() {
             if($(this).val().length == 0) {
-                $('.d-block .iti__flag-container').css('display', 'none');
+                $('iti__flag-container').css('display', 'none');
             }
         });
         $(document).on("input", "#email", function(event) {
@@ -435,8 +435,9 @@ define([
                             } else {
                                 if (result.newcustomer == 'true') {
                                     var type ="mobile";
+                                    var Register=$.mage.__('Register');
                                     var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
-                                    $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>Register</a>');
+                                    $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>'+Register+'</a>');
                                     $(".reg-link-mob").css("display", "block");
                                 }else{
                                     window.location.replace(baseurl);
