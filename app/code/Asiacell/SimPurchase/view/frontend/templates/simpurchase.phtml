@@ -814,30 +814,37 @@
                  }
              }
 
-             if(telephoneNumber != ""){
-                 if(/\D/.test(telephoneNumber)) {
-                     $('.telephoneFormatError').show();
-                     simswapValidationError = 1;
-                 }else if(telephoneNumber.length < '10'){
-                     $('.telephoneLengthError').show();
-                     simswapValidationError = 1;
-                 }
-             } else{
-                 $('.telephoneEmptyError').show();
-                 simswapValidationError = 1;
-             }
-
-             if(companyName == ""){
-                 $('.companyEmptyError').show();
-                 simswapValidationError = 1;
-             }
-
-             if(postcode != ""){
-                 if(/\D/.test(postcode)) {
-                     $('.postcodeFormatError').show();
+             if($('#add-new-address').is(':checked')){
+                 if(telephoneNumber != ""){
+                     if(/\D/.test(telephoneNumber)) {
+                         $('.telephoneFormatError').show();
+                         simswapValidationError = 1;
+                     }else if(telephoneNumber.length < '10'){
+                         $('.telephoneLengthError').show();
+                         simswapValidationError = 1;
+                     }
+                 } else{
+                     $('.telephoneEmptyError').show();
                      simswapValidationError = 1;
                  }
+
+                 if(companyName == ""){
+                     $('.companyEmptyError').show();
+                     simswapValidationError = 1;
+                 }
+
+                 if(postcode != ""){
+                     if(/\D/.test(postcode)) {
+                         $('.postcodeFormatError').show();
+                         simswapValidationError = 1;
+                     }
+                 }
              }
+
+
+
+
+
 
              if (!$('#terms_agreed').is(':checked')) {
                  $('.termsAgreedError').show();
