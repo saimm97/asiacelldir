@@ -15538,4 +15538,5 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Enter Asiacell number","أدخل رقم Asiacell"
 "Asiacell number length should be 10","يجب أن يكون طول عدد Asiacell 10"
 "Select payment method","اختر طريقة الدفع"
-
+"FIRST NAME","الاسم الأول"
+"LAST NAME","اسم آخر"
