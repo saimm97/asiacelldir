@@ -191,6 +191,119 @@ $customerAddresses = $block->getCustomerAddresses();
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
+                <div class="simswap-store-container">
+                    <label class="pickup-store-label">
+                        <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
+                    </label>
+                    <select name="pickup_store" class="required-entry" data-validate="{required:true}">
+                        <option value=""><?= __('Select a store to pickup') ?></option>
+                        <?php
+                        $storeLocatorCollection = $block->getStoreLocatorCollection();
+                        foreach ($storeLocatorCollection as $storeLocator) {
+                            $storeLocatorId = $storeLocator->getData('storelocator_id');
+                            $storeLocatorName = $storeLocator->getData('storename');
+                            $storeLocatorStreet = $storeLocator->getData('address');
+                            $storeLocatorCity = $storeLocator->getData('city');
+                            $storeLocatorZipcode = $storeLocator->getData('zipcode');
+                            $storeLocatorTelephone = $storeLocator->getData('telephone');
+//                            $storeLocatorLongitude = $storeLocator->getData('longitude');
+//                            $storeLocatorLatitude = $storeLocator->getData('latitude');
+//                            $storeLocatorImage = $storeLocator->getData('storeimage');
+//                            $storeLocatorWebsite_url = $storeLocator->getData('website_url');
+//                            $storeLocatorFacebook_url = $storeLocator->getData('facebook_url');
+//                            $storeLocatorTwitter_url = $storeLocator->getData('twitter_url');
+                            echo "<option
+                                    value=\"$storeLocatorId\"
+                                    data-storestreet=\"$storeLocatorStreet\"
+                                    data-storecity=\"$storeLocatorCity\"
+                                    data-storezipcode=\"$storeLocatorZipcode\"
+                                    data-storetelephone=\"$storeLocatorTelephone\"
+                                    >$storeLocatorName</option>";
+                        }
+                        ?>
+                    </select>
+                    <br><br>
+                    <div id="show-address">
+                        <div class="shipping-information-content">
+                            <div class="store-name">
+                                <h4><strong><?= __('Store Name') ?></strong></h4>
+                                <span class="store-data" data-store-name=""></span>
+                            </div>
+                            <div class="store-address">
+                                <h4><strong><?= __('Store Address') ?></strong></h4>
+                                <address>
+                                    <span class="store-data" data-store-street=""></span><br>
+                                    <span class="store-data" data-store-city=""></span><br>
+                                    <span class="store-data" data-store-zipcode=""></span><br>
+                                    <span class="store-data" data-store-telephone=""></span>
+
+                                    <!--                                    <span data-bind="i18n: storeAddress().street"></span>-->
+<!--                                    <br/>-->
+<!--                                    <span data-bind="i18n: storeAddress().city+','"></span>-->
+<!--                                    <span data-bind="i18n: storeAddress().zipcode"></span>-->
+<!--                                    <br/>-->
+<!--                                    <span data-bind="i18n: storeAddress().state+','"></span>-->
+<!--                                    <span data-bind="i18n: storeAddress().country"></span>-->
+<!--                                    <br/>-->
+<!--                                    <span data-bind="i18n: storeAddress().telephone"></span>-->
+<!--                                    <span data-bind="i18n: storeAddress().latitude"></span>-->
+                                </address>
+                                <div class="store-map-url">
+                                    <button type="button" class="action action-auth-toggle" data-trigger="store-description">
+                                        <span><?= __('More about store >>') ?></span>
+                                    </button>
+<!--                                    <a target="_blank" class="" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map >>'"></span></a>-->
+                                </div>
+<!--                                <div data-bind="mageInit: {-->
+<!--                                        'Magento_Ui/js/modal/modal':{-->
+<!--                                            'type': 'popup',-->
+<!--                                            'modalClass': 'store-dropdown',-->
+<!--                                            'trigger': '[data-trigger=store-description]',-->
+<!--                                            responsive: true,-->
+<!--                                            innerScroll: true,-->
+<!--                                            'responsive': true,-->
+<!--                                            'buttons': []-->
+<!--                                        }}">-->
+                                <div>
+                                    <div class="store-popup-address">
+                                        <div class="store-popup-image">
+<!--                                            <img data-bind="attr: {'src': storeAddress().image, 'alt': storeAddress().name }"  alt="" width="130" height="130"/>-->
+                                        </div>
+                                        <div class="store-popup-name">
+<!--                                            <div class="store-title" data-bind="html: storeAddress().name"></div>-->
+<!--                                            <div class="store-email"><strong><span data-bind="i18n: storeAddress().email"></span></strong></div>-->
+<!--                                            <address>-->
+<!--                                                <span data-bind="i18n: storeAddress().street"></span>-->
+<!--                                                <br/>-->
+<!--                                                <span data-bind="i18n: storeAddress().city+','"></span>-->
+<!--                                                <span data-bind="i18n: storeAddress().zipcode"></span>-->
+<!--                                                <br/>-->
+<!--                                                <span data-bind="i18n: storeAddress().state+','"></span>-->
+<!--                                                <span data-bind="i18n: storeAddress().country"></span>-->
+<!--                                                <br/>-->
+<!--                                                <a data-bind="attr: {'href': 'tel:' + storeAddress().telephone}, text: storeAddress().telephone" href="tel:storeAddress().telephone"><span data-bind="i18n: storeAddress().telephone"></span></a>-->
+<!--                                                <br/>-->
+<!--                                                <a data-bind="attr: {'href': storeAddress().websiteUrl}" target="_blank"><span>--><?php //= __('Website') ?><!--</span></a>-->
+<!--                                                <span> | </span>-->
+<!--                                                <a data-bind="attr: {'href': storeAddress().facebookUrl}" target="_blank"><span>--><?php //= __('Facebook') ?><!--</span></a>-->
+<!--                                                <span> | </span>-->
+<!--                                                <a data-bind="attr: {'href': storeAddress().twitterUrl}" target="_blank"><span>--><?php //= __('Twitter') ?><!--</span></a>-->
+<!--                                            </address>-->
+                                        </div>
+                                    </div>
+                                    <div class="store-popup-description">
+<!--                                        <div data-bind="html: storeAddress().description"></div>-->
+                                        <div class="store-map-url">
+<!--                                            <a target="_blank" class="action primary" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map'"></span></a>-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /ko -->
+                </div>
+
                 <div class="control home-delivery-container">
                     <input type="radio"
                            name="delivery-options"
