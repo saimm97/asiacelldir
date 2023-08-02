@@ -14,7 +14,7 @@ $simswapblock = $objectManager->get('\Magento\Customer\Block\Form\Register');
 $addressHelper = $simswapblock->getData('addressHelper');
 
 /** @var \Magento\Directory\Helper\Data $directoryHelper */
-$directoryHelper = $simswapblock->getData('directoryHelper');
+$directoryHelper = $this->helper('Magento\Directory\Helper\Data');
 
 $formData = $simswapblock->getFormData();
 
@@ -180,6 +180,9 @@ $customerAddresses = $block->getCustomerAddresses();
         <h2><?= $escaper->escapeHtml(__('Delivery Options')) ?></h2>
         <fieldset>
             <div class="field required" id="delivery-options-container">
+
+
+
                 <div class="control pickup-from-store-container">
                     <input type="radio"
                            name="delivery-options"
@@ -195,7 +198,7 @@ $customerAddresses = $block->getCustomerAddresses();
                     <label class="pickup-store-label">
                         <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
                     </label>
-                    <select name="pickup_store" class="required-entry" data-validate="{required:true}">
+                    <select name="pickup_store">
                         <option value=""><?= __('Select a store to pickup') ?></option>
                         <?php
                         $storeLocatorCollection = $block->getStoreLocatorCollection();
@@ -205,6 +208,8 @@ $customerAddresses = $block->getCustomerAddresses();
                             $storeLocatorStreet = $storeLocator->getData('address');
                             $storeLocatorCity = $storeLocator->getData('city');
                             $storeLocatorZipcode = $storeLocator->getData('zipcode');
+                            $storeLocatorState = $storeLocator->getData('region');
+                            $storeLocatorCountry = $storeLocator->getData('country_id');
                             $storeLocatorTelephone = $storeLocator->getData('telephone');
 //                            $storeLocatorLongitude = $storeLocator->getData('longitude');
 //                            $storeLocatorLatitude = $storeLocator->getData('latitude');
@@ -217,92 +222,37 @@ $customerAddresses = $block->getCustomerAddresses();
                                     data-storestreet=\"$storeLocatorStreet\"
                                     data-storecity=\"$storeLocatorCity\"
                                     data-storezipcode=\"$storeLocatorZipcode\"
+                                    data-storestate=\"$storeLocatorState\"
+                                    data-storecountry=\"$storeLocatorCountry\"
                                     data-storetelephone=\"$storeLocatorTelephone\"
                                     >$storeLocatorName</option>";
                         }
                         ?>
                     </select>
+                    <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
                     <br><br>
                     <div id="show-address">
                         <div class="shipping-information-content">
                             <div class="store-name">
-                                <h4><strong><?= __('Store Name') ?></strong></h4>
                                 <span class="store-data" data-store-name=""></span>
                             </div>
                             <div class="store-address">
-                                <h4><strong><?= __('Store Address') ?></strong></h4>
+                                <h3><strong><?= __('Store Address') ?></strong></h3>
                                 <address>
                                     <span class="store-data" data-store-street=""></span><br>
                                     <span class="store-data" data-store-city=""></span><br>
-                                    <span class="store-data" data-store-zipcode=""></span><br>
+                                    <span class="store-data" data-store-state=""></span><br>
                                     <span class="store-data" data-store-telephone=""></span>
-
-                                    <!--                                    <span data-bind="i18n: storeAddress().street"></span>-->
-<!--                                    <br/>-->
-<!--                                    <span data-bind="i18n: storeAddress().city+','"></span>-->
-<!--                                    <span data-bind="i18n: storeAddress().zipcode"></span>-->
-<!--                                    <br/>-->
-<!--                                    <span data-bind="i18n: storeAddress().state+','"></span>-->
-<!--                                    <span data-bind="i18n: storeAddress().country"></span>-->
-<!--                                    <br/>-->
-<!--                                    <span data-bind="i18n: storeAddress().telephone"></span>-->
-<!--                                    <span data-bind="i18n: storeAddress().latitude"></span>-->
                                 </address>
-                                <div class="store-map-url">
-                                    <button type="button" class="action action-auth-toggle" data-trigger="store-description">
-                                        <span><?= __('More about store >>') ?></span>
-                                    </button>
-<!--                                    <a target="_blank" class="" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map >>'"></span></a>-->
-                                </div>
-<!--                                <div data-bind="mageInit: {-->
-<!--                                        'Magento_Ui/js/modal/modal':{-->
-<!--                                            'type': 'popup',-->
-<!--                                            'modalClass': 'store-dropdown',-->
-<!--                                            'trigger': '[data-trigger=store-description]',-->
-<!--                                            responsive: true,-->
-<!--                                            innerScroll: true,-->
-<!--                                            'responsive': true,-->
-<!--                                            'buttons': []-->
-<!--                                        }}">-->
-                                <div>
-                                    <div class="store-popup-address">
-                                        <div class="store-popup-image">
-<!--                                            <img data-bind="attr: {'src': storeAddress().image, 'alt': storeAddress().name }"  alt="" width="130" height="130"/>-->
-                                        </div>
-                                        <div class="store-popup-name">
-<!--                                            <div class="store-title" data-bind="html: storeAddress().name"></div>-->
-<!--                                            <div class="store-email"><strong><span data-bind="i18n: storeAddress().email"></span></strong></div>-->
-<!--                                            <address>-->
-<!--                                                <span data-bind="i18n: storeAddress().street"></span>-->
-<!--                                                <br/>-->
-<!--                                                <span data-bind="i18n: storeAddress().city+','"></span>-->
-<!--                                                <span data-bind="i18n: storeAddress().zipcode"></span>-->
-<!--                                                <br/>-->
-<!--                                                <span data-bind="i18n: storeAddress().state+','"></span>-->
-<!--                                                <span data-bind="i18n: storeAddress().country"></span>-->
-<!--                                                <br/>-->
-<!--                                                <a data-bind="attr: {'href': 'tel:' + storeAddress().telephone}, text: storeAddress().telephone" href="tel:storeAddress().telephone"><span data-bind="i18n: storeAddress().telephone"></span></a>-->
-<!--                                                <br/>-->
-<!--                                                <a data-bind="attr: {'href': storeAddress().websiteUrl}" target="_blank"><span>--><?php //= __('Website') ?><!--</span></a>-->
-<!--                                                <span> | </span>-->
-<!--                                                <a data-bind="attr: {'href': storeAddress().facebookUrl}" target="_blank"><span>--><?php //= __('Facebook') ?><!--</span></a>-->
-<!--                                                <span> | </span>-->
-<!--                                                <a data-bind="attr: {'href': storeAddress().twitterUrl}" target="_blank"><span>--><?php //= __('Twitter') ?><!--</span></a>-->
-<!--                                            </address>-->
-                                        </div>
-                                    </div>
-                                    <div class="store-popup-description">
-<!--                                        <div data-bind="html: storeAddress().description"></div>-->
-                                        <div class="store-map-url">
-<!--                                            <a target="_blank" class="action primary" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map'"></span></a>-->
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
-                    <!-- /ko -->
                 </div>
+
+
+
+
+
 
                 <div class="control home-delivery-container">
                     <input type="radio"
@@ -515,6 +465,7 @@ $customerAddresses = $block->getCustomerAddresses();
                             <input type="hidden" id="customer_loggedin" value="<?php echo $customerLoggedIn ?>">
                             <input type="hidden" id="customer_addresses_count" value="<?php echo $customerLoggedIn ? count($customerAddresses) : 0 ?>">
                             <input type="hidden" id="save_to_address_book_flag" name="save_to_address_book_flag" value="false">
+                            <input type="hidden" id="store_pickup_flag" name="store_pickup_flag" value="false">
                         </fieldset>
 
                     </div>

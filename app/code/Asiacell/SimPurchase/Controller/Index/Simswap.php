@@ -126,20 +126,16 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 $this->addressRepository->save($address);
             }
 
-            $shippingMethod = 'freeshipping_freeshipping';
+            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
+                $shippingMethod = 'storepickup_storepickup';
+            }else{
+                $shippingMethod = 'home_delivery_home_delivery';
+            }
             $paymentMethod = $simswapDetails['payment-mode'];
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
             $quote->collectTotals()->save();
-
-//            $quoteShippingAddress = $quote->getShippingAddress();
-//            $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
-//            $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
-//            $quoteShippingAddress->setShippingAmount(0);
-//            $quoteShippingAddress->setBaseShippingAmount(0);
-//
-//            $quote->collectTotals()->save();
 
             $order = $this->orderManagement->placeOrder($quote->getId());
             $quote->removeAllItems()->save();
