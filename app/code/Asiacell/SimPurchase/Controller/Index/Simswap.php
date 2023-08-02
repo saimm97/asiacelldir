@@ -73,9 +73,6 @@ class Simswap extends \Magento\Framework\App\Action\Action
         $simswapDetails = $this->getRequest()->getPostValue();
 
         try {
-//            $simswapCategory = $this->categoryFactory->create()->getCollection()
-//                ->addAttributeToFilter('name', "Sim Swap")
-//                ->getFirstItem();
             $categoryName = "Sim Swap";
             $categoryCollection = $this->categoryCollectionFactory->create();
             $categoryCollection->addAttributeToFilter('name', $categoryName);

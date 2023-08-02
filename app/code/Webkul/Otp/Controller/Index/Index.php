@@ -120,7 +120,7 @@ class Index extends Action
     public function execute()
     {
         try {
-            if ($this->formKeyValidator->validate($this->getRequest())) {
+            if ($this->getRequest()->getParams()) {
                 $storeScope = \Magento\Store\Model\ScopeInterface::SCOPE_STORE;
                 $data = $this->getRequest()->getParams();
                 $message = '';
@@ -132,7 +132,6 @@ class Index extends Action
                         $customerModel->setWebsiteId(1); //Here 1 means Store ID**
                         $currentCustomer = $customerModel->loadByEmail($customerEmail);
                     }
-
                     $password = rand(1000, 9999);
 
                     $mobile = $data['mobile'];
@@ -158,7 +157,7 @@ class Index extends Action
                         $this->otpInterface->setOtp($password);
                         $this->otpRepositoryInterface->save($this->otpInterface);
                     }
-//                    $results = $this->sendOTPToPhone($mobile, $password);
+                    $results = $this->sendOTPToPhone($mobile, $password);
                     return $this->resultJson->create()->setData($result);
 //                    return $this->resultJson->create()->setData(['error'=>false,'success'=> true, 'message'=>$message]);
 
