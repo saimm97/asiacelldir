@@ -795,6 +795,8 @@
                  var storeCountry = $(this).find('option:selected').data('storecountry');
                  var storeTelephone = $(this).find('option:selected').data('storetelephone');
                  var storeEmail = $(this).find('option:selected').data('storeemail');
+                 var storeLatitude = $(this).find('option:selected').data('storelatitude');
+                 var storeLongitude = $(this).find('option:selected').data('storelongitude');
                  var storeImage = $(this).find('option:selected').data('storeimage');
                  var storeWebsiteUrl = $(this).find('option:selected').data('storewebsiteurl');
                  var storeFacebookUrl = $(this).find('option:selected').data('storefacebookurl');
@@ -806,7 +808,19 @@
                  $('.store-data[data-store-state]').text(storeState + ', ' + storeCountry);
                  $('.store-data[data-store-telephone]').text(storeTelephone);
                  $('.store-data[data-store-email]').text(storeEmail);
-                 $('.store-data[data-store-image]').attr('src', storeImage);;
+
+                 if(storeLatitude == "" || storeLongitude == ""){
+                     $('.store-data[data-store-location]').hide();
+                 }else{
+                     $('.store-data[data-store-location]').show();
+                     var locationUrl = 'http://maps.google.com/?daddr=' + storeLatitude + ',' + storeLongitude;
+                     $('.store-data[data-store-location]').attr('href', locationUrl);
+                 }
+
+                 if(storeImage != ''){
+                     // var imageUrl = url.build('pub/media/magedelight/storepickup/storeinfo/image'+ storeImage);
+                     $('.store-data[data-store-image]').attr('src', storeImage);;
+                 }
 
                  if(storeWebsiteUrl != ''){
                      $('.store-data[data-store-website]').attr('href', storeWebsiteUrl);

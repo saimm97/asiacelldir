@@ -218,8 +218,8 @@ $customerAddresses = $block->getCustomerAddresses();
                             $storeLocatorCountry = $storeLocator->getData('country_id');
                             $storeLocatorTelephone = $storeLocator->getData('telephone');
                             $storeLocatorEmail = $storeLocator->getData('storeemail');
-//                            $storeLocatorLongitude = $storeLocator->getData('longitude');
-//                            $storeLocatorLatitude = $storeLocator->getData('latitude');
+                            $storeLocatorLatitude = $storeLocator->getData('latitude');
+                            $storeLocatorLongitude = $storeLocator->getData('longitude');
                             $storeLocatorImage = $storeLocator->getData('storeimage');
                             $storeLocatorWebsiteUrl = $storeLocator->getData('website_url');
                             $storeLocatorFacebookUrl = $storeLocator->getData('facebook_url');
@@ -233,6 +233,8 @@ $customerAddresses = $block->getCustomerAddresses();
                                     data-storecountry=\"$storeLocatorCountry\"
                                     data-storetelephone=\"$storeLocatorTelephone\"
                                     data-storeemail=\"$storeLocatorEmail\"
+                                    data-storelatitude=\"$storeLocatorLatitude\"
+                                    data-storelongitude=\"$storeLocatorLongitude\"
                                     data-storeimage=\"$storeLocatorImage\"
                                     data-storewebsiteurl=\"$storeLocatorWebsiteUrl\"
                                     data-storefacebookurl=\"$storeLocatorFacebookUrl\"
@@ -260,6 +262,29 @@ $customerAddresses = $block->getCustomerAddresses();
                                     <button type="button" class="action action-auth-toggle" id="storePickupModalBtn" >
                                         <span ><?= __('More about store >>') ?></span>
                                     </button>
+                                    <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
+                                </div>
+
+                                <div id="pickup-date-block">
+                                    <label class="pickup-date-label">
+                                        <span id="pickup-date-label" ><?= __('Pickup Date') ?></span>
+                                    </label>
+                                    <input class="field required"
+                                           data-validate="{required:true}"
+                                           type="datetime-local"
+                                           id="pickup-date"
+                                           name="pickup_date"
+                                           placeholder="Select Pickup Date"
+                                           readonly="true"/><br>
+
+                                    <div class="store-time">
+                                        <label class="store-time-label" ><span id="store-time"></span><?= __('Select Time') ?></label>
+                                        <select name="store_time"
+                                                class="field required"
+                                                data-validate="{required:true}"
+                                        >
+                                        </select>
+                                    </div>
                                 </div>
 
                                 <div id="storePickupModal">
@@ -278,7 +303,6 @@ $customerAddresses = $block->getCustomerAddresses();
                                                             <span class="store-data" data-store-city=""></span><br>
                                                             <span class="store-data" data-store-state=""></span><br>
                                                             <span class="store-data" data-store-telephone=""></span>
-                                                            <!-- <a data-bind="attr: {'href': 'tel:' + storeAddress().telephone}, text: storeAddress().telephone" href="tel:storeAddress().telephone"><span data-bind="i18n: storeAddress().telephone"></span></a>-->
                                                             <br/>
                                                             <a class="store-data" data-store-website="" target="_blank"><span>Website</span></a>
                                                             <span> | </span>
@@ -286,6 +310,11 @@ $customerAddresses = $block->getCustomerAddresses();
                                                             <span> | </span>
                                                             <a class="store-data" data-store-twitter=""  target="_blank"><span>Twitter</span></a>
                                                         </address>
+                                                    </div>
+                                                </div>
+                                                <div class="store-popup-description">
+                                                    <div class="store-map-url">
+                                                        <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
                                                     </div>
                                                 </div>
                                             </div>
