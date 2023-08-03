@@ -184,7 +184,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/generateToken.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/generateToken.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Token Authentication Data => ' . print_r($data, true));
