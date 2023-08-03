@@ -226,14 +226,14 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $order = $this->checkoutSession->getLastRealOrder();
 
         $billing_address = $order->getBillingAddress();
-        $paymentLang = 'EN';
         $onlinePaymentCcDc = array();
-        $onlinePaymentCcDc["amount"]          = $order->getBaseGrandTotal();
-        $onlinePaymentCcDc["ordernumber"]     = $this->checkoutSession->getLastRealOrderId();
-        $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode();
-        $onlinePaymentCcDc['language']        =  $paymentLang;
+        $onlinePaymentCcDc["transaction_id"]  = substr(hash('sha256', mt_rand() . microtime()), 0, 20);
+        $onlinePaymentCcDc["amount"]          = $order->getGrandTotal();
+        $onlinePaymentCcDc["order_id"]        = $this->checkoutSession->getLastRealOrderId();
+        $onlinePaymentCcDc['currency']        = $order->getOrderCurrencyCode();
+        $onlinePaymentCcDc['language']        = $this->_generalConfigHelper->getLanguageCode();
+        $onlinePaymentCcDc['msisdn']          = $this->_generalConfigHelper->getCustomerNumber();
         $onlinePaymentCcDc["billing_name"]    = $billing_address->getFirstName()." ".$billing_address->getLastname();
-        $onlinePaymentCcDc['tid']             =  time() ;
         $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode() ;
         $onlinePaymentCcDc['billing_address'] = implode('', $billing_address->getStreet());
         $onlinePaymentCcDc["billing_city"]    = $billing_address->getCity();
@@ -242,7 +242,6 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc["billing_country"] = $this->_countryFactory->create()->loadByCode($billing_address->getCountryId())->getName();
         $onlinePaymentCcDc["billing_email"]   = $order->getCustomerEmail();
         $onlinePaymentCcDc['billing_tel']     = $billing_address->getTelephone();
-        $onlinePaymentCcDc["phone"]           = $billing_address->getTelephone();
         
         $shippingAddress = $order->getShippingAddress();
         if (!$shippingAddress) {

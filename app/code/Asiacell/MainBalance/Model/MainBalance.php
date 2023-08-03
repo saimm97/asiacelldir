@@ -263,7 +263,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         $mainBalance["amount"]              = $order->getGrandTotal();
         $mainBalance["order_id"]            = $this->_checkoutSession->getLastRealOrderId();
         $mainBalance['currency']            = $order->getOrderCurrencyCode();
-        $mainBalance['language']            = $this->_mainBalanceHelper->getLanguageCode();
+        $mainBalance['language']            = $this->_generalConfigHelper->getLanguageCode();
         $mainBalance['msisdn']              = $this->_generalConfigHelper->getCustomerNumber();
         $mainBalance['available_balance']   = $this->getAvailableBalance();
         $mainBalance['result_code']         = $this->resultCode;

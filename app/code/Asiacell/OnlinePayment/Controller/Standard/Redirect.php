@@ -80,65 +80,33 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
      */
     public function execute()
     {
-        $customerData = $this->_customerSession->getCustomer()->getData();
         $params = [];
         $params["fields"] = $this->_paymentMethod->buildCheckoutRequest();
         //$this->saveLog($params);
 
-        $this->order_id = $params["fields"]['ordernumber'];
+        $this->order_id = $params["fields"]['order_id'];
         $order = $this->_orderRepository->create()->loadByIncrementId($this->order_id);
-        $orderData = $order->getData();
         $orderList = $order->getItems();
 
         if (!$this->getRequest()->isAjax()) {
             $this->_cancelPayment();
             $this->_checkoutSession->restoreQuote();
-            $this->getResponse()->setRedirect($this->_checkoutHelper->getUrl('checkout'));
+            $this->getResponse()->setRedirect($this->_mainBalanceHelper->getUrl('checkout'));
         }
 
         $quote = $this->getQuote();
+        $email = $this->getRequest()->getParam('email');
         if ($this->_customerSession->isLoggedIn()) {
-            $this->customerEmail = $customerData['email'];
             $quote->updateCustomerData($this->getQuote()->getCustomer());
-        } else {
-            $this->customerEmail = $order->getCustomerEmail();
-        }
-        $quote->setCustomerEmail($this->customerEmail);
-
-        if ($this->_customerSession->isLoggedIn()) {
             $quote->setCheckoutMethod(\Magento\Checkout\Model\Type\Onepage::METHOD_CUSTOMER);
         } else {
             $quote->setCheckoutMethod(\Magento\Checkout\Model\Type\Onepage::METHOD_GUEST);
         }
+        $quote->setCustomerEmail($email);
         $quote->save();
 
-        $msisdn = $order->getBillingAddress()->getTelephone();
-        $this->currencyCode = $orderData['order_currency_code'];
-        $this->couponcode = $orderData['coupon_code'];
-        $this->discountType = '';
-        $this->discountAmount = "";
-
-        if ($orderData['coupon_code'] != "") {
-            $ruleId = $orderData['applied_rule_ids'];
-            $rule = $this->_ruleFactory->getById($ruleId);
-            $this->discountType = $rule->getSimpleAction();
-            if ($orderData['discount_amount'] < 0) {
-                $this->discountAmount = $orderData['discount_amount'] * (-1);
-            } else {
-                $this->discountAmount = 0;
-            }
-        }
-
-        if ($this->discountAmount > 0) {
-            $discount = $this->discountAmount;
-        } else {
-            $discount = 0;
-        }
-
-        $this->categoryName = '';
-        $this->subCategoryName = '';
-        $totalPrice = $orderData['grand_total'];
-
+        $msisdn = $params["fields"]['msisdn'];
+        $customerData = $this->_customerSession->getCustomer()->getData();
         $customerCountryCode = "";
         if (isset($customerData['country_code'])) {
             $customerCountryCode = $customerData['country_code'];
@@ -149,8 +117,6 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         if (strlen($msisdn) < 11) {
             $msisdn = $customerCountryCode . $msisdn;
         }
-
-        $order_entity_id = $orderData['entity_id'];
 
         $requestData = [];
         $requestData['msisdn'] = $msisdn;
@@ -168,9 +134,9 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $description['deviceType'] = $this->_paymentMethod->getDeviceName();
         }
         //$this->saveLog($description);
-        $requestData['description'] = $this->_json->serialize($description);
+        $requestData['description'] = json_encode($description);
         $requestData['channelid'] = $this->_paymentMethod->getChannelId();
-        $requestData = $this->_json->serialize($requestData);
+        $requestData = json_encode($requestData);
         $this->saveLog("Online Payment Request Data");
         $this->saveLog($requestData);
 
@@ -214,7 +180,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 $staticResponse['Result']['errorCode'] = 0;
                 $staticResponse['Result']['orderId'] = time()."5954ad63-ff27-40df-b5a2-21f3ba0dc3c8";
                 $staticResponse['Result']['formUrl'] = "https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8";
-                $staticResponse = $this->_json->serialize($staticResponse);
+                $staticResponse = json_encode($staticResponse);
                 $order->setPaymentResponseBody($staticResponse);
             } else {
                 $order->setPaymentResponseBody($response);
@@ -239,7 +205,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     $errorData['errormsg'] = __($error);
                     return $this->resultJsonFactory->create()->setData($errorData);
                 } else {
-                    $responseData = $this->_json->unserialize($response);
+                    $responseData = json_decode($response);
                     if (isset($responseData) && $responseData['resultdesc'] === 'successfully') {
                         $paymentParams['url'] = $responseData['Result']['formUrl'];
                         $order->setOnlinePaymentCcDcOrderRefNum($responseData['Result']['Id']);

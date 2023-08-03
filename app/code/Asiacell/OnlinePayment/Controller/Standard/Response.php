@@ -41,7 +41,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         {
             $unseriallizedPostData = $this->getRequest()->getParams();
             if (!is_array($unseriallizedPostData)) {
-                $this->saveLog($this->_json->unserialize($unseriallizedPostData));
+                $this->saveLog(json_decode($unseriallizedPostData));
             }
 
             if (is_array($unseriallizedPostData)) {
@@ -51,7 +51,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 $unseriallizedPostData['payment_response_data']['Result'] = '{"errorCode":0,"orderId":"5954ad63-ff27-40df-b5a2-21f3ba0dc3c8","formUrl":"https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8"}';
                 $this->saveLog($unseriallizedPostData);
             } else {
-                $unseriallizedPostData = $this->_json->unserialize($unseriallizedPostData);
+                $unseriallizedPostData = json_decode($unseriallizedPostData);
                 $this->saveLog($unseriallizedPostData);
             }
 
@@ -174,7 +174,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $unseriallizedPostData['payment_response_data']['Result'] = '{"errorCode":0,"orderId":"5954ad63-ff27-40df-b5a2-21f3ba0dc3c8","formUrl":"https://ecommerce.aps.iq:4443/epg/merchants/ASIACELLCOMMUNICATIONS/payment_en.html?mdOrder=5954ad63-ff27-40df-b5a2-21f3ba0dc3c8"}';
             //$this->saveLog($unseriallizedPostData);
         } else {
-            $unseriallizedPostData = $this->_json->unserialize($unseriallizedPostData);
+            $unseriallizedPostData = json_decode($unseriallizedPostData);
             //$this->saveLog($unseriallizedPostData);
         }
         

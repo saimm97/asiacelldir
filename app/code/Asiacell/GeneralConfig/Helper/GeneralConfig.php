@@ -15,6 +15,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Customer\Model\Session;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
+use Magento\Framework\Locale\Resolver;
 
 /**
  * General Configuration Helper
@@ -49,23 +50,31 @@ class GeneralConfig extends AbstractHelper
     protected $_simPurchaseHelperData;
 
     /**
+     * @var Resolver
+     */
+    protected $_resolver;
+
+    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
      * @param Session $customerSession
      * @param SimPurchaseData $simPurchaseHelperData
+     * @param Resolver $resolver
      */
     public function __construct(
         Context $context,
         WriterInterface $configWriter,
         TypeListInterface $cacheTypeList,
         Session $customerSession,
-        SimPurchaseData $simPurchaseHelperData
+        SimPurchaseData $simPurchaseHelperData,
+        Resolver $resolver
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
         $this->_customerSession = $customerSession;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
+        $this->_resolver = $resolver;
         parent::__construct($context);
     }
 
@@ -215,5 +224,24 @@ class GeneralConfig extends AbstractHelper
         ));
         
         return $response = curl_exec($curl);
+    }
+
+    /**
+     * Return language code
+     */
+    public function getLanguageCode()
+    {
+        $currentLocaleCode = $this->_resolver->getLocale();
+        $languageCode = strstr($currentLocaleCode, '_', true);
+        if ($languageCode === 'en') {
+            return "EN";
+        } else if ($languageCode === 'ar') {
+            return "AR";
+        } else if ($languageCode === 'ku') {
+            return "KU";
+        } else {
+            return 'Other';
+        }
+        return $languageCode;
     }
 }
