@@ -175,6 +175,12 @@ $customerAddresses = $block->getCustomerAddresses();
 
     </div>
 
+<!--    --><?php
+//        $storeLocatorCollection = $block->getStoreLocatorCollection();
+//        foreach ($storeLocatorCollection as $storeLocator) {
+//            dd(empty($storeLocator->getData('city_id')));
+//        }
+//        ?>
 
     <div class = "col-xl-5 right-section">
         <h2><?= $escaper->escapeHtml(__('Delivery Options')) ?></h2>
@@ -206,17 +212,18 @@ $customerAddresses = $block->getCustomerAddresses();
                             $storeLocatorId = $storeLocator->getData('storelocator_id');
                             $storeLocatorName = $storeLocator->getData('storename');
                             $storeLocatorStreet = $storeLocator->getData('address');
-                            $storeLocatorCity = $storeLocator->getData('city');
+                            $storeLocatorCity = !empty($storeLocator->getData('city_id')) ? $storeLocator->getData('city_id') : $storeLocator->getData('city');
                             $storeLocatorZipcode = $storeLocator->getData('zipcode');
-                            $storeLocatorState = $storeLocator->getData('region');
+                            $storeLocatorState = ($storeLocator->getData('region_id') != '0') ? $storeLocator->getData('region_id') : $storeLocator->getData('region');
                             $storeLocatorCountry = $storeLocator->getData('country_id');
                             $storeLocatorTelephone = $storeLocator->getData('telephone');
+                            $storeLocatorEmail = $storeLocator->getData('storeemail');
 //                            $storeLocatorLongitude = $storeLocator->getData('longitude');
 //                            $storeLocatorLatitude = $storeLocator->getData('latitude');
-//                            $storeLocatorImage = $storeLocator->getData('storeimage');
-//                            $storeLocatorWebsite_url = $storeLocator->getData('website_url');
-//                            $storeLocatorFacebook_url = $storeLocator->getData('facebook_url');
-//                            $storeLocatorTwitter_url = $storeLocator->getData('twitter_url');
+                            $storeLocatorImage = $storeLocator->getData('storeimage');
+                            $storeLocatorWebsiteUrl = $storeLocator->getData('website_url');
+                            $storeLocatorFacebookUrl = $storeLocator->getData('facebook_url');
+                            $storeLocatorTwitterUrl = $storeLocator->getData('twitter_url');
                             echo "<option
                                     value=\"$storeLocatorId\"
                                     data-storestreet=\"$storeLocatorStreet\"
@@ -225,6 +232,11 @@ $customerAddresses = $block->getCustomerAddresses();
                                     data-storestate=\"$storeLocatorState\"
                                     data-storecountry=\"$storeLocatorCountry\"
                                     data-storetelephone=\"$storeLocatorTelephone\"
+                                    data-storeemail=\"$storeLocatorEmail\"
+                                    data-storeimage=\"$storeLocatorImage\"
+                                    data-storewebsiteurl=\"$storeLocatorWebsiteUrl\"
+                                    data-storefacebookurl=\"$storeLocatorFacebookUrl\"
+                                    data-storetwitterurl=\"$storeLocatorTwitterUrl\"
                                     >$storeLocatorName</option>";
                         }
                         ?>
@@ -244,15 +256,48 @@ $customerAddresses = $block->getCustomerAddresses();
                                     <span class="store-data" data-store-state=""></span><br>
                                     <span class="store-data" data-store-telephone=""></span>
                                 </address>
+                                <div class="store-map-url">
+                                    <button type="button" class="action action-auth-toggle" id="storePickupModalBtn" >
+                                        <span ><?= __('More about store >>') ?></span>
+                                    </button>
+                                </div>
+
+                                <div id="storePickupModal">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div>
+                                                <div class="store-popup-address">
+                                                    <div class="store-popup-image">
+                                                        <img class="store-data" data-store-image="" alt="" width="130" height="130"/>
+                                                    </div>
+                                                    <div class="store-popup-name">
+                                                        <div class="store-title store-data" data-store-name=""></div>
+                                                        <address>
+                                                            <strong><span class="store-data" data-store-email=""></span></strong><br>
+                                                            <span class="store-data" data-store-street=""></span><br>
+                                                            <span class="store-data" data-store-city=""></span><br>
+                                                            <span class="store-data" data-store-state=""></span><br>
+                                                            <span class="store-data" data-store-telephone=""></span>
+                                                            <!-- <a data-bind="attr: {'href': 'tel:' + storeAddress().telephone}, text: storeAddress().telephone" href="tel:storeAddress().telephone"><span data-bind="i18n: storeAddress().telephone"></span></a>-->
+                                                            <br/>
+                                                            <a class="store-data" data-store-website="" target="_blank"><span>Website</span></a>
+                                                            <span> | </span>
+                                                            <a class="store-data" data-store-facebook="" target="_blank"><span>Facebook</span></a>
+                                                            <span> | </span>
+                                                            <a class="store-data" data-store-twitter=""  target="_blank"><span>Twitter</span></a>
+                                                        </address>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
                 </div>
-
-
-
-
-
 
                 <div class="control home-delivery-container">
                     <input type="radio"
@@ -478,5 +523,4 @@ $customerAddresses = $block->getCustomerAddresses();
     </div>
 
 </form>
-
 

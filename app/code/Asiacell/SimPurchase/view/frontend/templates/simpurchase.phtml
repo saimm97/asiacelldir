@@ -766,6 +766,7 @@
          });
 
          $('.home-delivery-options').click(function() {
+             $("#storePickupModal").css("display","none");
              if($('.new-address-fields-container').is(':visible')){
                  $('.new-address-fields-container').hide();
              }else{
@@ -794,12 +795,29 @@
                  var storeState = $(this).find('option:selected').data('storestate');
                  var storeCountry = $(this).find('option:selected').data('storecountry');
                  var storeTelephone = $(this).find('option:selected').data('storetelephone');
+                 var storeEmail = $(this).find('option:selected').data('storeemail');
+                 var storeImage = $(this).find('option:selected').data('storeimage');
+                 var storeWebsiteUrl = $(this).find('option:selected').data('storewebsiteurl');
+                 var storeFacebookUrl = $(this).find('option:selected').data('storefacebookurl');
+                 var storeTwitterUrl = $(this).find('option:selected').data('storetwitterurl');
 
                  $('.store-data[data-store-name]').text(storeName);
                  $('.store-data[data-store-street]').text(storeStreet + ',');
                  $('.store-data[data-store-city]').text(storeCity + ', ' + storeZipcode);
                  $('.store-data[data-store-state]').text(storeState + ', ' + storeCountry);
                  $('.store-data[data-store-telephone]').text(storeTelephone);
+                 $('.store-data[data-store-email]').text(storeEmail);
+                 $('.store-data[data-store-image]').attr('src', storeImage);;
+
+                 if(storeWebsiteUrl != ''){
+                     $('.store-data[data-store-website]').attr('href', storeWebsiteUrl);
+                 }
+                 if(storeFacebookUrl != ''){
+                     $('.store-data[data-store-facebook]').attr('href', storeFacebookUrl);
+                 }
+                 if(storeTwitterUrl != ''){
+                     $('.store-data[data-store-twitter]').attr('href', storeTwitterUrl);
+                 }
              }else{
                  $('#show-address').hide();
              }
@@ -978,4 +996,14 @@ $countriesWithOptionalZip = /* @noEscape */ $directoryHelper->getCountriesWithOp
          "validation": {}
       }
     }
+</script>
+
+
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Asiacell_SimPurchase/js/storepickupmodal": {
+                }
+            }
+        }
 </script>
