@@ -232,13 +232,12 @@ class GeneralConfig extends AbstractHelper
     public function getLanguageCode()
     {
         $currentLocaleCode = $this->_resolver->getLocale();
-        $languageCode = strstr($currentLocaleCode, '_', true);
-        if ($languageCode === 'en') {
-            return "EN";
-        } else if ($languageCode === 'ar') {
-            return "AR";
-        } else if ($languageCode === 'ku') {
-            return "KU";
+        if ($currentLocaleCode === 'en_US') {
+            return "en";
+        } else if ($languageCode === 'ar_SA') {
+            return "ar";
+        } else if ($languageCode === 'ar_KW') {
+            return "ku";
         } else {
             return 'Other';
         }

@@ -39,6 +39,52 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
     {
         try
         {
+            $params = $this->getRequest()->getParams();
+            $this->saveLog("Response Params: ".$params);
+            $returnUrl = $this->_checkoutHelper->getUrl('checkout');
+            if (isset($params['status']) && $params['status'] === 'SUCCESS') {
+                $orderId = $this->getOrder()->getId();
+                $order = $this->_orderFactory->create();
+                $order->load($orderId,'entity_id');
+                if ($order->getOnlinePaymentCcDcOrderRefNum() === $params['orderId']) {
+                    // Save a comment in Order for showing status and transaction ID.
+                    $comment = 'Online Payment Order Reference Id: '.$params['orderId'].' & Payment Status: '.$params['status'];
+                    $_data = array(
+                        'parent_id' => $orderId,
+                        'is_customer_notified' => 0,
+                        'is_visible_on_front' => 0,
+                        'comment' => $comment,
+                        'status' => 'pending',
+                        'entity_name' => 'order'
+                    );
+
+                    $_comment = $this->comment;
+                    $_comment->setData($_data);
+                    $_comment->save();
+                    
+                    $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/success');
+                    $order = $this->getOrder();
+                    $payment = $order->getPayment();
+                    $this->_paymentMethod->postProcessing($order, $payment, $params);
+                    $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
+                } else {
+                    $this->getOrder()->cancel()->save();
+                    $this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+                    $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
+                }
+            } else {
+                $this->getOrder()->cancel()->save();
+                $this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+                $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
+            }
+        } catch (\Exception $e) {
+            $this->messageManager->addExceptionMessage($e, __('We can\'t place the order.'));
+            $this->saveLog($e);
+        }
+        $this->getResponse()->setRedirect($returnUrl);
+
+        /*try
+        {
             $unseriallizedPostData = $this->getRequest()->getParams();
             if (!is_array($unseriallizedPostData)) {
                 $this->saveLog(json_decode($unseriallizedPostData));
@@ -83,7 +129,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                             'is_visible_on_front' => 0,
                             'comment' => $comment,
                             'status' => 'pending',
-                            'entity_name' => 'order'
+                            'entit@param  : array_name' => 'order'
                         );
 
                         $_comment = $this->comment;
@@ -141,14 +187,15 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         } catch (\Exception $e) {
             $this->messageManager->addExceptionMessage($e, __('We can\'t place the order.'));
         }
-        $this->getResponse()->setRedirect($returnUrl);
+        $this->getResponse()->setRedirect($returnUrl); */
     }
 
 
-    /*
-    * @param  : array
-    * 
-    */
+    /**
+     * Print Log
+     * 
+     * @return void|null
+     */
     public function saveLog($data)
     {
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OnlinePaymentResponse.txt');
@@ -199,46 +246,4 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $paymentTableData['payment_result'] = $unseriallizedPostData['payment_response_data']['Result'];
         return $paymentTableData;
     }
-
-
-    /*
-    * @param1 : Encrypted String
-    * @param2 : Working key provided by CCAvenue
-    * @return : Plain String
-    */
-    public function decrypt($encryptedText,$key)
-    {
-        $key = $this->hextobin(md5($key));
-        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
-        $encryptedText = $this->hextobin($encryptedText);
-        $decryptedText = openssl_decrypt($encryptedText, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $initVector);
-        return $decryptedText;
-    }
-
-    /**
-     * Hexadecimal to Binary function for php 4.0 version
-     * 
-     * @param $hexString
-     * @return string
-     */
-    private function hextobin($hexString){ 
-        $length = strlen($hexString); 
-        $binString="";   
-        $count=0; 
-        while($count<$length) 
-        {       
-            $subString =substr($hexString,$count,2);           
-             $packedString = pack("H*",$subString); 
-            if ($count==0)
-            {
-                $binString=$packedString;
-            }else 
-            {
-                $binString.=$packedString;
-            } 
-
-        $count+=2; 
-        } 
-        return $binString; 
-    } 
 }

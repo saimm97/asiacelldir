@@ -75,6 +75,11 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
      */
     protected $_itemOptionCollectionFactory;
 
+    /**
+     * @var \Magento\Framework\Message\ManagerInterface
+     */
+    protected $_messageManager;
+
     protected $_supportedCurrencyCodes = array (
         'USD', 'IQD'
     );
@@ -94,7 +99,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
      * @param \Magento\Framework\Serialize\Serializer\Json $json
      * @param \Magento\Checkout\Model\Cart $checkoutCart
      * @param \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory
-     * @param array $data
+     * @param \Magento\Framework\Message\ManagerInterface $messageManager
      */
       public function __construct(
         \Magento\Framework\Model\Context $context,
@@ -111,6 +116,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         \Magento\Framework\Serialize\Serializer\Json $json,
         \Magento\Checkout\Model\Cart $checkoutCart,
         \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory,
+        \Magento\Framework\Message\ManagerInterface $messageManager
     ) {
         $this->_mainBalanceHelper = $mainBalanceHelper;
         $this->_checkoutSession = $checkoutSession;
@@ -119,6 +125,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         $this->_json = $json;
         $this->_checkoutCart = $checkoutCart;
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_messageManager = $messageManager;
 
         parent::__construct(
             $context,

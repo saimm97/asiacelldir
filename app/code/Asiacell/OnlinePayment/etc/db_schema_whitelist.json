@@ -43,7 +43,16 @@
             "billing_notes": true,
             "trans_date": true,
             "created_at": true,
-            "updated_at": true
+            "updated_at": true,
+            "resultcode_before_tr": true,
+            "resultdesc_before_tr": true,
+            "order_reference_number": true,
+            "currency_id": true,
+            "email": true,
+            "msisdn": true,
+            "errorcode_before_tr": true,
+            "error_message_before_tr": true,
+            "language": true
         },
         "constraint": {
             "PRIMARY": true,
@@ -52,7 +61,9 @@
     },
     "sales_order": {
         "column": {
-            "online_payment_cc_db_txn_id": true
+            "online_payment_cc_db_txn_id": true,
+            "online_payment_cc_dc_txn_id": true,
+            "online_payment_cc_dc_order_ref_num": true
         }
     }
 }
