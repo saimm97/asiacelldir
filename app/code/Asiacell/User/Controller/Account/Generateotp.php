@@ -10,6 +10,7 @@ use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Webkul\Otp\Api\OtpRepositoryInterface;
 use Webkul\Otp\Api\Data\OtpInterface;
+use Magento\Customer\Model\CustomerFactory;
 
 class Generateotp extends Action
 {
@@ -61,6 +62,7 @@ class Generateotp extends Action
         \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
         \Magento\Customer\Model\Customer $customer,
         \Magento\Customer\Model\Session $customerSession,
+        CustomerFactory $customerModelFactory,
         OtpRepositoryInterface $otpRepositoryInterface,
         OtpInterface $otpInterface)
     {
@@ -71,6 +73,7 @@ class Generateotp extends Action
         $this->storeManager = $storeManager;
         $this->customer = $customer;
         $this->_customerSession = $customerSession;
+        $this->customerModelFactory = $customerModelFactory;
         $this->resultRedirectFactory = $resultRedirectFactory;
         $this->customerFactory = $customerFactory;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
@@ -128,9 +131,13 @@ class Generateotp extends Action
             if (!empty($coll) && count($coll)) {
                     $websiteId = $this->storeManager->getStore()->getWebsiteId();
                     // load customer info by email
-                    $customer = $this->_customerRepositoryInterface->get($coll['email'], $websiteId);
-                    $customer->setCustomAttribute('customer_otp', $randomOtp);
-                    $this->_customerRepositoryInterface->save($customer);
+                    $updatedCustomer = $this->customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($coll['email']);
+                    $firstname=$updatedCustomer->getFirstname();
+                    $updatedCustomer->setFirstname($firstname); 
+                    $customerDataModel = $updatedCustomer->getDataModel();
+                    $customerDataModel->setCustomAttribute('customer_otp', $randomOtp);
+                    $updatedCustomer->updateData($customerDataModel);
+                    $updatedCustomer->save();
                 if ($resend == 1) {
                     $message = __("OTP has been sent again. Please Enter the OTP.");
                 } else {
