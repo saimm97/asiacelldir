@@ -94,11 +94,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
         if (phoneNo!="")
         {
             var numbers = /^[0-9]+$/ ;
-            if(phoneNo.length > 7) {
+            if(phoneNo.length > 10) {
                 $('.mobileLengthError').css('display','block');
                 e.preventDefault();
                 return false;
-            } else if (phoneNo.length === 7) {
+            } else if (phoneNo.length === 10) {
                 $('.mobileLengthError').css('display','none');
                 if (!numbers.test(phoneNo)) {
                     $('.mobileFormatError').css('display','block');
@@ -109,7 +109,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
                     $(".mobileFormatError").css('display','none');
                     return true;
                 }
-            } else  if (phoneNo.length < 7) {
+            } else  if (phoneNo.length < 10) {
                 $('.mobileLengthError').css('display','block');
                 e.preventDefault();
                 return false;
