@@ -13,7 +13,6 @@ use Magento\Framework\Event\Observer as EventObserver;
 use Magento\Framework\App\Action\Context;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\Message\ManagerInterface;
-use Magento\Framework\HTTP\Client\Curl;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Framework\Serialize\Serializer\Json;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
@@ -72,7 +71,6 @@ class UnlockNumberObserver implements ObserverInterface
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
-     * @param Curl $curlClient
      * @param GeneralConfig $generalConfigHelper
      * @param Json $json
      * @param SimPurchaseData $simPurchaseHelperData
@@ -84,7 +82,6 @@ class UnlockNumberObserver implements ObserverInterface
         Context $context,
         PsrLoggerInterface $logger,
         ManagerInterface $messageManager,
-        Curl $curlClient,
         GeneralConfig $generalConfigHelper,
         Json $json,
         SimPurchaseData $simPurchaseHelperData,
@@ -94,7 +91,6 @@ class UnlockNumberObserver implements ObserverInterface
     ) {
         $this->logger = $logger;
         $this->messageManager = $messageManager;
-        $this->_curlClient = $curlClient;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
@@ -181,7 +177,7 @@ class UnlockNumberObserver implements ObserverInterface
                                 $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
                                 $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();
             
-                                $requestExtraData['VANITY_MSISDN'] = $additionalOptions['selected_number']['value'];
+                                $requestExtraData['VANITY_MSISDN'] = '964'.$additionalOptions['selected_number']['value'];
                                 $requestExtraData['REASON'] = 'The payment is declined';
                                 $requestData['extra_data'] = $this->_json->serialize($requestExtraData);
                                 $requestDataJson = $this->_json->serialize($requestData);
@@ -194,17 +190,6 @@ class UnlockNumberObserver implements ObserverInterface
                                     'Content-Type: application/json; charset=utf-8',
                                     'Content-Length: '.strlen($requestDataJson)
                                 ];
-                                
-                                /* $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
-                                $this->_curlClient->setOption(CURLOPT_ENCODING, "");
-                                $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
-                                $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-                                $this->_curlClient->setTimeout(1);
-                                $this->_curlClient->setHeaders($headers);
-                                $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
-                                $response = $this->_curlClient->getBody();
-                                $logger->info('Response Data Json');
-                                $logger->info(print_r($response, true)); */
 
                                 $curl = curl_init();
                                 curl_setopt_array($curl, array(
@@ -231,7 +216,7 @@ class UnlockNumberObserver implements ObserverInterface
                                     if ($response) {
                                         $responseDataDecoded = $this->_json->unserialize($response);
                                         $logger->info($responseDataDecoded);
-                                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+                                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
                                             $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been removed.", $data['number']));
                                         } else {
                                             $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));

@@ -180,6 +180,21 @@ class GeneralConfig extends AbstractHelper
         if ($this->_customerSession->isLoggedIn()) {
             $customer = $this->_customerSession->getCustomer();
             $msisdn = $customer->getMobileNumber();
+            if (strlen($msisdn) <= 7) {
+                $msisdn = $msisdn.'000';
+            }
+
+            $customerData = $this->_customerSession->getCustomer()->getData();
+            $customerCountryCode = "";
+            if (isset($customerData['country_code'])) {
+                $customerCountryCode = $customerData['country_code'];
+            } else {
+                $customerCountryCode = '964';
+            }
+
+            if (strlen($msisdn) <= 10) {
+                $msisdn = $customerCountryCode.$msisdn;
+            }
         } else {
             $msisdn = '9647702119995';
         }

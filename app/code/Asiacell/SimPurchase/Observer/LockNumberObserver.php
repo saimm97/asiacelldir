@@ -13,7 +13,6 @@ use Magento\Framework\Event\Observer as EventObserver;
 use Magento\Framework\App\Action\Context;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\Message\ManagerInterface;
-use Magento\Framework\HTTP\Client\Curl;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Framework\Serialize\Serializer\Json;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
@@ -30,11 +29,6 @@ class LockNumberObserver implements ObserverInterface
      * @var ManagerInterface
      */
     protected $_messageManager;
-
-    /**
-     * @var Curl
-     */
-    private $_curlClient;
 
     /**
      * @var GeneralConfig
@@ -60,7 +54,6 @@ class LockNumberObserver implements ObserverInterface
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
-     * @param Curl $curlClient
      * @param GeneralConfig $generalConfigHelper
      * @param Json $json
      * @param SimPurchaseData $simPurchaseHelperData
@@ -70,7 +63,6 @@ class LockNumberObserver implements ObserverInterface
         Context $context,
         PsrLoggerInterface $logger,
         ManagerInterface $messageManager,
-        Curl $curlClient,
         GeneralConfig $generalConfigHelper,
         Json $json,
         SimPurchaseData $simPurchaseHelperData,
@@ -78,7 +70,6 @@ class LockNumberObserver implements ObserverInterface
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
-        $this->_curlClient = $curlClient;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
@@ -134,9 +125,11 @@ class LockNumberObserver implements ObserverInterface
                 $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
                 $requestData['action'] = $this->_simPurchaseHelperData->getNumberLockAction();
 
-                $requestExtraData['VANITY_MSISDN'] = $data['number'];
+                $requestExtraData['VANITY_MSISDN'] = '964'.$data['number'];
                 $requestData['extra_data'] = $this->_json->serialize($requestExtraData);
                 $requestDataJson = $this->_json->serialize($requestData);
+                $this->saveLog("Request Data Json");
+                $this->saveLog($requestDataJson);
 
                 $headers = [
                     'Authorization: '.$authToken,
@@ -145,16 +138,6 @@ class LockNumberObserver implements ObserverInterface
                     'Content-Length: '.strlen($requestDataJson)
                 ];
                 
-                /* $this->_curlClient->setOption(CURLOPT_RETURNTRANSFER, 1);
-                $this->_curlClient->setOption(CURLOPT_ENCODING, "");
-                $this->_curlClient->setOption(CURLOPT_MAXREDIRS, 10);
-                $this->_curlClient->setOption(CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-                $this->_curlClient->setTimeout(1);
-                $this->_curlClient->setHeaders($headers);
-                $this->_curlClient->post($numberLockUnlockAPI, $requestDataJson);
-                $response = $this->_curlClient->getBody();
-                $this->saveLog($response); */
-
                 $curl = curl_init();
                 curl_setopt_array($curl, array(
                     CURLOPT_URL => $numberLockUnlockAPI,
@@ -180,11 +163,11 @@ class LockNumberObserver implements ObserverInterface
                     if ($response) {
                         $responseDataDecoded = $this->_json->unserialize($response);
                         $this->saveLog($responseDataDecoded);
-                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                            $this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been added suceessfully.", $data['number']));
+                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
+                            $this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been locked and addeded to cart suceessfully.", $data['number']));
                             //return $this;
                         } else {
-                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                            $this->_messageManager->addErrorMessage(__($responseDataDecoded['resultdesc']));
                             //exit();
                         }
                     } else {

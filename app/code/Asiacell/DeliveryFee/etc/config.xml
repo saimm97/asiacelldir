@@ -12,8 +12,8 @@
                 <active>1</active>
                 <sallowspecific>0</sallowspecific>
                 <model>Asiacell\DeliveryFee\Model\Carrier\DeliveryFee</model>
-                <title>Delivery Fee</title>
-                <name>Delivery Fee</name>
+                <title>Home Delivery</title>
+                <name>Home Delivery</name>
                 <fee>300</fee>
                 <showmethod>0</showmethod>
                 <specificerrmsg>This shipping method is not available. To use this shipping method, please contact us.</specificerrmsg>

@@ -106,28 +106,14 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $quote->setCustomerEmail($email);
         $quote->save();
 
-        $msisdn = $params["fields"]['msisdn'];
-        $msisdn = 9647702119995;
-        $customerData = $this->_customerSession->getCustomer()->getData();
-        $customerCountryCode = "";
-        if (isset($customerData['country_code'])) {
-            $customerCountryCode = $customerData['country_code'];
-        } else {
-            $customerCountryCode = '964';
-        }
-
-        if (strlen($msisdn) < 11) {
-            $msisdn = $customerCountryCode . $msisdn;
-        }
-
         $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
         $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
         $productsDescription = '';
         foreach($orderList as $item) {
             $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
         }
-        $requestData =  '{
-            "msisdn": "'.$msisdn.'",
+        $requestData = '{
+            "msisdn": "'.$params["fields"]['msisdn'].'",
             "ordernumber": "'.$this->order_id.'",
             "amount": '.round($params["fields"]['amount']).',
             "currency": "'.$params["fields"]['currency_id'].'",
