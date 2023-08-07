@@ -135,12 +135,9 @@ class Generateotp extends Action
                     $firstname=$updatedCustomer->getFirstname();
                     $updatedCustomer->setFirstname($firstname); 
                     $customerDataModel = $updatedCustomer->getDataModel();
-                    $customerDataModel->setCustomAttribute('customer_otp', $randomOtp);
+                    $customerDataModel->setCustomAttribute('customer_otp', $password);
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
-                    $customer = $this->_customerRepositoryInterface->get($coll['email'], $websiteId);
-                    $customer->setCustomAttribute('customer_otp', $password);
-                    $this->_customerRepositoryInterface->save($customer);
                 if ($resend == 1) {
                     $message = __("OTP has been sent again. Please Enter the OTP.");
                 } else {
