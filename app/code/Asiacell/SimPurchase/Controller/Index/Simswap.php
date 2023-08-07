@@ -129,7 +129,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
             if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
                 $shippingMethod = 'storepickup_storepickup';
             }else{
-                $shippingMethod = 'home_delivery_home_delivery';
+                $shippingMethod = 'delivery_fee_delivery_fee';
             }
             $paymentMethod = $simswapDetails['payment-mode'];
 

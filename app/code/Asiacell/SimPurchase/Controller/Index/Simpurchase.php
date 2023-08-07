@@ -154,7 +154,7 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $quote->getShippingAddress()->importCustomerAddressData($shippingAddress);
             $quote->getBillingAddress()->importCustomerAddressData($shippingAddress);
 
-            $shippingMethod = 'home_delivery_home_delivery';
+            $shippingMethod = 'delivery_fee_delivery_fee';
             $paymentMethod = 'cashondelivery';
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
