@@ -13,6 +13,8 @@ $idSuffix = $block->getIdSuffix() ? $block->getIdSuffix() : '';
 $schema = ($block->getZone() == 'item_view') ? true : false;
 $product = $this->getSaleableItem();
 $requestType = $this->getRequest()->getFullActionName();
+$shopTitle = 'Asiacell';
+$shopUrl = 'javascript:void(0);';
 ?>
 <?php if ($requestType === 'catalog_product_view'): ?>
     <?php
@@ -21,6 +23,21 @@ $requestType = $this->getRequest()->getFullActionName();
     ?>
     <?php if (count($allProducts) > 0): ?>
         <div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
+    <?php else: ?>
+        <?php
+            $productData = $block->getLayout()->createBlock(\Asiacell\Acvendor\Block\ProductData::class);
+            $shopData = $productData->getSellerShopTitle();
+            if (!empty($shopData)) {
+                if (isset($shopData['shop_title'])) {
+                    $shopTitle = $shopData['shop_title'];
+                } else {
+                    $shopTitle = 'Default Title';
+                }
+                if (isset($shopData['shop_url'])) {
+                    $shopUrl = 'marketplace/seller/profile/shop/'.$shopData['shop_url'];
+                }
+            }
+        ?>
     <?php endif; ?>
     <table class="data table asiacell-table-product-list">
         <tbody>
@@ -33,7 +50,7 @@ $requestType = $this->getRequest()->getFullActionName();
             </td>
             <td class="col">
                 <span class="main-product-title">
-                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __('Asiacell'); ?>" target="_blank" href="javascript:void(0);"><?= /* @noEscape */ __('Asiacell'); ?></a>
+                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shopTitle); ?>" target="_blank" href=<?= $shopUrl ?>><?= /* @noEscape */ __($shopTitle); ?></a>
                 </span>
             </td>
             <td class="col">

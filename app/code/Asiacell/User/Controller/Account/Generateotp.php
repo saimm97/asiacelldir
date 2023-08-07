@@ -93,7 +93,6 @@ class Generateotp extends Action
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
-            $randomOtp=mt_rand(1000,9999);
             $password = rand(1000, 9999);
             $mobile_number = $countrycode.$mobilenumber;
             $om = \Magento\Framework\App\ObjectManager::getInstance();
@@ -101,29 +100,30 @@ class Generateotp extends Action
             $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
             $results = $OtpController->sendOTPToPhone($mobile_number, $password);
 
-                if($results['error_msg'] == ''){
-                    $status_code = 200;
-                    $status = 'success';
-                    if ($resend == 1) {
-                        $message = __("OTP has been sent again. Please Enter the OTP.");
-                    } else {
-                        $message = __("Enter the OTP received on your mobile number");
-                    }
-                }else{
-                    $this->generateOtpLocally($mobilenumber,$randomOtp, $resend,$mobile_number,$password);
-                    $message =  $results['error_msg'];
-                    $status_code = 0;
-                    $status = 'fail';
+            if($results['error'] == ''){
+                $status_code = 200;
+                $status = 'success';
+                if ($resend == 1) {
+                    $message = __("OTP has been sent again. Please Enter the OTP.");
+                } else {
+                    $message = __("Enter the OTP received on your mobile number");
                 }
-                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code];
-                 $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
+            }else{                    
+                $message =  $results['error'];
+                $status_code = 0;
+                $status = 'fail';
+            }
+            $this->generateOtpLocally($mobilenumber, $resend,$mobile_number,$password);
+
+            $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code];
+            $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
 
         } catch (Exception $e) {
              $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
             $this->getResponse()->setBody(json_encode($result))->sendResponse();
         }
     }
-    public function generateOtpLocally($mobilenumber,$randomOtp, $resend,$mobile_number,$password)
+    public function generateOtpLocally($mobilenumber, $resend,$mobile_number,$password)
     {
         if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
@@ -138,6 +138,9 @@ class Generateotp extends Action
                     $customerDataModel->setCustomAttribute('customer_otp', $randomOtp);
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
+                    $customer = $this->_customerRepositoryInterface->get($coll['email'], $websiteId);
+                    $customer->setCustomAttribute('customer_otp', $password);
+                    $this->_customerRepositoryInterface->save($customer);
                 if ($resend == 1) {
                     $message = __("OTP has been sent again. Please Enter the OTP.");
                 } else {

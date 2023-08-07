@@ -341,7 +341,11 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->storeManager->getStore()->getBaseCurrencyCode();
     }
-
+    
+    public function getCurrentCurrencyCode()
+    {
+        return $this->storeManager->getStore()->getCurrentCurrencyCode();
+    }
     /**
      * Return formated currency
      * 

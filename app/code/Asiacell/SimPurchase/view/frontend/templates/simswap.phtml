@@ -14,7 +14,7 @@ $simswapblock = $objectManager->get('\Magento\Customer\Block\Form\Register');
 $addressHelper = $simswapblock->getData('addressHelper');
 
 /** @var \Magento\Directory\Helper\Data $directoryHelper */
-$directoryHelper = $simswapblock->getData('directoryHelper');
+$directoryHelper = $this->helper('Magento\Directory\Helper\Data');
 
 $formData = $simswapblock->getFormData();
 
@@ -180,6 +180,9 @@ $customerAddresses = $block->getCustomerAddresses();
         <h2><?= $escaper->escapeHtml(__('Delivery Options')) ?></h2>
         <fieldset>
             <div class="field required" id="delivery-options-container">
+
+
+
                 <div class="control pickup-from-store-container">
                     <input type="radio"
                            name="delivery-options"
@@ -191,6 +194,66 @@ $customerAddresses = $block->getCustomerAddresses();
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
+                <div class="simswap-store-container">
+                    <label class="pickup-store-label">
+                        <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
+                    </label>
+                    <select name="pickup_store">
+                        <option value=""><?= __('Select a store to pickup') ?></option>
+                        <?php
+                        $storeLocatorCollection = $block->getStoreLocatorCollection();
+                        foreach ($storeLocatorCollection as $storeLocator) {
+                            $storeLocatorId = $storeLocator->getData('storelocator_id');
+                            $storeLocatorName = $storeLocator->getData('storename');
+                            $storeLocatorStreet = $storeLocator->getData('address');
+                            $storeLocatorCity = $storeLocator->getData('city');
+                            $storeLocatorZipcode = $storeLocator->getData('zipcode');
+                            $storeLocatorState = $storeLocator->getData('region');
+                            $storeLocatorCountry = $storeLocator->getData('country_id');
+                            $storeLocatorTelephone = $storeLocator->getData('telephone');
+//                            $storeLocatorLongitude = $storeLocator->getData('longitude');
+//                            $storeLocatorLatitude = $storeLocator->getData('latitude');
+//                            $storeLocatorImage = $storeLocator->getData('storeimage');
+//                            $storeLocatorWebsite_url = $storeLocator->getData('website_url');
+//                            $storeLocatorFacebook_url = $storeLocator->getData('facebook_url');
+//                            $storeLocatorTwitter_url = $storeLocator->getData('twitter_url');
+                            echo "<option
+                                    value=\"$storeLocatorId\"
+                                    data-storestreet=\"$storeLocatorStreet\"
+                                    data-storecity=\"$storeLocatorCity\"
+                                    data-storezipcode=\"$storeLocatorZipcode\"
+                                    data-storestate=\"$storeLocatorState\"
+                                    data-storecountry=\"$storeLocatorCountry\"
+                                    data-storetelephone=\"$storeLocatorTelephone\"
+                                    >$storeLocatorName</option>";
+                        }
+                        ?>
+                    </select>
+                    <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
+                    <br><br>
+                    <div id="show-address">
+                        <div class="shipping-information-content">
+                            <div class="store-name">
+                                <span class="store-data" data-store-name=""></span>
+                            </div>
+                            <div class="store-address">
+                                <h3><strong><?= __('Store Address') ?></strong></h3>
+                                <address>
+                                    <span class="store-data" data-store-street=""></span><br>
+                                    <span class="store-data" data-store-city=""></span><br>
+                                    <span class="store-data" data-store-state=""></span><br>
+                                    <span class="store-data" data-store-telephone=""></span>
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
                 <div class="control home-delivery-container">
                     <input type="radio"
                            name="delivery-options"
@@ -402,6 +465,7 @@ $customerAddresses = $block->getCustomerAddresses();
                             <input type="hidden" id="customer_loggedin" value="<?php echo $customerLoggedIn ?>">
                             <input type="hidden" id="customer_addresses_count" value="<?php echo $customerLoggedIn ? count($customerAddresses) : 0 ?>">
                             <input type="hidden" id="save_to_address_book_flag" name="save_to_address_book_flag" value="false">
+                            <input type="hidden" id="store_pickup_flag" name="store_pickup_flag" value="false">
                         </fieldset>
 
                     </div>

@@ -7,7 +7,7 @@ use Magento\Customer\Model\SessionFactory;
 use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Api\AddressRepositoryInterface;
 use Magento\Framework\Api\SearchCriteriaBuilder;
-
+use Magedelight\Storepickup\Model\ResourceModel\Storelocator\CollectionFactory;
 
 class SimSwap extends Template
 {
@@ -15,6 +15,8 @@ class SimSwap extends Template
     protected $customerRepository;
     private $addressRepository;
     private $searchCriteriaBuilder;
+    protected $storeLocatorCollectionFactory;
+
 
 
     public function __construct(
@@ -23,12 +25,14 @@ class SimSwap extends Template
         CustomerRepositoryInterface $customerRepository,
         AddressRepositoryInterface $addressRepository,
         SearchCriteriaBuilder $searchCriteriaBuilder,
+        CollectionFactory $storeLocatorCollectionFactory,
         array $data = []
     ){
         $this->customerSessionFactory = $customerSessionFactory;
         $this->customerRepository = $customerRepository;
         $this->addressRepository = $addressRepository;
         $this->searchCriteriaBuilder = $searchCriteriaBuilder;
+        $this->storeLocatorCollectionFactory = $storeLocatorCollectionFactory;
         parent::__construct($context, $data);
     }
 
@@ -69,6 +73,16 @@ class SimSwap extends Template
             return $customerAddresses;
         }
         return [];
+    }
+
+    public function getStoreLocatorCollection()
+    {
+//        $storeId = 1;
+//        $now = date('Y-m-d H:i:s');
+        $storeLocatorCollection = $this->storeLocatorCollectionFactory->create();
+//        dd($storeLocatorCollection);
+//        $storeLocatorCollection->setValidationFilter($product, $now, $storeId);
+        return $storeLocatorCollection;
     }
 
 }
