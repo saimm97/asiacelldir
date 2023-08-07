@@ -13,6 +13,7 @@ use Magento\Catalog\Model\CategoryRepository;
 use Magento\Catalog\Model\ProductRepository;
 use Magento\Catalog\Helper\Output as CatalogHelper;
 use Magento\Catalog\Model\CategoryFactory;
+use Magento\Directory\Model\Currency;
 
 /**
  * Simpurchase class
@@ -56,6 +57,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         ProductRepository $productRepository,
         CatalogHelper $catalogHelper,
         CategoryFactory $categoryFactory,
+         Currency $currency,
         array $data = []
     ) {
         $this->helperData = $helperData;
@@ -63,6 +65,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $this->productRepository = $productRepository;
         $this->catalogHelper = $catalogHelper;
         $this->categoryFactory = $categoryFactory;
+        $this->currency = $currency;
         parent::__construct($context, $data);
     }
 
@@ -74,11 +77,18 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
     /**
      * Return currency code
      */
-    public function getCurrencyCode()
+    public function getBaseCurrencyCode()
     {
         return $this->helperData->getBaseCurrencyCode();
     }
-
+    public function getCurrencyCode()
+    {
+        return $this->helperData->getCurrentCurrencyCode();
+    }
+    public function getCurrentCurrencySymbol()
+    {
+        return $this->currency->getCurrencySymbol();
+    }
     /**
      * Return formated price
      */

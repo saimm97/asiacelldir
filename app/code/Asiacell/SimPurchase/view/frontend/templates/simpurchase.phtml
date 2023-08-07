@@ -3,9 +3,10 @@
     /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-
+    $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
+    $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
-
+    
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
 
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
@@ -15,7 +16,7 @@
     $directoryHelper = $block2->getData('directoryHelper');
 
     $subcats = $block->getSimPurchaseSubCats();
-    $currencyCode = $block->getCurrencyCode();
+    $currencyCode = $block->getCurrentCurrencySymbol();
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());
     } else {
@@ -75,7 +76,8 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                         <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                                <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
+                                                                <?php $currenctPrice = $priceHelper->currency($sCategory['productData']['price'], true, false); ?>
+                                                                <span class="price"><?= $currenctPrice; ?></span>
                                                                 <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
                                                             </span>
                                                         </span>
@@ -117,7 +119,7 @@
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
                                         <div class="col-6 field search number-search">
                                             <div class="">
-                                                <input id="number-search" type="number" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                                <input id="number-search" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
                                                 <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 10 numbers of your choice')); ?></label>
                                             </div>
@@ -205,15 +207,17 @@
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Price')) ?></div>
                                                     </div>
                                                     <div class="col col-7 row-values text-align-right product-main-price">
-                                                        <span class="order-info-data"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price'])." ".$currencyCode; ?></span>
-                                                        <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
+                                                        <?php $currentPrice = $priceHelper->currency($sCategory['productData']['price'], true, false); ?>
+                                                        <span class="order-info-data"><?= $currentPrice; ?></span>
+                                                        <input type="hidden" value="<?= $currency->format($currentPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false); ?>" class="order-number-price" />
                                                     </div>
                                                     <div class="col col-5 row-title product-reservation-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
                                                     </div>
+                                                     <?php $reservationPrice = $priceHelper->currency($reservationFee, true, false); ?>
                                                     <div class="col col-7 row-values text-align-right product-reservation-price">
-                                                        <span class="order-info-data"><?= $reservationFee." ".$currencyCode; ?></span>
-                                                        <input type="hidden" value="<?= $reservationFee ?>" class="order-number-reservation" />
+                                                        <span class="order-info-data"><?= $reservationPrice ?></span>
+                                                        <input type="hidden" value="<?= $currency->format($reservationPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false); ?>" class="order-number-reservation" />
                                                     </div>
                                                     <?php /*if ($isOffer): ?>
                                                         <div class="col col-5 row-title">
@@ -259,11 +263,13 @@
                                                 </div>
                                                 <div class="col col-5 text-align-right">
                                                     <?php
-                                                        $totalAmount += ($sCategory['productData']['price'] + $reservationFee);
+                                                    $simPrice=$currency->format($currentPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+                                                    $reservationPrice=$currency->format($reservationPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+                                                       $totalAmount += ($simPrice + $reservationPrice);
                                                         if ($totalAmount > 0) {
-                                                            $totalAmountFormated = number_format($totalAmount)." ".$currencyCode;
+                                                            $totalAmountFormated = $currencyCode.$totalAmount;
                                                         } else {
-                                                            $totalAmountFormated = $totalAmount." ".$currencyCode;
+                                                            $totalAmountFormated = $currencyCode.$totalAmount;
                                                         }
 
                                                     ?>
@@ -307,15 +313,6 @@
         $(document).ready(function() {
             $('#country').addClass('form-control');
             var currencyCode = $("#buysim .currency_code").val();
-
-            $(document).on('keypress', '#number-search', function(event) {
-                if(event.keyCode === 101) {
-                    return false;
-                }
-                if (event.keyCode === 13) {
-                    $(this).parents(".number-search-container").find('.action.search').trigger('click');
-                }
-            });
 
             $(document).on('click','.toptabcount.sim-device a',function(){
                 $('.toptabcount.sim-device a').removeClass('active-a');
@@ -730,10 +727,8 @@
          $('.swapNumberLengthError').hide();
          $('.civilIdFormatError').hide();
          $('.civilIdLengthError').hide();
-         $('.companyEmptyError').hide();
          $('.telephoneFormatError').hide();
          $('.telephoneLengthError').hide();
-         $('.telephoneEmptyError').hide();
          $('.postcodeFormatError').hide();
          $('.termsAgreedError').hide();
          $('.simswap-store-container').hide();
@@ -815,10 +810,8 @@
              $('.swapNumberLengthError').hide();
              $('.civilIdFormatError').hide();
              $('.civilIdLengthError').hide();
-             $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
-             $('.telephoneEmptyError').hide();
              $('.postcodeFormatError').hide();
              $('.termsAgreedError').hide();
              $('.pickupStoreError').hide();
@@ -828,30 +821,55 @@
              let civilId = $("#civil-id").val();
              let telephoneNumber = $("#telephone").val();
              let postcode = $("#zip").val();
-             let companyName = $("#company").val();
-
-             let simswapValidationError = 0;
 
              if(swapNumber != ""){
                  if(/\D/.test(swapNumber)) {
                      $('.swapNumberFormatError').show();
-                     simswapValidationError = 1;
+                     e.preventDefault();
+                     return false;
                  }else if(swapNumber.length < '8'){
                      $('.swapNumberLengthError').show();
-                     simswapValidationError = 1;
+                     e.preventDefault();
+                     return false;
                  }
              }
 
              if(civilId != ""){
                  if(/\D/.test(civilId)) {
                      $('.civilIdFormatError').show();
-                     simswapValidationError = 1;
+                     e.preventDefault();
                  }else if(civilId.length < '7'){
                      $('.civilIdLengthError').show();
-                     simswapValidationError = 1;
+                     e.preventDefault();
+                     return false;
                  }
              }
 
+             if(telephoneNumber != ""){
+                 if(/\D/.test(telephoneNumber)) {
+                     $('.telephoneFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }else if(telephoneNumber.length < '10'){
+                     $('.telephoneLengthError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if(postcode != ""){
+                 if(/\D/.test(postcode)) {
+                     $('.postcodeFormatError').show();
+                     e.preventDefault();
+                     return false;
+                 }
+             }
+
+             if(postcode != ""){
+                 if(/\D/.test(postcode)) {
+                     $('.postcodeFormatError').show();
+                     e.preventDefault();
+                     return false;
              if($('#add-new-address').is(':checked')){
                  if(telephoneNumber != ""){
                      if(/\D/.test(telephoneNumber)) {
@@ -881,6 +899,8 @@
 
              if (!$('#terms_agreed').is(':checked')) {
                  $('.termsAgreedError').show();
+                 e.preventDefault();
+                 return false;
                  simswapValidationError = 1;
              }
 

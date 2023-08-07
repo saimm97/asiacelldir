@@ -10,7 +10,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 <?php if (!empty($googleMapsApiKey)) { ?>
 
 <script type="text/javascript">
-    require(['jquery', 'mage/url'], function($, url) {
+    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
         
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas_billing'), {
