@@ -186,27 +186,14 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     }
 
     /**
-     * validate response
-     * 
-     * @return Boolean
-     */
-    public function validateResponse($returnParams) {
-        $orderId = $this->checkoutSession->getLastRealOrder(); 
-        if ($returnParams['orderNo'] == $orderId) {
-            return true;
-        }
-        return true;
-    }
-
-    /**
      * Do post processing
      * 
      * @param $order, $payment, $response
      */
     public function postProcessing(\Magento\Sales\Model\Order $order,\Magento\Framework\DataObject $payment, $response)
     {
-        $payment->setTransactionId($order->getId());
-        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_id', $order->getId());
+        $payment->setTransactionId($response['orderId']);
+        $payment->setTransactionAdditionalInfo('online_payment_cc_dc_order_ref_num', $response['orderId']);
         $payment->setAdditionalInformation('online_payment_cc_dc_status', 'approved');
         $payment->addTransaction(TransactionInterface::TYPE_ORDER);
         $payment->setIsTransactionClosed(0);
@@ -224,26 +211,28 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     public function buildCheckoutRequest()
     {
         $order = $this->checkoutSession->getLastRealOrder();
+        $currencyId = '';
+        if ($order->getOrderCurrencyCode() === 'IQD') {
+            $currencyId = 368;
+        } else {
+            $currencyId = 368;
+        }
 
         $billing_address = $order->getBillingAddress();
-        $paymentLang = 'EN';
         $onlinePaymentCcDc = array();
-        $onlinePaymentCcDc["amount"]          = $order->getBaseGrandTotal();
-        $onlinePaymentCcDc["ordernumber"]     = $this->checkoutSession->getLastRealOrderId();
-        $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode();
-        $onlinePaymentCcDc['language']        =  $paymentLang;
+        $onlinePaymentCcDc["amount"]          = $order->getGrandTotal()*1000;
+        $onlinePaymentCcDc["order_id"]        = $this->checkoutSession->getLastRealOrderId();
+        $onlinePaymentCcDc['currency_id']     = $currencyId;
+        $onlinePaymentCcDc['language']        = $this->_generalConfigHelper->getLanguageCode();
+        $onlinePaymentCcDc['msisdn']          = $this->_generalConfigHelper->getCustomerNumber();
         $onlinePaymentCcDc["billing_name"]    = $billing_address->getFirstName()." ".$billing_address->getLastname();
-        $onlinePaymentCcDc['tid']             =  time() ;
-        $onlinePaymentCcDc['currency']        =  $order->getOrderCurrencyCode() ;
         $onlinePaymentCcDc['billing_address'] = implode('', $billing_address->getStreet());
         $onlinePaymentCcDc["billing_city"]    = $billing_address->getCity();
         $onlinePaymentCcDc["billing_state"]   = $billing_address->getRegion();
         $onlinePaymentCcDc["billing_zip"]     = $billing_address->getPostcode();
         $onlinePaymentCcDc["billing_country"] = $this->_countryFactory->create()->loadByCode($billing_address->getCountryId())->getName();
-        $onlinePaymentCcDc["billing_email"]   = $order->getCustomerEmail();
         $onlinePaymentCcDc['billing_tel']     = $billing_address->getTelephone();
-        $onlinePaymentCcDc["phone"]           = $billing_address->getTelephone();
-        
+
         $shippingAddress = $order->getShippingAddress();
         if (!$shippingAddress) {
             $shippingAddress = $order->getBillingAddress();
@@ -256,9 +245,6 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $onlinePaymentCcDc['delivery_country'] = $shippingAddress->getCountryId();
         $onlinePaymentCcDc["delivery_country"] = $this->_countryFactory->create()->loadByCode($shippingAddress->getCountryId())->getName();
         $onlinePaymentCcDc['delivery_tel']     = $shippingAddress->getTelephone();
-        $onlinePaymentCcDc["cancel_url"]       = $this->getCancelUrl();
-        $onlinePaymentCcDc["return_url"]       = $this->getReturnUrl();
-        $onlinePaymentCcDc["redirect_url"]     = $this->getRedirectUrl();
 
         $this->saveLog("Online Payment Model Data");
         $this->saveLog($onlinePaymentCcDc);

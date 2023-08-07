@@ -87,11 +87,6 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     /**
      * @var \Magento\Framework\Serialize\Serializer\Json
      */
-    protected $_json;
-
-    /**
-     * @var \Magento\Framework\Serialize\Serializer\Json
-     */
     protected $_countryFactory;
 
     /**
@@ -130,7 +125,6 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Magento\Framework\Exception\LocalizedException $localizedException
      * @param \Asiacell\OnlinePayment\Model\Comment $comment
      * @param \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn
-     * @param \Magento\Framework\Serialize\Serializer\Json $json
      * @param \Magento\Directory\Model\CountryFactory $countryFactory
      * @param \Magento\Sales\Api\Data\OrderInterfaceFactory
      * @param \Magento\SalesRule\Api\RuleRepositoryInterface
@@ -153,7 +147,6 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         \Magento\Framework\Exception\LocalizedException $localizedException,
         \Asiacell\OnlinePayment\Model\Comment $comment,
         \Asiacell\OnlinePayment\Model\OnlinePaymentCcDcTxn $onlinePaymentTxn,
-        \Magento\Framework\Serialize\Serializer\Json $json,
         \Magento\Directory\Model\CountryFactory $countryFactory,
         \Magento\Sales\Api\Data\OrderInterfaceFactory $orderInterfaceFactory,
         \Magento\SalesRule\Api\RuleRepositoryInterface $ruleFactory,
@@ -174,7 +167,6 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         $this->comment = $comment;
         $this->_onlinePaymentTxn = $onlinePaymentTxn;
         $this->_logger = $logger;
-        $this->_json = $json;
         $this->_countryFactory = $countryFactory;
         $this->_orderRepository = $orderInterfaceFactory;
         $this->_ruleFactory = $ruleFactory;
