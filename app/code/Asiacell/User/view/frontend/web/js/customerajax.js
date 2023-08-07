@@ -62,12 +62,12 @@ define([
 
             } else {
                 $(this).attr('number', true);
-                $(this).attr('maxlength','7');
+                $(this).attr('maxlength','10');
                 $(this).attr('validate-mobile-number', true);
                 $(this).removeAttr('email');
                 $('.dropdown_wrap .iti__flag-container').css('display', 'block');
                 var countryCodeValue=$("#country_code").val();
-                let regex = /\+964\d\d\d\d\d\d\d/i;
+                let regex = /\+964\d\d\d\d\d\d\d\d\d\d/i;
                 var mob = regex.test(countryCodeValue+inputValue);
                 if(!mob) {
                     $(".otp-send").hide();
@@ -231,6 +231,7 @@ define([
                     if (data.customer != true) {
                         $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);
                         if (data.newcustomer == 'true') {
+                            $(".new-customer").hide();
                             $(".reg-link").html(`<a id="new-cus" href="#">${$.mage.__("Register")}</a>`);
                         }
                     }else{

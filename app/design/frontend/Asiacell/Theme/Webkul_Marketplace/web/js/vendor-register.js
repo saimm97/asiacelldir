@@ -47,6 +47,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 }else{
                     var country= $("#country_code").val();
                     var vmobile = $("#mobile_number").val();
+                    if (vmobile.length == 10) {
                     $.ajax({
                         method:"POST",
                         url: mobileCheckUrl,
@@ -70,6 +71,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                         }
                         }
                       });
+                    }
                 }
             });
             $("#otp-send").click(function(e) {
@@ -79,20 +81,22 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 var status = dataForm.validation('isValid');
                 var mobile = $("#mobile_number").val();
                 var country= $("#country_code").val();
-                if (status && mobile.length == 7 && mobile != "") {
+                if (status && mobile.length == 10 && mobile != "") {
                     $('#mobile').val(mobile);
                    $("#vendor-reg").css("display", "none");
                    $("#otp_wrap").css("display", "block");
                    $('.user_number').text(mobile);
                    var otpapiresponce = otpapisend();
+                }else{
+                    $('#submiterr').empty().show().html('Please enter a valid 10 digit mobile number').delay(3000).fadeOut(300);
                 }
 
             });
-        $(".change_number").click(function(e) {
+/*        $(".change_number").click(function(e) {
             e.preventDefault();
             $("#otp_wrap").css("display", "none");
             $("#vendor-reg").css("display", "block");
-        });
+        });*/
         $(".resend_otps").click(function(e) {
             if (!$('.resend_otps').hasClass('disabled')) {
                 otpapisend(1);
