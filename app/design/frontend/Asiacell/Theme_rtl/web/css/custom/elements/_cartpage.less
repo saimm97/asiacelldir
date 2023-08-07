@@ -165,6 +165,7 @@
                     font-size: 1.6rem;
                     font-family: @font_noto_kufi_arabic;
                     color: #221E20;
+                    font-weight: bold;
                 }
             }
             .action-edit {
@@ -248,7 +249,7 @@
                     font-size: 1.6rem;
                     display: block;
                     padding-top: 10px;
-                    text-align: right;
+                    text-align: left;
                 }
             }
         }
@@ -487,11 +488,26 @@ padding: 0;  left: 10px; transform: none;}
 .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:hover, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:focus, .checkout-cart-index .cart-total-container .cart_actions .block.discount.active input:-webkit-autofill:active {border: solid 1px @textredcolor !important;}
 .item-info.install_product .field.qty {display: none;}
 .cart.table-wrapper .product-item-details {display: block !important;}
-.cart.table-wrapper .product-item-name + .item-options dt {float: left; font-weight: normal; font-size: 1.4rem; font-family: @font_noto_kufi_arabic; clear: both;}
-.cart.table-wrapper .product-item-name + .item-options dd {float: right; font-size: 1.6rem; font-family: @font_noto_kufi_arabic;}
+.cart.table-wrapper .product-item-name + .item-options dt {float: right; font-weight: normal; font-size: 1.4rem; font-family: @font_noto_kufi_arabic; clear: both;margin: 0 0 5px 10px;}
+.cart.table-wrapper .product-item-name + .item-options dd {float: right; font-size: 1.6rem; font-family: @font_noto_kufi_arabic;font-weight: bold;}
+.cart.table-wrapper .product-item-photo {display: inline-block !important; width: 120px !important;}
 table#shopping-cart-table .product-item-details {width: 70% !important; display: inline-block !important;}
 
-
+.checkout-cart-index .wk-seller-block.wk-block {
+    display: none;
+}
+.checkout-cart-index table th {
+    text-align: right;
+}
+.checkout-cart-index .cart-totals .amount {
+    text-align: left;
+}
+@media (min-width: 769px), print {
+.cart.table-wrapper .product-item-photo {
+    padding-left: 20px;
+    padding-right: 0;
+}
+}
 
 
 @media (max-width: 767px) {
