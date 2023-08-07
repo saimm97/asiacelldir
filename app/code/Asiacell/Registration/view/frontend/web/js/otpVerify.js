@@ -1,7 +1,7 @@
 define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils','mage/translate'],function($){
 
-    $('.failingVerification').hide();
-    $('.resend_otp').hide();
+    $('.failingVerification').css('display','none');
+    $('.resend_otp').css('display','none');
     sendMobileOtpAjax()
     var interval = null;
 
@@ -60,7 +60,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
                 clearInterval(interval);
                 document.getElementById("otp_timer").innerHTML = " ";
                 if ($('.resend_otp_failed').is(':hidden')) {
-                    $('.resend_otp').show();
+                    $('.resend_otp').css('display','block');
                 }
                 var message = $.mage.__("EXPIRED");
                 jQuery('#responce').text(message);
@@ -142,8 +142,8 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
                     window.location.href = result.url ;
                 } else if (result.error) {
                     // $('#response').text(result.message);
-                    $('.resend_otp').hide();
-                    $('.failingVerification').show();
+                    $('.resend_otp').css('display','none');
+                    $('.failingVerification').css('display','block');
                     $('.loading-mask').hide();
                     $("#otp_timer").hide();
                     // sendMobileOtpAjax();
@@ -158,8 +158,8 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
 
     }
     function resendOTP() {
-        $('.resend_otp').hide();
-        $('.failingVerification').hide();
+        $('.resend_otp').css('display','none');
+        $('.failingVerification').css('display','none');
         $('.submit_otp').show();
         // if (!$('.resend_otp').hasClass('disabled')) {
         sendMobileOtpAjax(1);
