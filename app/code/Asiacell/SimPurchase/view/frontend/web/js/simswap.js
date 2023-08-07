@@ -142,7 +142,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
             if(/\D/.test(swapNumber)) {
                 $('.swapNumberFormatError').show();
                 simswapValidationError = 1;
-            }else if(swapNumber.length < '8'){
+            }else if(swapNumber.length < '10'){
                 $('.swapNumberLengthError').show();
                 simswapValidationError = 1;
             }
