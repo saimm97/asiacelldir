@@ -39,6 +39,7 @@
     };
         var popup = modal(options, $('#modal'));
         $("#createAccount").click(function() {
+        $('#modal').css('display','block');
         $('#modal').modal('openModal');
     });
 

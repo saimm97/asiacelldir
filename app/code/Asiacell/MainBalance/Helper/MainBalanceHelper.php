@@ -13,7 +13,6 @@ use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\Locale\Resolver;
 
 /**
  * MainBalanceHelper class
@@ -49,11 +48,6 @@ class MainBalanceHelper extends AbstractHelper
     protected $_scopeConfig;
 
     /**
-     * @var Resolver
-     */
-    protected $_resolver;
-
-    /**
      * @param Context $context,
      * @param \Magento\Checkout\Model\Session $session,
      * @param \Magento\Quote\Model\Quote $quote,
@@ -67,15 +61,13 @@ class MainBalanceHelper extends AbstractHelper
         \Magento\Quote\Model\Quote $quote,
         \Magento\Quote\Model\QuoteManagement $quoteManagement,
         StoreManagerInterface $storeManager,
-        ScopeConfigInterface $scopeConfig,
-        Resolver $resolver
+        ScopeConfigInterface $scopeConfig
     ) {
         $this->session = $session;
         $this->quote = $quote;
         $this->quoteManagement = $quoteManagement;
         $this->_storeManager = $storeManager;
         $this->_scopeConfig = $scopeConfig;
-        $this->_resolver = $resolver;
         parent::__construct($context);
     }
 
@@ -137,24 +129,5 @@ class MainBalanceHelper extends AbstractHelper
             ScopeInterface::SCOPE_STORE,
             $this->_storeManager->getStore()->getId()
         );
-    }
-
-    /**
-     * Return language code
-     */
-    public function getLanguageCode()
-    {
-        $currentLocaleCode = $this->_resolver->getLocale();
-        $languageCode = strstr($currentLocaleCode, '_', true);
-        if ($languageCode === 'en') {
-            return "EN";
-        } else if ($languageCode === 'ar') {
-            return "AR";
-        } else if ($languageCode === 'ku') {
-            return "KU";
-        } else {
-            return 'Other';
-        }
-        return $languageCode;
     }
 }

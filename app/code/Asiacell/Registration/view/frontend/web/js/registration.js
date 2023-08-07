@@ -6,11 +6,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     })
 
     $('#OTPcontainer').hide();
-    $("#privacyError").hide();
-    $('#nameError').hide();
-    $('.mobileFormatError').hide();
-    $('.mobileLengthError').hide();
-    $('#emailError').hide();
+    $("#privacyError").css('display','none');
+    $('#nameError').css('display','none');
+    $('.mobileFormatError').css('display','none');
+    $('.mobileLengthError').css('display','none');
+    $('#emailError').css('display','none');
 
 
     $('#showConfirmPassword').click(function () {
@@ -95,22 +95,22 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
         {
             var numbers = /^[0-9]+$/ ;
             if(phoneNo.length > 7) {
-                $('.mobileLengthError').show();
+                $('.mobileLengthError').css('display','block');
                 e.preventDefault();
                 return false;
             } else if (phoneNo.length === 7) {
-                $('.mobileLengthError').hide();
+                $('.mobileLengthError').css('display','none');
                 if (!numbers.test(phoneNo)) {
-                    $('.mobileFormatError').show();
+                    $('.mobileFormatError').css('display','block');
                     e.preventDefault();
                     return false;
                 }
                 else {
-                    $(".mobileFormatError").hide();
+                    $(".mobileFormatError").css('display','none');
                     return true;
                 }
             } else  if (phoneNo.length < 7) {
-                $('.mobileLengthError').show();
+                $('.mobileLengthError').css('display','block');
                 e.preventDefault();
                 return false;
             }
@@ -121,22 +121,22 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
         // var regex = /^([a-zA-Z0-9+])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
         var regex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
         if(!regex.test($('#email').val())) {
-            $('#emailError').show();
+            $('#emailError').css('display','block');
             e.preventDefault();
             return false;
         } else{
-            $('#emailError').hide();
+            $('#emailError').css('display','none');
             return true;
         }
     }
 
     function passwordCheck(password,confirmPassword,e) {
 
-        $(`#passwordError`).hide();
-        $(`#confirmPasswordError`).hide();
+        $(`#passwordError`).css('display','none');
+        $(`#confirmPasswordError`).css('display','none');
 
         if (password != confirmPassword) {
-            $(`#confirmPassword`).after(`<p id='confirmPasswordError' style='color: red;'> ${$.mage.__("Passwords don't match!")} </p>`)
+            $(`#confirmPassword`).after(`<p id='confirmPasswordError' style='color: #e02b27; font-size: 1.2rem;'> ${$.mage.__("Passwords don't match!")} </p>`)
             e.preventDefault();
             return false;
         }
@@ -145,28 +145,28 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
             var format=  /^(?=.*\d)(?=.*[a-z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
 
             if (format.test(password) == false) {
-                $(`#password`).after(`<p id='passwordError' style='color: red;'> ${$.mage.__("Password should contain:")} <br>  - ${$.mage.__("At least 8 characters")} <br> - ${$.mage.__("An Alphabet")} <br> - ${$.mage.__("A Number")} <br> - ${$.mage.__("A Special Character")}</p>`);
+                $(`#password`).after(`<p id='passwordError' style='color: #e02b27; font-size: 1.2rem;'> ${$.mage.__("Password should contain:")} <br>  - ${$.mage.__("At least 8 characters")} <br> - ${$.mage.__("An Alphabet")} <br> - ${$.mage.__("A Number")} <br> - ${$.mage.__("A Special Character")}</p>`);
                 e.preventDefault();
                 return false;
             } else {
-                $(`#passwordError`).hide();
+                $(`#passwordError`).css('display','none');
                 return true;
             }
         }
         else {
-            $(`#confirmPasswordError`).hide();
+            $(`#confirmPasswordError`).css('display','none');
         }
     }
 
     function emptyCheck(thisptr,e) {
-        $(`.${thisptr}error`).hide();
+        $(`.${thisptr}error`).css('display','none');
         if(!$(`#${thisptr}`).val()) {
-            $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: red;'>${$.mage.__("This field can't be Empty")}</p>`);
+            $(`#${thisptr}`).after(`<p class='${thisptr}error' style='color: #e02b27; font-size: 1.2rem;'>${$.mage.__("This field can't be Empty")}</p>`);
             e.preventDefault();
             return false;
         }
         else {
-            $(`.${thisptr}error`).hide();
+            $(`.${thisptr}error`).css('display','none');
             return true;
         }
     }
@@ -231,11 +231,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     function privacyCheck(e)
     {
         if (!($("input[id='privacyStatement']").prop('checked'))) {
-            $("#privacyError").show();
+            $("#privacyError").css('display','block');
             e.preventDefault();
             return false;
         } else if($("input[id='privacyStatement']").prop('checked')) {
-            $('#privacyError').hide();
+            $('#privacyError').css('display','none');
             return true;
         }
     }
@@ -243,11 +243,11 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     function validName(e) {
         let nameReg = /^[A-Za-z ]+$/ ;
         if ($('#firstname').val()!="" && (nameReg.test($('#firstname').val())== false)) {
-            $('#nameError').show();
+            $('#nameError').css('display','block');
             e.preventDefault();
             return false;
         } else {
-            $('#nameError').hide();
+            $('#nameError').css('display','none');
             return true;
         }
     }

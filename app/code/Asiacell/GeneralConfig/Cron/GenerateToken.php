@@ -15,11 +15,6 @@ class GenerateToken
     private $_generalConfigHelper;
 
     /**
-     * @var \Magento\Framework\Serialize\Serializer\Json
-     */
-    protected $_json;
-
-    /**
      * @var \Magento\Framework\Math\Random
      */
     protected $_mathRandom;
@@ -29,12 +24,10 @@ class GenerateToken
      */
     public function __construct(
         \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper,
-        \Magento\Framework\Serialize\Serializer\Json $josn,
         \Magento\Framework\Math\Random $mathRandom
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_mathRandom = $mathRandom;
-        $this->_json = $josn;
     }
 
     /**
@@ -46,7 +39,7 @@ class GenerateToken
     {
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
-        $generateTokenUrl = "https://".$hostURL."/v1/apigee/generatetoken";
+        $generateTokenUrl = $hostURL."/v1/apigee/generatetoken";
         $curlAuthToken = curl_init();
         curl_setopt_array($curlAuthToken, array(
             CURLOPT_URL => $generateTokenUrl,
@@ -63,7 +56,11 @@ class GenerateToken
             )
         ));
         $curlAuthTokenresponse = curl_exec($curlAuthToken);
+        $this->saveLog('Success');
+        $this->saveLog($curlAuthTokenresponse);
         $curlAuthTokenErr = curl_error($curlAuthToken);
+        $this->saveLog('Error');
+        $this->saveLog($curlAuthTokenErr);
         curl_close($curlAuthToken);
         
         $generatedRandomString = '';
@@ -71,22 +68,12 @@ class GenerateToken
             $this->saveLog($curlAuthTokenErr);
             $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
         } else {
-            $authTokenResponse = $_json->unserialize($curlAuthTokenresponse);
-            if (isset($authTokenResponse) && !empty($authTokenResponse)) {
-                if ($authTokenResponse['status'] == 'Error') {
-                    $error['resultCode'] = $authTokenResponse['resultCode'];
-                    $error['resultDesc'] = $authTokenResponse['resultDesc'];
-                    $this->saveLog($error);
-                    $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
-                } else if ($authTokenResponse['status'] == 'Verified') {
-                    $this->saveLog($authTokenResponse);
-                    $generatedRandomString = $authTokenResponse['accessToken'];
-                } else {
-                    $this->saveLog(array('error'));
-                    $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
-                }
+            $authTokenResponse = json_decode($curlAuthTokenresponse);
+            $this->saveLog($authTokenResponse);
+            if ($authTokenResponse->status === 'Verified' && $authTokenResponse->accessToken !== '') {
+                $generatedRandomString = $authTokenResponse->accessToken;
             } else {
-                $this->saveLog(array('error'));
+                $this->saveLog(array('else error'));
                 $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
             }
         }
@@ -111,9 +98,10 @@ class GenerateToken
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/var/log/generateToken.log');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/generateToken.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
+        $logger->info('Exception');
         $logger->info('Token Authentication Data => ' . print_r($data, true));
     }
 }
