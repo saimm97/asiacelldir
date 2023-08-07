@@ -731,10 +731,15 @@
          $('.telephoneLengthError').hide();
          $('.postcodeFormatError').hide();
          $('.termsAgreedError').hide();
+         $('.simswap-store-container').hide();
+         $('#show-address').hide();
+         $('.pickupStoreError').hide();
+
 
          $('#country').addClass('form-floating');
 
          $('#home-delivery').click(function() {
+             $('.simswap-store-container').hide();
              if($('.home-delivery-options-container').is(':visible')){
                  $('.home-delivery-options-container').hide();
              }else{
@@ -768,6 +773,38 @@
              }
          });
 
+         if($('#pickup-from-store').is(':checked')){
+             $('.simswap-store-container').show();
+         }
+
+         $('#pickup-from-store').click(function() {
+             $('.simswap-store-container').show();
+         });
+
+         $('select[name="pickup_store"]').on('change', function() {
+             var selectedValue = $(this).val();
+             if (selectedValue !== '') {
+                 $('#show-address').show();
+                 $('.pickupStoreError').hide();
+
+                 var storeName = $(this).find('option:selected').text().trim();
+                 var storeStreet = $(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim();
+                 var storeCity = $(this).find('option:selected').data('storecity').trim();
+                 var storeZipcode = $(this).find('option:selected').data('storezipcode');
+                 var storeState = $(this).find('option:selected').data('storestate');
+                 var storeCountry = $(this).find('option:selected').data('storecountry');
+                 var storeTelephone = $(this).find('option:selected').data('storetelephone');
+
+                 $('.store-data[data-store-name]').text(storeName);
+                 $('.store-data[data-store-street]').text(storeStreet + ',');
+                 $('.store-data[data-store-city]').text(storeCity + ', ' + storeZipcode);
+                 $('.store-data[data-store-state]').text(storeState + ', ' + storeCountry);
+                 $('.store-data[data-store-telephone]').text(storeTelephone);
+             }else{
+                 $('#show-address').hide();
+             }
+         });
+
          $('#form-validate').submit(function(e){
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
@@ -777,6 +814,7 @@
              $('.telephoneLengthError').hide();
              $('.postcodeFormatError').hide();
              $('.termsAgreedError').hide();
+             $('.pickupStoreError').hide();
 
 
              let swapNumber = $("#swap-number").val();
@@ -832,6 +870,30 @@
                      $('.postcodeFormatError').show();
                      e.preventDefault();
                      return false;
+             if($('#add-new-address').is(':checked')){
+                 if(telephoneNumber != ""){
+                     if(/\D/.test(telephoneNumber)) {
+                         $('.telephoneFormatError').show();
+                         simswapValidationError = 1;
+                     }else if(telephoneNumber.length < '10'){
+                         $('.telephoneLengthError').show();
+                         simswapValidationError = 1;
+                     }
+                 } else{
+                     $('.telephoneEmptyError').show();
+                     simswapValidationError = 1;
+                 }
+
+                 if(companyName == ""){
+                     $('.companyEmptyError').show();
+                     simswapValidationError = 1;
+                 }
+
+                 if(postcode != ""){
+                     if(/\D/.test(postcode)) {
+                         $('.postcodeFormatError').show();
+                         simswapValidationError = 1;
+                     }
                  }
              }
 
@@ -839,21 +901,47 @@
                  $('.termsAgreedError').show();
                  e.preventDefault();
                  return false;
+                 simswapValidationError = 1;
              }
 
              if (!$('#add-new-address').is(':checked')) {
-                 let selectedValue = $("input[name='home-delivery-options']:checked");
-                 $("#company").val(selectedValue.data("company"));
-                 $("#telephone").val(selectedValue.data("telephone"));
-                 $("#street_1").val(selectedValue.data("street"));
-                 $("#country").val(selectedValue.data("country_id"));
-                 $("#city").val(selectedValue.data("city"));
-                 $("#zip").val(selectedValue.data("postcode"));
+                 if($('#pickup-from-store').is(':checked')){
+                    if($('select[name="pickup_store"]').val() != ''){
+                            $("#company").val($(this).find('option:selected').text().trim());
+                            $("#telephone").val($(this).find('option:selected').data('storetelephone'));
+                            $("#street_1").val($(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
+                            $("#country").val($(this).find('option:selected').data('storecountry'));
+                            $("#city").val($(this).find('option:selected').data('storecity').trim());
+                            $("#zip").val($(this).find('option:selected').data('storezipcode'));
+                    }else{
+                        simswapValidationError = 1;
+                        $('.pickupStoreError').show();
+                    }
+                 }else{
+                     let selectedValue = $("input[name='home-delivery-options']:checked");
+                     $("#company").val(selectedValue.data("company"));
+                     $("#telephone").val(selectedValue.data("telephone"));
+                     $("#street_1").val(selectedValue.data("street"));
+                     $("#country").val(selectedValue.data("country_id"));
+                     $("#city").val(selectedValue.data("city"));
+                     $("#zip").val(selectedValue.data("postcode"));
+                 }
+
              }
 
              if ($('#save_address_book').is(':checked')) {
                  $('#save_to_address_book_flag').val("true");
              }
+
+             if ($('#pickup-from-store').is(':checked')) {
+                 $('#store_pickup_flag').val("true");
+             }
+
+             if (simswapValidationError > 0){
+                 e.preventDefault();
+                 return false;
+             }
+
 
          });
 
@@ -883,7 +971,6 @@ $countriesWithOptionalZip = /* @noEscape */ $directoryHelper->getCountriesWithOp
     }
 
 </script>
-
 
 <script type="text/x-magento-init">
     {
