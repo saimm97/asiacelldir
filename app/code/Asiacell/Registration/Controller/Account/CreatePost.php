@@ -35,6 +35,9 @@ use Magento\Framework\Message\MessageInterface;
 use Magento\Framework\UrlFactory;
 use Magento\Newsletter\Model\SubscriberFactory;
 use Magento\Store\Model\StoreManagerInterface;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
 /**
  * Post create customer action
@@ -42,7 +45,7 @@ use Magento\Store\Model\StoreManagerInterface;
  * @SuppressWarnings(PHPMD.TooManyFields)
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
+class CreatePost extends \Magento\Customer\Controller\Account\CreatePost implements CsrfAwareActionInterface
 {
     /**
      * @var \Magento\Customer\Api\AccountManagementInterface
@@ -239,6 +242,24 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
         return $this->cookieMetadataFactory;
     }
 
+    
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(
+        RequestInterface $request
+    ): ?InvalidRequestException {
+        return null;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
+    }
+
     /**
      * Create customer account action
      *
@@ -259,13 +280,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost
         $mobile = $this->getRequest()->getParam('mobile_number');
         $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load();
 
-        if (!$this->getRequest()->isPost()
-            || !$this->formKeyValidator->validate($this->getRequest())
-        ) {
-            $url = $this->urlModel->getUrl('*/*/create', ['_secure' => true]);
-            return $this->resultRedirectFactory->create()
-                ->setUrl($this->_redirect->error($url));
-        }
         $this->session->regenerateId();
         try {
             $address = $this->extractAddress();
