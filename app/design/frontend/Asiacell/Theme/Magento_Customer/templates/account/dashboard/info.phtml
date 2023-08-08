@@ -14,22 +14,20 @@
           <div class="account-details">
             <div class="email">        
                 <div class="field d-flex">
-                    <div class="col-10 col-sm-10 col-md-10 col-xl-10 userfield">
+                    <div class="col-9 col-sm-9 col-md-9 col-xl-9 userfield">
                         <label><?php echo $block->escapeHtml(__('Email Address')) ?></label>
                         <div id="nameresponce3"></div>
                         <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
                         </div>    
-                            <input type="email" class="editfieldemail" name="email" id="editfieldemail">
+                            <input type="email" class="editfieldemail input-max-width1" name="email" id="editfieldemail">
                             <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
-                        <div class="col-2 col-sm-2 col-md-2 col-xl-2 editcta">
-                             <div id="emailnotvalid"></div>
-                            <a href="javascript:void(0);" class="profileeditemail"><?php echo $block->escapeHtml(__('Edit')) ?></a>
-                            <a href="javascript:void(0);" id="savedataemail" class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
-                        </div>
-                        
                     </div>
-
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
+                        <div id="emailnotvalid"></div>
+                        <a href="javascript:void(0);" class="profileeditemail"><?php echo $block->escapeHtml(__('Edit Email Address')) ?></a>
+                        <a href="javascript:void(0);" id="savedataemail" class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
+                    </div>
                 </div>
             </div>
             <div class="mobile">
@@ -52,72 +50,72 @@
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
                     </div>
                     <div id="mobilenotvalid"></div>
-                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta">
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
                         <a href="javascript:void(0);" id="savedatamobile" class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
                     </div>
                 </div>
             </div>
             <div class="password">
-                <div class="field d-flex" style="border: none;margin-bottom: 0;">
+                <div class="field d-flex" style="border: none;margin-bottom: 0;padding-bottom: 0;">
                     <div class="col-9 col-sm-9 col-md-9 col-xl-9">
-                        <div class="password1">
-                        <label><?php echo $block->escapeHtml(__('Password')) ?></label>
+                        <div class="password1" style="padding-bottom: 0;">
+                            <label><?php echo $block->escapeHtml(__('Password')) ?></label>
+                            <div class="userdata userdatapassword">************</div>
+                            <input type="password" class="editfieldpassword" name="password1"  id="password1" placeholder="**************">
+                            <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
+                        </div>
 
-                        <div class="userdata userdatapassword">************</div>
-                        <input type="password" class="editfieldpassword" name="password1"  id="password1" placeholder="**************">
-                        <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
+                        <div class="field d-flex password current required" id="currentpassword">
+                            <label class="label" for="current-password"><span><?php echo $block->escapeHtml(__('Current Password')) ?></span></label>
+                            <div class="controls pass-eye-box">
+                                <div class="input-group-prepend">
+                                    <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
+                                </div>
+                                <input type="password" class="input-text peb-input-text" name="current_password" id="current-password" data-input="current-password" autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="field d-flex password required" id="newpassword" data-container="new-password" style="display: none;">
+                            <label class="label" for="password"><span><?php echo $block->escapeHtml(__('New Password')) ?></span></label>
+                            <div class="controls pass-eye-box">
+                                <div class="input-group-prepend">
+                                    <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeNP"></i></div>
+                                </div>
+                                <div class="fields password required" data-mage-init='{"passwordStrengthIndicator": {
+                                    "passwordStrengthMeterSelector":"[data-role=strength-meter]",
+                                    "passwordStrengthMeterLabelSelector":"[data-role=strength-meter-label]"
+                                }}'>
+                                    <div class="control">
+                                        <input type="password" class="input-text peb-input-text" name="password" id="password">
+
+                                        <div id="password-strength-meter-container" data-role="strength-meter" aria-live="polite">
+                                            <div id="password-strength-meter" class="password-strength-meter">
+                                                <span id="password-strength-meter-label" data-role="strength-meter-label">
+                                                    
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="field d-flex confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
+                            <label class="label" for="password-confirmation"><span><?php echo $block->escapeHtml(__('Confirm New Password')) ?></span></label>
+                            <div class="controls pass-eye-box">
+                                <div class="input-group-prepend">
+                                    <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyePC"></i></div>
+                                </div>
+                                <input type="password" class="input-text peb-input-text" name="password_confirmation" id="password-confirmation"
+                                       data-input="confirm-password"
+                                       autocomplete="off" />
+                            </div>
+                        </div>
                     </div>
-                    </div>
-                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta">
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <div class="profileeditpassword"><a href="javascript:void(0);"><?php echo $block->escapeHtml(__('Change Password')) ?></a></div>
                         <div class="savedatapassword"><a href="javascript:void(0);" id="savedatapassword"><?php echo $block->escapeHtml(__('Save Password')) ?></a></div>
                         <div class="cancelpassword"><a href="javascript:void(0);" id="cancelpassword"><?php echo $block->escapeHtml(__('Cancel')) ?></a></div>
-                    </div>
-                </div>
-                <div class="field password current required" id="currentpassword">
-                    <label class="label" for="current-password"><span><?php echo $block->escapeHtml(__('Current Password')) ?></span></label>
-                    <div class="control pass-eye-box">
-                        <div class="input-group-prepend">
-                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
-                        </div>
-                        <input type="password" class="input-text peb-input-text" name="current_password" id="current-password" data-input="current-password" autocomplete="off" />
-                    </div>
-                </div>
-                <div class="field  password required" id="newpassword" data-container="new-password" style="display: none;">
-                    <label class="label" for="password"><span><?php echo $block->escapeHtml(__('New Password')) ?></span></label>
-                    <div class="control pass-eye-box">
-                        <div class="input-group-prepend">
-                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeNP"></i></div>
-                        </div>
-                        <div class="field password required" data-mage-init='{"passwordStrengthIndicator": {
-                            "passwordStrengthMeterSelector":"[data-role=strength-meter]",
-                            "passwordStrengthMeterLabelSelector":"[data-role=strength-meter-label]"
-                        }}'>
-                            <div class="control">
-                                <input type="password" class="input-text peb-input-text" name="password" id="password">
-
-                                <div id="password-strength-meter-container" data-role="strength-meter" aria-live="polite">
-                                    <div id="password-strength-meter" class="password-strength-meter">
-                                        <span id="password-strength-meter-label" data-role="strength-meter-label">
-                                            
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="field confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
-                    <label class="label" for="password-confirmation"><span><?php echo $block->escapeHtml(__('Confirm New Password')) ?></span></label>
-                    <div class="control pass-eye-box">
-                        <div class="input-group-prepend">
-                            <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyePC"></i></div>
-                        </div>
-                        <input type="password" class="input-text peb-input-text" name="password_confirmation" id="password-confirmation"
-                               data-input="confirm-password"
-                               autocomplete="off" />
                     </div>
                 </div>
 
@@ -280,5 +278,25 @@ require([
         padding: 0 15px;
         padding-right: 54px;
         width: 100%;
+    }
+    html:lang(ar) .t-right {
+        text-align: left;
+    }
+    .input-max-width1,
+    .field.password .control .input-text.peb-input-text {
+        max-width: 280px;
+    }
+    .input-max-width {
+        max-width: 400px;
+    }
+    .password label.label {
+        width: 25%;
+    }
+    @media (min-width: 993px){
+        body.account .block.block-dashboard-info .box.box-information .account-details .userfield label, 
+        body.account .block.block-dashboard-info .box.box-information .account-details .mobilenumberb label, 
+        body.account .block.block-dashboard-info .box.box-information .account-details .password .password1 label {
+            width: 25%;
+        }
     }
 </style>
