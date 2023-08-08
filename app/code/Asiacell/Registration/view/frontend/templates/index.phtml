@@ -71,7 +71,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
             <p id="response"></p>
             <div class="d-flex">
                 <p class="help-tip col-6">
-                    <a class="resend_otp col-4"><?= __('Resend PIN') ?></a>
+                    <a class="resend_otp col-4" style="display: none;"><?= __('Resend PIN') ?></a>
                     <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
                 </p>
                 <div id="responce" class="col-6 text-align-right"></div>
@@ -79,7 +79,7 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
             <span class="otp-time col-8 text-align-right" id="otp_timer"></span>
         </div>
 
-        <div class="failingVerification failing-verification-box t-center">
+        <div class="failingVerification failing-verification-box t-center" style="display: none;">
             <h3 id="failedPin"><?= $block->escapeHtmlAttr(__('Verification Failed!')) ?></h3>
             <p><?= $block->escapeHtmlAttr(__('Incorrect PIN')) ?></p>
             <a class="resend_otp_failed col-4"><?= __('Resend PIN') ?></a>

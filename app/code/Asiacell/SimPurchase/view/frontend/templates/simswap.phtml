@@ -31,6 +31,7 @@ $customerAddresses = $block->getCustomerAddresses();
     .custom-form-validation{
         color: #e02b27;
         font-size: 1.2rem;
+        display: none;
     }
 </style>
 
@@ -193,7 +194,7 @@ $customerAddresses = $block->getCustomerAddresses();
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
-                <div class="simswap-store-container">
+                <div class="simswap-store-container" style="display: none;">
                     <label class="pickup-store-label">
                         <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
                     </label>
@@ -238,7 +239,7 @@ $customerAddresses = $block->getCustomerAddresses();
                     </select>
                     <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
                     <br><br>
-                    <div id="show-address">
+                    <div id="show-address" style="display: none;">
                         <div class="shipping-information-content">
                             <div class="store-name">
                                 <span class="store-data" data-store-name=""></span>
@@ -332,7 +333,7 @@ $customerAddresses = $block->getCustomerAddresses();
                     <label for="home-delivery" class="label"><span><?= $escaper->escapeHtml(__('Home Delivery')) ?></span></label>
                 </div>
 
-                <div class="home-delivery-options-container">
+                <div class="home-delivery-options-container" style="display: none;">
                     <?php if ($customerLoggedIn):
                         foreach ($customerAddresses as $address) { ?>
                             <div class="control customer-delivery-address-container">
@@ -366,7 +367,7 @@ $customerAddresses = $block->getCustomerAddresses();
                         <label for="add-new-address" class="label"><span><?= $escaper->escapeHtml(__('Add New Address')) ?></span></label>
                     </div>
 
-                    <div class="new-address-fields-container">
+                    <div class="new-address-fields-container" style="display: none;">
                         <?php $cityValidationClass = $addressHelper->getAttributeValidationClass('city'); ?>
                         <?php $postcodeValidationClass = $addressHelper->getAttributeValidationClass('postcode'); ?>
                         <?php $regionValidationClass = $addressHelper->getAttributeValidationClass('region'); ?>

@@ -154,7 +154,7 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $quote->getShippingAddress()->importCustomerAddressData($shippingAddress);
             $quote->getBillingAddress()->importCustomerAddressData($shippingAddress);
 
-            $shippingMethod = 'home_delivery_home_delivery';
+            $shippingMethod = 'delivery_fee_delivery_fee';
             $paymentMethod = 'cashondelivery';
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
@@ -174,6 +174,7 @@ class Simpurchase extends \Magento\Framework\App\Action\Action
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
+            dd($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }

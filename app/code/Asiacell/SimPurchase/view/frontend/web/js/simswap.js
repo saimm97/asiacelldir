@@ -1,21 +1,6 @@
 define(['jquery','jquery/ui','mage/translate'],function($){
     "use strict";
 
-    $('.home-delivery-options-container').hide();
-    $('.new-address-fields-container').hide();
-    $('.swapNumberFormatError').hide();
-    $('.swapNumberLengthError').hide();
-    $('.civilIdFormatError').hide();
-    $('.civilIdLengthError').hide();
-    $('.companyEmptyError').hide();
-    $('.telephoneFormatError').hide();
-    $('.telephoneLengthError').hide();
-    $('.telephoneEmptyError').hide();
-    $('.postcodeFormatError').hide();
-    $('.termsAgreedError').hide();
-    $('.simswap-store-container').hide();
-    $('#show-address').hide();
-    $('.pickupStoreError').hide();
     $('#country').addClass('form-floating');
 
     $('#home-delivery').click(function() {
