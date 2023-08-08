@@ -3,7 +3,6 @@
     /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-    $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
     
@@ -16,7 +15,7 @@
     $directoryHelper = $block2->getData('directoryHelper');
 
     $subcats = $block->getSimPurchaseSubCats();
-    $currencyCode = $block->getCurrentCurrencySymbol();
+    $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());
     } else {
@@ -74,10 +73,9 @@
                                                 <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
                                                 <div class="spextra_details_price pricebox">
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
-                                                        <span class="price-container price-final_price tax weee">
+                                                         <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                                <?php $currenctPrice = $priceHelper->currency($sCategory['productData']['price'], true, false); ?>
-                                                                <span class="price"><?= $currenctPrice; ?></span>
+                                                                <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
                                                                 <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
                                                             </span>
                                                         </span>
@@ -206,18 +204,17 @@
                                                     <div class="col col-5 row-title product-main-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Price')) ?></div>
                                                     </div>
-                                                    <div class="col col-7 row-values text-align-right product-main-price">
-                                                        <?php $currentPrice = $priceHelper->currency($sCategory['productData']['price'], true, false); ?>
-                                                        <span class="order-info-data"><?= $currentPrice; ?></span>
-                                                        <input type="hidden" value="<?= $currency->format($currentPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false); ?>" class="order-number-price" />
+                                                        <div class="col col-7 row-values text-align-right product-main-price">
+                                                        <span class="order-info-data"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price'])." ".$currencyCode; ?></span>
+                                                        <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
                                                     </div>
                                                     <div class="col col-5 row-title product-reservation-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
                                                     </div>
-                                                     <?php $reservationPrice = $priceHelper->currency($reservationFee, true, false); ?>
+                                                     
                                                     <div class="col col-7 row-values text-align-right product-reservation-price">
-                                                        <span class="order-info-data"><?= $reservationPrice ?></span>
-                                                        <input type="hidden" value="<?= $currency->format($reservationPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false); ?>" class="order-number-reservation" />
+                                                        <span class="order-info-data"><?= $reservationFee." ".$currencyCode; ?></span>
+                                                        <input type="hidden" value="<?= $reservationFee ?>" class="order-number-reservation" />
                                                     </div>
                                                     <?php /*if ($isOffer): ?>
                                                         <div class="col col-5 row-title">
@@ -263,13 +260,11 @@
                                                 </div>
                                                 <div class="col col-5 text-align-right">
                                                     <?php
-                                                    $simPrice=$currency->format($currentPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
-                                                    $reservationPrice=$currency->format($reservationPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
-                                                       $totalAmount += ((int)$simPrice + (int)$reservationPrice);
+                                                        $totalAmount += ($sCategory['productData']['price'] + $reservationFee);
                                                         if ($totalAmount > 0) {
-                                                            $totalAmountFormated = $currencyCode.$totalAmount;
+                                                            $totalAmountFormated = number_format($totalAmount)." ".$currencyCode;
                                                         } else {
-                                                            $totalAmountFormated = $currencyCode.$totalAmount;
+                                                            $totalAmountFormated = $totalAmount." ".$currencyCode;
                                                         }
 
                                                     ?>
