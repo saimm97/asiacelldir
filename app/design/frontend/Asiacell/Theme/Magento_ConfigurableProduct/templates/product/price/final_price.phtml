@@ -30,6 +30,8 @@ $shopUrl = 'javascript:void(0);';
             if (!empty($shopData)) {
                 if (isset($shopData['shop_title'])) {
                     $shopTitle = $shopData['shop_title'];
+                } else if (isset($shopData['shop_url'])) { 
+                    $shopTitle = ucfirst($shopData['shop_url']);
                 } else {
                     $shopTitle = 'Default Title';
                 }
