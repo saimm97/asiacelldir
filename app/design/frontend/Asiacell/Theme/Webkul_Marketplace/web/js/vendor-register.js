@@ -81,14 +81,15 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 var status = dataForm.validation('isValid');
                 var mobile = $("#mobile_number").val();
                 var country= $("#country_code").val();
-                if (status && mobile.length == 10 && mobile != "") {
+                if (mobile.length != 10 && mobile != "") {
+                    $('#submiterr').empty().show().html('Please enter the valid mobile number').delay(3000).fadeOut(300);
+                }
+                if (status) {
                     $('#mobile').val(mobile);
                    $("#vendor-reg").css("display", "none");
                    $("#otp_wrap").css("display", "block");
                    $('.user_number').text(mobile);
                    var otpapiresponce = otpapisend();
-                }else{
-                    $('#submiterr').empty().show().html('Please enter a valid 10 digit mobile number').delay(3000).fadeOut(300);
                 }
 
             });

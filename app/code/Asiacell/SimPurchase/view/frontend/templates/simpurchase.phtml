@@ -265,7 +265,7 @@
                                                     <?php
                                                     $simPrice=$currency->format($currentPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
                                                     $reservationPrice=$currency->format($reservationPrice, ['display'=>\Zend_Currency::NO_SYMBOL], false);
-                                                       $totalAmount += ($simPrice + $reservationPrice);
+                                                       $totalAmount += ((int)$simPrice + (int)$reservationPrice);
                                                         if ($totalAmount > 0) {
                                                             $totalAmountFormated = $currencyCode.$totalAmount;
                                                         } else {
