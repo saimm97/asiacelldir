@@ -86,7 +86,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $this->order_id = $params["fields"]['order_id'];
         $order = $this->_orderRepository->create()->loadByIncrementId($this->order_id);
-        $orderList = $order->getItems();
+        $orderItems = $order->getAllItems();
 
         if (!$this->getRequest()->isAjax()) {
             $this->_cancelPayment();
@@ -109,9 +109,10 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
         $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
         $productsDescription = '';
-        foreach($orderList as $item) {
+        foreach($orderItems as $item) {
             $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
         }
+
         $requestData = '{
             "msisdn": "'.$params["fields"]['msisdn'].'",
             "ordernumber": "'.$this->order_id.'",
