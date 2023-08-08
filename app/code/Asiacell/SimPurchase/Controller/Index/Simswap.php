@@ -72,6 +72,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
     {
         $simswapDetails = $this->getRequest()->getPostValue();
 
+
         try {
             $categoryName = "Sim Swap";
             $categoryCollection = $this->categoryCollectionFactory->create();
@@ -105,16 +106,23 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
             $quote->addProduct($product);
 
+            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
+                $region_id = "";
+            }else{
+                $region_id = $simswapDetails['region_id'];
+            }
+
             $addressData = [
                 'firstname' => $simswapDetails['firstname'],
                 'lastname' => $simswapDetails['lastname'],
-                'street' => implode(", ", $simswapDetails['street']),
+                'street' => $simswapDetails['street'][0],
                 'city' => $simswapDetails['city'],
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],
                 'telephone' => $simswapDetails['telephone'],
-                'region_id' => ""
+                'region_id' => $region_id
             ];
+
 
             $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
 
@@ -131,11 +139,22 @@ class Simswap extends \Magento\Framework\App\Action\Action
             }else{
                 $shippingMethod = 'delivery_fee_delivery_fee';
             }
+
             $paymentMethod = $simswapDetails['payment-mode'];
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
             $quote->collectTotals()->save();
+
+//            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
+//                $quoteShippingAddress = $quote->getShippingAddress();
+//                $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
+//                $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
+//                $quoteShippingAddress->setShippingAmount(0);
+//                $quoteShippingAddress->setBaseShippingAmount(0);
+//                $quote->collectTotals()->save();
+//            }
+
 
             $order = $this->orderManagement->placeOrder($quote->getId());
             $quote->removeAllItems()->save();

@@ -143,7 +143,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
             }
         }
 
-        if($('#add-new-address').is(':checked')){
+        if($('#home-delivery').is(':checked') && $('#add-new-address').is(':checked')){
             if(telephoneNumber != ""){
                 if(/\D/.test(telephoneNumber)) {
                     $('.telephoneFormatError').show();
@@ -182,6 +182,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
                     $("#telephone").val($(this).find('option:selected').data('storetelephone'));
                     $("#street_1").val($(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
                     $("#country").val($(this).find('option:selected').data('storecountry'));
+                    $("#region_id").val($(this).find('option:selected').data('storestate'));
                     $("#city").val($(this).find('option:selected').data('storecity').trim());
                     $("#zip").val($(this).find('option:selected').data('storezipcode'));
                 }else{
@@ -194,6 +195,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
                 $("#telephone").val(selectedValue.data("telephone"));
                 $("#street_1").val(selectedValue.data("street"));
                 $("#country").val(selectedValue.data("country_id"));
+                $("#region_id").val(selectedValue.data("region_id"));
                 $("#city").val(selectedValue.data("city"));
                 $("#zip").val(selectedValue.data("postcode"));
             }
