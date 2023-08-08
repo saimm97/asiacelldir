@@ -36,7 +36,7 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
             <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?= __('Change Number') ?></a></p>
         </div>
         <div class="mb-set mbs-2">
-            <div class="field-set otp-fields-box">
+            <div class="field-set otp-fields-boxs">
             <h3 class="enter-pin-title text-nowrap"><?php echo $block->escapeHtml(__('Enter the PIN:')) ?></h3>
                 <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
                 <input type="text" maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
