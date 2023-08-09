@@ -86,7 +86,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $this->order_id = $params["fields"]['order_id'];
         $order = $this->_orderRepository->create()->loadByIncrementId($this->order_id);
-        $orderItems = $order->getAllItems();
+        $orderItems = $order->getAllVisibleItems();
 
         if (!$this->getRequest()->isAjax()) {
             $this->_cancelPayment();
@@ -108,9 +108,14 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
         $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
         $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
+
         $productsDescription = '';
-        foreach($orderItems as $item) {
-            $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
+        if (count($orderItems) === 1) {
+            foreach($orderItems as $item) {
+                $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
+            }
+        } else {
+            $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
         }
 
         $requestData = '{

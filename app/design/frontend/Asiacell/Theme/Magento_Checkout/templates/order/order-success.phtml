@@ -24,9 +24,9 @@ $formatdate = $block->formatDate($date);
                     <p><?= __("Your Reference Number is:") ?></p>
                     <span>
                        <?php if($order->getIncrementId()):?>
-                        <?php if ($block->getCustomerId()) :?>
+<!--                        --><?php //if ($block->getCustomerId()) :?>
                             <?php echo $order->getIncrementId(); ?>
-                        <?php endif;?>
+<!--                        --><?php //endif;?>
                         <?php endif;?>
                     </span>
                 </div>
