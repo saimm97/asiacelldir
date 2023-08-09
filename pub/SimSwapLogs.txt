@@ -1,0 +1,27 @@
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Fetched category ID
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => 56
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Fetched Product
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Guest Customer
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => vghfghv@gmail.com
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Address Data
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Array
+(
+    [firstname] => wdjhf
+    [lastname] => bjhwdf
+    [street] => test street2
+    [city] => test city 2
+    [postcode] => 234233
+    [country_id] => US
+    [telephone] => 1234432222
+    [region_id] => 11
+)
+
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Successful address factory
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Shipping method
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => storepickup_storepickup
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => Payment method
+2023-08-09T20:10:48+00:00 INFO (6): SimSwap => cashondelivery
+2023-08-09T20:10:52+00:00 INFO (6): SimSwap => Successful saved quote
+2023-08-09T20:10:55+00:00 INFO (6): SimSwap => Successful Order placement
+2023-08-09T20:10:55+00:00 INFO (6): SimSwap => 132
+2023-08-09T20:10:55+00:00 INFO (6): SimSwap => Cart items removal
