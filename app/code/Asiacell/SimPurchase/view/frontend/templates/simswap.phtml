@@ -259,28 +259,6 @@ $customerAddresses = $block->getCustomerAddresses();
                                     <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
                                 </div>
 
-<!--                                <div id="pickup-date-block">-->
-<!--                                    <label class="pickup-date-label">-->
-<!--                                        <span id="pickup-date-label" >--><?php //= __('Pickup Date') ?><!--</span>-->
-<!--                                    </label>-->
-<!--                                    <input class="field required"-->
-<!--                                           data-validate="{required:true}"-->
-<!--                                           type="datetime-local"-->
-<!--                                           id="pickup-date"-->
-<!--                                           name="pickup_date"-->
-<!--                                           placeholder="Select Pickup Date"-->
-<!--                                           readonly="true"/><br>-->
-<!---->
-<!--                                    <div class="store-time">-->
-<!--                                        <label class="store-time-label" ><span id="store-time"></span>--><?php //= __('Select Time') ?><!--</label>-->
-<!--                                        <select name="store_time"-->
-<!--                                                class="field required"-->
-<!--                                                data-validate="{required:true}"-->
-<!--                                        >-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-
                                 <div id="storePickupModal">
                                     <div class="modal-content">
                                         <div class="modal-body">
@@ -417,7 +395,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                 <div class="control form-floating">
                                     <input type="text"
                                            name="street[0]"
-                                           value="<?= $escaper->escapeHtmlAttr($formData->getStreet(0)) ?>"
+                                           value=""
                                            title="Street"
                                            id="street_1"
                                            class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
@@ -457,29 +435,29 @@ $customerAddresses = $block->getCustomerAddresses();
                                 </label>
                             </div>
 
-                            <!--                            <div class="field region required">-->
-                            <!--                                <label for="region_id" class="label">-->
-                            <!--                                    <span>Region</span>-->
-                            <!--                                </label>-->
-                            <!--                                <div class="control">-->
-                            <!--                                    <select id="region_id"-->
-                            <!--                                            name="region_id"-->
-                            <!--                                            title="Region"-->
-                            <!--                                            class="validate-select region_id">-->
-                            <!--                                        <option value="">-->
-                            <!--                                            --><?php //= $escaper->escapeHtml(__('Please select a region, state or province.')) ?>
-                            <!--                                        </option>-->
-                            <!--                                    </select>-->
-                            <!--                                    --><?php //= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'select#region_id') ?>
-                            <!--                                    <input type="text"-->
-                            <!--                                           id="region"-->
-                            <!--                                           name="region"-->
-                            <!--                                           value="--><?php //= $escaper->escapeHtml($simswapblock->getRegion()) ?><!--"-->
-                            <!--                                           title="Region"-->
-                            <!--                                           class="input-text --><?php //= $escaper->escapeHtmlAttr($regionValidationClass) ?><!--">-->
-                            <!--                                    --><?php //= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
-                            <!--                                </div>-->
-                            <!--                            </div>-->
+                            <div class="field region required">
+                                <label for="region_id" class="label">
+                                    <span>Region</span>
+                                </label>
+                                <div class="control">
+                                    <select id="region_id"
+                                            name="region_id"
+                                            title="Region"
+                                            class="validate-select region_id">
+                                        <option value="">
+                                            <?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?>
+                                        </option>
+                                    </select>
+                                    <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'select#region_id') ?>
+                                    <input type="text"
+                                           id="region"
+                                           name="region"
+                                           value="<?= $escaper->escapeHtml($simswapblock->getRegion()) ?>"
+                                           title="Region"
+                                           class="input-text <?= $escaper->escapeHtmlAttr($regionValidationClass) ?>">
+                                    <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
+                                </div>
+                            </div>
 
                             <div class="field required form-floating">
                                 <input type="text"
