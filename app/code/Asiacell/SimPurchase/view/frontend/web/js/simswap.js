@@ -52,12 +52,12 @@ define(['jquery','jquery/ui','mage/translate'],function($){
             $('#show-address').show();
             $('.pickupStoreError').hide();
 
-            var storeName = $(this).find('option:selected').text().trim();
+            var storeName = $(this).find('option:selected').data('storename').trim();
             var storeStreet = $(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim();
             var storeCity = $(this).find('option:selected').data('storecity').trim();
             var storeZipcode = $(this).find('option:selected').data('storezipcode');
-            var storeState = $(this).find('option:selected').data('storestate');
-            var storeCountry = $(this).find('option:selected').data('storecountry');
+            var storeStateName = $(this).find('option:selected').data('storestatename');
+            var storeCountryName = $(this).find('option:selected').data('storecountryname');
             var storeTelephone = $(this).find('option:selected').data('storetelephone');
             var storeEmail = $(this).find('option:selected').data('storeemail');
             var storeLatitude = $(this).find('option:selected').data('storelatitude');
@@ -70,7 +70,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
             $('.store-data[data-store-name]').text(storeName);
             $('.store-data[data-store-street]').text(storeStreet + ',');
             $('.store-data[data-store-city]').text(storeCity + ', ' + storeZipcode);
-            $('.store-data[data-store-state]').text(storeState + ', ' + storeCountry);
+            $('.store-data[data-store-state]').text(storeStateName + ', ' + storeCountryName);
             $('.store-data[data-store-telephone]').text(storeTelephone);
             $('.store-data[data-store-email]').text(storeEmail);
 
@@ -84,7 +84,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
 
             if(storeImage != ''){
                 // var imageUrl = url.build('pub/media/magedelight/storepickup/storeinfo/image'+ storeImage);
-                $('.store-data[data-store-image]').attr('src', storeImage);;
+                // $('.store-data[data-store-image]').attr('src', storeImage);;
             }
 
             if(storeWebsiteUrl != ''){
@@ -178,11 +178,11 @@ define(['jquery','jquery/ui','mage/translate'],function($){
         if (!$('#add-new-address').is(':checked')) {
             if($('#pickup-from-store').is(':checked')){
                 if($('select[name="pickup_store"]').val() != ''){
-                    $("#company").val($(this).find('option:selected').text().trim());
+                    $("#company").val($(this).find('option:selected').data('storename').trim());
                     $("#telephone").val($(this).find('option:selected').data('storetelephone'));
                     $("#street_1").val($(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
                     $("#country").val($(this).find('option:selected').data('storecountry'));
-                    $("#region_id").val($(this).find('option:selected').data('storestate'));
+                    $("#region").val($(this).find('option:selected').data('storestate'));
                     $("#city").val($(this).find('option:selected').data('storecity').trim());
                     $("#zip").val($(this).find('option:selected').data('storezipcode'));
                 }else{

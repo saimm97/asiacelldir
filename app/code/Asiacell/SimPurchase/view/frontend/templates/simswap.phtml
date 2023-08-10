@@ -194,6 +194,12 @@ $customerAddresses = $block->getCustomerAddresses();
                     >
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
+
+                <?php
+                    $regionModel = $objectManager->create('Magento\Directory\Model\Region');
+                    $countryModel = $objectManager->create('Magento\Directory\Model\Country');
+                ?>
+
                 <div class="simswap-store-container" style="display: none;">
                     <label class="pickup-store-label">
                         <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
@@ -206,9 +212,9 @@ $customerAddresses = $block->getCustomerAddresses();
                             $storeLocatorId = $storeLocator->getData('storelocator_id');
                             $storeLocatorName = $storeLocator->getData('storename');
                             $storeLocatorStreet = $storeLocator->getData('address');
-                            $storeLocatorCity = !empty($storeLocator->getData('city_id')) ? $storeLocator->getData('city_id') : $storeLocator->getData('city');
+                            $storeLocatorCity = $storeLocator->getData('city');
                             $storeLocatorZipcode = $storeLocator->getData('zipcode');
-                            $storeLocatorState = ($storeLocator->getData('region_id') != '0') ? $storeLocator->getData('region_id') : $storeLocator->getData('region');
+                            $storeLocatorState = $storeLocator->getData('region_id');
                             $storeLocatorCountry = $storeLocator->getData('country_id');
                             $storeLocatorTelephone = $storeLocator->getData('telephone');
                             $storeLocatorEmail = $storeLocator->getData('storeemail');
@@ -220,11 +226,14 @@ $customerAddresses = $block->getCustomerAddresses();
                             $storeLocatorTwitterUrl = $storeLocator->getData('twitter_url');
                             echo "<option
                                     value=\"$storeLocatorId\"
+                                    data-storename=\"$storeLocatorName\"
                                     data-storestreet=\"$storeLocatorStreet\"
                                     data-storecity=\"$storeLocatorCity\"
                                     data-storezipcode=\"$storeLocatorZipcode\"
                                     data-storestate=\"$storeLocatorState\"
+                                    data-storestatename=\"" . $regionModel->load($storeLocatorState)->getName() . "\"
                                     data-storecountry=\"$storeLocatorCountry\"
+                                    data-storecountryname=\"" . $countryModel->loadByCode($storeLocatorCountry)->getName() . "\"
                                     data-storetelephone=\"$storeLocatorTelephone\"
                                     data-storeemail=\"$storeLocatorEmail\"
                                     data-storelatitude=\"$storeLocatorLatitude\"
