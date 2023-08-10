@@ -160,13 +160,30 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         var address_components = results[0].address_components;
                         var components={};
                         jQuery.each(address_components, function(k,v1) {jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});});
+                        console.log(components);
                         var street;
+                        var street1;
                         var city;
                         var postal_code;
                         var state;
                         var country;
-                        if(components.plus_code) {
+                        /*if(components.plus_code) {
                             street = components.plus_code;
+                        }*/
+                        if (components.premise) {
+                           street =components.premis;
+                        }
+                        if (!street) {
+                             street = components.sublocality;
+                        }
+                        if (!street) {
+                             street = components.establishment;
+                        }
+                        if (!street) {
+                             street = components.administrative_area_level_2;
+                        }
+                        if (components.sublocality_level_1) {
+                            street1=components.sublocality_level_1;
                         }
                         if(components.locality) {
                             city = components.locality;
@@ -183,13 +200,14 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         if(components.country) {
                             country = components.country;
                         }
-                        console.log(city+postal_code+state+country); 
+                        console.log(street+''+street1); 
                         $('input[name="street[0]"]').val(street).keyup();
+                        $('input[name="street[1]"]').val(street1).keyup();
                         $('input[name="region"]').val(city).keyup();
-                        $('input[name="postcode"]').val(postal_code).keyup();
-                        $('input[name="city"]').val(state).keyup();
-                        //infowindow.setContent(results[0].formatted_address);
-                        //infowindow.open(map, vMarker);
+                        $('input[name="city"]').val(city).keyup();
+                        if (postal_code) {$('input[name="postcode"]').val(postal_code).keyup();}
+                        $('input[name="region_id"]').val(state).keyup();
+
                     }
 
             }       

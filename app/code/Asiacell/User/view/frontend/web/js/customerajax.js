@@ -22,7 +22,7 @@ define([
                 $('iti__flag-container').css('display', 'none');
             }
         });
-        $(document).on("input", "#email", function(event) {
+        $(document).on("keyup", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
             if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}

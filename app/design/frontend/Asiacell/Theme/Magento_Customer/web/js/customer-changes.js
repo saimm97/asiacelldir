@@ -213,6 +213,14 @@ define([
                     $('#password-confirmation').after('<span class="error">Confirm password doesnt match</span>');
                   return false;
                 }
+                var password_regex1=/([a-z].*[A-Z])|([A-Z].*[a-z])([0-9])+([!,%,&,@,#,$,^,*,?,_,~])/;
+                var password_regex2=/([0-9])/;
+                var password_regex3=/([!,%,&,@,#,$,^,*,?,_,~])/;
+                if(confirmpassword.length<8 || password_regex1.test(confirmpassword)==false || password_regex2.test(confirmpassword)==false || password_regex3.test(confirmpassword)==false)
+                 {
+                  $('#password-confirmation').after('<span class="error">Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character</span>');
+                  return false;
+                 } 
            $.ajax({
             type: 'POST',
             url: siteurl,

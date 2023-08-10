@@ -60,7 +60,7 @@ $suffix = $block->showSuffix();
     <?php endif; ?>
         <div class="field field-name-firstname required">
             <div class="control field form-floating">
-                <input type="hidden" id="<?= $block->escapeHtmlAttr($block->getFieldId('firstname')) ?>"
+                <input type="text" id="<?= $block->escapeHtmlAttr($block->getFieldId('firstname')) ?>"
                        name="<?= $block->escapeHtmlAttr($block->getFieldName('firstname')) ?>"
                        value="<?= $block->escapeHtmlAttr($block->getObject()->getFirstname()) ?>"
                        title="<?= $block->escapeHtmlAttr($block->getStoreLabel('firstname')) ?>"
@@ -84,7 +84,7 @@ $suffix = $block->showSuffix();
     <?php endif; ?>
         <div class="field field-name-lastname required">
             <div class="control field form-floating">
-                <input type="hidden" id="<?= $block->escapeHtmlAttr($block->getFieldId('lastname')) ?>"
+                <input type="text" id="<?= $block->escapeHtmlAttr($block->getFieldId('lastname')) ?>"
                        name="<?= $block->escapeHtmlAttr($block->getFieldName('lastname')) ?>"
                        value="<?= $block->escapeHtmlAttr($block->getObject()->getLastname()) ?>"
                        title="<?= $block->escapeHtmlAttr($block->getStoreLabel('lastname')) ?>"

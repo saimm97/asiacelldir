@@ -119,6 +119,7 @@ $regionProvider = $block->getRegionProvider();
             <label for="street_1" class="label">
                 <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('street') ?></span>
             </label>
+
             <div class="control field form-floating">
                 <div class="field primary">
                     <input type="text"
@@ -128,11 +129,7 @@ $regionProvider = $block->getRegionProvider();
                        title="<?= $block->escapeHtmlAttr(__('Street Address')) ?>"
                        id="street_1"
                        class="input-text form-control <?= /* @noEscape */ $_streetValidationClass ?>"/>
-                    <label for="street_1" class="label">
-                        <span>
-                            <?= $block->escapeHtml(__('Street Address: Line %1', 1)) ?>
-                        </span>
-                    </label>
+
                 </div>
 
                 <div class="nested">
@@ -327,6 +324,8 @@ $regionProvider = $block->getRegionProvider();
 <script type="text/javascript">
     require(['jquery', 'mage/url'], function($, url) {
         $(document).ready(function() {
+            $("#country").attr("class", "form-control");
+            $("#other_location").attr("class", "form-control");
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas'), {
                 zoom: 13,
@@ -361,13 +360,13 @@ $regionProvider = $block->getRegionProvider();
                     if (status == google.maps.GeocoderStatus.OK) {
                         console.log(results);
                         addressformated(results);
-/*                        if (results[1]) {
+/*                       if (results[1]) {
                             if (results[1].address_components[0].types[0] == 'plus_code') {
                                 var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
                                 var plus_code = str.replace(',', '');
-                                $('input[name="street[]"]').first().val(plus_code).keyup();
+                                $('#street_1').first().val(plus_code).keyup();
                             } else {
-                                $('input[name="street[]"]').first().val(results[1].formatted_address).keyup();
+                                $('#street_1').first().val(results[1].formatted_address).keyup();
                             }
                         }*/
                     }
@@ -431,11 +430,10 @@ $regionProvider = $block->getRegionProvider();
                             if (status == google.maps.GeocoderStatus.OK) {console.log(results);
                                  //alert(results[0].formatted_address);
                                  addressformated(results);
-                            /*    if (results[1]) {      
+/*                                if (results[1]) {      
                                     if (results[1].address_components[0].types[0] == 'plus_code') {
                                         var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
                                         var plus_code = str.replace(',', '');
-                                        console.log();
                                         $('#street_1').first().val(plus_code).keyup();
                                     } else {
                                         $('#street_1').first().val(results[1].formatted_address).keyup();
@@ -472,18 +470,37 @@ $regionProvider = $block->getRegionProvider();
             });
         function addressformated(results){
                        
-                        var formattedaddress=results[0].formatted_address; 
-                        var addressArray=formattedaddress.split(',');  console.log(addressArray);
+                        //var formattedaddress=results[0].formatted_address; 
+                        //var addressArray=formattedaddress.split(',');  console.log(addressArray);
                         var address_components = results[0].address_components;  
                         var components={};
-                        jQuery.each(address_components, function(k,v1) {jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});});
+                        jQuery.each(address_components, function(k,v1) {
+                            jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});
+                        });
+                        console.log(components);
                         var street;
+                        var street2;
                         var city;
                         var postal_code;
                         var state;
                         var country;
-                        if(components.plus_code) {
+                        /*if(components.plus_code) {
                             street = components.plus_code;
+                        }*/
+                        if (components.premise) {
+                           street =components.premis;
+                        }
+                        if (!street) {
+                             street = components.sublocality;
+                        }
+                        if (!street) {
+                             street = components.establishment;
+                        }
+                        if (!street) {
+                             street = components.administrative_area_level_2;
+                        }
+                        if (components.sublocality_level_1) {
+                            street2=components.sublocality_level_1;
                         }
                         if(components.locality) {
                             city = components.locality;
@@ -502,8 +519,9 @@ $regionProvider = $block->getRegionProvider();
                         }
                         console.log(street+city+postal_code+state+country); 
                         $('#street_1').first().val(street).keyup();
+                        $('#street_2').first().val(street2).keyup();
                         $('#city').val(city).keyup();
-                        $('#zip').val(postal_code).keyup();
+                        if (postal_code) {$('#zip').val(postal_code).keyup();}
                         $('#region').val(state).keyup();
                         //infowindow.setContent(results[0].formatted_address);
                         //infowindow.open(map, vMarker);
