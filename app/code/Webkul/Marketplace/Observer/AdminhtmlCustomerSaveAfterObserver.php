@@ -207,7 +207,7 @@ class AdminhtmlCustomerSaveAfterObserver implements ObserverInterface
         $customerid = $customer->getId();
         $postData = $observer->getRequest()->getPostValue();
         $sellerStatus = 0;
-        if ($this->isSeller($customerid)<2) {
+        if ($this->isSeller($customerid)>0 && $this->isSeller($customerid)<2) {
             list($data, $errors) = $this->validateprofiledata($observer);
             $productIds = isset($postData['sellerassignproid']) ?
             $postData['sellerassignproid'] : '';
