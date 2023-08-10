@@ -1,0 +1,50 @@
+<!--
+/**
+ * Magedelight
+ * Copyright (C) 2019 Magedelight <info@magedelight.com>
+ *
+ * @category Magedelight
+ * @package Magedelight_Storepickup
+ * @copyright Copyright (c) 2019 Mage Delight (http://www.magedelight.com/)
+ * @license http://opensource.org/licenses/gpl-3.0.html GNU General Public License,version 3 (GPL-3.0)
+ * @author Magedelight <info@magedelight.com>
+ */
+-->
+
+<div class="store-container-inner" data-bind="visible: canVisibleBlock(), variable: isVisibleStoreContainer">
+    <label class="pickup-store-label" ><span id="pickup-store" data-bind="i18n: 'Select Store'"></span></label>
+    <select name="pickup_store"
+            class="required-entry"
+            datascope="shippingAddress.pickup_store"
+            data-validate="{required:true}"
+            data-bind="
+                      options: getStoreOption(),
+                      optionsValue: 'value',
+                      optionsText: 'label',
+                      optionsCaption: $t('Select a Store To Pickup'),
+                      value: storeOptionValue,
+                      event: {change: changeStore(storeOptionValue)}">
+    </select><br>
+    <!-- ko if: isVisibleStoreInformation -->
+    <div id="show-address">
+        <div class="shipping-information-content">
+            <div class="store-name">
+                <strong data-bind="i18n: 'Store Name'"></strong>
+                <span data-bind="i18n: storeAddress().name"></span>
+            </div>
+            <div class="store-address">
+                <strong data-bind="i18n: 'Store Address'"></strong>
+                <address>
+                   <!-- ko i18n: 'City: ' --><!-- /ko --><span data-bind="i18n: storeAddress().city"></span>
+                </address>
+                <div class="store-map-url">
+                    <!-- ko if: storeAddress().storemapurl -->
+                    <a target="_blank" class="" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map >>'"></span></a>
+                    <!-- /ko -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+<br/>
