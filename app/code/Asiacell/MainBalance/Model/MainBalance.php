@@ -313,10 +313,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
     {
         $validate = false;
         if (!empty($data)
-            && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
-            )
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
         ) {
             $validate = true;
         }
@@ -335,8 +332,8 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
             return false;
         }
 
+        $validate = false;
         if ($quote) {
-            $validate = false;
             if ($quote->getItemsCount() > 0) {
                 $quoteItems = $quote->getAllItems();
                 foreach ($quoteItems as $quoteItem) {
@@ -407,7 +404,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
         if ($availableBalance >= $grandTotal) {
             return true;
         } else {
-            return true;
+            return false;
         }
     }
 
@@ -429,7 +426,8 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
             $balanceAPI = $this->getConfigData('balance_api_url');
             $balanceAPIUrl = $hostURL.$balanceAPI;
 
-            $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
+            //$requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
+            $requestData['msisdn'] = '9647702119995';
             $requestData['channelid'] = $this->getConfigData('channel_id');
             $requestDataJson = $this->_json->serialize($requestData);
 
@@ -447,6 +445,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
                 CURLOPT_ENCODING => "",
                 CURLOPT_MAXREDIRS => 10,
                 CURLOPT_TIMEOUT => 1,
+                CURLOPT_FOLLOWLOCATION => true,
                 CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                 CURLOPT_CUSTOMREQUEST => "POST",
                 CURLOPT_POSTFIELDS => $requestDataJson,
@@ -463,7 +462,7 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
                 $this->resultCode = 0;
                 $this->resultDescription = "successfully";
                 $this->balanceResponseId = "7601a55849b546458a63cbd8d37b63f2";
-                return (float)290200000;
+                return 290200000;
             } else {
                 if ($response) {
                     $responseDataDecoded = $this->_json->unserialize($response);
@@ -471,14 +470,14 @@ class MainBalance extends AbstractMethod implements ConfigProviderInterface
                     if (isset($responseDataDecoded['resultcode'])
                         && isset($responseDataDecoded['resultdesc'])
                         && $responseDataDecoded['resultcode'] === 0
-                        && $responseDataDecoded['resultdesc'] === 'successfully'
+                        && $responseDataDecoded['resultdesc'] === 'Succeed'
                     ) {
                         $this->resultCode = $responseDataDecoded['resultcode'];
                         $this->resultDescription = $responseDataDecoded['resultdesc'];
                         $this->balanceResponseId = $responseDataDecoded['Id'];
-                        $balance = (float)$responseDataDecoded['Result']['accountValue1'];
+                        $balance = round($responseDataDecoded['Result']['accountValue1']);
                         if ($balance > 0) {
-                            $balance = (float)($balance/1000);
+                            $balance = round($balance/1000);
                         } else {
                             $balance = 0;
                         }

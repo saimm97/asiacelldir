@@ -25,12 +25,12 @@ class UnlockNumberObserver implements ObserverInterface
     /**
      * @var PsrLoggerInterface
      */
-    private $logger;
+    private $_logger;
     
     /**
      * @var ManagerInterface
      */
-    protected $messageManager;
+    protected $_messageManager;
 
     /**
      * @var Curl
@@ -89,8 +89,8 @@ class UnlockNumberObserver implements ObserverInterface
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
         CategoryFactory $categoryFactory
     ) {
-        $this->logger = $logger;
-        $this->messageManager = $messageManager;
+        $this->_logger = $logger;
+        $this->_messageManager = $messageManager;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
@@ -130,7 +130,7 @@ class UnlockNumberObserver implements ObserverInterface
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('UnLock Number');
-        $this->logger->debug('UnLock Number');
+        $this->_logger->debug('UnLock Number');
 
         $quoteItem = $observer->getQuoteItem();
         if ($quoteItem){
@@ -175,12 +175,10 @@ class UnlockNumberObserver implements ObserverInterface
             
                                 $requestData['msisdn'] = $this->_generalConfigHelper->getCustomerNumber();
                                 $requestData['channelid'] = $this->_simPurchaseHelperData->getNumberLockUnlockChannelId();
-                                $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();
-            
-                                $requestExtraData['VANITY_MSISDN'] = '964'.$additionalOptions['selected_number']['value'];
-                                $requestExtraData['REASON'] = 'The payment is declined';
-                                $requestData['extra_data'] = $this->_json->serialize($requestExtraData);
-                                $requestDataJson = $this->_json->serialize($requestData);
+                                $requestData['action'] = $this->_simPurchaseHelperData->getNumberUnLockAction();            
+                                $requestData['extra_data']['VANITY_MSISDN'] = '964'.$additionalOptions['selected_number']['value'];
+                                $requestData['extra_data']['REASON'] = 'The payment is declined';
+                                $requestDataJson = trim($this->_json->serialize($requestData));
                                 $logger->info('Request Data Json');
                                 $logger->info(print_r($requestDataJson, true));
             
@@ -198,6 +196,7 @@ class UnlockNumberObserver implements ObserverInterface
                                     CURLOPT_ENCODING => "",
                                     CURLOPT_MAXREDIRS => 10,
                                     CURLOPT_TIMEOUT => 1,
+                                    CURLOPT_FOLLOWLOCATION => true,
                                     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
                                     CURLOPT_CUSTOMREQUEST => "POST",
                                     CURLOPT_POSTFIELDS => $requestDataJson,
@@ -211,25 +210,26 @@ class UnlockNumberObserver implements ObserverInterface
                                 $logger->info(print_r($error, true));
     
                                 if ($error) {
+                                    $this->_messageManager->addErrorMessage(__($error));
                                     return $this;
                                 } else {
                                     if ($response) {
                                         $responseDataDecoded = $this->_json->unserialize($response);
                                         $logger->info($responseDataDecoded);
                                         if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
-                                            $this->messageManager->addSuccessMessage(__("Your selected number (%1) has been removed.", $data['number']));
+                                            $this->_messageManager->addSuccessMessage(__("Your previously selected number (%1) has been unlocked and removed from the cart.", $data['number']));
                                         } else {
-                                            $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                                            $this->_messageManager->addErrorMessage(__($responseDataDecoded['resultdesc']));
                                         }
                                     } else {
-                                        $this->messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
+                                        $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
                                     }
                                     return $this;
                                 }
                             } catch (\Exception $e) {
-                                $this->messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
-                                $this->logger->critical('UnLock Number error!');
-                                $this->logger->critical($e);
+                                $this->_messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
+                                $this->_logger->critical('UnLock Number error!');
+                                $this->_logger->critical($e);
                                 $logger->info('UnLock Number error!', ['exception' => $e]);
                                 return $this;
                             }

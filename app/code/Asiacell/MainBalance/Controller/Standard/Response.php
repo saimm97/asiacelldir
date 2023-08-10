@@ -67,7 +67,7 @@ class Response extends \Asiacell\MainBalance\Controller\MainBalanceAbstract impl
                     $mainBalancePayment->save();
     
                     // Save a comment in Order for showing status and transaction ID.
-                    $comment = 'Asiacell User Msisdn: '. $postData['msisdn'].'Available Balance Before Order Place: '.$postData['available_balance'];
+                    $comment = 'Asiacell User Msisdn: '. $postData['msisdn'].' Available Balance Before Order Place: '.$postData['available_balance'];
                     $commentData = array(
                         'parent_id' => $id,
                         'is_customer_notified' => 0,
