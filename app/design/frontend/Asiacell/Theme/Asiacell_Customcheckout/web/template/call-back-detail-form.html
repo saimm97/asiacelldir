@@ -10,6 +10,10 @@
                 <input id="entry-lastname" name="entry-lastname" type="text" data-bind="attr: {value: customerLastName}" class="form-control input-text required-entry">
                 <label for="entry-lastname" data-bind="i18n: 'Last Name'"></label>
             </div>
+            <div class="mb-3 form-floating field field-set field-name-lastname required">
+                <input id="entry-phone" name="entry-phone" type="number" onKeyPress="if(this.value.length==10) return false;" data-bind="attr: {value: customerLastName}" class="form-control input-text required-entry">
+                <label for="entry-phone" data-bind="i18n: 'Phone'"></label>
+            </div>
             <div class="form-floating field field-set field-name-dob required">
                 <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="attr: {placeholder: ''}, datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob">
                 <label for="manual-entry-dob" translate="'Date of Birth'"></label>

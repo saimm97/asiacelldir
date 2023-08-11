@@ -17,11 +17,13 @@ use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Newsletter\Model\SubscriberFactory;
 use Magento\Customer\Model\Metadata\FormFactory;
 use Magento\Customer\Api\Data\RegionInterfaceFactory;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
 
 /**
  * Webkul Marketplace Account BecomesellerPost Controller.
  */
-class Createpost extends Action
+class Createpost extends Action implements CsrfAwareActionInterface
 {
     
      /**
@@ -226,6 +228,23 @@ class Createpost extends Action
             $this->getRequest()->getParam('default_shipping', false)
         );
         return $addressDataObject;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(
+        RequestInterface $request
+    ): ?InvalidRequestException {
+        return null;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
     }
 
     /**
