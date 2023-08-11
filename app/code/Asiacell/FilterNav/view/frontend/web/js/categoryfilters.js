@@ -1,5 +1,8 @@
 require(['jquery','mage/translate'], function($) {
-    $('.mst-nav__state-filter').prepend(`<strong>${$.mage.__("Catalogue")}</strong>`);
+    if (!$('ol.items > li.item.mst-nav__state-filter strong:contains("Catalogue")').length) {
+        $('ol.items:has(li.item.mst-nav__state-filter)').before(`<strong class="catalogue-text">${$.mage.__("Catalogue")}</strong>`);
+    }
+
     $('.filter-label').css('display','block');
     $('.filter-options-content').hide();
 
