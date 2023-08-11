@@ -17,6 +17,7 @@ $helper = $this->helper(Magento\Msrp\Helper\Data::class);
 $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinimalPriceLessMsrp($product);
 $checkForLabel='';
 ?>
+<?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data'); ?>
 <?php if ($_options = $block->getOptionList()): ?>
     <?php foreach ($_options as $_option): ?>
         <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option);
@@ -39,7 +40,7 @@ $checkForLabel='';
                             <?= $block->escapeHtml($block->getProductName()) ?>
                         <?php endif; ?>
                     </strong>
-                    <?php if ($_options = $block->getOptionList()): ?>
+                    <?php if ($_options = $block->getOptionList()): ?><?php //echo "<pre>"; print_r($_options); ?>
                         <dl class="item-options">
                             <?php foreach ($_options as $_option): ?>
                                 <?php
@@ -64,7 +65,11 @@ $checkForLabel='';
                                         <!-- $block->escapeHtml($_formatedOptionValue['full_view']) -->
                                         <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
                                     <?php else : ?>
+                                        <?php if ($checkForLabel == 'number price') { ?>
+                                            <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
+                                       <?php }else{ ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
+                                        <?php } ?>                                    
                                     <?php endif; ?>
 
                                 </dd>
@@ -86,7 +91,7 @@ $checkForLabel='';
                 </div>
             </td>
         </tr>
-
+      
 
     <?php }else{ ?>
         <tr class="item-info">
@@ -206,4 +211,12 @@ $checkForLabel='';
     </tr>
     <?php } ?>
 </tbody>
+
+<script>
+    require(["jquery"],function($){
+   var checkcart='<?php echo $checkForLabel; ?>';
+   console.log(checkcart);
+   if (checkcart != 'sim cat id') { $("#shopping-cart-table").addClass("addedproduct"); }else{ $("#shopping-cart-table").removeClass("addedproduct");  }
+});
+</script>
 

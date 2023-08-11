@@ -1,10 +1,5 @@
 <?php if ($block->getMobileNumber()) { $is_mobile="true"; } else { $is_mobile="false"; }?>
-<?php if ($block->getCustomer()->getEmail()) {
-    $is_email="true";
-} else {
-    $is_email="false";
-}
- ?>
+
 <div id="nameresponce4"></div>
 <div class="block block-dashboard-info">
    <!--  <div class="block-title"><strong><?= $block->escapeHtml(__('Account Information')) ?></strong></div> -->
@@ -38,7 +33,7 @@
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
                         <div class="control countryflage">
                             <input type="hidden" id="country_code" name="country_code" value="964">
-                            <input type="text" name="mobile_number" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="7" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="text" name="mobile_number" oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
                             
                         </div>
                           
@@ -130,14 +125,16 @@
                 </a>
             </strong>
             <div class="box-content">
-                            <p>
+            <p>
                 <span><?= $block->escapeHtml(__('First Name')) ?></span>
                 <?= $block->escapeHtml($block->getCustomer()->getFirstname()) ?><br>                
             </p>
+<!-- 
             <p>
-                <span><?= $block->escapeHtml(__('Last Name')) ?></span>
-                <?= $block->escapeHtml($block->getCustomer()->getLastname()) ?><br>                
-            </p>
+                <span><?php //$block->escapeHtml(__('Last Name')) ?></span>
+                <?php //$block->escapeHtml($block->getCustomer()->getLastname()) ?><br>                
+            </p> -->
+
             <p>
                 <span><?= $block->escapeHtml(__('Mobile Number')) ?></span>
                 <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>               

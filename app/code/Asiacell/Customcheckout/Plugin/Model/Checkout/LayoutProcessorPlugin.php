@@ -16,8 +16,8 @@ class LayoutProcessorPlugin
         $jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']['children']
         ['shippingAddress']['children']['shipping-address-fieldset']['children']['street'] = [
             'component' => 'Magento_Ui/js/form/components/group',
-            //'label' => __('Street Address'), I removed main label
-            'required' => false, //turn false because I removed main label
+            'label' => __('Street Address'), //I removed main label
+            'required' => true, //turn false because I removed main label
             'dataScope' => 'shippingAddress.street',
             'provider' => 'checkoutProvider',
             'sortOrder' => 60,

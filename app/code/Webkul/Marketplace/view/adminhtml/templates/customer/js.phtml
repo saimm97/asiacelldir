@@ -13,7 +13,7 @@
 $sellerData = $block->getSellerData();
 if(array_key_exists('attachment',$sellerData)){
 $attachments = explode(',',$sellerData['attachment']);
-if(is_array($attachments) && count($attachments)>1){
+if(is_array($attachments) && ($attachments[0] != '')){
 ?>
     <div class="admin__fieldset">
         <div class="admin__field ">

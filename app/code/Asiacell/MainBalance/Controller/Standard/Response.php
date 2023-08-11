@@ -80,6 +80,7 @@ class Response extends \Asiacell\MainBalance\Controller\MainBalanceAbstract impl
                     $_comment = $this->_comment;
                     $_comment->setData($commentData);
                     $_comment->save();
+                    
                     $returnUrl = $this->_mainBalanceHelper->getUrl('checkout/onepage/success');
     
                     $order = $this->getOrder();
@@ -87,6 +88,26 @@ class Response extends \Asiacell\MainBalance\Controller\MainBalanceAbstract impl
                     $this->saveLog("Order Payment Object");
                     $this->saveLog($payment->getData());
                     $this->_mainBalancePaymentMethod->postProcessing($order, $payment, $postData);
+
+                    if ($order->canInvoice()) {
+                        $invoice = $this->_invoiceService->prepareInvoice($order);
+                        $invoice->register();
+                        $invoice->save();
+                        $transactionSave = $this->_transaction->addObject(
+                            $invoice
+                        )->addObject(
+                            $invoice->getOrder()
+                        );
+                        $transactionSave->save();
+                        $this->_invoiceSender->send($invoice);
+
+                        //send notification code
+                        $order->addCommentToStatusHistory(
+                            __('Notified customer about invoice #%1.', $invoice->getId())
+                        )
+                        ->setIsCustomerNotified(true)
+                        ->save();
+                    }
                 } else {
                     $returnUrl = $this->_mainBalanceHelper->getUrl('main_balance/available/cancel');
                 }

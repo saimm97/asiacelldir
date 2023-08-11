@@ -24,6 +24,7 @@
                     <argument name="css_class" xsi:type="string">cart_sidebar</argument>
                 </arguments>
             </block>
+         <referenceBlock name="checkout.cart.giftcardaccount" remove="true"/>
         </referenceContainer>
         <move element="checkout.cart.form" destination="checkout.cart.wrap" after="checkout.cart.title" />
         <move element="page.main.title" destination="checkout.cart.title" before="-" />
@@ -76,5 +77,6 @@
                 </argument>
             </arguments>
         </referenceBlock>
+
     </body>
 </page>

@@ -5,7 +5,7 @@
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
     $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
-    
+
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
 
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
@@ -152,7 +152,6 @@
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
                                             <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
-                                            <div class="error field-error contact-number-error d-none"><?= $block->escapeHtmlAttr(__('Enter Asiacell number')); ?></div>
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
                                         </div>
                                         <div class="payment_method purchase_options" style="display:none;">
@@ -211,7 +210,7 @@
                                                     <div class="col col-5 row-title product-reservation-price">
                                                         <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
                                                     </div>
-                                                     
+
                                                     <div class="col col-7 row-values text-align-right product-reservation-price">
                                                         <span class="order-info-data"><?= $reservationFee." ".$currencyCode; ?></span>
                                                         <input type="hidden" value="<?= $reservationFee ?>" class="order-number-reservation" />
@@ -392,10 +391,7 @@
                 if(selectedOpt){
                     var validationErr = 0;
                     if(selectedOpt=='reservation'){
-                        if(contactNum==""){
-                            $('.contact-number-error').removeClass('d-none');
-                            validationErr = 1;
-                        }else if (contactNum.length < 10){
+                        if (contactNum!="" && contactNum.length < 10){
                             $('.contact-number-error').addClass('d-none');
                             $('.contact-number-length-error').removeClass('d-none');
                             validationErr = 1;

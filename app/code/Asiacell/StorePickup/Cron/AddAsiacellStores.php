@@ -89,6 +89,7 @@ class AddAsiacellStores
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
             CURLOPT_TIMEOUT => 1,
+            CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "POST",
             CURLOPT_POSTFIELDS => $requestDataJson,
@@ -107,24 +108,12 @@ class AddAsiacellStores
             $responseDataDecoded = $this->_json->unserialize($response);
             $this->saveLog('Response Data Unserialized');
             $this->saveLog($responseDataDecoded);
-            if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
+            if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
                 try {
                     $model = $this->_storelocatorFactory->create();
                     $storelocatorCollection = $model->getCollection();
                     $storelocatorCollection->addFieldToSelect(['shopid']);
                     $shopIds = $storelocatorCollection->getData();
-                    /* $testJson = '{
-                        "resultcode": 0,
-                        "resultdesc": "successfully",
-                        "Id": "7601a55849b546458a63cbd8d37b63f2",
-                        "Result": [
-                            {"id":11020,"open":true,"name":{"ar":"متجر اسيا سليمانية","en":"ASIA store / Sulaymaniyah","ku":"ASIA store / Sulaymaniyah","sw":null},"city_id":5013,"city":{"ar":"سليمانية","en":"Sulaymaniyah","ku":"سلێمانیە","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}},
-                            {"id":10817,"open":true,"name":{"ar":"متجر اسيا بغداد","en":"ASIA store / Baghdad","ku":"ASIA store / Baghdad","sw":null},"city_id":1,"city":{"ar":"بغداد","en":"Baghdad","ku":"به غدا","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}},
-                            {"id":11015,"open":true,"name":{"ar":"متجر اسيا نجف","en":"ASIA store / Najaf","ku":"ASIA store / Najaf","sw":null},"city_id":5007,"city":{"ar":"نجف","en":"Al Najaf","ku":"نجف","sw":null},"location":{"latitude":33.29492306856662,"longitude":44.430303764775836}}
-                        ]
-                    }';
-                    $responseDataDecoded = $this->_json->unserialize($testJson); */
-                    //$this->saveLog($responseDataDecoded);
                     $storesResult = $this->prepareData($responseDataDecoded, $shopIds);
                     if (!empty($storesResult)) {
                         foreach ($storesResult as $store) {
