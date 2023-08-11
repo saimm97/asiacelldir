@@ -10,8 +10,10 @@
 $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
-
-
+<?php $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer'); 
+ $_customer=$customerBlock->getCustomerData();    
+$mobileNumber=$_customer->getCustomAttribute('mobile_number')->getValue();
+?>
 <?php if (trim($googleMapsApiKey) != '') { ?>
     <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
 <?php } ?>
@@ -89,7 +91,7 @@ $regionProvider = $block->getRegionProvider();
                 <input type="hidden"
                        name="telephone"
                        placeholder="Phone Number"
-                       value="<?= $block->escapeHtml($block->getAddress()->getTelephone()) ?>"
+                       value="<?= $mobileNumber; ?>"
                        title="<?= $block->escapeHtml(__('Phone Number')) ?>"
                        class="input-text form-control <?= /* @noEscape */ $phoneValidationClass ?>"
                        id="telephone"/>
