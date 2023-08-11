@@ -236,7 +236,7 @@ class Data extends AbstractHelper
             }
             $step = 3;
             $api_request = '{ 
-                "msisdn": "9647701180504", 
+                "msisdn": "'.str_replace("+", "", $reciver).'",
                 "senderid": "'.$sender_name.'", 
                 "languageid": "3",
                 "comment": "ihorizone-service",

@@ -32,8 +32,6 @@ $shopUrl = 'javascript:void(0);';
                     $shopTitle = $shopData['shop_title'];
                 } else if (isset($shopData['shop_url'])) { 
                     $shopTitle = ucfirst($shopData['shop_url']);
-                } else {
-                    $shopTitle = 'Default Title';
                 }
                 if (isset($shopData['shop_url'])) {
                     $shopUrl = 'marketplace/seller/profile/shop/'.$shopData['shop_url'];

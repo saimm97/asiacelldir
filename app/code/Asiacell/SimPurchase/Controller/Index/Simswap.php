@@ -15,6 +15,7 @@ use Magento\Quote\Model\Quote\AddressFactory;
 use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
+use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
 
 
@@ -34,6 +35,16 @@ class Simswap extends \Magento\Framework\App\Action\Action
     protected $addressRepository;
     protected $categoryCollectionFactory;
 
+    /**
+     * @var PsrLoggerInterface
+     */
+    private $_logger;
+
+
+    /**
+     * @param PsrLoggerInterface $logger
+     */
+
     public function __construct(
         Context $context,
         ResponseInterface $response,
@@ -48,8 +59,8 @@ class Simswap extends \Magento\Framework\App\Action\Action
         AddressFactory $addressFactory,
         AddressInterfaceFactory $addressInterfaceFactory,
         AddressRepositoryInterface $addressRepository,
-        CategoryCollectionFactory $categoryCollectionFactory
-
+        CategoryCollectionFactory $categoryCollectionFactory,
+        PsrLoggerInterface $logger
     ) {
         $this->response = $response;
         $this->objectManager = $objectManager;
@@ -64,6 +75,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
         $this->addressInterfaceFactory = $addressInterfaceFactory;
         $this->addressRepository = $addressRepository;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
+        $this->_logger = $logger;
         parent::__construct($context);
 
     }
@@ -80,6 +92,8 @@ class Simswap extends \Magento\Framework\App\Action\Action
             $categoryCollection->setPageSize(1);
 
             $categoryId = $categoryCollection->getFirstItem()->getId();
+            $this->saveLog('Fetched category ID');
+            $this->saveLog($categoryId);
 
             $productCollection = $this->productCollectionFactory->create();
             $productCollection->addCategoriesFilter(['eq' => $categoryId]);
@@ -87,6 +101,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
             $productCollection->setPageSize(1);
 
             $product = $productCollection->getFirstItem();
+            $this->saveLog('Fetched Product');
             $customer = $this->customerSession->getCustomer();
             $store = $this->storeManager->getStore();
 
@@ -98,16 +113,20 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 $customerId = $customer->getId();
                 $customer = $this->customerRepository->getById($customerId);
                 $quote->assignCustomer($customer);
+                $this->saveLog('Logged in customer ID');
+                $this->saveLog($customerId);
             }{
                 $guestEmail = $simswapDetails['email'];
                 $quote->setCustomerEmail($guestEmail);
                 $quote->setCustomerIsGuest(1);
+                $this->saveLog('Guest Customer');
+                $this->saveLog($guestEmail);
             }
 
             $quote->addProduct($product);
 
             if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
-                $region_id = "";
+                $region_id = $simswapDetails['region'];
             }else{
                 $region_id = $simswapDetails['region_id'];
             }
@@ -123,8 +142,11 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 'region_id' => $region_id
             ];
 
+            $this->saveLog('Address Data');
+            $this->saveLog($addressData);
 
             $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
+            $this->saveLog('Successful address factory');
 
             $quote->getShippingAddress()->importCustomerAddressData($address);
             $quote->getBillingAddress()->importCustomerAddressData($address);
@@ -132,6 +154,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
             if ($this->customerSession->isLoggedIn() && isset($simswapDetails['save_to_address_book_flag']) && $simswapDetails['save_to_address_book_flag'] == "true") {
                 $address->setCustomerId($customerId);
                 $this->addressRepository->save($address);
+                $this->saveLog('Logged in customer save to address book');
             }
 
             if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
@@ -139,12 +162,17 @@ class Simswap extends \Magento\Framework\App\Action\Action
             }else{
                 $shippingMethod = 'delivery_fee_delivery_fee';
             }
+            $this->saveLog('Shipping method');
+            $this->saveLog($shippingMethod);
 
             $paymentMethod = $simswapDetails['payment-mode'];
+            $this->saveLog('Payment method');
+            $this->saveLog($paymentMethod);
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
             $quote->collectTotals()->save();
+            $this->saveLog('Successful saved quote');
 
 //            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
 //                $quoteShippingAddress = $quote->getShippingAddress();
@@ -157,13 +185,32 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
 
             $order = $this->orderManagement->placeOrder($quote->getId());
+            $this->saveLog('Successful Order placement');
+            $this->saveLog($quote->getId());
+
             $quote->removeAllItems()->save();
+            $this->saveLog('Cart items removal');
+
             $successUrl = '/checkout/onepage/success';
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
-            dd($e);
+            $this->saveLog('Sim Swap Exception!');
+            $this->saveLog($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }
+    }
+
+    /**
+     * Print log
+     *
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SimSwapLogs.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('SimSwap => ' . print_r($data, true));
     }
 }

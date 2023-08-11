@@ -87,6 +87,8 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $this->order_id = $params["fields"]['order_id'];
         $order = $this->_orderRepository->create()->loadByIncrementId($this->order_id);
         $orderItems = $order->getAllVisibleItems();
+        $this->saveLog("Order Items");
+        $this->saveLog(count($orderItems));
 
         if (!$this->getRequest()->isAjax()) {
             $this->_cancelPayment();
