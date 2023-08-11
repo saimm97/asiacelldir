@@ -44,6 +44,10 @@ class Customer extends Template
 		}
 
 	}
+	public function getCustomerData(){
+		 $customer = $this->customerRepository->getById($this->getCusId());
+		 return $customer;
+	}
 	 /**
      * Check if customer is logged
      *
