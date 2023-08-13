@@ -16,10 +16,14 @@ use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
 
 
-class Simswap extends \Magento\Framework\App\Action\Action
+
+class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
     protected $objectManager;
     protected $productRepository;
@@ -80,6 +84,23 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(
+        RequestInterface $request
+    ): ?InvalidRequestException {
+        return null;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
+    }
+
     public function execute()
     {
         $simswapDetails = $this->getRequest()->getPostValue();
@@ -125,12 +146,6 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
             $quote->addProduct($product);
 
-            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
-                $region_id = $simswapDetails['region'];
-            }else{
-                $region_id = $simswapDetails['region_id'];
-            }
-
             $addressData = [
                 'firstname' => $simswapDetails['firstname'],
                 'lastname' => $simswapDetails['lastname'],
@@ -139,7 +154,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],
                 'telephone' => $simswapDetails['telephone'],
-                'region_id' => $region_id
+                'region_id' => $simswapDetails['custom_region']
             ];
 
             $this->saveLog('Address Data');
