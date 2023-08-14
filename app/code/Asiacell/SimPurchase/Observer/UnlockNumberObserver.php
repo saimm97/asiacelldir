@@ -217,7 +217,7 @@ class UnlockNumberObserver implements ObserverInterface
                                         $responseDataDecoded = $this->_json->unserialize($response);
                                         $logger->info($responseDataDecoded);
                                         if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
-                                            //$this->_messageManager->addSuccessMessage(__("Your previously selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
+                                            $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
                                         } else {
                                             //$this->_messageManager->addErrorMessage(__($responseDataDecoded['resultdesc']));
                                         }
