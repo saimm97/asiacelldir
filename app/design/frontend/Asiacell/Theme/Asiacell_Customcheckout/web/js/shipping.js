@@ -81,6 +81,7 @@ define([
          * @return {exports}
          */
         initialize: function () {
+            $.localStorage.set('is-initial-loading', true);
             var self = this,
                 hasNewAddress,
                 fieldsetName = 'checkout.steps.shipping-step.shippingAddress.shipping-address-fieldset';
@@ -161,8 +162,6 @@ define([
                 });
                 shippingRatesValidator.initFields(fieldsetName);
             });
-
-            $.localStorage.set('is-initial-loading', true);
 
             return this;
         },
@@ -332,13 +331,32 @@ define([
             if ($.localStorage.get('is-initial-loading')) {
                 if (quote.shippingMethod()) {
                     if (quote.shippingMethod()['method_code'] === 'storepickup') {
-                        $('#checkout-step-shipping .field.addresses').hide();
-                        $('#checkout-step-shipping #opc-new-shipping-address').hide();
-                        $('#checkout-step-shipping #shipping-new-address-form').hide();
-                        $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
-                        $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
-                        $('#checkout-step-shipping .opc-help-cms').hide();
-                        $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                        console.log("selected");
+                        $.localStorage.set('is-not-display-address-method-clicked', true);
+                        if (!$('#checkout-step-shipping .field.addresses').length) {
+                            var interval1 = setInterval(function(){
+                                if ($('#checkout-step-shipping .field.addresses').length) {
+                                    clearInterval(interval1);
+                                    console.log("interval if selected");
+                                    $('#checkout-step-shipping .field.addresses').hide();
+                                    $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                                    $('#checkout-step-shipping #shipping-new-address-form').hide();
+                                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                                    $('#checkout-step-shipping .opc-help-cms').hide();
+                                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                                }
+                            }, 100);
+                        } else {
+                            console.log("else selected");
+                            $('#checkout-step-shipping .field.addresses').hide();
+                            $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                            $('#checkout-step-shipping #shipping-new-address-form').hide();
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                            $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                            $('#checkout-step-shipping .opc-help-cms').hide();
+                            $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                        }
                     }
                 }
                 $.localStorage.set('is-initial-loading', false);

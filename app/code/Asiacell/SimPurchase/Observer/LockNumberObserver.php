@@ -105,6 +105,7 @@ class LockNumberObserver implements ObserverInterface
     {
         $data = $this->_request->getParams();
         $validatePostData = $this->validatePostData($data);
+        $redirectUrl = $this->_simPurchaseHelperData->getBaseUrl();
 
         // To unlock Number
         if ($validatePostData) {
@@ -164,14 +165,15 @@ class LockNumberObserver implements ObserverInterface
                         $responseDataDecoded = $this->_json->unserialize($response);
                         $this->saveLog($responseDataDecoded);
                         if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
-                            $this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been locked and addeded to cart suceessfully.", $data['number']));
-                        } else {
-                            $this->_messageManager->addErrorMessage(__($responseDataDecoded['resultdesc']));
+                            return $this;
+                            //$this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been locked and addeded to cart suceessfully.", $data['number']));
+                        } else {        
+                            $this->_messageManager->addErrorMessage(__('Your seleted number (%1) already locked. Please select other numbers.', $data['number']));                            
                         }
                     } else {
                         $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
                     }
-                    return $this;
+                    $observer->getControllerAction()->getResponse()->setRedirect($redirectUrl);
                 }
             } catch (\Exception $e) {
                 $this->_messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
@@ -179,7 +181,7 @@ class LockNumberObserver implements ObserverInterface
                 $this->_logger->critical($e);
                 $this->saveLog('Number Lock Exception!');
                 $this->saveLog($e);
-                return $this;
+                $observer->getControllerAction()->getResponse()->setRedirect($redirectUrl);
             }
         }
     }

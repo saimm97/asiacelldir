@@ -291,8 +291,8 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
             $registerType = $this->getRequest()->getParam('type_reg');
 
             if (($registerType =='mobile' || $registerType =='default')) {
-                $password = $password ? $password : 'Asiacell123/';
-                $confirmation = $confirmation ? $confirmation : 'Asiacell123/';
+                $password = $password ? $password : $mobile.'T/';
+                $confirmation = $confirmation ? $confirmation : $mobile.'T/';
                 if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
                     $customer->setEmail($mobile . '@asiacell.com');
                 }
