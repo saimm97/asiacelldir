@@ -10,11 +10,10 @@
  * @author Magedelight <info@magedelight.com>
  */
 -->
-
 <div class="store-container-inner" data-bind="visible: canVisibleBlock(), variable: isVisibleStoreContainer">
     <label class="pickup-store-label" ><span id="pickup-store" data-bind="i18n: 'Select Store'"></span></label>
     <select name="pickup_store"
-            class="required-entry"
+            class="required-entry storepickup-selector"
             datascope="shippingAddress.pickup_store"
             data-validate="{required:true}"
             data-bind="
@@ -25,6 +24,7 @@
                       value: storeOptionValue,
                       event: {change: changeStore(storeOptionValue)}">
     </select><br>
+    <span class="d-none storepickup-selector-error" data-bind="i18n: 'Please select store'"></span><br>
     <!-- ko if: isVisibleStoreInformation -->
     <div id="show-address">
         <div class="shipping-information-content">

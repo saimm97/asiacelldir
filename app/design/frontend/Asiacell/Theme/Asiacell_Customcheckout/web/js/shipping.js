@@ -331,13 +331,13 @@ define([
             if ($.localStorage.get('is-initial-loading')) {
                 if (quote.shippingMethod()) {
                     if (quote.shippingMethod()['method_code'] === 'storepickup') {
-                        console.log("selected");
+                        //console.log("selected");
                         $.localStorage.set('is-not-display-address-method-clicked', true);
                         if (!$('#checkout-step-shipping .field.addresses').length) {
                             var interval1 = setInterval(function(){
                                 if ($('#checkout-step-shipping .field.addresses').length) {
                                     clearInterval(interval1);
-                                    console.log("interval if selected");
+                                    //console.log("interval if selected");
                                     $('#checkout-step-shipping .field.addresses').hide();
                                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                                     $('#checkout-step-shipping #shipping-new-address-form').hide();
@@ -348,7 +348,7 @@ define([
                                 }
                             }, 100);
                         } else {
-                            console.log("else selected");
+                            //console.log("else selected");
                             $('#checkout-step-shipping .field.addresses').hide();
                             $('#checkout-step-shipping #opc-new-shipping-address').hide();
                             $('#checkout-step-shipping #shipping-new-address-form').hide();
@@ -440,6 +440,14 @@ define([
          * Set shipping information handler
          */
         setShippingInformation: function () {
+            if (quote.shippingMethod()['method_code'] === "storepickup") {
+                if ($(".storepickup-selector").val() === '') {
+                    $(".storepickup-selector-error").removeClass("d-none");
+                    return false;
+                } else {
+                    $(".storepickup-selector-error").addClass("d-none");
+                }
+            }
             if (this.validateShippingInformation()) {
                 quote.billingAddress(null);
                 checkoutDataResolver.resolveBillingAddress();
@@ -486,61 +494,63 @@ define([
                 emailValidationResult = Boolean($(loginFormSelector + ' input[name=username]').valid());
             }
 
-            if (this.isFormInline) {
-                this.source.set('params.invalid', false);
-                this.triggerShippingDataValidateEvent();
+            if (quote.shippingMethod()['method_code'] !== 'storepickup') {
+                if (this.isFormInline) {
+                    this.source.set('params.invalid', false);
+                    this.triggerShippingDataValidateEvent();
 
-                if (!quote.shippingMethod()['method_code']) {
-                    this.errorValidationMessage(
-                        $t('The shipping method is missing. Select the shipping method and try again.')
+                    if (!quote.shippingMethod()['method_code']) {
+                        this.errorValidationMessage(
+                            $t('The shipping method is missing. Select the shipping method and try again.')
+                        );
+                    }
+
+                    if (emailValidationResult &&
+                        this.source.get('params.invalid') ||
+                        !quote.shippingMethod()['method_code'] ||
+                        !quote.shippingMethod()['carrier_code']
+                    ) {
+                        this.focusInvalid();
+
+                        return false;
+                    }
+
+                    shippingAddress = quote.shippingAddress();
+                    addressData = addressConverter.formAddressDataToQuoteAddress(
+                        this.source.get('shippingAddress')
                     );
-                }
 
-                if (emailValidationResult &&
-                    this.source.get('params.invalid') ||
-                    !quote.shippingMethod()['method_code'] ||
-                    !quote.shippingMethod()['carrier_code']
+                    //Copy form data to quote shipping address object
+                    for (field in addressData) {
+                        if (addressData.hasOwnProperty(field) &&  //eslint-disable-line max-depth
+                            shippingAddress.hasOwnProperty(field) &&
+                            typeof addressData[field] != 'function' &&
+                            _.isEqual(shippingAddress[field], addressData[field])
+                        ) {
+                            shippingAddress[field] = addressData[field];
+                        } else if (typeof addressData[field] != 'function' &&
+                            !_.isEqual(shippingAddress[field], addressData[field])) {
+                            shippingAddress = addressData;
+                            break;
+                        }
+                    }
+
+                    //if (customer.isLoggedIn() && !this.isMigrationOrder() && !this.isEsimOrder() && !this.isRawSimOrder()) {
+                    if (customer.isLoggedIn()) {
+                        shippingAddress['save_in_address_book'] = 1;
+                    }
+                    selectShippingAddress(shippingAddress);
+                } else if (customer.isLoggedIn() &&
+                    option &&
+                    option['is_region_required'] &&
+                    !quote.shippingAddress().region
                 ) {
-                    this.focusInvalid();
+                    messageContainer.addErrorMessage({
+                        message: $t('Please specify a regionId in shipping address.')
+                    });
 
                     return false;
                 }
-
-                shippingAddress = quote.shippingAddress();
-                addressData = addressConverter.formAddressDataToQuoteAddress(
-                    this.source.get('shippingAddress')
-                );
-
-                //Copy form data to quote shipping address object
-                for (field in addressData) {
-                    if (addressData.hasOwnProperty(field) &&  //eslint-disable-line max-depth
-                        shippingAddress.hasOwnProperty(field) &&
-                        typeof addressData[field] != 'function' &&
-                        _.isEqual(shippingAddress[field], addressData[field])
-                    ) {
-                        shippingAddress[field] = addressData[field];
-                    } else if (typeof addressData[field] != 'function' &&
-                        !_.isEqual(shippingAddress[field], addressData[field])) {
-                        shippingAddress = addressData;
-                        break;
-                    }
-                }
-
-                //if (customer.isLoggedIn() && !this.isMigrationOrder() && !this.isEsimOrder() && !this.isRawSimOrder()) {
-                if (customer.isLoggedIn()) {
-                    shippingAddress['save_in_address_book'] = 1;
-                }
-                selectShippingAddress(shippingAddress);
-            } else if (customer.isLoggedIn() &&
-                option &&
-                option['is_region_required'] &&
-                !quote.shippingAddress().region
-            ) {
-                messageContainer.addErrorMessage({
-                    message: $t('Please specify a regionId in shipping address.')
-                });
-
-                return false;
             }
 
             if (!emailValidationResult) {
