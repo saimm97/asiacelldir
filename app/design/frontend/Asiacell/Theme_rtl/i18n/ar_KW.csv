@@ -15317,5 +15317,295 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Please enter a date from the past.","Please enter a date from the past.",lib,web
 "custom.definition","custom.definition",lib,web
 "component.behaviours","component.behaviours",lib,web
-"Subscribe","سەبسکرایب بکەن"
-"Add to Cart","زیادی بکە بۆ کارتەکە"
+Price Filter,فلتەری نرخ
+High to Low,لە سەرتا تا لە خوێندنەوە
+Low to High,لە خوێندنەوە تا لە سەرتا
+Back to Top,گەڕانەوە بۆ سەرەوە
+All Devices,هەموو ئامرازەکان
+Color,ڕەنگ
+Features,تایبەتمەندیەکان
+Format,شێواز
+Purpose,ئەویش
+Storage,تخزینەکان
+Online Exclusive,تایبەتمەندییەکی تایبەت بۆ فرۆشتن لە ڕاگیراوە
+Show in-stock only,نیشاندانی تەنها کاڵاکانی لە کۆگای دەستپێکراو
+Subscribe for our Newsletter,بەشداری لە نیشانیاندنی ئەمانەوەی تازە
+Enter your email ID,ناونیشانی ئیمەیلەکەت بنووسە
+Catalogue,کاتالۆگ
+Mobile,مۆبایل
+Accessories,زیادکراوەکان
+Routers,پەرەوەرەران
+Mi-fi devices,ئامێرەکانی وانەکراوی ئینتەرنێت (Mi-Fi)
+Lifestyle products,ئامێرەکانی پێشنیاری زندان
+Virtual products/digital vouchers,ئامێرەکانی شێوازی بیرکاری/گواستنامەی ژمارەیی
+B2B Products,ئامێرەکانی کارەکان بۆ کارەکان (B2B)
+All Phones,هەموو تەلەفونەکان
+Don't Have an Account?,هیچ حسابێک نییە؟
+Register Here,تۆماربوون لێرە
+Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل
+Enter Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل بنووسە
+Vendor Profile Registration,تۆمارکردنی پرۆفایلی فرۆشەندەر
+Public Profile Registration,تۆمارکردنی پرۆفایلی عام
+Please Select a Profile Type Registration,تکایە جۆری پرۆفایلەکەت هەڵبژێرە بۆ تۆمارکردن
+You need to agree Asiacell's Terms and Conditions,پێویستە پەیوەندیمانی ئاسیاسێلەکە قبول بکەیت لەگەڵ شێوازەکان و ئەڵکەکان
+I agree with AsiaCell,من قبولم ئاسیاسێڵ
+Enter your mobile number or email to continue,ژمارەی مۆبایلەکەت یان ئیمەیلەکەت بنووسە بۆ پشتگوێ خستن
+Enter a valid mobile number to continue,ژمارەی مۆبایلی دروست بنووسە بۆ پشتگوێ خستن
+Send OTP,ناردنی کۆدی دەستنیشان (OTP)
+Register,تۆمارکردن
+Enter the OTP received on your mobile number,کۆدی دەستنیشانی ئەوەی کە لە ژمارەی مۆبایلەکەت داواکراوە بنووسە
+Verification PIN sent to,کۆدی دەستنیشانی پشتگوێی نێردرا بۆ
+Enter the PIN,کۆد بنووسە:
+VERIFY,پشتگوێی بکەوە
+Resend PIN,ناردنی کۆدی دواتر
+Verification Failed! Incorrect PIN,سەرکەوتوو نەبوو لە پشتگوێی دەستنیشانی! کۆدی نادرووستە
+Login Successfull,داخستن بە سەرکەوتووی داخرا
+Enter a Valid Email,تکایە ناونیشانی ئیمەیلەکەت دروست بنووسە
+Digits Allowed Only,تەنها ژمارەکان ڕێگەپێدراون
+Mobile Number Digits Length should be 7,پێویستە ژمارەی مۆبایلەکەت لە ٧ ژمارەبێت
+Enter Phone Number,ژمارەی مۆبایل بنووسە
+Enter Email,ئیمەیل بنووسە
+Enter Name,ناو بنووسە
+Enter a Valid Name,تکایە ناوی دروست بنووسە
+PHONE NUMBER,ژمارەی مۆبایل
+EMAIL,ئیمەیل
+NAME,ناو
+PASSWORD,تێپەڕەوشە
+CONFIRM PASSWORD,دڵنیاکردنەوەی تێپەڕەوشە
+Enter Password,تێپەڕەوشە بنووسە
+Confirm Password,دڵنیاکردنەوەی تێپەڕەوشە
+English,Kurdish
+EMAIL(OPTIONAL),ئیمەیل (ئاراستە)
+PHONE NUMBER(OPTIONAL),ژمارەی مۆبایل (ئاراستە)
+Buy Sim,خریدی سیمکرتەکە بکە
+Devices,ئامێرەکان
+Vendor Registration Form,فۆرمی تۆمارکردنی فرۆشەندەر
+Company Name,ناوی کۆمپانیا
+Owner First Name,ناوی یەکەمی خاوەندەکەر
+Owner Last Name,ناوی دروستی خاوەندەکەر
+Owner Mobile Number,ژمارەی مۆبایلی خاوەندەکەر
+Owner Email,ئیمەیلی خاوەندەکەر
+Type Of Firm,جۆری کۆمپانیا
+Validity of Registration (Date),ئامادەییەکی تۆمارکردن (بەروار)
+"Yes, I agree to",بەڵێ، من قبولم
+Shop URL For Your Marketplace Shop,ناونیشانی دوکانی تازەکانت لە ڕێگای ئینتەرنێت
+This field can't be Empty,ناتوانیت ئەم خانە بەتاڵ بگەیتە خاوەن
+Passwords don't match!,تێپەڕەوشەکان هاوشێوە نییە!
+Password should contain:,تێپەڕەوشە پێویستە دابین بووە:
+At least 8 characters,کمێک ٨ تیشەی تایبەتی هاتووە
+A Number,ژمارە
+A Special Character,پیتەی تایبەت
+An Alphabet,پیتەی ئەبجی
+seconds,چرکە
+EXPIRED,کاتێکی دواتر
+Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل
+OTP has been sent again. Please Enter the OTP.,کۆدی دەستنیشانی نوێیەکی دواتر نێردرا. تکایە کۆدی دەستنیشان بنووسە.
+OTP expired.,کۆدی دەستنیشانی کاتێکیان تەواوبوو.
+Please enter a valid number.,تکایە ژمارەی دروست بنووسە.
+Thank you for registering with us.,سوپاس بۆ تۆمارکردنی تۆ لەگەڵ ئیمان.
+Enter the OTP received on your mobile number.,کۆدی دەستنیشانی کۆدی ناردووەکراوە لە ژمارەی مۆبایلەکەت بنووسە.
+Verification Failed!,سەرکەوتوو نەبوو لە پشتگوێی دەستنیشان!
+Incorrect PIN,کۆدی دەستنیشان هەڵەی نادرووست
+Verify,پشتگوێی بکەوە
+We need to verify you with a PIN number,پێویستە لە ژیانی تۆ دڵنیا بکرێیتەوە بە بەکارهێنانی کۆدی دەستنیشان
+Please enter a valid mobile number.,تکایە ژمارەی مۆبایلی دروست بنووسە.
+Enter a valid registered customer email,تکایە ناونیشانی ئیمەیلی دروست بنووسە بۆ کڕیاری تۆمارکراو
+Customer already registered with email,کریار پێشتر تۆمارکراوە بە بەکارهێنانی ئیمەیل
+Seller is not Approved,فرۆشەندەر پەسەند نەکراوە
+MOBILE NUMBER,ژمارەی مۆبایل
+Sending the OTP to your Mobile Number,ناردنی کۆدی دەستنیشان (OTP) بۆ ژمارەی مۆبایلی تۆ
+Type of Firm,جۆری کۆمپانیا
+"Yes, I agree to",بەڵێ، من قبولم
+Already have account! click here to login,هەیەت حیوەڵی؟ کلیک لێرە بکە بۆ چوونەژوورەوە
+Mobile number avaliable,ژمارەی مۆبایل ئامادەیە
+Mobile number already exist,ژمارەی مۆبایل پێشتر هەبێت
+Congratulations! Shop name is available.,تۆ زۆریت! ناوی دوکان ئامادەیە.
+"Sorry! But this shop name is not available, please set another shop name.",ببورە! بەلێ، بەڵام ناوی دۆکانەکە ئامادەیە، تکایە ناوی دۆکانی تر دیاری بکە.
+Remove,لابردن
+5 Attachment (2 Mandatory),٥ پەیوەندی (٢ پێویستە)
+"allowed file type (pdf,doc,xls,docx) 2Mb",جۆری پەیوەندی داگرتن (pdf، doc، xls، docx) ٢Mb
+Change Number,گۆڕینی ژمارە
+Resend OTP,ناردنی کۆدی دەستنیشان (OTP) دواتر
+Otp has been sent again. Please Enter the Otp,کۆدی دەستنیشانی نوێیەکی دواتر نێردرا. تکایە کۆدی دەستنیشان بنووسە.
+You have entered a wrong code. Please try again,تۆ کۆدێکی هەڵە دانەیت. تکایە دووبارە هەول بەکرێت.
+Delivery Options,هەڵبژاردنەکانی نەووبوون
+Your Order Summary,پوختەی داواکاریت
+Your Cart,کارتی خۆت
+Your Details,وردەکاریت
+Explore More Offers,ئامرازی پشکنین
+English,Kurdish
+Explore More Offers,ئامرازی پشکنینی زیاتر
+Bag Total,کۆی کارت
+Edit,دەستکاری بکە
+Item(s),تایبەتمەندی (تایبەتمەندیەکان)
+OTP verified.,کۆدی دەستنیشان دڵنیابوو.
+You have entered a wrong code. Please try again.,تۆ کۆدی هەڵە دانەیت. تکایە دووبارە هەول بەکرێت.
+Thank you for Choosing AsiaCell!!,سوپاس بۆ هەڵبژاردنی ئاسیاسێڵ!
+Your order has been placed,داواکاریت پێشکرا
+Order Received,داواکاری پێشکرا
+Status:,حاڵت:
+Click here to view the ordered product,کلیک لێرە بکە بۆ بینینی کاڵای داواکراو
+Your Reference Number is:,ژمارەی نووسینی توندیت هەیە:
+Log In,چوونەژوورەوە
+Wrong Password,تێپەڕەوشەی هەڵە
+Wrong Details,وردەکاری هەڵە
+Per Month,بەمانگەیەک
+Select number,ژمارەیەک هەڵبژێر
+Add to bag,زیادکردن بۆ کارت
+ENTER PERSONAL DETAILS,دانانی وردەکارییەکانی تایبەتی
+Sim number to be swapped,ژمارەی سیمکرتە بۆ گۆڕینی
+Digits Allowed Only,تەنها ژمارەکان ڕێگەپێدراون
+Sim Number Digits Length should be 8,پێویستە ژمارەی سیمکرتەکە لە ٨ ژمارەبێت
+SIM NUMBER TO BE SWAPPED,ژمارەی سیمکرتە بۆ گۆڕینی
+CIVIL ID,ژمارەی ڕێنماییی پارێزگا
+Civil ID Digits Length should be 7,پێویستە ژمارەی ڕێنماییی پارێزگا لە ٧ ژمارەبێت
+You are eligible to use,تۆ ئامادەیت بە بەکارهێنان هەیە
+Pay rest from the following mode,باشتراکردنی باشتراکی دیاریکراو لە ژێر وضاعیتی خوارەوە
+Payment mode,وضاعیتی پارەدان
+Cash On Delivery,پارەدانی ناقد لە کاتی ناردن
+Terms and Conditions,شەرتووکە و ڕێزەکان
+Pickup from Store,گرتن لە دوکان
+Home Delivery,ناردن بۆ ناوخانە
+Telephone Digits Length should be 10,پێویستە ژمارەی تەلەفۆنەکە لە ١٠ ژمارەبێت
+"Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only",ئێستا! کڕیارانی ئاسیاسێڵ دەتوانن سیمکرتەکانی خۆیان بگۆڕن گرنگەیەکیان، ئەب جارەی ئاسیاسێڵی ئیلەکترۆنی بۆ تەنها
+through delivery service from Asiacell for limited fees.,بە گرتنەوەی خزمەتی ناردنەوە لە لای ئاسیاسێڵ بۆ هەرەمەنگای دیاریکراو.
+Company,کۆمپانیا
+Street,شارە
+Telephone,تەلەفۆن
+City,شار
+Postcode,کۆدی پۆستی
+Save to Address book,پاشەکەوت کردن لە کتێبخانەی ناونیشانی
+Country,وڵات
+SIM SWAP,گۆڕینی سیمکرتە
+Choose number type,جۆری ژمارە هەڵبژێرە
+Search numbers,ژمارە هەڵبژێرە
+Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
+Create my own,ژمارەی خۆم بەدەست بەکرێت
+Elite regular,جۆری نیشانی هەڵبژاردن
+Search,گەڕان
+Enter minimum of 3 digits,٣ ژمارە لە کەمترین بنووسە
+Enter minimum 4 digits to search,٤ ژمارە لە کەمترین بنووسە بۆ گەڕان
+Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
+Order Summary,پوختەی داواکاریت
+Contact number,ژمارەی پەیوەندی
+Reservation,خولەکردن
+Buy,کڕین
+card,کارت
+Cash,ناقد
+Type here,لێی بنووسە
+Price,نرخ
+Reservation Fee,ڕاجومەتی خولەکردن
+Phone number,ژمارەی مۆبایل
+Credit Card,کارتی پارەدان
+Proceed,ڕاگرتن
+Reservation Fee,ڕاجومەتی خولەکردن
+Signout,دەرچوون
+"Hi,",سڵاو،
+Order are not available.,داواکارییەکان بەردەست نین.
+All Order,هەموو داواکارییەکان
+Marketplace Dashboard,داشبۆردی بازاری مالپەرەوەش
+Items Ordered,تایبەتمەندییەکانی داواکراو
+Status :,حاڵت:
+My Account,هەژماری من
+Account Details,وردەکارییەکانی هەژمار
+Mobile Number,ژمارەی مۆبایل
+Personal Details,وردەکارییەکانی تایبەتی
+Edit Phone Number,دەستکاری کردنی ژمارەی مۆبایل
+Save,پاشکەوتکردن
+Specifications,شێوازەکان
+Product Overview,خلاصەی پەیوەندییی بە کاڵا
+Showing,پیشاندان
+of,لە
+otp is required,کۆدی دەستنیشان پێویستە
+Mobile number already registered.,ژمارەی مۆبایل پێشتر تۆمارکراوە.
+Choose your Vendor,فرۆشەندەری تایبەتی خۆت هەڵبژێرە
+OTP verified. Thankyou for registering with us,کۆدی دەستنیشان دڵنیابوو. سوپاس بۆ تۆمارکردنت لەگەڵ ما
+You do not Have an Account. Please,تۆ هەژمارێک نییە. تکایە
+to proceed further.,بۆ پاشەکەوتبەرایەتی دیکە
+Home delivery,ناردن بۆ ناوخانە
+AsiaMall,ئاسیامال
+Sim Purchase,کڕینی سیمکرتە
+Prepaid Sim,سیمکرتەی پیشخواردەوە
+Elite Postpaid Sim,سیمکرتەی پاشخواردەوەی نیشانی هەڵبژاردن
+Sim Swap,گۆڕینی سیمکرتە
+Yooz Sim,سیمکرتەی یوز
+"Elite SIM Enjoy the mobile network with the widest coverage in Iraq with various package tailored for your needs. Price starts from 3,000 IQD. Buy new vanity line and get Free balance.","سیمکرتەی نیشانی هەڵبژاردن Elite لە خزمەتی ڕایکردنی مۆبایل بە بزووترین بنەواچوونی لە عێراق بە باقاتی گونجاوی کاریزەیەک بۆ نیازەکانت. نرخ داواکراو لە ٣,٠٠٠ دیناری عیراقی دەست پێ بە ژمارەی دەنگی خۆش داگرتن و گۆڕانکارییەکی بەرامبەر بگرە."
+About Asiacell,دەربارەی ئاسیاسێڵ
+Support,پشتگیری
+English,ئینگلیزی
+Kurdish,کوردی
+Home,سەرەتا
+Business,کار
+Personal,تایبەتی
+Download the Asiacell App,داگرتنی پەیوەندی ئاسیاسێڵ
+Quick pay/Recharge,پارەدانی خێرا/ پڕکردنەوە
+Order History,داواکارییەکانی پاشکەوت
+Addresses,ناونیشانیەکان
+Shopping Cart,کارتی کرینی
+Wishlist,لیستی داواکراوەکان
+My Profile,پرۆفایلی من
+Corporate Info,زانیاری کۆمپانیا
+Delivery information,زانیاری ناردن
+Return Policy,سیاستی گەڕاندن
+Terms & Conditions,شەرتووکەکان و ڕێزەکان
+Explore,دیکەخوێندن
+Promotions,پیشەییەکان
+Recently viewed,بوونی تازەکان
+Compare products list,لیستی مواوەیی کاڵاکان
+Recently added,زیادکراوی تازەکان
+Customer Service,خزمەتگوزاری موچەی تاکە
+Sitemap,نەخشەی ماڵپەڕ
+Track your order,داواکاریت ببینە
+Help,یارمەتی
+Store Locator,پێدانی دوکان
+"Copyright © 2013-present Magento, Inc. All rights reserved","کاپی رایت © ٢٠١٣-ئێستا Magento, Inc. هەموو حقەکانی پارێزراوە"
+Connect with us on,پەیوەندیمان بکە لە
+You added to your shopping cart,زیادکراویت بە کارتی کرینیت دا
+"In the next steps, you'll need",لە گامەکانی داگرتندا، پێویستیت بێت
+Payment card,کارتی پارەدان
+Delivery Address,ناونیشانی ناردن
+Secure Payment,پارەدانی تایبەت
+"KNET, Credit cards accepted",کارتی پارەدانی کارتەکانی کریدت KNET، پارەدان دەکرێت
+Best Price in the market,گرنگترین نرخ لە بازار
+More rewards on mobile app,پشتگوزی زیاتر لە پەیوەندی مۆبایل
+Customer Support,پشتگوزی موچەی تاکە
+We're here for you,ئامادەبوون بۆ چاک کردنت
+Free & Fast Delivery,ناردنی خێرا و بە خاوەنی رایگان
+At your doorstep convenience,بە چاوگەی کارتی خۆت
+Due Today,پارەی تۆمارکراو لەماوەی ئەمڕۆ
+Select a Store To Pickup,دوکانێک هەڵبژێرە بۆ گرتنەوە
+StorePickup,گرتن لە دوکان
+Delivery Fee,ڕاجومەتی ناردن
+View Store on Google Map,نیشانی دوکان پیشانبدە لە نەخشەی گوگڵ
+More about store >>,زانیاری زیاتر دەربارەی دوکان >>
+Store Address,ناونیشانی دوکان
+Select Pickup Date,هەڵبژاردنی بەرواری گرتن
+Online Payment Credit/Debit Card,پارەدانی ئەلکترۆنی کارتی پارەدان/کارتی بڕوانامە
+I agree with Asiacell's Terms & Conditions.,من روزەکارییەکانی ئاسیاسێڵ پەسەندم.
+Apply Gift Card,پەیوەندی کارتی هدیە بکە
+Enter the gift card code,کۆدی کارتی هدیە بنووسە
+See Balance,بینینی بەرامبەر
+Storepickup - StorePickup,گرتن لە دوکان - گرتنی لە دوکان
+Please change your billing address,تکایە ناونیشانی پارەدانت بگۆڕە
+Ship Here,ڕاوێژکردنی لێی
+Please check the shipping address information.,تکایە زانیاری ناونیشانی گەڕاندنت چاک بکە.
+Samsung,سامسۆنگ
+IPhone,ئایفۆن
+Nokia,نۆکیا
+Oneplus,ون پلوس
+Xiaomi,شاومی
+Honor,هۆنەر
+Sony,سۆنی
+Oppo,ئۆپۆ
+Huawei,ھواوی
+Address Type,جۆری ناونیشان
+Home Delivery - Home Delivery,ناردنی بۆ ناوخانە - ناردنی بۆ ناوخانە
+Are you sure you want to remove all items from your shopping cart?,ئایا دڵنیایت کە هەموو تایبەتمەندییەکان لە کارتی کرینیت لاببینیت؟
+You have to choose a store to proceed,پێویستە دوکانێک هەڵبژێریت بۆ پاشەکەوتبەرایەتی
+View Store on Google Map >>,نیشانی دوکان پیشانبدە لە نەخشەی گوگڵ >>
+More about store >>,زانیاری زیاتر دەربارەی دوکان >>
+Website,ماڵپەڕ
+Facebook,فەیسبووک
+Twitter,تویتەر
+Region,ناوچە
+Store Pickup,گرتن لە دوکان
