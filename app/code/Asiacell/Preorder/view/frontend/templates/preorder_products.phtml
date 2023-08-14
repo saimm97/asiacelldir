@@ -1,0 +1,78 @@
+<?php
+$_helper = $this->helper(Magento\Catalog\Helper\Output::class);
+$customHelper = $this->helper(\Asiacell\User\Helper\Data::class);
+$homehelper = $this->helper(\Asiacell\Preorder\Helper\Data::class);
+?>
+
+<div class="preorder_form_products page-products" id="m-navigation-product-list-wrapper">
+    <?php if ($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())) { ?>
+        <?php $productsCollection = $block->getProductCollection()->getItems(); ?>
+        <div class="preorder_products products wrapper grid products-grid device-products-wrapper">
+            <div class="topheading">
+                <h4><?= $escaper->escapeHtml(__('Select the Product')) ?></h4>
+                <p><?= $escaper->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit')) ?></p>
+            </div>
+            <ol class="products_list products list items product-items device-products-items">
+                <?php foreach($productsCollection as $_product) { ?>
+                    <li class="item product product-item">
+                        <div class="product-item-info"
+                             id="product-item-info_<?= /* @noEscape */ $_product->getId() ?>"
+                             data-container="product-grid">
+                            <!-- code Online Exclusive -->
+                            <?php
+                                $customAttributeCode = $_product->getResource()->getAttribute('online_exclusive_tab');
+                                if ($customAttributeCode) {
+                                    $online_exclusive = $customAttributeCode->getFrontend()->getValue($_product);
+                                    if ($online_exclusive == 'Yes') { ?>
+                                        <div class="online_exclusive">
+                                            <?= $escaper->escapeHtml(__('Online Exclusive')) ?>
+                                        </div>
+                                    <?php } ?>
+                                <?php } ?>
+                            <?php // Product Image ?>
+                            <a href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>"
+                               class="product photo product-item-photo"
+                               tabindex="-1">
+                                <?= $block->getProductImage($_product, 'category_page_grid')->toHtml() ?>
+                            </a>
+                            <div class="product details product-item-details">
+                                <strong class="product name product-item-name">
+                                    <a class="product-item-link"
+                                        href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>">
+                                        <?=/* @noEscape */ $_helper->productAttribute($_product, $_product->getName(), 'name') ?>
+                                    </a>
+                                </strong>
+                                <div class="product-configurable-opts">
+                                    <?= $block->getProductDetailsHtml($_product) ?>
+                                </div>
+                                <div class="static_price_div">
+                                    <div class="price-box price-final_price" data-role="priceBox" data-product-id="<?= $_product->getId(); ?>" data-price-box="product-id-<?= $_product->getId(); ?>">
+                                        <span class="price-container price-final_price tax weee">
+                                            <span id="product-price-<?= $_product->getId(); ?>" data-price-amount="<?= $homehelper->getPriceUpdated($_product->getFinalPrice()); ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                <span class="price"><?= $customHelper->getCurrentCurrency(); ?><?= $homehelper->getPriceUpdated($_product->getFinalPrice()); ?></span>
+                                            </span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="product-item-inner">
+                                    <div class="product actions product-item-actions">
+                                        <div class="actions-primary">
+                                            <?php if ($_product->isSaleable()): ?>
+                                                <button type="button"
+                                                        title="<?= $escaper->escapeHtmlAttr(__('Pre Order')) ?>"
+                                                        class="action tocart primary"
+                                                        onclick="window.location.href='<?= $escaper->escapeUrl($_product->getProductUrl()) ?>'">
+                                                    <span><?= $escaper->escapeHtml(__('Pre Order')) ?></span>
+                                                </button>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                <?php } ?>
+            </ol>
+        </div>
+    <?php } ?>
+</div>

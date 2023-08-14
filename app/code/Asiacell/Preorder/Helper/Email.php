@@ -1,0 +1,95 @@
+<?php
+namespace Asiacell\Preorder\Helper;
+
+use Magento\Framework\App\Helper\Context;
+use Magento\Framework\Translate\Inline\StateInterface;
+use Magento\Framework\Mail\Template\TransportBuilder;
+use Magento\Store\Model\ScopeInterface;
+use Magento\Store\Model\StoreManagerInterface;
+use Psr\Log\LoggerInterface;
+
+class Email extends \Magento\Framework\App\Helper\AbstractHelper
+{
+    const EMAIL_TEMPLATE = 'asiacell_preorder_settings/asiacell_preorder_config/email_template';
+    const EMAIL_SENDER = 'trans_email/ident_support/email';
+    const EMAIL_SENDER_NAME = 'trans_email/ident_support/name';
+
+    protected $inlineTranslation;
+    protected $transportBuilder;
+    protected $_scopeConfig;
+    private $storeManager;
+    private $logger;
+
+    public function __construct(
+        Context $context,
+        StateInterface $inlineTranslation,
+        TransportBuilder $transportBuilder,
+        \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
+        StoreManagerInterface $storeManager,
+        LoggerInterface $logger
+    ) {
+        $this->inlineTranslation = $inlineTranslation;
+        $this->transportBuilder = $transportBuilder;
+        $this->_scopeConfig = $scopeConfig;
+        $this->storeManager = $storeManager;
+        $this->logger = $logger;
+    }
+
+    public function sendEmail($params)
+    {
+        $this->logger->debug('preorder sendEmail start');
+        $storeId = $this->getStoreId();
+        $toEmail = $params['email'];
+        $customerName = $params['first_name'].' '.$params['last_name'];
+        $senderemail = $this->_scopeConfig->getValue(
+            self::EMAIL_SENDER,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+        $sendername = $this->_scopeConfig->getValue(
+            self::EMAIL_SENDER_NAME,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+        $sender = ['name' => 'Sales', 'email' => $senderemail];
+        $this->logger->debug('customerName == '.$customerName);
+        $data = ['customer_name' => $customerName];
+        $this->logger->debug('toEmail == '.$toEmail);
+
+        $this->inlineTranslation->suspend();
+        
+        $template = $this->_scopeConfig->getValue(
+            self::EMAIL_TEMPLATE,
+            ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
+        $this->logger->debug('template id == '.$template);
+        $this->logger->debug('sender == '.print_r($sender,1));
+        $transport = $this->transportBuilder
+            ->setTemplateIdentifier($template)
+            ->setTemplateOptions([
+                'area' => \Magento\Framework\App\Area::AREA_FRONTEND,
+                'store' => $storeId
+            ])
+            ->setTemplateVars($data)
+            ->setFrom($sender)
+            ->addTo($toEmail)
+            ->getTransport();
+        $this->logger->debug('customer_name == '.$customerName);
+        try {
+            $this->logger->debug('customer_name1 == '.$customerName);
+            $transport->sendMessage();
+            $this->logger->debug('customer_name2 == '.$customerName);
+        } catch (\Exception $e) {
+            $this->logger->critical($e->getMessage());
+        }
+        $this->inlineTranslation->resume();
+        $this->logger->debug('preorder sendEmail end');
+    }
+
+    public function getStoreId()
+    {
+        return $this->storeManager->getStore()->getId();
+    }
+
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>       
+        <asiacell_preorder_settings>
+            <asiacell_preorder_config>
+                <email_template>asiacell_preorder_settings_asiacell_preorder_config_email_template</email_template>
+            </asiacell_preorder_config>
+        </asiacell_preorder_settings>
+    </default>
+</config>

@@ -1,0 +1,29 @@
+<?php  $om = \Magento\Framework\App\ObjectManager::getInstance();  
+$request = $om->get('Magento\Framework\App\Request\Http'); 
+  $preorderId=$request->getParam('id');
+  $preorderMobile=$request->getParam('mobile');
+  $status=$request->getParam('status');
+  if ($status == '') {
+  	 $status='Pro Order Received';
+  }
+  $preorderModal=$block->getPreOrderData($preorderId);
+          //echo "<pre>"; print_r($preorderModal->getData()); exit();
+ ?>
+ <?php if ($preorderModal->getData()) { ?>
+ 	<div class="preorder">
+	<div class="preorder-success">
+		<h3><?= $block->escapeHtmlAttr(__('Status')) ?></h3><span><?php echo $status; ?></span>
+	</div>
+	<div>
+		<span><?= $block->escapeHtmlAttr(__('Your Order Summary')) ?></span>
+		<span><?= $block->escapeHtmlAttr(__('Your Reference Number is')) ?>: <?php echo $preorderId ?> </span>
+	</div>
+	<div>
+		<span><?php echo $preorderModal->getSelectedProductName();  ?> <p><?php echo $preorderModal->getSelectedProductSku();  ?></p></span>
+		<p><?php echo $preorderModal->getSelectedOptions();  ?></p>
+	</div>
+
+</div>
+
+ <?php }  ?>
+
