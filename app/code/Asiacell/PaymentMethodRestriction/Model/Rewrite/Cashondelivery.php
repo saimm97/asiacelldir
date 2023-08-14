@@ -101,7 +101,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
             }
         }
 
-        if ($quote) {
+        /* if ($quote) {
             if ($quote->getItemsCount() > 0) {
                 $quoteItems = $quote->getAllItems();
                 foreach ($quoteItems as $quoteItem) {
@@ -128,7 +128,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                     }
                 }
             }
-        }
+        } */
 
         $checkResult = new DataObject();
         $checkResult->setData('is_available', true);
