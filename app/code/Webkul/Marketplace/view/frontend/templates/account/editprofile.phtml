@@ -334,7 +334,7 @@ $countryflag = $block->getViewFileUrl('Webkul_Marketplace::images/country/countr
             <label for="company_locality"><?= /* @noEscape */ __('Attached Documents') ?></label>
             <?php 
                 $attachments = explode(',',$partner['attachment']);
-                if(is_array($attachments) && count($attachments)>0){
+                if(is_array($attachments) && ($attachments[0] != '')){
                     foreach($attachments as $attachment){ $ftype = pathinfo($attachment)['extension']; ?>
                         <a href="<?= $escaper->escapeUrl($helper->getMediaUrl().'documents/'.$attachment); ?>" target="_blank"> 
                             <img src="<?= $escaper->escapeUrl($helper->getMediaUrl().'documents/icons/'.strtolower($ftype).'.png'); ?>" width="30px" height="30px" />
