@@ -1,0 +1,221 @@
+<div class="preorder_form_products page-products" id="m-navigation-product-list-wrapper">
+    <form id="preorder_form" class="form preorder_form" action=<?= $block->escapeUrl($block->getUrl('preorderinterest/index/save')) ?> method="post" enctype="multipart/form-data" data-mage-init='{"validation":{}}'>
+        <input name="form_key" type="hidden" value="<?= $block->getFormKey() ?>">
+        <?php if($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())) { ?>
+            <?php $productsCollection = $block->getProductCollection()->getItems(); 
+                  $productOptions = '';
+            ?>
+            <div class="preorder_products products wrapper grid products-grid device-products-wrapper">
+                <div class="topheading">
+                    <h4>اطلب مسبقاً S23</h4>
+                   <p>اختر الفئه و اللون المفضل للطلب المسبق</p>
+                </div>
+                <ul class="products_list products list items product-items device-products-items">
+                    <?php foreach($productsCollection as $product) { 
+                        $productType = $product->getTypeId();
+                    ?>
+                        <li class="product_item item product product-item">
+                            <div class="product-item-info" id="product-item-info_70" data-container="product-grid">
+                                <input style="opacity:0;" id="<?= $product->getSku(); ?>" name="products_group" data-validate="{'validate-one-required-by-name':true}" type="radio" value="" class="radio" />
+                                
+                               <!-- <div class="pro_label">
+                                    <label class="pre_excl_label"><?= $block->escapeHtmlAttr(__('Online Exclusive')) ?></label>
+                                </div>-->
+                                <div class="pro_img product photo product-item-photo" tabindex="-1">
+                                    <?= $block->getProductImage($product, 'category_page_grid')->toHtml() ?>
+                                </div>
+                                <div class="product details product-item-details">
+                                    <strong class="pro_name product name product-item-name">
+                                        <span class="product-item-link"><?= $product->getName(); ?></span>
+                                    </strong>
+                                    <div class="product_options product-configurable-opts">
+                                        <?= $block->getProductDetailsHtml($product) ?>
+                                    </div>
+                                    <div class="select_options_error"></div>
+                                    <div class="pro_select product-item-actions">
+                                        <div class="actions-primary">
+                                            <a href="javascript:void(0);" class="select_pre_product" data-product-name="<?= $product->getName(); ?>" data-product-sku="<?= $product->getSku(); ?>">
+                                               اطلبه مسبقاً
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    <?php } ?>
+                </ul>
+            </div>
+        <?php } ?>
+        <div class="preorder_form_main">
+            <!--<div class="topheading">
+               
+            </div>-->
+            <fieldset class="fieldset">
+                <div class="form-floating first_name">
+                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First name')) ?>" class="input-text intel_input" type="text"  data-validate="{required:true}" />
+                    <label class="label" for="first_name"><span><?= $block->escapeHtml(__('First name')) ?></span></label>
+                </div>
+                <div class="form-floating last_name">
+                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last name')) ?>" class="input-text intel_input" type="text"  data-validate="{required:true}" />
+                    <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last name')) ?></span></label>
+                </div>
+                <div class="form-floating email">
+                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input" type="email"  data-validate="{required:true}" />
+                    <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
+                </div>
+                <div class="form-floating phone_number">
+                    <input name="phone_number" id="phone_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input" type="text"  data-validate="{required:true,'minlength':8}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="8" data-msg-minlength="Please enter at least 8 digits." />
+                    <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
+                </div>
+                <div class="form-floating civil_id">
+                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id" type="text"  data-validate="{required:true,'minlength':12}" data-msg-minlength="Please enter at least 12 digits." oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="12" />
+                    <label class="label" for="email"><span><?= $block->escapeHtml(__('Civil ID')) ?></span></label>
+                </div>
+                <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
+                <input type="hidden" name="selected_product_sku" class="selected_product_sku" value="" />
+                <input type="hidden" name="selected_options" class="selected_options" value="" />
+                <input type="submit" class="preorder_submit" value="إرسال" />
+            </fieldset>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+    require([
+        'jquery',
+        'mage/mage',
+        'Sparsh_MobileNumberLogin/js/intl-tel-input',
+        'Sparsh_MobileNumberLogin/js/utils',
+		 'owl-carousel'
+    ], function($) {
+        'use strict';
+		
+        var dataForm = $('#preorder_form');
+        dataForm.mage('validation', {
+            errorPlacement: function(error, element) {
+                if (element.hasClass('radio')) {
+                    error.appendTo('.products_list');
+                } else {
+                    error.appendTo(element.closest('.form-floating'));
+                }
+				$('html, body').animate({
+					scrollTop: $(".select_pre_product").offset().top
+				}, 500);
+            }
+        });
+        $(document).ready(function() {
+            var xxx = setInterval(function(){
+                if(jQuery(".product_item .product_options .swatch-attribute").length){
+                    clearInterval(xxx);
+                    $(".product_item").each(function(e) {
+                        if($(this).find(".product_options .swatch-attribute").length)
+                        {
+                            $(this).find(".product_options .swatch-attribute").each(function(e){
+                               $(this).find(".swatch-option").first().trigger("click"); 
+                            });
+                        }
+                    });
+                }
+            }, 15);
+            
+            $(document).on('click','.select_pre_product', function() {
+                $(".select_pre_product").removeClass("selected");
+                $(this).addClass("selected");
+                var optionsCount = $(this).closest(".product_item").find(".product_options .swatch-attribute").length;
+                var optionsSelected = [];
+                var product_name = $(this).attr("data-product-name");
+                var product_sku = $(this).attr("data-product-sku");
+                if(optionsCount > 0){
+                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(e) {
+                        var checkAttr = $(this).attr("data-option-selected");
+                        if (typeof checkAttr !== 'undefined' && checkAttr !== false) {
+                            var option_code = $(this).attr("data-attribute-code");
+                            console.log("option_code"+option_code);
+                            $(this).find(".swatch-attribute-options .swatch-option").each(function(e){
+                                if($(this).attr("data-option-id") == checkAttr)
+                                {
+                                    optionsSelected.push($(this).attr("data-option-label"));
+                                    console.log("select"+$(this).attr("data-option-label"));
+                                }
+                            });                            
+                        }
+                    });
+                } else {
+                    optionsSelected = '';
+                }
+                console.log("optionsCount:"+optionsCount);                
+                console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
+                $(".selected_product_name").val(product_name);
+                $(".selected_product_sku").val(product_sku);
+                $(".selected_options").val(optionsSelected);
+                $(this).closest(".product_item").find(".radio").prop("checked", true);
+				$('html, body').animate({
+					scrollTop: $(".preorder_form_main").offset().top - 70
+				}, 1000);
+            });
+           /* var checkExist = setInterval(function () {
+                if ($('#phone_number').length) {
+                    clearInterval(checkExist);
+                    $('#phone_number').intlTelInput({
+                        separateDialCode: true,
+                        autoPlaceholder: false,
+                        formatOnDisplay: false,
+                        preventInvalidNumbers: true,
+                        preferredCountries: [],
+                        allowDropdown: false,
+                        initialCountry: 'kw',
+                        geoIpLookup: function (success, failure) {
+                            $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
+                                var countryCode = (resp && resp.country) ? resp.country : '';
+                                success(countryCode);
+                            });
+                        },
+                        utilsScript: intlTelInputUtils
+                    });
+                }
+            }, 1000); */
+        });
+		$('.product-items.device-products-items').owlCarousel({
+						loop:false,
+						margin:0,
+						nav:false,
+						margin:15,
+						rtl:true,
+						dots:true,
+						autoplay:true,
+						autoplayHoverPause:true,
+						responsive:{
+							0:{
+								items:2
+							},
+							600:{
+								items:2
+							},
+							1000:{
+								items:2
+							}
+						}
+					})
+    });
+</script>
+<style>
+.pro_name.product.name.product-item-name{min-height: 40px;}
+.launchpreoder li.product_item.item.product.product-item span.product-item-link {
+   line-height: 1.1;
+}
+.launchpreoder .owl-dots {margin: auto;}
+.launchpreoder li.product_item.item.product.product-item {width: 100%;}
+.product-items.device-products-items .owl-item {float: left;}
+.launchpreoder ul.products_list.products.list.items.product-items.device-products-items {overflow: hidden; margin-bottom: 30px;}
+.launchpreoder .owl-dots {margin: auto;}
+.launchpreoder .topheading{margin-bottom:20px !important;}
+.launchpreoder #products_group-error {
+    align-self: end;
+    clear: both;
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+}
+.launchpreoder .owl-dots {
+   width: 100%;
+}
+</style>
