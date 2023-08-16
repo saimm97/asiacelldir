@@ -58,7 +58,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 
 </style>
 
-<?php if ($categoryObject->get($currentCategoryId)->getData()["name"] == __("AsiaMall")): ?>
+<?php if ($categoryObject->get($currentCategoryId)->getData()["name"] == $block->escapeHtml(__("AsiaMall"))): ?>
     <div class="scroll-content categorycustombox">
         <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
             <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();

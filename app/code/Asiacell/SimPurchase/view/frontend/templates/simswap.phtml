@@ -275,7 +275,9 @@ $customerAddresses = $block->getCustomerAddresses();
 
                 <div class="home-delivery-options-container" style="display: none;">
                     <?php if ($customerLoggedIn):
-                        foreach ($customerAddresses as $address) { ?>
+                        foreach ($customerAddresses as $address) {
+                            $block->saveCustomerAddressLog(implode(", ", $address->getStreet()));
+                            ?>
                             <div class="control customer-delivery-address-container">
                                 <?php $randomNumber = rand(); ?>
                                 <input type="radio"
