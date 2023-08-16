@@ -83,7 +83,6 @@
                                                 </div>
                                                 <div class="sp_select_addtobag buttonbox">
                                                     <a href="javascript:void(0);" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></a>
-                                                    <a href="javascript:void(0);" class="spadd_to_bag addtocart"><?= $block->escapeHtml(__('Add to bag')) ?></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -254,10 +253,10 @@
                                         <div class="order-info-container col col-12">
                                             <div class="dashed-border"></div>
                                             <div class="row row-cols-1 row-cols-lg-2">
-                                                <div class="col col-7">
+                                                <div class="col col-6">
                                                     <div class="order-info-title pit-total"><?= __('Total') ?></div>
                                                 </div>
-                                                <div class="col col-5 text-align-right">
+                                                <div class="col col-6 text-align-right">
                                                     <?php
                                                         $totalAmount += ($sCategory['productData']['price'] + $reservationFee);
                                                         if ($totalAmount > 0) {
@@ -396,7 +395,6 @@
                             $('.contact-number-length-error').removeClass('d-none');
                             validationErr = 1;
                         }
-
                     }
 
                     if ($(this).closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").length < 1  && selectedOpt=='reservation'){
@@ -445,14 +443,37 @@
             });
 
             $(document).on('click','.number-item-container',function(){
+                var currencyCode = '<?= $currencyCode ?>';
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container').removeClass('selected-number');
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.toggle-number-select').prop("checked",0);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.toggle-number-select').removeAttr("checked");
                 $(this).addClass('selected-number');
                 $(this).closest('.spcat_content.tab-active').find('.toggle-number-select').prop("checked",1);
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
+                var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
+                var selNumberResPrice = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
+                var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
+                $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-info-data').html(selNumberPrice+" "+currencyCode);
+                $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-number-price').val(selNumberPrice);
+                $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-info-data').html(selNumberResPrice+" "+currencyCode);
+                $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-number-reservation').val(selNumberResPrice);
+                $(this).closest('.spcat_content.tab-active').find('.order-total-wrapper .order-info-data.final-price').html(selNumberTotalPrice+" "+currencyCode);
+                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
+                
+                if(selectedOpt != undefined){
+                    var selectedprice = '';
+                    var finalCalculatedPrice = '';
+                    if(selectedOpt.toLowerCase()=='buy'){
+                        selectedprice = $('.spcat_content.tab-active .product-main-price .order-number-price').val();
+                    } else {
+                        selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                    }
+                    finalCalculatedPrice = parseInt(selectedprice);
+                    $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
+                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
+                }
             });
 
             $(document).on('click','.number_purchase_options .poption',function(){
@@ -587,7 +608,7 @@
                         firstNumber = numberData.msisdn;
                     }
                     if(n%itemToCombine == 1){optStrs +='<div class="item">';}
-                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
+                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-reservation" class="toggle-number-select-reservation-price" data-price="'+numberData.reservation_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
                     if(n%itemToCombine == 0){optStrs +='</div>';}
                     if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
                     n++;
@@ -600,6 +621,7 @@
                     loop: false,
                     nav: true,
                     dots: true,
+                    rtl:true,
                     margin: 10
                 });
                 $('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');

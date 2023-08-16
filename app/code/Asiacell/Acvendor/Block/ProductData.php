@@ -79,7 +79,7 @@ class ProductData extends \Magento\Framework\View\Element\Template
                     'seller_id',
                     $sellerId
                 )->addFieldToSelect(
-                    ['shop_url', 'shop_title']
+                    ['seller_id', 'shop_url', 'shop_title']
                 );
 
                 if (count($shopDataCollection) > 0) {
