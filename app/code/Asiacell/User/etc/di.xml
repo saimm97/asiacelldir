@@ -3,4 +3,6 @@
  <type name="Magento\Customer\Controller\Account\LoginPost">
         <plugin name="loginPostPlugin" type="Asiacell\User\Plugin\LoginPostPlugin" sortOrder="10"/>
     </type>
+    <preference for="Magento\Checkout\Controller\Cart\UpdatePost" type="Asiacell\User\Controller\Rewrite\Cart\UpdatePost" />
+    <preference for="Magento\Customer\Controller\Address\FormPost" type="Asiacell\User\Controller\Rewrite\Address\FormPost" />
 </config>
