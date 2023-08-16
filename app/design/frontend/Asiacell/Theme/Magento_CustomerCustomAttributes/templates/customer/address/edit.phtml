@@ -63,7 +63,7 @@ $regionProvider = $block->getRegionProvider();
       data-hasrequired="<?= $block->escapeHtmlAttr(__('* Required Fields')) ?>">
     <fieldset class="fieldset">
         <legend class="legend"><span><?php  //echo $block->escapeHtml(__('Contact Information')) ?></span></legend><br>
-        <?php //echo $block->getBlockHtml('formkey') ?>
+        <?php echo $block->getBlockHtml('formkey') ?>
         <input type="hidden" name="success_url" value="<?= $block->escapeUrl($block->getSuccessUrl()) ?>"/>
         <input type="hidden" name="error_url" value="<?= $block->escapeUrl($block->getErrorUrl()) ?>"/>
         <?= $block->getNameBlockHtml() ?>
@@ -338,12 +338,12 @@ $regionProvider = $block->getRegionProvider();
             var input = document.getElementById('searchTextField');
             const searchBox = new google.maps.places.SearchBox(input);
             map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-            // Bias the SearchBox results towards current map's viewport.
+            
             map.addListener("bounds_changed", () => {
                 searchBox.setBounds(map.getBounds());
             });
             let markers = [];
-            // creates a draggable marker to the given coords
+           
             var vMarker = new google.maps.Marker({
                 position: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
                 draggable: true
@@ -362,39 +362,30 @@ $regionProvider = $block->getRegionProvider();
                     if (status == google.maps.GeocoderStatus.OK) {
                         console.log(results);
                         addressformated(results);
-/*                       if (results[1]) {
-                            if (results[1].address_components[0].types[0] == 'plus_code') {
-                                var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
-                                var plus_code = str.replace(',', '');
-                                $('#street_1').first().val(plus_code).keyup();
-                            } else {
-                                $('#street_1').first().val(results[1].formatted_address).keyup();
-                            }
-                        }*/
+
                     }
                 });
                 /*close*/
                 map.panTo(evt.latLng);
             });
-            // centers the map on markers coords
+           
             map.setCenter(vMarker.position);
-            // adds the marker on the map
+            
             vMarker.setMap(map);
-            // Listen for the event fired when the user selects a prediction and retrieve
-            // more details for that place.
+           
             searchBox.addListener("places_changed", () => {
                 const places = searchBox.getPlaces();
                 if (places.length == 0) {
                     return;
                 }
-                // Clear out the old markers.
+                
                 markers.forEach((marker) => {
                     marker.setMap(null);
                 });
                 markers = [];
 
-                // For each place, get the icon, name and location.
-                const bounds = new google.maps.LatLngBounds();
+                
+                const bounds = new google.maps.LatLngBounds(); 
 
                 places.forEach((place) => {
                     if (!place.geometry || !place.geometry.location) {
@@ -402,7 +393,7 @@ $regionProvider = $block->getRegionProvider();
                         return;
                     }
 
-                    // Create a marker for each place.
+                    
                     var vMarker = new google.maps.Marker({
                         position: place.geometry.location,
                         draggable: true
@@ -413,15 +404,12 @@ $regionProvider = $block->getRegionProvider();
                     geocoder.geocode({
                         'latLng': latlng
                     }, function(results, status) {
-                        if (status == google.maps.GeocoderStatus.OK) {
-                            if (results[1]) {
-                                var inputserchboxval = jQuery("#searchTextField").val(); console.log(inputserchboxval);
-                                $('input[name="street[]"]').first().val(inputserchboxval).keyup();
-                            }
+                        if (status == google.maps.GeocoderStatus.OK) { console.log(results);
+                         addressformated(results);
                         }
                     });
                     google.maps.event.addListener(vMarker, 'dragend', function(evt) {
-                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup(); 
                         $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
                         /*location drage*/
                         var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
@@ -429,29 +417,21 @@ $regionProvider = $block->getRegionProvider();
                         geocoder.geocode({
                             'latLng': latlng
                         }, function(results, status) {
-                            if (status == google.maps.GeocoderStatus.OK) {console.log(results);
+                            if (status == google.maps.GeocoderStatus.OK) {//console.log(results);
                                  //alert(results[0].formatted_address);
                                  addressformated(results);
-/*                                if (results[1]) {      
-                                    if (results[1].address_components[0].types[0] == 'plus_code') {
-                                        var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
-                                        var plus_code = str.replace(',', '');
-                                        $('#street_1').first().val(plus_code).keyup();
-                                    } else {
-                                        $('#street_1').first().val(results[1].formatted_address).keyup();
-                                    }
-                                }*/
+
                             }
                         });
                         /*close*/
                         map.panTo(evt.latLng);
                     });
-                    // centers the map on markers coords
+                    
                     map.setCenter(markers.position);
-                    // adds the marker on the map
+                    
                     vMarker.setMap(map);
                     if (place.geometry.viewport) {
-                        // Only geocodes have viewport.
+                       
                         bounds.union(place.geometry.viewport);
                     } else {
                         bounds.extend(place.geometry.location);

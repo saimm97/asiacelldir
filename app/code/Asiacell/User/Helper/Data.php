@@ -9,12 +9,14 @@ namespace Asiacell\User\Helper;
 use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Store\Model\ScopeInterface;
 use Magento\Customer\Model\Session;
+ use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Framework\App\Http\Context as AuthContext;
 
 class Data extends AbstractHelper
 {   
     protected $authContext;
     protected $_customerSession;
+    protected $accountManagementInterface;
     const XML_CONFIG_PATH = 'details/google/api'; 
     const CART_ITEMS = 'details/cart/items'; 
     /**
@@ -22,11 +24,13 @@ class Data extends AbstractHelper
      */
     public function __construct(
         \Magento\Framework\App\Helper\Context $context,
-         Session $customerSession,
+        Session $customerSession,
+        AccountManagementInterface $accountManagementInterface , 
         AuthContext $authContext
     ) {
         parent::__construct($context);
         $this->authContext = $authContext;
+        $this->accountManagementInterface = $accountManagementInterface;
         $this->_customerSession = $customerSession;
     }
 
@@ -86,5 +90,14 @@ class Data extends AbstractHelper
     public function getDecimalLength()
     {
         return 2;
+    }
+    public function authenticate($email, $password)
+    {
+        $Authenticate=$this->accountManagementInterface->authenticate($email, $password);
+        if ( strtolower($Authenticate->getEmail())  == strtolower($email) ) {
+           return true;
+        } else {
+            return false;
+        }
     }
 }
