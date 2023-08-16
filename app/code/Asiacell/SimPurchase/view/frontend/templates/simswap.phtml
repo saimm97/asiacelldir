@@ -428,7 +428,7 @@ $customerAddresses = $block->getCustomerAddresses();
                                        class="input-text form-control <?= $escaper->escapeHtmlAttr($regionValidationClass) ?> ">
                                 <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
                                 <label for="region_id" class="label">
-                                    <span>Region</span>
+                                    <span><?= __("Region") ?></span>
                                 </label>
                             </div>
 
