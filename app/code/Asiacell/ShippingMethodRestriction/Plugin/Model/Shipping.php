@@ -65,12 +65,17 @@ class Shipping
             $quoteItems = $quote->getAllVisibleItems();
             foreach ($quoteItems as $quoteItem) {
                 if (!$isSeller) {
-                    $seller_id = '';
+                    $sellerId = '';
+                    $ownerId = '';
                     $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
-                        $seller_id = $value['seller_id'];
+                        $sellerId = $value['seller_id'];
+                        if (isset($value['owner_id'])) {
+                            $ownerId = $value['owner_id'];
+                        }
                     }
-                    if ($seller_id !== "") {
+                    if ($sellerId !== "" && $ownerId !== "") {
                         $isSeller = true;
                     }
                 } else {
@@ -79,5 +84,18 @@ class Shipping
             }
         }
         return $isSeller;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/ShippingMethodRestriction.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('ShippingMethodRestriction => ' . print_r($data, true));
     }
 }

@@ -110,6 +110,21 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected $_customerModel;
 
     /**
+     * @var \Magento\Sales\Model\Service\InvoiceService
+     */
+    protected $_invoiceService;
+    
+    /**
+     * @var \Magento\Framework\DB\Transaction
+     */
+    protected $_transaction;
+    
+    /**
+     * @var \Magento\Sales\Model\Order\Email\Sender\InvoiceSender
+     */
+    protected $_invoiceSender;
+
+    /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Customer\Model\Session $customerSession
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -130,6 +145,9 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Magento\SalesRule\Api\RuleRepositoryInterface
      * @param \Magento\Customer\Api\CustomerRepositoryInterface
      * @param \Magento\Customer\Model\Customer
+     * @param \Magento\Sales\Model\Service\InvoiceService $invoiceService
+     * @param \Magento\Sales\Model\Order\Email\Sender\InvoiceSender $invoiceSender
+     * @param \Magento\Framework\DB\Transaction $transaction
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
@@ -151,7 +169,10 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         \Magento\Sales\Api\Data\OrderInterfaceFactory $orderInterfaceFactory,
         \Magento\SalesRule\Api\RuleRepositoryInterface $ruleFactory,
         \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
-        \Magento\Customer\Model\Customer $customerModel
+        \Magento\Customer\Model\Customer $customerModel,
+        \Magento\Sales\Model\Service\InvoiceService $invoiceService,
+        \Magento\Sales\Model\Order\Email\Sender\InvoiceSender $invoiceSender,
+        \Magento\Framework\DB\Transaction $transaction
     ) {
         $this->_customerSession = $customerSession;
         $this->_checkoutSession = $checkoutSession;
@@ -172,6 +193,9 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         $this->_ruleFactory = $ruleFactory;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
         $this->_customerModel = $customerModel;
+        $this->_invoiceService = $invoiceService;
+        $this->_invoiceSender = $invoiceSender;
+        $this->_transaction = $transaction;
         parent::__construct($context);
     }
 

@@ -108,6 +108,7 @@ class Response extends \Asiacell\MainBalance\Controller\MainBalanceAbstract impl
                         ->setIsCustomerNotified(true)
                         ->save();
                     }
+                    $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {
                     $returnUrl = $this->_mainBalanceHelper->getUrl('main_balance/available/cancel');
                 }

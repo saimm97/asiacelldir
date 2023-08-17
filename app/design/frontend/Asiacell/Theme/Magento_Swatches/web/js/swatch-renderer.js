@@ -511,11 +511,12 @@ define([
                         $.each(itemCode, function (index, value) {
                             if($('.swatch-attribute').hasClass(value)){
                                 $('.swatch-attribute.'+value+' '+'.swatch-option').first().click();
+                                $('.swatch-attribute.'+value).first().click();
                             }
                         });
                     }
                 }
-            }, 100);
+            }, 1000);
         },
 
         /**
