@@ -3,6 +3,7 @@
 $order = $block->getOrder();
 $payment = $order->getPayment();
 $method = $payment->getMethodInstance();
+$methodTitle = $method->getTitle();
 $reorderurl = $block->getReorder();
 $printurl = $block->getPrint();
 $date = $order->getCreatedAt();
@@ -30,28 +31,27 @@ $formatdate = $block->formatDate($date);
                         <?php endif;?>
                     </span>
                 </div>
+                <div class="payment">
+                    <strong class="box-title">
+                        <span class="box-des payment-details-text"><?php echo __('Payment Details') ?></span>
+                    </strong>
+                    <div class="box-content payment-method-text">
+                        <?= __("Payment Method - ") . $block->escapeHtml(__($methodTitle)) ?>
+                    </div>
+                </div>
                 <div class="printinvoice">
-                   <?php if($block->canViewPrint()):?>
+                    <?php if($block->canViewPrint()):?>
                         <a class="action-print" href="<?php echo $printurl ?>" onclick="this.target='_blank';">
                             <span><?php echo __('Print Invoice') ?></span>
                         </a>
                     <?php endif;?>
-                </div>
-                <div class="payment">
-                     <?php $methodTitle = $method->getTitle(); ?>
-                <strong class="box-title">
-                    <span class="box-des"><?php echo __('Payment Details') ?></span>
-                </strong>
-                <div class="box-content">
-                      <?php echo $methodTitle ?>
-                </div>
                 </div>
             </div>
             <div class="placeholder">
                 <img src='<?php echo $this->getViewFileUrl('images/orderpage-placeholder.jpg'); ?>'>
             </div>
         </div>
-        <div class="prepaidsim sp_order_summary col-xl-5">
+        <div class="prepaidsim sp_order_summary col-xl-6">
             <?php if ($block->escapeHtml(__($methodTitle)) == $block->escapeHtml(__("Cash On Delivery"))): ?>
                 <div class="canceltheorder">
                     <div class="icon">
@@ -62,56 +62,56 @@ $formatdate = $block->formatDate($date);
                 </div>
             <?php endif ?>
             <div class="innersection" style="margin-left:0;">
-                <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
+                <div class="col step-title mb-5"><?= __("Your Order Summary") ?></div>
                 <div class="sectionbox">
                     <div class="order-summary-container">
- <!--                    <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                      <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
                         <div class="order-summary-container-close-icon close close-icon"></div>
                         <div class="order-name-container col col-12">
-                            <span class="order-name">Prepaid Sim</span>
-                            <span class="edit-icon"><a href="javascript:void(0);">Edit</a></span>
+                            <span class="order-name">Name</span>
+<!--                            <span class="edit-icon"><a href="javascript:void(0);">Edit</a></span>-->
                         </div>
                         <div class="order-info-container col col-12">
                             <div class="row row-cols-1 row-cols-lg-2">
                                 <div class="col col-5 row-title">
-                                    <div class="order-info-title">Phone number</div>
+                                    <div class="order-info-title"><?= __("Phone number") ?></div>
                                 </div>
                                 <div class="col col-7 row-values text-align-right">
-                                    <span class="order-info-data order-selected-number">69649596</span>
+                                    <span class="order-info-data order-selected-number">Phone</span>
                                 </div>
                                 <div class="col col-5 row-title product-main-price">
-                                    <div class="order-info-title">Price</div>
+                                    <div class="order-info-title"><?= __("Price") ?></div>
                                 </div>
                                 <div class="col col-7 row-values text-align-right product-main-price">
-                                    <span class="order-info-data">300</span>
-                                    <input type="hidden" value="300" class="order-number-price">
+                                    <span class="order-info-data"><?= $order->getBaseGrandTotal(); ?></span>
+<!--                                    <input type="hidden" value="300" class="order-number-price">-->
                                 </div>
                                 <div class="col col-5 row-title product-reservation-price">
-                                    <div class="order-info-title">Reservation Fee</div>
+                                    <div class="order-info-title text-nowrap"><?= __("Reservation Fee") ?></div>
                                 </div>
                                 <div class="col col-7 row-values text-align-right product-reservation-price">
-                                    <span class="order-info-data">500</span>
-                                    <input type="hidden" value="500" class="order-number-reservation">
+                                    <span class="order-info-data">Res fees</span>
+<!--                                    <input type="hidden" value="500" class="order-number-reservation">-->
                                 </div>
-                                                                                </div>
+                            </div>
                         </div>
-                    </div> -->
+                    </div>
                     <?php echo $block->getChildHtml('order.totals') ?>
                 </div>
                 </div>
-<!--                 <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
+                <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
                     <div class="order-info-container col col-12">
                         <div class="dashed-border"></div>
                         <div class="row row-cols-1 row-cols-lg-2">
                             <div class="col col-7">
-                                <div class="order-info-title pit-total">Total</div>
+                                <div class="order-info-title pit-total"><?= __("Total") ?></div>
                             </div>
                             <div class="col col-5 text-align-right">
-                                <span class="order-info-data final-price">KD <span>0.500</span></span>
+                                <span class="order-info-data final-price"><?= __($order->getStoreCurrencyCode()) ?> <span><?= $order->getTotalDue(); ?></span></span>
                             </div>
                         </div>
                     </div>
-                </div> -->
+                </div>
             </div>
             <?php $formatship = $block->formatShipping(); ?>
             <div class="shipping-address">
@@ -195,6 +195,11 @@ $formatdate = $block->formatDate($date);
         <?php echo $block->getChildHtml('order.totals') ?>
     </div>
 </div>
+
+<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('order-success-social-content')->toHtml();?>
+<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('order-success-order-support')->toHtml();?>
+<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('order-success-faq')->toHtml();?>
+
 <script>
     require(
         [
