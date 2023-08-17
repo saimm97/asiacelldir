@@ -40,8 +40,12 @@
         <div class="block-title filter-title">
             <strong><?= $block->escapeHtml(__('Filters')) ?></strong>
             <div class="block-actions filter-actions all-devices">
-                <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html'; ?>" class="action clear filter-clear"><span><?= $block->escapeHtml(__('All Devices')) ?></span></a>
-            </div>
+                <?php
+                $objectManager = Magento\Framework\App\ObjectManager::getInstance();
+                $filterIdBlock = $objectManager->create('Asiacell\FilterNav\Block\FilterId');
+                $categoryId = $filterIdBlock->getId('Mobile');
+                ?>
+                <a href="<?php echo $block->getBaseUrl().'asiamall-cat.html?cat='.$categoryId; ?>" class="action clear filter-clear"><span><?= $block->escapeHtml(__('All Devices')) ?></span></a>            </div>
         </div>
 
         <div class="block-content filter-content">

@@ -5,7 +5,8 @@
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
     $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
-
+    $store = $objectManager->get('\Magento\Framework\Locale\Resolver');
+    $store_locale = $store->getLocale();
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
 
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
@@ -434,6 +435,22 @@
                 $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(totalPrice)+' '+currencyCode); */
             });
 
+            $(document).on('input','#number-search',function(){
+                var search_val = $(this).closest('.spcat_content.tab-active').find('.number-search-container').find('#number-search').val();
+                $(this).closest('.spcat_content.tab-active').find('.number-search-container').find('.number-search-error').addClass('d-none');
+                if(search_val == '')
+                {
+                    var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
+                    var ele = $(this);
+                    search_val = 7730;
+                    getNumbers(ele,'free',pid,search_val);
+                    $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
+                    $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
+                    $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
+                    $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                }
+            });
+
             $(document).on('click','.spback',function(){
                 $(this).closest('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-7');
                 $(this).closest('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-12');
@@ -616,12 +633,13 @@
                 $('.create_own_number_container').find('.user-selected-number').text(firstNumber);
                 numberCarousel.trigger('destroy.owl.carousel');
                 numberCarousel.html(optStrs);
+                var rtl = ('<?= $store_locale ?>' =='en_US') ? false : true;
                 numberCarousel.owlCarousel({
                     items: 1,
                     loop: false,
                     nav: true,
                     dots: true,
-                    rtl:true,
+                    rtl:rtl,
                     margin: 10
                 });
                 $('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');
