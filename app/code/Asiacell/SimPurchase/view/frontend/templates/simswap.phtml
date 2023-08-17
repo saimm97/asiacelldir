@@ -199,7 +199,7 @@ $customerAddresses = $block->getCustomerAddresses();
                 <div class="simswap-store-container" style="display: none;">
                     <div class="form-floating">
                         <select name="pickup_store" class="form-control">
-                            <option value=""><?= __('Select a store to pickup') ?></option>
+                            <option value=""><?= __('Select Store To Pickup') ?></option>
                             <?php
                             $storeLocatorCollection = $block->getStoreLocatorCollection();
                             foreach ($storeLocatorCollection as $storeLocator) {
@@ -245,12 +245,12 @@ $customerAddresses = $block->getCustomerAddresses();
                         <div id="show-address" style="display: none;">
                             <div class="shipping-information-content">
                                 <div class="store-name">
-                                    <span><?= __('Store Name ') ?><span></span></span><span class="store-data" data-store-name=""></span>
+                                    <span><?= __('Store Name') ?> :<span></span></span><span class="store-data" data-store-name=""></span>
                                 </div>
                                 <div class="store-address">
                                     <h3><strong><?= __('Store Address') ?></strong></h3>
                                     <address>
-                                        <span><?= __('City: ') ?></span><span class="store-data" data-store-city=""></span><br>
+                                        <span><?= __('City') ?> :</span><span class="store-data" data-store-city=""></span><br>
                                     </address>
                                     <div class="store-map-url">
                                         <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
@@ -498,4 +498,14 @@ $customerAddresses = $block->getCustomerAddresses();
     </div>
 
 </form>
+<script>
 
+    require(['jquery'], function($) {
+        $(document).ready(function() {
+            var selectElement = document.getElementById("region_id");
+            var options = selectElement.options;
+        }
+
+
+    });
+</script>
