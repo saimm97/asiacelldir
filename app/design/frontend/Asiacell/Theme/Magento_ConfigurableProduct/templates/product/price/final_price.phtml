@@ -39,87 +39,71 @@ $shopUrl = 'javascript:void(0);';
             }
         ?>
     <?php endif; ?>
-    <table class="data table asiacell-table-product-list">
-        <tbody>
-            <tr>
-            <td class="col">
-                <div class="main-product-info">
-                    <input type="radio" name="asiacell_main_product" class="asiacell_main_product">
-                    <label></label>
+    <div class="data table asiacell-table-product-list">
+        <div class="main-product-info">
+            <input type="radio" name="asiacell_main_product" class="asiacell_main_product">
+            <label></label>
+        </div>
+        <div class="main-product-title">
+            <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shopTitle); ?>" target="_blank" href=<?= $shopUrl ?>><?= /* @noEscape */ __($shopTitle); ?></a>
+        </div>
+        <span class="normal-price">
+            <?= /* @noEscape */ $block->renderAmount($finalPriceModel->getAmount(), [
+                //'display_label' => __('As low as'),
+                'price_id' => $block->getPriceId('product-price-' . $idSuffix),
+                'price_type' => 'finalPrice',
+                'include_container' => true,
+                'schema' => $schema,
+            ]);
+        ?>
+        </span>
+        <?php if (!$block->isProductList() && $block->hasSpecialPrice()) : ?>
+            <span class="old-price sly-old-price no-display">
+                <?= /* @noEscape */ $block->renderAmount($priceModel->getAmount(), [
+                    'display_label'     => __('Regular Price'),
+                    'price_id'          => $block->getPriceId('old-price-' . $idSuffix),
+                    'price_type'        => 'oldPrice',
+                    'include_container' => true,
+                    'skip_adjustments'  => true
+                ]); ?>
+            </span>
+        <?php endif; ?>
+        <?php if ($block->showMinimalPrice()) : ?>
+            <?php if ($block->getUseLinkForAsLowAs()) :?>
+                <a href="<?= $block->escapeUrl($block->getSaleableItem()->getProductUrl()) ?>" class="minimal-price-link">
+                    <?= /* @noEscape */ $block->renderAmountMinimal() ?>
+                </a>
+            <?php else :?>
+                <span class="minimal-price-link">
+                    <?= /* @noEscape */ $block->renderAmountMinimal() ?>
+                </span>
+            <?php endif?>
+        <?php endif; ?>
+        <?php if (count($allProducts) > 0): ?>
+                <?php $buttonTitle = __('Add to Cart'); ?>
+                <div class="actions main-product-addtocart d-none">
+                    <button type="submit"
+                            title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
+                            class="action primary tocart"
+                            id="product-addtocart-button">
+                        <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
+                    </button>
                 </div>
-            </td>
-            <td class="col">
-                <span class="main-product-title">
-                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shopTitle); ?>" target="_blank" href=<?= $shopUrl ?>><?= /* @noEscape */ __($shopTitle); ?></a>
-                </span>
-            </td>
-            <td class="col">
-                <span class="normal-price">
-                    <?= /* @noEscape */ $block->renderAmount($finalPriceModel->getAmount(), [
-                        //'display_label' => __('As low as'),
-                        'price_id' => $block->getPriceId('product-price-' . $idSuffix),
-                        'price_type' => 'finalPrice',
-                        'include_container' => true,
-                        'schema' => $schema,
-                    ]);
-                ?>
-                </span>
-    
-                <?php if (!$block->isProductList() && $block->hasSpecialPrice()) : ?>
-                    <span class="old-price sly-old-price no-display">
-                        <?= /* @noEscape */ $block->renderAmount($priceModel->getAmount(), [
-                            'display_label'     => __('Regular Price'),
-                            'price_id'          => $block->getPriceId('old-price-' . $idSuffix),
-                            'price_type'        => 'oldPrice',
-                            'include_container' => true,
-                            'skip_adjustments'  => true
-                        ]); ?>
-                    </span>
-                <?php endif; ?>
-    
-                <?php if ($block->showMinimalPrice()) : ?>
-                    <?php if ($block->getUseLinkForAsLowAs()) :?>
-                        <a href="<?= $block->escapeUrl($block->getSaleableItem()->getProductUrl()) ?>" class="minimal-price-link">
-                            <?= /* @noEscape */ $block->renderAmountMinimal() ?>
-                        </a>
-                    <?php else :?>
-                        <span class="minimal-price-link">
-                            <?= /* @noEscape */ $block->renderAmountMinimal() ?>
-                        </span>
-                    <?php endif?>
-                <?php endif; ?>
-            </td>
-            <?php if (count($allProducts) > 0): ?>
-                <td>
-                    <?php $buttonTitle = __('Add to Cart'); ?>
-                    <div class="actions main-product-addtocart d-none">
-                        <button type="submit"
-                                title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
-                                class="action primary tocart"
-                                id="product-addtocart-button">
-                            <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
-                        </button>
-                    </div>
-                </td>
-            <?php endif; ?>
-            </tr>
-            <?php if (count($allProducts) <= 0): ?>
-                <tr class="asiacell-configurable-single-product">
-                    <td>
-                        <?php $buttonTitle = __('Add to Cart'); ?>
-                        <div class="actions main-product-addtocart">
-                            <button type="submit"
-                                    title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
-                                    class="action primary tocart"
-                                    id="product-addtocart-button">
-                                <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            <?php endif; ?>    
-        </tbody>
-    </table>
+        <?php endif; ?>
+        <?php if (count($allProducts) <= 0): ?>
+            <div class="asiacell-configurable-single-product">
+                <?php $buttonTitle = __('Add to Cart'); ?>
+                <div class="actions main-product-addtocart">
+                    <button type="submit"
+                            title="<?php /* @escapeNotVerified */ echo $buttonTitle ?>"
+                            class="action primary tocart"
+                            id="product-addtocart-button">
+                        <span><?php /* @escapeNotVerified */ echo $buttonTitle ?></span>
+                    </button>
+                </div>
+            </div>
+        <?php endif; ?>
+    </div>
     <?php
     $formData = [
         'divElement' => '.asiacell-table-product-list',

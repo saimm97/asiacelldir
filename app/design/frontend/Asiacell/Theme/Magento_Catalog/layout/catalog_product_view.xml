@@ -14,8 +14,9 @@
         <move element="product.info.overview" destination="product.info.main"  after="page.main.title"/>
         <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
         <move element="catalog.product.related" destination="content" before="product.info.details"/>
-        <move element="product.info.price" destination="product.info.form.content" before="product.info.addtocart" />
+        <move element="product.info.price" destination="product.info.form.content" after="product.info.addtocart" />
         <!--<move element="product.info.price" destination="product.info.options.wrapper.bottom" before="product.info.addtocart"/>-->
+        <!-- <move element="product.price.final" destination="product.info.addtocart" after="-" /> -->
         <referenceBlock name="product.info.review" remove="true" />
         <referenceBlock name="product.info.addto" remove="true" />
         <referenceBlock name="reviews.tab" remove="true" />
