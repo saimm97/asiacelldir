@@ -16,6 +16,7 @@ use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
+use Magento\Framework\Phrase;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
@@ -49,6 +50,19 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
      * @param PsrLoggerInterface $logger
      */
 
+
+    /**
+     * @var \Magento\Framework\Escaper
+     */
+    protected $_escaper;
+
+
+    /**
+     * Construct
+     *
+     * @param \Magento\Framework\Escaper $escaper
+     */
+
     public function __construct(
         Context $context,
         ResponseInterface $response,
@@ -64,7 +78,9 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         AddressInterfaceFactory $addressInterfaceFactory,
         AddressRepositoryInterface $addressRepository,
         CategoryCollectionFactory $categoryCollectionFactory,
-        PsrLoggerInterface $logger
+        PsrLoggerInterface $logger,
+        \Magento\Framework\Escaper $escaper,
+
     ) {
         $this->response = $response;
         $this->objectManager = $objectManager;
@@ -80,6 +96,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $this->addressRepository = $addressRepository;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
         $this->_logger = $logger;
+        $this->_escaper = $escaper;
         parent::__construct($context);
 
     }
@@ -107,7 +124,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 
 
         try {
-            $categoryName = "Sim Swap";
+            $categoryName =$this->_escaper->escapeHtml( __("Sim Swap"));
             $categoryCollection = $this->categoryCollectionFactory->create();
             $categoryCollection->addAttributeToFilter('name', $categoryName);
             $categoryCollection->setPageSize(1);
@@ -210,7 +227,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
             $this->saveLog('Sim Swap Exception!');
-            $this->saveLog($e);
+            dd($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }

@@ -111,14 +111,37 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
         $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
 
-        $productsDescription = '';
+        /*$productsDescription = '';
         if (count($orderItems) === 1) {
             foreach($orderItems as $item) {
                 $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
             }
         } else {
             $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
+        }*/
+
+        $productsDescription = '';
+        $itemOrder = 'itemOrder:';
+        $itemName = 'itemName:';
+        $totalItems = count($orderItems);
+        $index = 0;
+        if (count($orderItems) === 1) {
+            foreach($orderItems as $item) {
+                $index++;
+                if ($index === $totalItems) {
+                    $itemOrder = $itemOrder.$item->getName();
+                    $itemName = $itemName.$item->getSku();
+                } else {
+                    $itemOrder = $itemOrder.$item->getName().",";
+                    $itemName = $itemName.$item->getSku().",";
+                }
+            }
+            $deviceType = "deviceType:".$this->_paymentMethod->getDeviceName();
+            $productsDescription = $itemOrder.",".$itemName.",".$deviceType;
+        } else {
+            $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
         }
+        
 
         $requestData = '{
             "msisdn": "'.$params["fields"]['msisdn'].'",
