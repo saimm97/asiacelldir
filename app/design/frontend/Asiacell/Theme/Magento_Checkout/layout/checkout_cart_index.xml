@@ -6,6 +6,7 @@
         <referenceBlock name="checkout.cart.am-social-login" remove="true"/>
         <referenceBlock name="coupon.list.popup" remove="true"/>
         <referenceBlock name="checkout.cart.order.actions.gift_options" remove="true"/>
+         <referenceContainer name="checkout.cart.coupon" remove="true"/>
         <referenceContainer name="checkout.cart.container">
             <container name="checkout.cart.wrap" after="cart.summary" htmlTag="div" htmlClass="cart-wrap-container">
                 <container name="checkout.cart.title" before="-" htmlTag="div" htmlClass="cart-title-container">

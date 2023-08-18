@@ -10,7 +10,7 @@ use Magento\Framework\Event\ObserverInterface;
 class Changeuserpassword extends \Magento\Framework\App\Action\Action
 {
 protected $_pageFactory;
-
+protected $_customerRepositoryInterface;
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
         \Magento\Customer\Model\ResourceModel\CustomerRepository $customerRepository,
@@ -18,7 +18,9 @@ protected $_pageFactory;
         \Magento\Framework\ObjectManagerInterface $objectManager,
         \Magento\Framework\Message\ManagerInterface $messageManager,
         \Magento\Framework\View\Result\PageFactory $pageFactory,
-        \Magento\Customer\Model\CustomerRegistry $customerRegistry)
+        \Magento\Customer\Model\CustomerRegistry $customerRegistry,
+    \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
+    \Magento\Customer\Model\CustomerFactory $customerFactory)
     {
         $this->_pageFactory = $pageFactory;
         $this->customerRepository = $customerRepository;
@@ -26,6 +28,8 @@ protected $_pageFactory;
         $this->objectManager = $objectManager;
         $this->_messageManager = $messageManager;
         $this->customerRegistry = $customerRegistry;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
+    $this->_customerFactory = $customerFactory;
         return parent::__construct($context);
     }
  
@@ -34,7 +38,14 @@ protected $_pageFactory;
         $customerId = $this->getRequest()->getPost('editfieldpasswordid');
         $currentpassword = $this->getRequest()->getPost('currentpassword');
         $password = $this->getRequest()->getPost('newpassword');
+        $emailregister=$this->getRequest()->getPost('emailregister');  
         $customer = $this->customerRepository->getById($customerId);
+        if (!$emailregister) { 
+            $customer = $this->_customerFactory->create()->load($customerId)->getDataModel();
+            $customer->setCustomAttribute('password_change', 1);
+            $this->_customerRepositoryInterface->save($customer); 
+            
+        } 
         $customerSecure = $this->customerRegistry->retrieveSecureData($customer->getId());
         $oldPasswordHash = $customerSecure->getPasswordHash();
         // $currentPasswordHash = $this->encryptor->getHash($currentpassword, true);

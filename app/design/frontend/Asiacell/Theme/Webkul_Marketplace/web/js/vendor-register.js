@@ -4,6 +4,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
     return function () {
         url.setBaseUrl(BASE_URL);
             var interval  = null;
+            
         var dtToday = new Date();
         var month = dtToday.getMonth() + 1;
         var day = dtToday.getDate();
@@ -13,7 +14,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
         if(day < 10)
             day = '0' + day.toString();
         var maxDate = year + '-' + month + '-' + day;
-        $('#validity_registration').attr('max', maxDate);
+        $('#validity_registration').attr('min', maxDate);
 
         $(document).on("change",'.upload_document_file', function(){
         var fileExtension = ['pdf','doc','xls','docx'];

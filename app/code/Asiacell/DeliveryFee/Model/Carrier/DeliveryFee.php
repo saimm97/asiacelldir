@@ -18,6 +18,8 @@ use Psr\Log\LoggerInterface;
 use Magento\Shipping\Model\Rate\ResultFactory;
 use Magento\Quote\Model\Quote\Address\RateResult\MethodFactory;
 use Magento\Checkout\Model\Cart as CheckoutCart;
+use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
+use Magento\Checkout\Model\Session as CheckoutSession;
 
 /**
  * Class DeliveryFee
@@ -55,12 +57,24 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_checkoutCart;
 
     /**
+     * @var MarketplaceHelperData
+     */
+    private $_marketplaceHelperData;
+
+    /**
+     * @var CheckoutSession
+     */
+    protected $_checkoutSession;
+
+    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
      * @param ResultFactory $rateResultFactory
      * @param MethodFactory $rateMethodFactory
      * @param CheckoutCart $checkoutCart
+     * @param MarketplaceHelperData $marketplaceHelperData
+     * @param CheckoutSession $checkoutSession
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -69,12 +83,16 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         ResultFactory $rateResultFactory,
         MethodFactory $rateMethodFactory,
         CheckoutCart $checkoutCart,
+        MarketplaceHelperData $marketplaceHelperData,
+        CheckoutSession $checkoutSession,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
         $this->_rateMethodFactory = $rateMethodFactory;
         $this->_rateErrorFactory = $rateErrorFactory;
         $this->_checkoutCart = $checkoutCart;
+        $this->_marketplaceHelperData = $marketplaceHelperData;
+        $this->_checkoutSession = $checkoutSession;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -95,8 +113,12 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
 
         $method->setMethod($this->_code);
         $method->setMethodTitle($this->getConfigData('name'));
-        $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
-        //$shippingCost = (float)$this->getConfigData('fee');
+        
+        if ($this->isOtherVendor()) {
+            $shippingCost = (float)$this->getConfigData('fee');
+        } else {
+            $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
+        }
         $method->setPrice($shippingCost);
         $method->setCost($shippingCost);
 
@@ -105,6 +127,39 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $result->append($method);
 
         return $result;
+    }
+
+    /**
+     * Checked the vendor whether it is asiacell or not
+     * 
+     * @return bool
+     */
+    private function isOtherVendor() {
+        $isSeller = false;
+        $quote = $this->_checkoutSession->getQuote();
+        if ($quote->getItemsCount() > 0) {
+            $quoteItems = $quote->getAllVisibleItems();
+            foreach ($quoteItems as $quoteItem) {
+                if (!$isSeller) {
+                    $sellerId = '';
+                    $ownerId = '';
+                    $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    $this->saveLog($marketplaceProduct->getData());
+                    foreach ($marketplaceProduct as $value) {
+                        $sellerId = $value['seller_id'];
+                        if (isset($value['owner_id'])) {
+                            $ownerId = $value['owner_id'];
+                        }
+                    }
+                    if ($sellerId !== "" && $ownerId !== "") {
+                        $isSeller = true;
+                    }
+                } else {
+                    break;
+                }
+            }
+        }
+        return $isSeller;
     }
 
     /**

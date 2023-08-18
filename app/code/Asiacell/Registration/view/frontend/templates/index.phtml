@@ -39,14 +39,15 @@ $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 <form type="post" name="verify_otp" class="verify_otp">
 
     <div class="otp-header-section">
-        <h1 class="title-txt"><?= $block->escapeHtmlAttr(__('Verification PIN sent to :')) ?></h1>
+        <h1 class="title-txt"><?= $block->escapeHtmlAttr(__('Verification PIN sent to')) ?></h1>
         <i class="fa fa-mobile" aria-hidden="true"><span class="mobile-number-text">****<?php echo substr($currentCustomer->getData()['mobile_number'], -3) ?></span></i>
     </div>
 
     <div class="otp-main-section verification-pin-section">
         <div class="d-flex mb-4">
             <div class="col-4">
-                <h3 class="et-ping"><?= $block->escapeHtmlAttr(__('Enter the PIN:')) ?></h3>
+                <h3 class="et-ping"><?= $block->escapeHtmlAttr(__('Enter the PIN'))?>
+                    </h3>
                 <input type="hidden" id="verifyAction" name="verifyAction" maxlength="4" value="<?php echo $otpValidateAction ?>">
             </div>
             <div class="field-set otp-fields-box d-flex col-8">

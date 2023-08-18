@@ -16,10 +16,15 @@ use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
+use Magento\Framework\Phrase;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
 
 
-class Simswap extends \Magento\Framework\App\Action\Action
+
+class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
     protected $objectManager;
     protected $productRepository;
@@ -45,6 +50,19 @@ class Simswap extends \Magento\Framework\App\Action\Action
      * @param PsrLoggerInterface $logger
      */
 
+
+    /**
+     * @var \Magento\Framework\Escaper
+     */
+    protected $_escaper;
+
+
+    /**
+     * Construct
+     *
+     * @param \Magento\Framework\Escaper $escaper
+     */
+
     public function __construct(
         Context $context,
         ResponseInterface $response,
@@ -60,7 +78,9 @@ class Simswap extends \Magento\Framework\App\Action\Action
         AddressInterfaceFactory $addressInterfaceFactory,
         AddressRepositoryInterface $addressRepository,
         CategoryCollectionFactory $categoryCollectionFactory,
-        PsrLoggerInterface $logger
+        PsrLoggerInterface $logger,
+        \Magento\Framework\Escaper $escaper,
+
     ) {
         $this->response = $response;
         $this->objectManager = $objectManager;
@@ -76,8 +96,26 @@ class Simswap extends \Magento\Framework\App\Action\Action
         $this->addressRepository = $addressRepository;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
         $this->_logger = $logger;
+        $this->_escaper = $escaper;
         parent::__construct($context);
 
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(
+        RequestInterface $request
+    ): ?InvalidRequestException {
+        return null;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
     }
 
     public function execute()
@@ -86,7 +124,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
 
         try {
-            $categoryName = "Sim Swap";
+            $categoryName =$this->_escaper->escapeHtml( __("Sim Swap"));
             $categoryCollection = $this->categoryCollectionFactory->create();
             $categoryCollection->addAttributeToFilter('name', $categoryName);
             $categoryCollection->setPageSize(1);
@@ -125,12 +163,6 @@ class Simswap extends \Magento\Framework\App\Action\Action
 
             $quote->addProduct($product);
 
-            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
-                $region_id = $simswapDetails['region'];
-            }else{
-                $region_id = $simswapDetails['region_id'];
-            }
-
             $addressData = [
                 'firstname' => $simswapDetails['firstname'],
                 'lastname' => $simswapDetails['lastname'],
@@ -139,7 +171,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],
                 'telephone' => $simswapDetails['telephone'],
-                'region_id' => $region_id
+                'region_id' => $simswapDetails['custom_region']
             ];
 
             $this->saveLog('Address Data');
@@ -195,7 +227,7 @@ class Simswap extends \Magento\Framework\App\Action\Action
             $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
             $this->saveLog('Sim Swap Exception!');
-            $this->saveLog($e);
+            dd($e);
             $this->messageManager->addError(__('An error occurred while placing the order.'));
             $this->_redirect('checkout/cart');
         }

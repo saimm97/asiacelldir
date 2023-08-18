@@ -7,6 +7,7 @@ use Magento\Customer\Model\SessionFactory;
 use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Api\AddressRepositoryInterface;
 use Magento\Framework\Api\SearchCriteriaBuilder;
+use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magedelight\Storepickup\Model\ResourceModel\Storelocator\CollectionFactory;
 
 class SimSwap extends Template
@@ -18,6 +19,14 @@ class SimSwap extends Template
     protected $storeLocatorCollectionFactory;
 
 
+    /**
+     * @var PsrLoggerInterface
+     */
+    private $logger;
+
+    /**
+     * @param PsrLoggerInterface $logger
+     */
 
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
@@ -26,6 +35,7 @@ class SimSwap extends Template
         AddressRepositoryInterface $addressRepository,
         SearchCriteriaBuilder $searchCriteriaBuilder,
         CollectionFactory $storeLocatorCollectionFactory,
+        PsrLoggerInterface $logger,
         array $data = []
     ){
         $this->customerSessionFactory = $customerSessionFactory;
@@ -33,6 +43,7 @@ class SimSwap extends Template
         $this->addressRepository = $addressRepository;
         $this->searchCriteriaBuilder = $searchCriteriaBuilder;
         $this->storeLocatorCollectionFactory = $storeLocatorCollectionFactory;
+        $this->logger = $logger;
         parent::__construct($context, $data);
     }
 
@@ -75,14 +86,27 @@ class SimSwap extends Template
         return [];
     }
 
+    public function saveCustomerAddressLog($address){
+        $this->saveLog($address);
+    }
+
     public function getStoreLocatorCollection()
     {
-//        $storeId = 1;
-//        $now = date('Y-m-d H:i:s');
         $storeLocatorCollection = $this->storeLocatorCollectionFactory->create();
-//        dd($storeLocatorCollection);
-//        $storeLocatorCollection->setValidationFilter($product, $now, $storeId);
         return $storeLocatorCollection;
+    }
+
+    /**
+     * Print log
+     *
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SimSwapLogs.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Customer addresss street => ' . print_r($data, true));
     }
 
 }

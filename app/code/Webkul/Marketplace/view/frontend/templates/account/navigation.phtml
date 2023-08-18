@@ -29,8 +29,8 @@ if (!$helper->getIsSeparatePanel()) {
         }
     </style>
     <div class="block account-nav block-collapsible-nav wk-mp-main">
-        <div class="title block-collapsible-nav-title" 
-        data-mage-init='{"toggleAdvanced": {"toggleContainers": "#block-collapsible-nav-seller", 
+        <div class="title block-collapsible-nav-title"
+        data-mage-init='{"toggleAdvanced": {"toggleContainers": "#block-collapsible-nav-seller",
             "selectorsToggleClass": "active"}}'>
             <strong><?= /* @noEscape */ __('Marketplace'); ?></strong>
         </div>
@@ -158,7 +158,7 @@ if (!$helper->getIsSeparatePanel()) {
                                             <p class="notifications-entry-description _cutted">
                                                 <a href="<?= $escaper->escapeUrl($block
                                                 ->getUrl('marketplace/product/productlist', ['_secure' => $block
-                                                ->getRequest()->isSecure()]))?>" 
+                                                ->getRequest()->isSecure()]))?>"
                                                 class="notifications-entry-description-start">
                                                     <span >
                                                         <?= /* @noEscape */ $block->getProductNotificationDesc($product
@@ -363,7 +363,7 @@ if (!$helper->getIsSeparatePanel()) {
                                                         ['id'=>$order->getOrderId(),
                                                         'n' => 1,'
                                                     _secure' => $block->getRequest()->isSecure()]
-                                                    ))?>" 
+                                                    ))?>"
                                                     class="notifications-entry-description-start">
                                                         <span>
                                                             <?= /* @noEscape */ $block->getOrderNotificationDesc($order
@@ -505,12 +505,12 @@ if (!$helper->getIsSeparatePanel()) {
                         <li class="nav item <?= /* @noEscape */
                         strpos($magentoCurrentUrl, 'marketplace/account/becomepartner')? "current":"";?>">
                             <?php if (strpos($magentoCurrentUrl, 'marketplace/account/becomeseller') !== false) { ?>
-                                <strong><?= /* @noEscape */ __('Become Seller') ?></strong>
+                                <strong><?= /* @noEscape */ __('Became Seller') ?></strong>
                             <?php } else { ?>
                                 <a href="<?= $escaper->escapeUrl($block
                                 ->getUrl('marketplace/account/becomeseller', ['_secure' => $block
                                 ->getRequest()->isSecure()])); ?>">
-                                    <?= /* @noEscape */ __('Become Seller') ?>
+                                    <?= /* @noEscape */ __('Became Seller') ?>
                                 </a>
                             <?php } ?>
                         </li>

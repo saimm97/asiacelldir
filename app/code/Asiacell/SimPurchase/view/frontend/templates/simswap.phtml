@@ -195,116 +195,69 @@ $customerAddresses = $block->getCustomerAddresses();
                     <label for="pickup-from-store" class="label"><span><?= $escaper->escapeHtml(__('Pickup from Store')) ?></span></label>
                 </div>
 
-                <?php
-                    $regionModel = $objectManager->create('Magento\Directory\Model\Region');
-                    $countryModel = $objectManager->create('Magento\Directory\Model\Country');
-                ?>
 
                 <div class="simswap-store-container" style="display: none;">
-                    <label class="pickup-store-label">
-                        <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
-                    </label>
-                    <select name="pickup_store">
-                        <option value=""><?= __('Select a store to pickup') ?></option>
-                        <?php
-                        $storeLocatorCollection = $block->getStoreLocatorCollection();
-                        foreach ($storeLocatorCollection as $storeLocator) {
-                            $storeLocatorId = $storeLocator->getData('storelocator_id');
-                            $storeLocatorName = $storeLocator->getData('storename');
-                            $storeLocatorStreet = $storeLocator->getData('address');
-                            $storeLocatorCity = $storeLocator->getData('city');
-                            $storeLocatorZipcode = $storeLocator->getData('zipcode');
-                            $storeLocatorState = $storeLocator->getData('region_id');
-                            $storeLocatorCountry = $storeLocator->getData('country_id');
-                            $storeLocatorTelephone = $storeLocator->getData('telephone');
-                            $storeLocatorEmail = $storeLocator->getData('storeemail');
-                            $storeLocatorLatitude = $storeLocator->getData('latitude');
-                            $storeLocatorLongitude = $storeLocator->getData('longitude');
-                            $storeLocatorImage = $storeLocator->getData('storeimage');
-                            $storeLocatorWebsiteUrl = $storeLocator->getData('website_url');
-                            $storeLocatorFacebookUrl = $storeLocator->getData('facebook_url');
-                            $storeLocatorTwitterUrl = $storeLocator->getData('twitter_url');
-                            echo "<option
-                                    value=\"$storeLocatorId\"
-                                    data-storename=\"$storeLocatorName\"
-                                    data-storestreet=\"$storeLocatorStreet\"
-                                    data-storecity=\"$storeLocatorCity\"
-                                    data-storezipcode=\"$storeLocatorZipcode\"
-                                    data-storestate=\"$storeLocatorState\"
-                                    data-storestatename=\"" . $regionModel->load($storeLocatorState)->getName() . "\"
-                                    data-storecountry=\"$storeLocatorCountry\"
-                                    data-storecountryname=\"" . $countryModel->loadByCode($storeLocatorCountry)->getName() . "\"
-                                    data-storetelephone=\"$storeLocatorTelephone\"
-                                    data-storeemail=\"$storeLocatorEmail\"
-                                    data-storelatitude=\"$storeLocatorLatitude\"
-                                    data-storelongitude=\"$storeLocatorLongitude\"
-                                    data-storeimage=\"$storeLocatorImage\"
-                                    data-storewebsiteurl=\"$storeLocatorWebsiteUrl\"
-                                    data-storefacebookurl=\"$storeLocatorFacebookUrl\"
-                                    data-storetwitterurl=\"$storeLocatorTwitterUrl\"
-                                    >$storeLocatorName</option>";
-                        }
-                        ?>
-                    </select>
-                    <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
-                    <br><br>
-                    <div id="show-address" style="display: none;">
-                        <div class="shipping-information-content">
-                            <div class="store-name">
-                                <span class="store-data" data-store-name=""></span>
-                            </div>
-                            <div class="store-address">
-                                <h3><strong><?= __('Store Address') ?></strong></h3>
-                                <address>
-                                    <span class="store-data" data-store-street=""></span><br>
-                                    <span class="store-data" data-store-city=""></span><br>
-                                    <span class="store-data" data-store-state=""></span><br>
-                                    <span class="store-data" data-store-telephone=""></span>
-                                </address>
-                                <div class="store-map-url">
-                                    <button type="button" class="action action-auth-toggle" id="storePickupModalBtn" >
-                                        <span ><?= __('More about store >>') ?></span>
-                                    </button>
-                                    <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
+                    <div class="form-floating">
+                        <select name="pickup_store" class="form-control">
+                            <option value=""><?= __('Select Store To Pickup') ?></option>
+                            <?php
+                            $storeLocatorCollection = $block->getStoreLocatorCollection();
+                            foreach ($storeLocatorCollection as $storeLocator) {
+                                $storeLocatorId = $storeLocator->getData('storelocator_id');
+                                $storeLocatorName = $storeLocator->getData('storename');
+                                $storeLocatorStreet = $storeLocator->getData('address');
+                                $storeLocatorCity = $storeLocator->getData('city');
+                                $storeLocatorZipcode = $storeLocator->getData('zipcode');
+                                $regionId = $storeLocator->getData('region_id');
+                                $region = $storeLocator->getData('region');
+                                if ($regionId !== '0') {
+                                    $storeLocatorState = $regionId;
+                                } elseif ($region !== null) {
+                                    $storeLocatorState = $region;
+                                } else {
+                                    $storeLocatorState = "";
+                                }
+                                $storeLocatorState = ($storeLocator->getData('region_id') != '0') ? $storeLocator->getData('region_id') : $storeLocator->getData('region');
+                                $storeLocatorCountry = $storeLocator->getData('country_id');
+                                $storeLocatorTelephone = $storeLocator->getData('telephone');
+                                $storeLocatorLatitude = $storeLocator->getData('latitude');
+                                $storeLocatorLongitude = $storeLocator->getData('longitude');
+                                echo "<option
+                                        value=\"$storeLocatorId\"
+                                        data-storename=\"$storeLocatorName\"
+                                        data-storestreet=\"$storeLocatorStreet\"
+                                        data-storecity=\"$storeLocatorCity\"
+                                        data-storezipcode=\"$storeLocatorZipcode\"
+                                        data-storestate=\"$storeLocatorState\"
+                                        data-storecountry=\"$storeLocatorCountry\"
+                                        data-storetelephone=\"$storeLocatorTelephone\"
+                                        data-storelatitude=\"$storeLocatorLatitude\"
+                                        data-storelongitude=\"$storeLocatorLongitude\"
+                                        >$storeLocatorName</option>";
+                            }
+                            ?>
+                        </select>
+                        <label class="pickup-store-label">
+                            <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
+                        </label>
+                        <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
+
+                        <div id="show-address" style="display: none;">
+                            <div class="shipping-information-content">
+                                <div class="store-name">
+                                    <span><?= __('Store Name') ?> :<span></span></span><span class="store-data" data-store-name=""></span>
                                 </div>
-
-                                <div id="storePickupModal">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div>
-                                                <div class="store-popup-address">
-                                                    <div class="store-popup-image">
-                                                        <img class="store-data" data-store-image="" alt="" width="130" height="130"/>
-                                                    </div>
-                                                    <div class="store-popup-name">
-                                                        <div class="store-title store-data" data-store-name=""></div>
-                                                        <address>
-                                                            <strong><span class="store-data" data-store-email=""></span></strong><br>
-                                                            <span class="store-data" data-store-street=""></span><br>
-                                                            <span class="store-data" data-store-city=""></span><br>
-                                                            <span class="store-data" data-store-state=""></span><br>
-                                                            <span class="store-data" data-store-telephone=""></span>
-                                                            <br/>
-                                                            <a class="store-data" data-store-website="" target="_blank"><span>Website</span></a>
-                                                            <span> | </span>
-                                                            <a class="store-data" data-store-facebook="" target="_blank"><span>Facebook</span></a>
-                                                            <span> | </span>
-                                                            <a class="store-data" data-store-twitter=""  target="_blank"><span>Twitter</span></a>
-                                                        </address>
-                                                    </div>
-                                                </div>
-                                                <div class="store-popup-description">
-                                                    <div class="store-map-url">
-                                                        <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
+                                <div class="store-address">
+                                    <h3><strong><?= __('Store Address') ?></strong></h3>
+                                    <address>
+                                        <span><?= __('City') ?> :</span><span class="store-data" data-store-city=""></span><br>
+                                    </address>
+                                    <div class="store-map-url">
+                                        <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
                                     </div>
                                 </div>
-
                             </div>
+                            <br>
                         </div>
                     </div>
                 </div>
@@ -322,23 +275,38 @@ $customerAddresses = $block->getCustomerAddresses();
 
                 <div class="home-delivery-options-container" style="display: none;">
                     <?php if ($customerLoggedIn):
-                        foreach ($customerAddresses as $address) { ?>
+                        foreach ($customerAddresses as $address) {
+                            $block->saveCustomerAddressLog(implode(", ", $address->getStreet()));
+                            ?>
                             <div class="control customer-delivery-address-container">
+                                <?php $randomNumber = rand(); ?>
                                 <input type="radio"
                                        name="home-delivery-options"
                                        class="home-delivery-options"
                                        autocomplete="home-delivery-options"
-                                       id="home-delivery-options-multiple-<?php echo $address->getPostcode(); ?>"
+                                       id="home-delivery-options-multiple-<?php echo $randomNumber; ?>"
                                        title="customeraddress"
                                        data-company = "<?php echo $address->getCompany() ?>"
                                        data-telephone = "<?php echo $address->getTelephone() ?>"
                                        data-street = "<?php echo implode(", ", $address->getStreet()) ?>"
                                        data-country_id = "<?php echo $address->getCountryId() ?>"
-                                       data-region_id = "<?php echo $address->getRegionId() ?>"
+                                       <?php
+                                        $regionId = $address->getRegionId();
+                                        $region = $address->getRegion()->getRegion();
+
+                                        if ($regionId !== '0') {
+                                               $customRegion = $regionId;
+                                           } elseif ($region !== null) {
+                                               $customRegion = $region;
+                                           } else {
+                                               $customRegion = "";
+                                           }
+                                       ?>
+                                       data-customregion = "<?php echo $customRegion ?>"
                                        data-city = "<?php echo $address->getCity() ?>"
                                        data-postcode = "<?php echo $address->getPostcode() ?>"
                                 >
-                                <label for="home-delivery-options-multiple-<?php echo $address->getPostcode(); ?>" class="label"><span><?php echo implode(', ', $address->getStreet()) .', '. $address->getCity()  ?></span></label>
+                                <label for="home-delivery-options-multiple-<?php echo $randomNumber; ?>" class="label"><span><?php echo implode(', ', $address->getStreet()) .', '. $address->getCity()  ?></span></label>
                             </div>
                         <?php } endif ?>
 
@@ -400,40 +368,38 @@ $customerAddresses = $block->getCustomerAddresses();
                             $_streetValidationClass = $addressHelper->getAttributeValidationClass('street');
                             ?>
 
-                            <div class="field street required">
-                                <div class="control form-floating">
-                                    <input type="text"
-                                           name="street[0]"
-                                           value=""
-                                           title="Street"
-                                           id="street_1"
-                                           class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
+                            <div class="field street required form-floating">
+                                <input type="text"
+                                       name="street[0]"
+                                       value=""
+                                       title="Street"
+                                       id="street_1"
+                                       class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
 
-                                    <label for="street_1" class="label">
-                                        <span><?= __("Street") ?></span>
-                                    </label>
-                                    <div class="nested" style="display:none;">
-                                        <?php
-                                        $_streetValidationClass = $_streetValidationClass !== null ?
-                                            trim(str_replace('required-entry', '', $_streetValidationClass)) : '';
-                                        $streetLines = $addressHelper->getStreetLines();
-                                        ?>
-                                        <?php for ($_i = 2, $_n = $streetLines; $_i <= $_n; $_i++): ?>
-                                            <div class="field additional">
-                                                <label class="label" for="street_<?= /* @noEscape */ $_i ?>">
-                                                    <span><?= $escaper->escapeHtml(__('Address')) ?></span>
-                                                </label>
-                                                <div class="control">
-                                                    <input type="text"
-                                                           name="street[<?= /* @noEscape */ $_i ?>]"
-                                                           value="<?= $escaper->escapeHtml($formData->getStreetLine($_i - 1)) ?>"
-                                                           title="<?= $escaper->escapeHtmlAttr(__('Street Address %1', $_i)) ?>"
-                                                           id="street_<?= /* @noEscape */ $_i ?>"
-                                                           class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
-                                                </div>
+                                <label for="street_1" class="label">
+                                    <span><?= __("Street") ?></span>
+                                </label>
+                                <div class="nested" style="display:none;">
+                                    <?php
+                                    $_streetValidationClass = $_streetValidationClass !== null ?
+                                        trim(str_replace('required-entry', '', $_streetValidationClass)) : '';
+                                    $streetLines = $addressHelper->getStreetLines();
+                                    ?>
+                                    <?php for ($_i = 2, $_n = $streetLines; $_i <= $_n; $_i++): ?>
+                                        <div class="field additional">
+                                            <label class="label" for="street_<?= /* @noEscape */ $_i ?>">
+                                                <span><?= $escaper->escapeHtml(__('Address')) ?></span>
+                                            </label>
+                                            <div class="control">
+                                                <input type="text"
+                                                       name="street[<?= /* @noEscape */ $_i ?>]"
+                                                       value="<?= $escaper->escapeHtml($formData->getStreetLine($_i - 1)) ?>"
+                                                       title="<?= $escaper->escapeHtmlAttr(__('Street Address %1', $_i)) ?>"
+                                                       id="street_<?= /* @noEscape */ $_i ?>"
+                                                       class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
                                             </div>
-                                        <?php endfor; ?>
-                                    </div>
+                                        </div>
+                                    <?php endfor; ?>
                                 </div>
                             </div>
 
@@ -444,28 +410,26 @@ $customerAddresses = $block->getCustomerAddresses();
                                 </label>
                             </div>
 
-                            <div class="field region required">
+                            <div class="field region required form-floating">
+                                <select id="region_id"
+                                        name="region_id"
+                                        title="Region"
+                                        class="validate-select region_id form-control">
+                                    <option value="" id="placeholder-option">
+                                        <?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?>
+                                    </option>
+                                </select>
+                                <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'select#region_id') ?>
+                                <input type="text"
+                                       id="region"
+                                       name="region"
+                                       value="<?= $escaper->escapeHtml($simswapblock->getRegion()) ?>"
+                                       title="Region"
+                                       class="input-text form-control <?= $escaper->escapeHtmlAttr($regionValidationClass) ?> ">
+                                <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
                                 <label for="region_id" class="label">
-                                    <span>Region</span>
+                                    <span><?= __("Region") ?></span>
                                 </label>
-                                <div class="control">
-                                    <select id="region_id"
-                                            name="region_id"
-                                            title="Region"
-                                            class="validate-select region_id">
-                                        <option value="">
-                                            <?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?>
-                                        </option>
-                                    </select>
-                                    <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'select#region_id') ?>
-                                    <input type="text"
-                                           id="region"
-                                           name="region"
-                                           value="<?= $escaper->escapeHtml($simswapblock->getRegion()) ?>"
-                                           title="Region"
-                                           class="input-text <?= $escaper->escapeHtmlAttr($regionValidationClass) ?>">
-                                    <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
-                                </div>
                             </div>
 
                             <div class="field required form-floating">
@@ -497,14 +461,14 @@ $customerAddresses = $block->getCustomerAddresses();
 
                             <?php if($customerLoggedIn): ?>
                                 <div class="choice form-floating field">
+                                    <label for="save_address_book" class="label">
+                                        <small><?= __("Save to Address book") ?></small>
+                                    </label>
                                     <input type="checkbox"
                                            name="save_address_book"
                                            title="<?= $escaper->escapeHtmlAttr(__('Save to Address book')) ?>"
                                            id="save_address_book"
-                                           class="checkbox form-control">
-                                    <label for="save_address_book" class="label">
-                                        <small><?= __("Save to Address book") ?></small>
-                                    </label>
+                                           class="checkbox">
                                 </div>
                             <?php endif ?>
 
@@ -521,6 +485,7 @@ $customerAddresses = $block->getCustomerAddresses();
                             <input type="hidden" id="customer_addresses_count" value="<?php echo $customerLoggedIn ? count($customerAddresses) : 0 ?>">
                             <input type="hidden" id="save_to_address_book_flag" name="save_to_address_book_flag" value="false">
                             <input type="hidden" id="store_pickup_flag" name="store_pickup_flag" value="false">
+                            <input type="hidden" id="custom_region" name="custom_region" value="">
                         </fieldset>
 
                     </div>
@@ -533,4 +498,14 @@ $customerAddresses = $block->getCustomerAddresses();
     </div>
 
 </form>
+<script>
 
+    require(['jquery'], function($) {
+        $(document).ready(function() {
+            var selectElement = document.getElementById("region_id");
+            var options = selectElement.options;
+        }
+
+
+    });
+</script>

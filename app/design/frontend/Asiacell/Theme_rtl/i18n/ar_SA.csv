@@ -15330,213 +15330,302 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Please enter a date from the past.","الرجاء إدخال تاريخ من الماضي.",lib,web
 "custom.definition","custom.definition",lib,web
 "component.behaviours","component.behaviours",lib,web
-"Price Filter","تصفية الأسعار"
-"High to Low","منخفض إلى منخفض"
-"Low to High","منخفض إلى مرتفع"
-"Back to Top","العودة إلى الأعلى"
-"All Devices","جميع الأجهزة"
-"Color","اللون"
-"Features","الميزات"
-"Format","الشكل"
-"Purpose","الغرض"
-"Storage","التخزين"
-"Online Exclusive","على الانترنت حصري"
-"Show in-stock only","عرض في المخزون فقط"
-"Subscribe for our Newsletter","اشترك في نشرتنا الإخبارية"
-"Enter your email ID","أدخل معرف بريدك الإلكتروني"
-"Catalogue","كتالوج"
-"Mobile","المحمول"
-"Accessories","الملحقات"
-"Routers","راوترات"
-"Mi-fi devices","أجهزة Mi-fi"
-"Lifestyle products","منتجات نمط الحياة"
-"Virtual products/digital vouchers","المنتجات الافتراضية / القسائم الرقمية"
-"B2B Products","منتجات B2B"
-"All Phones","جميع الهواتف"
-"Don't Have an Account?","لا تملك حساب؟"
-"Register Here","سجل هنا"
-"Mobile Number or Email",   "رقم الموبايل أو البريد الإلكتروني"
-"Enter Mobile Number or Email","أدخل رقم الهاتف المحمول أو البريد الإلكتروني"
-"Vendor Profile Registration","تسجيل الموردين"
-"Public Profile Registration","تسجيل الملف العام"
-"Please Select a Profile Type Registration","يرجى اختيار نوع الملف الشخصي التسجيل"
-"You need to agree Asiacell's Terms and Conditions","تحتاج إلى الموافقة على شروط وأحكام AsiaCell"
-"I agree with AsiaCell","أوافق على AsiaCell"
-"Enter your mobile number or email to continue","أدخل رقم هاتفك المحمول أو البريد الإلكتروني للمتابعة"
-"Enter a valid mobile number to continue","أدخل رقم هاتف محمول صالح للاستمرار"
-"Send OTP","إرسال OTP"
-"Register","التسجيل"
-"Enter the OTP received on your mobile number","أدخل OTP التي وردت على رقم هاتفك المحمول"
-"Verification PIN sent to :","التحقق OTP المرسلة إلى:"
-"Enter the PIN:","أدخل OTP:"
-"VERIFY","التحقق"
-"Resend PIN","إعادة إرسال OTP"
-"Verification Failed! Incorrect PIN","فشل التحقق! OTP غير صحيح"
-"Login Successfull","تسجيل الدخول بنجاح"
-"Enter a Valid Email","أدخل بريد إلكتروني صالح"
-"Digits Allowed Only","الأرقام المسموح بها فقط"
-"Mobile Number Digits Length should be 7","رقم الهاتف المحمول يجب أن يكون طول 7"
-"Enter Phone Number","أدخل رقم الهاتف"
-"Enter Email","أدخل البريد الإلكتروني"
-"Enter Name","أدخل الاسم"
-"Enter a Valid Name","أدخل اسم صالح"
-"PHONE NUMBER","رقم الهاتف"
-"EMAIL","البريد الإلكتروني"
-"NAME","الاسم"
-"PASSWORD","كلمة المرور"
-"CONFIRM PASSWORD","تأكيد كلمة المرور"
-"Enter Password","أدخل كلمة المرور"
-"Confirm Password","تأكيد كلمة المرور"
-"EMAIL(OPTIONAL)","البريد الإلكتروني (اختياري)"
-"PHONE NUMBER(OPTIONAL)","رقم الهاتف (اختياري)"
-"Buy Sim","شراء سيم"
-"Devices","الأجهزة"
-"Vendor Registration Form","نموذج تسجيل البث"
-"Company Name","اسم الشركة"
-"Owner First Name","اسم المالك الأول"
-"Owner Last Name","اسم المالك"
-"Owner Mobile Number","رقم المالك المحمول"
-"Owner Email","البريد الإلكتروني للمالك"
-"Type Of Firm","نوع الشركة"
-"Validity of Registration (Date)","صلاحية التسجيل (تاريخ)"
-"Yes, I agree to","نعم، أوافق على ذلك"
-"Shop URL For Your Marketplace Shop","تسوق URL لمتجر السوق الخاص بك"
-"This field can't be Empty","هذا المجال لا يمكن أن يكون فارغا"
-"Passwords don't match!","كلمات المرور لا تتطابق!"
-"Password should contain:","يجب أن تحتوي كلمة المرور على:"
-"At least 8 characters","على الأقل 8 أحرف"
-"A Number","رقم"
-"A Special Character","شخصية خاصة"
-"An Alphabet","أبجدية"
-" seconds "," ثوان "
-"EXPIRED","متحركة"
-"Mobile Number or Email","رقم الهاتف المحمول أو البريد الإلكتروني"
-"OTP has been sent again. Please Enter the OTP.","تم إرسال OTP مرة أخرى. الرجاء إدخال OTP."
-"OTP expired.","انتهت صلاحية OTP."
-"Please enter a valid number.","يرجى إدخال رقم صالح."
-"Thank you for registering with us.","شكرا للتسجيل معنا."
-"Enter the OTP received on your mobile number.","أدخل OTP التي وردت على رقم هاتفك المحمول."
-"Verification Failed!","فشل التحقق"
-"Incorrect PIN","OTP غير صحيح"
-"Verify","التحقق"
-"We need to verify you with a PIN number","نحن بحاجة إلى التحقق من لك مع رقم OTP"
-"Please enter a valid mobile number.","يرجى إدخال رقم هاتف محمول صالح."
-"Enter a valid registered customer email","أدخل بريد إلكتروني عملاء مسجل صالح"
-"Customer already registered with email","العميل المسجل بالفعل مع البريد الإلكتروني"
-"Seller is not Approved","البائع غير معتمد"
-"MOBILE NUMBER","رقم الموبايل"
-"Sending the OTP to your Mobile Number","إرسال OTP إلى رقم الهاتف المحمول الخاص بك"
-"Type of Firm","نوع الشركة"
-"Yes, I agree to ","نعم، أوافق على ذلك"
-"Already have account! click here to login","لديك حساب بالفعل! انقر هنا لتسجيل الدخول"
-"Mobile number avaliable","رقم الهاتف المحمول متوافرة"
-"Mobile number already exist","رقم الهاتف المحمول موجود بالفعل"
-"Congratulations! Shop name is available.","تهانينا! اسم المتجر متاح."
-"Sorry! But this shop name is not available, please set another shop name.","عذرا! ولكن هذا الاسم المتجر غير متوفر ، يرجى تعيين اسم متجر آخر."
-"Remove","إزالة"
-"5 Attachment (2 Mandatory)","5 مرفق (2 إلزامي)"
-"allowed file type (pdf,doc,xls,docx) 2Mb","نوع الملف المسموح به (pdf,doc,xls,docx) 2Mb"
-"Change Number","تغيير الرقم"
-"Resend OTP","إعادة إرسال OTP"
-"Otp has been sent again. Please Enter the Otp","تم إرسال Otp مرة أخرى. الرجاء إدخال Otp"
-"You have entered a wrong code. Please try again","لقد دخلت رمز خاطئ. يرجى المحاولة مرة أخرى"
-"Delivery Options","خيارات التسليم"
-"Your Order Summary","ملخص طلبك"
-"Your Cart","سلة التسوق الخاصة بك"
-"Your Details","تفاصيلك"
-"Explore More Offers","استكشاف المزيد من العروض"
-"Bag Total","مجموع الحقيبة"
-"Edit","تحرير"
-"Item(s)","البند (البنود)"
-"OTP verified.","تم التحقق من OTP."
-"You have entered a wrong code. Please try again.","لقد دخلت رمز خاطئ. يرجى المحاولة مرة أخرى"
-"Thank you for Choosing AsiaCell!!","شكرا لاختيار AsiaCell!!"
-"Your order has been placed","تم وضع طلبك"
-"Order Received","أمر تم استلامه"
-"Status:","الحالة:"
-"Click here to view the ordered product","انقر هنا لعرض المنتج المطلوب"
-"Your Reference Number is:","رقمك المرجعي هو:"
-"Log In","تسجيل الدخول"
-"Wrong Password","كلمة المرور الخاطئة"
-"Wrong Details","تفاصيل خاطئة"
-"Per Month","شهريا"
-"Select number","اختر الرقم"
-"Add to bag","أضف إلى الحقيبة"
-"ENTER PERSONAL DETAILS","إدخال التفاصيل الشخصية"
-"Sim number to be swapped","رقم Sim ليتم تبديلها"
-"Digits Allowed Only","الأرقام المسموح بها فقط"
-"Sim Number Digits Length should be 8","Sim عدد أرقام الطول يجب أن يكون 8"
-"SIM NUMBER TO BE SWAPPED","رقم SIM الذي سيتم تسريعه"
-"CIVIL ID","الهوية المدنية"
-"Civil ID Digits Length should be 7","يجب أن يكون طول أرقام الهوية المدنية 7"
-"You are eligible to use","أنت مؤهل للاستخدام"
-"Pay rest from the following mode","دفع الراحة من الوضع التالي"
-"Payment mode","وضع الدفع"
-"Cash On Delivery","نقدا عند التسليم"
-"Terms and Conditions","الشروط والأحكام"
-"Pickup from Store","التقاط من المتجر"
-"Home Delivery","توصيل المنزل"
-"Telephone Digits Length should be 10","يجب أن يكون طول الأرقام الهاتفية 10"
-"Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only","الآن! يمكن للعملاء Asiacell استبدال SIM إذا كانوا بحاجة لذلك ، بسهولة عبر متجر Asiacell E-shop فقط"
-"through delivery service from Asiacell for limited fees.","من خلال خدمة التسليم من Asiacell مقابل رسوم محدودة."
-"Company","الشركة"
-"Street","الشارع"
-"Telephone","الهاتف"
-"City","المدينة"
-"Postcode","الرمز البريدي"
-"Save to Address book","حفظ على دفتر العناوين"
-"Country","البلد"
-"SIM SWAP","SIM تبادل"
-"Choose number type","اختر نوع الرقم"
-"Search numbers","أرقام البحث"
-"Enter 4 to 10 numbers of your choice","أدخل 4 إلى 10 أرقام من اختيارك"
-"Create my own","إنشاء بلدي"
-"Elite regular","النخبة العادية"
-"Search","البحث"
-"Enter minimum of 3 digits","أدخل الحد الأدنى من 3 أرقام"
-"Enter a minimum 3 digits to search","أدخل الحد الأدنى من 3 أرقام للبحث"
-"Enter minimum 4 digits to search","أدخل الحد الأدنى من 4 أرقام للبحث"
-"Order Summary","ملخص الطلب"
-"Contact number","رقم الاتصال"
-"Reservation","الحجز"
-"Buy","شراء"
-"card","بطاقة"
-"Cash","نقدا"
-"Type here","اكتب هنا"
-"Price","السعر"
-"Reservation Fee","رسوم الحجز"
-"Phone number","رقم الهاتف"
-"Credit Card","بطاقة الائتمان"
-"Proceed","المضي قدما"
-"Reservation Fee","رسوم الحجز"
-"Signout","السجل"
-"Hi,","مرحبا،"
-"Order are not available.","الطلب غير متوفر."
-"All Order","كل النظام"
-"Marketplace Dashboard","لوحة القيادة السوق"
-"Items Ordered","البنود أمر"
-"Status :","الحالة :"
-"My Account","حسابي"
-"Account Details","حسابي"
-"Mobile Number","رقم الهاتف المحمول"
-"Personal Details","التفاصيل الشخصية"
-"Edit Phone Number","تحرير رقم الهاتف"
-"Save","حفظ"
-"Specifications","المواصفات"
-"Product Overview","نظرة عامة على المنتج"
-"Showing","عرض"
-"of","من"
-"otp is required","مطلوب Otp"
-"Mobile number already registered.","رقم الهاتف المحمول المسجل بالفعل."
-"Choose your Vendor","اختر البائع الخاص بك"
-"OTP verified. Thankyou for registering with us","تم التحقق من OTP. شكرا لتسجيل معنا"
-"You do not Have an Account. Please","ليس لديك حساب. من فضلك"
-"to proceed further.","للمضي قدما."
-"Home delivery","توصيل المنزل"
-"Customer Service","خدمة العملاء"
-"Business","الأعمال"
-"Enter Asiacell number","أدخل رقم Asiacell"
-"Asiacell number length should be 10","يجب أن يكون طول عدد Asiacell 10"
-"Select payment method","اختر طريقة الدفع"
-"FIRST NAME","الاسم الأول"
-"LAST NAME","اسم آخر"
+Price Filter,مُرشّح السعر
+High to Low,من الأعلى إلى الأدنى
+Low to High,من الأدنى إلى الأعلى
+Back to Top,العودة إلى الأعلى
+All Devices,جميع الأجهزة
+Color,اللون
+Features,المميزات
+Format,التنسيق
+Purpose,الغرض
+Storage,التخزين
+Online Exclusive,حصري للتسوق عبر الإنترنت
+Show in-stock only,عرض المنتجات المتوفرة فقط
+Subscribe for our Newsletter,اشترك في نشرتنا الإخبارية
+Enter your email ID,أدخل عنوان بريدك الإلكتروني
+Catalogue,الكتالوج
+Mobile,موبايل
+Accessories,الإكسسوارات
+Routers,راوترات
+Mi-fi devices,Mi-fi أجهزة
+Lifestyle products,ممنتجات لايف ستايل
+Virtual products/digital vouchers,منتجات افتراضية/قسائم رقمية
+B2B Products,منتجات B2B
+All Phones,جميع الهواتف
+Don't Have an Account?,ليس لديك حساب؟
+Register Here,سجّل هنا
+Mobile Number or Email,رقم الجوال أو البريد الإلكتروني
+Enter Mobile Number or Email,أدخل رقم الجوال أو البريد الإلكتروني
+Vendor Profile Registration,تسجيل ملف البائع
+Public Profile Registration,تسجيل الملف العام
+Please Select a Profile Type Registration,الرجاء اختيار نوع الملف للتسجيل
+You need to agree Asiacell's Terms and Conditions,يجب أن توافق على شروط وأحكام آسياسيل
+I agree with AsiaCell,أوافق على آسياسيل
+Enter your mobile number or email to continue,أدخل رقم جوالك أو البريد الإلكتروني للمتابعة
+Enter a valid mobile number to continue,أدخل رقم جوال صحيح للمتابعة
+Send OTP,إرسال رمز التحقق (OTP)
+Register,تسجيل
+Enter the OTP received on your mobile number,أدخل رمز التحقق الذي تلقيته على رقم جوالك
+Verification PIN sent to,تم إرسال رمز التحقق إلى:
+Enter the PIN,أدخل الرمز:
+VERIFY,التحقق
+Resend PIN,إعادة إرسال الرمز
+Verification Failed! Incorrect PIN,فشل التحقق! الرمز غير صحيح
+Login Successfull,تم تسجيل الدخول بنجاح
+Enter a Valid Email,الرجاء إدخال بريد إلكتروني صحيح
+Digits Allowed Only,الأرقام مسموح بها فقط
+Mobile Number Digits Length should be 7,يجب أن يتكون رقم الجوال من 7 أرقام
+Enter Phone Number,أدخل رقم الجوال
+Enter Email,أدخل البريد الإلكتروني
+Enter Name,أدخل الاسم
+Enter a Valid Name,الرجاء إدخال اسم صحيح
+PHONE NUMBER,رقم الجوال
+EMAIL,البريد الإلكتروني
+NAME,الاسم
+PASSWORD,كلمة المرور
+CONFIRM PASSWORD,تأكيد كلمة المرور
+Enter Password,أدخل كلمة المرور
+Confirm Password,تأكيد كلمة المرور
+English,Arabic
+EMAIL(OPTIONAL),البريد الإلكتروني (اختياري)
+PHONE NUMBER(OPTIONAL),رقم الجوال (اختياري)
+Buy Sim,شراء بطاقة SIM
+Devices,الأجهزة
+Vendor Registration Form,نموذج تسجيل البائع
+Company Name,اسم الشركة
+Owner First Name,الاسم الأول للمالك
+Owner Last Name,الاسم الأخير للمالك
+Owner Mobile Number,رقم الجوال للمالك
+Owner Email,البريد الإلكتروني للمالك
+Type Of Firm,نوع الشركة
+Validity of Registration (Date),صلاحية التسجيل (التاريخ)
+"Yes, I agree to",نعم، أنا أوافق على
+Shop URL For Your Marketplace Shop,عنوان متجرك على الإنترنت
+This field can't be Empty,لا يمكن ترك هذا الحقل فارغًا
+Passwords don't match!,كلمات المرور غير متطابقة!
+Password should contain:,يجب أن تحتوي كلمة المرور على:
+At least 8 characters,على الأقل 8 أحرف
+A Number,رقم
+A Special Character,حرف خاص
+An Alphabet,حرف أبجدي
+seconds,ثواني
+EXPIRED,انتهت الصلاحية
+Mobile Number or Email,رقم الجوال أو البريد الإلكتروني
+OTP has been sent again. Please Enter the OTP.,تم إعادة إرسال رمز التحقق مرة أخرى. الرجاء إدخال رمز التحقق.
+OTP expired.,انتهت صلاحية رمز التحقق.
+Please enter a valid number.,الرجاء إدخال رقم صحيح.
+Thank you for registering with us.,شكرًا لتسجيلك معنا.
+Enter the OTP received on your mobile number.,أدخل رمز التحقق الذي تلقيته على رقم جوالك.
+Verification Failed!,فشل التحقق!
+Incorrect PIN,الرمز غير صحيح
+Verify,التحقق
+We need to verify you with a PIN number,نحن بحاجة للتحقق منك باستخدام رقم دبوس
+Please enter a valid mobile number.,الرجاء إدخال رقم جوال صحيح.
+Enter a valid registered customer email,الرجاء إدخال بريد إلكتروني صحيح للعميل المسجل
+Customer already registered with email,العميل مسجل بالفعل باستخدام البريد الإلكتروني
+Seller is not Approved,البائع غير معتمد
+MOBILE NUMBER,رقم الجوال
+Sending the OTP to your Mobile Number,إرسال رمز التحقق (OTP) إلى رقم الجوال الخاص بك
+Type of Firm,نوع الشركة
+"Yes, I agree to",نعم، أوافق على
+Already have account! click here to login,هل لديك حساب؟ انقر هنا لتسجيل الدخول
+Mobile number avaliable,رقم الجوال متاح
+Mobile number already exist,رقم الجوال موجود بالفعل
+Congratulations! Shop name is available.,مبروك! اسم المتجر متاح.
+"Sorry! But this shop name is not available, please set another shop name.",آسف! ولكن هذا الاسم غير متاح للمتجر، الرجاء اختيار اسم متجر آخر.
+Remove,إزالة
+5 Attachment (2 Mandatory),5 مرفقات (2 إلزاميات)
+"allowed file type (pdf,doc,xls,docx) 2Mb",أنواع الملفات المسموح بها (pdf، doc، xls، docx) 2 ميغابايت
+Change Number,تغيير الرقم
+Resend OTP,إعادة إرسال رمز التحقق (OTP)
+Otp has been sent again. Please Enter the Otp,تم إعادة إرسال رمز التحقق مرة أخرى. يرجى إدخال رمز التحقق.
+You have entered a wrong code. Please try again,لقد أدخلت رمزًا خاطئًا. الرجاء المحاولة مرة أخرى
+Delivery Options,خيارات التوصيل
+Your Order Summary,ملخص طلبك
+Your Cart,سلة المشتريات الخاصة بك
+Your Details,تفاصيلك
+Explore More Offers,استكشاف المزيد من العروض
+English,Arabic
+Explore More Offers,استكشاف المزيد من العروض
+Bag Total,إجمالي السلة
+Edit,تعديل
+Item(s),عنصر (عناصر)
+OTP verified.,تم التحقق من رمز التحقق.
+You have entered a wrong code. Please try again.,لقد أدخلت رمزًا خاطئًا. يرجى المحاولة مرة أخرى.
+Thank you for Choosing AsiaCell!!,شكرًا لاختيارك لأسيا سيل!
+Your order has been placed,تم تقديم طلبك
+Order Received,تم استلام الطلب
+Status:,الحالة:
+Click here to view the ordered product,انقر هنا لعرض المنتج المطلوب
+Your Reference Number is:,رقم الإشارة الخاص بك هو:
+Log In,تسجيل الدخول
+Wrong Password,كلمة مرور خاطئة
+Wrong Details,تفاصيل خاطئة
+Per Month,شهريًا
+Select number,اختر العدد
+Add to bag,إضافة إلى السلة
+ENTER PERSONAL DETAILS,إدخال التفاصيل الشخصية
+Sim number to be swapped,رقم SIM الذي سيتم استبداله
+Digits Allowed Only,مسموح فقط بالأرقام
+Sim Number Digits Length should be 8,يجب أن يتكون رقم SIM من 8 أرقام
+SIM NUMBER TO BE SWAPPED,رقم SIM الذي سيتم استبداله
+CIVIL ID,الهوية المدنية
+Civil ID Digits Length should be 7,يجب أن يتألف رقم الهوية المدنية من 7 أرقام
+You are eligible to use,أنت مؤهل للاستخدام
+Pay rest from the following mode,دفع الباقي من الوضع التالي
+Payment mode,وضع الدفع
+Cash On Delivery,الدفع نقدًا عند التسليم
+Terms and Conditions,الشروط والأحكام
+Pickup from Store,الاستلام من المتجر
+Home Delivery,توصيل إلى المنزل
+Telephone Digits Length should be 10,يجب أن يتكون رقم الهاتف من 10 أرقام
+"Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only",الآن! يمكن لعملاء آسياسيل استبدال بطاقة SIM إذا كانوا بحاجة إلى ذلك، بسهولة عبر متجر آسياسيل الإلكتروني مقابل فقط
+through delivery service from Asiacell for limited fees.,من خلال خدمة التوصيل من آسياسيل مقابل رسوم محددة.
+Company,الشركة
+Street,الشارع
+Telephone,الهاتف
+City,المدينة
+Postcode,الرمز البريدي
+Save to Address book,حفظ في دليل العناوين
+Country,البلد
+SIM SWAP,استبدال بطاقة SIM
+Choose number type,اختر نوع الرقم
+Search numbers,البحث عن الأرقام
+Enter 4 to 11 numbers of your choice,أدخل من 4 إلى 11 رقمًا من اختيارك
+Create my own,أنشئ رقمي الخاص
+Elite regular,نوع النخبة العادي
+Search,بحث
+Enter minimum of 3 digits,أدخل على الأقل 3 أرقام
+Enter minimum 4 digits to search,أدخل على الأقل 4 أرقام للبحث
+Enter 4 to 11 numbers of your choice,أدخل من 4 إلى 11 رقمًا من اختيارك
+Order Summary,ملخص الطلب
+Contact number,رقم الاتصال
+Reservation,الحجز
+Buy,شراء
+card,بطاقة
+Cash,نقدًا
+Type here,اكتب هنا
+Price,السعر
+Reservation Fee,رسوم الحجز
+Phone number,رقم الجوال
+Credit Card,بطاقة الائتمان
+Proceed,استمرار
+Reservation Fee,رسوم الحجز
+Signout,تسجيل الخروج
+"Hi,",مرحبًا،
+Order are not available.,لا تتوفر طلبات.
+All Order,جميع الطلبات
+Marketplace Dashboard,لوحة متجر السوق
+Items Ordered,العناصر المطلوبة
+Status :,الحالة:
+My Account,حسابي
+Account Details,تفاصيل الحساب
+Mobile Number,رقم الجوال
+Personal Details,تفاصيل شخصية
+Edit Phone Number,تعديل رقم الجوال
+Save,حفظ
+Specifications,المواصفات
+Product Overview,نظرة عامة على المنتج
+Showing,عرض
+of,من
+otp is required,الرمز مطلوب
+Mobile number already registered.,رقم الجوال مسجل بالفعل.
+Choose your Vendor,اختر البائع
+OTP verified. Thankyou for registering with us,تم التحقق من رمز التحقق. شكرًا لتسجيلك معنا
+You do not Have an Account. Please,ليس لديك حساب. من فضلك
+to proceed further.,للمتابعة
+Home delivery,توصيل منزلي
+AsiaMall,اسيا مول
+Sim Purchase,شراء بطاقة SIM
+Prepaid Sim,بطاقة SIM مدفوعة مسبقًا
+Elite Postpaid Sim,بطاقة SIM بعقد Elite
+Sim Swap,استبدال بطاقة SIM
+Yooz Sim,بطاقة SIM يوز
+"Elite SIM Enjoy the mobile network with the widest coverage in Iraq with various package tailored for your needs. Price starts from 3,000 IQD. Buy new vanity line and get Free balance.","بطاقة SIM النخبة استمتع بشبكة الهاتف المتنقل ذات التغطية الأوسع في العراق مع مجموعة متنوعة من الباقات المصممة حسب احتياجاتك. السعر يبدأ من 3,000 دينار عراقي. اشترِ خط فاني الجديد واحصل على رصيد مجاني."
+About Asiacell,حول آسياسيل
+Support,الدعم
+English,الإنجليزية
+Kurdish,كردي
+Home,الصفحة الرئيسية
+Business,الأعمال
+Personal,شخصي
+Download the Asiacell App,حمل تطبيق آسياسيل
+Quick pay/Recharge,الدفع السريع / إعادة الشحن
+Order History,تاريخ الطلبات
+Addresses,العناوين
+Shopping Cart,عربة التسوق
+Wishlist,قائمة الأماني
+My Profile,ملفي
+Corporate Info,معلومات الشركة
+Delivery information,معلومات التوصيل
+Return Policy,س politica de devoluciones
+Terms & Conditions,البنود والظروف
+Explore,استكشاف
+Promotions,عروض ترويجية
+Recently viewed,تمت مشاهدته مؤخرًا
+Compare products list,قائمة مقارنة المنتجات
+Recently added,تمت الإضافة مؤخرًا
+Customer Service,خدمة العملاء
+Sitemap,خريطة الموقع
+Track your order,تتبع طلبك
+Help,مساعدة
+Store Locator,محدد المتجر
+"Copyright © 2013-present Magento, Inc. All rights reserved","حقوق النشر © 2013-حتى الآن Magento, Inc. جميع الحقوق محفوظة"
+Connect with us on,التواصل معنا على
+You added to your shopping cart,لقد أضفت إلى سلة التسوق الخاصة بك
+"In the next steps, you'll need",في الخطوات التالية، ستحتاج
+Payment card,بطاقة الدفع
+Delivery Address,عنوان التوصيل
+Secure Payment,دفع آمن
+"KNET, Credit cards accepted",يتم قبول البطاقات الائتمانية KNET،
+Best Price in the market,أفضل سعر في السوق
+More rewards on mobile app,المزيد من الجوائز على تطبيق الجوال
+Customer Support,نحن هنا من أجلك
+We're here for you,دعم العملاء
+Free & Fast Delivery,توصيل سريع ومجاني
+At your doorstep convenience,في متناول يديك
+Due Today,المستحق اليوم
+Select a Store To Pickup,اختر متجرًا للاستلام
+StorePickup,استلام المتجر
+Delivery Fee,رسوم التوصيل
+View Store on Google Map,عرض المتجر على خريطة Google
+More about store >>,المزيد عن المتجر >>
+Store Address,عنوان المتجر
+Select Pickup Date,اختر تاريخ الاستلام
+Online Payment Credit/Debit Card,الدفع الإلكتروني ببطاقة الائتمان/الخصم
+I agree with Asiacell's Terms & Conditions.,أوافق على شروط وأحكام آسياسيل.
+Apply Gift Card,تطبيق بطاقة الهدية
+Enter the gift card code,أدخل رمز بطاقة الهدية
+See Balance,ارى الرصيد
+Storepickup - StorePickup,استلام من المتجر - StorePickup
+Please change your billing address,يرجى تغيير عنوان الفاتورة الخاص بك
+Ship Here,سفينة هنا
+Please check the shipping address information.,يرجى التحقق من معلومات عنوان الشحن.
+Samsung,سامسونج
+IPhone,ايفون
+Nokia,نوكيا
+Oneplus,ون بلس
+Xiaomi,شاومي
+Honor,هونر
+Sony,سوني
+Oppo,اوبو
+Huawei,هواوي
+Address Type,نوع العنوان
+Home Delivery - Home Delivery,توصيل منزلي - توصيل منزلي
+Are you sure you want to remove all items from your shopping cart?,هل أنت متأكد من أنك تريد إزالة جميع العناصر من سلة التسوق الخاصة بك؟
+You have to choose a store to proceed,يجب عليك اختيار متجر للاستمرار
+View Store on Google Map >>,عرض المتجر على خريطة Google >>
+More about store >>,المزيد عن المتجر >>
+Website,الموقع الإلكتروني
+Facebook,فيسبوك
+Twitter,تويتر
+Region,المنطقة
+Store Pickup,استلام من المتجر
+FIRST NAME,الاسم الأول
+LAST NAME,اسم آخر
+Select Store To Pickup,اختر متجرًا للاستلام
+Became Seller,أصبح البائع
+My Address,عنوان بلدي
+Main Address,العنوان الرئيسي
+You have no main shipping address in your address book.,ليس لديك عنوان الشحن الرئيسي في دفتر العناوين الخاص بك.

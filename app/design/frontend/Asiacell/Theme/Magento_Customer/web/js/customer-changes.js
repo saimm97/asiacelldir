@@ -202,6 +202,7 @@ define([
                 var currentpassword = $('#current-password').val();
                 var newpassword = $('#password').val();
                 var confirmpassword = $('#password-confirmation').val();
+                var emailregister=$('#emailregister').val();
                 $(".error").remove();
                 if(currentpassword == "" || newpassword== "" || confirmpassword== "") {
                   $('#currentpassword').before('<span class="error">All field is required</span>');
@@ -224,7 +225,7 @@ define([
            $.ajax({
             type: 'POST',
             url: siteurl,
-            data: {editfieldpasswordid:editfieldpasswordid,currentpassword:currentpassword,newpassword:newpassword},
+            data: {editfieldpasswordid:editfieldpasswordid,currentpassword:currentpassword,newpassword:newpassword,emailregister:emailregister},
             showLoader: true,
             cache: false,
             success: function (response) { console.log(response);

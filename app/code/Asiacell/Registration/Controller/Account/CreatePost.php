@@ -242,7 +242,7 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
         return $this->cookieMetadataFactory;
     }
 
-    
+
     /**
      * @inheritDoc
      */
@@ -291,11 +291,14 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
             $registerType = $this->getRequest()->getParam('type_reg');
 
             if (($registerType =='mobile' || $registerType =='default')) {
-                $password = $password ? $password : 'Asiacell123/';
-                $confirmation = $confirmation ? $confirmation : 'Asiacell123/';
+                $password = $password ? $password : $mobile.'T/';
+                $confirmation = $confirmation ? $confirmation : $mobile.'T/';
+                $customer->setCustomAttribute('password_change', 0);
                 if ((!$this->getRequest()->getParam('email')) && isset($mobile)) {
                     $customer->setEmail($mobile . '@asiacell.com');
                 }
+            }elseif ($registerType =='email') {
+                $customer->setCustomAttribute('password_change', 1);
             }
 
             $redirectUrl = $this->session->getBeforeAuthUrl();
