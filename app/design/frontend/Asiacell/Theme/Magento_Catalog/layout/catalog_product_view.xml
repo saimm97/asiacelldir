@@ -33,7 +33,8 @@
             </arguments>
         </referenceBlock>
         <referenceContainer name="product.info.form.content">
-            <block class="Magento\Catalog\Block\Product\View" name="product.info.addtocart.qty" as="addtocart.qty" template="Magento_Catalog::product/view/qty.phtml" before="-"/>
+            <block class="Magento\Catalog\Block\Product\View" name="product.info.addtocart.qty" as="product.info.addtocart.qty" template="Magento_Catalog::product/view/qty.phtml" before="-"/>
+            <block class="Magento\Catalog\Block\Product\View" name="product.info.seller.info" as="product.info.seller.info" template="Magento_Catalog::product/view/vendor_info.phtml" before="product.info.addtocart" />
         </referenceContainer>
     </body>
 </page>

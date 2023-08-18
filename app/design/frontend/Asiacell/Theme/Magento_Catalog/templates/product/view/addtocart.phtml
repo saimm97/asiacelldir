@@ -5,73 +5,38 @@
  */
 
 /** @var $block \Magento\Catalog\Block\Product\View */
-$requestType = $this->getRequest()->getFullActionName();
 $shopTitle = 'Asiacell';
 $shopUrl = 'javascript:void(0);';
+$class = '';
 ?>
 <?php $_product = $block->getProduct(); ?>
 <?php if ($_product->getTypeId() !== 'configurable'): ?>
     <?php
         $productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
         $allProducts = $productListBlock->getAssignedProducts();
+        if (count($allProducts) > 0):
+            $class = "d-none";
+        endif;
     ?>
-    <?php if (count($allProducts) > 0): ?>
-        <div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
-    <?php else: ?>
-        <?php
-            $productData = $block->getLayout()->createBlock(\Asiacell\Acvendor\Block\ProductData::class);
-            $shopData = $productData->getSellerShopTitle();
-            if (!empty($shopData)) {
-                if (isset($shopData['shop_title'])) {
-                    $shopTitle = $shopData['shop_title'];
-                } else if (isset($shopData['shop_url'])) { 
-                    $shopTitle = ucfirst($shopData['shop_url']);
-                }
-                if (isset($shopData['shop_url'])) {
-                    $shopUrl = 'marketplace/seller/profile/shop/'.$shopData['shop_url'];
-                }
-            }
-        ?>
+    <?php $buttonTitle = __('Add to Cart'); ?>
+    <?php if ($_product->isSaleable()): ?>
+        <div class="fieldset box-tocart <?= /* @noEscape */ $class ?>">
+            <div class="actions main-product-addtocart">
+                <button type="submit"
+                        title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
+                        class="action primary tocart"
+                        id="product-addtocart-button" disabled>
+                    <span><?= $block->escapeHtml($buttonTitle) ?></span>
+                </button>
+                <?= $block->getChildHtml('', true) ?>
+            </div>
+        </div>
     <?php endif; ?>
-    <div class="data table asiacell-table-product-list">
-        <div class="main-product-info">
-            <input type="radio" name="asiacell_main_product" class="asiacell_main_product">
-            <label></label>
-        </div>
-        <div class="main-product-title">
-            <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shopTitle); ?>" target="_blank" href=<?= $shopUrl ?>><?= /* @noEscape */ __($shopTitle); ?></a>
-        </div>
-        <div class="box-tocart d-none">
-            <?php $buttonTitle = __('Add to Cart'); ?>
-            <?php if ($_product->isSaleable()): ?>
-                <div class="fieldset">
-                    <div class="actions main-product-addtocart">
-                        <button type="submit"
-                                title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
-                                class="action primary tocart"
-                                id="product-addtocart-button" disabled>
-                            <span><?= $block->escapeHtml($buttonTitle) ?></span>
-                        </button>
-                        <?= $block->getChildHtml('', true) ?>
-                    </div>
-                </div>
-            <?php endif; ?>
-        </div>
-        <?php
-            $formData = [
-                'divElement' => '.asiacell-table-product-list',
-            ];
-            $serializedFormData = $this->helper('Magento\Framework\Json\Helper\Data')->jsonEncode($formData);
-        ?>
-        <script type="text/x-magento-init">
-            {
-                "#product_addtocart_form": {
-                    "Magento_Catalog/js/validate-product": {}
-                },
-                "*": {
-                    "asiacellsellerselector": <?php /* @noEscape */ echo $serializedFormData; ?>
-                }
+    <script type="text/x-magento-init">
+        {
+            "#product_addtocart_form": {
+                "Magento_Catalog/js/validate-product": {}
             }
-        </script>
-    </div>
+        }
+    </script>
 <?php endif; ?>
