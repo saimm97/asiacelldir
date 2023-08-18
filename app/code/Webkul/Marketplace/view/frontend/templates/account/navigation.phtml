@@ -505,12 +505,12 @@ if (!$helper->getIsSeparatePanel()) {
                         <li class="nav item <?= /* @noEscape */
                         strpos($magentoCurrentUrl, 'marketplace/account/becomepartner')? "current":"";?>">
                             <?php if (strpos($magentoCurrentUrl, 'marketplace/account/becomeseller') !== false) { ?>
-                                <strong><?= /* @noEscape */ __('Became Seller') ?></strong>
+                                <strong><?= /* @noEscape */ __('Become Seller') ?></strong>
                             <?php } else { ?>
                                 <a href="<?= $escaper->escapeUrl($block
                                 ->getUrl('marketplace/account/becomeseller', ['_secure' => $block
                                 ->getRequest()->isSecure()])); ?>">
-                                    <?= /* @noEscape */ __('Became Seller') ?>
+                                    <?= /* @noEscape */ __('Become Seller') ?>
                                 </a>
                             <?php } ?>
                         </li>
