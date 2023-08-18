@@ -19,6 +19,7 @@ define(['jquery','jquery/ui','mage/translate'],function($){
     });
 
     $('#pickup-from-store').click(function() {
+        $('#add-new-address').prop('checked', false);
         if($('.home-delivery-options-container').is(':visible')){
             $('.home-delivery-options-container').hide();
         }

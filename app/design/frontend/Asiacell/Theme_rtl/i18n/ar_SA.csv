@@ -15345,13 +15345,13 @@ Show in-stock only,عرض المنتجات المتوفرة فقط
 Subscribe for our Newsletter,اشترك في نشرتنا الإخبارية
 Enter your email ID,أدخل عنوان بريدك الإلكتروني
 Catalogue,الكتالوج
-Mobile,الجوال
+Mobile,موبايل
 Accessories,الإكسسوارات
-Routers,أجهزة التوجيه (راوتر)
-Mi-fi devices,أجهزة الإنترنت المتنقلة (Mi-Fi)
-Lifestyle products,منتجات أسلوب الحياة
+Routers,راوترات
+Mi-fi devices,Mi-fi أجهزة
+Lifestyle products,ممنتجات لايف ستايل
 Virtual products/digital vouchers,منتجات افتراضية/قسائم رقمية
-B2B Products,منتجات الأعمال إلى الأعمال (B2B)
+B2B Products,منتجات B2B
 All Phones,جميع الهواتف
 Don't Have an Account?,ليس لديك حساب؟
 Register Here,سجّل هنا
@@ -15624,4 +15624,8 @@ Region,المنطقة
 Store Pickup,استلام من المتجر
 FIRST NAME,الاسم الأول
 LAST NAME,اسم آخر
-
+Select Store To Pickup,اختر متجرًا للاستلام
+Became Seller,أصبح البائع
+My Address,عنوان بلدي
+Main Address,العنوان الرئيسي
+You have no main shipping address in your address book.,ليس لديك عنوان الشحن الرئيسي في دفتر العناوين الخاص بك.

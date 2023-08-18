@@ -57,7 +57,7 @@
                             </div>
                         <?php } ?>
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
-                            <?php if ($sCategory['name'] == "Sim Swap"): ?>
+                            <?php if ($sCategory['name'] ==  $block->escapeHtml(__('Sim Swap'))): ?>
                                 <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
                             <?php else: ?>
                                 <div class = "col-xl-7 leftsectiondata">
