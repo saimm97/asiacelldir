@@ -111,23 +111,37 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
         $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
 
+        /*$productsDescription = '';
+        if (count($orderItems) === 1) {
+            foreach($orderItems as $item) {
+                $productsDescription = $productsDescription."itemOrder:".$item->getName().",itemName:".$item->getSku().",deviceType:".$this->_paymentMethod->getDeviceName();
+            }
+        } else {
+            $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
+        }*/
+
         $productsDescription = '';
-        $itemOrder = '';
-        $itemName = '';
+        $itemOrder = 'itemOrder:';
+        $itemName = 'itemName:';
         $totalItems = count($orderItems);
         $index = 0;
-        foreach($orderItems as $item) {
-            $index++;
-            if ($index !== $totalItems) {
-                $itemOrder = "itemOrder:".$item->getName().",".$itemOrder;
-                $itemName = "itemName:".$item->getSku().",".$itemName;
-            } else {
-                $itemOrder = "itemOrder:".$item->getName();
-                $itemName = "itemName:".$item->getSku();
+        if (count($orderItems) === 1) {
+            foreach($orderItems as $item) {
+                $index++;
+                if ($index === $totalItems) {
+                    $itemOrder = $itemOrder.$item->getName();
+                    $itemName = $itemName.$item->getSku();
+                } else {
+                    $itemOrder = $itemOrder.$item->getName().",";
+                    $itemName = $itemName.$item->getSku().",";
+                }
             }
+            $deviceType = "deviceType:".$this->_paymentMethod->getDeviceName();
+            $productsDescription = $itemOrder.",".$itemName.",".$deviceType;
+        } else {
+            $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
         }
-        $deviceType = "deviceType:".$this->_paymentMethod->getDeviceName();
-        $productsDescription = $itemOrder.",".$itemName.",".$deviceType;
+        
 
         $requestData = '{
             "msisdn": "'.$params["fields"]['msisdn'].'",
