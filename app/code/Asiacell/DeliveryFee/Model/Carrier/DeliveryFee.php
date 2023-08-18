@@ -141,12 +141,17 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
             $quoteItems = $quote->getAllVisibleItems();
             foreach ($quoteItems as $quoteItem) {
                 if (!$isSeller) {
-                    $seller_id = '';
+                    $sellerId = '';
+                    $ownerId = '';
                     $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
-                        $seller_id = $value['seller_id'];
+                        $sellerId = $value['seller_id'];
+                        if (isset($value['owner_id'])) {
+                            $ownerId = $value['owner_id'];
+                        }
                     }
-                    if ($seller_id !== "") {
+                    if ($sellerId !== "" && $ownerId !== "") {
                         $isSeller = true;
                     }
                 } else {
