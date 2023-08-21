@@ -27,7 +27,7 @@
         <?php endif ?>
         <table id="shopping-cart-table"
                class="cart items data table"
-               data-mage-init='{"shoppingCart":{"emptyCartButton": ".action.clear",
+               data-mage-init='{"shoppingCart":{"emptyCartButton": ".action.clear.asiacell_custom",
                "updateCartActionContainer": "#update_cart_action_container"}}'>
             <caption class="table-caption"><?= $block->escapeHtml(__('Shopping Cart Items')) ?></caption>
             <?php foreach ($block->getItems() as $_item): ?>
@@ -54,7 +54,7 @@
                     data-cart-empty=""
                     value="empty_cart"
                     title="<?= $block->escapeHtml(__('Clear Shopping Cart')) ?>"
-                    class="action clear" id="empty_cart_button">
+                    class="action clear asiacell_custom" id="empty_cart_button">
                 <span><?= $block->escapeHtml(__('Clear Shopping Cart')) ?></span>
             </button>
         <?php endif ?>
