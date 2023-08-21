@@ -15368,7 +15368,9 @@ Send OTP,إرسال رمز التحقق (OTP)
 Register,تسجيل
 Enter the OTP received on your mobile number,أدخل رمز التحقق الذي تلقيته على رقم جوالك
 Verification PIN sent to,تم إرسال رمز التحقق إلى:
+Verification PIN sent to :,تم إرسال رمز التحقق إلى:
 Enter the PIN,أدخل الرمز:
+Enter the PIN:,أدخل الرمز:
 VERIFY,التحقق
 Resend PIN,إعادة إرسال الرمز
 Verification Failed! Incorrect PIN,فشل التحقق! الرمز غير صحيح
