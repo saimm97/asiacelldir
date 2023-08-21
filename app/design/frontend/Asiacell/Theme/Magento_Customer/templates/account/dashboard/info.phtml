@@ -65,25 +65,34 @@ if ($userpasscount->getValue() == 0) {
             <div class="password">
                 <div class="field d-flex" style="border: none;margin-bottom: 0;padding-bottom: 0;">
                     <div class="col-9 col-sm-9 col-md-9 col-xl-9">
-                        <div class="password1" style="padding-bottom: 0;">
+                        <div class="password1 2" style="padding-bottom: 0;">
                             <label><?php echo $block->escapeHtml(__('Password')) ?></label>
                             <div class="userdata userdatapassword">************</div>
-                            <input type="password" class="editfieldpassword" name="password1"  id="password1" placeholder="**************">
+                            <input type="password" class="editfieldpassword form-control" name="password1"  id="password1" placeholder="**************">
                             <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
                         </div>
-                        <?php if (!$disable) {?>
-                        <div class="field  password current required" id="currentpassword">
+                    </div>
+                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right" style="display: block;">
+                        <div class="profileeditpassword"><a href="javascript:void(0);"><?php echo $block->escapeHtml(__('Change Password')) ?></a></div>
+                        <div class="savedatapassword"><a href="javascript:void(0);" id="savedatapassword"><?php echo $block->escapeHtml(__('Save Password')) ?></a></div>
+                        <div class="cancelpassword"><a href="javascript:void(0);" id="cancelpassword"><?php echo $block->escapeHtml(__('Cancel')) ?></a></div>
+                    </div>
+                </div>
+                <div class="field d-flex" style="border: none;margin-bottom: 0;padding-bottom: 0;">
+                    <div class="col-9 col-sm-9 col-md-9 col-xl-9">
+                    <?php if (!$disable) {?>
+                        <div class="field  newusercustompass password current required" id="currentpassword">
                             <label class="label" for="current-password"><span><?php echo $block->escapeHtml(__('Current Password')) ?></span></label>
                             <div class="controls pass-eye-box">
                                 <div class="input-group-prepend">
                                     <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
                                 </div>
-                                <input type="password" class="input-text peb-input-text form-control " value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password"  autocomplete="off" /> 
+                                <input type="password" class="input-text peb-input-text form-control form-control" value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password"  autocomplete="off" /> 
                                 <input type="hidden" name="emailregister" id="emailregister" value="<?php echo $userpasscount; ?>">
                             </div>
                         </div>
                         <?php } ?>
-                        <div class="field password required" id="newpassword" data-container="new-password" style="display: none;">
+                        <div class="field password required newusercustompass" id="newpassword" data-container="new-password" style="display: none;">
                             <label class="label" for="password"><span><?php echo $block->escapeHtml(__('New Password')) ?></span></label>
                             <div class="controls pass-eye-box">
                                 <div class="input-group-prepend">
@@ -108,7 +117,7 @@ if ($userpasscount->getValue() == 0) {
 
                             </div>
                         </div>
-                        <div class="field  confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
+                        <div class="field confirm password required newusercustompass" data-container="confirm-password" id="confirmpassword" style="display: none;">
                             <label class="label" for="password-confirmation"><span><?php echo $block->escapeHtml(__('Confirm New Password')) ?></span></label>
                             <div class="controls pass-eye-box">
                                 <div class="input-group-prepend">
@@ -120,13 +129,7 @@ if ($userpasscount->getValue() == 0) {
                             </div>
                         </div>
                     </div>
-                    <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
-                        <div class="profileeditpassword"><a href="javascript:void(0);"><?php echo $block->escapeHtml(__('Change Password')) ?></a></div>
-                        <div class="savedatapassword"><a href="javascript:void(0);" id="savedatapassword"><?php echo $block->escapeHtml(__('Save Password')) ?></a></div>
-                        <div class="cancelpassword"><a href="javascript:void(0);" id="cancelpassword"><?php echo $block->escapeHtml(__('Cancel')) ?></a></div>
-                    </div>
                 </div>
-
             </div>
         </div>
         </div>

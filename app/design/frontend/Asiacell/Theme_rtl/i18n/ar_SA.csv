@@ -15625,7 +15625,13 @@ Store Pickup,استلام من المتجر
 FIRST NAME,الاسم الأول
 LAST NAME,اسم آخر
 Select Store To Pickup,اختر متجرًا للاستلام
-Became Seller,أصبح البائع
+Become Seller,أصبح البائع
 My Address,عنوان بلدي
 Main Address,العنوان الرئيسي
+أسود,Black
 You have no main shipping address in your address book.,ليس لديك عنوان الشحن الرئيسي في دفتر العناوين الخاص بك.
+لا يمكن أن يكون رقم الاتصال والرقم الجديد متماثلين,Contact number and new number cannot be same
+You already have an account with us. Please Sign in to continue proceed at checkout.,لديك حساب معنا بالفعل. يرجى تسجيل الدخول لمواصلة المتابعة عند الخروج.
+Edit Email Address,تحرير عنوان البريد الإلكتروني
+Marketplace Become Seller,السوق تصبح بائعًا
+We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.,لقد تلقينا طلبك ، سيتم تسليم سيم البدنية الخاصة بك في ال 24 ساعة القادمة.

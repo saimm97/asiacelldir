@@ -15,16 +15,6 @@
 		<css src="Webkul_MpAssignProduct::css/styles.css"/>
 	</head>
 	<body>
-		<referenceContainer name="content">
-			
-		</referenceContainer>
-		<!-- <referenceContainer name="product.info.main">
-			<block class="Webkul\MpAssignProduct\Block\Product\Products" name="assignproduct_list" template="Webkul_MpAssignProduct::assignproduct.phtml" after="-" />
-			<block class="Magento\Catalog\Block\Product\View" name="assignproduct_price" template="Webkul_MpAssignProduct::price.phtml" after="product.info.price" />
-		</referenceContainer> -->
-		<referenceBlock name="product.info.options.wrapper.bottom">
-			<block class="Webkul\MpAssignProduct\Block\Product\Products" name="assignproduct_list" as="asiacell_assignproduct_list" template="Webkul_MpAssignProduct::assignproduct.phtml" after="-" />
-			<!-- <block class="Magento\Catalog\Block\Product\View" name="assignproduct_price" template="Webkul_MpAssignProduct::price.phtml" after="product.info.price" /> -->
-		</referenceBlock>
+		<move element="assignproduct_list" destination="product.info.main" after="-" />
 	</body>
 </page>
