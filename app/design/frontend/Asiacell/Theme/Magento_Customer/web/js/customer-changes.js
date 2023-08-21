@@ -138,7 +138,7 @@ define([
             dataType: 'json',
             success: function(result) {
                 console.log(result);
-                $('.check_otp2').prop('disabled', true);
+                //$('.check_otp2').prop('disabled', true);
                 if (!result.error) {
                     $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
                     setTimeout(function() {
@@ -214,9 +214,12 @@ define([
                     $('#password-confirmation').after('<span class="error">Confirm password doesnt match</span>');
                   return false;
                 }
-                var password_regex1=/([a-z].*[A-Z])|([A-Z].*[a-z])([0-9])+([!,%,&,@,#,$,^,*,?,_,~])/;
+                var password_regex1=/[A-Z]{3}([0-9]{1,4})?|[A-Z]{1,3}/i;
                 var password_regex2=/([0-9])/;
-                var password_regex3=/([!,%,&,@,#,$,^,*,?,_,~])/;
+                var password_regex3=/[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+                console.log(password_regex1.test(confirmpassword));
+                console.log(password_regex2.test(confirmpassword));
+                console.log(password_regex3.test(confirmpassword));
                 if(confirmpassword.length<8 || password_regex1.test(confirmpassword)==false || password_regex2.test(confirmpassword)==false || password_regex3.test(confirmpassword)==false)
                  {
                   $('#password-confirmation').after('<span class="error">Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character</span>');
@@ -491,7 +494,7 @@ define([
         if (ajaxValidate && ajaxValidate.readyState != 4) {
             ajaxValidate.abort();
         }
-        $('.check_otp1').prop('disabled', true);
+        //$('.check_otp1').prop('disabled', true);
         $("#nameresponce6").html('');
         $(".error").remove();
 
@@ -514,7 +517,7 @@ define([
             dataType: 'json',
             success: function(result) {
                 console.log(result);
-                $('.check_otp1').prop('disabled', true);
+                //$('.check_otp1').prop('disabled', true);
                 if (!result.error) {
                     $("#nameresponce6").html('<p class="success message">' + result.message + '</p>');
                     setTimeout(function() {

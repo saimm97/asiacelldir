@@ -26,7 +26,7 @@ if ($userpasscount->getValue() == 0) {
                         <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
                         </div>    
-                            <input type="email" class="editfieldemail input-max-width1" name="email" id="editfieldemail">
+                            <input type="email" class="editfieldemail input-max-width1 form-control" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" name="email" id="editfieldemail">
                             <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
                     </div>
                     <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
@@ -44,7 +44,7 @@ if ($userpasscount->getValue() == 0) {
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
                         <div class="control countryflage">
                             <input type="hidden" id="country_code" name="country_code" value="964">
-                            <input type="text" name="mobile_number" oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="text" name="mobile_number" oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
                             
                         </div>
                           
@@ -71,19 +71,19 @@ if ($userpasscount->getValue() == 0) {
                             <input type="password" class="editfieldpassword" name="password1"  id="password1" placeholder="**************">
                             <input type="hidden" name="editfieldpasswordid" class="editfieldpasswordid" id="editfieldpasswordid"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>" class="input-text" />
                         </div>
-                        <div class="field d-flex password current required" id="currentpassword">
+                        <?php if (!$disable) {?>
+                        <div class="field  password current required" id="currentpassword">
                             <label class="label" for="current-password"><span><?php echo $block->escapeHtml(__('Current Password')) ?></span></label>
                             <div class="controls pass-eye-box">
-                                <?php if (!$disable) {?>
                                 <div class="input-group-prepend">
                                     <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
                                 </div>
-                                <?php } ?>
-                                <input type="password" class="input-text peb-input-text form-control " value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password" <?php echo $disabled; ?> autocomplete="off" /> 
+                                <input type="password" class="input-text peb-input-text form-control " value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password"  autocomplete="off" /> 
                                 <input type="hidden" name="emailregister" id="emailregister" value="<?php echo $userpasscount; ?>">
                             </div>
                         </div>
-                        <div class="field d-flex password required" id="newpassword" data-container="new-password" style="display: none;">
+                        <?php } ?>
+                        <div class="field password required" id="newpassword" data-container="new-password" style="display: none;">
                             <label class="label" for="password"><span><?php echo $block->escapeHtml(__('New Password')) ?></span></label>
                             <div class="controls pass-eye-box">
                                 <div class="input-group-prepend">
@@ -108,7 +108,7 @@ if ($userpasscount->getValue() == 0) {
 
                             </div>
                         </div>
-                        <div class="field d-flex confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
+                        <div class="field  confirm password required" data-container="confirm-password" id="confirmpassword" style="display: none;">
                             <label class="label" for="password-confirmation"><span><?php echo $block->escapeHtml(__('Confirm New Password')) ?></span></label>
                             <div class="controls pass-eye-box">
                                 <div class="input-group-prepend">
