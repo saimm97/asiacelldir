@@ -79,7 +79,7 @@ if ($userpasscount->getValue() == 0) {
                                     <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
                                 </div>
                                 <?php } ?>
-                                <input type="password" class="input-text peb-input-text " value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password" <?php echo $disabled; ?> autocomplete="off" /> 
+                                <input type="password" class="input-text peb-input-text form-control " value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password" <?php echo $disabled; ?> autocomplete="off" /> 
                                 <input type="hidden" name="emailregister" id="emailregister" value="<?php echo $userpasscount; ?>">
                             </div>
                         </div>
@@ -94,7 +94,7 @@ if ($userpasscount->getValue() == 0) {
                                     "passwordStrengthMeterLabelSelector":"[data-role=strength-meter-label]"
                                 }}'>
                                     <div class="control">
-                                        <input type="password" class="input-text peb-input-text" name="password" id="password">
+                                        <input type="password" class="input-text peb-input-text form-control" name="password" id="password">
 
                                         <div id="password-strength-meter-container" data-role="strength-meter" aria-live="polite">
                                             <div id="password-strength-meter" class="password-strength-meter">
@@ -114,7 +114,7 @@ if ($userpasscount->getValue() == 0) {
                                 <div class="input-group-prepend">
                                     <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyePC"></i></div>
                                 </div>
-                                <input type="password" class="input-text peb-input-text" name="password_confirmation" id="password-confirmation"
+                                <input type="password" class="input-text peb-input-text form-control " name="password_confirmation" id="password-confirmation"
                                        data-input="confirm-password"
                                        autocomplete="off" />
                             </div>

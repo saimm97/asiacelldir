@@ -5,4 +5,6 @@
     </type>
     <preference for="Magento\Checkout\Controller\Cart\UpdatePost" type="Asiacell\User\Controller\Rewrite\Cart\UpdatePost" />
     <preference for="Magento\Customer\Controller\Address\FormPost" type="Asiacell\User\Controller\Rewrite\Address\FormPost" />
+    <preference for="Magento\Customer\Controller\Account\ForgotPasswordPost" type="Asiacell\User\Controller\Rewrite\Account\ForgotPasswordPost" />
+    <preference for="Magento\Directory\Controller\Currency\SwitchAction" type="Asiacell\User\Controller\Rewrite\Currency\SwitchAction" />
 </config>
