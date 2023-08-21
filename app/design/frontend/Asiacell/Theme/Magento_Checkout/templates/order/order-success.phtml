@@ -8,6 +8,7 @@ $reorderurl = $block->getReorder();
 $printurl = $block->getPrint();
 $date = $order->getCreatedAt();
 $formatdate = $block->formatDate($date);
+$simProduct = 0;
 ?>
 <div class="orderrecived">
     <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
@@ -67,32 +68,49 @@ $formatdate = $block->formatDate($date);
                     <div class="order-summary-container">
                       <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
                         <div class="order-summary-container-close-icon close close-icon"></div>
-                        <div class="order-name-container col col-12">
-                            <span class="order-name">Name</span>
-<!--                            <span class="edit-icon"><a href="javascript:void(0);">Edit</a></span>-->
-                        </div>
-                        <div class="order-info-container col col-12">
+                        <?php
+                          $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+                          $categoryFactory = $objectManager->get('Magento\Catalog\Model\CategoryFactory');
+                          $items = $order->getItemsCollection();
+                          foreach ($items as $item) :
+                              $categoryIds = $item->getProduct()->getCategoryIds();
+                              foreach ($categoryIds as $categoryId) :
+                                  $category = $categoryFactory->create()->load($categoryId);
+                                  $parentCategory = $category->getParentCategory();
+                                  if(($parentCategory) && $parentCategory->getName() == $block->escapeHtml(__("Sim Purchase"))):
+                                      $simProduct = 1;
+                                  endif; ?>
+                              <?php endforeach ?>
+                              <?php if($simProduct == 1): ?>
+                                  <div class="order-name-container col col-12">
+                                      <span class="order-name"><?= $block->escapeHtml(__($item->getName())) ?></span>
+                                  </div>
+                              <?php endif ?>
+                          <?php endforeach ?>
+
+                          <div class="order-info-container col col-12">
                             <div class="row row-cols-1 row-cols-lg-2">
-                                <div class="col col-5 row-title">
-                                    <div class="order-info-title"><?= __("Phone number") ?></div>
-                                </div>
-                                <div class="col col-7 row-values text-align-right">
-                                    <span class="order-info-data order-selected-number">Phone</span>
-                                </div>
+<!--                                <div class="col col-5 row-title">-->
+<!--                                    <div class="order-info-title">--><?php //= __("Phone number") ?><!--</div>-->
+<!--                                </div>-->
+<!--                                <div class="col col-7 row-values text-align-right">-->
+<!--                                    <span class="order-info-data order-selected-number">Phone</span>-->
+<!--                                </div>-->
                                 <div class="col col-5 row-title product-main-price">
                                     <div class="order-info-title"><?= __("Price") ?></div>
                                 </div>
                                 <div class="col col-7 row-values text-align-right product-main-price">
-                                    <span class="order-info-data"><?= $order->getBaseGrandTotal(); ?></span>
-<!--                                    <input type="hidden" value="300" class="order-number-price">-->
+                                    <span class="order-info-data"><?= __($order->getStoreCurrencyCode()) ?> <span><?= $order->getBaseSubTotal(); ?></span></span>
                                 </div>
-                                <div class="col col-5 row-title product-reservation-price">
-                                    <div class="order-info-title text-nowrap"><?= __("Reservation Fee") ?></div>
-                                </div>
-                                <div class="col col-7 row-values text-align-right product-reservation-price">
-                                    <span class="order-info-data">Res fees</span>
-<!--                                    <input type="hidden" value="500" class="order-number-reservation">-->
-                                </div>
+
+                                <?php if($simProduct == 1): ?>
+                                    <div class="col col-5 row-title product-reservation-price">
+                                        <div class="order-info-title text-nowrap"><?= __("Reservation Fee") ?></div>
+                                    </div>
+                                    <div class="col col-7 row-values text-align-right product-reservation-price">
+                                        <span class="order-info-data"><?= __($order->getStoreCurrencyCode()) ?> <span><?= $order->getBaseSubTotal(); ?></span>
+                                    </div>
+                                <?php endif ?>
                             </div>
                         </div>
                     </div>
@@ -113,17 +131,28 @@ $formatdate = $block->formatDate($date);
                     </div>
                 </div>
             </div>
+
+            <?php if($simProduct == 1): ?>
+                <br>
+                <div class="simpurchasetext">
+                    <small><?= $block->escapeHtml(__("We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.")) ?></small>
+                </div>
+                <br>
+            <?php endif ?>
+
             <?php $formatship = $block->formatShipping(); ?>
             <div class="shipping-address">
                 <strong class="box-title">
-                <span class="box-des"><?php echo __('Shipping Address') ?></span></strong>
+                    <span class="box-des"><?php echo __('Shipping Address') ?></span></strong>
                 <div class="box-content">
-                <?php if ($formatship) : ?>
-                    <address><?php echo $formatship;?></address>
+                    <?php if ($formatship) : ?>
+                        <address><?php echo $formatship;?></address>
                     <?php else: ?>
                         <?php echo __('No shipping Address available'); ?>
-                       <?php endif; ?>
+                    <?php endif; ?>
                 </div>
+            </div>
+
             </div>
         </div>
     </div>
