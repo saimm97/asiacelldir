@@ -65,7 +65,7 @@ $suffix = $block->showSuffix();
                        value="<?= $block->escapeHtmlAttr($block->getObject()->getFirstname()) ?>"
                        title="<?= $block->escapeHtmlAttr($block->getStoreLabel('firstname')) ?>"
                        class="input-text form-control <?= $block->escapeHtmlAttr($block->getAttributeValidationClass('firstname')) ?>" <?= ($block->getAttributeValidationClass('firstname') == 'required-entry') ? ' data-validate="{required:true}"' : '' ?>>
-                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('firstname')) ?>"><span><?php //echo $block->escapeHtml($block->getStoreLabel('firstname')) ?></span></label>
+                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('firstname')) ?>"><span><?php echo $block->escapeHtml($block->getStoreLabel('firstname')) ?></span></label>
             </div>
         </div>
     <?php if ($middle) : ?>
@@ -78,7 +78,7 @@ $suffix = $block->showSuffix();
                        value="<?= $block->escapeHtmlAttr($block->getObject()->getMiddlename()) ?>"
                        title="<?= $block->escapeHtmlAttr($block->getStoreLabel('middlename')) ?>"
                        class="input-text form-control <?= $block->escapeHtmlAttr($block->getAttributeValidationClass('middlename')) ?>" <?= $isMiddlenameRequired ? ' data-validate="{required:true}"' : '' ?>>
-                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('middlename')) ?>"><span><?php //echo $block->escapeHtml($block->getStoreLabel('middlename')) ?></span></label>
+                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('middlename')) ?>"><span><?php echo $block->escapeHtml($block->getStoreLabel('middlename')) ?></span></label>
             </div>
         </div>
     <?php endif; ?>
@@ -89,7 +89,7 @@ $suffix = $block->showSuffix();
                        value="<?= $block->escapeHtmlAttr($block->getObject()->getLastname()) ?>"
                        title="<?= $block->escapeHtmlAttr($block->getStoreLabel('lastname')) ?>"
                        class="input-text form-control <?= $block->escapeHtmlAttr($block->getAttributeValidationClass('lastname')) ?>" <?= ($block->getAttributeValidationClass('lastname') == 'required-entry') ? ' data-validate="{required:true}"' : '' ?>>
-                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('lastname')) ?>"><span><?php //echo $block->escapeHtml($block->getStoreLabel('lastname')) ?></span></label>       
+                <label class="label" for="<?= $block->escapeHtmlAttr($block->getFieldId('lastname')) ?>"><span><?php echo $block->escapeHtml($block->getStoreLabel('lastname')) ?></span></label>       
             </div>
         </div>
     <?php if ($suffix) : ?>

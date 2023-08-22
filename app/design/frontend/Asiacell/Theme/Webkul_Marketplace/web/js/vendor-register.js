@@ -84,6 +84,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 var country= $("#country_code").val();
                 if (mobile.length != 10 && mobile != "") {
                     $('#submiterr').empty().show().html('Please enter the valid mobile number').delay(3000).fadeOut(300);
+                    return false;
                 }
                 if (status) {
                     $('#mobile').val(mobile);

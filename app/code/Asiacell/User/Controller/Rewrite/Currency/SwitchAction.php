@@ -5,7 +5,7 @@ use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
 
-class SwitchAction extends Magento\Directory\Controller\Currency\SwitchAction implements CsrfAwareActionInterface
+class SwitchAction extends \Magento\Directory\Controller\Currency\SwitchAction implements CsrfAwareActionInterface
 {
 
 	/**
