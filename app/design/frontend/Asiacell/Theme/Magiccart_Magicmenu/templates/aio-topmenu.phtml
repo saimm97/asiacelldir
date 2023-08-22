@@ -40,7 +40,7 @@ $isLoggedin = $_customhelper->getCurrentCustomer();
             <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("wishlist");?>"><span><?= __("Wishlist")?></span></a></li>
             <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("customer/account/logout");?>"><span><?= __("Logout")?></span></a></li>
         <?php } ?>
-            <li class="level0 category-item level-top ext first dropdown"><span><?= __("Language")?></span> 
+            <li class="level0 language-switcher"><a href="#"><?= __("Language")?></a> 
          	<ul class="submenu dropdown switcher-dropdown"
                 data-target="dropdown">
                 <?php foreach ($blockStore->getStores() as $_lang) : ?><?php //echo "<pre>"; print_r($_lang->getData()); exit(); ?>
@@ -54,7 +54,7 @@ $isLoggedin = $_customhelper->getCurrentCustomer();
                 <?php endforeach; ?>
             </ul>
          </li>
-         <li class="level0 category-item level-top ext first dropdown"><span><?= __("Currency")?></span> 
+         <li class="level0 currency-switcher"><a href="#"><?= __("Currency")?></a> 
          	<ul><?php echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
          </li>
 	</ul>
