@@ -216,7 +216,7 @@ $checkForLabel='';
     require(["jquery"],function($){
    var checkcart='<?php echo $checkForLabel; ?>';
    console.log(checkcart);
-   if (checkcart != 'sim cat id') { $("#shopping-cart-table").addClass("addedproduct"); $("#shopping-cart-table").removeClass("addedsim"); }else{ $("#shopping-cart-table").addClass("addedsim"); $("#shopping-cart-table").removeClass("addedproduct");  }
+   if (checkcart != 'sim cat id') { $("#shopping-cart-table").addClass("addedproduct"); $("#shopping-cart-table").removeClass("simcardsection"); }else{ $("#shopping-cart-table").addClass("simcardsection"); $("#shopping-cart-table").removeClass("addedproduct");  }
 });
 </script>
 
