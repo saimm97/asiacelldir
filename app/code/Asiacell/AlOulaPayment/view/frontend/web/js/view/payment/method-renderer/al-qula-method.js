@@ -12,20 +12,30 @@ define(
         'Magento_Checkout/js/model/error-processor',
         'Magento_Checkout/js/action/redirect-on-success',
         'Magento_Checkout/js/model/quote',
+        'Magento_Customer/js/model/customer',
         'mage/validation'
     ],
-    function ($,Component,url, errorProcessor,redirectOnSuccessAction, quote) {
+    function ($,Component,url, errorProcessor,redirectOnSuccessAction, quote, customer) {
     'use strict';
     return Component.extend({
         defaults: {
             template: 'Asiacell_AlOulaPayment/payment/alqula',
-            fullName:'',
+            fName:'',
+            lName:'',
+            email:'',
             msisdnNumber:'',
             installment:'',
         },
+        isCustomerLoggedIn: customer.isLoggedIn,
+        customerFirstName: isCustomerLoggedIn ? customer.customerData.firstname : '',
+        customerLastName: isCustomerLoggedIn ? customer.customerData.lastname : '',
+        customerEmail: isCustomerLoggedIn ? customer.customerData.email : '',
+        mobile: isCustomerLoggedIn ? customer.customerData.custom_attributes.mobile_number.value : '',
         /** @inheritdoc */
         initObservable: function () {
-            this._super().observe(['fullName']);
+            this._super().observe(['fName']);
+            this._super().observe(['lName']);
+            this._super().observe(['email']);
             this._super().observe(['msisdnNumber']);
             this._super().observe(['installment']);
             return this;
@@ -38,7 +48,9 @@ define(
                 method: this.item.method,
                 // 'mpesanumber': this.mpesaNumber(),
                 'additional_data': {
-                    'fullname': $('#fullname').val(),
+                    'fname': $('#fname').val(),
+                    'lname': $('#lname').val(),
+                    'email': $('#cemail').val(),
                     'msisdnnumber': $('#msisdnnumber').val(),
                     'installment': $("input[name='installment']:checked").val()
                 }
@@ -48,6 +60,7 @@ define(
          * @return {jQuery}
          */
         validate: function () {
+            console.log(customer.customerData);
             var form = 'form[data-role=installments_form]';
             return $(form).validation() && $(form).validation('isValid');
         },
