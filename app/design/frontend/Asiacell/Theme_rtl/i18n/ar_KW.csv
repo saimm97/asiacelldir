@@ -15415,7 +15415,7 @@ Seller is not Approved,فرۆشەندەر پەسەند نەکراوە
 MOBILE NUMBER,ژمارەی مۆبایل
 Sending the OTP to your Mobile Number,ناردنی کۆدی دەستنیشان (OTP) بۆ ژمارەی مۆبایلی تۆ
 Type of Firm,جۆری کۆمپانیا
-"Yes, I agree to",بەڵێ، من قبولم
+"Yes, I agree to ",بەڵێ، من قبولم
 Already have account! click here to login,هەیەت حیوەڵی؟ کلیک لێرە بکە بۆ چوونەژوورەوە
 Mobile number avaliable,ژمارەی مۆبایل ئامادەیە
 Mobile number already exist,ژمارەی مۆبایل پێشتر هەبێت
@@ -15622,3 +15622,7 @@ You already have an account with us. Please Sign in to continue proceed at check
 Edit Email Address,تحرير عنوان البريد الإلكتروني
 Marketplace Become Seller,بازرگان بوون له‌ بازار
 We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.,لە بنەڕەتی داواکراوی تواناکی تەنها ٢٤ کاتژمێر داوابکراوە، تواناکی جسدی پاش دابنراوە.
+" seconds "," چرکە "
+Cancle,لابەردن
+Enter address here,ناونیشان لێبده
+Address Type,جۆری ناونیشان

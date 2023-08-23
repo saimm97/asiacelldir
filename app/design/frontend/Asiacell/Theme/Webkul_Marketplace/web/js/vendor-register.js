@@ -4,7 +4,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
     return function () {
         url.setBaseUrl(BASE_URL);
             var interval  = null;
-            
+
         var dtToday = new Date();
         var month = dtToday.getMonth() + 1;
         var day = dtToday.getDate();
@@ -119,7 +119,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
             var cmobilenumber = mobilenumber;
             $('.myinputs').val('');
             $('.check_otp1').prop('disabled', true);
-            $("#nameresponce6").html('<p class="success message">Sending the OTP to your Mobile Number</p>');
+            $("#nameresponce6").html(`<p class="success message">${$.mage.__("Sending the OTP to your Mobile Number")}</p>`);
              var siteurl = url.build('user/vendor/generateotp');
             var ajaxRequest = jQuery.ajax({
                 type: 'POST',
