@@ -1,8 +1,8 @@
 <?php
 /**
- * Magiccart 
- * @category  Magiccart 
- * @copyright   Copyright (c) 2014 Magiccart (http://www.magiccart.net/) 
+ * Magiccart
+ * @category  Magiccart
+ * @copyright   Copyright (c) 2014 Magiccart (http://www.magiccart.net/)
  * @license   http://www.magiccart.net/license-agreement.html
  * @Author: Magiccart<team.magiccart@gmail.com>
  * @@Create Date: 2016-02-28 10:10:00
@@ -15,6 +15,7 @@ use Magento\Framework\Data\Tree\Node;
 use Magento\Framework\Data\Tree\Node\Collection;
 use Magento\Framework\Data\Tree\NodeFactory;
 use Magento\Framework\Data\TreeFactory;
+use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 
 class Menu extends \Magento\Catalog\Block\Navigation
 {
@@ -57,13 +58,14 @@ class Menu extends \Magento\Catalog\Block\Navigation
     protected $extData = [];
 
     public $_sysCfg;
-    
+
     /**
      * @var \Magiccart\Magicmenu\Helper\Data
      */
     public $_helper;
 
     public $rootCategory;
+    protected $categoryCollectionFactory;
 
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
@@ -82,6 +84,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
         \Magiccart\Magicmenu\Model\ResourceModel\Magicmenu\CollectionFactory $magicmenuCollectionFactory,
         NodeFactory $nodeFactory,
         TreeFactory $treeFactory,
+        CategoryCollectionFactory $categoryCollectionFactory,
         array $data = []
     ) {
 
@@ -96,7 +99,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
         $this->_sysCfg = (object) $configModule;
 
         parent::__construct($context, $categoryFactory, $productCollectionFactory, $layerResolver, $httpContext, $catalogCategory, $registry, $flatState, $data);
-
+        $this->categoryCollectionFactory = $categoryCollectionFactory;
         $this->_dirMedia = $this->getMediaDirectory()->getAbsolutePath();
         $this->_urlMedia = $this->_storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
 
@@ -146,7 +149,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
             } else {
                 $classes = 'active';
             }
-            
+
         }
         return $classes;
     }
@@ -160,7 +163,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
     {
         if(!$this->rootCategory){
             $rootCatId = $this->_storeManager->getStore()->getRootCategoryId();
-            $this->rootCategory = $this->_categoryInstance->load($rootCatId);            
+            $this->rootCategory = $this->_categoryInstance->load($rootCatId);
         }
         return $this->rootCategory;
     }
@@ -193,7 +196,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
                                 if ($store->getIsActive()) break;
                                 else $store = '';
                             }
-                        }                     
+                        }
                         if($store){
                             if( $store->getCode() == $currentStore->getCode() ){
                                 $demo .= '<li class="level1"><a href="' .$store->getBaseUrl(). '"><span class="demo-home">'. $group->getName(). '</span></a></li>';
@@ -209,7 +212,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
                     }
                 }
             }
-            if($demo) $drawHomeMenu .= '<ul class="level0 category-item submenu">' .$demo .'</ul>';           
+            if($demo) $drawHomeMenu .= '<ul class="level0 category-item submenu">' .$demo .'</ul>';
         }
 
         $drawHomeMenu .= '</li>';
@@ -235,13 +238,23 @@ class Menu extends \Magento\Catalog\Block\Navigation
         $last = count($categories);
         $dropdownIds = explode(',', $this->_sysCfg->general['dropdown'] ?? '');
         $counter = 1;
-        $this->removeChildrenWithoutActiveParent($categories, 0);        
+        $this->removeChildrenWithoutActiveParent($categories, 0);
         foreach ($categories as $catTop){
             if(!$catTop->getData('is_parent_active')) continue;
             $parentPositionClass = '';
             $itemPositionClassPrefix = $parentPositionClass ? $parentPositionClass . '-' : 'nav-';
             $idTop    = $catTop->getEntityId();
-            $urlTop      =  '<a class="level-top" href="' . $catTop->getUrl() . '">' .$this->getThumbnail($catTop). '<span>' . $catTop->getName() . $this->getCatLabel($catTop). '</span><span class="boder-menu"></span></a>';
+
+            if( $catTop->getData()['name'] == $this->_escaper->escapeHtml( __("AsiaMall"))) {
+                $categoryName =$this->_escaper->escapeHtml( __("Mobile"));
+                $categoryCollection = $this->categoryCollectionFactory->create();
+                $categoryCollection->addAttributeToFilter('name', $categoryName);
+                $categoryCollection->setPageSize(1);
+                $mobileCatId = $categoryCollection->getFirstItem()->getId();
+                $urlTop =  '<a class="level-top" href="' . $catTop->getUrl() ."?cat=".$mobileCatId   . '">' .$this->getThumbnail($catTop). '<span>' . $catTop->getName() . $this->getCatLabel($catTop). '</span><span class="boder-menu"></span></a>';
+            } else {
+                $urlTop      =  '<a class="level-top" href="' . $catTop->getUrl() . '">' .$this->getThumbnail($catTop). '<span>' . $catTop->getName() . $this->getCatLabel($catTop). '</span><span class="boder-menu"></span></a>';
+            }
 
             $itemPositionClassPrefixTop = $itemPositionClassPrefix . $counter;
             $classTop   = $itemPositionClassPrefixTop . ' ' . $this->_getActiveClasses($idTop);
@@ -277,7 +290,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
 
             $desktopHtml[$idTop] = '<li class="level0 category-item level-top cat ' . $classTop . '"' . $options .'>' . $urlTop . $menu['desktop'] . '</li>';
             $mobileHtml[$idTop]  = '<li class="level0 category-item level-top cat ' . $classTop . '">' . $urlTop . $menu['mobile'] . '</li>';
-            $counter++;     
+            $counter++;
         }
         $menu['desktop'] = $desktopHtml;
         $menu['mobile'] = implode("\n", $mobileHtml);
@@ -287,7 +300,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
 
     public function getMegamenu($catTop, $blocks, $itemPositionClassPrefix)
     {
-        // Draw Mega Menu 
+        // Draw Mega Menu
         $idTop    = $catTop->getEntityId();
         $hasChild = $catTop->hasChildren();
         $desktopTmp = $mobileTmp  = '';
@@ -337,7 +350,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
         if($count){
             $i = 1; $class = 'first';
             $currentUrl = $this->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]); //$this->getCurrentUrl();
-            foreach ($extMenu as $ext) { 
+            foreach ($extMenu as $ext) {
                 $link = $ext->getLink();
                 $url = (filter_var($link, FILTER_VALIDATE_URL)) ? $link : $this->getUrl('', array('_direct'=>$link));
                 $active = ( $link && $url == $currentUrl) ? ' active' : '';
@@ -350,7 +363,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
                     if($html) $drawExtraMenu .= $html; //$drawExtraMenu .= '<div class="level-top-mega">'.$html.'</div>';
                 $drawExtraMenu .= '</li>';
                 $i++;
-                $class = ($i == $count) ? 'last' : '';  
+                $class = ($i == $count) ? 'last' : '';
             }
         }
         $this->setData('extraMenu', $drawExtraMenu);
@@ -498,7 +511,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
                         ->addFieldToFilter('extra', 1)
                         ->addFieldToFilter('status', 1);
         $collection->getSelect()->where('find_in_set(0, stores) OR find_in_set(?, stores)', $store)->order('order');
-        return $collection;        
+        return $collection;
     }
 
     public function getStaticBlock($id)
@@ -527,7 +540,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
             if(!$category->getData('is_parent_active')) continue;
             if($count) {
                 $cat = $this->_categoryInstance->load($category->getEntityId());
-                $count = $count ? '(' . $cat->getProductCount() . ')' : '';                
+                $count = $count ? '(' . $cat->getProductCount() . ')' : '';
             }
             $level = $category->getLevel();
             $catChild  = $category->getChildren();
