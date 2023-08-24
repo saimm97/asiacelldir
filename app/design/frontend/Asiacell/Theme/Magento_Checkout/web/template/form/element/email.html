@@ -32,7 +32,7 @@
                 <!-- ko ifnot: isPasswordVisible()-->
                     <div class="actions-toolbar create-account">
                         <span data-bind="i18n: 'You do not Have an Account. Please'"></span>
-                        <a class="note" data-bind="attr: {href: window.checkoutConfig.customer_login_url}">
+                        <a class="note" data-bind="attr: {href: checkout.customerLoginUrl}">
                         <!-- ko i18n: 'Register Here' --><!-- /ko -->
                         </a>
                         <span data-bind="i18n: 'to proceed further.'"></span>

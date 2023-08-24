@@ -27,23 +27,23 @@
             </div>-->
             <fieldset class="fieldset">
                 <div class="form-floating first_name">
-                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First name')) ?>" class="input-text intel_input" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
+                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
                     <label class="label" for="first_name"><span><?= $block->escapeHtml(__('First name')) ?></span></label>
                 </div>
                 <div class="form-floating last_name">
-                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last name')) ?>" class="input-text intel_input" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" />
+                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" />
                     <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last name')) ?></span></label>
                 </div>
                 <div class="form-floating email">
-                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true}" />
+                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true}" />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
                 </div>
                 <div class="form-floating phone_number">
-                    <input name="phone_number" id="phone_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':8}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="8" data-msg-minlength="Please enter at least 8 digits." />
+                    <input name="phone_number" id="phone_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                 </div>
                 <div class="form-floating civil_id">
-                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id" type="text"  data-validate="{required:true,'minlength':12}" data-msg-minlength="Please enter at least 12 digits." oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="12" />
+                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"  data-validate="{required:true,'minlength':12}" data-msg-minlength="Please enter at least 12 digits." oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="12" />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Civil ID')) ?></span></label>
                 </div>
                 <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
@@ -102,16 +102,17 @@
                 </ul>
             </div>
         <?php } ?>
+
 <script type="text/javascript">
     require([
         'jquery',
         'mage/mage',
         'Sparsh_MobileNumberLogin/js/intl-tel-input',
         'Sparsh_MobileNumberLogin/js/utils',
-         'owl-carousel'
+		 'owl-carousel'
     ], function($) {
         'use strict';
-        
+		
         var dataForm = $('#preorder_form');
         dataForm.mage('validation', {
             errorPlacement: function(error, element) {
@@ -120,20 +121,10 @@
                 } else {
                     error.appendTo(element.closest('.form-floating'));
                 }
-                $('html, body').animate({
-                    scrollTop: $(".select_pre_product").offset().top
-                }, 500);
+				$('html, body').animate({
+					scrollTop: $(".select_pre_product").offset().top
+				}, 500);
             }
-        });
-        
-        $("#preorder").click(function(e) {  
-            if ($('input:hidden[name=selected_product_sku]').val() == '') {
-                $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
-                return false;
-            }else{
-                $('.preorder_submit').click(); 
-            }
-            
         });
         $(document).ready(function() {
             var xxx = setInterval(function(){
@@ -150,31 +141,35 @@
                 }
             }, 15);
             
+        $("#preorder").click(function(e) {  
+            if ($('input:hidden[name=selected_product_sku]').val() == '') {
+                $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
+                return false;
+            }else{
+                $('.preorder_submit').click(); 
+            }
+            
+        });
             $(document).on('click','.select_pre_product', function() {
                 $(".select_pre_product").removeClass("selected");
                 $(this).addClass("selected");
                 var optionsCount = $(this).closest(".product_item").find(".product_options .swatch-attribute").length;
                 var optionsSelected = [];
+                 var data=[];
                 var product_name = $(this).attr("data-product-name");
                 var product_sku = $(this).attr("data-product-sku");
                 if(optionsCount > 0){
-                    var selected_options = {};
-                    var data=[];
-                    var newdata;
-                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(i, value) {
-                        var checkAttr = $(this).attr("data-option-selected"); 
+                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(e) {
+                        var checkAttr = $(this).attr("data-option-selected");
                         if (typeof checkAttr !== 'undefined' && checkAttr !== false) {
                             var option_code = $(this).attr("data-attribute-code");
                             console.log("option_code"+option_code);
-                            
-                            $(this).find(".swatch-attribute-options .swatch-option").each(function(i, value){
+                            $(this).find(".swatch-attribute-options .swatch-option").each(function(e){
                                 if($(this).attr("data-option-id") == checkAttr)
                                 {
                                     optionsSelected.push($(this).attr("data-option-label"));
                                     console.log("select"+$(this).attr("data-option-label"));
-                                    //data[option_code]=$(this).attr("data-option-label");
-                                     data.push(option_code+","+$(this).attr("data-option-label"));  
-
+                                     data.push(option_code+","+$(this).attr("data-option-label")); 
                                 }
                             });                            
                         }
@@ -183,16 +178,16 @@
                     optionsSelected = '';
                 }
                 console.log(data);
-                //console.log("optionsCount:"+optionsCount);                
-                //console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
+                console.log("optionsCount:"+optionsCount);                
+                console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
                 $(".selected_product_name").val(product_name);
-                $(".selected_product_sku").val(product_sku);    
+                $(".selected_product_sku").val(product_sku);
                 $("#attoneoption").val(data[0]);
                 $("#atttwooption").val(data[1]);
                 $(this).closest(".product_item").find(".radio").prop("checked", true);
-                $('html, body').animate({
-                    scrollTop: $(".preorder_form_main").offset().top - 70
-                }, 1000);
+				$('html, body').animate({
+					scrollTop: $(".preorder_form_main").offset().top - 70
+				}, 1000);
             });
            /* var checkExist = setInterval(function () {
                 if ($('#phone_number').length) {
@@ -216,26 +211,26 @@
                 }
             }, 1000); */
         });
-        $('.product-items.device-products-items').owlCarousel({
-                        loop:false,
-                        margin:0,
-                        nav:false,
-                        margin:15,
-                        dots:true,
-                        autoplay:false,
-                        autoplayHoverPause:true,
-                        responsive:{
-                            0:{
-                                items:2
-                            },
-                            600:{
-                                items:2
-                            },
-                            1000:{
-                                items:3
-                            }
-                        }
-                    })
+		$('.product-items.device-products-items').owlCarousel({
+						loop:false,
+						margin:0,
+						nav:false,
+						margin:15,
+						dots:true,
+						autoplay:false,
+						autoplayHoverPause:true,
+						responsive:{
+							0:{
+								items:2
+							},
+							600:{
+								items:2
+							},
+							1000:{
+								items:2
+							}
+						}
+					})
     });
 </script>
 <style>

@@ -33,7 +33,7 @@ class Index extends AbstractProduct
     protected $rendererListBlock;
 
     protected $imageHelper;
-
+    protected $productFactory;
     public function __construct(
         Context $context,
         ImageBuilder $imageBuilder,
@@ -44,6 +44,7 @@ class Index extends AbstractProduct
         ProductVisibility $productVisibility,
         LayoutFactory $layoutFactory = null,
         Image $imageHelper,
+        \Magento\Catalog\Model\ResourceModel\Product\CollectionFactory $productFactory,
         array $data = []
     ) {
         $this->imageBuilder = $imageBuilder;
@@ -54,6 +55,7 @@ class Index extends AbstractProduct
         $this->productVisibility = $productVisibility;
         $this->layoutFactory = $layoutFactory ?: ObjectManager::getInstance()->get(LayoutFactory::class);
         $this->imageHelper = $imageHelper;
+        $this->productFactory = $productFactory;
         parent::__construct($context, $data);
     }
 
@@ -80,22 +82,24 @@ class Index extends AbstractProduct
     public function createCollection()
     {
         /** @var $collection Collection */
-        $collection = $this->productCollection->create();
-        $collection->setStoreId($this->storeManager->getStore()->getId());
+        //$collection = $this->productCollection->create(); 
+        $collection = $this->getProCollection();  
+        //$collection->setStoreId($this->storeManager->getStore()->getId());
 
         $preOrderAttrSet = $this->scopeConfig->getValue(
             self::PREORDER_ATTRIBUTE_SET,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );
+
         $collection->setVisibility($this->productVisibility->getVisibleInSiteIds());
         $collection = $this->_addProductAttributesAndPrices($collection)
             ->addStoreFilter()
             ->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()])
+            ->addAttributeToFilter('type_id', 'configurable')->addAttributeToFilter('preorder', 1)
             ->addFieldToFilter('attribute_set_id', $preOrderAttrSet)
 			->addAttributeToSort('pre_order_position', 'asc');
         $collection->distinct(true);
-
         return $collection;
     }
 
@@ -108,5 +112,10 @@ class Index extends AbstractProduct
     public function getProductImage($product, $imageId, $attributes = [])
     {
         return $this->imageBuilder->create($product, $imageId, $attributes);
+    }
+    public function getProCollection()
+    {
+        $collection = $this->productFactory->create();
+        return $collection;
     }
 }
