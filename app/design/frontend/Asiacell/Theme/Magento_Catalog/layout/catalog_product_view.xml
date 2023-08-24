@@ -10,11 +10,14 @@
         <referenceContainer name="product.info.main">
             <block class="Magento\Catalog\Block\Product\View" name="product.before.title" template="Magento_Catalog::product/view/brand.phtml" before="-"/>
         </referenceContainer>
+        <container name="other.product.price" label="Product price container" htmlTag="div" htmlClass="other-product-price">
+        </container>
         <move element="page.main.title" destination="product.info.main" after="product.before.title" />
         <move element="product.info.overview" destination="product.info.main"  after="page.main.title"/>
         <move element="product.info.stock.sku" destination="page.main.title" before="product.info.overview"/>
         <move element="catalog.product.related" destination="content" before="product.info.details"/>
-        <move element="product.info.price" destination="product.info.form.content" after="product.info.addtocart" />
+        <move element="product.info.price" destination="other.product.price" before="-" />
+        <move element="other.product.price" destination="product.info.form.content" after="product.info.addtocart" />
         <!--<move element="product.info.price" destination="product.info.options.wrapper.bottom" before="product.info.addtocart"/>-->
         <!-- <move element="product.price.final" destination="product.info.addtocart" after="-" /> -->
         <referenceBlock name="product.info.review" remove="true" />
