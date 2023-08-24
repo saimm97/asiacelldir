@@ -10,8 +10,8 @@
 $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
-<?php $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer'); 
- $_customer=$customerBlock->getCustomerData();    
+<?php $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
+ $_customer=$customerBlock->getCustomerData();
 $mobileNumber=$_customer->getCustomAttribute('mobile_number')->getValue();
 ?>
 <?php if (trim($googleMapsApiKey) != '') { ?>
@@ -34,11 +34,11 @@ if ($block->getAddress()->getId()) {
             <span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')) ?></span>
         </div>
     </div>
-</div>  
+</div>
 <div class="map-wrapper">
     <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
-</div>  
+</div>
 <?php
 /**
  * Edit customer address template
@@ -79,7 +79,7 @@ $regionProvider = $block->getRegionProvider();
                        placeholder="Company"
                        value="<?= $block->escapeHtml($block->getAddress()->getCompany()) ?>"
                        class="input-text form-control <?= $block->escapeHtmlAttr($companyValidationClass) ?>"/>
-                 <label class="label" for="company"><span><?php //echo $block->escapeHtml(__('Company')) ?></span></label>       
+                 <label class="label" for="company"><span><?php //echo $block->escapeHtml(__('Company')) ?></span></label>
             </div>
         </div>
         <?php endif; ?>
@@ -95,7 +95,7 @@ $regionProvider = $block->getRegionProvider();
                        title="<?= $block->escapeHtml(__('Phone Number')) ?>"
                        class="input-text form-control <?= /* @noEscape */ $phoneValidationClass ?>"
                        id="telephone"/>
-                <label class="label" for="telephone"><span><?php //echo $block->escapeHtml(__('Phone Number')) ?></span></label>       
+                <label class="label" for="telephone"><span><?php //echo $block->escapeHtml(__('Phone Number')) ?></span></label>
             </div>
         </div>
         <?php endif; ?>
@@ -109,7 +109,7 @@ $regionProvider = $block->getRegionProvider();
                        title="<?= $block->escapeHtmlAttr(__('Fax')) ?>"
                        value="<?= $block->escapeHtml($block->getAddress()->getFax()) ?>"
                        class="input-text form-control <?= /* @noEscape */ $addressHelper->getAttributeValidationClass('fax') ?>"/>
-                <label class="label" for="fax"><span><?= $block->escapeHtml(__('Fax')) ?></span></label>       
+                <label class="label" for="fax"><span><?= $block->escapeHtml(__('Fax')) ?></span></label>
             </div>
         </div>
         <?php endif; ?>
@@ -126,7 +126,7 @@ $regionProvider = $block->getRegionProvider();
                 <div class="field primary">
                     <input type="text"
                        name="street[0]"
-                       placeholder="street"
+                       placeholder="<?= $block->escapeHtml(__('street')) ?>"
                        value="<?= $block->escapeHtml($block->getStreetLine(1)) ?>"
                        title="<?= $block->escapeHtmlAttr(__('Street Address')) ?>"
                        id="street_1"
@@ -184,11 +184,11 @@ $regionProvider = $block->getRegionProvider();
                        id="city"/>
                 <label class="label" for="city">
                     <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('city') ?></span>
-                </label>       
+                </label>
             </div>
         </div>
         <div class="region required">
-            
+
             <div class="control field form-floating">
                 <select id="region_id"
                         name="region_id"
@@ -202,14 +202,14 @@ $regionProvider = $block->getRegionProvider();
                 <input type="text"
                        id="region"
                        name="region"
-                       placeholder="region"
+                       placeholder=<?= $block->escapeHtml(__('region')) ?>
                        value="<?= $block->escapeHtml($block->getRegion()) ?>"
                        title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('region') ?>"
                        class="input-text <?= /* @noEscape */ $addressHelper->getAttributeValidationClass('region') ?>"
                         <?= (!$displayAllRegions) ? ' disabled="disabled"' : '';?>/>
                 <label class="label" for="region_id">
                     <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('region') ?></span>
-                </label>        
+                </label>
             </div>
         </div>
         <div class=" zip required">
@@ -225,7 +225,7 @@ $regionProvider = $block->getRegionProvider();
                        class="input-text form-control validate-zip-international <?= /* @noEscape */ $postCodeValidationClass ?>"/>
                 <label class="label" for="zip">
                     <span><?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('postcode') ?></span>
-                </label>       
+                </label>
                 <div role="alert" class="message warning">
                     <span></span>
                 </div>
@@ -251,19 +251,19 @@ $regionProvider = $block->getRegionProvider();
         <?php $userDefinedAttributes = $block->getLayout()->getBlock('customer_form_address_user_attributes'); ?>
         <?php if ($userDefinedAttributes): ?>
             <?= $userDefinedAttributes->setShowContainer(false)->toHtml() ?>
-        <?php endif;?>
+         <?php endif;?>
 
         <?php if ($block->isDefaultBilling() && $block->isDefaultShipping()): ?>
              <div class="message info">
                 <span><?= $block->escapeHtml(__("This is your default Shipping and billing address.")) ?></span>
             </div>
-        <?php else: ?> 
-            <span><?= $block->escapeHtml(__("Main Address")) ?></span><input type="checkbox" id="checkAll"> 
-            <input type="checkbox" id="primary_shipping" name="default_shipping" value="1" class="checkbox" style="display: none;" />        
+        <?php else: ?>
+            <span><?= $block->escapeHtml(__("Main Address")) ?></span><input type="checkbox" id="checkAll">
+            <input type="checkbox" id="primary_shipping" name="default_shipping" value="1" class="checkbox" style="display: none;" />
             <input type="checkbox" id="primary_billing" name="default_billing" value="1" class="checkbox" style="display: none;"/>
-        <?php endif; ?> 
+        <?php endif; ?>
 
-       
+
 
 
     </fieldset>
@@ -327,12 +327,12 @@ $regionProvider = $block->getRegionProvider();
             var input = document.getElementById('searchTextField');
             const searchBox = new google.maps.places.SearchBox(input);
             map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
-            
+
             map.addListener("bounds_changed", () => {
                 searchBox.setBounds(map.getBounds());
             });
             let markers = [];
-           
+
             var vMarker = new google.maps.Marker({
                 position: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
                 draggable: true
@@ -357,24 +357,24 @@ $regionProvider = $block->getRegionProvider();
                 /*close*/
                 map.panTo(evt.latLng);
             });
-           
+
             map.setCenter(vMarker.position);
-            
+
             vMarker.setMap(map);
-           
+
             searchBox.addListener("places_changed", () => {
                 const places = searchBox.getPlaces();
                 if (places.length == 0) {
                     return;
                 }
-                
+
                 markers.forEach((marker) => {
                     marker.setMap(null);
                 });
                 markers = [];
 
-                
-                const bounds = new google.maps.LatLngBounds(); 
+
+                const bounds = new google.maps.LatLngBounds();
 
                 places.forEach((place) => {
                     if (!place.geometry || !place.geometry.location) {
@@ -382,7 +382,7 @@ $regionProvider = $block->getRegionProvider();
                         return;
                     }
 
-                    
+
                     var vMarker = new google.maps.Marker({
                         position: place.geometry.location,
                         draggable: true
@@ -398,7 +398,7 @@ $regionProvider = $block->getRegionProvider();
                         }
                     });
                     google.maps.event.addListener(vMarker, 'dragend', function(evt) {
-                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup(); 
+                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
                         $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
                         /*location drage*/
                         var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
@@ -415,12 +415,12 @@ $regionProvider = $block->getRegionProvider();
                         /*close*/
                         map.panTo(evt.latLng);
                     });
-                    
+
                     map.setCenter(markers.position);
-                    
+
                     vMarker.setMap(map);
                     if (place.geometry.viewport) {
-                       
+
                         bounds.union(place.geometry.viewport);
                     } else {
                         bounds.extend(place.geometry.location);
@@ -440,10 +440,10 @@ $regionProvider = $block->getRegionProvider();
                 $("#primary_billing").prop('checked', this.checked);
             });
         function addressformated(results){
-                       
-                        //var formattedaddress=results[0].formatted_address; 
+
+                        //var formattedaddress=results[0].formatted_address;
                         //var addressArray=formattedaddress.split(',');  console.log(addressArray);
-                        var address_components = results[0].address_components;  
+                        var address_components = results[0].address_components;
                         var components={};
                         jQuery.each(address_components, function(k,v1) {
                             jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});
@@ -488,7 +488,7 @@ $regionProvider = $block->getRegionProvider();
                         if(components.country) {
                             country = components.country;
                         }
-                        console.log(street+city+postal_code+state+country); 
+                        console.log(street+city+postal_code+state+country);
                         $('#street_1').first().val(street).keyup();
                         $('#street_2').first().val(street2).keyup();
                         $('#city').val(city).keyup();
@@ -496,7 +496,7 @@ $regionProvider = $block->getRegionProvider();
                         $('#region').val(state).keyup();
                         //infowindow.setContent(results[0].formatted_address);
                         //infowindow.open(map, vMarker);
-        } 
+        }
         });
     });
 </script>

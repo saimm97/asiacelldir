@@ -15641,3 +15641,6 @@ We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 
 Cancle,الدورة
 Enter address here,أدخل العنوان هنا
 Address Type,نوع العنوان
+street,الشارع
+Street Address: Line %1,عنوان الشارع: الخط %1
+
