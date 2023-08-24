@@ -51,7 +51,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
             display: block !important;
         }
         .div1{
-            width: 22% !important;
+            width: 45% !important;
         }
     }
 
@@ -68,7 +68,9 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
                 <a href="<?php echo $categoryUrl[$category->getId()] ?>">
                     <?php $categoryicon = $categoryObject->get($category->getId())->getData() ?>
                     <div class="category-icon"><img src="<?php echo isset($categoryicon['category_icon']) ? $block->getBaseUrl().$categoryicon['category_icon'] : '' ?>"></img></div><br>
+                    <div class="custom-category-name">
                     <?php echo $category->getName() ?>
+                    </div>
                 </a>
             </div>
         <?php endforeach ?>

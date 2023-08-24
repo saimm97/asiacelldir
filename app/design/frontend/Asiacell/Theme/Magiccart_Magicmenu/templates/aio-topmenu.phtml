@@ -17,7 +17,8 @@ if( !$menu['enabled'] && !$vmenu['enabled'] ){
 	echo $this->getChildHtml();
 	return;
 }
-
+$blockStore= $block->getLayout()->createBlock('\Magento\Store\Block\Switcher');
+$blockStoreUrl= $block->getLayout()->createBlock('\Asiacell\User\Block\SwitcherUrlStore');
 // drawMainMenu vs DrowMobileMenu
 $homeHtml  	= $this->drawHomeMenu();
 $menuHtml  	= $this->drawMainMenu();
@@ -39,6 +40,23 @@ $isLoggedin = $_customhelper->getCurrentCustomer();
             <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("wishlist");?>"><span><?= __("Wishlist")?></span></a></li>
             <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("customer/account/logout");?>"><span><?= __("Logout")?></span></a></li>
         <?php } ?>
+            <li class="level0 language-switcher"><a href="#"><?= __("Language")?></a> 
+         	<ul class="submenu dropdown switcher-dropdown"
+                data-target="dropdown">
+                <?php foreach ($blockStore->getStores() as $_lang) : ?><?php //echo "<pre>"; print_r($_lang->getData()); exit(); ?>
+                    <?php if ($_lang->getId() != $blockStore->getCurrentStoreId()) : ?>
+                        <li class="view-<?= $blockStore->escapeHtml($_lang->getCode()) ?> switcher-option">
+                            <a id="aren" href="<?= $blockStoreUrl->getTargetStoreRedirectUrl($_lang) ?>" value="<?= $blockStore->escapeHtml($_lang->getName()) ?>">
+                                <?= $blockStore->escapeHtml($_lang->getName()) ?>
+                            </a>
+                        </li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </ul>
+         </li>
+         <li class="level0 currency-switcher"><a href="#"><?= __("Currency")?></a> 
+         	<ul><?php echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
+         </li>
 	</ul>
 </nav>
 <?php if($vmenu['enabled']) : ?>

@@ -1,0 +1,106 @@
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_AlOulaPayment
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+ <div class="payment-method" data-bind="css: {'_active': (getCode() == isChecked())}">
+    <div class="payment-method-title field choice radiobutton al-qula">
+        <div class="method-title-and-control">
+            <input type="radio"
+                name="payment[method]"
+                class="radio"
+                data-bind="attr: {'id': getCode()}, value: getCode(), checked: isChecked, click: selectPaymentMethod, visible: isRadioButtonVisible()"/>
+            <label data-bind="attr: {'for': getCode()}" class="label"><span class="checkmark"></span><span data-bind="text: getTitle()"></span></label>
+        </div>
+        <!-- <div class="balance">
+            <span data-bind="text: formatedBalance()"></span>
+        </div> -->
+    </div>
+    <div class="payment-method-content">
+        <!-- ko foreach: getRegion('messages') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+        <div class="payment-method-billing-address">
+            <!-- ko foreach: $parent.getRegion(getBillingAddressFormName()) -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+    <form id="installments_form" class="form form-installments-request" data-role="installments_form">    
+        <fieldset class="fieldset payment method" data-bind='attr: {id: "payment_form_" + getCode()}'>
+            <div class="field field-fname required">
+                <label for="fname" class="label">
+                <span><!-- ko i18n: 'First Name'--><!-- /ko --></span>
+                </label>
+                <div class="control">
+                    <div class="name-info">
+                        <input type="text" id="fname" name="payment[fname]" 
+                        placeholder="First Name" data-validate="{required:true}" data-bind='value: customerFirstName, attr: {title: $t("First Name")}' class="input-text"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field field-lname required">
+                <label for="lname" class="label">
+                <span><!-- ko i18n: 'Last Name'--><!-- /ko --></span>
+                </label>
+                <div class="control">
+                    <div class="name-info">
+                        <input type="text" id="lname" name="payment[lname]" 
+                        placeholder="Last Name" data-validate="{required:true}" data-bind='value: customerLastName, attr: {title: $t("Last Name")}' class="input-text"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field field-cemail required">
+                <label for="cemail" class="label">
+                <span><!-- ko i18n: 'Email'--><!-- /ko --></span>
+                </label>
+                <div class="control">
+                    <div class="name-info">
+                        <input type="email" id="cemail" name="payment[cemail]" 
+                        placeholder="Email" data-validate="{required:true, 'validate-email':true}" data-bind='value:customerEmail, attr: {title: $t("Email")}' class="input-text"/>
+                    </div>
+                </div>
+            </div>
+            <div class="field field-number required">
+                <label for="msisdnnumber" class="label">
+                <span><!-- ko i18n: 'Mobile Number'--><!-- /ko --></span>
+                </label>
+                <div class="control">
+                    <div class="name-info">
+                        <input type="text" id="msisdnnumber" name="payment[msisdnnumber]" 
+                        placeholder="Mobile Number" data-validate="{required:true}" data-bind='value: mobile,attr: {title: $t("Mobile Number")}' class="input-text"/>
+                    </div>
+                </div>
+            </div>
+            <div class="installment-opt radiobutton ">
+                <input value="12months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '12 Months'"></label>
+                <input value="18months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '18 Months'"></label>
+                <input value="24months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '24 Months'"></label>
+            </div>
+        </fieldset>
+    </form>
+        <div class="checkout-agreements-block">
+            <!-- ko foreach: $parent.getRegion('before-place-order') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button class="action primary checkout"
+                        type="submit"
+                        data-bind="
+                        click: placeOrder,
+                        enable: (getCode() == isChecked())
+                        "
+                        disabled>
+                    <span data-bind="i18n: 'Place Order'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="popup-modal" style="display:none;">
+</div>

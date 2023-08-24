@@ -57,7 +57,7 @@ $baseUrl=$this->getBaseUrl();?>
                         <input type="hidden" name="country_code" value="+964" id="country_code">
                         <input name="login[username]" placeholder="<?php echo $block->escapeHtml(__('Enter Mobile Number or Email')) ?>" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
-                               id="email" type="text" class="input-text mb-0"
+                               id="email" type="text" class="input-text mb-0 form-control "
                                title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
@@ -76,7 +76,7 @@ $baseUrl=$this->getBaseUrl();?>
                     <div class="controls d-block">
                         <input name="login[password]" type="password"
                             <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
-                               class="input-text mb-0" id="pass"
+                               class="input-text mb-0 form-control " id="pass"
                                title="<?= $block->escapeHtmlAttr(__('Password')) ?>"
                                data-validate="{required:true}">
                          <span id="toggle_pwd" class="fa fa-fw fa-eye field_icon"></span>

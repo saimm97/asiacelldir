@@ -21,7 +21,7 @@ if ($helper->getPageLayout() == 2) {
 }
 ?>
 <!-- OTP form starts -->
-<div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
+<div class="login-modal-box complete-signup-box vendorotpsection" id="otp_wrap" style="display: none;">
     <div class="mb-set mbs-1">
         <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
         <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
@@ -45,6 +45,21 @@ if ($helper->getPageLayout() == 2) {
 </div>
 <!-- Ends -->
 <div id="vendor-reg">
+    <div class="d-flex flex-wrap">
+        <div class="col-md-7 mt-4" id="wk-vender-login-box">
+            <?php if ($helper->getIsSeparatePanel()) { ?>
+                <a href="<?= $escaper->escapeUrl($block
+                    ->getUrl("marketplace/account/login", ["_secure" => $block->getRequest()->isSecure()]))?>">
+                    <?= /* @noEscape */ __('Already have account! click here to login')?>
+                </a>
+            <?php } else { ?>
+                <a href="<?= $escaper->escapeUrl($block
+                    ->getUrl("marketplace/account/dashboard", ["_secure" => $block->getRequest()->isSecure()]))?>">
+                    <?= /* @noEscape */ __('Already have account! click here to login')?>
+                </a>
+            <?php } ?>
+        </div>
+    </div>
     <form action="<?php echo $block->getUrl('acvendor/account/createpost', ["_secure" => $this->getRequest()->isSecure()]) ?>"
           enctype="multipart/form-data"
           class="form create account-1 form-create-account"
@@ -191,21 +206,7 @@ if ($helper->getPageLayout() == 2) {
                     </div>
                 </div>
             </div>
-            <div class="d-flex flex-wrap">
-                <div class="col-md-7 mt-4" id="wk-vender-login-box">
-                    <?php if ($helper->getIsSeparatePanel()) { ?>
-                        <a href="<?= $escaper->escapeUrl($block
-                            ->getUrl("marketplace/account/login", ["_secure" => $block->getRequest()->isSecure()]))?>">
-                            <?= /* @noEscape */ __('Already have account! click here to login')?>
-                        </a>
-                    <?php } else { ?>
-                        <a href="<?= $escaper->escapeUrl($block
-                            ->getUrl("marketplace/account/dashboard", ["_secure" => $block->getRequest()->isSecure()]))?>">
-                            <?= /* @noEscape */ __('Already have account! click here to login')?>
-                        </a>
-                    <?php } ?>
-                </div>
-            </div>
+
         </div>
     </form>
     <div id="otp-verify"></div>

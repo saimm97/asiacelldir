@@ -5,25 +5,30 @@
  */
 
 /** @var $block \Magento\Catalog\Block\Product\View */
-$requestType = $this->getRequest()->getFullActionName();
 $shopTitle = 'Asiacell';
 $shopUrl = 'javascript:void(0);';
+$class = '';
 ?>
 <?php $_product = $block->getProduct(); ?>
 <?php if ($_product->getTypeId() !== 'configurable'): ?>
+    <?php
+        $productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
+        $allProducts = $productListBlock->getAssignedProducts();
+        if (count($allProducts) > 0):
+            $class = "d-none";
+        endif;
+    ?>
     <?php $buttonTitle = __('Add to Cart'); ?>
-    <?php if ($_product->isSaleable()) :?>
-        <div class="box-tocart">
-            <div class="fieldset">
-                <div class="actions">
-                    <button type="submit"
-                            title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
-                            class="action primary tocart"
-                            id="product-addtocart-button" disabled>
-                        <span><?= $block->escapeHtml($buttonTitle) ?></span>
-                    </button>
-                    <?= $block->getChildHtml('', true) ?>
-                </div>
+    <?php if ($_product->isSaleable()): ?>
+        <div class="fieldset box-tocart <?= /* @noEscape */ $class ?>">
+            <div class="actions main-product-addtocart">
+                <button type="submit"
+                        title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
+                        class="action primary tocart"
+                        id="product-addtocart-button" disabled>
+                    <span><?= $block->escapeHtml($buttonTitle) ?></span>
+                </button>
+                <?= $block->getChildHtml('', true) ?>
             </div>
         </div>
     <?php endif; ?>

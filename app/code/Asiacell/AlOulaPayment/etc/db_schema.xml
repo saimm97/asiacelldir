@@ -1,0 +1,12 @@
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote_payment" resource="checkout" engine="innodb" comment="Sales Flat Quote Payment">
+        <column xsi:type="text" name="fullname" nullable="true" comment="Full Name"/>
+        <column xsi:type="text" name="msisdnnumber" nullable="true" comment="msisdn Number"/>
+        <column xsi:type="text" name="installment" nullable="true" comment="Installment"/>
+    </table>
+    <table name="sales_order_payment" resource="sales" engine="innodb" comment="Sales Flat Order Payment">
+        <column xsi:type="text" name="fullname" nullable="true" comment="Full Name"/>
+        <column xsi:type="text" name="msisdnnumber" nullable="true" comment="msisdn Number"/>
+        <column xsi:type="text" name="installment" nullable="true" comment="Installment"/>
+    </table>
+</schema>

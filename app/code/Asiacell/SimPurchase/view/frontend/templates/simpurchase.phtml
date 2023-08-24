@@ -7,8 +7,13 @@
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
     $store = $objectManager->get('\Magento\Framework\Locale\Resolver');
     $store_locale = $store->getLocale();
+    $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
+    $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
+    $currency = $storeManager->getStore()->getCurrentCurrency();
+    $currencyCode=$currency->getCurrencyCode();  
+    $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
-
+     
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
     //$regionProvider = $block2->getRegionProvider();
 
@@ -16,13 +21,14 @@
     $directoryHelper = $block2->getData('directoryHelper');
 
     $subcats = $block->getSimPurchaseSubCats();
-    $currencyCode = $block->getCurrencyCode();
+   $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());
     } else {
         $reservationFee = 0;
     }
-
+     $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
+    $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
 ?>
 <div class="tab-container asiamalltabing tab-active" id="buysim">
     <input type="hidden" value="<?= $currencyCode; ?>" name="currency_code" class="currency_code" />
@@ -45,6 +51,8 @@
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
+                      $simPriceWithCurrency=$priceHelper->currency($sCategory['productData']['price'], true, false);
+                    $simPriceWithouturrency=$currency->format($simPriceWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
                     /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
@@ -76,7 +84,7 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                                <span class="price"><?= ($sCategory['productData']['price']?number_format($sCategory['productData']['price']):$sCategory['productData']['price']). " ".$currencyCode; ?></span>
+                                                                <span class="price"><?= $simPriceWithouturrency. " ".$currencyCode; ?></span>
                                                                 <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
                                                             </span>
                                                         </span>
@@ -111,7 +119,7 @@
                                     <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
                                     <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
                                     <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
-                                    <input type="hidden" class="user-prepaid-payment" name=user-prepaid-payment" value='' />
+                                    <input type="hidden" class="user-prepaid-payment" name="user-prepaid-payment" value='' />
 
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
@@ -151,8 +159,9 @@
                                         </div>
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
-                                            <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" onKeyPress="if(this.value==) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
+                                            <div class="error field-error contact-same-error d-none"><?= $block->escapeHtmlAttr(__('Contact number and new number cannot be same')); ?></div>
                                         </div>
                                         <div class="payment_method purchase_options" style="display:none;">
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
@@ -392,8 +401,12 @@
                     var validationErr = 0;
                     if(selectedOpt=='reservation'){
                         if (contactNum!="" && contactNum.length < 10){
-                            $('.contact-number-error').addClass('d-none');
+                            $('.contact-same-error').addClass('d-none');
                             $('.contact-number-length-error').removeClass('d-none');
+                            validationErr = 1;
+                        }else if (contactNum == selNumber){
+                            $('.contact-number-length-error').addClass('d-none');
+                            $('.contact-same-error').removeClass('d-none');
                             validationErr = 1;
                         }
                     }
@@ -461,14 +474,18 @@
 
             $(document).on('click','.number-item-container',function(){
                 var currencyCode = '<?= $currencyCode ?>';
+                var rate='<?= $rate ?>'
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container').removeClass('selected-number');
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.toggle-number-select').prop("checked",0);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.toggle-number-select').removeAttr("checked");
                 $(this).addClass('selected-number');
                 $(this).closest('.spcat_content.tab-active').find('.toggle-number-select').prop("checked",1);
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
-                var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
-                var selNumberResPrice = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
+                var selNumberPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
+                var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
+                var  selNumberPrice=parseFloat(Number(selNumberPriceNew)* Number(rate)).toFixed(2);
+                var  selNumberResPrice=parseFloat(Number(selNumberResPriceNew)* Number(rate)).toFixed(2);
+                console.log(selNumberPriceNew); console.log(selNumberResPriceNew); 
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
@@ -478,7 +495,7 @@
                 $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-number-reservation').val(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.order-total-wrapper .order-info-data.final-price').html(selNumberTotalPrice+" "+currencyCode);
                 var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
-                
+
                 if(selectedOpt != undefined){
                     var selectedprice = '';
                     var finalCalculatedPrice = '';
@@ -645,7 +662,7 @@
                 $('.create_own_number_container').find('.numbers-list-container .owl-dots').addClass('d-none');
                 var j = 1;
                 $('.create_own_number_container').find('.numbers-list-container .owl-dot').each(function() {
-                    $(this).text(j);
+                     $(this).text($(this).index() + 1);
                     j++;
                 });
                 var curIndex = 0;
