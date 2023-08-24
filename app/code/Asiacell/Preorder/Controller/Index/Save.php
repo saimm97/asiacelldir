@@ -9,8 +9,11 @@ use Asiacell\Preorder\Helper\Email;
 use Asiacell\Preorder\Helper\Data;
 use Magento\Eav\Api\AttributeRepositoryInterface;
 use Magento\Catalog\Model\Product;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
-class Save extends \Magento\Framework\App\Action\Action
+class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
     protected $resultFactory;
     protected $preorderFactory;
@@ -35,7 +38,21 @@ class Save extends \Magento\Framework\App\Action\Action
           $this->attributeRepository = $attributeRepository;
         parent::__construct($context);
     }
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(RequestInterface $request): ?InvalidRequestException 
+    {
+        return null;
+    }
 
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
+    }
     public function execute()
     {   
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
