@@ -3,27 +3,78 @@ $request = $om->get('Magento\Framework\App\Request\Http');
   $preorderId=$request->getParam('id');
   $preorderMobile=$request->getParam('mobile');
   $status=$request->getParam('status');
-  if ($status == '') {
+  if ($status == 'success') {
   	 $status='Pro Order Received';
   }
   $preorderModal=$block->getPreOrderData($preorderId);
-          //echo "<pre>"; print_r($preorderModal->getData()); exit();
+  $preOrderId= sprintf("%09d", $preorderId);
+  $productDetails= json_decode($preorderModal->getSelectedOptions());
  ?>
  <?php if ($preorderModal->getData()) { ?>
- 	<div class="preorder">
-	<div class="preorder-success">
-		<h3><?= $block->escapeHtmlAttr(__('Status')) ?></h3><span><?php echo $status; ?></span>
-	</div>
-	<div>
-		<span><?= $block->escapeHtmlAttr(__('Your Order Summary')) ?></span>
-		<span><?= $block->escapeHtmlAttr(__('Your Reference Number is')) ?>: <?php echo $preorderId ?> </span>
-	</div>
-	<div>
-		<span><?php echo $preorderModal->getSelectedProductName();  ?> <p><?php echo $preorderModal->getSelectedProductSku();  ?></p></span>
-		<p><?php echo $preorderModal->getSelectedOptions();  ?></p>
-	</div>
 
+<div class="orderrecived">
+    <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
+        <div class="col-xl-5">
+            <div class="successpagetop">
+                <div class="placeholder"><img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'></div>
+                <h4><?= $block->escapeHtmlAttr(__('Thank you for Choosing Asiacell!')) ?></h4>
+                <div class="ordertext"><?= $block->escapeHtmlAttr(__('Your order has been placed')) ?></div>
+                <div class="status"><?= $block->escapeHtmlAttr(__('Status:')) ?> <span><?= $status; ?></span></div>
+                <!-- <div class="cta">
+                    <a href="#">Click here to view the ordered product</a>    
+                </div> -->
+                <div class="ordersum"><?= $block->escapeHtmlAttr(__('Your Order Summary')) ?></div>
+                <div class="odernumber">
+                    <p><?= $block->escapeHtmlAttr(__('Your Reference Number is')) ?>:</p>
+                    <span><?php echo $preOrderId; ?></span>
+                </div>
+                <div class="innersection" style="margin-left:0;">
+		                <div class="col step-title mb-5">Order Summary</div>
+			                <div class="sectionbox">
+			                    <div class="order-summary-container">
+				                    <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+				                        <div class="order-summary-container-close-icon close close-icon"></div>
+				                        <div class="order-name-container col col-12">
+				                            <span class="order-name"><label><h3><?php echo $preorderModal->getSelectedProductName(); ?></h3></label></span>
+				                        </div>
+				                        <div class="order-info-container col col-12">
+				                            <div class="row row-cols-1 row-cols-lg-2">
+                                      <?php  foreach ($productDetails as $key => $value) { ?>
+				                                <div class="col col-5 row-title">
+				                                    <div class="order-info-title"><?= $key ?></div>
+				                                </div>
+				                                <div class="col col-7 row-values text-align-right">
+				                                    <span class="order-info-data order-selected-number"><?= $value ?></span>
+				                                </div>
+                                      <?php  }  ?>
+
+				                              </div>
+				                        </div>
+				                    </div>
+			                    </div>
+			                </div>
+                </div>
+                <!-- <div class="printinvoice">
+                    <a href="#">Print invoice</a>
+                </div> -->
+            </div>
+            <div class="placeholder">
+                <img src='<?php echo $this->getViewFileUrl('images/orderpage-placeholder.jpg'); ?>'>
+            </div>
+        </div>
+        <div class="prepaidsim sp_order_summary col-xl-5">
+            <div class="canceltheorder">
+                <div class="icon">
+                    <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
+                </div>
+                <div class="cta"><a href="#">Cancel the Order</a></div>
+                <p>Kindly select the link within 30 Sec to cancel the order</p>
+            </div>
+
+        </div>
+    </div>
 </div>
+
 
  <?php }  ?>
 

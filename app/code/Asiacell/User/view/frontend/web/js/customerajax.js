@@ -334,7 +334,7 @@ define([
             var countrycode = $('#country_code').val();
             var cmobilenumber = mobilenumber;
             $('.myinputs').val('');
-            $('.check_otp1').prop('disabled', true);
+            //$('.check_otp1').prop('disabled', true);
             $("#nameresponce6").html(`<p class="success message">${$.mage.__("Sending the OTP to your Mobile Number")}</p>`);
             var siteurl = url.build('user/account/generateotp');
             var ajaxRequest = jQuery.ajax({
@@ -349,7 +349,7 @@ define([
                 dataType: 'json',
                 success: function(response) {
                     console.log(response);
-                    $('.check_otp1').prop('disabled', false);
+                    //$('.check_otp1').prop('disabled', false);
                     if (response.status == 'success') {
                         $("#nameresponce6").html('<p class="success message">' + response.message + '</p>');
                         SetOTPTimer();
@@ -402,7 +402,7 @@ define([
             if (ajaxValidate && ajaxValidate.readyState != 4) {
                 ajaxValidate.abort();
             }
-            $('.check_otp1').prop('disabled', true);
+            //$('.check_otp1').prop('disabled', true);
             $("#nameresponce6").html('');
             $(".error").remove();
 
@@ -423,7 +423,7 @@ define([
                 dataType: 'json',
                 success: function(result) {
                     console.log(result);
-                    $('.check_otp1').prop('disabled', true);
+                    //$('.check_otp1').prop('disabled', true);
                     if (!result.error) {
                         $("#otp_wrap").css("display", "none");
                         $(".otp-send").hide();
