@@ -1,7 +1,7 @@
 <?php
 
 
-namespace Asiacell\BanklistModel;
+namespace Asiacell\Banklist\Model;
 
 use Asiacell\Banklist\Api\Data\GridInterface;
 

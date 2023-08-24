@@ -1,6 +1,6 @@
 <?php
 
-namespace Asiacell\Banklist\Grid\Controller\Adminhtml\Grid;
+namespace Asiacell\Banklist\Controller\Adminhtml\Grid;
 
 class Index extends \Magento\Backend\App\Action
 {
@@ -29,18 +29,7 @@ class Index extends \Magento\Backend\App\Action
     public function execute()
     {
         $resultPage = $this->resultPageFactory->create();
-        $resultPage->setActiveMenu('Asiacell_Banklist::grid_list');
-        $resultPage->getConfig()->getTitle()->prepend(__('Grid List'));
+        $resultPage->getConfig()->getTitle()->prepend(__('Bank list'));
         return $resultPage;
-    }
-
-    /**
-     * Check Order Import Permission.
-     *
-     * @return bool
-     */
-    protected function _isAllowed()
-    {
-        return $this->_authorization->isAllowed('Asiacell_Banklist::grid_list');
     }
 }
