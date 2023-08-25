@@ -5,7 +5,6 @@ namespace Asiacell\Banklist\Setup;
 use Magento\Framework\Setup\InstallSchemaInterface;
 use Magento\Framework\Setup\ModuleContextInterface;
 use Magento\Framework\Setup\SchemaSetupInterface;
-use Magento\Framework\App\Filesystem\DirectoryList;
 
 /**
  * @codeCoverageIgnore
@@ -25,60 +24,59 @@ class InstallSchema implements InstallSchemaInterface
 
         $installer->startSetup();
 
-        /*
-         * Create table 'wk_grid_records'
-         */
-
         $table = $installer->getConnection()->newTable(
-            $installer->getTable('wk_grid_records')
+            $installer->getTable('bank_records')
         )->addColumn(
             'entity_id',
             \Magento\Framework\DB\Ddl\Table::TYPE_INTEGER,
             null,
             ['identity' => true, 'nullable' => false, 'primary' => true],
-            'Grid Record Id'
+            'Bank Record Id'
         )->addColumn(
-            'title',
+            'Bank_Name',
             \Magento\Framework\DB\Ddl\Table::TYPE_TEXT,
             255,
             ['nullable' => false],
-            'Title'
+            'Bank_Name'
         )->addColumn(
-            'content',
+            'Bank_Code',
             \Magento\Framework\DB\Ddl\Table::TYPE_TEXT,
-            '2M',
+            255,
             ['nullable' => false],
-            'Post'
+            'Bank Code'
         )->addColumn(
-            'publish_date',
+            'Contact_Person',
+            \Magento\Framework\DB\Ddl\Table::TYPE_TEXT,
+            255,
+            ['nullable' => false],
+            'Bank Contact Person'
+        )->addColumn(
+            'Sort_Order',
+            \Magento\Framework\DB\Ddl\Table::TYPE_INTEGER,
+            null,
+            ['nullable' => true,'default'=>0],
+            'Bank Sort Order'
+        )->addColumn(
+            'Created_Time',
             \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
             null,
             [],
-            'Publish Date'
+            'Created_Time'
         )->addColumn(
-            'is_active',
+            'Status',
             \Magento\Framework\DB\Ddl\Table::TYPE_SMALLINT,
             null,
             [],
-            'Active Status'
+            'Status'
         )->addColumn(
-            'created_at',
-            \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
-            null,
-            [
-                'nullable' => false,
-                'default' => \Magento\Framework\DB\Ddl\Table::TIMESTAMP_INIT,
-            ],
-            'Creation Time'
-        )->addColumn(
-            'update_time',
-            \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
-            null,
-            [],
-            'Modification Time'
-        )->setComment(
-            'Row Data Table'
-        );
+                'update_time',
+                \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
+                null,
+                [],
+                'Modification Time'
+            )->setComment(
+                'Row Data Table'
+            );
 
         $installer->getConnection()->createTable($table);
         $installer->endSetup();

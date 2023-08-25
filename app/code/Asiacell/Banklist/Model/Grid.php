@@ -8,21 +8,21 @@ use Asiacell\Banklist\Api\Data\GridInterface;
 class Grid extends \Magento\Framework\Model\AbstractModel implements GridInterface
 {
     /**
-     * CMS page cache tag.
+     * Grid cache tag.
      */
-    const CACHE_TAG = 'wk_grid_records';
+    const CACHE_TAG = 'bank_records';
 
     /**
      * @var string
      */
-    protected $_cacheTag = 'wk_grid_records';
+    protected $_cacheTag = 'bank_records';
 
     /**
      * Prefix of model events names.
      *
      * @var string
      */
-    protected $_eventPrefix = 'wk_grid_records';
+    protected $_eventPrefix = 'bank_records';
 
     /**
      * Initialize resource model.
@@ -31,14 +31,15 @@ class Grid extends \Magento\Framework\Model\AbstractModel implements GridInterfa
     {
         $this->_init('Asiacell\Banklist\Model\ResourceModel\Grid');
     }
+
     /**
      * Get EntityId.
      *
-     * @return int
+     * @return int|null
      */
     public function getEntityId()
     {
-        return $this->getData(self::ENTITY_ID);
+        return $this->_getData(self::ENTITY_ID);
     }
 
     /**
@@ -50,110 +51,128 @@ class Grid extends \Magento\Framework\Model\AbstractModel implements GridInterfa
     }
 
     /**
-     * Get Title.
+     * Get Bank Name.
      *
-     * @return varchar
+     * @return string|null
      */
-    public function getTitle()
+    public function getBankName()
     {
-        return $this->getData(self::TITLE);
+        return $this->_getData(self::BANK_NAME);
     }
 
     /**
-     * Set Title.
+     * Set Bank Name.
      */
-    public function setTitle($title)
+    public function setBankName($bankName)
     {
-        return $this->setData(self::TITLE, $title);
+        return $this->setData(self::BANK_NAME, $bankName);
     }
 
     /**
-     * Get getContent.
+     * Get Bank Code.
      *
-     * @return varchar
+     * @return string|null
      */
-    public function getContent()
+    public function getBankCode()
     {
-        return $this->getData(self::CONTENT);
+        return $this->_getData(self::BANK_CODE);
     }
 
     /**
-     * Set Content.
+     * Set Bank Code.
      */
-    public function setContent($content)
+    public function setBankCode($bankCode)
     {
-        return $this->setData(self::CONTENT, $content);
+        return $this->setData(self::BANK_CODE, $bankCode);
     }
 
     /**
-     * Get PublishDate.
+     * Get Contact Person.
      *
-     * @return varchar
+     * @return string|null
      */
-    public function getPublishDate()
+    public function getContactPerson()
     {
-        return $this->getData(self::PUBLISH_DATE);
+        return $this->_getData(self::CONTACT_PERSON);
     }
 
     /**
-     * Set PublishDate.
+     * Set Contact Person.
      */
-    public function setPublishDate($publishDate)
+    public function setContactPerson($contactPerson)
     {
-        return $this->setData(self::PUBLISH_DATE, $publishDate);
+        return $this->setData(self::CONTACT_PERSON, $contactPerson);
     }
 
     /**
-     * Get IsActive.
+     * Get Sort Order.
      *
-     * @return varchar
+     * @return int|null
      */
-    public function getIsActive()
+    public function getSortOrder()
     {
-        return $this->getData(self::IS_ACTIVE);
+        return $this->_getData(self::SORT_ORDER);
     }
 
     /**
-     * Set IsActive.
+     * Set Sort Order.
      */
-    public function setIsActive($isActive)
+    public function setSortOrder($sortOrder)
     {
-        return $this->setData(self::IS_ACTIVE, $isActive);
+        return $this->setData(self::SORT_ORDER, $sortOrder);
     }
 
     /**
-     * Get UpdateTime.
+     * Get Created Time.
      *
-     * @return varchar
+     * @return string|null
+     */
+    public function getCreatedTime()
+    {
+        return $this->_getData(self::CREATED_TIME);
+    }
+
+    /**
+     * Set Created Time.
+     */
+    public function setCreatedTime($createdTime)
+    {
+        return $this->setData(self::CREATED_TIME, $createdTime);
+    }
+
+    /**
+     * Get Status.
+     *
+     * @return int|null
+     */
+    public function getStatus()
+    {
+        return $this->_getData(self::STATUS);
+    }
+
+    /**
+     * Set Status.
+     */
+    public function setStatus($status)
+    {
+        return $this->setData(self::STATUS, $status);
+    }
+
+    /**
+     * Get Update Time.
+     *
+     * @return string|null
      */
     public function getUpdateTime()
     {
-        return $this->getData(self::UPDATE_TIME);
+        return $this->_getData(self::UPDATE_TIME);
     }
 
     /**
-     * Set UpdateTime.
+     * Set Update Time.
      */
     public function setUpdateTime($updateTime)
     {
         return $this->setData(self::UPDATE_TIME, $updateTime);
-    }
-
-    /**
-     * Get CreatedAt.
-     *
-     * @return varchar
-     */
-    public function getCreatedAt()
-    {
-        return $this->getData(self::CREATED_AT);
-    }
-
-    /**
-     * Set CreatedAt.
-     */
-    public function setCreatedAt($createdAt)
-    {
-        return $this->setData(self::CREATED_AT, $createdAt);
     }
 }

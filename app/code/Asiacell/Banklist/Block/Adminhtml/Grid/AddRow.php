@@ -49,7 +49,7 @@ class AddRow extends \Magento\Backend\Block\Widget\Form\Container
      */
     public function getHeaderText()
     {
-        return __('Add RoW Data');
+        return __('Add Row Data');
     }
 
     /**

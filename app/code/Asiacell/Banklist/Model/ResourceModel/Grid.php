@@ -1,35 +1,25 @@
 <?php
-
+/**
+ * Banklist Resource Model.
+ */
 namespace Asiacell\Banklist\Model\ResourceModel;
 
-/**
- * Grid Grid mysql resource.
- */
 class Grid extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
 {
     /**
      * @var string
      */
     protected $_idFieldName = 'entity_id';
-    /**
-     * @var \Magento\Framework\Stdlib\DateTime\DateTime
-     */
-    protected $_date;
 
     /**
      * Construct.
      *
      * @param \Magento\Framework\Model\ResourceModel\Db\Context $context
-     * @param \Magento\Framework\Stdlib\DateTime\DateTime       $date
-     * @param string|null                                       $resourcePrefix
      */
     public function __construct(
-        \Magento\Framework\Model\ResourceModel\Db\Context $context,
-        \Magento\Framework\Stdlib\DateTime\DateTime $date,
-        $resourcePrefix = null
+        \Magento\Framework\Model\ResourceModel\Db\Context $context
     ) {
-        parent::__construct($context, $resourcePrefix);
-        $this->_date = $date;
+        parent::__construct($context);
     }
 
     /**
@@ -37,6 +27,6 @@ class Grid extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
      */
     protected function _construct()
     {
-        $this->_init('wk_grid_records', 'entity_id');
+        $this->_init('bank_records', 'entity_id');
     }
 }

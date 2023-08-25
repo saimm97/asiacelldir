@@ -16,19 +16,16 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic
      * @param \Magento\Backend\Block\Template\Context $context,
      * @param \Magento\Framework\Registry $registry,
      * @param \Magento\Framework\Data\FormFactory $formFactory,
-     * @param \Magento\Cms\Model\Wysiwyg\Config $wysiwygConfig,
      * @param \Asiacell\BanklistModel\Status $options,
      */
     public function __construct(
         \Magento\Backend\Block\Template\Context $context,
         \Magento\Framework\Registry $registry,
         \Magento\Framework\Data\FormFactory $formFactory,
-        \Magento\Cms\Model\Wysiwyg\Config $wysiwygConfig,
         \Asiacell\Banklist\Model\Status $options,
         array $data = []
     ) {
         $this->_options = $options;
-        $this->_wysiwygConfig = $wysiwygConfig;
         parent::__construct($context, $registry, $formFactory, $data);
     }
 
@@ -66,55 +63,67 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic
         }
 
         $fieldset->addField(
-            'title',
+            'Bank_Name',
             'text',
             [
-                'name' => 'title',
-                'label' => __('Title'),
-                'id' => 'title',
-                'title' => __('Title'),
+                'name' => 'Bank_Name',
+                'label' => __('Bank Name'),
+                'id' => 'bank_name',
+                'title' => __('Bank Name'),
                 'class' => 'required-entry',
                 'required' => true,
             ]
         );
 
-        $wysiwygConfig = $this->_wysiwygConfig->getConfig(['tab_id' => $this->getTabId()]);
-
         $fieldset->addField(
-            'content',
-            'editor',
+            'Bank_Code',
+            'text',
             [
-                'name' => 'content',
-                'label' => __('Content'),
-                'style' => 'height:36em;',
-                'required' => true,
-                'config' => $wysiwygConfig
-            ]
-        );
-
-        $fieldset->addField(
-            'publish_date',
-            'date',
-            [
-                'name' => 'publish_date',
-                'label' => __('Publish Date'),
-                'date_format' => $dateFormat,
-                'time_format' => 'H:mm:ss',
-                'class' => 'validate-date validate-date-range date-range-custom_theme-from',
+                'name' => 'Bank_Code',
+                'label' => __('Bank Code'),
+                'id' => 'bank_code',
+                'title' => __('Bank Code'),
                 'class' => 'required-entry',
-                'style' => 'width:200px',
+                'required' => true,
             ]
         );
+
         $fieldset->addField(
-            'is_active',
+            'Contact_Person',
+            'text',
+            [
+                'name' => 'Contact_Person',
+                'label' => __('Contact Person'),
+                'id' => 'contact_person',
+                'title' => __('Contact Person'),
+                'class' => 'required-entry',
+                'required' => true,
+            ]
+        );
+
+        $fieldset->addField(
+            'Sort_Order',
+            'text',
+            [
+                'name' => 'Sort_Order',
+                'label' => __('Sort Order'),
+                'id' => 'sort_order',
+                'title' => __('Sort Order'),
+                'class' => 'required-entry validate-number',
+                'required' => true,
+            ]
+        );
+
+        $fieldset->addField(
+            'Status',
             'select',
             [
-                'name' => 'is_active',
+                'name' => 'Status',
                 'label' => __('Status'),
-                'id' => 'is_active',
+                'id' => 'status',
                 'title' => __('Status'),
-                'values' => $this->_options->getOptionArray(),
-                'class' => 'status',
+                'values' => ['0' => __('Disabled'), '1' => __('Enabled')],
+                'class' => 'required-entry',
                 'required' => true,
             ]
         );

@@ -1,101 +1,49 @@
 <?php
 
-namespace Asiacell\BAnklist\Api\Data;
+namespace Asiacell\Banklist\Api\Data;
 
 interface GridInterface
 {
-    /**
-     * Constants for keys of data array. Identical to the name of the getter in snake case.
-     */
     const ENTITY_ID = 'entity_id';
-    const TITLE = 'title';
-    const CONTENT = 'content';
-    const PUBLISH_DATE = 'publish_date';
-    const IS_ACTIVE = 'is_active';
+    const BANK_NAME = 'Bank_Name';
+    const BANK_CODE = 'Bank_Code';
+    const CONTACT_PERSON = 'Contact_Person';
+    const SORT_ORDER = 'Sort_Order';
+    const CREATED_TIME = 'Created_Time';
+    const STATUS = 'Status';
     const UPDATE_TIME = 'update_time';
     const CREATED_AT = 'created_at';
 
-   /**
-    * Get EntityId.
-    *
-    * @return int
-    */
     public function getEntityId();
 
-   /**
-    * Set EntityId.
-    */
     public function setEntityId($entityId);
 
-   /**
-    * Get Title.
-    *
-    * @return varchar
-    */
-    public function getTitle();
+    public function getBankName();
 
-   /**
-    * Set Title.
-    */
-    public function setTitle($title);
+    public function setBankName($bankName);
 
-   /**
-    * Get Content.
-    *
-    * @return varchar
-    */
-    public function getContent();
+    public function getBankCode();
 
-   /**
-    * Set Content.
-    */
-    public function setContent($content);
+    public function setBankCode($bankCode);
 
-   /**
-    * Get Publish Date.
-    *
-    * @return varchar
-    */
-    public function getPublishDate();
+    public function getContactPerson();
 
-   /**
-    * Set PublishDate.
-    */
-    public function setPublishDate($publishDate);
+    public function setContactPerson($contactPerson);
 
-   /**
-    * Get IsActive.
-    *
-    * @return varchar
-    */
-    public function getIsActive();
+    public function getSortOrder();
 
-   /**
-    * Set StartingPrice.
-    */
-    public function setIsActive($isActive);
+    public function setSortOrder($sortOrder);
 
-   /**
-    * Get UpdateTime.
-    *
-    * @return varchar
-    */
+    public function getCreatedTime();
+
+    public function setCreatedTime($createdTime);
+
+    public function getStatus();
+
+    public function setStatus($status);
+
     public function getUpdateTime();
 
-   /**
-    * Set UpdateTime.
-    */
     public function setUpdateTime($updateTime);
 
-   /**
-    * Get CreatedAt.
-    *
-    * @return varchar
-    */
-    public function getCreatedAt();
-
-   /**
-    * Set CreatedAt.
-    */
-    public function setCreatedAt($createdAt);
 }
