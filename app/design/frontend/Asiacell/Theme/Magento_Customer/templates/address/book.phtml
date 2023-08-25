@@ -67,7 +67,7 @@
                         </address>
                     </div>
                     <div class="box-actions">
-                        <a class="action delete" href="#" role="delete-address" data-address="<?= $block->escapeHtmlAttr($address->getId()) ?>">
+                        <a class="action delete" href="<?= $block->escapeUrl($block->getUrl('customer/address/delete', ['id' => $_pAddsses])) ?>" role="delete-address" data-address="<?= $block->escapeHtmlAttr($address->getId()) ?>">
                             <span><?= $block->escapeHtml(__('Remove')) ?></span>
                         </a>
                         <a class="action edit" href="<?= $block->escapeUrl($block->getAddressEditUrl($address->getId())) ?>">
