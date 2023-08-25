@@ -116,6 +116,7 @@
                                     <input type="hidden" class="number-selected" name="number-selected" value=0 />
                                     <input type="hidden" class="user-selected-number" name="user-selected-number" value='' />
                                     <input type="hidden" class="user-sim-type" name="user-sim-type" value='prepaid' />
+                                    <input type="hidden" class="user-sim-classid" name="user-sim-classid" value='208' />
                                     <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
                                     <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
                                     <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
@@ -333,21 +334,28 @@
                 var curId = $(this).attr('id');
                 $('.spcat_content').removeClass('tab-active');
                 $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
+                $(".spcat_content[data-id='"+curId+"'].tab-active .cat_pro_details").show();
+                $(".spcat_content[data-id='"+curId+"'].tab-active .number_order_details").hide();
                 var simtype ='';
+                var classid ='';
                 var str = $(this).text().toLowerCase();
                 if(str.indexOf("prepaid") !== -1){
                     simtype = 'prepaid';
+                    classid = 208;
                 }
                 if(str.indexOf("postpaid") !== -1){
                     simtype = 'postpaid';
+                    classid = 13608;
                 }
                 if(str.indexOf("swap") !== -1){
                     simtype = 'swap';
                 }
                 if(str.indexOf("yooz") !== -1){
                     simtype = 'yooz';
+                    classid = 8;
                 }
                 $(".user-sim-type").val(simtype);
+                $(".user-sim-classid").val(classid);
                 //$(this).find("#reservation_opt").attr('checked', true).trigger('click');
                 //$(this).find('.sp_order_summary .product-reservation-price').show();
                 //$(this).find('.sp_order_summary .product-main-price').show();
@@ -357,8 +365,9 @@
                 $(this).addClass('active');
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                 var ele = $(this),
-                search_val = 7730;
-                getNumbers(ele,'free',pid,search_val);
+                search_val = "";
+                var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -370,8 +379,9 @@
                 $(this).closest('.spcat_content.tab-active').find('.number_order_details').show();
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                 var ele = $(this),
-                search_val = 7730;
-                getNumbers(ele,'free',pid,search_val);
+                search_val = "";
+                var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -430,7 +440,8 @@
                     console.log('search val:'+search_val);
                     var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                     var ele = $(this);
-                    getNumbers(ele,'free',pid,search_val);
+                    var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                    getNumbers(ele,'free',pid,search_val,classid);
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $(this).closest('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -455,8 +466,9 @@
                 {
                     var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                     var ele = $(this);
-                    search_val = 7730;
-                    getNumbers(ele,'free',pid,search_val);
+                    search_val = "";
+                    var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                    getNumbers(ele,'free',pid,search_val,classid);
                     $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -585,7 +597,7 @@
         var mediaQuery = '(max-width: 360px)';
         var numberCarouselDotTodisplay = 5;
 
-        function getNumbers(ele, number_type = 'free', productId, number_search = '') {
+        function getNumbers(ele, number_type = 'free', productId, number_search = '', classid='') {
             var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
             $('.create_own_number_container').find('.number-selected').val(0);
             $('.create_own_number_container').find('.numbers-list-container').html('');
@@ -593,7 +605,8 @@
             postData.push(
                 { name: 'number_type', value: number_type },
                 { name: 'number_search', value: number_search },
-                { name: 'product_id', value: productId }
+                { name: 'product_id', value: productId },
+                { name: 'classid', value: classid }
             );
 
             $.ajax({

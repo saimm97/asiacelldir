@@ -206,7 +206,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "msisdn": "9647702119995",
                         "action":  "'. $this->_simPurchaseHelperData->getSearchAvailableNumberAction() .'",
                         "submsisdn": "'.$params['number_search'].'",
-                        "classid": "208",
+                        "classid": "'.$params['classid'].'",
                         "page": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberPage() .'",
                         "limit": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberLimit() .'",
                         "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
@@ -221,6 +221,8 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     foreach($totalnumber['Data'] as $key => $number){
                         $responseData[$key]['msisdn'] = $number->MSISDN;
                         $responseData[$key]['class_id'] = $number->CLASS_ID;
+                        $responseData[$key]['price'] = $number->PRICE;
+                        $responseData[$key]['reservation_price'] = $number->RESERVATION_FEE;
                     }
                 }
             }    
