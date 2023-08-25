@@ -1,4 +1,10 @@
-define(['jquery','jquery/ui','mage/translate'],function($){
+require([
+    'jquery',
+    'jquery/ui',
+    'mage/translate',
+    'mage/url',
+    'mage/mage',
+],function($,urlBuilder){
     "use strict";
 
     $('#country').addClass('form-floating');
@@ -71,132 +77,184 @@ define(['jquery','jquery/ui','mage/translate'],function($){
         }
     });
 
-    $('#form-validate').submit(function(e){
-        $('.swapNumberFormatError').hide();
-        $('.swapNumberLengthError').hide();
-        $('.civilIdFormatError').hide();
-        $('.civilIdLengthError').hide();
-        $('.companyEmptyError').hide();
-        $('.telephoneFormatError').hide();
-        $('.telephoneLengthError').hide();
-        $('.telephoneEmptyError').hide();
-        $('.postcodeFormatError').hide();
-        $('.termsAgreedError').hide();
-        $('.pickupStoreError').hide();
 
+// Google maps integration
+    $(document).ready(function() {
 
-        let swapNumber = $("#swap-number").val();
-        let civilId = $("#civil-id").val();
-        let telephoneNumber = $("#telephone").val();
-        let postcode = $("#zip").val();
-        let companyName = $("#company").val();
+        // Creating map object
+        var map = new google.maps.Map(document.getElementById('map_canvas'), {
+            zoom: 13,
+            center: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+            mapTypeId: google.maps.MapTypeId.ROADMAP
+        });
+        /*search map marker*/
+        var input = document.getElementById('searchTextField');
+        const searchBox = new google.maps.places.SearchBox(input);
+        map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
 
-        let simswapValidationError = 0;
+        map.addListener("bounds_changed", () => {
+            searchBox.setBounds(map.getBounds());
+        });
+        let markers = [];
 
-        if(swapNumber != ""){
-            if(/\D/.test(swapNumber)) {
-                $('.swapNumberFormatError').show();
-                simswapValidationError = 1;
-            }else if(swapNumber.length < '10'){
-                $('.swapNumberLengthError').show();
-                simswapValidationError = 1;
-            }
-        }
+        var vMarker = new google.maps.Marker({
+            position: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+            draggable: true
+        });
+        markers.push(vMarker);
+        google.maps.event.addListener(vMarker, 'dragend', function(evt) { console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
+            $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+            $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+            /*location drag*/
+            var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+            var geocoder = geocoder = new google.maps.Geocoder();
+            var  infowindow = new google.maps.InfoWindow();
+            geocoder.geocode({
+                'latLng': latlng
+            }, function(results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    console.log(results);
+                    addressformated(results);
 
-        if(civilId != ""){
-            if(/\D/.test(civilId)) {
-                $('.civilIdFormatError').show();
-                simswapValidationError = 1;
-            }else if(civilId.length < '7'){
-                $('.civilIdLengthError').show();
-                simswapValidationError = 1;
-            }
-        }
-
-        if($('#home-delivery').is(':checked') && $('#add-new-address').is(':checked')){
-            if(telephoneNumber != ""){
-                if(/\D/.test(telephoneNumber)) {
-                    $('.telephoneFormatError').show();
-                    simswapValidationError = 1;
-                }else if(telephoneNumber.length < '10'){
-                    $('.telephoneLengthError').show();
-                    simswapValidationError = 1;
                 }
-            } else{
-                $('.telephoneEmptyError').show();
-                simswapValidationError = 1;
+            });
+            /*close*/
+            map.panTo(evt.latLng);
+        });
+
+        map.setCenter(vMarker.position);
+
+        vMarker.setMap(map);
+
+        searchBox.addListener("places_changed", () => {
+            const places = searchBox.getPlaces();
+            if (places.length == 0) {
+                return;
             }
 
-            if(companyName == ""){
-                $('.companyEmptyError').show();
-                simswapValidationError = 1;
-            }
+            markers.forEach((marker) => {
+                marker.setMap(null);
+            });
+            markers = [];
 
-            if(postcode != ""){
-                if(/\D/.test(postcode)) {
-                    $('.postcodeFormatError').show();
-                    simswapValidationError = 1;
+
+            const bounds = new google.maps.LatLngBounds();
+
+            places.forEach((place) => {
+                if (!place.geometry || !place.geometry.location) {
+                    console.log("Returned place contains no geometry");
+                    return;
                 }
-            }
-        }else{
-            $('.new-address-fields-container').hide();
-        }
 
-        if (!$('#terms_agreed').is(':checked')) {
-            $('.termsAgreedError').show();
-            simswapValidationError = 1;
-        }
 
-        if (!$('#add-new-address').is(':checked')) {
-            if($('#pickup-from-store').is(':checked')){
-                if($('select[name="pickup_store"]').val() != ''){
-                    //case when pickup from store is selected
-                    $("#company").val($(this).find('option:selected').data('storename').trim());
-                    $("#telephone").val($(this).find('option:selected').data('storetelephone'));
-                    $("#street_1").val($(this).find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
-                    $("#country").val($(this).find('option:selected').data('storecountry'));
-                    $("#custom_region").val($(this).find('option:selected').data('storestate'));
-                    $("#city").val($(this).find('option:selected').data('storecity').trim());
-                    $("#zip").val($(this).find('option:selected').data('storezipcode'));
-                }else{
-                    simswapValidationError = 1;
-                    $('.pickupStoreError').show();
+                var vMarker = new google.maps.Marker({
+                    position: place.geometry.location,
+                    draggable: true
+                });
+                markers.push(vMarker);
+                var latlng = new google.maps.LatLng(place.geometry.location);
+                var geocoder = geocoder = new google.maps.Geocoder();
+                geocoder.geocode({
+                    'latLng': latlng
+                }, function(results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) { console.log(results);
+                        addressformated(results);
+                    }
+                });
+                google.maps.event.addListener(vMarker, 'dragend', function(evt) {
+                    $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                    $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                    /*location drage*/
+                    var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+                    var geocoder = geocoder = new google.maps.Geocoder();
+                    geocoder.geocode({
+                        'latLng': latlng
+                    }, function(results, status) {
+                        if (status == google.maps.GeocoderStatus.OK) {//console.log(results);
+                            //alert(results[0].formatted_address);
+                            addressformated(results);
+
+                        }
+                    });
+                    /*close*/
+                    map.panTo(evt.latLng);
+                });
+
+                map.setCenter(markers.position);
+
+                vMarker.setMap(map);
+                if (place.geometry.viewport) {
+
+                    bounds.union(place.geometry.viewport);
+                } else {
+                    bounds.extend(place.geometry.location);
                 }
-            }else{
-                //case when existing address is selected
-                let selectedValue = $("input[name='home-delivery-options']:checked");
-                $("#company").val(selectedValue.data("company"));
-                $("#telephone").val(selectedValue.data("telephone"));
-                $("#street_1").val(selectedValue.data("street"));
-                $("#country").val(selectedValue.data("country_id"));
-                $("#custom_region").val(selectedValue.data("customregion"));
-                $("#city").val(selectedValue.data("city"));
-                $("#zip").val(selectedValue.data("postcode"));
+            });
+            map.fitBounds(bounds);
+        });
+
+        $(document).on('change', "select[name='governorate']", function() {
+            getAreaCityOptions();
+        });
+
+        $(document).on('change', "select[name='area_city']", function() {
+            $("input[name='city']").val($(this).val());
+        });
+        $(document).on('change', "#primary_shipping", function() {
+            $("#primary_billing").prop('checked', this.checked);
+        });
+        function addressformated(results){
+            var address_components = results[0].address_components;
+            var components={};
+            jQuery.each(address_components, function(k,v1) {
+                jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});
+            });
+            console.log(components);
+            var street;
+            var street2;
+            var city;
+            var postal_code;
+            var state;
+            var country;
+            /*if(components.plus_code) {
+                street = components.plus_code;
+            }*/
+            if (components.premise) {
+                street =components.premis;
             }
-        }else{
-            //case when address form is submitted
-            if ($("#form_region_id").val() !== '0') {
-                $("#custom_region").val($("#region_id").val());
-            } else if ($("#form_region").val() !== null) {
-                $("#custom_region").val($("#region").val());
-            } else {
-                $("#custom_region").val('');
+            if (!street) {
+                street = components.sublocality;
             }
+            if (!street) {
+                street = components.establishment;
+            }
+            if (!street) {
+                street = components.administrative_area_level_2;
+            }
+            if (components.sublocality_level_1) {
+                street2=components.sublocality_level_1;
+            }
+            if(components.locality) {
+                city = components.locality;
+            }
+            if(!city) {
+                city = components.administrative_area_level_1;
+            }
+            if(components.postal_code) {
+                postal_code = components.postal_code;
+            }
+            if(components.administrative_area_level_1) {
+                state = components.administrative_area_level_1;
+            }
+            if(components.country) {
+                country = components.country;
+            }
+            console.log(street+city+postal_code+state+country);
+            $('#street_1').first().val(street).keyup();
+            $('#city').val(city).keyup();
+            if (postal_code) {$('#zip').val(postal_code).keyup();}
+            $('#region').val(state).keyup();
         }
-
-        if ($('#save_address_book').is(':checked')) {
-            $('#save_to_address_book_flag').val("true");
-        }
-
-        if ($('#pickup-from-store').is(':checked')) {
-            $('#store_pickup_flag').val("true");
-        }
-
-        if (simswapValidationError > 0){
-            e.preventDefault();
-            return false;
-        }
-
     });
 
 });

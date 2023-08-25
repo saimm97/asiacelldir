@@ -13,8 +13,8 @@ $idSuffix = $block->getIdSuffix() ? $block->getIdSuffix() : '';
 $schema = ($block->getZone() == 'item_view') ? true : false;
 $product = $this->getSaleableItem();
 $requestType = $this->getRequest()->getFullActionName();
-$shopTitle = 'Asiacell';
-$shopUrl = 'javascript:void(0);';
+$shoptitle = '';
+$shop_url = '';
 ?>
 <?php if ($requestType === 'catalog_product_view'): ?>
     <?php
@@ -23,22 +23,40 @@ $shopUrl = 'javascript:void(0);';
     ?>
     <?php if (count($allProducts) > 0): ?>
         <div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
-    <?php else: ?>
-        <?php
-            $productData = $block->getLayout()->createBlock(\Asiacell\Acvendor\Block\ProductData::class);
-            $shopData = $productData->getSellerShopTitle();
-            if (!empty($shopData)) {
-                if (isset($shopData['shop_title'])) {
-                    $shopTitle = $shopData['shop_title'];
-                } else if (isset($shopData['shop_url'])) { 
-                    $shopTitle = ucfirst($shopData['shop_url']);
-                }
-                if (isset($shopData['shop_url'])) {
-                    $shopUrl = 'marketplace/seller/profile/shop/'.$shopData['shop_url'];
+    <?php endif; ?>
+
+    <?php
+        $mpAssignBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Link::class);
+        $_item = $block->getSaleableItem();
+        $helper = $mpAssignBlock->getHelperObject('marketplaceHelper');
+        $seller_id = '';
+        $itemId = $_item->getId();
+        $assignData = $mpAssignBlock->getHelperObject()->getAssignDataByItemId($itemId);
+        if ($assignData['assign_id'] == 0) {
+            $marketplaceProduct = $helper->getSellerProductDataByProductId($product->getId());
+            foreach ($marketplaceProduct as $value) {
+                $seller_id = $value['seller_id'];
+            }
+        } else {
+            $seller_id = $assignData['seller_id'];
+        }
+
+        if ($seller_id!="") {
+            $rowsocial = $helper->getSellerDataBySellerId($seller_id);
+            $shoptitle = '';
+            $shop_url = '';
+            foreach ($rowsocial as $value) {
+                $shoptitle = $value['shop_title'];
+                $shop_url = $value['shop_url'];
+                if (!$shoptitle) {
+                    $shoptitle = $value->getShopUrl();
                 }
             }
-        ?>
-    <?php endif; ?>
+        } else {
+            $shoptitle = 'Asiacell';
+            $shop_url = 'javascript:void(0);';
+        }
+    ?>
     <table class="data table asiacell-table-product-list">
         <tbody>
             <tr>
@@ -50,7 +68,7 @@ $shopUrl = 'javascript:void(0);';
             </td>
             <td class="col">
                 <span class="main-product-title">
-                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shopTitle); ?>" target="_blank" href=<?= $shopUrl ?>><?= /* @noEscape */ __($shopTitle); ?></a>
+                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shoptitle); ?>" target="_blank" href=<?= $shop_url ?>><?= /* @noEscape */ __($shoptitle); ?></a>
                 </span>
             </td>
             <td class="col">

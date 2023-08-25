@@ -16,13 +16,10 @@ use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
-use Magento\Framework\Phrase;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
-
-
-
+use Magento\Framework\Controller\ResultFactory;
 
 class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
@@ -40,6 +37,18 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
     protected $addressRepository;
     protected $categoryCollectionFactory;
 
+
+    /**
+     * @var \Magento\Checkout\Model\Session
+     */
+    private $checkoutSession;
+
+    /**
+     * @var \Magento\Checkout\Model\SessionFactory
+     */
+    private $checkoutSessionFactory;
+
+
     /**
      * @var PsrLoggerInterface
      */
@@ -56,11 +65,18 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
      */
     protected $_escaper;
 
+    /**
+     * @var \Magento\Directory\Model\CurrencyFactory
+     */
+    protected $currencyFactory;
 
     /**
      * Construct
      *
      * @param \Magento\Framework\Escaper $escaper
+     * @param \Magento\Checkout\Model\Session $checkoutSession
+     * @param \Magento\Checkout\Model\SessionFactory $checkoutSessionFactory
+     * @param \Magento\Directory\Model\CurrencyFactory $currencyFactory
      */
 
     public function __construct(
@@ -80,7 +96,9 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         CategoryCollectionFactory $categoryCollectionFactory,
         PsrLoggerInterface $logger,
         \Magento\Framework\Escaper $escaper,
-
+        \Magento\Checkout\Model\Session $checkoutSession,
+        \Magento\Checkout\Model\SessionFactory $checkoutSessionFactory,
+        \Magento\Directory\Model\CurrencyFactory $currencyFactory
     ) {
         $this->response = $response;
         $this->objectManager = $objectManager;
@@ -97,6 +115,9 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $this->categoryCollectionFactory = $categoryCollectionFactory;
         $this->_logger = $logger;
         $this->_escaper = $escaper;
+        $this->checkoutSession = $checkoutSession;
+        $this->checkoutSessionFactory = $checkoutSessionFactory;
+        $this->currencyFactory = $currencyFactory;
         parent::__construct($context);
 
     }
@@ -121,7 +142,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
     public function execute()
     {
         $simswapDetails = $this->getRequest()->getPostValue();
-
+        $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
 
         try {
             $categoryName =$this->_escaper->escapeHtml( __("Sim Swap"));
@@ -203,34 +224,46 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
+
+            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
+                $quoteShippingAddress = $quote->getShippingAddress();
+                $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
+                $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
+                $homeDeliveryShippingCost = $this->convertPrice(3000);
+                $quoteShippingAddress->setShippingAmount($homeDeliveryShippingCost);
+                $quoteShippingAddress->setBaseShippingAmount($homeDeliveryShippingCost);
+            }
+
             $quote->collectTotals()->save();
             $this->saveLog('Successful saved quote');
+            $this->checkoutSession->replaceQuote($quote);
 
-//            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
-//                $quoteShippingAddress = $quote->getShippingAddress();
-//                $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
-//                $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
-//                $quoteShippingAddress->setShippingAmount(0);
-//                $quoteShippingAddress->setBaseShippingAmount(0);
-//                $quote->collectTotals()->save();
-//            }
-
-
-            $order = $this->orderManagement->placeOrder($quote->getId());
-            $this->saveLog('Successful Order placement');
-            $this->saveLog($quote->getId());
-
-            $quote->removeAllItems()->save();
-            $this->saveLog('Cart items removal');
-
-            $successUrl = '/checkout/onepage/success';
-            $this->response->setRedirect($successUrl)->sendResponse();
+            $resultJson->setData(
+                [
+                    "success" => true,
+                    "message" => 'successful quote',
+                    "result" => $quote->getid()
+                ]
+            );
+//            $order = $this->orderManagement->placeOrder($quote->getId());
+//            $this->saveLog('Successful Order placement');
+//            $this->saveLog($quote->getId());
+//            $quote->removeAllItems()->save();
+//            $this->saveLog('Cart items removal');
+//            $successUrl = '/checkout/onepage/success';
+//            $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
             $this->saveLog('Sim Swap Exception!');
-            dd($e);
-            $this->messageManager->addError(__('An error occurred while placing the order.'));
-            $this->_redirect('checkout/cart');
+            $this->messageManager->addErrorMessage($e->getMessage());
+            $resultJson->setData(
+                [
+                    "success" => false,
+                    "message" => $e->getMessage(),
+                    "result" => ''
+                ]
+            );
         }
+        return $resultJson;
     }
 
     /**
@@ -244,5 +277,22 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('SimSwap => ' . print_r($data, true));
+    }
+
+    /**
+     * Convert base price value to store price value
+     *
+     * @param $amountValue
+     * @return float
+     */
+    public function convertPrice($amountValue)
+    {
+        $currentCurrency = $this->storeManager->getStore()->getCurrentCurrency()->getCode();
+        $baseCurrency = $this->storeManager->getStore()->getBaseCurrency()->getCode();
+        if ($currentCurrency != $baseCurrency) {
+            $rate = $this->currencyFactory->create()->load($currentCurrency)->getAnyRate($baseCurrency);
+            $amountValue = $amountValue * $rate;
+        }
+        return $amountValue;
     }
 }

@@ -25,7 +25,14 @@ $customerId = $block->getCustomerId();
 $customerLoggedIn = $block->isCustomerLoggedIn();
 $customerData = $block->getCustomerData();
 $customerAddresses = $block->getCustomerAddresses();
+
+$asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
+$googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
+
+<?php if (trim($googleMapsApiKey) != '') { ?>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
+<?php } ?>
 
 <style>
     .custom-form-validation{
@@ -163,7 +170,7 @@ $customerAddresses = $block->getCustomerAddresses();
             </div>
 
             <div class="primary continue-btn-container">
-                <button type="submit"
+                <button type="button"
                         class="action submit primary"
                         title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
                         id="swap-submit"
@@ -245,7 +252,7 @@ $customerAddresses = $block->getCustomerAddresses();
                         <div id="show-address" style="display: none;">
                             <div class="shipping-information-content">
                                 <div class="store-name">
-                                    <span><?= __('Store Name') ?> :<span></span></span><span class="store-data" data-store-name=""></span>
+                                    <span><?= __('Store Name') ?>: <span></span></span><span class="store-data" data-store-name=""></span>
                                 </div>
                                 <div class="store-address">
                                     <h3><strong><?= __('Store Address') ?></strong></h3>
@@ -334,6 +341,11 @@ $customerAddresses = $block->getCustomerAddresses();
                             <!--                            --><?php //if ($_company->isEnabled()): ?>
                             <!--                                --><?php //= $_company->setCompany($formData->getCompany())->toHtml() ?>
                             <!--                            --><?php //endif ?>
+
+                            <br><div class="map-wrapper">
+                                <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
+                                <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
+                            </div><br>
 
                             <div class="field company required form-floating">
                                 <input type="text"
@@ -447,7 +459,7 @@ $customerAddresses = $block->getCustomerAddresses();
                             <div class="field zip required form-floating">
                                 <input type="text"
                                        name="postcode"
-                                       value="<?= $escaper->escapeHtmlAttr($formData->getPostcode()) ?>"
+                                       value=""
                                        title="Postcode"
                                        id="zip"
                                        maxlength="6"
@@ -479,8 +491,8 @@ $customerAddresses = $block->getCustomerAddresses();
                                 <?php $simswapblock->restoreSessionData($addressAttributes->getMetadataForm(), 'address');?>
                                 <?= $addressAttributes->setShowContainer(false)->toHtml() ?>
                             <?php endif;?>
-                            <input type="hidden" name="default_billing" value="1">
-                            <input type="hidden" name="default_shipping" value="1">
+                            <input type="hidden" id='default_billing' name="default_billing" value="1">
+                            <input type="hidden" id="default_shipping" name="default_shipping" value="1">
                             <input type="hidden" id="customer_loggedin" value="<?php echo $customerLoggedIn ?>">
                             <input type="hidden" id="customer_addresses_count" value="<?php echo $customerLoggedIn ? count($customerAddresses) : 0 ?>">
                             <input type="hidden" id="save_to_address_book_flag" name="save_to_address_book_flag" value="false">
