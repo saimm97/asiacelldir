@@ -768,6 +768,185 @@
                 }
             });
         }
+
+// SIMSWAP JS
+         $('#swap-submit').click(function() {
+             $('.swapNumberFormatError').hide();
+             $('.swapNumberLengthError').hide();
+             $('.civilIdFormatError').hide();
+             $('.civilIdLengthError').hide();
+             $('.companyEmptyError').hide();
+             $('.telephoneFormatError').hide();
+             $('.telephoneLengthError').hide();
+             $('.telephoneEmptyError').hide();
+             $('.postcodeFormatError').hide();
+             $('.termsAgreedError').hide();
+             $('.pickupStoreError').hide();
+
+
+             let swapNumber = $("#swap-number").val();
+             let civilId = $("#civil-id").val();
+             let telephoneNumber = $("#telephone").val();
+             let postcode = $("#zip").val();
+             let companyName = $("#company").val();
+
+             let simswapValidationError = 0;
+
+             if(swapNumber != ""){
+                 if(/\D/.test(swapNumber)) {
+                     $('.swapNumberFormatError').show();
+                     simswapValidationError = 1;
+                 }else if(swapNumber.length < '10'){
+                     $('.swapNumberLengthError').show();
+                     simswapValidationError = 1;
+                 }
+             }
+
+             if(civilId != ""){
+                 if(/\D/.test(civilId)) {
+                     $('.civilIdFormatError').show();
+                     simswapValidationError = 1;
+                 }else if(civilId.length < '7'){
+                     $('.civilIdLengthError').show();
+                     simswapValidationError = 1;
+                 }
+             }
+
+             if($('#home-delivery').is(':checked') && $('#add-new-address').is(':checked')){
+                 if(telephoneNumber != ""){
+                     if(/\D/.test(telephoneNumber)) {
+                         $('.telephoneFormatError').show();
+                         simswapValidationError = 1;
+                     }else if(telephoneNumber.length < '10'){
+                         $('.telephoneLengthError').show();
+                         simswapValidationError = 1;
+                     }
+                 } else{
+                     $('.telephoneEmptyError').show();
+                     simswapValidationError = 1;
+                 }
+
+                 if(companyName == ""){
+                     $('.companyEmptyError').show();
+                     simswapValidationError = 1;
+                 }
+
+                 if(postcode != ""){
+                     if(/\D/.test(postcode)) {
+                         $('.postcodeFormatError').show();
+                         simswapValidationError = 1;
+                     }
+                 }
+             }else{
+                 $('.new-address-fields-container').hide();
+             }
+
+             if (!$('#terms_agreed').is(':checked')) {
+                 $('.termsAgreedError').show();
+                 simswapValidationError = 1;
+             }
+
+             if (!$('#add-new-address').is(':checked')) {
+                 if($('#pickup-from-store').is(':checked')){
+                     if($('select[name="pickup_store"]').val() != ''){
+                         //case when pickup from store is selected
+                         let storeDetails = $('select[name="pickup_store"]');
+                         $("#company").val(storeDetails.find('option:selected').data('storename').trim());
+                         $("#telephone").val(storeDetails.find('option:selected').data('storetelephone'));
+                         $("#street_1").val(storeDetails.find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
+                         $("#country").val(storeDetails.find('option:selected').data('storecountry'));
+                         $("#custom_region").val(storeDetails.find('option:selected').data('storestate'));
+                         $("#city").val(storeDetails.find('option:selected').data('storecity').trim());
+                         $("#zip").val(storeDetails.find('option:selected').data('storezipcode'));
+                     }else{
+                         simswapValidationError = 1;
+                         $('.pickupStoreError').show();
+                     }
+                 }else{
+                     //case when existing address is selected
+                     let selectedValue = $("input[name='home-delivery-options']:checked");
+                     $("#company").val(selectedValue.data("company"));
+                     $("#telephone").val(selectedValue.data("telephone"));
+                     $("#street_1").val(selectedValue.data("street"));
+                     $("#country").val(selectedValue.data("country_id"));
+                     $("#custom_region").val(selectedValue.data("customregion"));
+                     $("#city").val(selectedValue.data("city"));
+                     $("#zip").val(selectedValue.data("postcode"));
+                 }
+             }else{
+                 //case when address form is submitted
+                 if ($("#form_region_id").val() !== '0') {
+                     $("#custom_region").val($("#region_id").val());
+                 } else if ($("#form_region").val() !== null) {
+                     $("#custom_region").val($("#region").val());
+                 } else {
+                     $("#custom_region").val('');
+                 }
+             }
+
+             if ($('#save_address_book').is(':checked')) {
+                 $('#save_to_address_book_flag').val("true");
+             }
+
+             if ($('#pickup-from-store').is(':checked')) {
+                 $('#store_pickup_flag').val("true");
+             }
+
+             if (simswapValidationError == 0){
+                 var postData = [];
+                 var formKey = $.mage.cookies.get('form_key');
+                 postData.push(
+                     { name: 'form_key', value: formKey },
+                     { name: 'firstname', value: $("#firstname").val() },
+                     { name: 'lastname', value: $("#lastname").val() },
+                     { name: 'email', value: $("#email_address").val() },
+                     { name: 'swap-number', value: $("#swap-number").val() },
+                     { name: 'civil-id', value: $("#civil-id").val() },
+                     { name: 'payment-mode', value: $("#payment-mode-cod").val() },
+                     { name: 'terms_agreed', value: $("#terms_agreed").val() },
+                     { name: 'create_address', value: $("#create_address").val() },
+                     { name: 'company', value: $("#company").val() },
+                     { name: 'telephone', value: $("#telephone").val() },
+                     { name: 'street', value: $("#street_1").val() },
+                     { name: 'country_id', value: $("#country").val() },
+                     { name: 'custom_region', value: $("#custom_region").val() },
+                     { name: 'city', value: $("#city").val() },
+                     { name: 'postcode', value: $("#zip").val() },
+                     { name: 'default_billing', value: $("#default_billing").val() },
+                     { name: 'default_shipping', value: $("#default_shipping").val() },
+                     { name: 'save_to_address_book_flag', value: $('#save_to_address_book_flag').val() },
+                     { name: 'store_pickup_flag', value: $('#store_pickup_flag').val() }
+                 );
+
+                 $.ajax({
+                     url: urlBuilder.build('simpurchase/index/simswap'),
+                     type: 'POST',
+                     data: postData,
+                     dataType: 'json',
+                     showLoader: true,
+                     success: function (data) {
+                         if (data.success) {
+                             let quote_id = data.result;
+                             if (quote_id > 0) {
+                                 if ($("body").hasClass('mobile-app')) {
+                                     window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
+                                 } else {
+                                     window.location.href = urlBuilder.build('checkout/#payment');
+                                 }
+                             } else {
+                                 data.message = $t('Something went wrong. Please refresh the page and try again.');
+                             }
+                         }
+                     },
+                     error: function (data) {
+                     }
+                 });
+
+             }else{
+                 return false
+             }
+         });
+
      });
 </script>
 
