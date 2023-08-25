@@ -69,12 +69,18 @@ class InstallSchema implements InstallSchemaInterface
             [],
             'Status'
         )->addColumn(
-                'update_time',
-                \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
-                null,
-                [],
-                'Modification Time'
-            )->setComment(
+            'Email',
+            \Magento\Framework\DB\Ddl\Table::TYPE_TEXT,
+            255,
+            ['nullable' => false],
+            'Bank Email'
+        )->addColumn(
+            'update_time',
+            \Magento\Framework\DB\Ddl\Table::TYPE_TIMESTAMP,
+            null,
+            [],
+            'Modification Time'
+        )->setComment(
                 'Row Data Table'
             );
 

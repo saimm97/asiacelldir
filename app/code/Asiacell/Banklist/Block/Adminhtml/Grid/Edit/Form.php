@@ -48,7 +48,7 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic
             ]
         );
 
-        $form->setHtmlIdPrefix('wkgrid_');
+        $form->setHtmlIdPrefix('grid_');
         if ($model->getEntityId()) {
             $fieldset = $form->addFieldset(
                 'base_fieldset',
@@ -110,6 +110,18 @@ class Form extends \Magento\Backend\Block\Widget\Form\Generic
                 'id' => 'sort_order',
                 'title' => __('Sort Order'),
                 'class' => 'required-entry validate-number',
+                'required' => true,
+            ]
+        );
+        $fieldset->addField(
+            'Email',
+            'text',
+            [
+                'name' => 'Email',
+                'label' => __('Email'),
+                'id' => 'email',
+                'title' => __('Email'),
+                'class' => 'required-entry validate-email',
                 'required' => true,
             ]
         );

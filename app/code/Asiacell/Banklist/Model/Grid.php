@@ -30,6 +30,7 @@ class Grid extends \Magento\Framework\Model\AbstractModel implements GridInterfa
     protected function _construct()
     {
         $this->_init('Asiacell\Banklist\Model\ResourceModel\Grid');
+
     }
 
     /**
@@ -174,5 +175,21 @@ class Grid extends \Magento\Framework\Model\AbstractModel implements GridInterfa
     public function setUpdateTime($updateTime)
     {
         return $this->setData(self::UPDATE_TIME, $updateTime);
+    }
+
+    public function getEmail()
+    {
+        return $this->getData(self::EMAIL);
+    }
+
+    /**
+     * Set Email.
+     *
+     * @param string $email
+     * @return $this
+     */
+    public function setEmail($email)
+    {
+        return $this->setData(self::EMAIL, $email);
     }
 }

@@ -13,6 +13,7 @@ interface GridInterface
     const STATUS = 'Status';
     const UPDATE_TIME = 'update_time';
     const CREATED_AT = 'created_at';
+    const EMAIL='email';
 
     public function getEntityId();
 
@@ -45,5 +46,12 @@ interface GridInterface
     public function getUpdateTime();
 
     public function setUpdateTime($updateTime);
+    /**
+     * Get Email.
+     *
+     * @return string|null
+     */
+    public function getEmail();
+    public function setEmail($email);
 
 }
