@@ -30,8 +30,17 @@ $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
 
-<?php if (trim($googleMapsApiKey) != '') { ?>
-    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
+<?php if (trim($googleMapsApiKey) != '') {
+    $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
+    $haystack  = $getLocale->getLocale();
+    $lang = strstr($haystack, '_', true);
+    if($lang == 'en'){
+        $mapLanguage = 'en';
+    }else{
+        $mapLanguage = 'ar';
+    }
+    ?>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places&language=<?= $mapLanguage ?>"></script>
 <?php } ?>
 
 <style>
