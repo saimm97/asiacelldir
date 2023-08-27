@@ -10,10 +10,10 @@
     $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $currency = $storeManager->getStore()->getCurrentCurrency();
-    $currencyCode=$currency->getCurrencyCode();  
+    $currencyCode=$currency->getCurrencyCode();
     $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
-     
+
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
     //$regionProvider = $block2->getRegionProvider();
 
@@ -307,7 +307,8 @@
         'jquery',
         'mage/url',
         'mage/mage',
-        'owl-carousel'
+        'owl-carousel',
+        'mage/validation'
     ], function($,urlBuilder) {
         'use strict';
         /* var offerPrice = parseInt(0);
@@ -485,7 +486,7 @@
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
                 var  selNumberPrice=parseFloat(Number(selNumberPriceNew)* Number(rate)).toFixed(2);
                 var  selNumberResPrice=parseFloat(Number(selNumberResPriceNew)* Number(rate)).toFixed(2);
-                console.log(selNumberPriceNew); console.log(selNumberResPriceNew); 
+                console.log(selNumberPriceNew); console.log(selNumberResPriceNew);
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
@@ -792,7 +793,13 @@
 
              let simswapValidationError = 0;
 
+             var isValid = $('#form-validate').validation('isValid');
+                if(!isValid){
+                    simswapValidationError = 1;
+                }
+
              if(swapNumber != ""){
+                 swapNumber = swapNumber.replace(/\+/g, "");
                  if(/\D/.test(swapNumber)) {
                      $('.swapNumberFormatError').show();
                      simswapValidationError = 1;

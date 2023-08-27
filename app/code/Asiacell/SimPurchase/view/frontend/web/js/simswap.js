@@ -78,16 +78,27 @@ require([
     });
 
 
-// Google maps integration
     $(document).ready(function() {
+        var swapNumber = $("#swap-number");
+        if(swapNumber.val() == ""){
+            swapNumber.val("+964");
+        }
+        swapNumber.on("input", function() {
+            if (!swapNumber.val().startsWith("+964")) {
+                if(swapNumber.val() != ""){
+                    swapNumber.val('');
+                }
+                swapNumber.val("+964" + swapNumber.val());
+            }
+        });
 
-        // Creating map object
+        // Google maps integration
         var map = new google.maps.Map(document.getElementById('map_canvas'), {
             zoom: 13,
             center: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
             mapTypeId: google.maps.MapTypeId.ROADMAP
         });
-        /*search map marker*/
+
         var input = document.getElementById('searchTextField');
         const searchBox = new google.maps.places.SearchBox(input);
         map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
@@ -105,7 +116,6 @@ require([
         google.maps.event.addListener(vMarker, 'dragend', function(evt) { console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
             $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
             $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
-            /*location drag*/
             var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
             var geocoder = geocoder = new google.maps.Geocoder();
             var  infowindow = new google.maps.InfoWindow();
@@ -118,7 +128,6 @@ require([
 
                 }
             });
-            /*close*/
             map.panTo(evt.latLng);
         });
 
@@ -164,19 +173,16 @@ require([
                 google.maps.event.addListener(vMarker, 'dragend', function(evt) {
                     $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
                     $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
-                    /*location drage*/
                     var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
                     var geocoder = geocoder = new google.maps.Geocoder();
                     geocoder.geocode({
                         'latLng': latlng
                     }, function(results, status) {
                         if (status == google.maps.GeocoderStatus.OK) {//console.log(results);
-                            //alert(results[0].formatted_address);
                             addressformated(results);
 
                         }
                     });
-                    /*close*/
                     map.panTo(evt.latLng);
                 });
 
@@ -216,9 +222,7 @@ require([
             var postal_code;
             var state;
             var country;
-            /*if(components.plus_code) {
-                street = components.plus_code;
-            }*/
+
             if (components.premise) {
                 street =components.premis;
             }
