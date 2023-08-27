@@ -8,17 +8,10 @@
 namespace Asiacell\SSOLogin\Controller\Index;
 
 use Magento\Framework\App\Action\Context;
-use Magento\Framework\View\Result\PageFactory;
-use Magento\Customer\Model\ResourceModel\Customer\CollectionFactory as CustomerCollectionFactory;
-use Magento\Customer\Model\Customer;
 use Magento\Customer\Model\Session as CustomerSession;
-use Magento\Store\Model\StoreManagerInterface;
 use Magento\Integration\Model\Oauth\TokenFactory;
 use Magento\Framework\Controller\Result\RedirectFactory;
-use Magento\Customer\Api\Data\CustomerInterfaceFactory;
-use Magento\Framework\Encryption\EncryptorInterface;
 use Magento\Customer\Api\CustomerRepositoryInterface;
-use Magento\Customer\Model\CustomerFactory;
 use Asiacell\SSOLogin\Helper\Data as SSODataHelper;
 
 /**
@@ -27,29 +20,9 @@ use Asiacell\SSOLogin\Helper\Data as SSODataHelper;
 class Index extends \Magento\Framework\App\Action\Action
 {
     /**
-     * @var PageFactory
-     */
-    protected $_resultPageFactory;
-
-    /**
-     * @var CustomerCollectionFactory
-     */
-    protected $_customerCollectionFactory;
-
-    /**
-     * @var Customer
-     */
-    protected $_customer;
-
-    /**
      * @var CustomerSession
      */
     protected $_customerSession;
-
-    /**
-     * @var StoreManagerInterface
-     */
-    protected $_storeManagerInterface;
 
     /**
      * @var TokenFactory
@@ -62,24 +35,9 @@ class Index extends \Magento\Framework\App\Action\Action
     protected $_resultRedirectFactory;
 
     /**
-     * @var CustomerInterfaceFactory
-     */
-    protected $_customerInterfaceFactory;
-
-    /**
-     * @var EncryptorInterface
-     */
-    protected $_encryptorInterface;
-
-    /**
      * @var CustomerRepositoryInterface
      */
     protected $_customerRepositoryInterface;
-
-    /**
-     * @var CustomerFactory
-     */
-    protected $_customerFactory;
 
     /**
      * @var SSODataHelper
@@ -88,45 +46,24 @@ class Index extends \Magento\Framework\App\Action\Action
 
     /**
      * @param Context $context
-     * @param PageFactory $resultPageFactory
-     * @param CustomerCollectionFactory $customerCollectionFactory
-     * @param Customer $customer
      * @param CustomerSession $customerSession
-     * @param StoreManagerInterface $storeManagerInterface
      * @param TokenFactory $tokenFactory
      * @param RedirectFactory $resultRedirectFactory
-     * @param CustomerInterfaceFactory $customerInterfaceFactory
-     * @param EncryptorInterface $encryptorInterface
      * @param CustomerRepositoryInterface $customerRepositoryInterface
-     * @param CustomerFactory $customerFactory
      * @param SSODataHelper $ssoDataHelper
      */
     public function __construct(
         Context $context,
-        PageFactory $resultPageFactory,
-        CustomerCollectionFactory $customerCollectionFactory,
-        Customer $customer,
         CustomerSession $customerSession,
-        StoreManagerInterface $storeManagerInterface,
         TokenFactory $tokenFactory,
         RedirectFactory $resultRedirectFactory,
-        CustomerInterfaceFactory $customerInterfaceFactory,
-        EncryptorInterface $encryptorInterface,
         CustomerRepositoryInterface $customerRepositoryInterface,
-        CustomerFactory $customerFactory,
         SSODataHelper $ssoDataHelper
     ) {
-        $this->_resultPageFactory = $resultPageFactory;
-        $this->_customerCollectionFactory = $customerCollectionFactory;
-        $this->_customer = $customer;
         $this->_customerSession = $customerSession;
-        $this->_storeManagerInterface = $storeManagerInterface;
         $this->_tokenFactory = $tokenFactory;
         $this->_resultRedirectFactory = $resultRedirectFactory;
-        $this->_customerInterfaceFactory = $customerInterfaceFactory;
-        $this->_encryptorInterface = $encryptorInterface;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
-        $this->_customerFactory = $customerFactory;
         $this->_ssoDataHelper = $ssoDataHelper;
         parent::__construct($context);
     }
@@ -138,42 +75,31 @@ class Index extends \Magento\Framework\App\Action\Action
      */
     public function execute()
     {
-        /* echo "<pre>";
-        print_r(getallheaders());
-        exit; */
-        $websiteId = (int)$this->_storeManagerInterface->getWebsite()->getId();
-        $storeId = (int)$this->_storeManagerInterface->getStore()->getId();
         $resultRedirect = $this->_resultRedirectFactory->create();
         $loginToken = '';
-        $customerId = '';
-
         $params = $this->getRequest()->getParams();
         try {
             if (!empty($params)) {
-                if (isset($params['autoLoginToken']) && $params['autoLoginToken'] !== '') {
-                    if (isset($params['customerId']) && $params['customerId'] !== '') {
-                        $customerAccessToken = $params['autoLoginToken'];
-                        $customerVerifyId = '';
-                        if (substr($params['customerId'], -1) == '/') {
-                            $customerVerifyId = (int)substr($params['customerId'], 0, -1);
-                        } else {
-                            $customerVerifyId = (int)$params['customerId'];
-                        }
-                        $customerTokenFactory = $this->_tokenFactory->create();
-                        $tokenData = $customerTokenFactory->loadByToken($customerAccessToken);
-                        if (!$tokenData->getId()) {
+                if (isset($params['autoLoginToken']) && $params['autoLoginToken'] != '') {
+                    $customerToken = rtrim($params['autoLoginToken']);
+                    $customerAccessToken = str_replace(" ", "+", $customerToken);
+                    /* $this->saveLog("Before Dedecrypt");
+                    $this->saveLog($customerAccessToken); */
+                    $tokenDecrypt = $this->_ssoDataHelper->decryptCustomerLoginToken($customerAccessToken);
+                    /* $this->saveLog("After Dedecrypt");
+                    $this->saveLog($tokenDecrypt); */
+                    $customerTokenFactory = $this->_tokenFactory->create();
+                    $tokenData = $customerTokenFactory->loadByToken($tokenDecrypt);
+                    if (!$tokenData->getId()) {
+                        throw new \Exception("Unauthorized user.");
+                    } else {
+                        if ($tokenData->getCustomerId() == '') {
                             throw new \Exception("Unauthorized user.");
                         } else {
-                            if ((int)$tokenData->getCustomerId() !== $customerVerifyId) {
-                                throw new \Exception("Unauthorized user.");
-                            } else {
-                                $customerVerified = $this->_customerRepositoryInterface->getById($customerVerifyId);
-                                $this->_customerSession->setCustomerDataAsLoggedIn($customerVerified);
-                                return $resultRedirect->setPath('/');
-                            }
+                            $customerVerified = $this->_customerRepositoryInterface->getById($tokenData->getCustomerId());
+                            $this->_customerSession->setCustomerDataAsLoggedIn($customerVerified);
+                            return $resultRedirect->setPath('/');
                         }
-                    } else {
-                        throw new \Exception("Unauthorized user.");
                     }
                 } else {
                     throw new \Exception("Unauthorized user.");
@@ -181,28 +107,9 @@ class Index extends \Magento\Framework\App\Action\Action
             }
 
             $_SERVER['HTTP_MSISDN'] = 9638991503;
-            if (isset($_SERVER['HTTP_MSISDN']) && $_SERVER['HTTP_MSISDN'] !== '') {
+            if (isset($_SERVER['HTTP_MSISDN']) && $_SERVER['HTTP_MSISDN'] != '') {
                 $mobile = $_SERVER['HTTP_MSISDN'];
-                $collection = $this->_customerCollectionFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
-                $collectionData = $collection->getData();
-                if (!empty($collectionData)) {
-                    $customerId = $collectionData['entity_id'];
-                    $loginToken = $this->generateAutoLoginToken($customerId, $websiteId);
-                } else {
-                    $customer = $this->_customerInterfaceFactory->create();
-                    $customer->setWebsiteId($websiteId);
-                    $email = 'autologin'.$mobile.'@asiacell.com';
-                    $customer->setEmail($email);
-                    $customer->setFirstname("Asiacell Firstname");
-                    $customer->setLastname("Asiacell Lastname");
-                    $customer->setCustomAttribute('mobile_number', $mobile);
-                    $hashedPassword = $this->_encryptorInterface->getHash((string)$mobile, true);
-                    $this->_customerRepositoryInterface->save($customer, $hashedPassword);
-                    $customer = $this->_customerFactory->create();
-                    $customer->setWebsiteId($websiteId)->loadByEmail($email);
-                    $customerId = $customer->getId();
-                    $loginToken = $this->generateAutoLoginToken($customer->getId(), $websiteId);
-                }
+                $loginToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
             }
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
@@ -211,30 +118,20 @@ class Index extends \Magento\Framework\App\Action\Action
             $this->messageManager->addErrorMessage(__($e->getMessage()));
             return $resultRedirect->setPath('/');
         }
-        $redirectPath = 'autologin?autoLoginToken='.$loginToken.'&customerId='.$customerId;
+        $redirectPath = 'autologin?autoLoginToken='.$loginToken;
         $url = $this->_ssoDataHelper->getUrl($redirectPath);
-        $secureURL = '';
-        if (preg_replace("/^http:/i", "https:", $url)) {
-            $secureURL = preg_replace("/^http:/i", "https:", $url);
-        } else {
-            $secureURL = $url;
-        }
-        $secureURL = $url;
-        return $resultRedirect->setPath($secureURL);
+        return $resultRedirect->setPath($url);
     }
 
     /**
-     * Make customer auto login
+     * Print Log
+     * 
+     * @return void|null
      */
-    public function generateAutoLoginToken($customerId, $websiteId)
-    {
-        $customer = $this->_customer;
-        if ($websiteId) {
-            $customer->setWebsiteId($websiteId);
-        }
-        $customer->load($customerId);
-        $customerTokenFactory = $this->_tokenFactory->create();
-        $customerLoginToken = $customerTokenFactory->createCustomerToken($customerId)->getToken();
-        return $customerLoginToken;
+    public function saveLog($data) {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SSOLogin.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
     }
 }
