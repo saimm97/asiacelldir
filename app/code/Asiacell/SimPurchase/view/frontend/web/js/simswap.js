@@ -79,19 +79,6 @@ require([
 
 
     $(document).ready(function() {
-        var swapNumber = $("#swap-number");
-        if(swapNumber.val() == ""){
-            swapNumber.val("+964");
-        }
-        swapNumber.on("input", function() {
-            if (!swapNumber.val().startsWith("+964")) {
-                if(swapNumber.val() != ""){
-                    swapNumber.val('');
-                }
-                swapNumber.val("+964" + swapNumber.val());
-            }
-        });
-
         // Google maps integration
         var map = new google.maps.Map(document.getElementById('map_canvas'), {
             zoom: 13,

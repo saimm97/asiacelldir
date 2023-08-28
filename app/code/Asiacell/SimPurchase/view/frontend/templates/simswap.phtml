@@ -49,6 +49,16 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
         font-size: 1.2rem;
         display: none;
     }
+    #country_code {
+        width: 20%;
+        padding: 10px;
+
+    }
+    .centered {
+        display: flex;
+        align: center;
+    }
+
 </style>
 
 <form class="form sim-swap-form row col-xl-12"
@@ -99,22 +109,21 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                            data-validate="{required:true, 'validate-email':true}">
                     <label for="email_address" class="label"><span><?= $escaper->escapeHtml(__('EMAIL')) ?></span></label>
                 </div>
-
-                <div class="field required form-floating sim-number-container">
+                <div class="field required form-floating centered">
+                    <input  name="country_code" id="country_code" value="+964" disabled="true">
                         <input type="text"
                                name="swap-number"
                                autocomplete="off"
                                id="swap-number"
                                value=""
                                title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
-                               class="input-text form-control"
-                               maxlength="11"
+                               class="input-text form-control input-text mb-0 form-control "
+                               maxlength="10"
                                data-validate="{required:true}">
                     <small class='swapNumberFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
                     <small class='swapNumberLengthError custom-form-validation'><?=__("Sim Number Digits Length should be 10") ?></small>
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 </div>
-
                 <div class="field required form-floating civil-id-container">
                     <input type="text"
                            name="civil-id"
