@@ -7,9 +7,25 @@
 /**
  * @var \Magento\Theme\Block\Html\Header $block
  */
+$_customhelper = $this->helper(\Asiacell\User\Helper\Data::class);
+$isLoggedin = $_customhelper->getCurrentCustomer();
 ?>
 <div class="site_selection_links">
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_left_links')->toHtml(); ?>
+</div>
+<div class="autologin">
+    <?php if (!$isLoggedin): ?>
+        <?php
+            $unSecureURL = '';
+            $url = $this->getUrl("autologin");
+            if (preg_replace("/^https:/i", "http:", $url)) {
+                $unSecureURL = preg_replace("/^https:/i", "http:", $url);
+            } else {
+                $unSecureURL = $url;
+            }
+        ?>
+        <a href="<?php echo $unSecureURL; ?>" class="selection_links autologin"><?php echo __('Auto Login'); ?></a>
+    <?php endif; ?>
 </div>
 <div class="other_links_right">
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links')->toHtml(); ?>
