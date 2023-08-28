@@ -69,7 +69,7 @@ if ($helper->getPageLayout() == 2) {
           autocomplete="off">
         <?php echo $block->getBlockHtml('seller.formkey')?>
         <?php echo $block->getBlockHtml('formkey')?>
-        <div class="seller-account-box fieldset">
+        <div class="seller-account-box fieldset mb-0">
             <div class="d-flex flex-wrap">
                 <div class="col-md-7">
                     <div class="col-md-10 field required">
@@ -123,7 +123,7 @@ if ($helper->getPageLayout() == 2) {
             </div>
             <div class="d-flex flex-wrap">
                 <div class="col-md-5">
-                    <div class="field required profileurl" id="wantptr">
+                    <div class="field required profileurl pt-0" id="wantptr">
                         <label class="label">
                             <?= /* @noEscape */ __('Shop URL');?>
                         </label>
@@ -147,7 +147,7 @@ if ($helper->getPageLayout() == 2) {
                 </div>
             </div>
 
-            <div class="d-flex flex-wrap mt-5 mb-5" id="file_div">
+            <div class="d-flex flex-wrap mt-1 mb-1" id="file_div">
                 <label for="password" class="label"><span><?= __("5 Attachment (2 Mandatory)") ?></span></label>
                 <div class="col-md-7">
                     <div class="col-md-12">
@@ -163,7 +163,7 @@ if ($helper->getPageLayout() == 2) {
                 </div>
             </div>
             <span><?= __("allowed file type (pdf,doc,xls,docx) 2Mb") ?> </span>
-            <div class="d-flex flex-wrap mt-5 mb-5">
+            <div class="d-flex flex-wrap mt-4 mb-5">
                 <div class="col-md-12">
                     <button type="button" name="add" id="add" class="btn"><?= $escaper->escapeHtml(__('Add')) ?></button>
                 </div>
