@@ -8,6 +8,8 @@
 
 namespace Asiacell\SSOLogin\Api;
 
+use Magento\Framework\Serialize\Serializer\Json;
+
 /**
  * @api
  * @since 100.0.2
@@ -17,7 +19,7 @@ interface CustomerLoginTokenInterface
     /**
      * Get customer login token by msisdn number
      * 
-     * @return string
+     * @return Json|string|array|null
      */
     public function getToken();
 }
