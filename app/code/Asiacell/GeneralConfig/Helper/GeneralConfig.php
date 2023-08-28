@@ -176,14 +176,10 @@ class GeneralConfig extends AbstractHelper
      */
     public function getCustomerNumber()
     {
-        $msisdn = '';
+        /* $msisdn = '';
         if ($this->_customerSession->isLoggedIn()) {
             $customer = $this->_customerSession->getCustomer();
             $msisdn = $customer->getMobileNumber();
-            if (strlen($msisdn) <= 7) {
-                $msisdn = $msisdn.'000';
-            }
-
             $customerData = $this->_customerSession->getCustomer()->getData();
             $customerCountryCode = "";
             if (isset($customerData['country_code'])) {
@@ -197,7 +193,8 @@ class GeneralConfig extends AbstractHelper
             }
         } else {
             $msisdn = '9647702119995';
-        }
+        } */
+        $msisdn = '9647702119995';
         return $msisdn;
     }
 
