@@ -13,6 +13,7 @@ use Magento\Catalog\Model\Product\Visibility AS ProductVisibility;
 use Magento\Framework\View\LayoutFactory;
 use Magento\Framework\App\ObjectManager;
 use Magento\Catalog\Helper\Image;
+use Magento\Framework\Data\Form\FormKey;
 
 class Index extends AbstractProduct 
 {
@@ -43,6 +44,7 @@ class Index extends AbstractProduct
         ProductStatus $productStatus,
         ProductVisibility $productVisibility,
         LayoutFactory $layoutFactory = null,
+        FormKey $formKey,
         Image $imageHelper,
         \Magento\Catalog\Model\ResourceModel\Product\CollectionFactory $productFactory,
         array $data = []
@@ -56,6 +58,7 @@ class Index extends AbstractProduct
         $this->layoutFactory = $layoutFactory ?: ObjectManager::getInstance()->get(LayoutFactory::class);
         $this->imageHelper = $imageHelper;
         $this->productFactory = $productFactory;
+        $this->formKey = $formKey;
         parent::__construct($context, $data);
     }
 
@@ -72,7 +75,10 @@ class Index extends AbstractProduct
         }
         return $this->rendererListBlock;
     }
-
+    public function getFormKey()
+    {
+        return $this->formKey->getFormKey();
+    }
     protected function _beforeToHtml()
     {
         $this->setProductCollection($this->createCollection());
@@ -102,7 +108,7 @@ class Index extends AbstractProduct
         $collection->distinct(true);
         return $collection;
     }
-
+    
     public function getProductImageUrl($product)
     {
         $url = $this->imageHelper->init($product, 'product_thumbnail_image')->getUrl();
