@@ -13,6 +13,10 @@
     $currencyCode=$currency->getCurrencyCode();
     $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
+    $prepaidClassId = '[{"CLASS_ID":6.0,"CLASS_NAME":"Regular-Normal","CLASS_NAME_EN":"Regular Line","CLASS_NAME_AR":"خط عادي","CLASS_NAME_KU":"هێڵی ئاسایی"},{"CLASS_ID":4.0,"CLASS_NAME":"Silver","CLASS_NAME_EN":"Silver","CLASS_NAME_AR":"فضي","CLASS_NAME_KU":"زیوی"},{"CLASS_ID":209.0,"CLASS_NAME":"Gold","CLASS_NAME_EN":"Gold","CLASS_NAME_AR":"ذهبي","CLASS_NAME_KU":"ئاڵتونی"},{"CLASS_ID":208.0,"CLASS_NAME":"Gold +","CLASS_NAME_EN":"Gold +","CLASS_NAME_AR":"ذهبي+","CLASS_NAME_KU":"ئاڵتونی+"},{"CLASS_ID":768.0,"CLASS_NAME":"Platinum","CLASS_NAME_EN":"Platinum","CLASS_NAME_AR":"بلاتيني","CLASS_NAME_KU":"پلاتینی"},{"CLASS_ID":2.0,"CLASS_NAME":"Platinum+","CLASS_NAME_EN":"Platinum+","CLASS_NAME_AR":"بلاتيني+","CLASS_NAME_KU":"پلاتینی+"},{"CLASS_ID":211.0,"CLASS_NAME":"Yakoot","CLASS_NAME_EN":"Yakoot","CLASS_NAME_AR":"ياقوتي","CLASS_NAME_KU":"یاقوتی"},{"CLASS_ID":210.0,"CLASS_NAME":"Yakoot +","CLASS_NAME_EN":"Yakoot +","CLASS_NAME_AR":"ياقوتي+","CLASS_NAME_KU":"یاقوتی+"},{"CLASS_ID":770.0,"CLASS_NAME":"Yakoot++","CLASS_NAME_EN":"Yakoot++","CLASS_NAME_AR":"ياقوتي++","CLASS_NAME_KU":"یاقوتی++"}]'; 
+    $yoozSimClassId = '[{"CLASS_ID":8.0,"CLASS_NAME":"YoozRegular","CLASS_NAME_EN":"Yooz","CLASS_NAME_AR":"عادي YOOZ","CLASS_NAME_KU":"ئاسایی YOOZ"},{"CLASS_ID":9.0,"CLASS_NAME":"YoozSilver","CLASS_NAME_EN":"Silver YOOZ","CLASS_NAME_AR":"يوز فضي","CLASS_NAME_KU":"يوز زيوى"},{"CLASS_ID":10.0,"CLASS_NAME":"YoozGold","CLASS_NAME_EN":"Gold YOOZ","CLASS_NAME_AR":"يوز ذهبي","CLASS_NAME_KU":"يوز ئالتونى"},{"CLASS_ID":11.0,"CLASS_NAME":"YoozGold+","CLASS_NAME_EN":"Gold+ YOOZ","CLASS_NAME_AR":"يوز ذهبي+","CLASS_NAME_KU":"يوز ئالتونى+"},{"CLASS_ID":12.0,"CLASS_NAME":"YoozPlatinum","CLASS_NAME_EN":"Platinum YOOZ","CLASS_NAME_AR":"يوز بلاتيني","CLASS_NAME_KU":"يوز بلاتنيوم"},{"CLASS_ID":13.0,"CLASS_NAME":"YoozPlatinum+","CLASS_NAME_EN":"Platinum+ YOOZ","CLASS_NAME_AR":"يوز بلاتيني+","CLASS_NAME_KU":"يوز بلاتنيوم+"},{"CLASS_ID":14.0,"CLASS_NAME":"YoozYaqoot","CLASS_NAME_EN":"Yaqoot YOOZ","CLASS_NAME_AR":"يوز ياقوتي","CLASS_NAME_KU":"يوز ياقوتى"},{"CLASS_ID":15.0,"CLASS_NAME":"YoozYaqoot+","CLASS_NAME_EN":"Yaqoot+ YOOZ","CLASS_NAME_AR":"يوز ياقوتي+","CLASS_NAME_KU":"يوز ياقوتى+"},{"CLASS_ID":16.0,"CLASS_NAME":"YoozYaqoot++","CLASS_NAME_EN":"Yaqoot++ YOOZ","CLASS_NAME_AR":"يوز ياقوتي++","CLASS_NAME_KU":"يوز ياقوتى++"}]';
+    $elitePostpaidClassId = '[{"CLASS_ID":13600.0,"CLASS_NAME":"EliteRegular","CLASS_NAME_EN":"EliteRegular","CLASS_NAME_AR":"Elite عادى","CLASS_NAME_KU":"Elite ئاسايى"},{"CLASS_ID":13601.0,"CLASS_NAME":"EliteSilver","CLASS_NAME_EN":"EliteSilver","CLASS_NAME_AR":"Elite فضي","CLASS_NAME_KU":" Elite زيوى"},{"CLASS_ID":13602.0,"CLASS_NAME":"EliteGold","CLASS_NAME_EN":"EliteGold","CLASS_NAME_AR":"Elite ذهبي","CLASS_NAME_KU":"Elite ئالتونى"},{"CLASS_ID":13603.0,"CLASS_NAME":"EliteGold+","CLASS_NAME_EN":"EliteGold+","CLASS_NAME_AR":"Elite ذهبي+","CLASS_NAME_KU":"Elite ئالتونى+"},{"CLASS_ID":13604.0,"CLASS_NAME":"ElitePlatinum","CLASS_NAME_EN":"ElitePlatinum","CLASS_NAME_AR":"Elite بلاتيني","CLASS_NAME_KU":"Elite بلاتينى"},{"CLASS_ID":13605.0,"CLASS_NAME":"ElitePlatinum+","CLASS_NAME_EN":"ElitePlatinum+","CLASS_NAME_AR":"Elite بلاتيني+","CLASS_NAME_KU":"Elite بلاتينى+"},{"CLASS_ID":13609.0,"CLASS_NAME":"EliteUpfrontPlatinum","CLASS_NAME_EN":"Elite 80 yearly Platinum","CLASS_NAME_AR":"اليت 80 بلاتيني السنوي","CLASS_NAME_KU":"ئيليت 80 بلاتينى سالانه"},{"CLASS_ID":13610.0,"CLASS_NAME":"EliteUpfrontPlatinum+","CLASS_NAME_EN":"Elite 100 yearly Platinum+","CLASS_NAME_AR":"اليت 100 بلاتيني+ السنوي","CLASS_NAME_KU":"ئيليت 100 بلاتينى+ سالانه"},{"CLASS_ID":13606.0,"CLASS_NAME":"EliteYakoot","CLASS_NAME_EN":"EliteYakoot","CLASS_NAME_AR":"Elite ياقوتي","CLASS_NAME_KU":"Elite ياقوتى"},{"CLASS_ID":13607.0,"CLASS_NAME":"EliteYakoot+","CLASS_NAME_EN":"EliteYakoot+","CLASS_NAME_AR":"Elite ياقوتي+","CLASS_NAME_KU":"Elite ياقوتي+"},{"CLASS_ID":13608.0,"CLASS_NAME":"EliteYakoot++","CLASS_NAME_EN":"EliteYakoot++","CLASS_NAME_AR":"Elite ياقوتي++","CLASS_NAME_KU":"Elite ياقوتى++"},{"CLASS_ID":13611.0,"CLASS_NAME":"EliteUpfrontYaqoot","CLASS_NAME_EN":"Elite 120 yearly Yaqoot","CLASS_NAME_AR":"اليت 120 ياقوتي السنوي","CLASS_NAME_KU":"ئيليت 120 ياقوتى سالانه"}]';
+    
 
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
     //$regionProvider = $block2->getRegionProvider();
@@ -107,9 +111,29 @@
                             <div class="col-xl-12 select_number_container choosnumbercount">
                                 <div class="choose_number_type_container">
                                     <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
-                                    <div class="number_options_buttons">
-                                        <button type="button" class="create_own_no active"><?= $block->escapeHtml(__('Create my own')) ?></button>
-                                        <button type="button" class="elite_regular"><?= $block->escapeHtml(__('Elite regular')) ?></button>
+                                    <div class="number_options_buttons owl-carousel">
+                                        <?php $simClassIds = [];
+                                        if (preg_match("/\bPrepaid\b/i", $sCategory['name'])){
+                                            $simClassIds = json_decode($prepaidClassId);
+                                        }else if (preg_match("/\bpostpaid\b/i", $sCategory['name'])){
+                                            $simClassIds = json_decode($elitePostpaidClassId);
+                                        }else if (preg_match("/\byooz\b/i", $sCategory['name'])){
+                                            $simClassIds = json_decode($yoozSimClassId);
+                                        }else{
+                                            $simClassIds = json_decode($prepaidClassId);
+                                        }
+                                        foreach ($simClassIds as $simClassId){ 
+                                            if($store_locale == "en_US"){
+                                                $name = $simClassId->CLASS_NAME_EN;
+                                            }else if($store_locale == "ar_SA"){
+                                                $name = $simClassId->CLASS_NAME_AR;
+                                            }else if($store_locale == "ar_KW"){
+                                                $name = $simClassId->CLASS_NAME_KU;
+                                            }else{
+                                                $name = $simClassId->CLASS_NAME;
+                                            } ?>
+                                            <button type="button" data-value="<?= $simClassId->CLASS_ID?>" class="create_own_no"><?= $block->escapeHtml(__($name)) ?></button>
+                                        <?php } ?>
                                     </div>
                                 </div>
                                 <div class="create_own_number_container">
@@ -323,10 +347,8 @@
                 $('.toptabcount.sim-device a').removeClass('active-a');
                 $(this).addClass('active-a');
                 var curId = $(this).attr('data-id');
-                console.log(curId);
                 $('.asiamalltabing').removeClass('tab-active');
                 $("#"+curId).addClass("tab-active");
-                console.log($("#"+curId).attr('class'));
             });
 
             $(document).on('click','.spcat_title a',function(){
@@ -338,22 +360,18 @@
                 $(".spcat_content[data-id='"+curId+"'].tab-active .cat_pro_details").show();
                 $(".spcat_content[data-id='"+curId+"'].tab-active .number_order_details").hide();
                 var simtype ='';
-                var classid ='';
                 var str = $(this).text().toLowerCase();
                 if(str.indexOf("prepaid") !== -1){
                     simtype = 'prepaid';
-                    classid = 208;
                 }
                 if(str.indexOf("postpaid") !== -1){
                     simtype = 'postpaid';
-                    classid = 13608;
                 }
                 if(str.indexOf("swap") !== -1){
                     simtype = 'swap';
                 }
                 if(str.indexOf("yooz") !== -1){
                     simtype = 'yooz';
-                    classid = 8;
                 }
                 $(".user-sim-type").val(simtype);
                 $(".user-sim-classid").val(classid);
@@ -367,12 +385,15 @@
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                 var ele = $(this),
                 search_val = "";
+                var classid = $(this).attr("data-value");;
+                $(".user-sim-classid").val(classid);
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
                 getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
                 $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                $('.back_proceed_buttons').hide();
             });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content.tab-active').find('.cat_pro_details').hide();
@@ -381,12 +402,21 @@
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                 var ele = $(this),
                 search_val = "";
+                var rtl = ('<?= $store_locale ?>' =='en_US') ? false : true;
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
-                getNumbers(ele,'free',pid,search_val,classid);
+                //getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
                 $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                $('.number_options_buttons').owlCarousel({
+                    items: 4,
+                    loop: false,
+                    nav: true,
+                    dots: false,
+                    rtl:rtl,
+                    margin: 10
+                });
             });
 
             $(document).on('click','.sp_continue',function(){
@@ -498,7 +528,6 @@
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
                 var  selNumberPrice=parseFloat(Number(selNumberPriceNew)* Number(rate)).toFixed(2);
                 var  selNumberResPrice=parseFloat(Number(selNumberResPriceNew)* Number(rate)).toFixed(2);
-                console.log(selNumberPriceNew); console.log(selNumberResPriceNew);
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
