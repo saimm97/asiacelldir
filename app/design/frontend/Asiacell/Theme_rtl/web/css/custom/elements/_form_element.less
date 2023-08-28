@@ -383,6 +383,10 @@ form.form-shipping-address #shipping-new-address-form .fields > .field .addition
         display:none
     }
     .checkout-index-index .checkout-shipping-method .actions-toolbar > .primary {float: inherit;}
+    .marketplace-index-index .iti--separate-dial-code .iti__flag-container {
+        right: 0;
+        left: auto;
+    }
 }
 .opc-progress-bar-item .checkout-progress-step {
     position: relative;
@@ -472,7 +476,8 @@ input[type=file] {
     font-size:16px;
 }
 input[type=file]::file-selector-button {
-    margin-right: 20px;
+    margin-left: 20px;
+    margin-right: 0;
     background: #ffffff;
     padding: 8px 20px;
     border-radius: 3px;
@@ -515,6 +520,7 @@ input[type=file]::file-selector-button:hover {
     color: #e02b27;
     font-size: 1.2rem;
     margin: 0 8px 0 0;
+    margin: 0 0 0 8px;
 }
 button.action.primary,
 button.primary {
