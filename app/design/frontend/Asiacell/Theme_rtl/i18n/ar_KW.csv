@@ -15463,7 +15463,7 @@ You are eligible to use,تۆ ئامادەیت بە بەکارهێنان هەیە
 Pay rest from the following mode,باشتراکردنی باشتراکی دیاریکراو لە ژێر وضاعیتی خوارەوە
 Payment mode,وضاعیتی پارەدان
 Cash On Delivery,پارەدانی ناقد لە کاتی ناردن
-Terms and Conditions,شەرتووکە و ڕێزەکان
+Terms &amp; Conditions,شێوازەکان و شرایطەکان
 Pickup from Store,گرتن لە دوکان
 Home Delivery,ناردن بۆ ناوخانە
 Telephone Digits Length should be 10,پێویستە ژمارەی تەلەفۆنەکە لە ١٠ ژمارەبێت
@@ -15569,7 +15569,7 @@ Secure Payment,پارەدانی تایبەت
 Best Price in the market,گرنگترین نرخ لە بازار
 More rewards on mobile app,پشتگوزی زیاتر لە پەیوەندی مۆبایل
 Customer Support,پشتگوزی موچەی تاکە
-We're here for you,ئامادەبوون بۆ چاک کردنت
+We'r here for you,ئامادەبوون بۆ چاک کردنت
 Free & Fast Delivery,ناردنی خێرا و بە خاوەنی رایگان
 At your doorstep convenience,بە چاوگەی کارتی خۆت
 Due Today,پارەی تۆمارکراو لەماوەی ئەمڕۆ
@@ -15628,3 +15628,4 @@ Enter address here,ناونیشان لێبده
 Address Type,جۆری ناونیشان
 Street Address: Line %1,ناونیشانی چەپ: هێڵ %1
 street,شه‌قام
+You added %1 to your <a href="%2">shopping cart</a>.,تو %1 زیادکردووە بۆ <a href="%2">لیستی کڕین</a>.
