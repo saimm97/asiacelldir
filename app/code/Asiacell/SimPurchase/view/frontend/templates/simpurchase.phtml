@@ -949,9 +949,9 @@
                              let quote_id = data.result;
                              if (quote_id > 0) {
                                  if ($("body").hasClass('mobile-app')) {
-                                     window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
+                                     window.location.href = urlBuilder.build('checkout/cart/?simswap=true&mobileApp=true#payment');
                                  } else {
-                                     window.location.href = urlBuilder.build('checkout/#payment');
+                                     window.location.href = urlBuilder.build('checkout/?simswap=true#payment');
                                  }
                              } else {
                                  data.message = $t('Something went wrong. Please refresh the page and try again.');

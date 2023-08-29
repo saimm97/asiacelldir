@@ -32,8 +32,25 @@ define([
 ) {
     'use strict';
 
+    $.QueryString = (function(a) {
+        if (a == "") return {};
+        var b = {};
+        for (var i = 0; i < a.length; ++i)
+        {
+            var p=a[i].split('=');
+            if (p.length != 2) continue;
+            b[p[0]] = decodeURIComponent(p[1].replace(/\+/g, " "));
+        }
+        return b;
+    })(window.location.search.substr(1).split('&'));
+    var isSimswap = $.QueryString['simswap'];
+
     /** Set payment methods to collection */
-    paymentService.setPaymentMethods(methodConverter(window.checkoutConfig.paymentMethods));
+    if(isSimswap == 'true'){
+        paymentService.setPaymentMethods('cashondelivery');
+    }else{
+        paymentService.setPaymentMethods(methodConverter(window.checkoutConfig.paymentMethods));
+    }
 
     return Component.extend({
         defaults: {
@@ -41,6 +58,7 @@ define([
             activeMethod: ''
         },
         isVisible: ko.observable(quote.isVirtual()),
+        isSimswap: ko.observable(isSimswap),
         quoteIsVirtual: quote.isVirtual(),
         isPaymentMethodsAvailable: ko.computed(function () {
             return paymentService.getAvailablePaymentMethods().length > 0;
@@ -91,6 +109,14 @@ define([
          */
         getFormKey: function () {
             return window.checkoutConfig.formKey;
+        },
+
+        /**
+         * @return {*}
+         */
+        calculateReservationFee: function () {
+            var deliveryFee = quote.totals()['shipping_amount'];
+            return deliveryFee;
         }
     });
 });
