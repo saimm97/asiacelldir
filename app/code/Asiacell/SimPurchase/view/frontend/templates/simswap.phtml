@@ -30,8 +30,17 @@ $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
 ?>
 
-<?php if (trim($googleMapsApiKey) != '') { ?>
-    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places"></script>
+<?php if (trim($googleMapsApiKey) != '') {
+    $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
+    $haystack  = $getLocale->getLocale();
+    $lang = strstr($haystack, '_', true);
+    if($lang == 'en'){
+        $mapLanguage = 'en';
+    }else{
+        $mapLanguage = 'ar';
+    }
+    ?>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places&language=<?= $mapLanguage ?>"></script>
 <?php } ?>
 
 <style>
@@ -92,15 +101,15 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                 </div>
 
                 <div class="field required form-floating sim-number-container">
-                    <input type="text"
-                           name="swap-number"
-                           autocomplete="swap-number"
-                           id="swap-number"
-                           value=""
-                           title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
-                           class="input-text form-control"
-                           maxlength="10"
-                           data-validate="{required:true}">
+                        <input type="text"
+                               name="swap-number"
+                               autocomplete="off"
+                               id="swap-number"
+                               value=""
+                               title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
+                               class="input-text form-control"
+                               maxlength="11"
+                               data-validate="{required:true}">
                     <small class='swapNumberFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
                     <small class='swapNumberLengthError custom-form-validation'><?=__("Sim Number Digits Length should be 10") ?></small>
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>

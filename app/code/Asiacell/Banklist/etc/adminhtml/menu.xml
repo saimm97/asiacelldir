@@ -1,0 +1,5 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Asiacell_Banklist::manager" title="Banklist" module="Asiacell_Banklist" sortOrder="10" resource="Asiacell_Banklist::manager" action="grid/grid"/>
+    </menu>
+</config>

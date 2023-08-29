@@ -224,6 +224,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
+            $quote->collectTotals()->save();
 
             if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
                 $quoteShippingAddress = $quote->getShippingAddress();
@@ -232,9 +233,9 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 $homeDeliveryShippingCost = $this->convertPrice(3000);
                 $quoteShippingAddress->setShippingAmount($homeDeliveryShippingCost);
                 $quoteShippingAddress->setBaseShippingAmount($homeDeliveryShippingCost);
+                $quote->collectTotals()->save();
             }
 
-            $quote->collectTotals()->save();
             $this->saveLog('Successful saved quote');
             $this->checkoutSession->replaceQuote($quote);
 

@@ -6,12 +6,23 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 <div class="map-wrapper">
     <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
-</div> 
-<?php if (!empty($googleMapsApiKey)) { ?>
+</div>
+
+<?php if (trim($googleMapsApiKey) != '') {
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
+    $haystack  = $getLocale->getLocale();
+    $lang = strstr($haystack, '_', true);
+    if($lang == 'en'){
+        $mapLanguage = 'en';
+    }else{
+        $mapLanguage = 'ar';
+    }
+    ?>
 
 <script type="text/javascript">
-    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
-        
+    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url) {
+
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas'), {
                 zoom: 13,
@@ -33,7 +44,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                 draggable: true
             });
             markers.push(vMarker);
-            google.maps.event.addListener(vMarker, 'dragend', function(evt) { 
+            google.maps.event.addListener(vMarker, 'dragend', function(evt) {
                 console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
                 $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
                 $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
@@ -178,7 +189,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         if(components.country) {
                             country = components.country;
                         }
-                        console.log(street+''+street1); 
+                        console.log(street+''+street1);
                         $('input[name="street[0]"]').val(street).keyup();
                         $('input[name="street[1]"]').val(street1).keyup();
                         $('input[name="region"]').val(city).keyup();
@@ -188,8 +199,8 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 
                     }
 
-            }       
-       
+            }
+
     });
 </script>
 <?php } ?>
