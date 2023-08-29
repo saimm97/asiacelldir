@@ -3184,6 +3184,7 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Terms and Conditions","الشروط والأحكام",module,Magento_CheckoutAgreements
 "Add New Condition","إضافة شرط جديد",module,Magento_CheckoutAgreements
 "Save Condition","حفظ الشرط",module,Magento_CheckoutAgreements
+"Save Condition","حفظ الشرط",module,Magento_CheckoutAgreements
 "Delete Condition","حذف حالة",module,Magento_CheckoutAgreements
 "Edit Terms and Conditions","تعديل شروط الإستخدام",module,Magento_CheckoutAgreements
 "New Terms and Conditions","البنود والشروط الجديدة",module,Magento_CheckoutAgreements
@@ -15650,5 +15651,5 @@ Enter OTP to Verify,أدخل OTP للتحقق
 Save Password,حفظ كلمة المرور
 Add to Cart,أضف لسلة التسوق
 The shipping method is missing. Select the shipping method and try again.,طريقة الشحن مفقودة. حدد طريقة الشحن وحاول مرة أخرى.
-
-
+Mobile Number you entered is already Associated with Another User!,رقم الهاتف المحمول الذي أدخلته هو بالفعل مرتبط مع مستخدم آخر!
+In Stock,في المخزون
