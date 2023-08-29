@@ -23,3 +23,74 @@ body.customer-account-create .iti__dial-code {
         width: 303px;
     }    
 }
+
+
+body.account.page-layout-seller-2columns-left #wk-mp-nav .nav {
+    display: block;
+}
+
+html:lang(ar) .fl,
+html:lang(ar) .wk-mp-float-left,
+html:lang(ar) .wk-mp-dashboard-report-block .wk-dashboard-total-left-bottom,
+html:lang(ar) .wk-mp-dashboard-lifetimesale-title,
+html:lang(ar) .wk-mp-dashboard-lifetimesale-value {
+    float:right
+}
+html:lang(ar) .fr,
+html:lang(ar) .askque,
+html:lang(ar) .wk-mp-float-right,
+html:lang(ar) .wk-mp__action-dropdown-wrap,
+html:lang(ar) .wk-mp-dashboard-report-block .wk-dashboard-sales-font {
+    float:left
+}
+html:lang(ar) .wk-mp-menu-wrapper:before,
+html:lang(ku) .wk-mp-menu-wrapper:before,
+html:lang(ar) .wk-mp-progress-color-bar,
+html:lang(ku) .wk-mp-progress-color-bar {
+    left: inherit;
+    right: 0;
+}
+html:lang(ar) ul.wk-mp__action-dropdown-menu {
+    left:0;
+    right:inherit;
+}
+html:lang(ar) .wk-mp__action-dropdown-menu > li > a {
+    padding-right: 3rem;
+    padding-left: 0;
+}
+html:lang(ar) .wk-mp-dropdown-menu-buyer:before {
+    left: inherit;
+    right: .7rem;
+}
+html:lang(ar) .wk-mp-dashboard-report-block .wk-mp-float-right {
+    text-align:left;
+}
+html:lang(ar) .wk-dashboard-products-top {
+    text-align:right;
+}
+html:lang(ar) .wk-mp-dashboard-main-container .wk-mp-dashboard-activity-container {
+    margin-left: 0;
+    margin-right: 2rem;
+}
+html:lang(ar) .wk-mp-dashboard-totalpayout-container,
+html:lang(ar) .wk-mp-dashboard-lifetimesale-title,
+html:lang(ar) .wk-mp-dashboard-lifetimesale-value{
+    font-size: 1.6rem;
+}
+@media (min-width: 768px), print {
+    html:lang(ar) .fl,
+    html:lang(ar) .wk-mp-page-header-hgroup,
+    html:lang(ar) .wk-mp-dashboard-total,
+    html:lang(ar) .wk-mp-dashboard-main-container .wk-mp-dashboard-chart-container,
+    html:lang(ar) .wk-mp-dashboard-activity-container,
+    html:lang(ar) .wk-mp-dashboard-chart-dropdown {
+        float: right;
+    }
+    html:lang(ar) .fr {
+        float: left;
+    }
+    html:lang(ar) .wk-mp-dashboard-chart-dropdown {
+        left:0;
+        right:inherit;
+    }
+}
