@@ -247,7 +247,7 @@ $regionProvider = $block->getRegionProvider();
             </label>
             </div>
         </div>
-
+        <div class="extra-fields">
         <?php $userDefinedAttributes = $block->getLayout()->getBlock('customer_form_address_user_attributes'); ?>
         <?php if ($userDefinedAttributes): ?>
             <?= $userDefinedAttributes->setShowContainer(false)->toHtml() ?>
@@ -258,11 +258,11 @@ $regionProvider = $block->getRegionProvider();
                 <span><?= $block->escapeHtml(__("This is your default Shipping and billing address.")) ?></span>
             </div>
         <?php else: ?>
-            <span><?= $block->escapeHtml(__("Main Address")) ?></span><input type="checkbox" id="checkAll">
+            <span><?= $block->escapeHtml(__("Main Address")) ?></span><input class="mainaddress " type="checkbox" id="checkAll">
             <input type="checkbox" id="primary_shipping" name="default_shipping" value="1" class="checkbox" style="display: none;" />
             <input type="checkbox" id="primary_billing" name="default_billing" value="1" class="checkbox" style="display: none;"/>
         <?php endif; ?>
-
+        </div>
 
 
 
