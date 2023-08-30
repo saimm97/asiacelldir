@@ -51,14 +51,13 @@
                 </div>
             </div>
             <div class="field field-cemail required">
-                
+                <label for="cemail" class="label">
+                <span><!-- ko i18n: 'Email'--><!-- /ko --></span>
+                </label>
                 <div class="control">
                     <div class="name-info">
                         <input type="email" id="cemail" name="payment[cemail]" 
                         placeholder="Email" data-validate="{required:true, 'validate-email':true}" data-bind='value:customerEmail, attr: {title: $t("Email")}' class="input-text"/>
-                        <label for="cemail" class="label">
-                            <span><!-- ko i18n: 'Email'--><!-- /ko --></span>
-                        </label>
                     </div>
                 </div>
             </div>
@@ -73,19 +72,17 @@
                     </div>
                 </div>
             </div>
+            <div class="bankslist">
+                <select id ="opt-banks-list" name="opt-banks-list" class="opt-banks-list">
+                </select>
+            </div>
             <div class="installment-opt radiobutton ">
-                <div class="opt-info">
-                    <input value="12months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                    <label class="col col-method label" data-bind="i18n: '12 Months'"></label>
-                </div>
-                <div class="opt-info">
-                    <input value="18months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                    <label class="col col-method label" data-bind="i18n: '18 Months'"></label>
-                </div>
-                <div class="opt-info">
-                    <input value="24months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                    <label class="col col-method label" data-bind="i18n: '24 Months'"></label>
-                </div>
+                <input value="12months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '12 Months'"></label>
+                <input value="18months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '18 Months'"></label>
+                <input value="24months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label class="col col-method label" data-bind="i18n: '24 Months'"></label>
             </div>
         </fieldset>
     </form>
