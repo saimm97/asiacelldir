@@ -111,12 +111,6 @@ define([
             return window.checkoutConfig.formKey;
         },
 
-        /**
-         * @return {*}
-         */
-        calculateReservationFee: function () {
-            var deliveryFee = quote.totals()['shipping_amount'];
-            return deliveryFee;
-        }
+
     });
 });

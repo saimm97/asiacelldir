@@ -17,6 +17,11 @@ define([
             allowedTags: ['b', 'strong', 'i', 'em', 'u']
         },
 
+        calculateReservationFee: function () {
+            var deliveryFee = quote.totals()['shipping_amount'];
+            return deliveryFee;
+        },
+
         checkIfVisible: function (quoteItem) {
             var result = false;
             $.each(cartItems, function(index, v) {
@@ -50,7 +55,7 @@ define([
             $.each(itemOptions, function (index, v) {
                 if(v.label == 'Choose Color' || v.label == 'Choose Storage' || v.label == 'Payment Option' || v.label == 'Choose Option' || v.label == 'Plan' || v.label == 'Description'){
                     data.push({
-                        label: v.label, 
+                        label: v.label,
                         value:  v.value,
                         full_view:v.full_view
                     });
