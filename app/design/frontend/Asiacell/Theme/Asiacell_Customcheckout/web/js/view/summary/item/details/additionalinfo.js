@@ -19,7 +19,7 @@ define([
 
         calculateReservationFee: function () {
             var deliveryFee = quote.totals()['shipping_amount'];
-            return deliveryFee;
+            return priceUtils.formatPrice(parseFloat(deliveryFee), quote.getPriceFormat());
         },
 
         checkIfVisible: function (quoteItem) {
