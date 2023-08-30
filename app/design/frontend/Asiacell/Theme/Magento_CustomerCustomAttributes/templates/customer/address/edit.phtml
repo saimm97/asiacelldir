@@ -268,7 +268,7 @@ $regionProvider = $block->getRegionProvider();
                 <span><?= $block->escapeHtml(__("This is your default Shipping and billing address.")) ?></span>
             </div>
         <?php else: ?>
-            <span><?= $block->escapeHtml(__("Main Address")) ?></span><input class="mainaddress " type="checkbox" id="checkAll">
+        <div class="main-add"><span><?= $block->escapeHtml(__("Main Address")) ?></span><input class="mainaddress " type="checkbox" id="checkAll"></div>
             <input type="checkbox" id="primary_shipping" name="default_shipping" value="1" class="checkbox" style="display: none;" />
             <input type="checkbox" id="primary_billing" name="default_billing" value="1" class="checkbox" style="display: none;"/>
         <?php endif; ?>

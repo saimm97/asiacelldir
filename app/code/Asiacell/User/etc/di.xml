@@ -5,7 +5,10 @@
     </type>
     <preference for="Magento\Checkout\Controller\Cart\UpdatePost" type="Asiacell\User\Controller\Rewrite\Cart\UpdatePost" />
     <preference for="Magento\Customer\Controller\Address\FormPost" type="Asiacell\User\Controller\Rewrite\Address\FormPost" />
-    <preference for="Magento\Customer\Controller\Account\ForgotPasswordPost" type="Asiacell\User\Controller\Rewrite\Account\ForgotPasswordPost" />
+    <preference for="Magento\Customer\Controller\Address\Delete" type="Asiacell\User\Controller\Rewrite\Address\Delete" />
+<!--     <preference for="Magento\Customer\Controller\Account\ForgotPasswordPost" type="Asiacell\User\Controller\Rewrite\Account\ForgotPasswordPost" /> -->
     <preference for="Magento\Directory\Controller\Currency\SwitchAction" type="Asiacell\User\Controller\Rewrite\Currency\SwitchAction" />
     <preference for ="Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery" type="Asiacell\User\SearchAdapter\Query\Builder\MatchQuery"/>
+    <preference for ="Magento\Customer\Controller\Account\EditPost" type="Asiacell\User\Controller\Rewrite\Account\EditPost"/>
+    <preference for ="Magento\Checkout\Controller\Cart\CouponPost" type="Asiacell\User\Controller\Rewrite\Cart\CouponPost"/>
 </config>
