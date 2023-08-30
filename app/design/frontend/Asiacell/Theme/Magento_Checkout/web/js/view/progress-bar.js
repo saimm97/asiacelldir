@@ -68,15 +68,23 @@ define([
                                     $('#checkout-step-shipping .field.addresses').hide();
                                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                                     $('#checkout-step-shipping #shipping-new-address-form').hide();
+                                    $('.checkout-shipping-address .home-delivery-location-options').hide();
+                                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
                                 }
                             }, 100);
                         } else {
                             $('#checkout-step-shipping .field.addresses').hide();
                             $('#checkout-step-shipping #opc-new-shipping-address').hide();
                             $('#checkout-step-shipping #shipping-new-address-form').hide();
+                            $('.checkout-shipping-address .home-delivery-location-options').hide();
+                            $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
                         }
                     } else {
                         $('#checkout-step-shipping .field.addresses').show();
+                        $('.auto-detect-location .controls .radio').prop("checked", true);
+                        $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
+                        $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                        $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
                     }
                 }
                 $("#callbackdetail").addClass('d-none');

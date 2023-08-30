@@ -40,6 +40,12 @@ define(
             this._super().observe(['installment']);
             return this;
         },
+        initialize: function () {
+            this._super();
+            // component initialization logic
+            this.getbanklist123();
+            return this;
+        },
         /**
          * @return {Object}
          */
@@ -67,6 +73,37 @@ define(
         /** Returns send check to info */
         getMailingAddress: function() {
             return window.checkoutConfig.payment.al-qula.mailingAddress;
-        }
+        },
+        getbanklist123: function() {
+            setTimeout(function() {
+                var radioValue = $(".payment-method input[type='radio']:checked").val();
+                alert(radioValue);
+                if(radioValue=='al_qula'){
+                    $.ajax({
+                        url: url.build('banklist/payment/banklist'),
+                        type: 'GET',
+                        cache: false,
+                        contentType: false,  //this is must required
+                        processData: false, //this is must required
+                        beforeSend: function() {
+                            ////$('body').trigger('processStart');
+                        },
+                        success: function (data) {
+                            $("#opt-banks-list").empty();
+                            $("#opt-banks-list").append("<option value=''>--Select Bank--</option>");
+                            $.each(data, function(i, item){
+                                
+                            console.log('ddd',data[i].Bank_Code);
+                                $("#opt-banks-list").append('<option value="'+ data[i].Bank_Code +'">'+ data[i].Bank_Name +'</option>');
+                            });
+                            //$('body').trigger('processStop');
+                        },
+                        error: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+            }, 7000);
+        },
     });
 });

@@ -3184,6 +3184,7 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Terms and Conditions","الشروط والأحكام",module,Magento_CheckoutAgreements
 "Add New Condition","إضافة شرط جديد",module,Magento_CheckoutAgreements
 "Save Condition","حفظ الشرط",module,Magento_CheckoutAgreements
+"Save Condition","حفظ الشرط",module,Magento_CheckoutAgreements
 "Delete Condition","حذف حالة",module,Magento_CheckoutAgreements
 "Edit Terms and Conditions","تعديل شروط الإستخدام",module,Magento_CheckoutAgreements
 "New Terms and Conditions","البنود والشروط الجديدة",module,Magento_CheckoutAgreements
@@ -15562,7 +15563,6 @@ My Profile,ملفي
 Corporate Info,معلومات الشركة
 Delivery information,معلومات التوصيل
 Return Policy,سياسة العودة
-Terms & Conditions,الشروط والأحكام
 Explore,استكشاف
 Promotions,عروض ترويجية
 Recently viewed,تمت مشاهدته مؤخرًا
@@ -15576,7 +15576,7 @@ Store Locator,محدد المتجر
 "Copyright © 2013-present Magento, Inc. All rights reserved","حقوق النشر © 2013-حتى الآن Magento, Inc. جميع الحقوق محفوظة"
 Connect with us on,التواصل معنا على
 You added to your shopping cart,لقد أضفت إلى سلة التسوق الخاصة بك
-"In the next steps, you'll need",في الخطوات التالية، ستحتاج
+"In the next steps, you’ll need",في الخطوات التالية، ستحتاج
 Payment card,بطاقة الدفع
 Delivery Address,عنوان التوصيل
 Secure Payment,دفع آمن
@@ -15584,8 +15584,8 @@ Secure Payment,دفع آمن
 Best Price in the market,أفضل سعر في السوق
 More rewards on mobile app,المزيد من الجوائز على تطبيق الجوال
 Customer Support,نحن هنا من أجلك
-We'r here for you,دعم العملاء
-Free & Fast Delivery,توصيل سريع ومجاني
+We’re here for you,دعم العملاء
+Free &amp; Fast Delivery,توصيل سريع ومجاني
 At your doorstep convenience,في متناول يديك
 Due Today,المستحق اليوم
 Select a Store To Pickup,اختر متجرًا للاستلام
@@ -15644,3 +15644,11 @@ Address Type,نوع العنوان
 street,الشارع
 Street Address: Line %1,عنوان الشارع: الخط %1
 You added %1 to your <a href="%2">shopping cart</a>.,لقد أضفت %1 إلى <a href="%2">عربة التسوق</a>.
+Available from %1 more seller(s),متوفر من %1 المزيد من البائع (البائعين)
+OTP has been sent to,تم إرسال OTP إلى
+Enter OTP to Verify,أدخل OTP للتحقق
+Save Password,حفظ كلمة المرور
+Add to Cart,أضف لسلة التسوق
+The shipping method is missing. Select the shipping method and try again.,طريقة الشحن مفقودة. حدد طريقة الشحن وحاول مرة أخرى.
+Mobile Number you entered is already Associated with Another User!,رقم الهاتف المحمول الذي أدخلته هو بالفعل مرتبط مع مستخدم آخر!
+In Stock,في المخزون

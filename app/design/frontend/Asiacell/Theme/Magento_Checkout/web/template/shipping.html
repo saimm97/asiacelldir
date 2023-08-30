@@ -67,7 +67,7 @@
         <div class="home-delivery-location-options">
             <div class="auto-detect-location">
                 <div class="controls radio">
-                    <input type ="radio" class="radio" name="location_options" ko-checked="element.displayLocationAddresses('AUTO_DETECT')" />
+                    <input type ="radio" class="radio" name="location_options" data-bind="checked: displayLocationAddresses('AUTO_DETECT')" />
                     <label class="label"></label>
                     <label class="col col-method" text="'Auto Detect Location'"></label>
                 </div>
@@ -79,8 +79,8 @@
                     <label class="col col-method" text="'Select Shop'"></label>
                 </div>
                 <div class="controls select">
-                    <select options="element.deliveryShop()" name="deliveryShop" class="delivery-shop"></select>
-                    <select options="element.deliveryShop()" name="deliveryShop" class="delivery-destrict"></select>
+                    <select name="deliveryDistrict" class="delivery-shop" id="delivery-shop" data-bind="event:{ change: deliveryDistrict()}"></select>
+                    <select name="deliveryEstimation" class="delivery-district" id="delivery-district" data-bind="event:{ change: deliveryFeeEstimation()}"></select>
                 </div>
             </div>
         </div>

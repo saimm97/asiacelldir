@@ -82,6 +82,11 @@ define([
          */
         initialize: function () {
             $.localStorage.set('is-initial-loading', true);
+            $.localStorage.set('is-delivery-destrict', false);
+            $.localStorage.set('is-delivery-estimation', false);
+            $.localStorage.set('isloadDeliveryShop', true);
+            //this.deliveryDistrict();
+            //this.deliveryFeeEstimation();
             var self = this,
                 hasNewAddress,
                 fieldsetName = 'checkout.steps.shipping-step.shippingAddress.shipping-address-fieldset';
@@ -345,6 +350,7 @@ define([
                                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                                     $('#checkout-step-shipping .opc-help-cms').hide();
                                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                                    $('.checkout-shipping-address .home-delivery-location-options').hide();
                                 }
                             }, 100);
                         } else {
@@ -356,6 +362,7 @@ define([
                             $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                             $('#checkout-step-shipping .opc-help-cms').hide();
                             $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                            $('.checkout-shipping-address .home-delivery-location-options').hide();
                         }
                     }
                 }
@@ -397,6 +404,7 @@ define([
                                 $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                                 $('#checkout-step-shipping .opc-help-cms').hide();
                                 $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                                $('.checkout-shipping-address .home-delivery-location-options').hide();
                             }
                         }, 100);
                     } else {
@@ -407,9 +415,11 @@ define([
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                         $('#checkout-step-shipping .opc-help-cms').hide();
                         $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                        $('.checkout-shipping-address .home-delivery-location-options').hide();
                     }
                 } else {
                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options').show();
                     if ($.localStorage.get('is-not-display-address-method-clicked')) {
                         $('#checkout-step-shipping .field.addresses').show();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
@@ -593,6 +603,199 @@ define([
         triggerFormSubmit: function () {
             $('#shipping-step-title').hide();
             $('#co-shipping-method-form').trigger('submit');
+        },
+
+        displayLocationAddresses: function (value) {
+            var editable = false;
+            $.each(addressList(), function(index, v) {
+                if (v.isEditable()) {
+                    editable = true;
+                }
+            });
+            if (!$.localStorage.get('is-initial-loading')) {
+                if (value === 'AUTO_DETECT') {
+                    $('#checkout-step-shipping .field.addresses').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                    if (editable) {
+                        $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                    }
+                    if (addressList().length === 0) {
+                        $('#checkout-step-shipping #opc-new-shipping-address').show();
+                        $('#checkout-step-shipping #shipping-new-address-form').show();
+                        $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
+                        $('#checkout-step-shipping .opc-help-cms').show();
+                    }
+                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                    /* $('#checkout-step-shipping .field.addresses').show();
+                    $('#checkout-step-shipping #opc-new-shipping-address').show();
+                    $('#checkout-step-shipping #shipping-new-address-form').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+                    $('#checkout-step-shipping .opc-help-cms').show();
+                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show(); */
+                } else {
+                    $('#checkout-step-shipping .field.addresses').hide();
+                    $('#checkout-step-shipping #opc-new-shipping-address').hide();
+                    $('#checkout-step-shipping #shipping-new-address-form').hide();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                    $('#checkout-step-shipping .opc-help-cms').hide();
+                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').show();
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                    this.deliveryShop();
+                    $.localStorage.set('isloadDeliveryShop', false);
+                }
+            }
+            if ($.localStorage.get('is-initial-loading')) {
+                $('.auto-detect-location .controls .radio').prop("checked", true);
+
+                $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
+                $('.checkout-shipping-address .home-delivery-location-options').show();
+                if ($.localStorage.get('is-not-display-address-method-clicked')) {
+                    $('#checkout-step-shipping .field.addresses').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
+                    $.localStorage.set('is-not-display-address-method-clicked', false);
+                    if (editable) {
+                        $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                    }
+                }
+                if (editable) {
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
+                }
+                if (addressList().length === 0) {
+                    $('#checkout-step-shipping #opc-new-shipping-address').show();
+                    $('#checkout-step-shipping #shipping-new-address-form').show();
+                    $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
+                    $('#checkout-step-shipping .opc-help-cms').show();
+                }
+                $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
+                $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+            }
+        },
+        
+        deliveryShop: function () {
+            if ($.localStorage.get('isloadDeliveryShop')) {
+                $.ajax({
+                    url: url.build('deliveryfee/index/deliveryShop'),
+                    type: 'GET',
+                    showLoader: true,
+                    success: function (data) {
+                        if (data.success && typeof data.message == 'object') {
+                            //console.log(data.message);
+                            $('#delivery-shop').find('option').remove();
+                            $.each(data.message, function(index, v) {
+                                $('#delivery-shop').append('<option value="'+v.shop_id+'">'+v.delivery_shop_name+'</option>');
+                            });
+                            $.localStorage.set('is-delivery-destrict', true);
+                        } else {
+                            console.log(data);
+                        }
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+            }
+        },
+
+        deliveryDistrict: function () {
+            if ($.localStorage.get('is-delivery-destrict')) {
+                var shopId = $('#delivery-shop').val();
+                if (shopId != '') {
+                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                }
+                var postData = [];
+                postData.push(
+                    { name: 'shopId', value: shopId }
+                );
+                $.ajax({
+                    url: url.build('deliveryfee/index/deliveryDistrict'),
+                    type: 'POST',
+                    data: postData,
+                    dataType: 'json',
+                    showLoader: true,
+                    success: function (data) {
+                        if (data.success && typeof data.message == 'object') {
+                            //console.log(data.message);
+                            $('#delivery-district').find('option').remove();
+                            $.each(data.message, function(index, v) {
+                                $('#delivery-district').append('<option data-latitude="'+v.latitude+'" data-longitude="'+v.longitude+'" value="'+v.district_id+'">'+v.district_name+'</option>');
+                            });
+                            $.localStorage.set('is-delivery-estimation', true);
+                        } else {
+                            console.log(data);
+                        }
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+            }
+        },
+
+        deliveryFeeEstimation: function () {
+            if ($.localStorage.get('is-delivery-estimation')) {
+                var latitude = $("#delivery-district option:selected").attr("data-latitude");
+                var longitude = $("#delivery-district option:selected").attr("data-longitude");
+                var postData = [];
+                postData.push(
+                    { name: 'latitude', value: latitude },
+                    { name: 'longitude', value: longitude }
+                );
+                $.ajax({
+                    url: url.build('deliveryfee/index/deliveryFeeEstimation'),
+                    type: 'POST',
+                    data: postData,
+                    dataType: 'json',
+                    showLoader: true,
+                    success: function (data) {
+                        if (data.success && typeof data.message == 'object') {
+                            console.log(data.message);
+                            var deliveryData = data.message;
+                            var deliveryFee = deliveryData.result.delivery_fee;
+                            console.log(deliveryFee);
+                            var newShippingAddress, addressData;
+                            addressData = quote.shippingAddress();
+                            newShippingAddress = createShippingAddress(addressData);
+                            selectShippingAddress(newShippingAddress);
+                            checkoutData.setSelectedShippingAddress(newShippingAddress.getKey());
+                            checkoutData.setNewCustomerShippingAddress($.extend(true, {}, addressData));
+                            if ($.inArray(0, quote.shippingAddress().street) < 0) {
+                                quote.shippingAddress().street = [0];
+                                quote.shippingAddress().street = [1];
+                                quote.shippingAddress().street[0] = deliveryData.result.shop;
+                                quote.shippingAddress().street[1] = "";
+                            } else {
+                                quote.shippingAddress().street[0] = deliveryData.result.shop;
+                                quote.shippingAddress().street[1] = "";
+                            }
+                            quote.shippingAddress().city = deliveryData.result.city;
+                            quote.shippingAddress().region = 'Al Anbar';
+                            quote.shippingAddress().regionId = 1108;
+                            quote.shippingAddress().telephone = 9649876543210;
+                            quote.shippingAddress().firstname = 'Asiacell Firstname';
+                            quote.shippingAddress().lastname = 'Asiacell Firstname';
+                            $('.select-shop .controls .radio').prop("checked", true);
+                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                        } else {
+                            console.log(data);
+                        }
+                    },
+                    error: function (data) {
+                        console.log(data);
+                    }
+                });
+            }
         }
     });
 });

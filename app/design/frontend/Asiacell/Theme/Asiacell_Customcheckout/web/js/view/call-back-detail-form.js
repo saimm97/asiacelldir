@@ -251,8 +251,13 @@ define([
                     $('#checkout-step-shipping .field.addresses').hide();
                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                     $('#checkout-step-shipping #shipping-new-address-form').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options').hide();
+                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
                 } else {
                     $('#checkout-step-shipping .field.addresses').show();
+                    $('.auto-detect-location .controls .radio').prop("checked", true);
+                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
                 }
             }
             $("#callbackdetail").addClass('d-none');
