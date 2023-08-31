@@ -10,7 +10,7 @@ use Magento\Customer\Model\AccountManagement;
 class ForgotPasswordPost extends \Magento\Customer\Controller\Account\ForgotPasswordPost implements CsrfAwareActionInterface
 {
 
-		/**
+        /**
      * @inheritDoc
      */
 
@@ -49,6 +49,7 @@ class ForgotPasswordPost extends \Magento\Customer\Controller\Account\ForgotPass
                     $email,
                     AccountManagement::EMAIL_RESET
                 );
+                \Magento\Framework\App\ObjectManager::getInstance()->get(\Psr\Log\LoggerInterface::class)->info('ForgotpasswordEmail');
             } catch (NoSuchEntityException $exception) {
                 // Do nothing, we don't want anyone to use this action to determine which email accounts are registered.
             } catch (SecurityViolationException $exception) {
@@ -67,5 +68,18 @@ class ForgotPasswordPost extends \Magento\Customer\Controller\Account\ForgotPass
             $this->messageManager->addErrorMessage(__('Please enter your email.'));
             return $resultRedirect->setPath('*/*/forgotpassword');
         }
+    }
+        /**
+     * Retrieve success message
+     *
+     * @param string $email
+     * @return \Magento\Framework\Phrase
+     */
+    protected function getSuccessMessage($email)
+    {
+        return __(
+            'If there is an account associated with %1 you will receive an email with a link to reset your password.',
+            $this->escaper->escapeHtml($email)
+        );
     }
 }

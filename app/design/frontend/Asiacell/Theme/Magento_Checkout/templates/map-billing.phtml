@@ -35,8 +35,8 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
             markers.push(vMarker);
             google.maps.event.addListener(vMarker, 'dragend', function(evt) { 
                 console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
-                $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
-                $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                $('input[name="custom_attributes[latitude]"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                $('input[name="custom_attributes[longitude]"]').val(evt.latLng.lng().toFixed(6)).keyup();
                 /*location drage*/
                 var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
                 var geocoder = geocoder = new google.maps.Geocoder();
@@ -94,8 +94,8 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         }
                     });
                     google.maps.event.addListener(vMarker, 'dragend', function(evt) {
-                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
-                        $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                        $('input[name="custom_attributes[latitude]"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                        $('input[name="custom_attributes[longitude]"]').val(evt.latLng.lng().toFixed(6)).keyup();
                         /*location drage*/
                         var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
                         var geocoder = geocoder = new google.maps.Geocoder();

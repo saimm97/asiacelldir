@@ -392,7 +392,7 @@
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
-                $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                //$('.spcat_content.tab-active').find('.sp_order_summary').show();
                 $('.back_proceed_buttons').hide();
             });
             $(document).on('click','.spselect_number',function(){
@@ -408,7 +408,7 @@
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
-                $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                //$('.spcat_content.tab-active').find('.sp_order_summary').show();
                 $('.number_options_buttons').owlCarousel({
                     items: 4,
                     loop: false,
@@ -476,7 +476,7 @@
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $(this).closest('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
-                    $(this).closest('.spcat_content.tab-active').find('.sp_order_summary').show();
+                    //$(this).closest('.spcat_content.tab-active').find('.sp_order_summary').show();
                 } else {
                     $(this).closest('.spcat_content.tab-active').find('.number-search-container').find('.number-search-error').removeClass('d-none');
                 }
@@ -503,7 +503,7 @@
                     $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
-                    $('.spcat_content.tab-active').find('.sp_order_summary').show();
+                    //$('.spcat_content.tab-active').find('.sp_order_summary').show();
                 }
             });
 
@@ -647,6 +647,7 @@
                 showLoader: true,
                 success: function (data) {
                     if (data.success && typeof data.message == 'object') {
+                        $('.sp_order_summary').show();
                         numbersResponse = data;
                         var itemToCombine = 9;
                         if (window.matchMedia(mediaQuery).matches) {
