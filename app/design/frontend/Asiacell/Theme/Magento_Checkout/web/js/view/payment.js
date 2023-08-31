@@ -73,6 +73,17 @@ define([
                 this.isVisible(false);
                 stepNavigator.setHash('shipping');
             } else {
+                if(window.location.search.includes('simswap=true')){
+                    let simswapPaymentMethod = 'cashondelivery';
+                    let simswapShippingMethod = '';
+                    if (window.location.search.includes('storepickup=true')){
+                        simswapShippingMethod = 'storepickup_storepickup';
+                    }else{
+                        simswapShippingMethod = 'delivery_fee_delivery_fee';
+                    }
+                    quote.paymentMethod(simswapPaymentMethod);
+                    quote.shippingMethod(simswapShippingMethod);
+                }
                 getPaymentInformation().done(function () {
                     self.isVisible(true);
                 });
