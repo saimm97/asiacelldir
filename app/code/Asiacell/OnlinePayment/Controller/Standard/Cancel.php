@@ -48,6 +48,14 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
             if (isset($params['status']) && $params['status'] === 'DECLINED') {
                 if(isset($orderData) && count($orderData)>0) {
                     $this->getOrder()->cancel()->save();
+                    $this->_eventManager->dispatch('order_cancel_after', ['order' => $this->getOrder()]);
+                    $this->messageManager->addErrorMessage(__('Your order has been can cancelled'));
+                    $this->getResponse()->setRedirect($redirectUrl);
+                }
+            } else {
+                if(isset($orderData) && count($orderData)>0) {
+                    $this->getOrder()->cancel()->save();
+                    $this->_eventManager->dispatch('order_cancel_after', ['order' => $this->getOrder()]);
                     $this->messageManager->addErrorMessage(__('Your order has been can cancelled'));
                     $this->getResponse()->setRedirect($redirectUrl);
                 }

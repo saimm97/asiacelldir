@@ -87,6 +87,8 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         ->setIsCustomerNotified(true)
                         ->save();
                     }
+
+                    $this->_checkoutHelper->callReservationAPI($order);
                     $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {
                     $this->getOrder()->cancel()->save();

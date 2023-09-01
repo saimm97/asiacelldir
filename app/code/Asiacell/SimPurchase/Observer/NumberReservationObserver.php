@@ -17,6 +17,10 @@ use Magento\Framework\Exception\LocalizedException;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Framework\Serialize\Serializer\Json;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
+use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
+use Magento\Catalog\Model\CategoryFactory;
+use Magento\Framework\App\Response\RedirectInterface;
+use Magento\Store\Model\ScopeInterface;
 
 class NumberReservationObserver implements ObserverInterface
 {
@@ -46,12 +50,27 @@ class NumberReservationObserver implements ObserverInterface
     protected $_simPurchaseHelperData;
 
     /**
+     * @var ItemOptionCollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+
+    /**
+     * @var CategoryFactory
+     */
+    protected $_categoryFactory;
+
+
+    protected $_redirect;
+
+    /**
      * @param Context $context
-     * @param PsrLoggerInterface $logger,
-     * @param ManagerInterface $messageManager,
-     * @param GeneralConfig $generalConfigHelper,
+     * @param PsrLoggerInterface $logger
+     * @param ManagerInterface $messageManager
+     * @param GeneralConfig $generalConfigHelper
      * @param Json $json
      * @param SimPurchaseData $simPurchaseHelperData
+     * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
+     * @param CategoryFactory $categoryFactory
      */
     public function __construct(
         Context $context,
@@ -59,13 +78,19 @@ class NumberReservationObserver implements ObserverInterface
         ManagerInterface $messageManager,
         GeneralConfig $generalConfigHelper,
         Json $json,
-        SimPurchaseData $simPurchaseHelperData
+        SimPurchaseData $simPurchaseHelperData,
+        ItemOptionCollectionFactory $itemOptionCollectionFactory,
+        CategoryFactory $categoryFactory,
+        RedirectInterface $redirect
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_json = $json;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_categoryFactory = $categoryFactory;
+        $this->_redirect = $redirect;
     }
 
     /**
@@ -77,7 +102,10 @@ class NumberReservationObserver implements ObserverInterface
         if (!empty($data)
             && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
             && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
-            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            )
         ) {
             $validate = true;
         }
@@ -92,92 +120,145 @@ class NumberReservationObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        $order = $observer->getOrder();
-        try {
-            foreach ($order->getItems() as $orderItem) {
-                $this->saveLog('AdditionalOptions');
-                $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
-                $this->saveLog($additionalOptions);
-                $validatePostData = $this->validatePostData($additionalOptions);
-                if ($validatePostData) {
-                    $requestData = [];
-                    $responseData = [];
-                    $token = $this->_generalConfigHelper->getGeneratedToken();
-                    $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
-                    $authToken = "Bearer ".$token;
-                    $hostURL = $this->_generalConfigHelper->getHostURL();
-                    $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
-                    $numberReservationAPI = $hostURL.$reservationAPI;
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $urlInterface = $objectManager->get('Magento\Framework\UrlInterface');
+        $redirectURL =  $objectManager->get('Magento\Framework\App\Response\Http');
+        $url = $urlInterface->getUrl('checkout/cart');
 
-                    $msisdn = "9647702119995";
-                    //$msisdn = $this->_generalConfigHelper->getCustomerNumber();
-                    $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
-                    $requestDataJson = '{
-                        "msisdn": "'.$msisdn.'",
-                        "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
-                        "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
-                        "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
-                        "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
-                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": 1, "payment_method": 9}
-                    }';
-
-                    $this->saveLog("Request Data Json");
-                    $this->saveLog($requestDataJson);
-    
-                    $headers = [
-                        'Authorization: '.$authToken,
-                        'x-apikey: '.$merchantApiKey,
-                        'Content-Type: application/json; charset=utf-8',
-                        'Content-Length: '.strlen($requestDataJson)
-                    ];
-
-                    $curl = curl_init();
-                    curl_setopt_array($curl, array(
-                        CURLOPT_URL => $numberReservationAPI,
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => "",
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 0,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => "POST",
-                        CURLOPT_POSTFIELDS => $requestDataJson,
-                        CURLOPT_HTTPHEADER => $headers
-                    ));
-                    $response = curl_exec($curl);
-                    $this->saveLog("Response Data Json");
-                    $this->saveLog($response);
-                    $error = curl_error($curl);
-                    $this->saveLog('Response Data Error');
-                    $this->saveLog($error);
+        $quote = $observer->getQuote();
+        $quoteItems = $quote->getAllItems();
+        $payment = $quote->getPayment();
+        if ($payment->getMethod() != 'online_payment_cc_dc') {
+            try {
+                $this->deliveryReauestAPI();
+                foreach ($quoteItems as $quoteItem) {
+                    $categoryIds = $quoteItem->getProduct()->getCategoryIds();
+                    $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
+                    $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
+                    $subCategories = $category->getChildrenCategories();
                     
-                    if ($error) {
-                        $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                        return $this;
-                    } else {
-                        if ($response) {
-                            $responseDataDecoded = $this->_json->unserialize($response);
-                            $this->saveLog("Response Data Decoded");
-                            $this->saveLog($responseDataDecoded);
-                            if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'successfully') {
-                                $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                            } else {
-                                $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                            }
-                        } else {
-                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+
+                    $this->saveLog('AdditionalOptions');
+
+                    if (count($subCategories) > 0) {
+                        $subCategorieIds = [];
+                        foreach ($subCategories as $subCategorie) {
+                            $subCategorieIds[] = $subCategorie->getId();
                         }
-                        return $this;
+                        $matchValue = array_intersect($subCategorieIds, $categoryIds);
+                        $this->saveLog('Match Category Ids');
+                        $this->saveLog($matchValue);
+                        if (!empty($matchValue)) {
+                            $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                            $options = $optionCollection->getOptionsByItem($quoteItem);
+                            $additionalOptions = [];
+                            foreach ($options as $option) {
+                                if ($option->getCode() === 'additional_options') {
+                                    $additionalOptions = $this->_json->unserialize($option->getValue());
+                                }
+                            }
+                            $this->saveLog('additionalOptions');
+                            $this->saveLog($additionalOptions);
+                            if (!empty($additionalOptions)) {
+                                $validatePostData = $this->validatePostData($additionalOptions);
+                                if ($validatePostData) {
+                                    $requestData = [];
+                                    $responseData = [];
+                                    $token = $this->_generalConfigHelper->getGeneratedToken();
+                                    $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                                    $authToken = "Bearer ".$token;
+                                    $hostURL = $this->_generalConfigHelper->getHostURL();
+                                    $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
+                                    $numberReservationAPI = $hostURL.$reservationAPI;
+
+                                    $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+                                    $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
+                                    $requestData = '{
+                                        "msisdn": "'.$msisdn.'",
+                                        "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
+                                        "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
+                                        "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
+                                        "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
+                                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": 0, "payment_method": 9}
+                                    }';
+                                    $requestDataJson = trim($requestData);
+                                    $this->saveLog("Request Data Json");
+                                    $this->saveLog($requestDataJson);
+
+                                    $headers = [
+                                        'Authorization: '.$authToken,
+                                        'x-apikey: '.$merchantApiKey,
+                                        'Content-Type: application/json; charset=utf-8',
+                                        'Content-Length: '.strlen($requestDataJson)
+                                    ];
+
+                                    $curl = curl_init();
+                                    curl_setopt_array($curl, array(
+                                        CURLOPT_URL => $numberReservationAPI,
+                                        CURLOPT_RETURNTRANSFER => true,
+                                        CURLOPT_ENCODING => "",
+                                        CURLOPT_MAXREDIRS => 10,
+                                        CURLOPT_TIMEOUT => 30,
+                                        CURLOPT_FOLLOWLOCATION => true,
+                                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                                        CURLOPT_CUSTOMREQUEST => "POST",
+                                        CURLOPT_POSTFIELDS => $requestDataJson,
+                                        CURLOPT_HTTPHEADER => $headers
+                                    ));
+                                    $response = curl_exec($curl);
+                                    $this->saveLog("Response Data Json");
+                                    $this->saveLog($response);
+                                    $error = curl_error($curl);
+                                    $this->saveLog('Response Data Error');
+                                    $this->saveLog($error);
+
+                                    if ($error) {
+                                        $this->_messageManager->addError(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+                                        return $this;
+                                    } else {
+                                        if ($response) {
+                                            $responseDataDecoded = $this->_json->unserialize($response);
+                                            $this->saveLog("Response Data Decoded");
+                                            $this->saveLog($responseDataDecoded);
+                                            if ($responseDataDecoded['resultcode'] == '0') {
+                                                $this->_messageManager->addSuccess(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
+                                            } else if ($responseDataDecoded['resultcode'] == '106') {
+                                                $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                $error = $responseDataDecoded['Result']['extra_data'][0]['esb_response_desc'];
+                                                $this->_messageManager->addError(__($error));
+                                                header('Location: '.$url.'?errorMessage='.$error);
+                                                //$redirectURL->setRedirect($url.'?errorMessage='.$error);
+                                                exit();
+                                            } else {
+                                                $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                $this->_messageManager->addError(__($responseDataDecoded['resultdesc']));
+                                                //$redirectURL->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
+                                                header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
+                                                exit();
+                                            }
+                                        } else {
+                                            $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                            $this->_messageManager->addError(__("Something Went Wrong."));
+                                            //$redirectURL->setRedirect($url.'?errorMessage=Something Went Wrong.');
+                                            header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                                            exit();
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
+            } catch (\Exception $e) {
+                $this->_messageManager->addError(__("Something Went Wrong. %1.", $e->getMessage()));
+                $this->_logger->critical('Number Reservation error!');
+                $this->_logger->critical($e);
+                $this->saveLog("Number Reservation Exception");
+                $this->saveLog($e);
+                //$redirectURL->setRedirect($url.'?errorMessage=Something Went Wrong.');
+                header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                exit();
             }
-        } catch (\Exception $e) {
-            $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
-            $this->_logger->critical('Number Reservation error!');
-            $this->_logger->critical($e);
-            $this->saveLog("Number Reservation Exception");
-            $this->saveLog($e);
-            return $this;
         }
     }
 
@@ -192,5 +273,51 @@ class NumberReservationObserver implements ObserverInterface
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('NumberReservation: => ' . print_r($data, true));
+    }
+
+    public function deliveryReauestAPI(){
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/DeliveryRequestApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+
+        $hostURL = $this->_generalConfigHelper->getHostURL();
+        $reservationAPI = 'v1/apigee/tbldelivery/deliveryrequest';
+        $deliveryRequestAPI = $hostURL.$reservationAPI;
+        $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        $requestDataJson = '{
+            "msisdn": "'.$msisdn.'",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"'.$msisdn.'",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }';
+        
+        $logger->info("Request Data Json");
+        $logger->info('NumberReservation: => ' . print_r($requestDataJson, true));
+        
+        $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);   
+        
+        $logger->info("Response Data Json");
+        $logger->info('NumberReservation: => ' . print_r($deliverResponse, true));
+        
     }
 }
