@@ -114,7 +114,10 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $method->setMethod($this->_code);
         $method->setMethodTitle($this->getConfigData('name'));
         
-        if ($this->isOtherVendor()) {
+        $isReservation = $this->checkReservation();
+        if ($isReservation) {
+            $shippingCost = 0;   
+        } else if ($this->isOtherVendor()) {
             $shippingCost = (float)$this->getConfigData('fee');
         } else {
             $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
@@ -127,6 +130,71 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $result->append($method);
 
         return $result;
+    }
+
+    public function checkReservation()
+    {
+        $quote = $this->_checkoutSession->getQuote();
+        $quoteItems = $quote->getAllItems();
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $this->_simPurchaseHelperData = $objectManager->get('Asiacell\SimPurchase\Helper\SimPurchaseData');
+        $this->_categoryFactory = $objectManager->get('Magento\Catalog\Model\CategoryFactory');
+        $this->_itemOptionCollectionFactory = $objectManager->get('Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory');
+        $this->_json = $objectManager->get('Magento\Framework\Serialize\Serializer\Json');
+
+        foreach ($quoteItems as $quoteItem) {
+            $categoryIds = $quoteItem->getProduct()->getCategoryIds();
+            $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
+            $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
+            $subCategories = $category->getChildrenCategories();
+            $this->saveLog('AdditionalOptions');
+
+            if (count($subCategories) > 0) {
+                $subCategorieIds = [];
+                foreach ($subCategories as $subCategorie) {
+                    $subCategorieIds[] = $subCategorie->getId();
+                }
+                $matchValue = array_intersect($subCategorieIds, $categoryIds);
+                $this->saveLog('Match Category Ids');
+                $this->saveLog($matchValue);
+                if (!empty($matchValue)) {
+                    $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                    $options = $optionCollection->getOptionsByItem($quoteItem);
+                    $additionalOptions = [];
+                    foreach ($options as $option) {
+                        if ($option->getCode() === 'additional_options') {
+                            $additionalOptions = $this->_json->unserialize($option->getValue());
+                        }
+                    }
+                    $this->saveLog('additionalOptions');
+                    $this->saveLog($additionalOptions);
+                    if (!empty($additionalOptions)) {
+                        $validatePostData = $this->validatePostData($additionalOptions);
+                        if ($validatePostData) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Validate the add to cart request
+     */
+    protected function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+        ) {
+            $validate = true;
+        }
+        return $validate;
     }
 
     /**

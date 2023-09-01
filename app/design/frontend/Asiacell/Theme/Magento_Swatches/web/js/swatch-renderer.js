@@ -515,6 +515,20 @@ define([
                             }
                         });
                     }
+                } else {
+                    if ($('.asiacell-table-product-list').length) {
+                        clearInterval(interval);
+                        var swatchLength = $('.swatch-attribute').length;
+                        if(swatchLength >= 1){
+                            var count = 0;
+                            $.each(itemCode, function (index, value) {
+                                if($('.swatch-attribute').hasClass(value)){
+                                    $('.swatch-attribute.'+value+' '+'.swatch-option').first().click();
+                                    $('.swatch-attribute.'+value).first().click();
+                                }
+                            });
+                        }
+                    }
                 }
             }, 1000);
         },
