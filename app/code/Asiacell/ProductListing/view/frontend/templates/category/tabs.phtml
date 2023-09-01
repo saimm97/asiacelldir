@@ -10,6 +10,7 @@
     ?>
     <ul>
         <li><a href="<?php echo $block->getBaseUrl()."asiamall"?>" class="tab-a sim-tab <?php echo (strpos($currentUrl, 'asiamall-cat.html')== false) ? 'active-a' : ''; ?>" data-id="buysim"><?=$block->escapeHtml(__('Buy Sim')) ?></a></li>
-        <li><a href="<?php echo $block->getBaseUrl().'asiamall-cat.html?cat='.$categoryId; ?>" class="tab-a device-tab <?php echo (strpos($currentUrl, 'asiamall-cat.html') == true) ? 'active-a' : ''; ?>" data-id="devices"><?=$block->escapeHtml(__('Devices')) ?></a></li>
+        <?php /* ?><li><a href="<?php echo $block->getBaseUrl().'asiamall-cat.html?cat='.$categoryId; ?>" class="tab-a device-tab <?php echo (strpos($currentUrl, 'asiamall-cat.html') == true) ? 'active-a' : ''; ?>" data-id="devices"><?=$block->escapeHtml(__('Devices')) ?></a></li><?php */ ?>
+        <li><a href="<?php echo $block->getBaseUrl().'asiamall-cat.html?cat='.$categoryId; ?>" class="tab-as device-tabs <?php echo (strpos($currentUrl, 'asiamall-cat.html') == true) ? 'active-a' : ''; ?>"><?=$block->escapeHtml(__('Devices')) ?></a></li>
     </ul>
 </div>

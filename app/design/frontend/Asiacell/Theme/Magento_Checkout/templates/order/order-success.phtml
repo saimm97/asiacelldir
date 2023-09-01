@@ -128,10 +128,10 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                     <div class="order-info-container col col-12">
                         <div class="dashed-border"></div>
                         <div class="row row-cols-1 row-cols-lg-2">
-                            <div class="col col-7">
+                            <div class="col col-4">
                                 <div class="order-info-title pit-total"><?= __("Total") ?></div>
                             </div>
-                            <div class="col col-5 text-align-right">
+                            <div class="col col-8 text-align-right">
                                 <span class="order-info-data final-price"><span><?= $priceHelper->currency($order->getBaseGrandTotal(), true, false); ?></span></span>
                             </div>
                         </div>
