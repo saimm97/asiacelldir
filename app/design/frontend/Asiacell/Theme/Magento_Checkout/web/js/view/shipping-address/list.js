@@ -60,7 +60,18 @@ define([
 
         /** @inheritdoc */
         initChildren: function () {
-            _.each(addressList(), this.createRendererComponent, this);
+            var uniqueAddresses = addressList().filter(function (address, index, self) {
+                return self.findIndex(function (other) {
+                    return (
+                        other.countryId === address.countryId &&
+                        other.regionCode === address.regionCode &&
+                        other.city === address.city &&
+                        other.postcode === address.postcode &&
+                        other.telephone === address.telephone
+                    );
+                }) === index;
+            });
+            _.each(uniqueAddresses, this.createRendererComponent, this);
 
             return this;
         },
