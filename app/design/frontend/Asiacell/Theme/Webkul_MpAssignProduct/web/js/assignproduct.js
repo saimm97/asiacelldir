@@ -338,7 +338,7 @@ define([
                                             }
                                         }
                                         if (typeof jsonResult[product_id] != "undefined") {
-                                            $(this).find(".wk-ap-product-price").html(symbol+jsonResult[product_id][id]['price']);
+                                            //$(this).find(".wk-ap-product-price").html(symbol+jsonResult[product_id][id]['price']);
                                             var qty = jsonResult[product_id][id]['qty'];
                                             if (qty <= 0) {
                                                 var avl = $.mage.__("OUT OF STOCK");
@@ -412,7 +412,7 @@ define([
                         var id = $(this).attr("data-id");
                         if (id) {
                             $(this).find(".wk-ap-action-col").html('');
-                            $(this).find(".wk-ap-product-price").html(symbol+min_price[id]);
+                            //$(this).find(".wk-ap-product-price").html(symbol+min_price[id]);
                             if (qty[id]) {
                                 $(this).find(".wk-ap-product-avl").html($.mage.__("IN STOCK"));
                             } else {
