@@ -39,7 +39,7 @@
                 </address>
                 <div class="store-map-url">
                     <!-- ko if: storeAddress().storemapurl -->
-                    <a target="_blank" class="" data-bind="attr: {href: storeAddress().storemapurl}"><span data-bind="i18n: 'View Store on Google Map >>'"></span></a>
+                    <a target="_blank" class="" data-bind="attr: {href: storeAddress().storemapurl}"><img data-bind="attr: { src: require.toUrl('images/googlemap.png') }" /></span></a>
                     <!-- /ko -->
                 </div>
             </div>

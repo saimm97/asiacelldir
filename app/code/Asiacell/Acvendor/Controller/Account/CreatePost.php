@@ -25,7 +25,6 @@ use Magento\Framework\App\Request\InvalidRequestException;
  */
 class Createpost extends Action implements CsrfAwareActionInterface
 {
-    
      /**
      * @var AccountRedirect
      */
@@ -94,6 +93,22 @@ class Createpost extends Action implements CsrfAwareActionInterface
      * @var \Magento\Framework\Api\DataObjectHelper
      */
     protected $dataObjectHelper;
+
+    /**
+     * @inheritDoc
+     */
+    public function createCsrfValidationException(RequestInterface $request): ?InvalidRequestException 
+    {
+        return null;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
+    }
 
     /**
      * @param Context          $context
@@ -231,23 +246,6 @@ class Createpost extends Action implements CsrfAwareActionInterface
     }
 
     /**
-     * @inheritDoc
-     */
-    public function createCsrfValidationException(
-        RequestInterface $request
-    ): ?InvalidRequestException {
-        return null;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function validateForCsrf(RequestInterface $request): ?bool
-    {
-        return true;
-    }
-
-    /**
      * BecomesellerPost action.
      *
      * @return \Magento\Framework\Controller\Result\RedirectFactory
@@ -263,12 +261,12 @@ class Createpost extends Action implements CsrfAwareActionInterface
         //print_r($attacheData); exit;
         if ($this->getRequest()->isPost()) {
            try{
-                if (!$this->_formKeyValidator->validate($this->getRequest())) {
+                /*if (!$this->_formKeyValidator->validate($this->getRequest())) {
                     return $this->resultRedirectFactory->create()->setPath(
                         'marketplace/account/create',
                         ['_secure' => $this->getRequest()->isSecure()]
                     );
-                }
+                }*/
                 $fields = $this->getRequest()->getParams();
                 $profiletitle = $this->_objectManager->create(
                         'Webkul\Marketplace\Model\Seller'
