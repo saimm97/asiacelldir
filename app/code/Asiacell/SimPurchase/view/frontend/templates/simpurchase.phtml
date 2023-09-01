@@ -388,12 +388,11 @@
                 var classid = $(this).attr("data-value");;
                 $(".user-sim-classid").val(classid);
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
-                getNumbers(ele,'free',pid,search_val,classid);
+                //getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
                 //$('.spcat_content.tab-active').find('.sp_order_summary').show();
-                $('.back_proceed_buttons').hide();
             });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content.tab-active').find('.cat_pro_details').hide();
@@ -791,7 +790,8 @@
                                 var selectedPaymentOption = $('.sp_proceed').closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked")
                                 if(simPurchaseOpt=='reservation' && selectedPaymentOption.is('#cash_opt')){
                                     var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
-                                    window.location.href = redirectUrl;
+                                    //window.location.href = redirectUrl;
+                                    window.location.href = urlBuilder.build('checkout/cart');
                                 }else{
                                     window.location.href = urlBuilder.build('checkout/cart');
                                 }
