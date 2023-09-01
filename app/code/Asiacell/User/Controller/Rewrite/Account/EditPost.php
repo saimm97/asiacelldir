@@ -6,7 +6,6 @@
  */
 
 namespace Asiacell\User\Controller\Rewrite\Account;
-
 use Magento\Customer\Api\Data\CustomerInterface;
 use Magento\Customer\Model\AddressRegistry;
 use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterface;
@@ -36,7 +35,7 @@ use Magento\Framework\Phrase;
  * Class EditPost
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-class EditPost extends \Magento\Customer\Controller\Account\EditPost
+class EditPost extends \Magento\Customer\Controller\Account\EditPost implements CsrfAwareActionInterface
 {
     /**
      * Form code for data extractor
@@ -216,7 +215,7 @@ class EditPost extends \Magento\Customer\Controller\Account\EditPost
                     $isPasswordChanged
                 );
                 $this->dispatchSuccessEvent($customerCandidateDataObject);
-                $this->messageManager->addSuccess(__('You saved the account informationssssss.'));
+                $this->messageManager->addSuccess(__('You saved the account informations.'));
                 return $resultRedirect->setPath('customer/account');
             } catch (InvalidEmailOrPasswordException $e) {
                 $this->messageManager->addErrorMessage($this->escaper->escapeHtml($e->getMessage()));
