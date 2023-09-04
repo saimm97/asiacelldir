@@ -32,13 +32,12 @@
                         <!-- ko template: getTemplate() --><!-- /ko -->
                     <!-- /ko -->
 
-                    <!-- ko if: !window.location.search.includes('simswap=true') -->
                     <div id="checkout-payment-method-load" class="opc-payment" data-bind="visible: isPaymentMethodsAvailable">
                         <!-- ko foreach: getRegion('payment-methods-list') -->
-                            <!-- ko template: getTemplate() --><!-- /ko -->
+                        <!-- ko template: getTemplate() --><!-- /ko -->
                         <!-- /ko -->
+                        <span data-bind="visible: triggerDeliveryMethod"></span>
                     </div>
-                    <!-- /ko -->
 
                     <div class="no-quotes-block" data-bind="visible: isPaymentMethodsAvailable() == false">
                         <!-- ko i18n: 'No Payment method available.'--><!-- /ko -->

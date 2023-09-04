@@ -43,7 +43,11 @@ define([
         isVisible: ko.observable(quote.isVirtual()),
         quoteIsVirtual: quote.isVirtual(),
         isPaymentMethodsAvailable: ko.computed(function () {
+            // return paymentService.getAvailablePaymentMethods().length > 0 && !window.location.search.includes('simswap=true');
             return paymentService.getAvailablePaymentMethods().length > 0;
+        }),
+        triggerDeliveryMethod: ko.computed(function () {
+            $('#cashondelivery').trigger('click');
         }),
         isCustomerLoggedIn: customer.isLoggedIn,
 
@@ -74,14 +78,14 @@ define([
                 stepNavigator.setHash('shipping');
             } else {
                 if(window.location.search.includes('simswap=true')){
-                    let simswapPaymentMethod = 'cashondelivery';
                     let simswapShippingMethod = '';
                     if (window.location.search.includes('storepickup=true')){
                         simswapShippingMethod = 'storepickup_storepickup';
                     }else{
                         simswapShippingMethod = 'delivery_fee_delivery_fee';
                     }
-                    quote.paymentMethod(simswapPaymentMethod);
+
+                    quote.paymentMethod('cashondelivery');
                     quote.shippingMethod(simswapShippingMethod);
                 }
                 getPaymentInformation().done(function () {
