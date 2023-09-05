@@ -54,7 +54,7 @@
                 <?php $add_count++;
                 $class = '';
                 if ($add_count > 3) {
-                    $class = 'd-none';
+                    $class = 'd-nonee';
                 }
                 ?>
                 <div class="box box-address-additional address-box <?php echo $class; ?>">
@@ -117,18 +117,18 @@
             $('.address-box:gt(2)').addClass('d-none');
             $(this).addClass('d-none');
         });
-//        $(window).scroll(function(){
-//            if ($(window).width() < 767) {
-//                $('.addressslidermob').owlCarousel({
-//                loop:false,
-//                margin:15,
-//                nav:false,
-//                dots:true,
-//                autoplay:false,
-//                autoplayHoverPause:false,
-//                items: 1
-//                });
-//            }
-//        });
+        $(window).scroll(function(){
+           // if ($(window).width() < 767) {
+                $('.addressslidermob').owlCarousel({
+                loop:false,
+                margin:15,
+                nav:false,
+                dots:true,
+                autoplay:false,
+                autoplayHoverPause:false,
+                items: 3
+                });
+            //}
+        });
     });
 </script>

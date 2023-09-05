@@ -50,13 +50,13 @@ class Check extends Action
      * @param JsonFactory $resultJsonFactory
      */
     public function __construct(Context $context,
-                                PageFactory $resultPageFactory,
-                                JsonFactory $resultJsonFactory,
-                                AccountManagementInterface $customerAccountManagement,
-                                StoreManagerInterface $storeManager,
-                                \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
-                                \Webkul\Marketplace\Helper\Data $helperData,
-                                \Magento\Customer\Model\Customer $customer)
+    PageFactory $resultPageFactory,
+    JsonFactory $resultJsonFactory,
+    AccountManagementInterface $customerAccountManagement,
+    StoreManagerInterface $storeManager,
+    \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
+    \Webkul\Marketplace\Helper\Data $helperData,
+    \Magento\Customer\Model\Customer $customer)
     {
 
         $this->_resultPageFactory = $resultPageFactory;
@@ -103,6 +103,7 @@ class Check extends Action
         if (!empty($mobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
             $coll=$collection->getData();
+            //print_r($coll);
             if (!empty($coll)) {
                 if ($isVendor == 1) {
                     $_customerid=$coll['entity_id'];
@@ -115,17 +116,18 @@ class Check extends Action
                         $message= __("Seller is not Approved");
                     }
 
-                }else{
+                }else{ 
                     if ($coll['entity_id']) {
                         $result=true;
                         $message= "";
                     }
                 }
-                //exit();
-            }else{
-                $result=true;
-                $message= "";
+                
+            }else{ 
+                $result=false;
+                $message= __("Seller not registered.Please Register");
             }
+            
             $resultJson->setData(['customer' => $result,'message' => $message ]);
         }
 

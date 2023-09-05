@@ -16,13 +16,23 @@ define([
 
       $('.editfieldemail').hide();
       $('.savedataemail').hide();
+       $('.emailcancel').hide();
       $(document).on('click','.profileeditemail',function(){
           $(this).hide();
           $(this).parents('.field').find('.editfieldemail').show();
           $(this).parents('.field').find('.savedataemail').show();
+          $(this).parents('.field').find('.emailcancel').show();
           $(this).parents('.field').find('.userdataemail').hide();
 
         });
+      $('.emailcancel').click(function(e) {
+         $('.savedataemail').hide();
+         $('.emailcancel').hide();
+         $('.editfieldemail').hide();
+         $('.profileeditemail').show();
+         $('.userdataemail').show();
+
+      });  
       $("#savedataemail").click(function(e) {
                 //e.preventDefault();
                 var siteurl = url.build('user/index/changeuseremail');
@@ -31,15 +41,15 @@ define([
                 var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{3,4})+$/;
                 $(".error").remove();
                 if (!regex.test(newemail)) {
-                   $('#editfieldemail').after('<span class="error">Please add valid email</span>');
+                   $('#editfieldemail').html('<span class="error message">Please add valid email</span>');
                   return false;
                 }
                 if(newemail == "") {
-                  $('#editfieldemail').after('<span class="error">Email is required</span>');
+                  $('#editfieldemail').html('<span class="error message">Email is required</span>');
                   return false;
                 }
                 if (newemail == old_email) {
-                  $('#editfieldemail').after('<span class="error">Please update email</span>');
+                  $('#editfieldemail').html('<span class="error message">Please update email</span>');
                   return false;
                 }
                 var checkemail=checkCustomerEmail();
@@ -80,31 +90,31 @@ define([
             var otp4 = $('#myinputs4').val();
 
             if (otp1 == "") {
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp2 == "") {
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp3 == "") {
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             if (otp4 == "") {
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
                 return false;
             }
             var otp = otp1 + otp2 + otp3 + otp4;
             if ($('#otp_timers').text() == $.mage.__("EXPIRED")) {
                 $('.resend_otps').removeClass('disabled');
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("OTP expired.")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("OTP expired.")}</span>`);
                 return false;
             } else {
                 if (otp != "" && $.isNumeric(otp) && otp > 0) {
                     validatesOtpEmail(otp);
                 } else {
-                    $('.otp-fields-box').after(`<span class="error">${$.mage.__("Please enter a valid number.")}</span>`);
+                    $('.otp-fields-box').after(`<span class="error message">${$.mage.__("Please enter a valid number.")}</span>`);
                 }
             }
 
@@ -205,13 +215,13 @@ define([
                 var emailregister=$('#emailregister').val();
                 $(".error").remove();
                 if(currentpassword == "" || newpassword== "" || confirmpassword== "") {
-                  $('#currentpassword').before('<span class="error">All field is required</span>');
+                  $('#currentpassword').before('<span class="error message">All field is required</span>');
                   return false;
                 }else if(currentpassword==newpassword){
-                    $('#password').after('<span class="error">New password is seems like currentpassword</span>');
+                    $('#password').after('<span class="error message">New password is seems like currentpassword</span>');
                   return false;
                 }else if(confirmpassword!==newpassword){
-                    $('#password-confirmation').after('<span class="error">Confirm password doesnt match</span>');
+                    $('#password-confirmation').after('<span class="error message">Confirm password doesnt match</span>');
                   return false;
                 }
                 var password_regex1=/[A-Z]{3}([0-9]{1,4})?|[A-Z]{1,3}/i;
@@ -222,7 +232,7 @@ define([
                 console.log(password_regex3.test(confirmpassword));
                 if(confirmpassword.length<8 || password_regex1.test(confirmpassword)==false || password_regex2.test(confirmpassword)==false || password_regex3.test(confirmpassword)==false)
                  {
-                  $('#password-confirmation').after('<span class="error">Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character</span>');
+                  $('#password-confirmation').after('<span class="error message">Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character</span>');
                   return false;
                  } 
            $.ajax({
@@ -267,7 +277,7 @@ define([
         $(".error").remove();
         $("#nameresponce6").html('');
         if (nationality == "") {
-            $('#manual-entry-nationality').after('<span class="error">nationality  is required</span>');
+            $('#manual-entry-nationality').after('<span class="error message">nationality  is required</span>');
             return false;
         }
         $.ajax({
@@ -320,7 +330,7 @@ define([
         $(".error").remove();
         $("#nameresponce6").html('');
         if (mobilenumber == "") {
-            $('#mobile_number').after('<span class="error">mobile number is required</span>');
+            $('#mobile_number').after('<span class="error message">mobile number is required</span>');
             return false;
         }
         var ccode = $("#country_code").val();
@@ -335,7 +345,7 @@ define([
         var old_country_code = $("#old_country_code").val();
         old_mobile = old_country_code + old_mobile;
         if (cmobilenumber == old_mobile) {
-            $('#mobile_number').after('<span class="error">Please first update mobile number.</span>');
+            $('#mobile_number').after('<span class="error message">Please first update mobile number.</span>');
             return false;
         }
         var checkmobile=checkCustomerMobile(); console.log(checkmobile);
@@ -349,31 +359,31 @@ define([
         var otp4 = $('#myinputs4').val();
 
         if (otp1 == "") {
-            $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+            $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
             return false;
         }
         if (otp2 == "") {
-            $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+            $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
             return false;
         }
         if (otp3 == "") {
-            $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+            $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
             return false;
         }
         if (otp4 == "") {
-            $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
+            $('.otp-fields-box').after(`<span class="error message">${$.mage.__("otp is required")}</span>`);
             return false;
         }
         var otp = otp1 + otp2 + otp3 + otp4;
         if ($('#otp_timers').text() == $.mage.__("EXPIRED")) {
             $('.resend_otps').removeClass('disabled');
-            $('.otp-fields-box').after(`<span class="error">${$.mage.__("OTP expired.")}</span>`);
+            $('.otp-fields-box').after(`<span class="error message">${$.mage.__("OTP expired.")}</span>`);
             return false;
         } else {
             if (otp != "" && $.isNumeric(otp) && otp > 0) {
                 validatesOtp(otp);
             } else {
-                $('.otp-fields-box').after(`<span class="error">${$.mage.__("Please enter a valid number.")}</span>`);
+                $('.otp-fields-box').after(`<span class="error message">${$.mage.__("Please enter a valid number.")}</span>`);
             }
         }
 
@@ -419,7 +429,7 @@ define([
         clearInterval(interval);
         document.getElementById("otp_timers").innerHTML = "";
         $('.resend_otps').addClass('disabled');
-        var mobilenumber = jQuery('#old_mobile').val();
+        var mobilenumber = jQuery('#mobile_number').val();
         var countrycode = jQuery("#country_code").val();
         var cmobilenumber = mobilenumber;
         var ccode = $("#country_code").val();
