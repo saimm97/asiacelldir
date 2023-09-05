@@ -35,7 +35,7 @@ use Magento\Framework\Phrase;
  * Class EditPost
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-class EditPost extends \Magento\Customer\Controller\Account\EditPost implements CsrfAwareActionInterface
+class EditPost extends \Magento\Customer\Controller\Account\EditPost implements CsrfAwareActionInterface, HttpPostActionInterface
 {
     /**
      * Form code for data extractor
@@ -177,7 +177,7 @@ class EditPost extends \Magento\Customer\Controller\Account\EditPost implements 
      */
     public function validateForCsrf(RequestInterface $request): ?bool
     {
-        return null;
+        return true;
     }
 
     /**
