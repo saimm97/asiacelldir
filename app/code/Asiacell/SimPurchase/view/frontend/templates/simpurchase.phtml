@@ -88,7 +88,7 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                                <span class="price"><?= $simPriceWithouturrency. " ".$currencyCode; ?></span>
+                                                                <span class="price"><?=$simPriceWithCurrency?></span>
                                                                 <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
                                                             </span>
                                                         </span>
