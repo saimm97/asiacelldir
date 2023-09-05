@@ -1,0 +1,6706 @@
+File Name: /wp-content/uploads/2022/11/IMGE-NP-Patelco-Member.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_DL-Patelco-Member-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_JF-Patelco-Member.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_LB-Patelco-Member-1-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_DL-Patelco-Member.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/cropped-logo-1-180x180.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2022/11/cropped-logo-1.png
+
+
+
+File Name: /wp-content/uploads/2022/11/cropped-logo-1-192x192.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2022/11/cropped-logo-1.png
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_LB-Patelco-Member.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/cropped-logo-1-270x270.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2022/11/cropped-logo-1.png
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_SW-Patelco-Member.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/cropped-logo-1-32x32.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2022/11/cropped-logo-1.png
+
+
+
+File Name: /wp-content/uploads/2022/11/IMGE_What-Affects-My-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/cropped-logo-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/logo-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/low_rate-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/low_rate-e1681396785547.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/low_rate-e1681397050256.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/low_rate-e1681397026981.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2022/11/phone_img-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0101auto.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0102handmoney-bag-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0102handmoney-bag.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0102handmoney-bag-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0104home04.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0104home03.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0106credit-card-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0108mobile-wcircle-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0110ATM-wcircle-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0108mobile-wcircle-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0110ATM-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0121computer-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0110atm-wcircle-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0208airplane-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0204percent.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0217schedulecirclecheck.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0222membertableteammember-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0219fingerprint-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0307membercomment-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0307membercomment.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0308handdollarsign-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0401triangleexclamationbell-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0413computerlock.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0402paperlines-wcircle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0510fraudhandcreditcard.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0513handphonelock-2-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0511computerscams.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/0512securitykey.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/431284502-image_pure_secured_credit_card_hi_res-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/431284502-image_pure_secured_credit_card_hi_res-3.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/431284525-image_progress_student_credit_card_hi_res-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/FindAdvisor-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/431284686-image_points_rewards_credit_card_hi_res-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_InterestChecing.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_Checking-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_Checking2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_Regular_Savings.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_MoneyMarket.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Teens.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Hero-Image_Share-certificates.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_27-Creative-Ways-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_401k-Benefits-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_401k-Benefits.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_27-Creative-Ways.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Balancing-Saving.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Balancing-Saving-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Credit-Cards-101-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Credit-Cards-101-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Credit-Cards-101.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_How-Much-Do-I-Need-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_How-Much-Do-I-Need.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_How-Much-Do-I-Need-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Media_Press.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Module2_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Module2_K-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_ModuleD.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_ModuleF-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_ModuleF.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Module_K-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Module_K-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Payday-Loan-Alternatives-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Right_savings.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Payday-Loan-Alternatives.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Save-on-Gas.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Save-on-Gas-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Saving-for-Retirement-and-College-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Saving-for-Retirement-and-College.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Saving-for-Retirement-and-College-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Should-I-Save-Up-1-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Should-I-Save-Up-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Should-I-Save-Up-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Should-I-Save-Up-3.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Should-I-Save-Up.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Teens_ModuleD.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_TEEN_Updated.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Ways-to-Save-Money-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Teens_ModuleF.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_What-Affects-My-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_Ways-to-Save-Money.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_What-Affects-My.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_What-Affects-My-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_What-is-a-Financial-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_What-is-a-Financial.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_learningmore2340X889.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_staying_cyber_safe_360X360-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_lifestyle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_staying_cyber_safe_360X360.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_top_scams_360X360.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IMGE_top_scams_360X360-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/IN_footer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Image_Easy-Access_updatedV2-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Image_Easy-Access_updatedV2-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Image_Easy-Access_updatedV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Image_Setup_Automatic_Savings-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Image_Setup_Automatic_Savings.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/LOGO_EHO_BLACK_TRANSPARENT_LARGE.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Logo_footer-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/MoneyMarket_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/MoneyMarket_Module_H-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Points_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/SendUsMessage-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Share_Certificates_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Share_Certificates_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/cropped-Logo_footer-1-180x180.jpg
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/03/cropped-Logo_footer-1.jpg
+
+
+
+File Name: /wp-content/uploads/2023/03/WhoWeArejpg-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/Which_account_is-right.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/cropped-Logo_footer-1-192x192.jpg
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/03/cropped-Logo_footer-1.jpg
+
+
+
+File Name: /wp-content/uploads/2023/03/cropped-Logo_footer-1-270x270.jpg
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/03/cropped-Logo_footer-1.jpg
+
+
+
+File Name: /wp-content/uploads/2023/03/credit_Cards_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/WhoWeArejpg.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/cropped-Logo_footer-1-32x32.jpg
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/03/cropped-Logo_footer-1.jpg
+
+
+
+File Name: /wp-content/uploads/2023/03/cropped-Logo_footer-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/eye-password-hide-new-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/email_footer-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/eye-password-hide-new.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/eye-password-show-new-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/eye-password-show-new.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/facebook_footer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/fee-schedule.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/insured_by_ncua.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/member-handbook.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/member_owned.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/member_owned-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/patelco-header-logo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/pinterest_footer-2.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/privacyoptions-1-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/save_secure.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/privacyoptions-1-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/secure_digital_access.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/twitter_footer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/video-1-1.mp4
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/youtube_footer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/03/zero_liability.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0101auto.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0102handmoney-bag-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0104home-wcircle04-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0104home-wcircle04.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0104home04.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0107share-certificate-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0106credit-card.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0107share-certificate-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0107share-certificate-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0108mobile-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0109mobile-app-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0109mobile-app-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0110ATM-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0113hand-snap-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0115memberlaptopdollar-sign-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0115memberlaptopDollarNewColors-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0115memberlaptopdollarsign-e1681395875833.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0115memberlaptopdollarsign.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0118bill-pay-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0115memberlaptopdollarsign.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0118bill-pay-e1681396429897.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0118bill-pay.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0118billpay.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0118bill-pay.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0121computer-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0122check-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0121computer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0122check.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0204percent-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0203memberstar.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0208airplane-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0210team-memberquestionmarkNewColors-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0211handmoney-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0210teammemberquestionmark.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0211handmoney-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0212laptopmobilelogo-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0212laptopmobilelogo-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0212laptopmobilelogo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0213badgecheck.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0214portfoliopercent-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0215zero-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0214portfoliopercent-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0217schedulecirclecheck-wcircle-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0215zero-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0217schedulecirclecheck-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0217schedulecirclecheck-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0217schedulecirclecheck-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0218handdollarsign-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0218handdollarsign-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0219fingerprint.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0222membertableteammember-wcircle-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0222membertableteammember-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0222membertableteammember-wcircle-2-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0222membertableteammember-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0301lock.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0222membertableteammember.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0302handdollar-sign-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0306magnifyig-glass-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0305mail-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0307membercomment-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0307membercomment.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0307membercommentNewColors.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0311thumbsup-wcircle-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0309handbadgelock-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0311thumbsup-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/0402paperlines-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/ADU-HELOC-program-disclosure.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/ATM-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/ATM_Galore.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Adjustable_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Adjustable_Module_J-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/AllHomeLoans_Module_F.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/AutoLoans_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Budgeting_Money.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Couple-laughing-while-outside_Module-I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Couple-looking-at-laptop-smiling_Module-H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Debit-Card-Benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Credit-Card-Disclosure.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Debit_mastercard-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Debit_mastercard.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Education_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Family-on-hike-section-K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/EquityLoan_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Father-and-Son-at-soccer-game_Module-K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Family-working-on-puzzle-Section-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Father-and-son-with-kite-Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/FirstTime_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/FirstTime_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/FixedRate_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Free_Direct_Deposit-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Friends-riding-bicycles-Section-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Free_Direct_Deposit.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/HELOC_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/HSA_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_AutiLoanRefi-copy-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/HELOC_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Boat-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_DeptConsolidation.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Education.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_FirstTime.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_EquityLoan.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_HELOC.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_HSA.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_HomeSerch.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Holiday.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_MortgagePreApproval.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Mortgages-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Mortgages-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Motorcycle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Mortgages.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_NewAutoV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Points.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Progress.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_PureV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Refinance.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_S2S.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_RecreationalVehicle2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-Image_Secured.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Hero-UsedAuto_Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/HeroImageIRA.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Home-Equity-Compare_Module_H-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Home-equity-compare-page-resizedModuleJ.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/HomeSearch_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/How_Much_Allowance.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_ADU_HELOC-Hero-Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_AutiLoans_module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Auto_Refinance_module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Banner_Rates.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Auto_Refinance_module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Boat_SectionH.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_ContactUs_2100-x-1018.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_DeptConsolidation_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Boat_SectionK.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HELOC_M101-2023-3.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_EqutyLoan_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HELOC_module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HERO-CrediT_Debit.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HERO-HardshipAssistanceV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HERO-levelup.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HSA_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_HOME_HERO.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Holiday_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Holiday_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_IRA-SectionJ.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Left_checking-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Left_debit_credit-card-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Left_online-banking.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Left_online-banking-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Manage_your_loan.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_ModuleD-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Module_J-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Mortgage_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Module_K-3.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Motorcycle_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_New_Auto_module_new_J-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_NewAuto_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Points_module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Progress_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Recommended-resources-module.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_RecreationalVehicle_ModuleK.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Recommended_resourses.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Refinance_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_RecreationalVehicle_SectionD.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Right_auto_personal-loan-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Refinance_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Secured_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_TEENModule-H-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_Right_savings-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_UsedAuto_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_financial-coaching.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_investment-advice.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_member-support_account-services_flipped.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGE_levelup_ModuleJ.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/IMGEmembersupportdebitandcreditcardservices-flipped.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Image_AppStore.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Image_GooglePlay.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Image_AppStore.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Image_Main_v2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Image_GooglePlay.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/M101-Right-Image-with-Desc-and-CTA-Pure_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Logo_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/M100-Reg-Saving-Account-IMGE_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/MasterCard_Protection-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Mom-and-daughter-gardening_module-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/MortgagePreApproval_Module_H-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/MasterCard_Protection.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/MortgagePreApproval_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Mortgages_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Motorcycle_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Overdraft_protection-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Overdraft_protection.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Passage-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Passage-guide-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/People-in-a-meeting-on-laptop_Module-D.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Patelco-Student-Checking-Video-Reel-Thumbnail.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Points-guide-to-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Points-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Person-on-iPad-smiling-Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Progress-student-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Progress-student-guide-to-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Progress_Auto_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Progress_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Purchase_Price_Protection-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Pure-guide-to-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Purchase_Price_Protection.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Pure-secured-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Pure-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Secured_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Two-people-in-business-meeting-office-Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Which_account_is-right-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/Understand_you_Personal_Expence.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/airplane-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/card-text-alerts-FAQs.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1-180x180.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1.png
+
+
+
+File Name: /wp-content/uploads/2023/04/chatbot-IMGE_ContactUs_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1-192x192.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1.png
+
+
+
+File Name: /wp-content/uploads/2023/04/consumer-loan-financial-hardship-assistance-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1-270x270.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1.png
+
+
+
+File Name: /wp-content/uploads/2023/04/credit-card-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/contact.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1-32x32.png
+
+Errors:
+	- Skipping intermediate image because original file is being imported from /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1.png
+
+
+
+File Name: /wp-content/uploads/2023/04/cropped-favicon-icon-70x70-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/favicon-icon-70x70-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/free_to_join.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/handdollarsign-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/icon-arrow-down-hires.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/insured_by_ncua.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/icon_right_arrow_carat.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/locations.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/membertableteammember-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/mobile-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/on_your_schedule.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/other-inquiries-IMGE_ContactUs_phone_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/patelco-passage-rewards-program-terms-and-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/patelco-points-rewards-program-terms-and-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/rates.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/recreational_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/secure_digital_access.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/you_come_first.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/04/zero_liability.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0101auto-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0104home-wcircle03.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0104home03-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0114umbrella-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0114umbrella.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0116memberrectangle-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0206handmember-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0207star-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0210teammemberquestionmark-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0211handmoney-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0212laptopmobilelogo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0218handdollarsign.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0220handsheart-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0221memberheart-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0222membertableteammember-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0301lock-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0311thumbsup-wcircle-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0308handdollarsign-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0313housearrowpercent-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0315contactlesspaying-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0413computerlock.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/0513handphonelock-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/2714.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ATM_Galore.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Annual-Report-latest.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/CCPA-Authorized-Agent-Form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Are-you-Retirement-Ready-Video_Module-I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/CCPA-Disclosure.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/CCPA-Minor-Consent-Form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Catherine_Pham.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Child-on-bike-with-father-Module-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Couple-at-the-beach-with-jeep_Section_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Couple-at-laptop-smiling-module-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Couple-on-iPad-SectionD.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Couple-walking-on-beach_SectionI.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Debit_mastercard.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/DebtProtection_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Debt-Protection.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Federal-Privacy-Notice.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Delmi_Hernandez_300x360_2022.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Family-watching-television_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/FindAdvisor.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/FinancialAdvisor.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Free_Direct_Deposit.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/GAP-Plus.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/GAP_Module_H-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/GAP_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-ADD_Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Auto_MBI.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-GAP.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_Debt.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_Alerts.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_Digital-wallets.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_MoneyMovement.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_MobileApp.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-Image_OLBEnroll.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-UsefulLinks_Digital-wallets.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero-vehicle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Hero_Image_1668X634_BillPay.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Account-Updates.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Auto-and-Personal-Loan-Support.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Credit-and-Debit-Card-Support.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Fraud.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Home-Loan-Consultant.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_IRA-Service.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Loan-Applications.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/ICON_Join-Patelco.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMAGE_FemaleMember1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMAGE_FemaleMember2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMAGE_MaleMember1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMAGE_MaleMember2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_700X700_Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_ADD_module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_BecomeAMember_large.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_BecomeAMember_sm.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Debt_Module_K-.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Debt_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_GAP_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Hero_Zelle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_INS-VID_module_I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Left_Wire-transfer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Left_online-Bill-Pay.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Left_transfer_money.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Life_insurance_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Member_Benefits_new-marquee.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Media_Press.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Phone_700X700_Image.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Request50_Phone_700X700_Image-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Right_Zelle.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Right_transferring-money.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Send_Raquel_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_SquareMobile-App.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Square_send_money.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_UsefulLinks_online-banking-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_Virtual-Branch-Video.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_ZelleVideo_1020X568.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_VirtualBranch.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_marquee_virtual_branch_2022-10.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_marquee_virtual_branch_2022-10-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_member-support_auto-and-personal-loans.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_property_insurance_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_member-support_home-loan-servicing.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/IMGE_vehicle_Module_K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Image_Mobile-app-SupportVideo_sm.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Joseph-Vitullo-headshot_web.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Manny_Johal.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/MasterCard_Protection.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Michael_Coholan_300_360.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Mechanical-Breakdown-Insurance.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Mother-and-Daughter-Couch-SectionF.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Patelco_Credit_Union_220X70.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Overdraft_protection.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Payback-guide-to-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Person-on-laptop_module-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/Purchase_Price_Protection.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/What_to_Do.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/domestic-wire-transfer-request-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/WhoWeArejpg.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/icon-mail.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/icon-print.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/icon-phone.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/international-wire-transfers.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m17-apple-pay-logo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m17-google-pay-logo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m17-samsung-pay-logo.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-STomescu_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-aadams_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-aheredia_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-ahitesman_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-aprasad_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-bblalock_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-avong_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-cdiaz_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-cphan_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-bnicoles_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-dhall_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-cwoehl_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-dlowe_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-ebadger_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-gcastillo_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-fwilliams_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-gdsouza_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-gknyazyan_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-hsiqueiros_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-gmelendez_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jgarcia_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jborbon_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jkrueger_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jgrewal_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jrpablo_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-jlong_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-khayden_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-kgoh_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-kluong_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-kpavlov_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-llow_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-ltinsley_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-mbudwal_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-msiano_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-nhernandez_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-rlu_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-pvallejo_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-sbarajas_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-sdiep_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-sgonzalez_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/m24-profile-short-wwang_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/member_owned.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/05/save_secure.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0116memberrectangle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0106credit-card-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0202side-droplogo-wcircle.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0120calculator-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0210teammemberquestionmark.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0203memberstar-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0211handmoney.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0212laptopmobilelogo.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0219fingerprint-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0307membercommentNewColors-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0312computerbadgecheck-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0312computerbadgecheck.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0312computerbadgecheck-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0401triangleexclamationbell-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0408checkalert.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0409dataalert.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0410creditscore.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0411creditcardalert.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0412phishing.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0501teacoffee-cup.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0502busstop.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0502busstop-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0510fraudhandcreditcard.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0511computerscams.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/2021-Annual-Report.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/0512securitykey.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/23_TrustedContact_Marquee_2340_890.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/A-young-couple-smiling-700x700-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/ATM_Galore.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/ATM.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Affidavit-of-Forgery.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/AccountServices.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Aimee_Jackson1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Alma_Tolentino.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Amanda_Johnson.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Anna_Macias.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/AmericanSignLanguage.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Annual-Meeting-Agenda.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Annual-Meeting-Minutes.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Annual-Meeting-Notice.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Are-you-Retirement-Ready-Video_Module-I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Automatic-Transfers-Incoming-Outgoing-ACH.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Beatriz_Lizaola.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Berkeley_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Brenda_Guerrero.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Blues-Brews-Patelco-thumbnail.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Brentwood_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Campbell_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Budgeting-in-a-High-Inflation-Environment_lrg.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Candice_Clark_Borrero.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Carl_Montgomery.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Castro_Valley_Front_1170x686-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Castro_Valley_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Change-of-Address.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Citrus_Heights_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Chris_Huynh.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Concord_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Construction-HELOC-program-disclosure.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Crickett_Luna.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/DBA-Account-Application.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Dad-and-son-at-amusement-park-section-K.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Daly_City_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Danville_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Designation-of-Beneficiary.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Deisherey_Ortega.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Direct-Deposit-Authorization.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Direct-Deposit-Authorization-1.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Dublin_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Elk_Grove_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Fairfield_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Espie_Valerio.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Family-walking-on-beach-with-kid-Section-A.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/FinancialAdvisor-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Folsom_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Fraud-Protection-Guide.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Fremont_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Gina_Goldsby.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-contribution-investment.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-Contribution-Eligibility.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-designation-of-beneficiary.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-mail-application-eligibility.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-employer-contribution.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-qualified-funding-distribution.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-mistaken-distribution-repayment.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-withdrawal-authorization.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/HSA-transfer-request.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Heather_Ratterman.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hayward_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_Checking-Support.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_BalanceTransfer.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_FixedRate.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_EducationSavings.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_IRASupport.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_HSA.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_RothIRA.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Hero-Image_SavingSupport.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMAGE_HERO_Patelco_atWork_main.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE700X700Resources-if-youve-been-scammed-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMAGE_Patelco_atWork_bottomV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_2100X1018_KYPIP.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE700X700Resources-if-youve-been-scammed.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_2340X890-Patelco-Resources-Marquee.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_700X700-Springfour.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_700X700_Protect-Your-Account-From-Fraud.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_AVATAR.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_CheckingSupport_Module_K-Recovered.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Education_Module-J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Education_Module-I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_FixedRate_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Fraud_Reporting_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Get-Started_V3new.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Leadership-Team_Discover-More-Patelco.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Module-I.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Module-I_Checking-Support.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Module-J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Module2_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_PatelcoNews_long.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_PlayThumbnail.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Rollover-copy.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_RothIRA_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Useful-Links_2100X670.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Webinars_large-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Webinars_large.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_Willsand-Trust2340x890.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_financial-statement-page-NEW-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_family.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_financial-wellness_fraud-center.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGE_financial-statement-page-NEW.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IN_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IMGEservice-in-action-new-video-thumbnail.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/IRA-Withholding.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Indemity-Agreement-1.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Indemity-Agreement.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Jason_Phillips.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Joey_Magpusao.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Joseph-Vitullo-headshot_web-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Kamran_Hazemi.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Kristy_Dolan.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Kevin_Wong.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Lafayette_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Linda-Low.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Language.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Livermore_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/M001-Marquee.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Marguerite_Hughley.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/M100-Branch-Appointments.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Marquee_Community2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Mary_Mashburn.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Martin_Weng.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Milpitas_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Money-Market-Plus-Marquee_2340890.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Money-Market-Plus-Account-Overview.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/NCUA-video-thumbnail.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Natasha_Williams.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/NSF-Protection.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Nazia_Malik.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Nicollette_Rhodes.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Novato_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Oakland_Clay_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Oakland_22nd_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Patelco-Blood-Drive_533-x-536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Patelco-Back-to-School_976-x-1072-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Patelco-Cycle-of-Hope_533-x-536v3.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Payback-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Payroll-Disbursement-1.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Person-on-laptop-with-coffee-Section-H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Payroll-Disbursement.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/PremiseParking.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Recommended_Resourses-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Quotes.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Recommended_Resourses.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Redwood_City_Front_1170x686-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Request-to-Close-Account.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Redwood_City_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Richard-Wada-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Robert_Bowen.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Robert_Gonzalez.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Roseville_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Rohnert_Park_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Roth-IRA-Contribution-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Roth-IRA-Withdrawal-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/SF_Main_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/SF_Sunset_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Sacramento_Fair_Oaks_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Bruno_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Jose_East_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Jose_Almaden_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Mateo_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Leandro_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/San_Ramon_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Santa_Clara_Front_1170x686-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Santa_Clara_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Santa_Rosa_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/SavingSupport_Module_J.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Savings_Support_Module_H-.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/SendUsMessage.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Shayan_Rahimi.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Social_Icon_2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/State-of-the-Credit-Union.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/SubwayStation.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Strategies-for-Tackling-Debt_sm.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Sunnyvale_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Tammy_Johnson.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Tax-Time-FAQs.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Tony_Roldan.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Traditional-IRA-Contribution-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Traditional-IRA-Withdrawal-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Universal-Signature-Card.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/WIFI.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/WheelchairAccessible.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Walnut_Creek_Front_1170x686.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Written-Statement-of-Unauthorized_Debit-ACH.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Which_account_is-right.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Wills-and-Trusts-CTA_700x700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2012.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/Yuri_Galdamez.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2014.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2013.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2016.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2015.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2017.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2018.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2020.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/annual-report-2019.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/elder-fraud-book.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/erin-signature.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/heloc-program-disclosure.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/facebook_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/icon-dot.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/icon-calender.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/icon-time.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-sactown-run.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-cycle-of-hope.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-story-financial-education-courses-community.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-story-meals-donations-care-families-impacted-wildfire.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-volunteering-open-heart.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m10-volunteering-foob-bank.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-ajeffers_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-bblalock_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-ccabey_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-dchaw_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-dfong.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-emendez_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-gknyazyan_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-fwilliams_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-gmelendez_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-gzillgitt_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-jparks_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-jriviera_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-ltinsley_300X364-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-kmajmundar_300x364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-mmorgan_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-rchen_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-phanelt_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-rmccormish_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-rolland_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-smakris_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-vrath_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/m24-profile-short-tscott_300X364.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/member-handbook-1.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/p502.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/member-handbook.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/patelco-payback-rewards-program-terms-and-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/pinterest_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/youtube_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0104home04.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/06/twitter_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0112portfolio.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0212laptopmobilelogo.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0211handmoney.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0213badgecheck-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0304badgelock-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0304badgelock-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Account-Services.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/0314locationlogo-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Affidavit-of-Forgery.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Affidavit-Declaration-for-Collection-of-Decedents-Account.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Auto-and-Personal-Loans.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Automatic-Transfers-Incoming-Outgoing-ACH.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Change-of-Address.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/DBA-Account-Application.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Debit-and-Credit-Services.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Designation-of-Beneficiary.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Direct-Deposit-Authorization.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Dormant-Account-FAQs.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/FindAdvisor.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Ezekiel_Perez.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-Contribution-Eligibility.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-contribution-investment.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-designation-of-beneficiary.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-employer-contribution.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-mail-application-eligibility.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-mistaken-distribution-repayment.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-transfer-request.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-qualified-funding-distribution.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/HSA-withdrawal-authorization.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Hero-Image_Mobile-app-SupportV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Hero-Image_OnlineLogin.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMAGE_workforce-benefits_757X382.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Hero-Image_PlusChecking.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMAGE_workforce-benefits_962X564_main.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_404Page.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_500-page.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_HMPG_BNR_FRCHK2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_Complaints.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_Patelco-maintenance.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_Sign-Out.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_Thumbnail_EV_360X360.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_SquareMobile-App.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_financial-statement-page-NEW.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IMGE_Trusted-Contact_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IRA-Withholding.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/IN_footer-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Image_Mobile-app-SupportVideo_sm.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Image_Easy-Access_updatedV2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Logo_footer.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/LOGO_EHO_BLACK_TRANSPARENT_LARGE-1.png
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Indemity-Agreement.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Mortgage-and-HELOC.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/NSF-Protection.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Manage_yourLoan.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Recommended_Resourses.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Payroll-Disbursement.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Request-to-Close-Account.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/SendUsMessage.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Roth-IRA-Withdrawal-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Roth-IRA-Contribution-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Termination-of-Joint-Owner.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Traditional-IRA-Contribution-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Universal-Signature-Card.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Traditional-IRA-Withdrawal-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/credit_Cards_Module_H.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/Written-Statement-of-Unauthorized_Debit-ACH.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/email_footer-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/facebook_footer-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/member-handbook.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/multifactor-authentication-steps.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/privacyoptions-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/pinterest_footer-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/twitter_footer-2.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/07/youtube_footer-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0103home-wcircle03.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0106credit-card-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0106credit-card-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0113hand-snap-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0113hand-snap-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0117circlerectangle-stacks-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0204percent-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0209locationmarker-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0210teammemberquestionmark-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0212laptopmobilelogo-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0213badgecheck-wcircle-1.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0216circlecheck-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/0310questionmark-wcircle.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Bottom_Ausundra.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Chris32923.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Hero-IMGE_Carsale.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/HeroImage_main.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_50-Bonus.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_Equity-Power-image_700X700.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_Apple_Podcasts_CTA.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_Family-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_EquityPower_1070X1072.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_LandingPage.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_ScoreUp-Credit-Builder.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_Spotify_Podcasts_CTA.svg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_Virtual-Branch-M101-left.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_ccshop.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_iHeart_square.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IMGE_plshop.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/IRA-Withholding-Election-form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/M100_Banner_1_2746x1092.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Marquee-Debra.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Money-Market-Plus-Account-Overview.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Patelco-Podcast-Marquee_976x1072.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Progress-student-guide-to-benefits.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Progress-student-terms-conditions.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E1_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E2_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E3_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E4_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E5_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E6_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E7_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E9_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/THUMB_STBC_E8_533x536.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Testimonial-Alicia.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Testimonial_Ausundra_1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Testimonials-Debra.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Testimonials-Nadeen.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Two-teenage-Patelco-members_Better-Landing-Page.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/Trusted-Contact-Authorization-Form.pdf
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/m1b-car-loan-2.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+
+File Name: /wp-content/uploads/2023/08/m1b-car-loan-1.jpg
+
+Errors:
+	- File already exists - upload skipped
+
+
+

@@ -13,10 +13,10 @@
     $currencyCode=$currency->getCurrencyCode();
     $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
     /** @var \Magento\Customer\ViewModel\Address\RegionProvider $regionProvider */
-    $prepaidClassId = '[{"CLASS_ID":6.0,"CLASS_NAME":"Regular-Normal","CLASS_NAME_EN":"Regular Line","CLASS_NAME_AR":"خط عادي","CLASS_NAME_KU":"هێڵی ئاسایی"},{"CLASS_ID":4.0,"CLASS_NAME":"Silver","CLASS_NAME_EN":"Silver","CLASS_NAME_AR":"فضي","CLASS_NAME_KU":"زیوی"},{"CLASS_ID":209.0,"CLASS_NAME":"Gold","CLASS_NAME_EN":"Gold","CLASS_NAME_AR":"ذهبي","CLASS_NAME_KU":"ئاڵتونی"},{"CLASS_ID":208.0,"CLASS_NAME":"Gold +","CLASS_NAME_EN":"Gold +","CLASS_NAME_AR":"ذهبي+","CLASS_NAME_KU":"ئاڵتونی+"},{"CLASS_ID":768.0,"CLASS_NAME":"Platinum","CLASS_NAME_EN":"Platinum","CLASS_NAME_AR":"بلاتيني","CLASS_NAME_KU":"پلاتینی"},{"CLASS_ID":2.0,"CLASS_NAME":"Platinum+","CLASS_NAME_EN":"Platinum+","CLASS_NAME_AR":"بلاتيني+","CLASS_NAME_KU":"پلاتینی+"},{"CLASS_ID":211.0,"CLASS_NAME":"Yakoot","CLASS_NAME_EN":"Yakoot","CLASS_NAME_AR":"ياقوتي","CLASS_NAME_KU":"یاقوتی"},{"CLASS_ID":210.0,"CLASS_NAME":"Yakoot +","CLASS_NAME_EN":"Yakoot +","CLASS_NAME_AR":"ياقوتي+","CLASS_NAME_KU":"یاقوتی+"},{"CLASS_ID":770.0,"CLASS_NAME":"Yakoot++","CLASS_NAME_EN":"Yakoot++","CLASS_NAME_AR":"ياقوتي++","CLASS_NAME_KU":"یاقوتی++"}]';
+    $prepaidClassId = '[{"CLASS_ID":6.0,"CLASS_NAME":"Regular-Normal","CLASS_NAME_EN":"Regular Line","CLASS_NAME_AR":"خط عادي","CLASS_NAME_KU":"هێڵی ئاسایی"},{"CLASS_ID":4.0,"CLASS_NAME":"Silver","CLASS_NAME_EN":"Silver","CLASS_NAME_AR":"فضي","CLASS_NAME_KU":"زیوی"},{"CLASS_ID":209.0,"CLASS_NAME":"Gold","CLASS_NAME_EN":"Gold","CLASS_NAME_AR":"ذهبي","CLASS_NAME_KU":"ئاڵتونی"},{"CLASS_ID":208.0,"CLASS_NAME":"Gold +","CLASS_NAME_EN":"Gold +","CLASS_NAME_AR":"ذهبي+","CLASS_NAME_KU":"ئاڵتونی+"},{"CLASS_ID":768.0,"CLASS_NAME":"Platinum","CLASS_NAME_EN":"Platinum","CLASS_NAME_AR":"بلاتيني","CLASS_NAME_KU":"پلاتینی"},{"CLASS_ID":2.0,"CLASS_NAME":"Platinum+","CLASS_NAME_EN":"Platinum+","CLASS_NAME_AR":"بلاتيني+","CLASS_NAME_KU":"پلاتینی+"},{"CLASS_ID":211.0,"CLASS_NAME":"Yakoot","CLASS_NAME_EN":"Yakoot","CLASS_NAME_AR":"ياقوتي","CLASS_NAME_KU":"یاقوتی"},{"CLASS_ID":210.0,"CLASS_NAME":"Yakoot +","CLASS_NAME_EN":"Yakoot +","CLASS_NAME_AR":"ياقوتي+","CLASS_NAME_KU":"یاقوتی+"},{"CLASS_ID":770.0,"CLASS_NAME":"Yakoot++","CLASS_NAME_EN":"Yakoot++","CLASS_NAME_AR":"ياقوتي++","CLASS_NAME_KU":"یاقوتی++"}]'; 
     $yoozSimClassId = '[{"CLASS_ID":8.0,"CLASS_NAME":"YoozRegular","CLASS_NAME_EN":"Yooz","CLASS_NAME_AR":"عادي YOOZ","CLASS_NAME_KU":"ئاسایی YOOZ"},{"CLASS_ID":9.0,"CLASS_NAME":"YoozSilver","CLASS_NAME_EN":"Silver YOOZ","CLASS_NAME_AR":"يوز فضي","CLASS_NAME_KU":"يوز زيوى"},{"CLASS_ID":10.0,"CLASS_NAME":"YoozGold","CLASS_NAME_EN":"Gold YOOZ","CLASS_NAME_AR":"يوز ذهبي","CLASS_NAME_KU":"يوز ئالتونى"},{"CLASS_ID":11.0,"CLASS_NAME":"YoozGold+","CLASS_NAME_EN":"Gold+ YOOZ","CLASS_NAME_AR":"يوز ذهبي+","CLASS_NAME_KU":"يوز ئالتونى+"},{"CLASS_ID":12.0,"CLASS_NAME":"YoozPlatinum","CLASS_NAME_EN":"Platinum YOOZ","CLASS_NAME_AR":"يوز بلاتيني","CLASS_NAME_KU":"يوز بلاتنيوم"},{"CLASS_ID":13.0,"CLASS_NAME":"YoozPlatinum+","CLASS_NAME_EN":"Platinum+ YOOZ","CLASS_NAME_AR":"يوز بلاتيني+","CLASS_NAME_KU":"يوز بلاتنيوم+"},{"CLASS_ID":14.0,"CLASS_NAME":"YoozYaqoot","CLASS_NAME_EN":"Yaqoot YOOZ","CLASS_NAME_AR":"يوز ياقوتي","CLASS_NAME_KU":"يوز ياقوتى"},{"CLASS_ID":15.0,"CLASS_NAME":"YoozYaqoot+","CLASS_NAME_EN":"Yaqoot+ YOOZ","CLASS_NAME_AR":"يوز ياقوتي+","CLASS_NAME_KU":"يوز ياقوتى+"},{"CLASS_ID":16.0,"CLASS_NAME":"YoozYaqoot++","CLASS_NAME_EN":"Yaqoot++ YOOZ","CLASS_NAME_AR":"يوز ياقوتي++","CLASS_NAME_KU":"يوز ياقوتى++"}]';
     $elitePostpaidClassId = '[{"CLASS_ID":13600.0,"CLASS_NAME":"EliteRegular","CLASS_NAME_EN":"EliteRegular","CLASS_NAME_AR":"Elite عادى","CLASS_NAME_KU":"Elite ئاسايى"},{"CLASS_ID":13601.0,"CLASS_NAME":"EliteSilver","CLASS_NAME_EN":"EliteSilver","CLASS_NAME_AR":"Elite فضي","CLASS_NAME_KU":" Elite زيوى"},{"CLASS_ID":13602.0,"CLASS_NAME":"EliteGold","CLASS_NAME_EN":"EliteGold","CLASS_NAME_AR":"Elite ذهبي","CLASS_NAME_KU":"Elite ئالتونى"},{"CLASS_ID":13603.0,"CLASS_NAME":"EliteGold+","CLASS_NAME_EN":"EliteGold+","CLASS_NAME_AR":"Elite ذهبي+","CLASS_NAME_KU":"Elite ئالتونى+"},{"CLASS_ID":13604.0,"CLASS_NAME":"ElitePlatinum","CLASS_NAME_EN":"ElitePlatinum","CLASS_NAME_AR":"Elite بلاتيني","CLASS_NAME_KU":"Elite بلاتينى"},{"CLASS_ID":13605.0,"CLASS_NAME":"ElitePlatinum+","CLASS_NAME_EN":"ElitePlatinum+","CLASS_NAME_AR":"Elite بلاتيني+","CLASS_NAME_KU":"Elite بلاتينى+"},{"CLASS_ID":13609.0,"CLASS_NAME":"EliteUpfrontPlatinum","CLASS_NAME_EN":"Elite 80 yearly Platinum","CLASS_NAME_AR":"اليت 80 بلاتيني السنوي","CLASS_NAME_KU":"ئيليت 80 بلاتينى سالانه"},{"CLASS_ID":13610.0,"CLASS_NAME":"EliteUpfrontPlatinum+","CLASS_NAME_EN":"Elite 100 yearly Platinum+","CLASS_NAME_AR":"اليت 100 بلاتيني+ السنوي","CLASS_NAME_KU":"ئيليت 100 بلاتينى+ سالانه"},{"CLASS_ID":13606.0,"CLASS_NAME":"EliteYakoot","CLASS_NAME_EN":"EliteYakoot","CLASS_NAME_AR":"Elite ياقوتي","CLASS_NAME_KU":"Elite ياقوتى"},{"CLASS_ID":13607.0,"CLASS_NAME":"EliteYakoot+","CLASS_NAME_EN":"EliteYakoot+","CLASS_NAME_AR":"Elite ياقوتي+","CLASS_NAME_KU":"Elite ياقوتي+"},{"CLASS_ID":13608.0,"CLASS_NAME":"EliteYakoot++","CLASS_NAME_EN":"EliteYakoot++","CLASS_NAME_AR":"Elite ياقوتي++","CLASS_NAME_KU":"Elite ياقوتى++"},{"CLASS_ID":13611.0,"CLASS_NAME":"EliteUpfrontYaqoot","CLASS_NAME_EN":"Elite 120 yearly Yaqoot","CLASS_NAME_AR":"اليت 120 ياقوتي السنوي","CLASS_NAME_KU":"ئيليت 120 ياقوتى سالانه"}]';
-
+    
 
     $regionProvider = $objectManager->get('\Magento\Customer\ViewModel\Address\RegionProvider');
     //$regionProvider = $block2->getRegionProvider();
@@ -122,7 +122,7 @@
                                         }else{
                                             $simClassIds = json_decode($prepaidClassId);
                                         }
-                                        foreach ($simClassIds as $simClassId){
+                                        foreach ($simClassIds as $simClassId){ 
                                             if($store_locale == "en_US"){
                                                 $name = $simClassId->CLASS_NAME_EN;
                                             }else if($store_locale == "ar_SA"){
@@ -382,9 +382,20 @@
             $(document).on('click','.number_options_buttons button',function(){
                 $('.number_options_buttons button.active').removeClass('active');
                 $(this).addClass('active');
+                var btntext = $(this).text();
+                if (btntext.toLowerCase().indexOf('regular') != -1) {
+                    $('.radio_options .reserve_radio').hide();
+                    $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
+                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                }else{
+                    $('.radio_options .reserve_radio').show();
+                    //$(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                }
                 var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
-                var ele = $(this),
-                search_val = "";
+                var ele = $(this);
+                var search_val = $(this).closest('.spcat_content.tab-active').find('.number-search-container').find('#number-search').val();
+                console.log('search_val',search_val);
+                search_val = (search_val) ? search_val : "null";
                 var classid = $(this).attr("data-value");;
                 $(".user-sim-classid").val(classid);
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
@@ -393,7 +404,6 @@
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
                 //$('.spcat_content.tab-active').find('.sp_order_summary').show();
-                $('.back_proceed_buttons').hide();
             });
             $(document).on('click','.spselect_number',function(){
                 $(this).closest('.spcat_content.tab-active').find('.cat_pro_details').hide();
@@ -420,9 +430,18 @@
             });
 
             $(document).on('click','.sp_continue',function(){
-                $(this).closest('.spcat_content.tab-active').find('.purchase_options').show();
-                $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
-                $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                var btntext = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").text();
+                if (btntext.toLowerCase().indexOf('regular') != -1) {
+                    $('.radio_options .reserve_radio').hide();
+                    $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
+                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                    $('.spcat_content.tab-active').find('.payment_method').hide();
+                }else{
+                    $('.radio_options .reserve_radio').show();
+                    $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption:first').find('.purchase_option_val').prop("checked",1);
+                    $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                }
+                $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').show();
                 $('.spcat_content.tab-active .poption buy_radio').addClass('selected_purchase_option');
                 $(this).hide();
                 $(this).closest('.spcat_content.tab-active').find('.back_proceed_buttons').find('.sp_proceed').show();
@@ -497,9 +516,9 @@
                 {
                     var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                     var ele = $(this);
-                    search_val = "";
+                    search_val = "null";
                     var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
-                    getNumbers(ele,'free',pid,search_val,classid);
+                    //getNumbers(ele,'free',pid,search_val,classid);
                     $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -791,7 +810,8 @@
                                 var selectedPaymentOption = $('.sp_proceed').closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked")
                                 if(simPurchaseOpt=='reservation' && selectedPaymentOption.is('#cash_opt')){
                                     var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
-                                    window.location.href = redirectUrl;
+                                    //window.location.href = redirectUrl;
+                                    window.location.href = urlBuilder.build('checkout/cart');
                                 }else{
                                     window.location.href = urlBuilder.build('checkout/cart');
                                 }
@@ -978,11 +998,11 @@
                          if (data.success) {
                              let quote_id = data.result;
                              if (quote_id > 0) {
-                                 var storepickup = $('#store_pickup_flag').val();
+                                var storepickup = $('#store_pickup_flag').val();
                                  if ($("body").hasClass('mobile-app')) {
-                                     window.location.href = urlBuilder.build('checkout/cart/?simswap=true&storepickup='+ storepickup +'&mobileApp=true#payment');
+                                    window.location.href = urlBuilder.build('checkout/cart/?simswap=true&storepickup='+ storepickup +'&mobileApp=true#payment');
                                  } else {
-                                     window.location.href = urlBuilder.build('checkout/?simswap=true&storepickup='+ storepickup +'#payment');
+                                    window.location.href = urlBuilder.build('checkout/?simswap=true&storepickup='+ storepickup +'#payment');
                                  }
                              } else {
                                  data.message = $t('Something went wrong. Please refresh the page and try again.');
