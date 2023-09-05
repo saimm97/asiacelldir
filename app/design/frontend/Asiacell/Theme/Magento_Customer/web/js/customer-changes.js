@@ -16,23 +16,13 @@ define([
 
       $('.editfieldemail').hide();
       $('.savedataemail').hide();
-       $('.emailcancel').hide();
       $(document).on('click','.profileeditemail',function(){
           $(this).hide();
           $(this).parents('.field').find('.editfieldemail').show();
           $(this).parents('.field').find('.savedataemail').show();
-          $(this).parents('.field').find('.emailcancel').show();
           $(this).parents('.field').find('.userdataemail').hide();
 
         });
-      $('.emailcancel').click(function(e) {
-         $('.savedataemail').hide();
-         $('.emailcancel').hide();
-         $('.editfieldemail').hide();
-         $('.profileeditemail').show();
-         $('.userdataemail').show();
-
-      });  
       $("#savedataemail").click(function(e) {
                 //e.preventDefault();
                 var siteurl = url.build('user/index/changeuseremail');
@@ -41,15 +31,15 @@ define([
                 var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{3,4})+$/;
                 $(".error").remove();
                 if (!regex.test(newemail)) {
-                   $('#editfieldemail').html('<span class="error message">Please add valid email</span>');
+                   $('#editfieldemail').after('<span class="error message">Please add valid email</span>');
                   return false;
                 }
                 if(newemail == "") {
-                  $('#editfieldemail').html('<span class="error message">Email is required</span>');
+                  $('#editfieldemail').after('<span class="error message">Email is required</span>');
                   return false;
                 }
                 if (newemail == old_email) {
-                  $('#editfieldemail').html('<span class="error message">Please update email</span>');
+                  $('#editfieldemail').after('<span class="error message">Please update email</span>');
                   return false;
                 }
                 var checkemail=checkCustomerEmail();
@@ -277,7 +267,7 @@ define([
         $(".error").remove();
         $("#nameresponce6").html('');
         if (nationality == "") {
-            $('#manual-entry-nationality').after('<span class="error message">nationality  is required</span>');
+            $('#manual-entry-nationality').after('<span class="error">nationality  is required</span>');
             return false;
         }
         $.ajax({
@@ -413,7 +403,7 @@ define([
               }else{
                 jQuery("#popup-modal").css("display", "block");
                 jQuery("#close").click(function () { jQuery("#popup-modal").css("display","none")});
-                $('.user_number').text(ccode+old_mobile);
+                $('.user_number').text(ccode+mobilenumber);
                 jQuery(".check_otp1").css("display", "block");
                 var otpapiresponce = otpapisend();
               }
