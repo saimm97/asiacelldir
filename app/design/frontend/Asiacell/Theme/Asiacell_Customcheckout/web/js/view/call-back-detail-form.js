@@ -260,7 +260,11 @@ define([
                         $('.select-shop .controls .radio').prop("checked", true);
                         $('#checkout-step-shipping .field.addresses').hide();
                         $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').show();
-                        $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                        if ($.localStorage.get('selected-delivery-shop-id')) {
+                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                        } else {
+                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                        }
                     } else {
                         $('.auto-detect-location .controls .radio').prop("checked", true);
                         $('#checkout-step-shipping .field.addresses').show();

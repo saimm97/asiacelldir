@@ -13,6 +13,7 @@ use Magento\Framework\Controller\ResultFactory;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Magento\Checkout\Model\Session as CheckoutSession;
 
 /**
  * Delivery Shop
@@ -50,12 +51,18 @@ class DeliveryFeeEstimation extends \Magento\Framework\App\Action\Action
     protected $_timezoneInterface;
 
     /**
+     * @var CheckoutSession
+     */
+    protected $_checkoutSession;
+
+    /**
      * @param Context $context
      * @param GeneralConfig $generalConfigHelper
      * @param ResultFactory $resultFactory
      * @param Json $josn
      * @param DateTime $date
      * @param TimezoneInterface $timezoneInterface
+     * @param CheckoutSession $checkoutSession
      */
     public function __construct(
         Context $context,
@@ -63,23 +70,20 @@ class DeliveryFeeEstimation extends \Magento\Framework\App\Action\Action
         ResultFactory $resultFactory,
         Json $josn,
         DateTime $date,
-        TimezoneInterface $timezoneInterface
+        TimezoneInterface $timezoneInterface,
+        CheckoutSession $checkoutSession
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_resultFactory = $resultFactory;
         $this->_json = $josn;
         $this->_date = $date;
         $this->_timezoneInterface = $timezoneInterface;
+        $this->_checkoutSession = $checkoutSession;
         parent::__construct($context);
     }
 
-    /**{
-                "channelid": "ASIAMALL",
-                "customer_location": {"latitude": "35.550359232327","longitude": "45.356290829614"},
-                "lang": "en",
-                "expected_delivery_datetime": "2023-09-01 15:20",
-            }
-     * Find the vanity number based on given input
+    /**
+     * Get delivery fee estimation based on district
      */
     public function execute()
     {
@@ -151,12 +155,16 @@ class DeliveryFeeEstimation extends \Magento\Framework\App\Action\Action
                 $responseDataDecoded = $this->_json->unserialize($response);
                 $this->saveLog('Response Data Unserialized');
                 $this->saveLog($responseDataDecoded);
-                if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
+                if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] === 0) {
                     $deliveryFeeData = $responseDataDecoded['Result'];
                     if (!empty($deliveryFeeData)) {
                         $resultData['result'] = $deliveryFeeData;
-                        //$resultData['delivery_fee'] = $deliveryFeeData["delivery_fee"];
                     }
+                    $quote = $this->_checkoutSession->getQuote();
+                    $quote->setDeliveryShopId($resultData['result']['shop_id']);
+                    $quote->setDeliveryCityId($resultData['result']['city_id']);
+                    $quote->setDeliveryDistrictId($resultData['result']['district_id']);
+                    $quote->save();
                     $resultJson->setData(
                         [
                             "success" => true,

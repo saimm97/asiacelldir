@@ -132,6 +132,9 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         return $result;
     }
 
+    /**
+     * Check the reservation purchase
+     */
     public function checkReservation()
     {
         $quote = $this->_checkoutSession->getQuote();
@@ -162,7 +165,7 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
                     $options = $optionCollection->getOptionsByItem($quoteItem);
                     $additionalOptions = [];
                     foreach ($options as $option) {
-                        if ($option->getCode() === 'additional_options') {
+                        if ($option->getCode() == 'additional_options') {
                             $additionalOptions = $this->_json->unserialize($option->getValue());
                         }
                     }
@@ -188,9 +191,9 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
-            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
         ) {
             $validate = true;
         }
@@ -219,7 +222,7 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
                             $ownerId = $value['owner_id'];
                         }
                     }
-                    if ($sellerId !== "" && $ownerId !== "") {
+                    if ($sellerId != "" && $ownerId != "") {
                         $isSeller = true;
                     }
                 } else {
