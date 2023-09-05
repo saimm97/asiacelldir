@@ -230,14 +230,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
 
     function privacyCheck(e)
     {
-        if (!($("input[id='privacyStatement']").prop('checked'))) {
-            $("#privacyError").css('display','block');
-            e.preventDefault();
-            return false;
-        } else if($("input[id='privacyStatement']").prop('checked')) {
-            $('#privacyError').css('display','none');
+         $('#privacyError').css('display','none');
             return true;
-        }
+
     }
 
     function validName(e) {
