@@ -5,10 +5,10 @@ use Magento\Framework\App\Action\Context;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\Framework\Controller\ResultFactory;
 use Asiacell\Preorder\Model\PreorderFactory;
-use Asiacell\Preorder\Helper\Email;
 use Asiacell\Preorder\Helper\Data;
-use Magento\Eav\Api\AttributeRepositoryInterface;
+use Asiacell\Preorder\Helper\Email;
 use Magento\Catalog\Model\Product;
+use Magento\Eav\Api\AttributeRepositoryInterface;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
@@ -18,26 +18,53 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
     protected $resultFactory;
     protected $preorderFactory;
     protected $helperEmail;
-     protected $helperData;
+    protected $helperData;
+    protected $_cart;
+    protected $productRepository;
         /**
+     * @var \Magento\Checkout\Model\Session
+     */
+    protected $checkoutSession;
+    /**
      * @var AttributeRepositoryInterface
      */
     private $attributeRepository;
+        /**
+     * Core event manager proxy
+     *
+     * @var \Magento\Framework\Event\ManagerInterface
+     */
+    protected $_eventManager;
+    protected $session;
     public function __construct(
         Context $context,
         ResultFactory $resultFactory,
         PreorderFactory $preorderFactory,
         Email $helperEmail,
         Data  $helperData,
-        AttributeRepositoryInterface $attributeRepository
+
+    \Magento\Checkout\Model\Cart $cart,
+      \Magento\Checkout\Model\Session $checkoutSession,
+    \Magento\Catalog\Api\ProductRepositoryInterface $productRepository,
+    \Magento\Framework\Event\ManagerInterface $eventManager,
+    \Magento\Framework\Data\Form\FormKey $formKey,
+    \Magento\Framework\Session\SessionManagerInterface $session,
+    AttributeRepositoryInterface $attributeRepository
     ) {
         $this->resultFactory = $resultFactory;
         $this->preorderFactory = $preorderFactory;
         $this->helperEmail = $helperEmail;
-         $this->helperData = $helperData;
-          $this->attributeRepository = $attributeRepository;
+        $this->helperData = $helperData;
+        $this->formKey = $formKey;
+        $this->_cart = $cart;
+        $this->productRepository = $productRepository;
+        $this->attributeRepository = $attributeRepository;
+        $this->checkoutSession = $checkoutSession;
+        $this->_eventManager = $eventManager;
+        $this->session = $session;
         parent::__construct($context);
     }
+    
     /**
      * @inheritDoc
      */
@@ -55,31 +82,48 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
     }
     public function execute()
     {   
-        $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
-        $requestData = (array)$this->getRequest()->getParams(); 
-        if (empty($requestData['selected_product_sku']) && empty($requestData['selected_product_name'])) {
-            $this->messageManager->addErrorMessage( __("We can\'t submit your request, Please try again."));
-            $resultRedirect->setPath('preorderinterest/*/*');
-        }else{
-            try{
-                $optionvalues=[];
-                foreach ($requestData['selected_options'] as $key => $value) {
-                    $newoptions=explode(',', $value); 
-                    $attribute = $this->attributeRepository->get(Product::ENTITY, $newoptions[0]);
-                    $optionvalues[$attribute->getStoreLabel()]=$newoptions[1];  
-                } //echo "<pre>"; print_r($optionvalues); exit();
-                $model = $this->preorderFactory->create();
-                if ($model->setData($requestData)->setSelectedOptions(json_encode($optionvalues))->save()) {
-                $argument = ['id'=>$model->getId(),'mobile' => $requestData['phone_number'],'status' => 'success' ];
-                }
-                $this->messageManager->addSuccessMessage(__("Thank you for showing interest."));
-                $this->helperEmail->sendEmail($requestData);
-                $resultRedirect->setPath('preorderinterest/index/view', $argument);
-                    
-                } catch (\Exception $e) {
-                    $this->messageManager->addErrorMessage($e, __("We can\'t submit your request, Please try again."));
-                }
+        $postData= $this->getRequest()->getParams();  
+        $allItems = $this->checkoutSession->getQuote()->getAllItems(); 
+        if (!empty($allItems)) {
+            foreach ($allItems as $item) {
+                /** @var \Magento\Quote\Model\Quote\Item $item */
+                $item->delete();
+            } 
         }
+        if ($postData) {
+        $optionvalues=[];
+            foreach ($postData['selected_options'] as $key => $value) {
+                $newoptions=explode(',', $value); 
+                $optionvalues[$newoptions[0]]=$newoptions[1];    
+            } 
+        $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
+        $resultRedirect->setPath('checkout/cart/');
+        $productSku=$postData['selected_product_sku'];
+        $qty = 1; 
+        $newoptions=[];
+        $_product = $this->productRepository->get($productSku);
+        foreach ($optionvalues as $key => $optionvalue) {
+            $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue);
+            $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue); 
+        }   
+        $params = array(
+            'form_key' => $this->formKey->getFormKey(),
+            'product' => $_product->getId(),
+            'Product' => 'PreOrder',
+            'qty' => $qty,
+            'super_attribute' => $newoptions,
+        ); 
+        if ($_product->getData('preorder') && !empty($_product->getData('preorder_reservation_price'))) {
+        //$enablePreorder=$_product->getData('preorder');
+        $pricePreorder= $_product->getData('preorder_reservation_price'); 
+        $this->session->start();
+        $this->session->setPreorderPrice($pricePreorder);
+        }
+
+        $this->_cart->addProduct($_product,$params);
+        $this->_cart->save();
         return $resultRedirect;
+        }
     }
+
 }
