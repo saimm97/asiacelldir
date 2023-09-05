@@ -13,6 +13,9 @@ use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Pricing\PriceCurrencyInterface;
 use Magento\Customer\Model\Session;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
+use Magento\Framework\Serialize\Serializer\Json;
+use Magento\Framework\Message\ManagerInterface;
 
 /**
  * SimPurchaseData class
@@ -64,11 +67,29 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     protected $_customerSession;
 
     /**
+     * @var GeneralConfig
+     */
+    protected $_generalConfigHelper;
+
+    /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
+     * @var ManagerInterface
+     */
+    protected $_messageManager;
+
+    /**
      * @param Context $context
      * @param StoreManagerInterface $storeManager
      * @param ScopeConfigInterface $scopeConfig
      * @param PriceCurrencyInterface $priceCurrency
      * @param Session $customerSession
+     * @param GeneralConfig $generalConfigHelper
+     * @param Json $json
+     * @param ManagerInterface $messageManager
      */
     public function __construct(
         Context $context,
@@ -76,11 +97,17 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
         ScopeConfigInterface $scopeConfig,
         PriceCurrencyInterface $priceCurrency,
         Session $customerSession,
+        GeneralConfig $generalConfigHelper,
+        Json $json,
+        ManagerInterface $messageManager,
     ) {
         $this->storeManager = $storeManager;
         $this->scopeConfig = $scopeConfig;
         $this->priceCurrency = $priceCurrency;
         $this->_customerSession = $customerSession;
+        $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_json = $json;
+        $this->_messageManager = $messageManager;
         parent::__construct($context);
     }     
     
@@ -380,5 +407,84 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
             $msisdn = '9647702119995';
         }
         return $msisdn;
+    }
+
+    public function unlockNumber($vanityNumber)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/UnlockNumberApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('UnLock Number');
+
+        try {
+            $requestData = [];
+            $responseData = [];
+            
+            $token = $this->_generalConfigHelper->getGeneratedToken();
+            $authToken = "Bearer ".$token;
+            $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+            $hostURL = $this->_generalConfigHelper->getHostURL();
+            $lockUnlockAPI = $this->getNumberLockUnlockApiUrl();
+            $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
+
+            $vanityMsisdn = $vanityNumber;
+            $requestData = '{
+                "msisdn": "'.$this->_generalConfigHelper->getCustomerNumber().'",
+                "action": "'.$this->getNumberUnLockAction().'",
+                "extra_data": {"VANITY_MSISDN":"'.$vanityMsisdn.'", "REASON":"The payment is declined"},
+                "channelid": "'.$this->getNumberLockUnlockChannelId().'"
+            }';
+            $requestDataJson = trim($requestData);
+            $logger->info('Request Data Json');
+            $logger->info(print_r($requestDataJson, true));
+
+            $headers = [
+                'Authorization: '.$authToken,
+                'x-apikey: '.$merchantApiKey,
+                'Content-Type: application/json; charset=utf-8',
+                'Content-Length: '.strlen($requestDataJson)
+            ];
+
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $numberLockUnlockAPI,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => "",
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 30,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => "POST",
+                CURLOPT_POSTFIELDS => $requestDataJson,
+                CURLOPT_HTTPHEADER => $headers
+            ));
+            $response = curl_exec($curl);
+            $logger->info('Response Data Json');
+            $logger->info(print_r($response, true));
+            $error = curl_error($curl);
+            $logger->info('Response Data Error');
+            $logger->info(print_r($error, true));
+
+            if ($error) {
+                $this->_messageManager->addErrorMessage(__($error));
+                return $this;
+            } else {
+                if ($response) {
+                    $responseDataDecoded = $this->_json->unserialize($response);
+                    $logger->info($responseDataDecoded);
+                    if ($responseDataDecoded['resultcode'] === 0) {
+                        $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked.", $vanityMsisdn));
+                    } else {
+                        $this->_messageManager->addErrorMessage($responseDataDecoded['resultdesc']);
+                        //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked.", $vanityMsisdn));
+                    }
+                }
+                return $this;
+            }
+        } catch (\Exception $e) {
+            $this->_messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
+            $logger->info('UnLock Number error!', ['exception' => $e]);
+            return $this;
+        }
     }
 }

@@ -14,7 +14,6 @@ use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Cache\TypeListInterface;
 use Magento\Customer\Model\Session;
-use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\Locale\Resolver;
 
 /**
@@ -45,11 +44,6 @@ class GeneralConfig extends AbstractHelper
     protected $_customerSession;
 
     /**
-     * @var SimPurchaseData
-     */
-    protected $_simPurchaseHelperData;
-
-    /**
      * @var Resolver
      */
     protected $_resolver;
@@ -59,7 +53,6 @@ class GeneralConfig extends AbstractHelper
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
      * @param Session $customerSession
-     * @param SimPurchaseData $simPurchaseHelperData
      * @param Resolver $resolver
      */
     public function __construct(
@@ -67,13 +60,11 @@ class GeneralConfig extends AbstractHelper
         WriterInterface $configWriter,
         TypeListInterface $cacheTypeList,
         Session $customerSession,
-        SimPurchaseData $simPurchaseHelperData,
         Resolver $resolver
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
         $this->_customerSession = $customerSession;
-        $this->_simPurchaseHelperData = $simPurchaseHelperData;
         $this->_resolver = $resolver;
         parent::__construct($context);
     }
@@ -176,7 +167,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function getCustomerNumber()
     {
-        /* $msisdn = '';
+         $msisdn = '';
         if ($this->_customerSession->isLoggedIn()) {
             $customer = $this->_customerSession->getCustomer();
             $msisdn = $customer->getMobileNumber();
@@ -192,9 +183,10 @@ class GeneralConfig extends AbstractHelper
                 $msisdn = $customerCountryCode.$msisdn;
             }
         } else {
-            $msisdn = '9647702119995';
-        } */
-        $msisdn = '9647702119995';
+            $msisdn = '9647701180504'; //7738927193
+        }
+        //$msisdn = '9647701180504';
+        //echo $msisdn;;exit;
         return $msisdn;
     }
 

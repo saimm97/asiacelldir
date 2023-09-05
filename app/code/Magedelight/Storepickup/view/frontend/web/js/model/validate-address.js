@@ -21,7 +21,7 @@ define([
 
         validate: function() {
             var addressValidationResult = true;
-            if(quote.shippingMethod()){
+            if(quote.shippingMethod() && !window.location.search.includes('simswap=true')){
                 if(quote.shippingMethod().method_code === 'storepickup' && window.checkoutConfig.show_hide_store_container === true){
                     if($('[name="billing-address-same-as-shipping"]').is(":checked") === true){
                         addressValidationResult = false;

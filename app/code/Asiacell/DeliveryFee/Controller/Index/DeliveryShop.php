@@ -62,8 +62,7 @@ class DeliveryShop extends \Magento\Framework\App\Action\Action
         $requestData = [];
         $responseData = [];
         $token = $this->_generalConfigHelper->getGeneratedToken();
-        //$authToken = "Bearer ".$token;
-        $authToken = "Bearer AfQloZDwmxoeQ7PANXC0pN7LvQ9z";
+        $authToken = "Bearer ".$token;
         $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $deliveryShopAPI = '/v1/apigee/tbldelivery/deliveryshop';
