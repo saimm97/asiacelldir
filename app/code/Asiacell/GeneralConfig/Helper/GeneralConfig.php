@@ -238,13 +238,12 @@ class GeneralConfig extends AbstractHelper
         $currentLocaleCode = $this->_resolver->getLocale();
         if ($currentLocaleCode === 'en_US') {
             return "en";
-        } else if ($languageCode === 'ar_SA') {
+        } else if ($currentLocaleCode === 'ar_SA') {
             return "ar";
-        } else if ($languageCode === 'ar_KW') {
+        } else if ($currentLocaleCode === 'ar_KW') {
             return "ku";
         } else {
-            return 'Other';
+            return 'en';
         }
-        return $languageCode;
     }
 }

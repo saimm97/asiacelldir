@@ -20,7 +20,8 @@ use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
 use Magento\Catalog\Model\CategoryFactory;
 use Magento\Framework\App\Response\RedirectInterface;
-use Magento\Store\Model\ScopeInterface;
+use Magento\Framework\App\Response\Http;
+use Magento\Framework\UrlInterface;
 
 class NumberReservationObserver implements ObserverInterface
 {
@@ -59,8 +60,20 @@ class NumberReservationObserver implements ObserverInterface
      */
     protected $_categoryFactory;
 
-
+    /**
+     * @var RedirectInterface
+     */
     protected $_redirect;
+
+    /**
+     * @var Http
+     */
+    protected $_httpRedirect;
+
+    /**
+     * @var UrlInterface
+     */
+    protected $_urlInterface;
 
     /**
      * @param Context $context
@@ -71,6 +84,9 @@ class NumberReservationObserver implements ObserverInterface
      * @param SimPurchaseData $simPurchaseHelperData
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
      * @param CategoryFactory $categoryFactory
+     * @param RedirectInterface $redirect
+     * @param Http $http
+     * @param UrlInterface $urlInterface
      */
     public function __construct(
         Context $context,
@@ -81,7 +97,9 @@ class NumberReservationObserver implements ObserverInterface
         SimPurchaseData $simPurchaseHelperData,
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
         CategoryFactory $categoryFactory,
-        RedirectInterface $redirect
+        RedirectInterface $redirect,
+        Http $httpRedirect,
+        UrlInterface $urlInterface
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -91,6 +109,8 @@ class NumberReservationObserver implements ObserverInterface
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
         $this->_categoryFactory = $categoryFactory;
         $this->_redirect = $redirect;
+        $this->_httpRedirect = $httpRedirect;
+        $this->_urlInterface = $urlInterface;
     }
 
     /**
@@ -120,11 +140,10 @@ class NumberReservationObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        /*$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
         $urlInterface = $objectManager->get('Magento\Framework\UrlInterface');
-        $redirectURL =  $objectManager->get('Magento\Framework\App\Response\Http');
-        $url = $urlInterface->getUrl('checkout/cart');
-
+        $redirectURL =  $objectManager->get('Magento\Framework\App\Response\Http');*/
+        $url = $this->_urlInterface->getUrl('checkout/cart');
         $quote = $observer->getQuote();
         $quoteItems = $quote->getAllItems();
         $payment = $quote->getPayment();
@@ -213,33 +232,44 @@ class NumberReservationObserver implements ObserverInterface
                                     $this->saveLog($error);
 
                                     if ($error) {
-                                        $this->_messageManager->addError(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                                        return $this;
+                                        $this->_messageManager->addErrorMessage(
+                                            __("Something Went Wrong. Your number has not been reserved. Please try after some time.")
+                                        );
+                                        header('Location: '.$url.'?errorMessage=Something Went Wrong.');
+                                        exit();
                                     } else {
                                         if ($response) {
                                             $responseDataDecoded = $this->_json->unserialize($response);
                                             $this->saveLog("Response Data Decoded");
                                             $this->saveLog($responseDataDecoded);
                                             if ($responseDataDecoded['resultcode'] == '0') {
-                                                $this->_messageManager->addSuccess(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
+                                                $this->_messageManager->addSuccessMessage(
+                                                    __("Your number has been reserved suceessfully. Asiacell Team will contact you soon.")
+                                                );
                                             } else if ($responseDataDecoded['resultcode'] == '106') {
                                                 $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
                                                 $error = $responseDataDecoded['Result']['extra_data'][0]['esb_response_desc'];
-                                                $this->_messageManager->addError(__($error));
+                                                $this->_messageManager->addErrorMessage(
+                                                    __($error)
+                                                );
                                                 header('Location: '.$url.'?errorMessage='.$error);
-                                                //$redirectURL->setRedirect($url.'?errorMessage='.$error);
+                                                //$this->_httpRedirect->setRedirect($url.'?errorMessage='.$error);
                                                 exit();
                                             } else {
                                                 $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
-                                                $this->_messageManager->addError(__($responseDataDecoded['resultdesc']));
-                                                //$redirectURL->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
+                                                $this->_messageManager->addErrorMessage(
+                                                    __($responseDataDecoded['resultdesc'])
+                                                );
+                                                //$this->_httpRedirect->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 exit();
                                             }
                                         } else {
                                             $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
-                                            $this->_messageManager->addError(__("Something Went Wrong."));
-                                            //$redirectURL->setRedirect($url.'?errorMessage=Something Went Wrong.');
+                                            $this->_messageManager->addErrorMessage(
+                                                __("Something Went Wrong.")
+                                            );
+                                            //$this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                             header('Location: '.$url.'?errorMessage=Something Went Wrong');
                                             exit();
                                         }
@@ -250,12 +280,14 @@ class NumberReservationObserver implements ObserverInterface
                     }
                 }
             } catch (\Exception $e) {
-                $this->_messageManager->addError(__("Something Went Wrong. %1.", $e->getMessage()));
+                $this->_messageManager->addErrorMessage(
+                    __("Something Went Wrong. %1.", $e->getMessage())
+                );
                 $this->_logger->critical('Number Reservation error!');
                 $this->_logger->critical($e);
                 $this->saveLog("Number Reservation Exception");
                 $this->saveLog($e);
-                //$redirectURL->setRedirect($url.'?errorMessage=Something Went Wrong.');
+                //$this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                 header('Location: '.$url.'?errorMessage=Something Went Wrong');
                 exit();
             }
