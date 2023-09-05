@@ -170,12 +170,11 @@ if ($helper->getPageLayout() == 2) {
             </div>
             <div class="d-flex flex-wrap">
                 <div class="col-md-7">
-                    <div class="field required mb-4" id="wk-termsconditions-box">
-                        
+                    <div class="field mb-4" id="wk-termsconditions-box">
                         <label for="wk-termsconditions" class="checkbox form-check-label"><?= /* @noEscape */ __('Yes, I agree to ')?> <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
                                    target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a>
                             <input type="checkbox" name="wk_termsconditions"
-                                   class="checkbox required-entry validation-failed" id="wk-termsconditions">
+                                   class="checkbox  validation-failed" id="wk-termsconditions">
                             <span class="tickmark"></span>
                         </label>
 
@@ -262,7 +261,7 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             });
             $(document).on('click', '.cancel-file', function(){
                 $(this).hide();
-                $(this).prev($(".upload_document_file").val('').clone(true));                
+                $(this).prev($(".upload_document_file").val('').clone(true));
             });
             $(document).on('click', '.btn_remove', function(){
                 if(i > minField){

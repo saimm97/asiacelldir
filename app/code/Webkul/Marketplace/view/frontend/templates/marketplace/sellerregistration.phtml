@@ -20,7 +20,7 @@ if ($helper->getPageLayout() == 2) {
     $termsConditionUrl  =   $helper->getTermsConditionUrlLayout3();
 }
 ?>
-<form action="<?php echo $block->getUrl('acvendor/account/createpost', ["_secure" => $this->getRequest()->isSecure()]) ?>" 
+<form action="<?php echo $block->getUrl('acvendor/account/createpost', ["_secure" => $this->getRequest()->isSecure()]) ?>"
     enctype="multipart/form-data"
     class="form create account form-create-account"
     method="post"
@@ -74,7 +74,7 @@ if ($helper->getPageLayout() == 2) {
         <div class="control" id="wk-mp-become-seller-box-wrapper" data-role="wk-mp-become-seller-box-wrapper">
             <input type="hidden" name="is_seller" value='1'/>
             <input type="hidden" name="error_url" value='<?= /* @noEscape */ $block->getUrl('marketplace')?>'/>
-            
+
             <input type="text" class="input-text required-entry" maxlength="50" name="profileurl" id="profileurl"
             data-role="shop-url" placeholder="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>"
             title="<?= /* @noEscape */ __('Shop URL For Your Marketplace Shop');?>" value=""/>
@@ -139,13 +139,13 @@ if ($helper->getPageLayout() == 2) {
                 </div>
             </div>
             <button type="button" name="add" id="add" class="btn btn-success"><?= $escaper->escapeHtml(__('Add')) ?></button>
-        </div>    
-    <div class="field required" id="wk-termsconditions-box">
+        </div>
+    <div class="field" id="wk-termsconditions-box">
         <div class="input-box">
-            <input type="checkbox" name="wk_termsconditions" 
-            class="checkbox required-entry validation-failed" id="wk-termsconditions">
+            <input type="checkbox" name="wk_termsconditions"
+            class="checkbox" id="wk-termsconditions">
             <label for="wk-termsconditions"><?= /* @noEscape */ __('Yes, I agree to ')?>
-            <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here" 
+            <a href="<?= $escaper->escapeUrl($termsConditionUrl); ?>" title="Click here"
             target="_blank"><?= /* @noEscape */ __('Terms and Conditions')?></a></label>
         </div>
     </div>
@@ -155,7 +155,7 @@ if ($helper->getPageLayout() == 2) {
                     class="action submit primary"
                     title="<?= $escaper->escapeHtmlAttr(__('Continue')) ?>"
                     id="send2"
-                    
+
                 <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
             </button>
         </div>
@@ -198,7 +198,7 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
         "#form-validate": {
             "verifySellerShop": <?= /* @noEscape */ $serializedFormData; ?>
         }
-    }
+    }privacyCheck
 </script>
 <script>
     require(['jquery', 'jquery/ui'], function($){
@@ -207,13 +207,13 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             var maxField = 4;
             var minField = 1;
             $('#add').click(function(){
-                if(i < maxField){ 
+                if(i < maxField){
                     i++;
                     $("#file_div").append("<div><input type='file' name='upload_document_file[]'><button type='button' class='btn_remove'>Remove</button></div>");
                     $('.btn_remove').show();
                 }
             });
-                
+
             $(document).on('click', '.btn_remove', function(){
                 if(i > minField){
                     i--;
@@ -240,7 +240,7 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
                     }
                 }
             });
-        }); 
+        });
     });
 </script>
 <?php
