@@ -8,7 +8,6 @@
  }else{ $customerFirstName=''; $customerLastName=''; $customerEmail=''; $customerMobile='';} ?>
 <div class="extra-text">
     <h3><?= $block->escapeHtmlAttr(__('LAUNCHED !!! PRE ORDER')) ?></h3>
-
 </div>
 
 
@@ -20,6 +19,9 @@
         <input name="form_key" type="hidden" value="<?= $block->getFormKey() ?>">
 
         <div class="preorder_form_main">
+            <!--<div class="topheading">
+               
+            </div>-->
             <fieldset class="fieldset">
                 <div class="form-floating first_name">
                     <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
@@ -97,17 +99,16 @@
                 </ul>
             </div>
         <?php } ?>
-
 <script type="text/javascript">
     require([
         'jquery',
         'mage/mage',
         'Sparsh_MobileNumberLogin/js/intl-tel-input',
         'Sparsh_MobileNumberLogin/js/utils',
-		 'owl-carousel'
+         'owl-carousel'
     ], function($) {
         'use strict';
-		
+        
         var dataForm = $('#preorder_form');
         dataForm.mage('validation', {
             errorPlacement: function(error, element) {
@@ -116,10 +117,20 @@
                 } else {
                     error.appendTo(element.closest('.form-floating'));
                 }
-				$('html, body').animate({
-					scrollTop: $(".select_pre_product").offset().top
-				}, 500);
+                $('html, body').animate({
+                    scrollTop: $(".select_pre_product").offset().top
+                }, 500);
             }
+        });
+        
+        $("#preorder").click(function(e) {  
+            if ($('input:hidden[name=selected_product_sku]').val() == '') {
+                $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
+                return false;
+            }else{
+                $('.preorder_submit').click(); 
+            }
+            
         });
         $(document).ready(function() {
             var xxx = setInterval(function(){
@@ -136,35 +147,31 @@
                 }
             }, 15);
             
-        $("#preorder").click(function(e) {  
-            if ($('input:hidden[name=selected_product_sku]').val() == '') {
-                $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
-                return false;
-            }else{
-                $('.preorder_submit').click(); 
-            }
-            
-        });
             $(document).on('click','.select_pre_product', function() {
                 $(".select_pre_product").removeClass("selected");
                 $(this).addClass("selected");
                 var optionsCount = $(this).closest(".product_item").find(".product_options .swatch-attribute").length;
                 var optionsSelected = [];
-                 var data=[];
                 var product_name = $(this).attr("data-product-name");
                 var product_sku = $(this).attr("data-product-sku");
                 if(optionsCount > 0){
-                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(e) {
-                        var checkAttr = $(this).attr("data-option-selected");
+                    var selected_options = {};
+                    var data=[];
+                    var newdata;
+                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(i, value) {
+                        var checkAttr = $(this).attr("data-option-selected"); 
                         if (typeof checkAttr !== 'undefined' && checkAttr !== false) {
                             var option_code = $(this).attr("data-attribute-code");
                             console.log("option_code"+option_code);
-                            $(this).find(".swatch-attribute-options .swatch-option").each(function(e){
+                            
+                            $(this).find(".swatch-attribute-options .swatch-option").each(function(i, value){
                                 if($(this).attr("data-option-id") == checkAttr)
                                 {
                                     optionsSelected.push($(this).attr("data-option-label"));
                                     console.log("select"+$(this).attr("data-option-label"));
-                                     data.push(option_code+","+$(this).attr("data-option-label")); 
+                                    //data[option_code]=$(this).attr("data-option-label");
+                                     data.push(option_code+","+$(this).attr("data-option-label"));  
+
                                 }
                             });                            
                         }
@@ -173,16 +180,16 @@
                     optionsSelected = '';
                 }
                 console.log(data);
-                console.log("optionsCount:"+optionsCount);                
-                console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
+                //console.log("optionsCount:"+optionsCount);                
+                //console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
                 $(".selected_product_name").val(product_name);
-                $(".selected_product_sku").val(product_sku);
+                $(".selected_product_sku").val(product_sku);    
                 $("#attoneoption").val(data[0]);
                 $("#atttwooption").val(data[1]);
                 $(this).closest(".product_item").find(".radio").prop("checked", true);
-				$('html, body').animate({
-					scrollTop: $(".preorder_form_main").offset().top - 70
-				}, 1000);
+                $('html, body').animate({
+                    scrollTop: $(".preorder_form_main").offset().top - 70
+                }, 1000);
             });
            /* var checkExist = setInterval(function () {
                 if ($('#phone_number').length) {
@@ -206,26 +213,26 @@
                 }
             }, 1000); */
         });
-		$('.product-items.device-products-items').owlCarousel({
-						loop:false,
-						margin:0,
-						nav:false,
-						margin:15,
-						dots:true,
-						autoplay:false,
-						autoplayHoverPause:true,
-						responsive:{
-							0:{
-								items:2
-							},
-							600:{
-								items:2
-							},
-							1000:{
-								items:2
-							}
-						}
-					})
+        $('.product-items.device-products-items').owlCarousel({
+                        loop:false,
+                        margin:0,
+                        nav:false,
+                        margin:15,
+                        dots:true,
+                        autoplay:false,
+                        autoplayHoverPause:true,
+                        responsive:{
+                            0:{
+                                items:2
+                            },
+                            600:{
+                                items:2
+                            },
+                            1000:{
+                                items:3
+                            }
+                        }
+                    })
     });
 </script>
 <style>
