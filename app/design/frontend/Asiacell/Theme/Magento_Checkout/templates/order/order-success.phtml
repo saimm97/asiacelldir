@@ -14,7 +14,7 @@ $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface')
 $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
 $currency = $objectManager->get('Magento\Directory\Model\Currency');
 $currency = $storeManager->getStore()->getCurrentCurrency();
-$currencyCode=$currency->getCurrencyCode();  
+$currencyCode=$currency->getCurrencyCode();
 $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
 ?>
 <div class="orderrecived">
@@ -22,7 +22,7 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
         <div class="col-xl-5">
             <div class="successpagetop">
                 <div class="placeholder"><img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'></div>
-                <h4><?= __("Thank you for Choosing AsiaCell!!") ?></h4>
+                <h4><?= __("Thank you for choosing Asiacell") ?></h4>
                 <div class="ordertext"><?= __("Your order has been placed") ?></div>
                 <div class="status"><?= __("Status:") ?> <span><?= __("Order Received") ?></span></div>
                 <div class="cta item-modal">
@@ -76,7 +76,7 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                       <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
                         <div class="order-summary-container-close-icon close close-icon"></div>
                         <?php
-                          
+
                           $categoryFactory = $objectManager->get('Magento\Catalog\Model\CategoryFactory');
                           $items = $order->getItemsCollection();
                           foreach ($items as $item) :
