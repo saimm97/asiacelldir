@@ -12,4 +12,8 @@
     <preference for="Webkul\Marketplace\Controller\Order\Shipment" type="Asiacell\Acvendor\Controller\Rewrite\Order\Shipment" />
     <preference for="Webkul\Marketplace\Controller\Order\Creditmemo" type="Asiacell\Acvendor\Controller\Rewrite\Order\Creditmemo" />
     <preference for="Webkul\Marketplace\Controller\Order\Cancel" type="Asiacell\Acvendor\Controller\Rewrite\Order\Cancel" />
+    <preference for="Webkul\Marketplace\Controller\Product\Create" type="Asiacell\Acvendor\Controller\Rewrite\Product\Create" />
+    <preference for="Webkul\Marketplace\Controller\Product\Add" type="Asiacell\Acvendor\Controller\Rewrite\Product\Add" />
+    <preference for="Webkul\Marketplace\Controller\Product\Save" type="Asiacell\Acvendor\Controller\Rewrite\Product\Save" />
+    <preference for="Webkul\Marketplace\Controller\Product\MassDelete" type="Asiacell\Acvendor\Controller\Rewrite\Product\MassDelete" />
 </config>
