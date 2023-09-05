@@ -118,7 +118,7 @@
             $(this).addClass('d-none');
         });
         $(window).scroll(function(){
-           // if ($(window).width() < 767) {
+            if ($(window).width() < 767) {
                 $('.addressslidermob').owlCarousel({
                 loop:false,
                 margin:15,
@@ -128,7 +128,7 @@
                 autoplayHoverPause:false,
                 items: 3
                 });
-            //}
+            }
         });
     });
 </script>

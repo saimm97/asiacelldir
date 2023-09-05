@@ -2,6 +2,6 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
         <add id="Asiacell_Preorder::data" title="Asiacell Preorder Requests"  module="Asiacell_Preorder" sortOrder="1300" resource="Asiacell_Preorder::data" parent="Magento_Backend::stores" />
-        <add id="Asiacell_Preorder::dbtable" title="Preorder Requests Details" module="Asiacell_Preorder" sortOrder="1301" parent="Asiacell_Preorder::data" resource="Asiacell_Preorder::dbtable" action="preorderdata/dbtable/index"/>
+        <!-- <add id="Asiacell_Preorder::dbtable" title="Preorder Requests Details" module="Asiacell_Preorder" sortOrder="1301" parent="Asiacell_Preorder::data" resource="Asiacell_Preorder::dbtable" action="preorderdata/dbtable/index"/> -->
     </menu>
 </config>
