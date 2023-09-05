@@ -193,7 +193,37 @@ form.verify_otp button.submit_otp {
         color: #ED1C24;
     }
 }
-
+body form.form-address-edit .field>.form-control,
+body form.form-address-edit .form-floating>.form-control,
+body form.form-address-edit .additional .input-text,
+body form.form-address-edit .field.field-name-firstname.required{
+    margin-bottom: 0;
+}
+body form.form-address-edit .mage-error {
+    margin-bottom:5px !important;
+}
+body.account.customer-address-form .column.main .form-address-edit .form-floating {
+    margin-bottom:15px;
+}
+body form.form-address-edit .form-floating>.form-control:focus~label, 
+body form.form-address-edit .form-floating>.form-control:not(:placeholder-shown)~label, 
+body form.form-address-edit .form-floating>.form-select~label {
+    width: 120px;
+}
+body form.form-address-edit .fieldset>.field:before {
+    display:none;
+}
+body form.form-address-edit .company {
+    clear: both;
+}
+body #callbackdetail-checkout-form h3.vad-title {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 2.8rem;
+}
+body #callbackdetail-checkout-form .field-name-dob input#manual-entry-dob {
+    margin-bottom: 0;
+}
 @media (min-width: 769px), print {
     body .abs-margin-for-forms-desktop, 
     body .fieldset .legend, 
