@@ -218,7 +218,8 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $this->saveLog('Shipping method');
             $this->saveLog($shippingMethod);
 
-            $paymentMethod = $simswapDetails['payment-mode'];
+//            $paymentMethod = $simswapDetails['payment-mode'];
+            $paymentMethod = 'cashondelivery';
             $this->saveLog('Payment method');
             $this->saveLog($paymentMethod);
 
