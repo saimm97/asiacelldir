@@ -22,11 +22,12 @@
         class: 'action primary continue-btn',
         click: function ()
         {
-            if($('input[type="radio"]:checked').val() == 'customer')
+
+            if($('input[type="radio"]:checked').val() == 'customernew')
             {
                 window.location.href =  $('#accountUrl').val() ;
             }
-            else if ($('input[type="radio"]:checked').val() == 'vendor')
+            else if ($('input[type="radio"]:checked').val() == 'vendornew')
             {
                 window.location.href =  $('#vendorRegistrationUrl').val() ;
             }
