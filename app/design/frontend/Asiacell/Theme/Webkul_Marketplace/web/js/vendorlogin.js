@@ -423,12 +423,40 @@ define([
                 // If the count down is finished, write some text
                 if (distance < 0) {
                     clearInterval(interval);
+                    otpreset();
                     document.getElementById("otp_timers").innerHTML = $.mage.__("Please enter a valid number.");
                     $('.resend_otps').removeClass('disabled');
                 }
 
             }, 1000);
         }
+        function otpreset() {
+            //alert("coming here");
+            var mobilenumber = jQuery('#email').val();
+            var countrycode = jQuery("#country_code").val();      
+            var otpreseturl=url.build('user/account/resetotp');
+            var ajaxRequest = jQuery.ajax({
+                type: 'POST',
+                url: otpreseturl,
+                data: {
+                    countrycode: countrycode,
+                    cmobilenumber: mobilenumber
+                },
+                async: true,
+                dataType: 'json',
+                success: function(response) {
+                    console.log(response);
+                    if (response.status == 'success') {
+                        //$("#nameresponce6").html('<p class="success message">otp sent for reset</p>');
+                    } else {
+                        //$("#nameresponce6").html('<p class="error message">otp not sent</p>');
+                    }
+                },
+                error: function(result) {
+                    
+                }
+            });
+         }
         function validatesOtp(otps) {
             if (ajaxValidate && ajaxValidate.readyState != 4) {
                 ajaxValidate.abort();
