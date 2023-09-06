@@ -27,15 +27,17 @@ if ($userpasscount->getValue() == 0) {
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
                         </div>
                         <div class="email-changes">     
-                            <input type="email" class="editfieldemail input-max-width1 form-control" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" name="email" id="editfieldemail">
+                            <input type="email" class="editfieldemail input-max-width1 form-control" style="display: none; " value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" name="email" id="editfieldemail">
                             <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
-                        </div>    
+                            <span id="emailerror" ></span> 
+                        </div> 
+                          
                     </div>
                     <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <div id="emailnotvalid"></div>
                         <a href="javascript:void(0);" class="profileeditemail"><?php echo $block->escapeHtml(__('Edit Email Address')) ?></a>
-                        <a href="javascript:void(0);" id="savedataemail" class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
-                        <a href="javascript:void(0);" id="emailcancel" class="emailcancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>
+                        <a href="javascript:void(0);" id="savedataemail" style="display: none; " class="savedataemail"><?php echo $block->escapeHtml(__('Save')) ?></a>
+                        <a href="javascript:void(0);" id="emailcancel" style="display: none; " class="emailcancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>
                     </div>
                 </div>
             </div>
@@ -46,8 +48,8 @@ if ($userpasscount->getValue() == 0) {
                         <div id="nameresponce5"></div>
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?></div>
                         <div class="control countryflage">
-                            <input type="hidden" id="country_code" name="country_code" value="964">
-                            <input type="text" name="mobile_number" oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
+                            <input type="text" name="mobile_number" style="display: none; " oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
                         <div id="mobilenotvalid"></div>    
                         </div>
                           
@@ -57,12 +59,13 @@ if ($userpasscount->getValue() == 0) {
                         <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
 
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+                        <span id="mobileerror"></span>  
                     </div>
                     
                     <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
-                        <a href="javascript:void(0);" id="savedatamobile" class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
-                    <a href="javascript:void(0);" id="mobilecancel" class="mobilecancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>    
+                        <a href="javascript:void(0);" id="savedatamobile" style="display: none; " class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
+                    <a href="javascript:void(0);" id="mobilecancel" style="display: none; " class="mobilecancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>    
                     </div>
                 </div>
             </div>
@@ -119,6 +122,7 @@ if ($userpasscount->getValue() == 0) {
                             </div>
                         </div>
                     </div>
+                    <span id="passworderror"></span>
                 </div>
                 <div class="field d-flex" style="border: none;margin-bottom: 0;padding-bottom: 0;">
                     <div class="col-9 col-sm-9 col-md-9 col-xl-9">
