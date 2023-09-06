@@ -11,4 +11,5 @@
     <preference for ="Magento\Elasticsearch\SearchAdapter\Query\Builder\MatchQuery" type="Asiacell\User\SearchAdapter\Query\Builder\MatchQuery"/>
     <preference for ="Magento\Customer\Controller\Account\EditPost" type="Asiacell\User\Controller\Rewrite\Account\EditPost"/>
     <preference for ="Magento\Checkout\Controller\Cart\CouponPost" type="Asiacell\User\Controller\Rewrite\Cart\CouponPost"/>
+    <preference for="Magento\Checkout\Controller\Cart\UpdateItemOptions" type="Asiacell\User\Controller\Rewrite\Cart\UpdateItemOptions"/>
 </config>

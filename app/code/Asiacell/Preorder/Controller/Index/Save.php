@@ -98,7 +98,6 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
         $productSku=$postData['selected_product_sku'];
         $qty = 1; 
         $_product = $this->productRepository->get($productSku);
-
         if (!empty($postData['selected_options'][0]) && $_product->getTypeId() == 'configurable' ) {
             $optionvalues=[];
             foreach ($postData['selected_options'] as $key => $value) {
