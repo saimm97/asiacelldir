@@ -81,7 +81,14 @@ class SimSwap extends Template
                 ->addFilter('parent_id', $customerId)
                 ->create();
             $customerAddresses = $this->addressRepository->getList($searchCriteria)->getItems();
-            return $customerAddresses;
+            $uniqueAddresses = [];
+            foreach ($customerAddresses as $address) {
+                $key = $address->getCountryId() . $address->getPostcode() . $address->getRegionId();
+                if (!isset($uniqueAddresses[$key])) {
+                    $uniqueAddresses[$key] = $address;
+                }
+            }
+            return $uniqueAddresses;
         }
         return [];
     }

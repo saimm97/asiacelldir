@@ -146,7 +146,7 @@ define([
                 });
             });
         });
-        
+
         function setCountryDropdown(telInput, countryCode) {
         let countryCodeValue = countryCode.val();
         telInput.intlTelInput({
@@ -308,7 +308,8 @@ define([
                 $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;
             } else {
-                if (otp != "" && $.isNumeric(otp) && otp > 0) {
+
+                if (otp != "" && $.isNumeric(otp) && otp > 0 && $('#otp_timers').text()!=$.mage.__('Please enter a valid number.')) {
                     validatesOtp(otp);
                 } else {
                     $('.otp-fields-box').after(`<span class="error">${$.mage.__("Please enter a valid number.")}</span>`);
@@ -465,7 +466,7 @@ define([
                                 if (result.newcustomer == 'true') {
                                     var type ="mobile";
                                     var Register=$.mage.__('Register');
-                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
+                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;
                                     $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>'+Register+'</a>');
                                     $(".reg-link-mob").css("display", "block");
                                 }else{

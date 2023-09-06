@@ -71,7 +71,9 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
 
     $(".submit_otp").click(function(e) {
         e.preventDefault();
-        checkOTP();
+       if($('#otp_timer').text() !=' ') {
+           checkOTP();
+       }
         return false;
     });
 
