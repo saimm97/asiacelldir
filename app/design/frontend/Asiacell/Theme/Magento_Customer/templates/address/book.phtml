@@ -19,10 +19,10 @@
             </div>
         </div>
     </div>
-    <div class="block-content addressslidermob">
+    <div class="block-content addressslidermob owl-carousel owl-theme">
     <?php $add_count = 1; ?>
         <?php if ($_pAddsses = $block->getDefaultShipping()) : ?>           
-            <div class="box box-address-shipping address-box">
+            <div class="box box-address-shipping address-box ">
                 <strong class="box-title">
                     <span><?= $block->escapeHtml(__('Main Address')) ?></span>
                 </strong>
@@ -57,7 +57,7 @@
                     $class = 'd-nonee';
                 }
                 ?>
-                <div class="box box-address-additional address-box <?php echo $class; ?>">
+                <div class="box box-address-additional address-box ">
                     <strong class="box-title">
                         <span></span>
                     </strong>
@@ -102,33 +102,34 @@
         }
     }
 </script>
+
 <script type="text/javascript">
     require([
         'jquery', 'owl-carousel'
     ], function($) {
-        $('.view_all').click(function() {
-            $('.hide_all').removeClass('d-none');
-            $('.address-box').removeClass('d-none');
-            $(this).addClass('d-none');
 
-        });
-        $('.hide_all').click(function() {
-            $('.view_all').removeClass('d-none');
-            $('.address-box:gt(2)').addClass('d-none');
-            $(this).addClass('d-none');
-        });
-        $(window).scroll(function(){
-            if ($(window).width() < 767) {
-                $('.addressslidermob').owlCarousel({
-                loop:false,
-                margin:15,
-                nav:false,
-                dots:true,
-                autoplay:false,
-                autoplayHoverPause:false,
-                items: 3
-                });
-            }
-        });
+$('.addressslidermob').owlCarousel({
+   loop:false,
+    margin:20,
+    nav:false,
+    dots:true,
+    autoplay:false,
+    autoplayHoverPause:false,
+    responsive:{
+        0:{
+            items:1
+        },
+        600:{
+            items:3
+        },
+        1000:{
+            items:3
+        }
+    }
     });
+    });
+
 </script>
+<style type="text/css">
+    body.account.customer-address-index .block-addresses-default .block-content .box{width: 100% !important;}
+</style>
