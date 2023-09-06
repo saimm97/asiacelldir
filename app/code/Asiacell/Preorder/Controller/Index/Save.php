@@ -91,33 +91,44 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
             } 
         }
         if ($postData) {
-        $optionvalues=[];
-            foreach ($postData['selected_options'] as $key => $value) {
-                $newoptions=explode(',', $value); 
-                $optionvalues[$newoptions[0]]=$newoptions[1];    
-            } 
+
+ 
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
         $resultRedirect->setPath('checkout/cart/');
         $productSku=$postData['selected_product_sku'];
         $qty = 1; 
-        $newoptions=[];
         $_product = $this->productRepository->get($productSku);
-        foreach ($optionvalues as $key => $optionvalue) {
-            $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue);
-            $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue); 
-        }   
-        $params = array(
-            'form_key' => $this->formKey->getFormKey(),
-            'product' => $_product->getId(),
-            'Product' => 'PreOrder',
-            'qty' => $qty,
-            'super_attribute' => $newoptions,
-        ); 
+
+        if (!empty($postData['selected_options'][0]) && $_product->getTypeId() == 'configurable' ) {
+            $optionvalues=[];
+            foreach ($postData['selected_options'] as $key => $value) {
+                $newoptions=explode(',', $value); 
+                $optionvalues[$newoptions[0]]=$newoptions[1];    
+            }
+            $newoptions=[];    
+            foreach ($optionvalues as $key => $optionvalue) {
+                $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue);
+                $newoptions[$this->attributeRepository->get(Product::ENTITY, $key)->getAttributeId()]=$this->helperData->getOptionIdByLabel($key,$optionvalue); 
+            }   
+            $params = array(
+                'form_key' => $this->formKey->getFormKey(),
+                'product' => $_product->getId(),
+                'Product' => 'PreOrder',
+                'qty' => $qty,
+                'super_attribute' => $newoptions,
+            );
+        }else{
+            $params = array(
+                'form_key' => $this->formKey->getFormKey(),
+                'product' => $_product->getId(),
+                'Product' => 'PreOrder',
+                'qty' => $qty
+            );
+        }  //echo "<pre>"; print_r($postData); exit();
         if ($_product->getData('preorder') && !empty($_product->getData('preorder_reservation_price'))) {
-        //$enablePreorder=$_product->getData('preorder');
-        $pricePreorder= $_product->getData('preorder_reservation_price'); 
-        $this->session->start();
-        $this->session->setPreorderPrice($pricePreorder);
+            $pricePreorder= $_product->getData('preorder_reservation_price'); 
+            $this->session->start();
+            $this->session->setPreorderPrice($pricePreorder);
         }
 
         $this->_cart->addProduct($_product,$params);

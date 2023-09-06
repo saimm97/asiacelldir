@@ -20,10 +20,6 @@
         public function execute(\Magento\Framework\Event\Observer $observer) {
             $item = $observer->getEvent()->getData('quote_item');            
             $item = ( $item->getParentItem() ? $item->getParentItem() : $item );
-            //$productSku=$item->getSku();
-            //$_product = $this->productRepository->get($productSku);
-            //$enablePreorder=$_product->getData('preorder');
-            //$pricePreorder= $_product->getData('preorder_reservation_price');
             $preorderPrice=$this->session->getPreorderPrice();
             $this->session->unsPreorderPrice();
             if (!empty($preorderPrice)) {

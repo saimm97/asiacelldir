@@ -102,7 +102,8 @@ class Index extends AbstractProduct
         $collection = $this->_addProductAttributesAndPrices($collection)
             ->addStoreFilter()
             ->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()])
-            ->addAttributeToFilter('type_id', 'configurable')->addAttributeToFilter('preorder', 1)
+            //->addAttributeToFilter('type_id', 'configurable')
+            ->addAttributeToFilter('preorder', 1)
             ->addFieldToFilter('attribute_set_id', $preOrderAttrSet)
 			->addAttributeToSort('pre_order_position', 'asc');
         $collection->distinct(true);

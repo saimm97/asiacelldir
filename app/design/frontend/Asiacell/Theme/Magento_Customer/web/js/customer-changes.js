@@ -484,12 +484,40 @@ define([
             if (distance < 0) {
                 clearInterval(interval);
                 document.getElementById("otp_timers").innerHTML = $.mage.__("EXPIRED");
+                 //alert("coming here"); 
+                 otpreset(); 
                 $('.resend_otps').removeClass('disabled');
             }
 
         }, 1000);
     }
-
+     function otpreset() {
+        //alert("coming here");
+        var mobilenumber = jQuery('#mobile_number').val();
+        var countrycode = jQuery("#country_code").val();      
+        var otpreseturl=url.build('user/account/resetotp');
+        var ajaxRequest = jQuery.ajax({
+            type: 'POST',
+            url: otpreseturl,
+            data: {
+                countrycode: countrycode,
+                cmobilenumber: mobilenumber
+            },
+            async: true,
+            dataType: 'json',
+            success: function(response) {
+                console.log(response);
+                if (response.status == 'success') {
+                    //$("#nameresponce6").html('<p class="success message">otp sent for reset</p>');
+                } else {
+                    //$("#nameresponce6").html('<p class="error message">otp not sent</p>');
+                }
+            },
+            error: function(result) {
+                
+            }
+        });
+     }
     function validatesOtp(otps) {
         if (ajaxValidate && ajaxValidate.readyState != 4) {
             ajaxValidate.abort();

@@ -89,7 +89,7 @@ class Changeusermobile extends Action
             $is_mobile=$this->getRequest()->getPost('is_mobile');
             $cmobile_number = $country_code . $mobile_number;
             $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); //echo "<pre>"; print_r($otpData->getData()); exit();
-            if (is_array($otpData->getData()) )  {  
+            if (is_array($otpData->getData()))  {  
                 $updated_at = $otpData->getUpdatedAt(); 
                 $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
                 $today = date("Y-m-d H:i:s");  
