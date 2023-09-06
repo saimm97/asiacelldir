@@ -44,4 +44,11 @@
         $('#modal').modal('openModal');
     });
 
+     $(document).ready(function() {
+         $('#customer').prop('checked', true);
+         $('input[type="radio"][value="vendornew"]').on('change', function() {
+             $('input[type="radio"][value="customernew"]').prop('checked', false);
+         });
+     });
 });
+
