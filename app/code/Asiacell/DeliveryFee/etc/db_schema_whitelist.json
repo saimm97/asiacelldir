@@ -1,0 +1,16 @@
+{
+    "quote": {
+        "column": {
+            "delivery_shop_id": true,
+            "delivery_city_id": true,
+            "delivery_district_id": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "delivery_shop_id": true,
+            "delivery_city_id": true,
+            "delivery_district_id": true
+        }
+    }
+}

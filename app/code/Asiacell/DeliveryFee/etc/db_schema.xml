@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_SimPurchase
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="checkout" engine="innodb" comment="Add delivery columns to quote table">
+        <column xsi:type="varchar" name="delivery_shop_id" length="10" comment="Delivery Shop Id"/>
+        <column xsi:type="varchar" name="delivery_city_id" length="10" comment="Delivery City Id"/>
+        <column xsi:type="varchar" name="delivery_district_id" length="10" comment="Delivery District Id"/>
+    </table>
+    <table name="sales_order" resource="sales" engine="innodb" comment="Add delivery columns to sales order table">
+        <column xsi:type="varchar" name="delivery_shop_id" length="10" comment="Delivery Shop Id"/>
+        <column xsi:type="varchar" name="delivery_city_id" length="10" comment="Delivery City Id"/>
+        <column xsi:type="varchar" name="delivery_district_id" length="10" comment="Delivery District Id"/>
+    </table>
+</schema>
