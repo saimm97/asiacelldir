@@ -102,6 +102,11 @@ define([
             $("#pass").attr("type", type);
         });
         $(document).ready(function() {
+            $('#customer-reg').prop('checked', true);
+            $('input[type="radio"][value="vendornew"]').on('change', function() {
+                $('input[type="radio"][value="customernew"]').prop('checked', false);
+            });
+
             $("#otp-send").click(function(e) {
                 e.preventDefault();
                 $('#email-error').hide();
@@ -403,7 +408,7 @@ define([
         function otpreset() {
             //alert("coming here");
             var mobilenumber = jQuery('#email').val();
-            var countrycode = jQuery("#country_code").val();      
+            var countrycode = jQuery("#country_code").val();
             var otpreseturl=url.build('user/account/resetotp');
             var ajaxRequest = jQuery.ajax({
                 type: 'POST',
@@ -423,7 +428,7 @@ define([
                     }
                 },
                 error: function(result) {
-                    
+
                 }
             });
          }

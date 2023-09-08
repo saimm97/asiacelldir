@@ -43,7 +43,22 @@ define([
         isVisible: ko.observable(quote.isVirtual()),
         quoteIsVirtual: quote.isVirtual(),
         isPaymentMethodsAvailable: ko.computed(function () {
-            // return paymentService.getAvailablePaymentMethods().length > 0 && !window.location.search.includes('simswap=true');
+            if (paymentService.getAvailablePaymentMethods().length > 0){
+                paymentService.getAvailablePaymentMethods().forEach(function (paymentMethod) {
+                    var shippingMethod = window.checkoutConfig.selectedShippingMethod;
+                    if(shippingMethod != null){
+                        if (shippingMethod.method_code == 'storepickup'){
+                            if (paymentMethod.method === 'cashondelivery') {
+                                paymentMethod.title = $.mage.__('Store Delivery');
+                            }
+                        }else{
+                            if (paymentMethod.method === 'cashondelivery') {
+                                paymentMethod.title = $.mage.__('Cash On Delivery');
+                            }
+                        }
+                    }
+                });
+            }
             return paymentService.getAvailablePaymentMethods().length > 0;
         }),
         triggerDeliveryMethod: ko.computed(function () {
@@ -88,6 +103,7 @@ define([
                     quote.paymentMethod('cashondelivery');
                     quote.shippingMethod(simswapShippingMethod);
                 }
+
                 getPaymentInformation().done(function () {
                     self.isVisible(true);
                 });
