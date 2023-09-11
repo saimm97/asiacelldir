@@ -1,15 +1,30 @@
 <?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
 
 namespace Asiacell\User\Controller\Rewrite\Cart;
+
+use Magento\Checkout\Controller\Cart;
+use Magento\Checkout\Helper\Cart as CartHelper;
+use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterface;
+use Magento\Framework\Controller\Result\Redirect;
+use Magento\Framework\DataObject;
+use Magento\Framework\Exception\LocalizedException;
+use Magento\Framework\Filter\LocalizedToNormalized;
+use Magento\Framework\Locale\ResolverInterface;
+use Psr\Log\LoggerInterface;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
-use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterface;
-use Psr\Log\LoggerInterface;
 
-class UpdateItemOptions extends \Magento\Checkout\Controller\Cart\UpdateItemOptions implements HttpPostActionInterface,CsrfAwareActionInterface
+/**
+ * Process updating product options in a cart item.
+ */
+class UpdateItemOptions extends \Magento\Checkout\Controller\Cart\UpdateItemOptions implements HttpPostActionInterface, CsrfAwareActionInterface
 {
-	/**
+    /**
      * @inheritDoc
      */
     public function createCsrfValidationException(RequestInterface $request): ?InvalidRequestException 
@@ -24,7 +39,8 @@ class UpdateItemOptions extends \Magento\Checkout\Controller\Cart\UpdateItemOpti
     {
         return true;
     }
-        /**
+
+    /**
      * Update product configuration for a cart item.
      *
      * @return Redirect
@@ -41,7 +57,7 @@ class UpdateItemOptions extends \Magento\Checkout\Controller\Cart\UpdateItemOpti
         }
         try {
             if (isset($params['qty'])) {
-                $inputFilter = new \Zend_Filter_LocalizedToNormalized(
+                $inputFilter = new LocalizedToNormalized(
                     [
                         'locale' => $this->_objectManager->get(ResolverInterface::class)->getLocale(),
                     ]
@@ -111,5 +127,4 @@ class UpdateItemOptions extends \Magento\Checkout\Controller\Cart\UpdateItemOpti
 
         return $this->resultRedirectFactory->create()->setPath('*/*');
     }
-
-}	
+}
