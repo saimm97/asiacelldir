@@ -45,7 +45,7 @@
             <settings>
                 <dataType>text</dataType>
                 <label translate="true">Store Name KU</label>
-                <dataScope>storename_au</dataScope>
+                <dataScope>storename_ku</dataScope>
                 <validation>
                     <rule name="required-entry" xsi:type="boolean">false</rule>
                 </validation>

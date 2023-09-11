@@ -106,10 +106,15 @@ class Index extends \Magento\Framework\App\Action\Action
                 }
             }
 
-            $_SERVER['HTTP_MSISDN'] = 9638991503;
-            if (isset($_SERVER['HTTP_MSISDN']) && $_SERVER['HTTP_MSISDN'] != '') {
-                $mobile = $_SERVER['HTTP_MSISDN'];
+            $headersData = getallheaders();
+            if (isset($headersData['msisdn']) && $headersData['msisdn'] != '') {
+                $mobile = $headersData['msisdn'];
                 $loginToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
+            } else {
+                $this->messageManager->addErrorMessage(
+                    __("Something went wrong. Please try again.")
+                );
+                return $resultRedirect->setPath('/');
             }
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
