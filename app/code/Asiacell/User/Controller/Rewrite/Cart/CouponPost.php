@@ -4,8 +4,9 @@ namespace Asiacell\User\Controller\Rewrite\Cart;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
+use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterface;
 
-class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements CsrfAwareActionInterface
+class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements CsrfAwareActionInterface, HttpPostActionInterface
 {   
 	/**
      * @inheritDoc
@@ -24,16 +25,17 @@ class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements
     }
 
 	public function execute()
-	{
+	{ 
         $couponCode = $this->getRequest()->getParam('remove') == 1
             ? ''
             : trim($this->getRequest()->getParam('coupon_code', ''));
 
         $cartQuote = $this->cart->getQuote();
-        $oldCouponCode = $cartQuote->getCouponCode() ?? '';
+        //echo "<pre>";print_r($_POST);
+         $oldCouponCode = $cartQuote->getCouponCode() ?? '';
 
         $codeLength = strlen($couponCode);
-        if (!$codeLength && !strlen($oldCouponCode)) {
+        if (!$codeLength && !strlen($oldCouponCode)) { 
             return $this->_goBack();
         }
 
@@ -50,8 +52,11 @@ class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements
             if ($codeLength) {
                 $escaper = $this->_objectManager->get(\Magento\Framework\Escaper::class);
                 $coupon = $this->couponFactory->create();
-                $coupon->load($couponCode, 'code');
-                if (!$itemsCount) {
+                $coupon->load($couponCode, 'code'); 
+                //echo "<pre>";
+               // print_r($coupon->getData());
+                //echo $coupon->getData();echo $itemsCount;exit; 
+                if ($itemsCount) {
                     if ($isCodeLengthValid && $coupon->getId()) {
                         $this->_checkoutSession->getQuote()->setCouponCode($couponCode)->save();
                         $this->messageManager->addSuccessMessage(
@@ -70,13 +75,14 @@ class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements
                     }
                 } else {
                     if ($isCodeLengthValid && $coupon->getId() && $couponCode == $cartQuote->getCouponCode()) {
+                       
                         $this->messageManager->addSuccessMessage(
                             __(
                                 'You used coupon code "%1".',
                                 $escaper->escapeHtml($couponCode)
                             )
                         );
-                    } else {
+                    } else { 
                         $this->messageManager->addErrorMessage(
                             __(
                                 'The coupon code "%1" is not valid.',
@@ -95,6 +101,6 @@ class CouponPost extends \Magento\Checkout\Controller\Cart\CouponPost implements
             $this->_objectManager->get(\Psr\Log\LoggerInterface::class)->critical($e);
         }
 
-        return $this->_goBack();
+        return $this->_goBack('/checkout/cart');
 	}
 }
