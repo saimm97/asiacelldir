@@ -41,27 +41,41 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
     public function getToken()
     {
         $response = [];
-        $requestBody = $this->_request->getBodyParams();
-        $mobile = '';
-        if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
-            $mobile = $requestBody['msisdn'];
-        } else {
-            $response['success'] = false;
-            $response['message'] = "MSISDN number is required.";
+        $headersData = getallheaders();
+        $xApiKey = $this->_ssoDataHelper->getXApiKey();
+        if (isset($headersData['x-apikey']) && $headersData['x-apikey'] != '' && $headersData['x-apikey'] == $xApiKey) {
+            $requestBody = $this->_request->getBodyParams();
+            $mobile = '';
+            if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
+                $mobile = $requestBody['msisdn'];
+            } else {
+                throw new \Magento\Framework\Webapi\Exception(
+                    __('Specified request cannot be processed.'),
+                    0,
+                    \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
+                );
+            }
+    
+            $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
+            if ($generatedToken == '') {
+                throw new \Magento\Framework\Webapi\Exception(
+                    __('Specified request cannot be processed.'),
+                    0,
+                    \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
+                );
+            } else {
+                $response['success'] = true;
+                $response['message'] = "Customer login token generated successfully.";
+                $response['autoLoginToken'] = $generatedToken;
+            }
             $jsonResponse = json_encode($response);
             return $jsonResponse;
-        }
-
-        $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
-        if ($generatedToken == '') {
-            $response['success'] = false;
-            $response['message'] = "Something went wrong. Token is not generated for provided MSISDN number.";
         } else {
-            $response['success'] = true;
-            $response['message'] = "Customer login token generated successfully.";
-            $response['autoLoginToken'] = $generatedToken;
+            throw new \Magento\Framework\Webapi\Exception(
+                __('Specified request cannot be processed.'),
+                0,
+                \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
+            );
         }
-        $jsonResponse = json_encode($response);
-        return $jsonResponse;
     }
 }

@@ -20,12 +20,15 @@ use Magento\Store\Model\StoreManagerInterface;
 use Psr\Log\LoggerInterface;
 use Magento\Framework\Url\DecoderInterface;
 use Magento\Framework\Url\EncoderInterface;
+use Magento\Framework\App\Config\ScopeConfigInterface;
 
 /**
  * SSOLogin Helper
  */
 class Data extends AbstractHelper
 {
+    const X_API_KEY = 'sso_login_api/general/x_api_key';
+
     /**
      * @var CustomerCollectionFactory
      */
@@ -212,6 +215,17 @@ class Data extends AbstractHelper
         $tokenDecode = $this->_urlDecoder->decode($token);
         $decryptToken = $this->_encryptorInterface->decrypt($tokenDecode);
         return $decryptToken;
+    }
+
+    /**
+     * Return x-api key to verify request
+     * 
+     * @return string
+     */
+    public function getXApiKey()
+    {
+        $channelId = $this->scopeConfig->getValue(self::X_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $channelId;
     }
 
     /**
