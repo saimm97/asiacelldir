@@ -24,12 +24,12 @@ require([
         }
     });
 
-    $('#pickup-from-store').click(function() {
-        $('#add-new-address').prop('checked', false);
-        if($('.home-delivery-options-container').is(':visible')){
-            $('.home-delivery-options-container').hide();
-        }
-    });
+    // $('#pickup-from-store').click(function() {
+    //     $('#add-new-address').prop('checked', false);
+    //     if($('.home-delivery-options-container').is(':visible')){
+    //         $('.home-delivery-options-container').hide();
+    //     }
+    // });
 
     $('#add-new-address').click(function() {
         if (!$('.new-address-fields-container').is(':visible')){
@@ -43,39 +43,39 @@ require([
         }
     });
 
-    if($('#pickup-from-store').is(':checked')){
-        $('.simswap-store-container').show();
-    }
+    // if($('#pickup-from-store').is(':checked')){
+    //     $('.simswap-store-container').show();
+    // }
 
-    $('#pickup-from-store').click(function() {
-        $('.simswap-store-container').show();
-    });
+    // $('#pickup-from-store').click(function() {
+    //     $('.simswap-store-container').show();
+    // });
 
-    $('select[name="pickup_store"]').on('change', function() {
-        var selectedValue = $(this).val();
-        if (selectedValue !== '') {
-            $('#show-address').show();
-            $('.pickupStoreError').hide();
-
-            var storeName = $(this).find('option:selected').data('storename').trim();
-            var storeCity = $(this).find('option:selected').data('storecity').trim();
-            var storeLatitude = $(this).find('option:selected').data('storelatitude');
-            var storeLongitude = $(this).find('option:selected').data('storelongitude');
-
-            $('.store-data[data-store-name]').text(storeName);
-            $('.store-data[data-store-city]').text(storeCity);
-
-            if(storeLatitude == "" || storeLongitude == ""){
-                $('.store-data[data-store-location]').hide();
-            }else{
-                $('.store-data[data-store-location]').show();
-                var locationUrl = 'http://maps.google.com/?daddr=' + storeLatitude + ',' + storeLongitude;
-                $('.store-data[data-store-location]').attr('href', locationUrl);
-            }
-        }else{
-            $('#show-address').hide();
-        }
-    });
+    // $('select[name="pickup_store"]').on('change', function() {
+    //     var selectedValue = $(this).val();
+    //     if (selectedValue !== '') {
+    //         $('#show-address').show();
+    //         $('.pickupStoreError').hide();
+    //
+    //         var storeName = $(this).find('option:selected').data('storename').trim();
+    //         var storeCity = $(this).find('option:selected').data('storecity').trim();
+    //         var storeLatitude = $(this).find('option:selected').data('storelatitude');
+    //         var storeLongitude = $(this).find('option:selected').data('storelongitude');
+    //
+    //         $('.store-data[data-store-name]').text(storeName);
+    //         $('.store-data[data-store-city]').text(storeCity);
+    //
+    //         if(storeLatitude == "" || storeLongitude == ""){
+    //             $('.store-data[data-store-location]').hide();
+    //         }else{
+    //             $('.store-data[data-store-location]').show();
+    //             var locationUrl = 'http://maps.google.com/?daddr=' + storeLatitude + ',' + storeLongitude;
+    //             $('.store-data[data-store-location]').attr('href', locationUrl);
+    //         }
+    //     }else{
+    //         $('#show-address').hide();
+    //     }
+    // });
 
 
     $(document).ready(function() {
