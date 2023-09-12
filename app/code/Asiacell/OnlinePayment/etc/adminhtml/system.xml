@@ -38,6 +38,9 @@
                     <label>Sort Order</label>
                     <frontend_class>validate-number</frontend_class>
                 </field>
+                <field id="frequency" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Order Payment Status Frequency</label>
+                </field>
             </group>
         </section>
     </system>
