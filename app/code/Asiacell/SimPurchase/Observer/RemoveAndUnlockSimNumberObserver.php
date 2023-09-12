@@ -123,11 +123,11 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
             && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
             )
         ) {
             $validate = true;
@@ -155,7 +155,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                         $this->saveLog('Checkout options passed');
                         $checkoutAdditionalOptions = [];
                         foreach ($checkoutOptions as $checkoutOption) {
-                            if ($checkoutOption->getCode() === 'additional_options') {
+                            if ($checkoutOption->getCode() == 'additional_options') {
                                 $checkoutAdditionalOptions = $this->_json->unserialize($checkoutOption->getValue());
                             }
                         }
@@ -194,7 +194,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                         $this->saveLog('option passed');
                         $additionalOptions = [];
                         foreach ($options as $option) {
-                            if ($option->getCode() === 'additional_options') {
+                            if ($option->getCode() == 'additional_options') {
                                 $additionalOptions = $this->_json->unserialize($option->getValue());
                             }
                         }
