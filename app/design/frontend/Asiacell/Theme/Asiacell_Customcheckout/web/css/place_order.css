@@ -1,3 +1,6 @@
 .opc-payment .payment-group .actions-toolbar{
     display: none;
 }
+span.upload-doc-set input {
+    padding-left: 10px;
+}
