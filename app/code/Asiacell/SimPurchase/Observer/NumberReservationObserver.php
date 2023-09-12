@@ -140,9 +140,6 @@ class NumberReservationObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        /*$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $urlInterface = $objectManager->get('Magento\Framework\UrlInterface');
-        $redirectURL =  $objectManager->get('Magento\Framework\App\Response\Http');*/
         $url = $this->_urlInterface->getUrl('checkout/cart');
         $quote = $observer->getQuote();
         $quoteItems = $quote->getAllItems();
