@@ -72,17 +72,24 @@
                     </div>
                 </div>
             </div>
-            <div class="bankslist form-floating">
-                <select id ="opt-banks-list" name="opt-banks-list" class="opt-banks-list form-control">
-                </select>
+            <div class="bankslist">
+                <label for="opt-banks-list" class="label">
+                    <span><!-- ko i18n: 'Bank'--><!-- /ko --></span>
+                </label>
+                <div class="control">
+                    <div class="name-info">
+                        <select id ="opt-banks-list" name="opt-banks-list" class="opt-banks-list">
+                        </select>
+                    </div>
+                </div>
             </div>
             <div class="installment-opt radiobutton ">
-                <input value="12months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                <label class="col col-method label" data-bind="i18n: '12 Months'"></label>
-                <input value="18months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                <label class="col col-method label" data-bind="i18n: '18 Months'"></label>
-                <input value="24months" type="radio" class="radio" name="installment" data-validate="{'validate-one-required-by-name':true}">
-                <label class="col col-method label" data-bind="i18n: '24 Months'"></label>
+                <input value="12months" type="radio" class="radio" name="installment" id="12months" data-validate="{'validate-one-required-by-name':true}">
+                <label for="12months" class="col col-method label" data-bind="i18n: '12 Months'"></label>
+                <input value="18months" type="radio" class="radio" name="installment" id="18months" data-validate="{'validate-one-required-by-name':true}">
+                <label for="18months" class="col col-method label"  data-bind="i18n: '18 Months'"></label>
+                <input value="24months" type="radio" id="24months"class="radio" id="24months" name="installment" data-validate="{'validate-one-required-by-name':true}">
+                <label for="24months" class="col col-method label" for="24months" data-bind="i18n: '24 Months'"></label>
             </div>
         </fieldset>
     </form>

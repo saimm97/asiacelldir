@@ -92,10 +92,12 @@ define(
                             $("#opt-banks-list").empty();
                             $("#opt-banks-list").append("<option value=''>--Select Bank--</option>");
                             $.each(data, function(i, item){
-                                
+
                             console.log('ddd',data[i].Bank_Code);
                                 $("#opt-banks-list").append('<option value="'+ data[i].Bank_Code +'">'+ data[i].Bank_Name +'</option>');
                             });
+
+                            $('#12months').prop('checked','true');
                             //$('body').trigger('processStop');
                         },
                         error: function (data) {
