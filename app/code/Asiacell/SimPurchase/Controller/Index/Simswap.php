@@ -210,11 +210,11 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 $this->saveLog('Logged in customer save to address book');
             }
 
-            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
-                $shippingMethod = 'storepickup_storepickup';
-            }else{
+//            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
+//                $shippingMethod = 'storepickup_storepickup';
+//            }else{
                 $shippingMethod = 'delivery_fee_delivery_fee';
-            }
+//            }
             $this->saveLog('Shipping method');
             $this->saveLog($shippingMethod);
 
@@ -227,15 +227,15 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $quote->getPayment()->setMethod($paymentMethod);
             $quote->collectTotals()->save();
 
-            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
-                $quoteShippingAddress = $quote->getShippingAddress();
-                $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
-                $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
-                $homeDeliveryShippingCost = $this->convertPrice(3000);
-                $quoteShippingAddress->setShippingAmount($homeDeliveryShippingCost);
-                $quoteShippingAddress->setBaseShippingAmount($homeDeliveryShippingCost);
-                $quote->collectTotals()->save();
-            }
+//            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "false") {
+//                $quoteShippingAddress = $quote->getShippingAddress();
+//                $quoteShippingAddress->setGrandTotal($quoteShippingAddress->getGrandTotal() - $quoteShippingAddress->getShippingAmount());
+//                $quoteShippingAddress->setBaseGrandTotal($quoteShippingAddress->getBaseGrandTotal() - $quoteShippingAddress->getBaseShippingAmount());
+//                $homeDeliveryShippingCost = $this->convertPrice(3000);
+//                $quoteShippingAddress->setShippingAmount($homeDeliveryShippingCost);
+//                $quoteShippingAddress->setBaseShippingAmount($homeDeliveryShippingCost);
+//                $quote->collectTotals()->save();
+//            }
 
             $this->saveLog('Successful saved quote');
             $this->checkoutSession->replaceQuote($quote);

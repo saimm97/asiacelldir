@@ -167,7 +167,7 @@ class LockNumberObserver implements ObserverInterface
                     if ($response) {
                         $responseDataDecoded = $this->_json->unserialize($response);
                         $this->saveLog($responseDataDecoded);
-                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc']) && $responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
+                        if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '0') {
                             return $this;
                             //$this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been locked and addeded to cart suceessfully.", $data['number']));
                         } else {        

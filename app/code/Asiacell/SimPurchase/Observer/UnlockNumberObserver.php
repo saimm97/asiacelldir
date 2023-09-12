@@ -106,11 +106,11 @@ class UnlockNumberObserver implements ObserverInterface
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
             && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
             )
         ) {
             $validate = true;
@@ -153,7 +153,7 @@ class UnlockNumberObserver implements ObserverInterface
                     $options = $optionCollection->getOptionsByItem($quoteItem);
                     $additionalOptions = [];
                     foreach ($options as $option) {
-                        if ($option->getCode() === 'additional_options') {
+                        if ($option->getCode() == 'additional_options') {
                             $additionalOptions = $this->_json->unserialize($option->getValue());
                         }
                     }
@@ -218,10 +218,10 @@ class UnlockNumberObserver implements ObserverInterface
                                     if ($response) {
                                         $responseDataDecoded = $this->_json->unserialize($response);
                                         $logger->info($responseDataDecoded);
-                                        if (isset($responseDataDecoded['resultcode']) && isset($responseDataDecoded['resultdesc'])) {
-                                            if ($responseDataDecoded['resultcode'] === 0 && $responseDataDecoded['resultdesc'] === 'Success') {
+                                        if (isset($responseDataDecoded['resultcode'])) {
+                                            if ($responseDataDecoded['resultcode'] == '0') {
                                                 $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
-                                            } else if ($responseDataDecoded['resultcode'] === 2821) {
+                                            } else if ($responseDataDecoded['resultcode'] == '2821') {
                                                 $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
                                             }
                                         }
