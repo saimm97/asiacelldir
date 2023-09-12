@@ -45,18 +45,18 @@ define([
         isPaymentMethodsAvailable: ko.computed(function () {
             if (paymentService.getAvailablePaymentMethods().length > 0){
                 paymentService.getAvailablePaymentMethods().forEach(function (paymentMethod) {
-                    var shippingMethod = window.checkoutConfig.selectedShippingMethod;
-                    if(shippingMethod != null){
-                        if (shippingMethod.method_code == 'storepickup'){
-                            if (paymentMethod.method === 'cashondelivery') {
-                                paymentMethod.title = $.mage.__('Store Delivery');
-                            }
-                        }else{
-                            if (paymentMethod.method === 'cashondelivery') {
-                                paymentMethod.title = $.mage.__('Cash On Delivery');
-                            }
-                        }
-                    }
+                    // var shippingMethod = window.checkoutConfig.selectedShippingMethod;
+                    // if(shippingMethod != null){
+                    //     if (shippingMethod.method_code == 'storepickup'){
+                    //         if (paymentMethod.method === 'cashondelivery') {
+                    //             paymentMethod.title = $.mage.__('Store Delivery');
+                    //         }
+                    //     }else{
+                    //         if (paymentMethod.method === 'cashondelivery') {
+                    //             paymentMethod.title = $.mage.__('Cash On Delivery');
+                    //         }
+                    //     }
+                    // }
                 });
             }
             return paymentService.getAvailablePaymentMethods().length > 0;
@@ -94,11 +94,11 @@ define([
             } else {
                 if(window.location.search.includes('simswap=true')){
                     let simswapShippingMethod = '';
-                    if (window.location.search.includes('storepickup=true')){
-                        simswapShippingMethod = 'storepickup_storepickup';
-                    }else{
+                    // if (window.location.search.includes('storepickup=true')){
+                    //     simswapShippingMethod = 'storepickup_storepickup';
+                    // }else{
                         simswapShippingMethod = 'delivery_fee_delivery_fee';
-                    }
+                    // }
 
                     quote.paymentMethod('cashondelivery');
                     quote.shippingMethod(simswapShippingMethod);
