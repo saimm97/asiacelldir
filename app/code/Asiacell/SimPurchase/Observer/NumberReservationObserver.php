@@ -149,14 +149,20 @@ class NumberReservationObserver implements ObserverInterface
         $payment = $quote->getPayment();
         if ($payment->getMethod() != 'online_payment_cc_dc') {
             try {
-                $this->deliveryReauestAPI();
+                $quoteItemsData=[];
                 foreach ($quoteItems as $quoteItem) {
                     $categoryIds = $quoteItem->getProduct()->getCategoryIds();
                     $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
                     $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
                     $subCategories = $category->getChildrenCategories();
-                    
-
+                    $quoteItemsData[]=array(
+                        "id"=> $quoteItem->getProductId(),
+                        "name"=>$quoteItem->getName(),
+                        "details"=>$quoteItem->getProduct()->getDescription(),
+                        "unit_price"=>$quoteItem->getPrice(),
+                        "quantity"=>(int)$quoteItem->getQty(),
+                        "total_price"=> $quoteItem->getPrice()*(int)$quoteItem->getQty(),
+                    );
                     $this->saveLog('AdditionalOptions');
 
                     if (count($subCategories) > 0) {
@@ -181,6 +187,10 @@ class NumberReservationObserver implements ObserverInterface
                             if (!empty($additionalOptions)) {
                                 $validatePostData = $this->validatePostData($additionalOptions);
                                 if ($validatePostData) {
+                                    $shippingMethod = $quote->getShippingAddress()->getShippingMethod();
+                                    if($shippingMethod == 'delivery_fee_delivery_fee'){
+                                        //$this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
+                                    }
                                     $requestData = [];
                                     $responseData = [];
                                     $token = $this->_generalConfigHelper->getGeneratedToken();
@@ -198,7 +208,7 @@ class NumberReservationObserver implements ObserverInterface
                                         "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
                                         "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
                                         "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
-                                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": 0, "payment_method": 9}
+                                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": 0, "payment_method": 1}
                                     }';
                                     $requestDataJson = trim($requestData);
                                     $this->saveLog("Request Data Json");
@@ -264,6 +274,10 @@ class NumberReservationObserver implements ObserverInterface
                                                 header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 exit();
                                             }
+                                            $shippingMethod = $quote->getShippingAddress()->getShippingMethod();
+                                            if($shippingMethod == 'delivery_fee_delivery_fee'){
+                                                $this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
+                                            }
                                         } else {
                                             $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
                                             $this->_messageManager->addErrorMessage(
@@ -307,44 +321,53 @@ class NumberReservationObserver implements ObserverInterface
         $logger->info('NumberReservation: => ' . print_r($data, true));
     }
 
-    public function deliveryReauestAPI(){
+    public function deliveryReauestAPI($quote, $quoteItems){
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/DeliveryRequestApi.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $objDate = $objectManager->create('\Magento\Framework\Stdlib\DateTime\DateTime');
+        $date = $objDate->date('Y-m-d');
+        $nextdate = $objDate->date('Y-m-d m:s', strtotime($date." +3 days"));
         $hostURL = $this->_generalConfigHelper->getHostURL();
-        $reservationAPI = 'v1/apigee/tbldelivery/deliveryrequest';
+        $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
         $deliveryRequestAPI = $hostURL.$reservationAPI;
         $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        $latitude = ($quote->getShippingAddress()->getData('latitude')) ? $quote->getShippingAddress()->getData('latitude') : "";
+        $longitude = ($quote->getShippingAddress()->getData('longitude')) ? $quote->getShippingAddress()->getData('longitude') : "";
+        $shopId = ($quote->getDeliveryShopId()) ? $quote->getDeliveryShopId() : 10817;
+        $cityId = ($quote->getDeliveryCityId()) ? $quote->getDeliveryCityId() : 1;
+        $districtId = ($quote->getDeliveryDistrictId()) ? $quote->getDeliveryDistrictId() : 5002;
+        if($latitude==''){
+            $latitude = '33.373370';
+        }
+        if($longitude==''){
+            $longitude = '44.365250';
+        }
         $requestDataJson = '{
             "msisdn": "'.$msisdn.'",
             "orderdetail": {
-               "shop_id":10817,
-               "receipt_id":"000000298",
-               "city_id":1,
-               "district_id":5002,
-               "customer_location":{"latitude":33.373385,"longitude":44.365249},
-               "expected_delivery_datetime":"2023-09-01 09:18",
+               "shop_id":'. $shopId .',
+               "receipt_id":"344343432",
+               "city_id":'. $cityId .',
+               "district_id":'.$districtId.',
+               "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
+               "expected_delivery_datetime":"'.$nextdate.'",
                "reference_point":"",
-               "customer_name":"Kumar",
+               "customer_name":"'.$this->_simPurchaseHelperData->getCustomer()->getName().'",
                "customer_msisdn":"'.$msisdn.'",
                "operator_id":"077",
                "operator_name":"ASIACELL",
                "lang":"en",
-               "items":[{
-                   "id":15,
-                   "name":"Prepaid sim",
-                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
-                   "unit_price":5000,
-                   "quantity":1,
-                   "total_price":5000}],
-               "delivery_fee":0.0,
-               "total_price":5000.0},
+               "items":'.$quoteItems.',
+               "delivery_fee": '.$quote->getShippingAddress()->getShippingAmount().',
+               "total_price":'.$quote->getGrandTotal().'},
             "channelid": "ASIAMALL"
            }';
         
         $logger->info("Request Data Json");
         $logger->info('NumberReservation: => ' . print_r($requestDataJson, true));
+        $logger->info('NumberReservation: => ' . $deliveryRequestAPI);
         
         $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);   
         
