@@ -161,11 +161,11 @@ class OnlinePaymentCcDc extends AbstractHelper
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
             && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
             )
         ) {
             $validate = true;
@@ -181,7 +181,6 @@ class OnlinePaymentCcDc extends AbstractHelper
                 $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
                 $this->saveLog($additionalOptions);
                 $validatePostData = $this->validatePostData($additionalOptions);
-                //$validatePostData = true;
                 if ($validatePostData) {
                     $requestData = [];
                     $responseData = [];
@@ -192,7 +191,6 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                     $numberReservationAPI = $hostURL.$reservationAPI;
 
-                    //$msisdn = "9647702119995";
                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                     $selected_number_reserve = $additionalOptions['selected_number_reserve']['label'];

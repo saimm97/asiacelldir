@@ -21,6 +21,12 @@ use Magento\Checkout\Model\Cart as CheckoutCart;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Checkout\Model\Session as CheckoutSession;
 
+use Asiacell\SimPurchase\Helper\SimPurchaseData;
+use Magento\Catalog\Model\CategoryFactory;
+use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory;
+use Magento\Framework\Serialize\Serializer\Json;
+
+
 /**
  * Class DeliveryFee
  */
@@ -67,6 +73,26 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_checkoutSession;
 
     /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseHelperData;
+
+    /**
+     * @var CategoryFactory
+     */
+    protected $_categoryFactory;
+
+    /**
+     * @var CollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+    
+    /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
@@ -75,6 +101,10 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
      * @param CheckoutCart $checkoutCart
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param CheckoutSession $checkoutSession
+     * @param SimPurchaseData $simPurchaseHelperData
+     * @param CategoryFactory $categoryFactory
+     * @param CollectionFactory $itemOptionCollectionFactory
+     * @param Json $json
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -85,6 +115,10 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         CheckoutCart $checkoutCart,
         MarketplaceHelperData $marketplaceHelperData,
         CheckoutSession $checkoutSession,
+        SimPurchaseData $simPurchaseHelperData,
+        CategoryFactory $categoryFactory,
+        CollectionFactory $itemOptionCollectionFactory,
+        Json $json,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
@@ -93,6 +127,10 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $this->_checkoutCart = $checkoutCart;
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_checkoutSession = $checkoutSession;
+        $this->_simPurchaseHelperData = $simPurchaseHelperData;
+        $this->_categoryFactory = $categoryFactory;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_json = $json;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -139,12 +177,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     {
         $quote = $this->_checkoutSession->getQuote();
         $quoteItems = $quote->getAllItems();
-        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $this->_simPurchaseHelperData = $objectManager->get('Asiacell\SimPurchase\Helper\SimPurchaseData');
-        $this->_categoryFactory = $objectManager->get('Magento\Catalog\Model\CategoryFactory');
-        $this->_itemOptionCollectionFactory = $objectManager->get('Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory');
-        $this->_json = $objectManager->get('Magento\Framework\Serialize\Serializer\Json');
-
         foreach ($quoteItems as $quoteItem) {
             $categoryIds = $quoteItem->getProduct()->getCategoryIds();
             $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
