@@ -69,7 +69,7 @@
                                 </item>
                                 <item name="discount" xsi:type="array">
                                     <item name="config" xsi:type="array">
-                                        <item name="title" xsi:type="string" translate="true">Promo Code</item>
+                                        <item name="title" xsi:type="string" translate="true">Discount Code</item>
                                     </item>
                                 </item>
                             </item>
