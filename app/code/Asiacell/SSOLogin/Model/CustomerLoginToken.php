@@ -40,10 +40,10 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
      */
     public function getToken()
     {
-        $authenticate = $this->authenticateSourceIp();
+        $headersData = getallheaders();
+        $authenticate = $this->authenticateSourceIp($headersData);
         if ($authenticate) {
             $response = [];
-            $headersData = getallheaders();
             $xApiKey = $this->_ssoDataHelper->getXApiKey();
             if (isset($headersData['x-apikey']) && $headersData['x-apikey'] != '' && $headersData['x-apikey'] == $xApiKey) {
                 $requestBody = $this->_request->getBodyParams();
@@ -91,14 +91,18 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
     /**
      * Authenticate Source IP
      */
-    public function authenticateSourceIp()
+    public function authenticateSourceIp($headersData)
     {
         $authenticate = false;
-        $sourceIp = $this->_ssoDataHelper->getWhitelistedIPs();
-        foreach($sourceIp as $ip) {
-            if ((string)$_SERVER['REMOTE_ADDR'] === (string)$ip) {
-                $authenticate = true;
-            }
+        if (isset($headersData['x-forwarded-ip']) && $headersData['x-forwarded-ip'] != '') {
+            $sourceIp = $this->_ssoDataHelper->getWhitelistedIPs();
+            foreach($sourceIp as $ip) {
+                if ($headersData['x-forwarded-ip'] == $ip) {
+                    $authenticate = true;
+                }
+            }    
+        } else {
+            return $authenticate;
         }
         return $authenticate;
     }
