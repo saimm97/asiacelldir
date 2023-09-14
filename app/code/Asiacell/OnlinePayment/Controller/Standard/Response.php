@@ -149,7 +149,10 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                                     }
                                 }
                             }        
-                      }        
+                      }catch (\Exception $e) {
+						$this->messageManager->addExceptionMessage($e, __('We can\'t place the order.'));
+						$this->saveLog($e);
+					}        
 		
 		// 
         try
