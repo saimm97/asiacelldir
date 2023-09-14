@@ -44,6 +44,12 @@ define([
         $(this).replaceWith($(this).val('').clone(true));
         }
          });
+            $(document).on("click",'.close', function(){ 
+             $(this).closest("span.upload-doc-set").find("input[name='attachment']").val("");
+        });
+        $(document).on("click",'.close1', function(){
+             $(this).closest("span.upload-doc-set").find("input[name='attachment1']").val("");
+        });
     return Component.extend({
         isCustomerLoggedIn: customer.isLoggedIn,
         customerFirstName: isCustomerLoggedIn ? customer.customerData.firstname : '',

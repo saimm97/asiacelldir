@@ -152,12 +152,12 @@ if ($helper->getPageLayout() == 2) {
                 <div class="col-md-7">
                     <div class="col-md-12">
                         <input type="file" name="upload_document_file[0]" class="upload_document_file required-entry" data-validate="{required:true}">
-                        <span class="cancel-file" style="display: none"><?= __("Cancel") ?></span>
+                        <span class="cancel-file" >&times;</span>
                         <sapn class="file-error"></sapn>
                     </div>
                     <div class="col-md-12">
                         <input type="file" name="upload_document_file[1]" class="upload_document_file required-entry" data-validate="{required:true}">
-                        <span class="cancel-file" style="display: none"><?= __("Cancel") ?></span>
+                        <span class="cancel-file" >&times;</span>
                         <sapn class="file-error"></sapn>
                     </div>
                 </div>
@@ -252,7 +252,7 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             $('#add').click(function(){
                 if(i < maxField){
                     i++;
-                    $("#file_div .col-md-7").append(`<div class='col-md-12'><input type='file' name='upload_document_file[0]' class='upload_document_file required-entry' data-validate='{required:true}'><span class='file-error'></span><button type='button' class='btn_remove'>${$.mage.__("Remove")}</button></div>`);
+                    $("#file_div .col-md-7").append(`<div class='col-md-12'><input type='file' name='upload_document_file[0]' class='upload_document_file required-entry' data-validate='{required:true}'><span class="cancel-file" >&times;</span><span class='file-error'></span><button type='button' class='btn_remove'>${$.mage.__("Remove")}</button></div>`);
                     $('.btn_remove').show();
                 }
             });
