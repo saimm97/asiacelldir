@@ -21,6 +21,11 @@
                     <label>x-apikey</label>
                     <validate>required-entry</validate>
                 </field>
+                <field id="ip_whitelist" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="0">
+                    <label>IP Whitelist</label>
+                    <validate>required-entry</validate>
+                    <comment>Enter ip by comma separated.</comment>
+                </field>
             </group>
         </section>
     </system>

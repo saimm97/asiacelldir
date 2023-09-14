@@ -13,6 +13,8 @@
         <column xsi:type="varchar" name="storename_ku" nullable="true" length="255" comment="Stores Name KU"/>
         <column xsi:type="varchar" name="city_ar" nullable="true" length="20" comment="Stores City AR"/>
         <column xsi:type="varchar" name="city_ku" nullable="true" length="20" comment="Stores City KU"/>
+        <column xsi:type="varchar" name="address_ar" nullable="true" length="250" comment="Address AR"/>
+        <column xsi:type="varchar" name="address_ku" nullable="true" length="250" comment="Address KU"/>
         <index referenceId="MAGEDELIGHT_STORELOCATOR_STORENAME_AR" indexType="fulltext">
             <column name="storename_ar"/>
         </index>
