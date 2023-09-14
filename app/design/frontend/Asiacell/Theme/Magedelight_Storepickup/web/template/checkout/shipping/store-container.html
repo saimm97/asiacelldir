@@ -35,7 +35,15 @@
             <div class="store-address">
                 <strong data-bind="i18n: 'Store Address'"></strong>
                 <address>
-                   <!-- ko i18n: 'City: ' --><!-- /ko --><span data-bind="i18n: storeAddress().city"></span>
+                    <span data-bind="i18n: storeAddress().street"></span>
+                    <br/>
+                    <span data-bind="i18n: storeAddress().city+','"></span>
+                    <span data-bind="i18n: storeAddress().zipcode"></span>
+                    <br/>
+                    <span data-bind="i18n: storeAddress().state+','"></span>
+                    <span data-bind="i18n: storeAddress().country"></span>
+                    <br/>
+                    <span data-bind="i18n: storeAddress().telephone"></span>
                 </address>
                 <div class="store-map-url">
                     <!-- ko if: storeAddress().storemapurl -->

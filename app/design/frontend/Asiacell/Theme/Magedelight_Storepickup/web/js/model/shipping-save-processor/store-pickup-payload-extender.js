@@ -93,8 +93,10 @@ define([
                             quote.shippingAddress().region = addobj[0].statename;
                         }
                     }
+                    console.log(addobj[0]);
+                    var telephoneno = addobj[0].telephone;
                     if (telephoneno) {
-                        var telephoneno = addobj[0].telephone.replace(":", ",");
+                        telephoneno = telephoneno.replace(":", ",");
                     }
                     quote.shippingAddress().countryId = addobj[0].country_id;
                     quote.shippingAddress().postcode = addobj[0].zipcode;
