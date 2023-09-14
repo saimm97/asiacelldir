@@ -949,6 +949,8 @@
                  // }else{
                      //case when existing address is selected
                      let selectedValue = $("input[name='home-delivery-options']:checked");
+                     $("#firstname").val(selectedValue.data("firstname"));
+                     $("#lastname").val(selectedValue.data("lastname"));
                      $("#company").val(selectedValue.data("company"));
                      $("#telephone").val(selectedValue.data("telephone"));
                      $("#street_1").val(selectedValue.data("street"));
