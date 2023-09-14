@@ -226,71 +226,71 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 <!--                    <label for="pickup-from-store" class="label"><span>--><?php //= $escaper->escapeHtml(__('Pickup from Store')) ?><!--</span></label>-->
 <!--                </div>-->
 
-                <div class="simswap-store-container" style="display: none;">
-                    <div class="form-floating">
-                        <select name="pickup_store" class="form-control">
-                            <option value=""><?= __('Select Store To Pickup') ?></option>
-                            <?php
-                            $storeLocatorCollection = $block->getStoreLocatorCollection();
-                            foreach ($storeLocatorCollection as $storeLocator) {
-                                $storeLocatorId = $storeLocator->getData('storelocator_id');
-                                $storeLocatorName = $storeLocator->getData('storename');
-                                $storeLocatorStreet = $storeLocator->getData('address');
-                                $storeLocatorCity = $storeLocator->getData('city');
-                                $storeLocatorZipcode = $storeLocator->getData('zipcode');
-                                $regionId = $storeLocator->getData('region_id');
-                                $region = $storeLocator->getData('region');
-                                if ($regionId !== '0') {
-                                    $storeLocatorState = $regionId;
-                                } elseif ($region !== null) {
-                                    $storeLocatorState = $region;
-                                } else {
-                                    $storeLocatorState = "";
-                                }
-                                $storeLocatorState = ($storeLocator->getData('region_id') != '0') ? $storeLocator->getData('region_id') : $storeLocator->getData('region');
-                                $storeLocatorCountry = $storeLocator->getData('country_id');
-                                $storeLocatorTelephone = $storeLocator->getData('telephone');
-                                $storeLocatorLatitude = $storeLocator->getData('latitude');
-                                $storeLocatorLongitude = $storeLocator->getData('longitude');
-                                echo "<option
-                                        value=\"$storeLocatorId\"
-                                        data-storename=\"$storeLocatorName\"
-                                        data-storestreet=\"$storeLocatorStreet\"
-                                        data-storecity=\"$storeLocatorCity\"
-                                        data-storezipcode=\"$storeLocatorZipcode\"
-                                        data-storestate=\"$storeLocatorState\"
-                                        data-storecountry=\"$storeLocatorCountry\"
-                                        data-storetelephone=\"$storeLocatorTelephone\"
-                                        data-storelatitude=\"$storeLocatorLatitude\"
-                                        data-storelongitude=\"$storeLocatorLongitude\"
-                                        >$storeLocatorName</option>";
-                            }
-                            ?>
-                        </select>
-                        <label class="pickup-store-label">
-                            <h3><strong id="pickup-store"><?= __('Select Store') ?></strong></h3>
-                        </label>
-                        <small class='pickupStoreError text-nowrap custom-form-validation'><?=__("You have to choose a store to proceed") ?></small>
-
-                        <div id="show-address" style="display: none;">
-                            <div class="shipping-information-content">
-                                <div class="store-name">
-                                    <span><?= __('Store Name') ?>: <span></span></span><span class="store-data" data-store-name=""></span>
-                                </div>
-                                <div class="store-address">
-                                    <h3><strong><?= __('Store Address') ?></strong></h3>
-                                    <address>
-                                        <span><?= __('City') ?> :</span><span class="store-data" data-store-city=""></span><br>
-                                    </address>
-                                    <div class="store-map-url">
-                                        <a target="_blank" class="store-data" data-store-location="" ><span><?= __('View Store on Google Map >>') ?></span></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <br>
-                        </div>
-                    </div>
-                </div>
+<!--                <div class="simswap-store-container" style="display: none;">-->
+<!--                    <div class="form-floating">-->
+<!--                        <select name="pickup_store" class="form-control">-->
+<!--                            <option value="">--><?php //= __('Select Store To Pickup') ?><!--</option>-->
+<!--                            --><?php
+//                            $storeLocatorCollection = $block->getStoreLocatorCollection();
+//                            foreach ($storeLocatorCollection as $storeLocator) {
+//                                $storeLocatorId = $storeLocator->getData('storelocator_id');
+//                                $storeLocatorName = $storeLocator->getData('storename');
+//                                $storeLocatorStreet = $storeLocator->getData('address');
+//                                $storeLocatorCity = $storeLocator->getData('city');
+//                                $storeLocatorZipcode = $storeLocator->getData('zipcode');
+//                                $regionId = $storeLocator->getData('region_id');
+//                                $region = $storeLocator->getData('region');
+//                                if ($regionId !== '0') {
+//                                    $storeLocatorState = $regionId;
+//                                } elseif ($region !== null) {
+//                                    $storeLocatorState = $region;
+//                                } else {
+//                                    $storeLocatorState = "";
+//                                }
+//                                $storeLocatorState = ($storeLocator->getData('region_id') != '0') ? $storeLocator->getData('region_id') : $storeLocator->getData('region');
+//                                $storeLocatorCountry = $storeLocator->getData('country_id');
+//                                $storeLocatorTelephone = $storeLocator->getData('telephone');
+//                                $storeLocatorLatitude = $storeLocator->getData('latitude');
+//                                $storeLocatorLongitude = $storeLocator->getData('longitude');
+//                                echo "<option
+//                                        value=\"$storeLocatorId\"
+//                                        data-storename=\"$storeLocatorName\"
+//                                        data-storestreet=\"$storeLocatorStreet\"
+//                                        data-storecity=\"$storeLocatorCity\"
+//                                        data-storezipcode=\"$storeLocatorZipcode\"
+//                                        data-storestate=\"$storeLocatorState\"
+//                                        data-storecountry=\"$storeLocatorCountry\"
+//                                        data-storetelephone=\"$storeLocatorTelephone\"
+//                                        data-storelatitude=\"$storeLocatorLatitude\"
+//                                        data-storelongitude=\"$storeLocatorLongitude\"
+//                                        >$storeLocatorName</option>";
+//                            }
+//                            ?>
+<!--                        </select>-->
+<!--                        <label class="pickup-store-label">-->
+<!--                            <h3><strong id="pickup-store">--><?php //= __('Select Store') ?><!--</strong></h3>-->
+<!--                        </label>-->
+<!--                        <small class='pickupStoreError text-nowrap custom-form-validation'>--><?php //=__("You have to choose a store to proceed") ?><!--</small>-->
+<!---->
+<!--                        <div id="show-address" style="display: none;">-->
+<!--                            <div class="shipping-information-content">-->
+<!--                                <div class="store-name">-->
+<!--                                    <span>--><?php //= __('Store Name') ?><!--: <span></span></span><span class="store-data" data-store-name=""></span>-->
+<!--                                </div>-->
+<!--                                <div class="store-address">-->
+<!--                                    <h3><strong>--><?php //= __('Store Address') ?><!--</strong></h3>-->
+<!--                                    <address>-->
+<!--                                        <span>--><?php //= __('City') ?><!-- :</span><span class="store-data" data-store-city=""></span><br>-->
+<!--                                    </address>-->
+<!--                                    <div class="store-map-url">-->
+<!--                                        <a target="_blank" class="store-data" data-store-location="" ><span>--><?php //= __('View Store on Google Map >>') ?><!--</span></a>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <br>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
 
                 <div class="control home-delivery-container">
                     <input type="radio"
@@ -316,6 +316,8 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                                        autocomplete="home-delivery-options"
                                        id="home-delivery-options-multiple-<?php echo $randomNumber; ?>"
                                        title="customeraddress"
+                                       data-firstname = "<?php echo $address->getFirstName() ?>"
+                                       data-lastname = "<?php echo $address->getLastName() ?>"
                                        data-company = "<?php echo $address->getCompany() ?>"
                                        data-telephone = "<?php echo $address->getTelephone() ?>"
                                        data-street = "<?php echo implode(", ", $address->getStreet()) ?>"
