@@ -14,7 +14,7 @@
             <resource>Asiacell_GeneralConfig::general_configuration</resource>
             <group id="general_configuration" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
                 <label>General Configuration</label>
-                <field id="merchant_api_key" translate="label" type="obscure" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <field id="merchant_api_key" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Merchant Api Key</label>
                     <validate>required-entry</validate>
                 </field>

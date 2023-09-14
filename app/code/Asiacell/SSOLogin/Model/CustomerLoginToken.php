@@ -40,36 +40,45 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
      */
     public function getToken()
     {
-        $response = [];
-        $headersData = getallheaders();
-        $xApiKey = $this->_ssoDataHelper->getXApiKey();
-        if (isset($headersData['x-apikey']) && $headersData['x-apikey'] != '' && $headersData['x-apikey'] == $xApiKey) {
-            $requestBody = $this->_request->getBodyParams();
-            $mobile = '';
-            if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
-                $mobile = $requestBody['msisdn'];
+        $authenticate = $this->authenticateSourceIp();
+        if ($authenticate) {
+            $response = [];
+            $headersData = getallheaders();
+            $xApiKey = $this->_ssoDataHelper->getXApiKey();
+            if (isset($headersData['x-apikey']) && $headersData['x-apikey'] != '' && $headersData['x-apikey'] == $xApiKey) {
+                $requestBody = $this->_request->getBodyParams();
+                $mobile = '';
+                if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
+                    $mobile = $requestBody['msisdn'];
+                } else {
+                    throw new \Magento\Framework\Webapi\Exception(
+                        __('Specified request cannot be processed.'),
+                        0,
+                        \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
+                    );
+                }
+        
+                $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
+                if ($generatedToken == '') {
+                    throw new \Magento\Framework\Webapi\Exception(
+                        __('Specified request cannot be processed.'),
+                        0,
+                        \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
+                    );
+                } else {
+                    $response['success'] = true;
+                    $response['message'] = "Customer login token generated successfully.";
+                    $response['autoLoginToken'] = $generatedToken;
+                }
+                $jsonResponse = json_encode($response);
+                return $jsonResponse;
             } else {
-                throw new \Magento\Framework\Webapi\Exception(
-                    __('Specified request cannot be processed.'),
-                    0,
-                    \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
-                );
-            }
-    
-            $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
-            if ($generatedToken == '') {
                 throw new \Magento\Framework\Webapi\Exception(
                     __('Specified request cannot be processed.'),
                     0,
                     \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
                 );
-            } else {
-                $response['success'] = true;
-                $response['message'] = "Customer login token generated successfully.";
-                $response['autoLoginToken'] = $generatedToken;
             }
-            $jsonResponse = json_encode($response);
-            return $jsonResponse;
         } else {
             throw new \Magento\Framework\Webapi\Exception(
                 __('Specified request cannot be processed.'),
@@ -77,5 +86,20 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
             );
         }
+    }
+
+    /**
+     * Authenticate Source IP
+     */
+    public function authenticateSourceIp()
+    {
+        $authenticate = false;
+        $sourceIp = $this->_ssoDataHelper->getWhitelistedIPs();
+        foreach($sourceIp as $ip) {
+            if ((string)$_SERVER['REMOTE_ADDR'] === (string)$ip) {
+                $authenticate = true;
+            }
+        }
+        return $authenticate;
     }
 }

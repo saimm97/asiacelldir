@@ -28,6 +28,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 class Data extends AbstractHelper
 {
     const X_API_KEY = 'sso_login_api/general/x_api_key';
+    const IP_WHITELIST = 'sso_login_api/general/ip_whitelist';
 
     /**
      * @var CustomerCollectionFactory
@@ -224,8 +225,21 @@ class Data extends AbstractHelper
      */
     public function getXApiKey()
     {
-        $channelId = $this->scopeConfig->getValue(self::X_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-        return $channelId;
+        $xapiKey = $this->scopeConfig->getValue(self::X_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $xapiKey;
+    }
+
+    /**
+     * Return Whitelisted IP's
+     * 
+     * @return string
+     */
+    public function getWhitelistedIPs()
+    {
+        $ips = $this->scopeConfig->getValue(self::IP_WHITELIST, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        $ipList = str_replace(' ', '', $ips);
+        $whitelistedIPs = (explode(",", $ipList));
+        return $whitelistedIPs;
     }
 
     /**
