@@ -10,9 +10,26 @@ namespace Asiacell\OnlinePayment\Controller\Standard;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
+use Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc;
+use Magento\Customer\Model\CustomerFactory;
 
 class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstract implements CsrfAwareActionInterface
 {
+	protected $_generalConfigHelper;
+	
+	protected $_checkoutHelper;
+	
+	public function __construct(
+        GeneralConfig $generalConfigHelper,
+        OnlinePaymentCcDc $checkoutHelper,
+		CustomerFactory $customerFactory
+    ) {
+        $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_checkoutHelper = $checkoutHelper;
+		$this->_customerFactory = $customerFactory;
+    }
+	
     /** 
      * @inheritDoc
      */
@@ -41,6 +58,100 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $this->saveLog("Response Params:");
         $this->saveLog($params);
         $returnUrl = $this->_checkoutHelper->getUrl('checkout');
+		
+		// Check order payment status
+			     try {
+							$orderId = $this->getOrder()->getId();
+							$order = $this->_orderFactory->create();
+							$order->load($orderId,'entity_id');
+							$msisdn = '9647702119995';
+							
+							if ($order->getCustomerId()) {
+								$customerData = $this->_customerFactory->create()->getCollection()
+									->addAttributeToSelect('mobile_number')
+									->addAttributeToSelect('country_code')
+									->addFieldToFilter("entity_id", ['in' => $order->getCustomerId()])
+									->load();
+									foreach($customerData as $customer) {
+										if (isset($customer['country_code'])) {
+											$customerCountryCode = $customer['country_code'];
+										} else {
+											$customerCountryCode = '964';
+										}
+										$msisdn = $customer['mobile_number'];
+										if (strlen($msisdn) <= 10) {
+											$msisdn = $customerCountryCode.$msisdn;
+										}
+									}
+							}	
+								
+                            $remarks = "msisdn:".$msisdn."|eCommerce:website|product:vanitynumber";
+                            $requestData = '{
+                                "msisdn": "'.$msisdn.'",
+                                "orderid": "'.$order->getOnlinePaymentCcDcOrderRefNum().'",
+                                "remarks": "'.$remarks.'",
+                                "channelid": "'.$this->_generalConfigHelper->getChannelId().'"
+                            }';
+                            $requestDataJson = trim($requestData);
+                            $this->saveLog("Request Order Status Json");
+                            $this->saveLog($requestDataJson);
+            
+                            $token = $this->_generalConfigHelper->getGeneratedToken();
+                            $authToken = "Bearer ".$token;
+                            $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                            $hostURL = $this->_generalConfigHelper->getHostURL();
+                            $orderPaymentStatusAPIURL = $hostURL."/v1/apigee/payment/apsorderstatus";
+            
+                            $headers = [
+                                'Authorization: '.$authToken,
+                                'x-apikey: '.$merchantApiKey,
+                                'Content-Type: application/json; charset=utf-8',
+                                'Content-Length: '.strlen($requestDataJson)
+                            ];
+            
+                            $curl = curl_init();
+                            curl_setopt_array($curl, array(
+                                CURLOPT_URL => $orderPaymentStatusAPIURL,
+                                CURLOPT_RETURNTRANSFER => true,
+                                CURLOPT_ENCODING => "",
+                                CURLOPT_MAXREDIRS => 10,
+                                CURLOPT_TIMEOUT => 30,
+                                CURLOPT_FOLLOWLOCATION => true,
+                                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                                CURLOPT_CUSTOMREQUEST => "POST",
+                                CURLOPT_POSTFIELDS => $requestDataJson,
+                                CURLOPT_HTTPHEADER => $headers
+                            ));
+                            $response = curl_exec($curl);
+                            $this->saveLog('Response Order Status Data Json');
+                            $this->saveLog($response);
+                            $error = curl_error($curl);
+                            $this->saveLog('Response Order status Data Error');
+                            $this->saveLog($error);
+    
+                            if ($error) {
+                                $this->saveLog($error);
+                            } else {
+                                if ($response) {
+
+                                    $responseDataDecoded = json_decode($response);
+                                    $this->saveLog($responseDataDecoded);
+                                    if ($responseDataDecoded->resultcode != '0') {
+										$this->getOrder()->addCommentToStatusHistory(
+											__('Notified customer about payment failed #%1.', $order->getId())
+										)
+										->setIsCustomerNotified(true)
+										->save();
+                                        $this->getOrder()->cancel()->save();
+										$this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+										$returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
+                                        // Redirect to error
+                                    }
+                                }
+                            }        
+                      }        
+		
+		// 
         try
         {
             if (isset($params['status']) && $params['status'] === 'DEPOSITED') {
