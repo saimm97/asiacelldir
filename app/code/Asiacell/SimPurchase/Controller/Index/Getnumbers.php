@@ -201,10 +201,16 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                 $hostURL = $this->_generalConfigHelper->getHostURL();
                 $searchAPI = $this->_simPurchaseHelperData->getSearchAvailableNumberApiUrl();
                 $searchNumberAPI = $hostURL.$searchAPI;
+                $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                 if (isset($params['number_search']) && trim($params['number_search']) != '') {
+                    if($params['number_search'] == 'null'){
+                        $action = 'ODP_GET_VANITY_LIST';
+                     }else{
+                        $action = $this->_simPurchaseHelperData->getSearchAvailableNumberAction();
+                     }
                     $api_request = '{
-                        "msisdn": "9647702119995",
-                        "action":  "'. $this->_simPurchaseHelperData->getSearchAvailableNumberAction() .'",
+                        "msisdn": "'.$msisdn.'",
+                        "action":  "'. $action .'",
                         "submsisdn": "'.$params['number_search'].'",
                         "classid": "'.$params['classid'].'",
                         "page": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberPage() .'",
@@ -233,32 +239,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
             $logger->info("getAvailableNumbers Error message", ['exception' => $e]);
         }
         $availableNumbers = [
-            "Result" => [
-                ["CLASS_ID" => 6.0, "CLASS_NAME" => "Regular-Normal", "CLASS_NAME_EN" => "Regular Line", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021391"],
-                ["CLASS_ID" => 209.0, "CLASS_NAME" => "Gold", "CLASS_NAME_EN" => "Gold", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021392"],
-                ["CLASS_ID" => 768.0, "CLASS_NAME" => "Platinum", "CLASS_NAME_EN" => "Platinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021393"],
-                ["CLASS_ID" => 211.0, "CLASS_NAME" => "Yakoot", "CLASS_NAME_EN" => "Yakoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021394"],
-                ["CLASS_ID" => 8.0, "CLASS_NAME" => "YoozRegular", "CLASS_NAME_EN" => "Yooz", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021395"],
-                ["CLASS_ID" => 9.0, "CLASS_NAME" => "YoozSilver", "CLASS_NAME_EN" => "Silver YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021396"],
-                ["CLASS_ID" => 10.0, "CLASS_NAME" => "Gold", "CLASS_NAME_EN" => "Gold YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021397"],
-                ["CLASS_ID" => 11.0, "CLASS_NAME" => "YoozGold+", "CLASS_NAME_EN" => "Gold+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021398"],
-                ["CLASS_ID" => 12.0, "CLASS_NAME" => "YoozPlatinum", "CLASS_NAME_EN" => "Platinum YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021399"],
-                ["CLASS_ID" => 13.0, "CLASS_NAME" => "YoozPlatinum+", "CLASS_NAME_EN" => "Platinum+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021491"],
-                ["CLASS_ID" => 14.0, "CLASS_NAME" => "YoozYaqoot", "CLASS_NAME_EN" => "Yaqoot YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021492"],
-                ["CLASS_ID" => 15.0, "CLASS_NAME" => "YoozYaqoot+", "CLASS_NAME_EN" => "Yaqoot+ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021493"],
-                ["CLASS_ID" => 16.0, "CLASS_NAME" => "YoozYaqoot++", "CLASS_NAME_EN" => "Yaqoot++ YOOZ", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021494"],
-                ["CLASS_ID" => 13600.0, "CLASS_NAME" => "EliteRegular", "CLASS_NAME_EN" => "EliteRegular", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021495"],
-                ["CLASS_ID" => 13601.0, "CLASS_NAME" => "EliteSilver", "CLASS_NAME_EN" => "EliteSilver", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021496"],
-                ["CLASS_ID" => 13602.0, "CLASS_NAME" => "EliteGold", "CLASS_NAME_EN" => "EliteGold", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021497"],
-                ["CLASS_ID" => 13603.0, "CLASS_NAME" => "EliteGold+", "CLASS_NAME_EN" => "EliteGold+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021498"],
-                ["CLASS_ID" => 13604.0, "CLASS_NAME" => "ElitePlatinum", "CLASS_NAME_EN" => "ElitePlatinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021499"],
-                ["CLASS_ID" => 13605.0, "CLASS_NAME" => "ElitePlatinum+", "CLASS_NAME_EN" => "ElitePlatinum+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021500"],
-                ["CLASS_ID" => 13609.0, "CLASS_NAME" => "EliteUpfrontPlatinum", "CLASS_NAME_EN" => "EliteUpfrontPlatinum", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021501"],
-                ["CLASS_ID" => 13606.0, "CLASS_NAME" => "EliteYakoot", "CLASS_NAME_EN" => "EliteYakoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021502"],
-                ["CLASS_ID" => 13607.0, "CLASS_NAME" => "EliteYakoot+", "CLASS_NAME_EN" => "EliteYakoot+", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021503"],
-                ["CLASS_ID" => 13608.0, "CLASS_NAME" => "EliteYakoot++", "CLASS_NAME_EN" => "EliteYakoot++", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021504"],
-                ["CLASS_ID" => 13611.0, "CLASS_NAME" => "EliteUpfrontYaqoot", "CLASS_NAME_EN" => "Elite 120 yearly Yaqoot", "CLASS_NAME_AR" => "", "CLASS_NAME_KU" => "", "msisdn" => "60021505"],
-            ]
+            "Result" => []
         ];
         if (isset($availableNumbers['Result']) && !empty($availableNumbers['Result'])) {
             foreach ($availableNumbers['Result'] as $key => $availableNumber) {
