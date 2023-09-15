@@ -193,11 +193,16 @@ class OnlinePaymentCcDc extends AbstractHelper
 
                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
-                    $selected_number_reserve = $additionalOptions['selected_number_reserve']['label'];
-                    if(strstr('reserv',strtolower($selected_number_reserve)) == true){
-                            $full_paid = 0;
-                    }else{
-                            $full_paid = 1;
+
+                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
+                    } else {
+                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
+                    }
+                    
+                    $full_paid = 1;
+                    if (str_contains($selectedNumberLabel, 'reserv')){
+                        $full_paid = 0;
                     }
                     $requestDataJson = '{
                         "msisdn": "'.$msisdn.'",
@@ -278,6 +283,6 @@ class OnlinePaymentCcDc extends AbstractHelper
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/ReservationNumberApi.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info('NumberReservation: => ' . print_r($data, true));
+        $logger->info('NumberReservationHelper: => ' . print_r($data, true));
     }
 }
