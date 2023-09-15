@@ -125,6 +125,11 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
     protected $_invoiceSender;
 
     /**
+     * @var \Asiacell\GeneralConfig\Helper\GeneralConfig
+     */
+    protected $_generalConfigHelper;
+
+    /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Customer\Model\Session $customerSession
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -148,6 +153,7 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Magento\Sales\Model\Service\InvoiceService $invoiceService
      * @param \Magento\Sales\Model\Order\Email\Sender\InvoiceSender $invoiceSender
      * @param \Magento\Framework\DB\Transaction $transaction
+     * @param \Asiacell\GeneralConfig\Helper\GeneralConfig
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
@@ -172,7 +178,8 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         \Magento\Customer\Model\Customer $customerModel,
         \Magento\Sales\Model\Service\InvoiceService $invoiceService,
         \Magento\Sales\Model\Order\Email\Sender\InvoiceSender $invoiceSender,
-        \Magento\Framework\DB\Transaction $transaction
+        \Magento\Framework\DB\Transaction $transaction,
+        \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
     ) {
         $this->_customerSession = $customerSession;
         $this->_checkoutSession = $checkoutSession;
@@ -196,6 +203,7 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
         $this->_invoiceService = $invoiceService;
         $this->_invoiceSender = $invoiceSender;
         $this->_transaction = $transaction;
+        $this->_generalConfigHelper = $generalConfigHelper;
         parent::__construct($context);
     }
 
