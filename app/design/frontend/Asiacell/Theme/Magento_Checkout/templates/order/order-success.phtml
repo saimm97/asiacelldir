@@ -16,6 +16,7 @@ $currency = $objectManager->get('Magento\Directory\Model\Currency');
 $currency = $storeManager->getStore()->getCurrentCurrency();
 $currencyCode=$currency->getCurrencyCode();
 $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
+
 ?>
 <div class="orderrecived">
     <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
@@ -45,6 +46,12 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                     </strong>
                     <div class="box-content payment-method-text">
                         <?= __("Payment Method - ") . $block->escapeHtml(__($methodTitle)) ?>
+                        <?php if ($methodTitle === $block->escapeHtml(__('Pay in Installment'))): ?>
+
+                         <?php
+                            $Emailsender=$objectManager->get('\Asiacell\Order\Helper\EmailSender');
+                            $Emailsender->sendEmail('bank@gamil.com');?>
+                        <?php endif; ?>
                     </div>
                 </div>
                 <div class="printinvoice">
