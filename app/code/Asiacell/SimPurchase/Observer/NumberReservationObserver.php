@@ -140,6 +140,9 @@ class NumberReservationObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
+        /*$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $urlInterface = $objectManager->get('Magento\Framework\UrlInterface');
+        $redirectURL =  $objectManager->get('Magento\Framework\App\Response\Http');*/
         $url = $this->_urlInterface->getUrl('checkout/cart');
         $quote = $observer->getQuote();
         $quoteItems = $quote->getAllItems();
@@ -246,6 +249,7 @@ class NumberReservationObserver implements ObserverInterface
                                         exit();
                                     } else {
                                         if ($response) {
+                                            $this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
                                             $responseDataDecoded = $this->_json->unserialize($response);
                                             $this->saveLog("Response Data Decoded");
                                             $this->saveLog($responseDataDecoded);
@@ -345,7 +349,7 @@ class NumberReservationObserver implements ObserverInterface
             "msisdn": "'.$msisdn.'",
             "orderdetail": {
                "shop_id":'. $shopId .',
-               "receipt_id":"344343432",
+               "receipt_id":"'.rand().'",
                "city_id":'. $cityId .',
                "district_id":'.$districtId.',
                "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
