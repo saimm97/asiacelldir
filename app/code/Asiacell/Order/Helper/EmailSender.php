@@ -29,8 +29,8 @@ class EmailSender extends AbstractHelper
     public function sendEmail($toEmail)
     {
         $templateId = 'install_order_placed';
-        $fromEmail = 'dummy@gmail.com';
-        $fromName = 'dummy';
+        $fromEmail = 'test_sender@gmail.com';
+        $fromName = 'Test';
 
 
         try {

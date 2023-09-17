@@ -46,12 +46,13 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                     </strong>
                     <div class="box-content payment-method-text">
                         <?= __("Payment Method - ") . $block->escapeHtml(__($methodTitle)) ?>
-                        <?php if ($methodTitle === $block->escapeHtml(__('Pay in Installment'))): ?>
-
-                         <?php
-                            $Emailsender=$objectManager->get('\Asiacell\Order\Helper\EmailSender');
-                            $Emailsender->sendEmail('bank@gamil.com');?>
-                        <?php endif; ?>
+                        <?php if ($methodTitle === $block->escapeHtml(__('Pay in Installment'))):
+                            $emailSenderHelper = $objectManager->get('\Asiacell\Order\Helper\EmailSender');
+                            $bankEmail = $block->getBankEmail();
+                            if($bankEmail):
+                                $emailSenderHelper->sendEmail($bankEmail);
+                            endif;
+                            endif; ?>
                     </div>
                 </div>
                 <div class="printinvoice">
