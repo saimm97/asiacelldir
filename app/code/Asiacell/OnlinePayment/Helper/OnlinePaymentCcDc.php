@@ -191,15 +191,21 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $hostURL = $this->_generalConfigHelper->getHostURL();
                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                     $numberReservationAPI = $hostURL.$reservationAPI;
+                    $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
 
                     if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
+                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
                     } else {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
+                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
                     }
+
+                    $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
+                    $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
                     
                     $full_paid = 1;
                     if (str_contains($selectedNumberLabel, 'reserv')){
@@ -255,6 +261,22 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $this->saveLog($responseDataDecoded);
                             if ($responseDataDecoded['resultcode'] == '0') {
                                 $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
+                                $requestData = [
+                                    'requested_by' => $msisdn,
+                                    'vanity_number' => $vanityNumber,
+                                    'vanity_item_price' => $selectedNumberPrice,
+                                    'vanity_class_name' => $vanityClassName,
+                                    'vanity_classid' => $vanityClassId,
+                                    'order_id' => $order->getIncrementId(),
+                                    'order_total_amount' => $order->getGrandTotal(),
+                                    'delivery_fee_amount' => $order->getShippingAmount(),
+                                    'delivery_fee_flag' => 1,
+                                    'use_reservation_code_flag' => 1,
+                                    'delivery_method' => 1,
+                                    'channel' => $this->_generalConfigHelper->getChannelId()
+                                ];
+                                $this->_simPurchaseHelperData->sendOrderDetailsRequest(false, $order, $headers, $orderDetailsRequestAPI, $requestData);
+                                return $this;
                             } else {
                                 $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                                 $isFailed = true;
