@@ -61,7 +61,7 @@ class SetPlanOptions implements ObserverInterface
         Observer $observer
     ) {
         try {
-            $reqeustPost = $this->request->getPost();            
+            $reqeustPost = $this->request->getPost();   
             $productId = isset($reqeustPost['product_id']) ? $reqeustPost['product_id'] : '';
             $configProductId = isset($reqeustPost['config_product_id']) ? $reqeustPost['config_product_id'] : '';
             $selectedNumber = isset($reqeustPost['number']) ? $reqeustPost['number'] : '';
@@ -72,6 +72,8 @@ class SetPlanOptions implements ObserverInterface
             $simId = isset($reqeustPost['sim_id']) ? $reqeustPost['sim_id'] : '';
             $additionalSimNumbers = isset($reqeustPost['additional_sim_numbers']) ? $reqeustPost['additional_sim_numbers'] : '';
             $simCatId = $this->_simPurchaseHelperData->getSPCatId();
+            $selectedNumberClassId = isset($reqeustPost['sim_class_id']) ? $reqeustPost['sim_class_id'] : '';
+            $selectedNumberClassName = isset($reqeustPost['sim_class_name']) ? $reqeustPost['sim_class_name'] : '';
             
             $quote = $observer->getQuote();
             if ($productId != ''  && ($selectedNumber != '')
@@ -131,6 +133,18 @@ class SetPlanOptions implements ObserverInterface
                             $additionalOptions['sim_purchase_cat_id'] = [
                                 'label' => 'Sim Cat Id',
                                 'value' => $simCatId
+                            ];
+                        }
+                        if ($selectedNumberClassId != '') {
+                            $additionalOptions['selected_number_class_id'] = [
+                                'label' => 'Class Id',
+                                'value' => $selectedNumberClassId
+                            ];
+                        }
+                        if ($selectedNumberClassName != '') {
+                            $additionalOptions['selected_number_class_name'] = [
+                                'label' => 'Class Name',
+                                'value' => $selectedNumberClassName
                             ];
                         }
                         if (count($additionalOptions) > 0) {

@@ -122,12 +122,13 @@ class ReservationApiForFailedReservation
                             $customerCountryCode = '964';
                         }
                         $msisdn = $customer['mobile_number'];
-                        if (strlen($msisdn) <= 10) {
+                        $this->saveLog($msisdn);
+                        if (@strlen($msisdn) <= 10) {
                             $msisdn = $customerCountryCode.$msisdn;
                         }
                     }
-                    //$this->saveLog("Order Data");
-                    //$this->saveLog($order->getData());
+                    $this->saveLog("Order Data");
+                    $this->saveLog($order->getData());
 
                     if ($msisdn != '') {
                         try {

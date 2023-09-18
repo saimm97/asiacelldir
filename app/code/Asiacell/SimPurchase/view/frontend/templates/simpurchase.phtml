@@ -132,7 +132,7 @@
                                             }else{
                                                 $name = $simClassId->CLASS_NAME;
                                             } ?>
-                                            <button type="button" data-value="<?= $simClassId->CLASS_ID?>" class="create_own_no"><?= $block->escapeHtml(__($name)) ?></button>
+                                            <button type="button" data-value="<?= $simClassId->CLASS_ID?>" data-class-name="<?= $block->escapeHtml(__($name)) ?>" class="create_own_no"><?= $block->escapeHtml(__($name)) ?></button>
                                         <?php } ?>
                                     </div>
                                 </div>
@@ -141,6 +141,7 @@
                                     <input type="hidden" class="user-selected-number" name="user-selected-number" value='' />
                                     <input type="hidden" class="user-sim-type" name="user-sim-type" value='prepaid' />
                                     <input type="hidden" class="user-sim-classid" name="user-sim-classid" value='208' />
+                                    <input type="hidden" class="user-sim-classname" name="user-sim-classname" value='Regular Line' />
                                     <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
                                     <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
                                     <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
@@ -370,7 +371,7 @@
                     simtype = 'yooz';
                 }
                 $(".user-sim-type").val(simtype);
-                $(".user-sim-classid").val(classid);
+                //$(".user-sim-classid").val(classid);
                 //$(this).find("#reservation_opt").attr('checked', true).trigger('click');
                 //$(this).find('.sp_order_summary .product-reservation-price').show();
                 //$(this).find('.sp_order_summary .product-main-price').show();
@@ -401,9 +402,12 @@
                 var search_val = $(this).closest('.spcat_content.tab-active').find('.number-search-container').find('#number-search').val();
                 console.log('search_val',search_val);
                 search_val = (search_val) ? search_val : "null";
-                var classid = $(this).attr("data-value");;
+                var classid = $(this).attr("data-value");
+                var classname = $(this).attr("data-class-name");
                 $(".user-sim-classid").val(classid);
+                $(".user-sim-classname").val(classname);
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                var classname = $(this).closest('.spcat_content.tab-active').find('.user-sim-classname').val();
                 getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
@@ -419,6 +423,7 @@
                 search_val = "";
                 var rtl = ('<?= $store_locale ?>' =='en_US') ? false : true;
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
+                var classname = $(this).closest('.spcat_content.tab-active').find('.user-sim-classname').val();
                 //getNumbers(ele,'free',pid,search_val,classid);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
@@ -778,6 +783,8 @@
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
             var paytype = $('.spcat_content.tab-active').find('.user-prepaid-payment').val();
+            var simClassId = $('.spcat_content.tab-active').find(".user-sim-classid").val();
+            var simClassName = $('.spcat_content.tab-active').find(".user-sim-classname").val();
             postData.push(
                 { name: 'form_key', value: formKey },
                 { name: 'product_id', value: pid },
@@ -787,9 +794,8 @@
                 { name: (simPurchaseOpt=='buy' ? 'number_price': 'reservation_price'), value: selNumberPrice },
                 { name: 'upfront_price', value: selNumberPrice },
                 { name: 'sim_type', value: simtype },
-                //{ name: 'offer_price', value: offerPrice },
-                //{ name: 'discount_price', value: discountPrice },
-                //{ name: 'vat_price', value: vatPrice },
+                { name: 'sim_class_id', value: simClassId },
+                { name: 'sim_class_name', value: simClassName },
                 { name: 'pay_type', value: paytype }
             );
             if ($('.is-postpaid-user').val() == 1) {

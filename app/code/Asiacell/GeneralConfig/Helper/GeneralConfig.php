@@ -141,11 +141,11 @@ class GeneralConfig extends AbstractHelper
     public function getDeviceType()
     {
         // Platform check  
-        $isWin = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "windows"));
-        $isLinux = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "linux"));
-        $isAndroid = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android")); 
-        $isIPhone = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone")); 
-        $isIPad = is_numeric(strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad")); 
+        $isWin = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "windows"));
+        $isLinux = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "linux"));
+        $isAndroid = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android")); 
+        $isIPhone = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone")); 
+        $isIPad = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad")); 
         $isIOS = $isIPhone || $isIPad;
 
         if ($isIOS) { 
@@ -179,7 +179,7 @@ class GeneralConfig extends AbstractHelper
                 $customerCountryCode = '964';
             }
 
-            if (strlen($msisdn) <= 10) {
+            if (@strlen($msisdn) <= 10) {
                 $msisdn = $customerCountryCode.$msisdn;
             }
         } else {
@@ -236,11 +236,11 @@ class GeneralConfig extends AbstractHelper
     public function getLanguageCode()
     {
         $currentLocaleCode = $this->_resolver->getLocale();
-        if ($currentLocaleCode === 'en_US') {
+        if ($currentLocaleCode == 'en_US') {
             return "en";
-        } else if ($currentLocaleCode === 'ar_SA') {
+        } else if ($currentLocaleCode == 'ar_SA') {
             return "ar";
-        } else if ($currentLocaleCode === 'ar_KW') {
+        } else if ($currentLocaleCode == 'ar_KW') {
             return "ku";
         } else {
             return 'en';

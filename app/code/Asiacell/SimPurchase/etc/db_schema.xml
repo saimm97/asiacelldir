@@ -12,5 +12,7 @@
     <table name="sales_order" resource="default" engine="innodb" comment="Add failed reservation detail to order table">
         <column xsi:type="boolean" name="is_failed_reservation" nullable="false" default="false" comment="To detect failed reservation"/>
         <column xsi:type="text" name="failed_reservation_json_request" comment="Reservation Json Request"/>
+        <column xsi:type="text" name="delivery_request_id_for_talabati" comment="Delivery request id for talabati shipment"/>
+        <column xsi:type="text" name="order_details_request_api_id" comment="Order Request Id"/>
     </table>
 </schema>

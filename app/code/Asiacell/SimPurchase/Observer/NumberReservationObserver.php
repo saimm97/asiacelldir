@@ -22,6 +22,7 @@ use Magento\Catalog\Model\CategoryFactory;
 use Magento\Framework\App\Response\RedirectInterface;
 use Magento\Framework\App\Response\Http;
 use Magento\Framework\UrlInterface;
+use Magento\Checkout\Model\Session as CheckoutSession;
 
 class NumberReservationObserver implements ObserverInterface
 {
@@ -76,6 +77,11 @@ class NumberReservationObserver implements ObserverInterface
     protected $_urlInterface;
 
     /**
+     * @var CheckoutSession
+     */
+    protected $_checkoutSession;
+
+    /**
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
@@ -87,6 +93,7 @@ class NumberReservationObserver implements ObserverInterface
      * @param RedirectInterface $redirect
      * @param Http $http
      * @param UrlInterface $urlInterface
+     * @param CheckoutSession $checkoutSession
      */
     public function __construct(
         Context $context,
@@ -99,7 +106,8 @@ class NumberReservationObserver implements ObserverInterface
         CategoryFactory $categoryFactory,
         RedirectInterface $redirect,
         Http $httpRedirect,
-        UrlInterface $urlInterface
+        UrlInterface $urlInterface,
+        CheckoutSession $checkoutSession
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -111,6 +119,7 @@ class NumberReservationObserver implements ObserverInterface
         $this->_redirect = $redirect;
         $this->_httpRedirect = $httpRedirect;
         $this->_urlInterface = $urlInterface;
+        $this->_checkoutSession = $checkoutSession;
     }
 
     /**
@@ -199,9 +208,19 @@ class NumberReservationObserver implements ObserverInterface
                                     $hostURL = $this->_generalConfigHelper->getHostURL();
                                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                                     $numberReservationAPI = $hostURL.$reservationAPI;
+                                    $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
                                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
+
+                                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
+                                    } else {
+                                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                                    }
+                                    $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
+                                    $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
+
                                     $requestData = '{
                                         "msisdn": "'.$msisdn.'",
                                         "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
@@ -249,7 +268,7 @@ class NumberReservationObserver implements ObserverInterface
                                         exit();
                                     } else {
                                         if ($response) {
-                                            $this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
+                                            //$this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
                                             $responseDataDecoded = $this->_json->unserialize($response);
                                             $this->saveLog("Response Data Decoded");
                                             $this->saveLog($responseDataDecoded);
@@ -257,6 +276,22 @@ class NumberReservationObserver implements ObserverInterface
                                                 $this->_messageManager->addSuccessMessage(
                                                     __("Your number has been reserved suceessfully. Asiacell Team will contact you soon.")
                                                 );
+                                                $requestData = [
+                                                    'requested_by' => $msisdn,
+                                                    'vanity_number' => $vanityNumber,
+                                                    'vanity_item_price' => $selectedNumberPrice,
+                                                    'vanity_class_name' => $vanityClassName,
+                                                    'vanity_classid' => $vanityClassId,
+                                                    'order_id' => $this->_checkoutSession->getLastRealOrder(),
+                                                    'order_total_amount' => $quote->getGrandTotal(),
+                                                    'delivery_fee_amount' => $quote->getShippingAmount(),
+                                                    'delivery_fee_flag' => 1,
+                                                    'use_reservation_code_flag' => 1,
+                                                    'delivery_method' => 1,
+                                                    'channel' => $this->_generalConfigHelper->getChannelId()
+                                                ];
+                                                $this->_simPurchaseHelperData->sendOrderDetailsRequest(true, $quote, $headers, $orderDetailsRequestAPI, $requestData);
+                                                return $this;
                                             } else if ($responseDataDecoded['resultcode'] == '106') {
                                                 $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
                                                 $error = $responseDataDecoded['Result']['extra_data'][0]['esb_response_desc'];
@@ -277,7 +312,7 @@ class NumberReservationObserver implements ObserverInterface
                                             }
                                             $shippingMethod = $quote->getShippingAddress()->getShippingMethod();
                                             if($shippingMethod == 'delivery_fee_delivery_fee'){
-                                                $this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
+                                                //$this->deliveryReauestAPI($quote, json_encode($quoteItemsData));
                                             }
                                         } else {
                                             $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
