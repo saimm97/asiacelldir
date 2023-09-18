@@ -107,6 +107,10 @@
                     <label>Sim Reservation Fee</label>
                     <validate>validate-number</validate>
                 </field>
+                <field id="sim_reservation_cron_frequency" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Reservation Cron Frequency</label>
+                    <comment>Set cron frequency for failed reservation in case of online payment.</comment>
+                </field>
             </group>
             <group id="getbilldetails_settings" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                 <label>GetBillDetails API Configuration</label>

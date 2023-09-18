@@ -10,5 +10,8 @@
         <job instance="Asiacell\SimPurchase\Cron\ClearSimItemFromCartToUnlockNumber" method="execute" name="asiacell_unlock_number_on_time">
             <config_path>discovery_api/lock_unlock_number_settings/frequency</config_path>
         </job>
+        <job instance="Asiacell\SimPurchase\Cron\ReservationApiForFailedReservation" method="execute" name="asiacell_reservation_for_failed_reservation">
+            <config_path>discovery_api/reserve_number_settings/sim_reservation_cron_frequency</config_path>
+        </job>
     </group>
 </config>

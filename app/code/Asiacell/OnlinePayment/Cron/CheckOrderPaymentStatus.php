@@ -7,7 +7,6 @@
  */
 namespace Asiacell\OnlinePayment\Cron;
 
-use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Sales\Model\ResourceModel\Order\CollectionFactory;
 use Magento\Customer\Model\CustomerFactory;
@@ -20,11 +19,6 @@ use Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc;
 
 class CheckOrderPaymentStatus
 {
-    /**
-     * @var SimPurchaseData
-     */
-    protected $_simPurchaseData;
-
     /**
      * @var GeneralConfig
      */
@@ -71,7 +65,6 @@ class CheckOrderPaymentStatus
     protected $_checkoutHelper;
 
     /**
-     * @param SimPurchaseData $simPurchaseData
      * @param GeneralConfig $generalConfigHelper
      * @param CollectionFactory $orderCollectionFactory
      * @param CustomerFactory $customerFactory
@@ -83,7 +76,6 @@ class CheckOrderPaymentStatus
      * @param OnlinePaymentCcDc $checkoutHelper
      */
     public function __construct(
-        SimPurchaseData $simPurchaseData,
         GeneralConfig $generalConfigHelper,
         CollectionFactory $orderCollectionFactory,
         CustomerFactory $customerFactory,
@@ -94,7 +86,6 @@ class CheckOrderPaymentStatus
         ManagerInterface $eventManager,
         OnlinePaymentCcDc $checkoutHelper
     ) {
-        $this->_simPurchaseData = $simPurchaseData;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_orderCollectionFactory = $orderCollectionFactory;
         $this->_customerFactory = $customerFactory;

@@ -175,6 +175,7 @@ class OnlinePaymentCcDc extends AbstractHelper
 
     public function callReservationAPI($order)
     {
+        $requestDataJson = '';
         try {
             foreach ($order->getItems() as $orderItem) {
                 $this->saveLog('AdditionalOptions');
@@ -242,10 +243,11 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $error = curl_error($curl);
                     $this->saveLog('Response Data Error');
                     $this->saveLog($error);
-                    
+
+                    $isFailed = false;
                     if ($error) {
                         $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                        return $this;
+                        $isFailed = true;
                     } else {
                         if ($response) {
                             $responseDataDecoded = $this->_json->unserialize($response);
@@ -255,10 +257,18 @@ class OnlinePaymentCcDc extends AbstractHelper
                                 $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
                             } else {
                                 $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+                                $isFailed = true;
                             }
                         } else {
                             $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+                            $isFailed = true;
                         }
+                    }
+
+                    if ($isFailed) {
+                        $order->setFailedReservationJsonRequest($requestDataJson);
+                        $order->setIsFailedReservation(true);
+                        $order->save();
                         return $this;
                     }
                 }
