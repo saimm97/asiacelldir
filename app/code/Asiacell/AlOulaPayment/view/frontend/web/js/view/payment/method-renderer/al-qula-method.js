@@ -94,7 +94,7 @@ define(
                             $.each(data, function(i, item){
 
                             console.log('ddd',data[i].Bank_Code);
-                                $("#opt-banks-list").append('<option value="'+ data[i].Bank_Code +'">'+ data[i].Bank_Name +'</option>');
+                                $("#opt-banks-list").append('<option data-email = "'+ data[i].Email +'" value="'+ data[i].Bank_Code +'">'+ data[i].Bank_Name +'</option>');
                             });
 
                             $('#12months').prop('checked','true');

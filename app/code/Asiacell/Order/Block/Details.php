@@ -32,7 +32,7 @@ class Details extends \Magento\Sales\Block\Order\Totals
      * @var \Magento\Framework\Pricing\Helper\Data
      */
     protected $formatPrice;
-    private $productRepository; 
+    private $productRepository;
     /**
      * Order Details Constructor
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -172,7 +172,7 @@ class Details extends \Magento\Sales\Block\Order\Totals
             $order = $this->getOrder();
             return $this->render->format($order->getBillingAddress(), 'html');
     }
-    
+
     public function loadProduct($sku)
     {
         return $this->productRepository->get($sku);
@@ -194,7 +194,7 @@ class Details extends \Magento\Sales\Block\Order\Totals
         $timezone = null,
         $pattern = 'd MMM Y'
     ) {
-        
+
             $date = $date instanceof \DateTimeInterface;
             return $this->_localeDate->formatDateTime(
                 $date,
@@ -246,5 +246,9 @@ class Details extends \Magento\Sales\Block\Order\Totals
             }
         }
         return $result;
+    }
+
+    public function getBankEmail(){
+        return $this->customerSession->getCustomData()['bank_email'];
     }
 }
