@@ -289,7 +289,7 @@ class GeneralConfig extends AbstractHelper
     /**
      * Validate the add to cart request
      */
-    protected function validatePostData($data)
+    public function validatePostData($data)
     {
         $validate = false;
         if (!empty($data)

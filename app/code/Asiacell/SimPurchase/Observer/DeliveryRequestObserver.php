@@ -127,7 +127,7 @@ class DeliveryRequestObserver implements ObserverInterface
                     $order->save();
                 }
             }
-            $ths->sendOrderDetails($order);
+            $this->sendOrderDetails($order);
         }
     }
 
@@ -141,7 +141,8 @@ class DeliveryRequestObserver implements ObserverInterface
             foreach ($order->getItems() as $orderItem) {
                 $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
-
+                $hostURL = $this->_generalConfigHelper->getHostURL();
+                
                 if ($validatePostData) {
                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];

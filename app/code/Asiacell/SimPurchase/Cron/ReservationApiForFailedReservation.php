@@ -206,7 +206,6 @@ class ReservationApiForFailedReservation
             $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
 
             if ($validatePostData) {
-                $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                 $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                 $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
