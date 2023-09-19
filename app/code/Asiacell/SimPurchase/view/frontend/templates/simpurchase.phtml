@@ -34,6 +34,22 @@
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
 ?>
+
+<aside role="dialog" id="lock-number-modal" class="modal-popup confirm" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
+    <div data-role="focusable-start" tabindex="0"></div>
+    <div class="modal-inner-wrap" data-role="focusable-scope">
+        <header class="modal-header">
+
+            <button class="action-close" id="lock-number-modal-close-btn" type="button">
+                <span>Close</span>
+            </button>
+        </header>
+        <div id="lock-number-modal-msg" class="modal-content" data-role="content">This is error message</div>
+
+    </div>
+    <div data-role="focusable-end" tabindex="0"></div>
+</aside>
+
 <div class="tab-container asiamalltabing tab-active" id="buysim">
     <input type="hidden" value="<?= $currencyCode; ?>" name="currency_code" class="currency_code" />
     <?php if(count($subcats)){ ?>
@@ -338,6 +354,23 @@
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
             $('#country').addClass('form-control');
+
+            var modal = $('#lock-number-modal');
+
+            $('#lock-number-modal-close-btn').click(function() {
+                hideLockNumberModal();
+            });
+
+            function displayLockNumberModal(msg) {
+                modal.addClass('_show');
+                $('#lock-number-modal-msg').html(msg);
+            }
+
+            function hideLockNumberModal() {
+                modal.removeClass('_show');
+            }
+
+
             var currencyCode = $("#buysim .currency_code").val();
 
             $(document).on('click','.toptabcount.sim-device a',function(){
