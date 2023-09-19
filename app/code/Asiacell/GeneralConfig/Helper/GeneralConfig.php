@@ -246,4 +246,75 @@ class GeneralConfig extends AbstractHelper
             return 'en';
         }
     }
+
+    /**
+     * Order request after reservation
+     */
+    public function sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId)
+    {
+        $hostURL = $this->getHostURL();
+        $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
+        $this->saveLogDelivery("Order Detail Request API After Successful Reservation");
+        $requestDataJson = '{
+            "requested_by": "'.$msisdn.'",
+            "vanity_number": "'.$vanityNumber.'",
+            "vanity_item_price": '.$selectedNumberPrice.',
+            "vanity_class_name": "'.$vanityClassName.'",
+            "vanity_classid": '.$vanityClassId.',
+            "order_id": "'.$order->getIncrementId().'",
+            "order_total_amount": '.$order->getGrandTotal().',
+            "delivery_fee_amount": '.$order->getShippingAmount().',
+            "delivery_fee_flag": 1,
+            "use_reservation_code_flag": 1,
+            "delivery_method": 1,
+            "channel": "'.$this->_generalConfigHelper->getChannelId().'"
+        }';
+        $this->saveLogDelivery("Request Data Json");
+        $this->saveLogDelivery($requestDataJson);
+        $deliverResponse = $this->callAPIRequest($orderDetailsRequestAPI, $requestDataJson);
+        $this->saveLogDelivery("Response Data Json");
+        $this->saveLogDelivery($deliverResponse);
+
+        if ($deliverResponse) {
+            $responseDataDecoded = json_decode($deliverResponse);
+            if ($responseDataDecoded->resultcode == '0') {
+                $order->setOrderDetailsRequestApiId($responseDataDecoded->Id);
+                $order->save();
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Validate the add to cart request
+     */
+    public function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
+            )
+        ) {
+            $validate = true;
+        }
+        return $validate;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLogDelivery($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OrderDetailsRequest.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
+    }
 }
