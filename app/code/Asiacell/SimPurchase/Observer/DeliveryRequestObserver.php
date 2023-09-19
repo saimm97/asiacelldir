@@ -5,48 +5,20 @@
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
-
 namespace Asiacell\SimPurchase\Observer;
 
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Event\Observer as EventObserver;
-use Magento\Framework\App\Action\Context;
-use Psr\Log\LoggerInterface as PsrLoggerInterface;
-use Magento\Framework\Message\ManagerInterface;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
-use Magento\Framework\Serialize\Serializer\Json;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
-use Magento\Framework\App\RequestInterface;
-use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
-use Magento\Catalog\Model\CategoryFactory;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 
 class DeliveryRequestObserver implements ObserverInterface
 {
     /**
-     * @var PsrLoggerInterface
-     */
-    private $_logger;
-    
-    /**
-     * @var ManagerInterface
-     */
-    protected $_messageManager;
-
-    /**
-     * @var Curl
-     */
-    private $_curlClient;
-
-    /**
      * @var GeneralConfig
      */
     protected $_generalConfigHelper;
-
-    /**
-     * @var Json
-     */
-    protected $_json;
 
     /**
      * @var SimPurchaseData
@@ -54,54 +26,23 @@ class DeliveryRequestObserver implements ObserverInterface
     protected $_simPurchaseHelperData;
 
     /**
-     * @var RequestInterface
+     * @var DateTime
      */
-    protected $_request;
+    protected $_dateTime;
 
     /**
-     * @var ItemOptionCollectionFactory
-     */
-    protected $_itemOptionCollectionFactory;
-
-    /**
-     * @var CategoryFactory
-     */
-    protected $_categoryFactory;
-
-    protected $dateTime;
-
-    /**
-     * @param Context $context
-     * @param PsrLoggerInterface $logger
-     * @param ManagerInterface $messageManager
      * @param GeneralConfig $generalConfigHelper
-     * @param Json $json
      * @param SimPurchaseData $simPurchaseHelperData
-     * @param RequestInterface $request
-     * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
-     * @param CategoryFactory $categoryFactory
+     * @param DateTime $dateTime
      */
     public function __construct(
-        Context $context,
-        PsrLoggerInterface $logger,
-        ManagerInterface $messageManager,
         GeneralConfig $generalConfigHelper,
-        Json $json,
         SimPurchaseData $simPurchaseHelperData,
-        RequestInterface $request,
-        ItemOptionCollectionFactory $itemOptionCollectionFactory,
-        CategoryFactory $categoryFactory,
         DateTime $dateTime
     ) {
-        $this->_logger = $logger;
-        $this->_messageManager = $messageManager;
         $this->_generalConfigHelper = $generalConfigHelper;
-        $this->_json = $json;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
-        $this->_request = $request;
-        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
-        $this->_categoryFactory = $categoryFactory;
-        $this->dateTime = $dateTime;
+        $this->_dateTime = $dateTime;
     }
 
     /**
@@ -112,12 +53,6 @@ class DeliveryRequestObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/UnlockNumberApi.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('UnLock Number');
-        $this->_logger->debug('UnLock Number');
-
         $order = $observer->getOrder();
         $shippingMethod = $order->getShippingAddress()->getShippingMethod();
         if($shippingMethod==''){
@@ -135,14 +70,10 @@ class DeliveryRequestObserver implements ObserverInterface
                     );
                 }
             }
-            $writer = new \Zend_Log_Writer_Stream(BP . '/pub/DeliveryRequestApiOrder.txt');
-            $logger = new \Zend_Log();
-            $logger->addWriter($writer);
+
             $quoteItems = json_encode($quoteItemsData);
-            $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-            $objDate = $objectManager->create('\Magento\Framework\Stdlib\DateTime\DateTime');
-            $date = $objDate->date('Y-m-d');
-            $nextdate = $objDate->date('Y-m-d m:s', strtotime($date." +3 days"));
+            $date = $this->_dateTime->date('Y-m-d');
+            $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +3 days"));
             $hostURL = $this->_generalConfigHelper->getHostURL();
             $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
             $deliveryRequestAPI = $hostURL.$reservationAPI;
@@ -152,12 +83,14 @@ class DeliveryRequestObserver implements ObserverInterface
             $shopId = ($order->getDeliveryShopId()) ? $order->getDeliveryShopId() : 10817;
             $cityId = ($order->getDeliveryCityId()) ? $order->getDeliveryCityId() : 1;
             $districtId = ($order->getDeliveryDistrictId()) ? $order->getDeliveryDistrictId() : 5002;
+
             if($latitude==''){
                 $latitude = '33.373370';
             }
             if($longitude==''){
                 $longitude = '44.365250';
             }
+
             $requestDataJson = '{
                 "msisdn": "'.$msisdn.'",
                 "orderdetail": {
@@ -168,7 +101,7 @@ class DeliveryRequestObserver implements ObserverInterface
                 "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
                 "expected_delivery_datetime":"'.$nextdate.'",
                 "reference_point":"",
-                "customer_name":"'.$this->_simPurchaseHelperData->getCustomer()->getName().'",
+                "customer_name":"'.$this->_simPurchaseHelperData->getCustomerName().'",
                 "customer_msisdn":"'.$msisdn.'",
                 "operator_id":"077",
                 "operator_name":"ASIACELL",
@@ -178,19 +111,69 @@ class DeliveryRequestObserver implements ObserverInterface
                 "total_price":'.$order->getGrandTotal().'},
                 "channelid": "ASIAMALL"
             }';
-            
-            $logger->info("Request Data Json");
-            $logger->info('NumberReservation: => ' . print_r($requestDataJson, true));
-            $logger->info('NumberReservation: => ' . $deliveryRequestAPI);
-            
+            $this->saveLog("Request Data Json");
+            $this->saveLog($requestDataJson);
+            $this->saveLog("Request API");
+            $this->saveLog($deliveryRequestAPI);
             
             $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);
-            $deliverResponseDecode = json_decode($deliverResponse);
-            $order->setDeliveryRequestIdForTalabati($deliverResponseDecode->Id);
-            $order->save();
-            
-            $logger->info("Response Data Json");
-            $logger->info('Delivery Request: => ' . print_r($deliverResponse, true));
+            $this->saveLog("Response Data Json");
+            $this->saveLog($deliverResponse);
+
+            if ($deliverResponse) {
+                $responseDataDecoded = json_decode($deliverResponse);
+                if ($responseDataDecoded->resultcode == '0') {
+                    $order->setDeliveryRequestIdForTalabati($deliverResponseDecode->Result->Id);
+                    $order->save();
+                }
+            }
+            $this->sendOrderDetails($order);
         }
+    }
+
+    /**
+     * Send Order Details after reservation success
+     */
+    public function sendOrderDetails($order)
+    {
+        $payment = $order->getPayment();
+        if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
+            foreach ($order->getItems() as $orderItem) {
+                $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+                $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+                $hostURL = $this->_generalConfigHelper->getHostURL();
+                
+                if ($validatePostData) {
+                    $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+                    $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
+                    $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
+
+                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
+                    } else {
+                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                    }
+
+                    $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
+                    $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
+
+                    $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
+                }
+            }
+        }
+        return $this;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/TalabatiDeliveryRequest.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
     }
 }

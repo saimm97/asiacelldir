@@ -181,6 +181,7 @@ class ReservationApiForFailedReservation
                                     if ($responseDataDecoded->resultcode == '0') {
                                         $orderData->setIsFailedReservation(false);
                                         $orderData->save();
+                                        $this->sendOrderDetails($orderData, $msisdn);
                                     }
                                 }
                             }
@@ -191,6 +192,33 @@ class ReservationApiForFailedReservation
                         }
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * Send Order Details after reservation success
+     */
+    public function sendOrderDetails($order, $msisdn)
+    {
+        foreach ($order->getItems() as $orderItem) {
+            $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+            $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+
+            if ($validatePostData) {
+                $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
+                $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
+
+                if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                    $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
+                } else {
+                    $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                }
+
+                $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
+                $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
+
+                $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
             }
         }
     }

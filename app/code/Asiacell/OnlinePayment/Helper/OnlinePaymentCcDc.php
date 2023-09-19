@@ -154,25 +154,6 @@ class OnlinePaymentCcDc extends AbstractHelper
         );
     }
 
-    /**
-     * Validate the add to cart request
-     */
-    protected function validatePostData($data)
-    {
-        $validate = false;
-        if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
-            && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
-            )
-        ) {
-            $validate = true;
-        }
-        return $validate;
-    }
-
     public function callReservationAPI($order)
     {
         $requestDataJson = '';
@@ -181,7 +162,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                 $this->saveLog('AdditionalOptions');
                 $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
                 $this->saveLog($additionalOptions);
-                $validatePostData = $this->validatePostData($additionalOptions);
+                $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                 if ($validatePostData) {
                     $requestData = [];
                     $responseData = [];
@@ -191,7 +172,6 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $hostURL = $this->_generalConfigHelper->getHostURL();
                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                     $numberReservationAPI = $hostURL.$reservationAPI;
-                    $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
                     $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
@@ -261,21 +241,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $this->saveLog($responseDataDecoded);
                             if ($responseDataDecoded['resultcode'] == '0') {
                                 $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                                $requestData = [
-                                    'requested_by' => $msisdn,
-                                    'vanity_number' => $vanityNumber,
-                                    'vanity_item_price' => $selectedNumberPrice,
-                                    'vanity_class_name' => $vanityClassName,
-                                    'vanity_classid' => $vanityClassId,
-                                    'order_id' => $order->getIncrementId(),
-                                    'order_total_amount' => $order->getGrandTotal(),
-                                    'delivery_fee_amount' => $order->getShippingAmount(),
-                                    'delivery_fee_flag' => 1,
-                                    'use_reservation_code_flag' => 1,
-                                    'delivery_method' => 1,
-                                    'channel' => $this->_generalConfigHelper->getChannelId()
-                                ];
-                                $this->_simPurchaseHelperData->sendOrderDetailsRequest(false, $order, $headers, $orderDetailsRequestAPI, $requestData);
+                                $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
                                 return $this;
                             } else {
                                 $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));

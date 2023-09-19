@@ -117,6 +117,7 @@ class ClearSimItemFromCartToUnlockNumber
         $this->saveLog('fromDateTime');
         $this->saveLog($fromDateTime);
         $quoteCollection = $this->_quoteCollectionFactory->create();
+        $quoteCollection->addFieldToFilter('is_active', true);
         $quoteCollection->addFieldToFilter('is_unlock', false);
         $quoteCollection->addFieldToFilter('created_at', ['lteq' => $fromDateTime]);
  
