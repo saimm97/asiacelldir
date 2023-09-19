@@ -403,6 +403,16 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
+     * Get customer name
+     * 
+     * @return string
+     */
+    public function getCustomerName()
+    {
+        return $this->_customerSession->getName();
+    }
+
+    /**
      * Get customer phone number
      * 
      */
@@ -495,76 +505,5 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
             $logger->info('UnLock Number error!', ['exception' => $e]);
             return $this;
         }
-    }
-
-    /**
-     * Send Order Detail Request
-     */
-    public function sendOrderDetailsRequest($isOffline, $order, $headers, $orderDetailsRequestAPI, $requestData)
-    {
-        $this->saveLog("Order Detail Request After Successful Reservation");
-        $requestDataJson = '{
-            "requested_by": "'.$requestData['requested_by'].'",
-            "vanity_number": "'.$requestData['vanity_number'].'",
-            "vanity_item_price": "'.$requestData['vanity_item_price'].'",
-            "vanity_class_name": "'.$requestData['vanity_class_name'].'",
-            "vanity_classid": "'.$requestData['vanity_classid'].'",
-            "order_id": "'.$requestData['order_id'].'",
-            "order_total_amount": "'.$requestData['order_total_amount'].'",
-            "delivery_fee_amount": "'.$requestData['delivery_fee_amount'].'",
-            "delivery_fee_flag": "'.$requestData['delivery_fee_flag'].'",
-            "use_reservation_code_flag": "'.$requestData['use_reservation_code_flag'].'",
-            "delivery_method": "'.$requestData['delivery_method'].'",
-            "channel": "'.$requestData['channel'].'"
-        }';
-        $this->saveLog("Request Data Json");
-        $this->saveLog($requestDataJson);
-
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => $orderDetailsRequestAPI,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $requestDataJson,
-            CURLOPT_HTTPHEADER => $headers
-        ));
-        $response = curl_exec($curl);
-        $this->saveLog("Response Data Json");
-        $this->saveLog($response);
-        $error = curl_error($curl);
-        $this->saveLog('Response Data Error');
-        $this->saveLog($error);
-
-        if ($response) {
-            $responseDataDecoded = json_decode($response);
-            if ($responseDataDecoded->resultcode == '0') {
-                if ($isOffline) {
-                    $orderData = $this->_orderFactory->create()->loadByIncrementId($requestData['order_id']);
-                    $orderData->setOrderDetailsRequestApiId($responseDataDecoded->Id);
-                    $orderData->save();
-                } else {
-                    $order->setOrderDetailsRequestApiId($responseDataDecoded->Id);
-                    $order->save();
-                }
-            }
-        }
-    }
-
-    /**
-     * Print log
-     * 
-     * @return void
-     */
-    public function saveLog($data)
-    {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OrderDetailsRequest.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('OrderDetailsRequest: => ' . print_r($data, true));
     }
 }
