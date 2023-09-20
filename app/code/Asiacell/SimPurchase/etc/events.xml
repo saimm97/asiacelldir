@@ -15,9 +15,9 @@
     <event name="checkout_submit_before">
         <observer name="numberReservation" instance="Asiacell\SimPurchase\Observer\NumberReservationObserver" />
     </event>
-    <event name="checkout_cart_product_add_before">
+    <!-- <event name="checkout_cart_product_add_before">
         <observer name="lock_number" instance="Asiacell\SimPurchase\Observer\LockNumberObserver" />
-    </event>
+    </event> -->
     <event name="checkout_cart_product_add_after">
         <observer name="clear_cart_based_on_product" instance="Asiacell\SimPurchase\Observer\ClearCartAndAddOptionsObserver" />
     </event>
