@@ -161,6 +161,10 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                     $resultJson->setData(['number' => 'locked','message' => $error ]);
                 } else {
                     if ($response) { 
+                        if ($response['resultcode'] == 3744) {
+                         $resultJson->setData(['number' => 'locked','message' => $response['resultdesc'] ]);    
+                         return $resultJson;   
+                        }
                         $responseDataDecoded = $this->_json->unserialize($response);
                         $this->saveLog($responseDataDecoded);
                         if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '0') {

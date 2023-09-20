@@ -540,8 +540,8 @@
                             success: function(data){
                                 console.log(data);
                                 if (data.number == 'locked') {
-                                    var msg = data.message;
-                                    displayLockNumberModal(msg);
+                                var msg = data.message;
+                                displayLockNumberModal(msg);
                                     return false;
                                 }else{ console.log("goes to add cart");
                                   addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
