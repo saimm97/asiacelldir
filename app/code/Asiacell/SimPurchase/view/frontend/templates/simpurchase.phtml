@@ -529,7 +529,24 @@
                     }
 
                     if(validationErr == 0){
-                        addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
+                        var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');  
+                        var numbercheck= selNumber;   
+                        $.ajax({
+                            method:"POST",
+                            url: numberAuthenticate,
+                            type: 'POST',
+                            //showLoader: true,
+                            data:{number:numbercheck},
+                            success: function(data){
+                                if (data.is_error) {
+                                    var msg = data.message;
+                                    displayLockNumberModal(msg);
+                                    return false;
+                                } else {
+                                    addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
+                                }
+                            }
+                        });
                     }
                 }
             });
