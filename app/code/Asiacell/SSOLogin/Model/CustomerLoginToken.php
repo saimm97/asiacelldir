@@ -49,7 +49,7 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 $requestBody = $this->_request->getBodyParams();
                 $mobile = '';
                 if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
-                    $mobile = $requestBody['msisdn'];
+                    $mobile = @mb_substr($requestBody['msisdn'], -10);
                 } else {
                     throw new \Magento\Framework\Webapi\Exception(
                         __('Specified request cannot be processed.'),
@@ -100,7 +100,7 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 if ($headersData['x-forwarded-ip'] == $ip) {
                     $authenticate = true;
                 }
-            }    
+            }
         } else {
             return $authenticate;
         }
