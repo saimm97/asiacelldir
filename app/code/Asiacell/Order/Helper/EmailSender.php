@@ -2,6 +2,7 @@
 
 namespace Asiacell\Order\Helper;
 
+use Magento\Email\Model\BackendTemplate;
 use Magento\Framework\App\Helper\AbstractHelper;
 use Magento\Framework\App\Helper\Context;
 use Magento\Framework\Mail\Template\TransportBuilder;
@@ -13,25 +14,32 @@ class EmailSender extends AbstractHelper
     protected $transportBuilder;
     protected $storeManager;
     protected $inlineTranslation;
+    protected $emailTemplate;
 
     public function __construct(
         Context $context,
         TransportBuilder $transportBuilder,
         StoreManagerInterface $storeManager,
-        StateInterface $state
+        StateInterface $state,
+        BackendTemplate $emailTemplate
     ) {
         $this->transportBuilder = $transportBuilder;
         $this->storeManager = $storeManager;
         $this->inlineTranslation = $state;
+        $this->emailTemplate=$emailTemplate;
         parent::__construct($context);
     }
 
     public function sendEmail($toEmail)
     {
-        $templateId = 'install_order_placed';
+        $email_template = $this->emailTemplate->load('installment_bank_email', 'template_code');
+        $templateId = $email_template->getId();
+        if ($templateId==null) {
+            $templateId='install_order_placed';
+        }
+
         $fromEmail = 'test_sender@gmail.com';
         $fromName = 'Test';
-
 
         try {
             $storeId = $this->storeManager->getStore()->getId();
