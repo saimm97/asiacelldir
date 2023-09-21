@@ -243,6 +243,11 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $this->saveLog('Response Data Error');
                     $this->saveLog($error);
 
+                    $currentCount = $order->getCountAttemptedReservation();
+                    $order->setCountAttemptedReservation($currentCount+1);
+                    $order->setReservationJsonResponse($response);
+                    $order->save();
+
                     $isFailed = false;
                     if ($error) {
                         $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));

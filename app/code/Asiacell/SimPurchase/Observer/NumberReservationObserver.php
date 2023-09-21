@@ -208,6 +208,11 @@ class NumberReservationObserver implements ObserverInterface
                                     $this->saveLog('Response Data Error');
                                     $this->saveLog($error);
 
+                                    $currentCount = $quote->getCountAttemptedReservation();
+                                    $quote->setCountAttemptedReservation($currentCount+1);
+                                    $quote->setReservationJsonResponse($response);
+                                    $quote->save();
+
                                     if ($error) {
                                         $this->_messageManager->addErrorMessage(
                                             __("Something Went Wrong. Your number has not been reserved. Please try after some time.")
