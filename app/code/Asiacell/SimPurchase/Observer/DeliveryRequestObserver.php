@@ -123,7 +123,7 @@ class DeliveryRequestObserver implements ObserverInterface
             if ($deliverResponse) {
                 $responseDataDecoded = json_decode($deliverResponse);
                 if ($responseDataDecoded->resultcode == '0') {
-                    $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->Id);
+                    $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
                     $order->save();
                 }
             }

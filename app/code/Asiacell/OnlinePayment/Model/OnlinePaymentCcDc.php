@@ -211,6 +211,17 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     public function buildCheckoutRequest()
     {
         $order = $this->checkoutSession->getLastRealOrder();
+
+        foreach ($order->getAllVisibleItems() as $orderItem) {
+            $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+            $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+            if ($validatePostData) {
+                $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
+            } else {
+                $onlinePaymentAmount = $order->getGrandTotal();
+            }
+        }
+
         $currencyId = '';
         if ($order->getOrderCurrencyCode() === 'IQD') {
             $currencyId = 368;
@@ -221,7 +232,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $billing_address = $order->getBillingAddress();
         $onlinePaymentCcDc = array();
         $onlinePaymentCcDc["amount"]                = $order->getGrandTotal()*1000;
-        $onlinePaymentCcDc["online_payment_amount"] = ($order->getGrandTotal() - $order->getShippingAmount())*1000;
+        $onlinePaymentCcDc["online_payment_amount"] = $onlinePaymentAmount*1000;
         $onlinePaymentCcDc["order_id"]              = $this->checkoutSession->getLastRealOrderId();
         $onlinePaymentCcDc['currency_id']           = $currencyId;
         $onlinePaymentCcDc['language']              = $this->_generalConfigHelper->getLanguageCode();
