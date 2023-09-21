@@ -21,12 +21,6 @@ use Magento\Checkout\Model\Cart as CheckoutCart;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Checkout\Model\Session as CheckoutSession;
 
-use Asiacell\SimPurchase\Helper\SimPurchaseData;
-use Magento\Catalog\Model\CategoryFactory;
-use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory;
-use Magento\Framework\Serialize\Serializer\Json;
-
-
 /**
  * Class DeliveryFee
  */
@@ -73,26 +67,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_checkoutSession;
 
     /**
-     * @var SimPurchaseData
-     */
-    protected $_simPurchaseHelperData;
-
-    /**
-     * @var CategoryFactory
-     */
-    protected $_categoryFactory;
-
-    /**
-     * @var CollectionFactory
-     */
-    protected $_itemOptionCollectionFactory;
-    
-    /**
-     * @var Json
-     */
-    protected $_json;
-
-    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
@@ -101,10 +75,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
      * @param CheckoutCart $checkoutCart
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param CheckoutSession $checkoutSession
-     * @param SimPurchaseData $simPurchaseHelperData
-     * @param CategoryFactory $categoryFactory
-     * @param CollectionFactory $itemOptionCollectionFactory
-     * @param Json $json
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -115,10 +85,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         CheckoutCart $checkoutCart,
         MarketplaceHelperData $marketplaceHelperData,
         CheckoutSession $checkoutSession,
-        SimPurchaseData $simPurchaseHelperData,
-        CategoryFactory $categoryFactory,
-        CollectionFactory $itemOptionCollectionFactory,
-        Json $json,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
@@ -127,10 +93,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $this->_checkoutCart = $checkoutCart;
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_checkoutSession = $checkoutSession;
-        $this->_simPurchaseHelperData = $simPurchaseHelperData;
-        $this->_categoryFactory = $categoryFactory;
-        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
-        $this->_json = $json;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -152,10 +114,7 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $method->setMethod($this->_code);
         $method->setMethodTitle($this->getConfigData('name'));
         
-        $isReservation = $this->checkReservation();
-        if ($isReservation) {
-            $shippingCost = 0;   
-        } else if ($this->isOtherVendor()) {
+        if ($this->isOtherVendor()) {
             $shippingCost = (float)$this->getConfigData('fee');
         } else {
             $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
@@ -168,52 +127,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $result->append($method);
 
         return $result;
-    }
-
-    /**
-     * Check the reservation purchase
-     */
-    public function checkReservation()
-    {
-        $quote = $this->_checkoutSession->getQuote();
-        $quoteItems = $quote->getAllItems();
-        foreach ($quoteItems as $quoteItem) {
-            $categoryIds = $quoteItem->getProduct()->getCategoryIds();
-            $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
-            $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
-            $subCategories = $category->getChildrenCategories();
-            $this->saveLog('AdditionalOptions');
-
-            if (count($subCategories) > 0) {
-                $subCategorieIds = [];
-                foreach ($subCategories as $subCategorie) {
-                    $subCategorieIds[] = $subCategorie->getId();
-                }
-                $matchValue = array_intersect($subCategorieIds, $categoryIds);
-                $this->saveLog('Match Category Ids');
-                $this->saveLog($matchValue);
-                if (!empty($matchValue)) {
-                    $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
-                    $options = $optionCollection->getOptionsByItem($quoteItem);
-                    $additionalOptions = [];
-                    foreach ($options as $option) {
-                        if ($option->getCode() == 'additional_options') {
-                            $additionalOptions = $this->_json->unserialize($option->getValue());
-                        }
-                    }
-                    $this->saveLog('additionalOptions');
-                    $this->saveLog($additionalOptions);
-                    if (!empty($additionalOptions)) {
-                        $validatePostData = $this->validatePostData($additionalOptions);
-                        if ($validatePostData) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                }
-            }
-        }
     }
 
     /**

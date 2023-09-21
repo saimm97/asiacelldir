@@ -17,6 +17,7 @@ use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Message\ManagerInterface;
+use Magento\Framework\App\Config\ScopeConfigInterface;
 
 /**
  * OnlinePaymentCcDc Helper
@@ -24,6 +25,7 @@ use Magento\Framework\Message\ManagerInterface;
 class OnlinePaymentCcDc extends AbstractHelper
 {
     const ONLINE_PAYMENT_ACTIVE = 'payment/online_payment_cc_dc/active';
+    const ONLINE_PAYMENT_STATUS_CHECK_TIME = 'payment/online_payment_cc_dc/time_allocation';
 
     /**
      * @var \Magento\Checkout\Model\Session
@@ -154,6 +156,17 @@ class OnlinePaymentCcDc extends AbstractHelper
         );
     }
 
+    /**
+     * Return time in minutes
+     * 
+     * @return number|int
+     */
+    public function getTimeAllocationForPaymentStatusCheck()
+    {
+        $timeAllocation = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_STATUS_CHECK_TIME, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $timeAllocation;
+    }
+
     public function callReservationAPI($order)
     {
         $requestDataJson = '';
@@ -197,7 +210,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                         "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
                         "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
                         "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
-                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": "'.$full_paid.'", "payment_method": 9}
+                        "extra_data": { "sub_product_name": "'.$vanityClassName.'","vanity_number": "'.$vanityNumber.'","full_paid": "'.$full_paid.'", "payment_method": 9}
                     }';
 
                     $this->saveLog("Request Data Json");

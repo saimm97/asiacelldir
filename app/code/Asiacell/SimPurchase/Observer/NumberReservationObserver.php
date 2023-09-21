@@ -91,7 +91,7 @@ class NumberReservationObserver implements ObserverInterface
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
         CategoryFactory $categoryFactory,
         Http $httpRedirect,
-        UrlInterface $urlInterface,
+        UrlInterface $urlInterface
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -156,6 +156,7 @@ class NumberReservationObserver implements ObserverInterface
                             if (!empty($additionalOptions)) {
                                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                                 if ($validatePostData) {
+                                    $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
                                     $requestData = [];
                                     $responseData = [];
                                     $token = $this->_generalConfigHelper->getGeneratedToken();
@@ -174,7 +175,7 @@ class NumberReservationObserver implements ObserverInterface
                                         "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
                                         "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
                                         "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
-                                        "extra_data": { "sub_product_name": "Silver","vanity_number": "'.$vanityNumber.'","full_paid": 0, "payment_method": 1}
+                                        "extra_data": { "sub_product_name": "'.$vanityClassName.'","vanity_number": "'.$vanityNumber.'","full_paid": 0, "payment_method": 1}
                                     }';
                                     $requestDataJson = trim($requestData);
                                     $this->saveLog("Request Data Json");

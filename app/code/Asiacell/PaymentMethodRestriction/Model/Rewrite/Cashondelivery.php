@@ -72,10 +72,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
     {
         $validate = false;
         if (!empty($data)
-            && (
-                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
-                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
-            )
+            && (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
         ) {
             $validate = true;
         }
@@ -101,7 +98,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
             }
         }
 
-        /* if ($quote) {
+        if ($quote) {
             if ($quote->getItemsCount() > 0) {
                 $quoteItems = $quote->getAllItems();
                 foreach ($quoteItems as $quoteItem) {
@@ -128,7 +125,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                     }
                 }
             }
-        } */
+        }
 
         $checkResult = new DataObject();
         $checkResult->setData('is_available', true);

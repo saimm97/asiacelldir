@@ -267,7 +267,7 @@ class GeneralConfig extends AbstractHelper
             "delivery_fee_flag": 1,
             "use_reservation_code_flag": 1,
             "delivery_method": 1,
-            "channel": "'.$this->_generalConfigHelper->getChannelId().'"
+            "channel": "'.$this->getChannelId().'"
         }';
         $this->saveLogDelivery("Request Data Json");
         $this->saveLogDelivery($requestDataJson);
@@ -303,6 +303,24 @@ class GeneralConfig extends AbstractHelper
             $validate = true;
         }
         return $validate;
+    }
+
+     /**
+     * It will add comment to order
+     */
+    public function addCommentToOrder($orderData, $paymentStatus, $commentObject)
+    {
+        $comment = 'Online Payment Order Reference Id: '.$orderData->getOnlinePaymentCcDcOrderRefNum().' & Payment Status: '.$paymentStatus;
+        $_data = array(
+            'parent_id' => $orderData->getId(),
+            'is_customer_notified' => 0,
+            'is_visible_on_front' => 0,
+            'comment' => $comment,
+            'status' => $orderData->getStatus(),
+            'entity_name' => 'order'
+        );
+        $commentObject->setData($_data);
+        $commentObject->save();
     }
 
     /**

@@ -124,20 +124,6 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             if (isset($params['status']) && $params['status'] === 'DEPOSITED') {
                 if ($order->getOnlinePaymentCcDcOrderRefNum() === $params['orderId']) {
                     // Save a comment in Order for showing status and transaction ID.
-                    $comment = 'Online Payment Order Reference Id: '.$params['orderId'].' & Payment Status: '.$params['status'];
-                    $_data = array(
-                        'parent_id' => $order->getId(),
-                        'is_customer_notified' => 0,
-                        'is_visible_on_front' => 0,
-                        'comment' => $comment,
-                        'status' => 'pending',
-                        'entity_name' => 'order'
-                    );
-
-                    $_comment = $this->comment;
-                    $_comment->setData($_data);
-                    $_comment->save();
-                    
                     $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/success');
                     $payment = $order->getPayment();
                     $this->_paymentMethod->postProcessing($order, $payment, $params);
@@ -162,6 +148,9 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         ->save();
                     }
 
+                    $_comment = $this->comment;
+                    $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment);
+                    
                     $this->_checkoutHelper->callReservationAPI($order);
                     $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {

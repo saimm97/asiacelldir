@@ -41,6 +41,11 @@
                 <field id="frequency" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Order Payment Status Frequency</label>
                 </field>
+                <field id="time_allocation" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="1">
+                    <label>Time to check order status payment</label>
+                    <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
+                    <comment>Please enter valid number in minutes.</comment>
+                </field>
             </group>
         </section>
     </system>
