@@ -142,11 +142,10 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
             $productsDescription = 'itemOrder:test product 2,itemName:80-Green,deviceType:LINUX';
         }
         
-
         $requestData = '{
             "msisdn": "'.$params["fields"]['msisdn'].'",
             "ordernumber": "'.$this->order_id.'",
-            "amount": '.round($params["fields"]['amount']).',
+            "amount": '.round($params["fields"]['online_payment_amount']).',
             "currency": "'.$params["fields"]['currency_id'].'",
             "urlsuccess": "'.$urlSuccess.'",
             "urlfail": "'.$urlFail.'",

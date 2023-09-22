@@ -41,6 +41,8 @@ class DeliveryFeeFieldsObserver implements ObserverInterface
         $order->setData('delivery_shop_id', $quote->getData('delivery_shop_id'));
         $order->setData('delivery_city_id', $quote->getData('delivery_city_id'));
         $order->setData('delivery_district_id', $quote->getData('delivery_district_id'));
+        $order->setData('count_attempted_reservation', $quote->getData('count_attempted_reservation'));
+        $order->setData('reservation_json_response', $quote->getData('reservation_json_response'));
         return $this;
     }
 }

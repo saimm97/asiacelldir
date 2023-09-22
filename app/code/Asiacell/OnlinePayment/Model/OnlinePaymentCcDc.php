@@ -211,6 +211,17 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     public function buildCheckoutRequest()
     {
         $order = $this->checkoutSession->getLastRealOrder();
+
+        foreach ($order->getAllVisibleItems() as $orderItem) {
+            $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+            $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+            if ($validatePostData) {
+                $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
+            } else {
+                $onlinePaymentAmount = $order->getGrandTotal();
+            }
+        }
+
         $currencyId = '';
         if ($order->getOrderCurrencyCode() === 'IQD') {
             $currencyId = 368;
@@ -220,18 +231,19 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
 
         $billing_address = $order->getBillingAddress();
         $onlinePaymentCcDc = array();
-        $onlinePaymentCcDc["amount"]          = $order->getGrandTotal()*1000;
-        $onlinePaymentCcDc["order_id"]        = $this->checkoutSession->getLastRealOrderId();
-        $onlinePaymentCcDc['currency_id']     = $currencyId;
-        $onlinePaymentCcDc['language']        = $this->_generalConfigHelper->getLanguageCode();
-        $onlinePaymentCcDc['msisdn']          = $this->_generalConfigHelper->getCustomerNumber();
-        $onlinePaymentCcDc["billing_name"]    = $billing_address->getFirstName()." ".$billing_address->getLastname();
-        $onlinePaymentCcDc['billing_address'] = implode('', $billing_address->getStreet());
-        $onlinePaymentCcDc["billing_city"]    = $billing_address->getCity();
-        $onlinePaymentCcDc["billing_state"]   = $billing_address->getRegion();
-        $onlinePaymentCcDc["billing_zip"]     = $billing_address->getPostcode();
-        $onlinePaymentCcDc["billing_country"] = $this->_countryFactory->create()->loadByCode($billing_address->getCountryId())->getName();
-        $onlinePaymentCcDc['billing_tel']     = $billing_address->getTelephone();
+        $onlinePaymentCcDc["amount"]                = $order->getGrandTotal()*1000;
+        $onlinePaymentCcDc["online_payment_amount"] = $onlinePaymentAmount*1000;
+        $onlinePaymentCcDc["order_id"]              = $this->checkoutSession->getLastRealOrderId();
+        $onlinePaymentCcDc['currency_id']           = $currencyId;
+        $onlinePaymentCcDc['language']              = $this->_generalConfigHelper->getLanguageCode();
+        $onlinePaymentCcDc['msisdn']                = $this->_generalConfigHelper->getCustomerNumber();
+        $onlinePaymentCcDc["billing_name"]          = $billing_address->getFirstName()." ".$billing_address->getLastname();
+        $onlinePaymentCcDc['billing_address']       = implode('', $billing_address->getStreet());
+        $onlinePaymentCcDc["billing_city"]          = $billing_address->getCity();
+        $onlinePaymentCcDc["billing_state"]         = $billing_address->getRegion();
+        $onlinePaymentCcDc["billing_zip"]           = $billing_address->getPostcode();
+        $onlinePaymentCcDc["billing_country"]       = $this->_countryFactory->create()->loadByCode($billing_address->getCountryId())->getName();
+        $onlinePaymentCcDc['billing_tel']           = $billing_address->getTelephone();
 
         $shippingAddress = $order->getShippingAddress();
         if (!$shippingAddress) {

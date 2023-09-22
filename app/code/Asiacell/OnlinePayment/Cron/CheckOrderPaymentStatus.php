@@ -16,6 +16,10 @@ use Magento\Framework\DB\Transaction;
 use Magento\Sales\Model\Order\Email\Sender\InvoiceSender;
 use Magento\Framework\Event\ManagerInterface;
 use Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc;
+use Asiacell\OnlinePayment\Model\Comment;
+use Asiacell\OnlinePayment\Model\OnlinePaymentCcDc as OnlinePaymentCcDcModel;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Magento\Framework\Stdlib\DateTime\DateTime;
 
 class CheckOrderPaymentStatus
 {
@@ -65,6 +69,26 @@ class CheckOrderPaymentStatus
     protected $_checkoutHelper;
 
     /**
+     * @var Comment
+     */
+    protected $_comment;
+
+    /**
+     * @var OnlinePaymentCcDcModel
+     */
+    protected $_paymentMethod;
+
+    /**
+     * @var TimezoneInterface
+     */
+    protected $_timezoneInterface;
+
+    /**
+     * @var DateTime
+     */
+    protected $_date;
+
+    /**
      * @param GeneralConfig $generalConfigHelper
      * @param CollectionFactory $orderCollectionFactory
      * @param CustomerFactory $customerFactory
@@ -74,6 +98,10 @@ class CheckOrderPaymentStatus
      * @param InvoiceSender $invoiceSender
      * @param ManagerInterface $eventManager
      * @param OnlinePaymentCcDc $checkoutHelper
+     * @param Comment $comment
+     * @param OnlinePaymentCcDcModel $onlinePaymentCcDcModel
+     * @param TimezoneInterface $timezoneInterface
+     * @param DateTime $date
      */
     public function __construct(
         GeneralConfig $generalConfigHelper,
@@ -84,7 +112,11 @@ class CheckOrderPaymentStatus
         Transaction $transaction,
         InvoiceSender $invoiceSender,
         ManagerInterface $eventManager,
-        OnlinePaymentCcDc $checkoutHelper
+        OnlinePaymentCcDc $checkoutHelper,
+        Comment $comment,
+        OnlinePaymentCcDcModel $onlinePaymentCcDcModel,
+        TimezoneInterface $timezoneInterface,
+        DateTime $date
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_orderCollectionFactory = $orderCollectionFactory;
@@ -95,6 +127,10 @@ class CheckOrderPaymentStatus
         $this->_invoiceSender = $invoiceSender;
         $this->_eventManager = $eventManager;
         $this->_checkoutHelper = $checkoutHelper;
+        $this->_comment = $comment;
+        $this->_paymentMethod = $onlinePaymentCcDcModel;
+        $this->_timezoneInterface = $timezoneInterface;
+        $this->_date = $date;
     }
 
     /**
@@ -106,9 +142,17 @@ class CheckOrderPaymentStatus
     {
         $msisdn = '';
         $customerCountryCode = '';
+
+        $timeAllocation = $this->_checkoutHelper->getTimeAllocationForPaymentStatusCheck();
+        $formatedTimeAllocation = " -".$timeAllocation." minutes";
+        $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
+        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes        $this->saveLog('fromDateTime');
+        $this->saveLog($fromDateTime);
         $collection = $this->_orderCollectionFactory->create()
             ->addFieldToSelect('*')
-            ->addFieldToFilter('status', ['in' => ['pending']]);
+            ->addFieldToFilter('status', ['in' => ['pending']])
+            ->addFieldToFilter('created_at', ['lteq' => $fromDateTime]);
+
         $collection->getSelect()
             ->join(
                 ["sop" => "sales_order_payment"],
@@ -184,7 +228,8 @@ class CheckOrderPaymentStatus
                             $error = curl_error($curl);
                             $this->saveLog('Response Data Error');
                             $this->saveLog($error);
-    
+
+                            $_comment = $this->_comment;    
                             if ($error) {
                                 $this->saveLog($error);
                             } else {
@@ -193,6 +238,11 @@ class CheckOrderPaymentStatus
                                     $responseDataDecoded = json_decode($response);
                                     $this->saveLog($responseDataDecoded);
                                     if ($responseDataDecoded->resultcode == '0') {
+                                       
+                                        $payment = $orderData->getPayment();
+                                        $params['orderId'] = $orderData->getOnlinePaymentCcDcOrderRefNum();
+                                        $this->_paymentMethod->postProcessing($orderData, $payment, $params);
+
                                         if ($orderData->canInvoice()) {
                                             $invoice = $this->_invoiceService->prepareInvoice($orderData);
                                             $invoice->register();
@@ -212,9 +262,11 @@ class CheckOrderPaymentStatus
                                             ->setIsCustomerNotified(true)
                                             ->save();
                                         }
+                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DEPOSITED', $_comment);
                                         $this->_checkoutHelper->callReservationAPI($orderData);
-                                    } else {       
+                                    } else {
                                         $orderData->cancel()->save();
+                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
                                     }
                                 }
                             }

@@ -42,6 +42,7 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
     {
         $redirectUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
         $params = $this->getRequest()->getParams();
+        $_comment = $this->comment;
         try {
             $orderData = $this->getOrder()->getData();
             $this->saveLog($orderData);
@@ -49,19 +50,18 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
                 if(isset($orderData) && count($orderData)>0) {
                     $this->getOrder()->cancel()->save();
                     $this->messageManager->addErrorMessage(__('Your order has been cancelled'));
-                    $this->getResponse()->setRedirect($redirectUrl);
                 }
             } else {
                 if(isset($orderData) && count($orderData)>0) {
                     $this->getOrder()->cancel()->save();
                     $this->messageManager->addErrorMessage(__('Your order has been cancelled'));
-                    $this->getResponse()->setRedirect($redirectUrl);
                 }
             }
+            $this->_generalConfigHelper->addCommentToOrder($this->getOrder(), $params['status'], $_comment);
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addExceptionMessage($e, $e->getMessage());
-            $this->getResponse()->setRedirect($redirectUrl);
         }
+        $this->getResponse()->setRedirect($redirectUrl);
     }
 
     /**

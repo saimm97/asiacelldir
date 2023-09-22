@@ -171,6 +171,11 @@ class ReservationApiForFailedReservation
                             $this->saveLog('Response Data Error');
                             $this->saveLog($error);
     
+                            $currentCount = $order->getCountAttemptedReservation();
+                            $order->setCountAttemptedReservation($currentCount+1);
+                            $order->setReservationJsonResponse($response);
+                            $order->save();
+                            
                             $orderData = $this->_orderFactory->create()->loadByIncrementId($order->getIncrementId());
                             if ($error) {
                                 $this->saveLog($error);
