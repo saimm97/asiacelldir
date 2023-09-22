@@ -538,6 +538,7 @@
                             //showLoader: true,
                             data:{number:numbercheck},
                             success: function(data){
+                                console.log(data);
                                 if (data.is_error) {
                                     var msg = data.message;
                                     displayLockNumberModal(msg);
@@ -545,6 +546,7 @@
                                 } else {
                                     addSelectedPlanToCart(pid,selNumber,selNumberPrice,simtype,simPurchaseOpt);
                                 }
+
                             }
                         });
                     }
@@ -875,8 +877,8 @@
                                 $("body").addClass('login-screen');
                                 navigateTo('.progress-bar-box');
                             }else if ($("body").hasClass('mobile-app')) {
-								 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
-							} else {
+                                 window.location.href = urlBuilder.build('checkout/cart/?mobileApp=true');
+                            } else {
                                 var selectedPaymentOption = $('.sp_proceed').closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked")
                                 if(simPurchaseOpt=='reservation' && selectedPaymentOption.is('#cash_opt')){
                                     var redirectUrl = '<?php echo $redirectUrl; ?> '+'?quote_id='+result.quote_id;
