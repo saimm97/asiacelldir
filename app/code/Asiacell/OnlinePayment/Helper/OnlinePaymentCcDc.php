@@ -259,7 +259,9 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $this->saveLog($responseDataDecoded);
                             if ($responseDataDecoded['resultcode'] == '0') {
                                 $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                                $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
+                                if ($order->getShippingMethod() != 'storepickup_storepickup') {
+                                    $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
+                                }
                                 return $this;
                             } else {
                                 $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));

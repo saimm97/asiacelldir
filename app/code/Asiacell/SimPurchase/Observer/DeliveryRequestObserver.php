@@ -127,7 +127,9 @@ class DeliveryRequestObserver implements ObserverInterface
                     $order->save();
                 }
             }
-            $this->sendOrderDetails($order);
+            if ($order->getShippingMethod() != 'storepickup_storepickup') {
+                $this->sendOrderDetails($order);
+            }
         }
     }
 
