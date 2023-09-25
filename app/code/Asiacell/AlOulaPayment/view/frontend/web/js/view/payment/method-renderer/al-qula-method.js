@@ -77,7 +77,6 @@ define(
         getbanklist123: function() {
             setTimeout(function() {
                 var radioValue = $(".payment-method input[type='radio']:checked").val();
-                alert(radioValue);
                 if(radioValue=='al_qula'){
                     $.ajax({
                         url: url.build('banklist/payment/banklist'),
