@@ -2,6 +2,18 @@
 
 /** @var \Magento\Customer\Block\Address\Book $block */
 ?>
+<?php 
+
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
+$haystack  = $getLocale->getLocale();
+$lang = strstr($haystack, '_', true);
+if($lang == 'en'){
+    $rtl = false;
+}else{
+    $rtl = true;
+}
+echo $rtl; ?>
 <?php $add_count = 0; ?>
 <div class="block block-addresses-default mahi">
     <div class="block-title">
@@ -107,30 +119,58 @@
     require([
         'jquery', 'owl-carousel'
     ], function($) {
-
-$('.addressslidermob').owlCarousel({
-   loop:false,
-    rtl:true,
-    margin:20,
-    nav:false,
-    dots:true,
-    autoplay:false,
-    autoplayHoverPause:false,
-    responsive:{
-        0:{
-            items:1
-        },
-        600:{
-            items:3
-        },
-        1000:{
-            items:3
+ $(document).ready(function() {        
+ var rtl = '<?php echo $rtl; ?>'; console.log(rtl);
+ if (rtl) {
+        $('.addressslidermob').owlCarousel({
+       loop:false,
+        rtl:true,
+        margin:20,
+        nav:false,
+        dots:true,
+        autoplay:false,
+        autoplayHoverPause:false,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:3
+            },
+            1000:{
+                items:3
+            }
         }
-    }
-    });
-    });
+        });
+    }else{ 
 
+        $('.addressslidermob').owlCarousel({
+        loop:false,
+        rtl:false,
+        margin:20,
+        nav:false,
+        dots:true,
+        autoplay:false,
+        autoplayHoverPause:false,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:3
+            },
+            1000:{
+                items:3
+            }
+        }
+        });
+
+        }
+
+    });
+});
 </script>
 <style type="text/css">
     body.account.customer-address-index .block-addresses-default .block-content .box{width: 100% !important;}
+
 </style>
