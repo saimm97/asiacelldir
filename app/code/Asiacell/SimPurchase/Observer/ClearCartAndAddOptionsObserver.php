@@ -15,6 +15,7 @@ use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Checkout\Model\Session;
 use Magento\Catalog\Model\CategoryFactory;
 use Magento\Framework\Serialize\SerializerInterface;
+use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory;
 
 class ClearCartAndAddOptionsObserver implements ObserverInterface
 {
@@ -41,7 +42,12 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
     /**
      * @var SerializerInterface
      */
-    private $_serializer;
+    protected $_serializer;
+
+    /**
+     * @var CollectionFactory
+     */
+    protected $_productCollectionFactory;
 
     /**
      * @param CartItemRepositoryInterface $cartItemRepository
@@ -49,19 +55,22 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
      * @param Session $checkoutSession
      * @param CategoryFactory $categoryFactory
      * @param SerializerInterface $serializer
+     * @param CollectionFactory $productCollectionFactory
      */
     public function __construct(
         CartItemRepositoryInterface $cartItemRepository,
         SimPurchaseData $simPurchaseData,
         Session $checkoutSession,
         CategoryFactory $categoryFactory,
-        SerializerInterface $serializer
+        SerializerInterface $serializer,
+        CollectionFactory $productCollectionFactory
     ) {
         $this->_cartItemRepository = $cartItemRepository;
         $this->_simPurchaseData = $simPurchaseData;
         $this->_checkoutSession = $checkoutSession;
         $this->_categoryFactory = $categoryFactory;
         $this->_serializer = $serializer;
+        $this->_productCollectionFactory = $productCollectionFactory;
     }
 
     /**
@@ -72,14 +81,36 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
+        $item = $observer->getEvent()->getData('quote_item');
+        $isInstallment = '';
+        $productId = '';
+        if ($item->getProduct()->getCustomAttribute('is_installment')) {
+            $attributeValue = $item->getProduct()->getCustomAttribute('is_installment')->getValue();
+            if ($attributeValue) {
+                $isInstallment = true;
+                $productId = $item->getProduct()->getId();
+            }
+        }
+        
         // To clear cart
         $this->saveLog('Clear Cart');
         $quote = $this->_checkoutSession->getQuote();
         $this->saveLog($quote->getItemsCount());
+        $ifInstallmentAlreadyInCart = false;
+        $allReadyProductId = '';
         if ($quote->getItemsCount() > 0) {
             $this->saveLog('Current cart has item');
             $quoteItems = $quote->getAllVisibleItems();
             foreach ($quoteItems as $quoteItem) {
+                if ($quoteItem->getProduct()->getCustomAttribute('is_installment')) {
+                    $attributeValueData = $quoteItem->getProduct()->getCustomAttribute('is_installment')->getValue();
+                    if ($attributeValueData) {
+                        $ifInstallmentAlreadyInCart = true;
+                        $allReadyProductId = $quoteItem->getProduct()->getId();
+                        $this->saveLog("allReadyProductId");
+                        $this->saveLog($allReadyProductId);
+                    }
+                }
                 $categoryIds = $quoteItem->getProduct()->getCategoryIds();
                 $simPurchaseCatId = $this->_simPurchaseData->getSPCatId();
                 $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
@@ -94,6 +125,25 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
                     $this->saveLog($matchValue);
                     if (!empty($matchValue)) {
                         $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                    }
+                }
+
+                if ($isInstallment) {
+                    if ($productId != $quoteItem->getProduct()->getId()) {
+                        $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                    }
+                } else {
+                    $products = $this->_productCollectionFactory->create()
+                            ->addAttributeToSelect('*')
+                            ->addFieldToFilter('entity_id', $quoteItem->getProduct()->getId())
+                            ->load();
+                    foreach($products as $product) {
+                        if ($product->getCustomAttribute('is_installment')) {
+                            $attributeValueData = $product->getCustomAttribute('is_installment')->getValue();
+                            if ($attributeValueData) {
+                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                            }
+                        }
                     }
                 }
             }

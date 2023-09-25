@@ -21,6 +21,7 @@ use Magento\Quote\Model\QuoteIdMaskFactory;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\App\RequestInterface;
 use Magento\Checkout\Model\Session;
+use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductCollectionFactory;
 
 class RemoveAndUnlockSimNumberObserver implements ObserverInterface
 {
@@ -80,6 +81,11 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
     protected $_checkoutSession;
 
     /**
+     * @var ProductCollectionFactory
+     */
+    protected $_productCollectionFactory;
+
+    /**
      * @param QuoteRepository $quoteRepository
      * @param CollectionFactory $quoteCollectionFactory
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
@@ -89,6 +95,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
      * @param TimezoneInterface $timezoneInterface
      * @param QuoteIdMaskFactory $quoteIdMaskFactory
      * @param SimPurchaseData $simPurchaseData
+     * @param ProductCollectionFactory $productCollectionFactory
      */
     public function __construct(
         QuoteRepository $quoteRepository,
@@ -102,6 +109,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
         SimPurchaseData $simPurchaseData,
         RequestInterface $request,
         Session $checkoutSession,
+        ProductCollectionFactory $productCollectionFactory
     ) {
         $this->_quoteRepository = $quoteRepository;
         $this->_quoteCollectionFactory = $quoteCollectionFactory;
@@ -114,6 +122,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
         $this->_simPurchaseData = $simPurchaseData;
         $this->_request = $request;
         $this->_checkoutSession = $checkoutSession;
+        $this->_productCollectionFactory = $productCollectionFactory;
     }
 
     /**
@@ -169,6 +178,19 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                                 $this->saveLog('checkoutValidatePostData');
                                 $this->saveLog($isSimProducts);
                             }
+                        }
+                    }
+                }
+                $products = $this->_productCollectionFactory->create()
+                            ->addAttributeToSelect('*')
+                            ->addFieldToFilter('entity_id', $checkoutQuoteItem->getProduct()->getId())
+                            ->load();
+                foreach($products as $product) {
+                    if ($product->getCustomAttribute('is_installment')) {
+                        $attributeValueData = $product->getCustomAttribute('is_installment')->getValue();
+                        if ($attributeValueData) {
+                            $isInstallment = true;
+                            $productId = $checkoutQuoteItem->getProduct()->getId();
                         }
                     }
                 }
@@ -232,6 +254,24 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                                     $this->saveLog($e->getMessage());
                                     $this->saveLog($e);
                                 }   
+                            }
+                        }
+                    }
+                }
+                if ($isInstallment) {
+                    if ($productId != $quoteItem->getProduct()->getId()) {
+                        $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                    }
+                } else {
+                    $productsData = $this->_productCollectionFactory->create()
+                            ->addAttributeToSelect('*')
+                            ->addFieldToFilter('entity_id', $quoteItem->getProduct()->getId())
+                            ->load();
+                    foreach($productsData as $product) {
+                        if ($product->getCustomAttribute('is_installment')) {
+                            $attributeValueData = $product->getCustomAttribute('is_installment')->getValue();
+                            if ($attributeValueData) {
+                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                             }
                         }
                     }
