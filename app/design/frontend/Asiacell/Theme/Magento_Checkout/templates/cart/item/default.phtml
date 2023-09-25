@@ -28,7 +28,7 @@ $checkForLabel='';
          } ?>
     <?php endforeach; ?>
 <?php endif; ?>
-<tbody class="cart item">
+<tbody class="cart item"> <?php $addedProduct = $checkForLabel; ?>
     <?php if($checkForLabel == 'number'){ ?>
         <tr class="item-info">
             <td>
@@ -214,9 +214,9 @@ $checkForLabel='';
 
 <script>
     require(["jquery"],function($){
-   var checkcart='<?php echo $checkForLabel; ?>';
+   var checkcart='<?php echo $addedProduct; ?>';
    console.log(checkcart);
-   if (checkcart != 'sim cat id') { $("#shopping-cart-table").addClass("addedproduct"); $("#shopping-cart-table").removeClass("simcardsection"); }else{ $("#shopping-cart-table").addClass("simcardsection"); $("#shopping-cart-table").removeClass("addedproduct");  }
+   if (checkcart == 'number') { $(".cart-wrap-container").addClass("with-sim"); }else{ $(".cart-wrap-container").removeClass("with-sim");}
 });
 </script>
 
