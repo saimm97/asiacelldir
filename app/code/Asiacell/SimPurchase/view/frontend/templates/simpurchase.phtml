@@ -539,7 +539,7 @@
                             data:{number:numbercheck},
                             success: function(data){
                                 console.log(data);
-                                if (data.is_error) {
+                                if (data.is_error ) {
                                     var msg = data.message;
                                     displayLockNumberModal(msg);
                                     return false;

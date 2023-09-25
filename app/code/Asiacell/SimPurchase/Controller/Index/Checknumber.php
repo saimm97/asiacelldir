@@ -161,12 +161,14 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                     $resultJson->setData(['is_error' => true,'message' => $error ]);
                 } else {
                     if ($response) { 
-                        $responseDataDecoded = $this->_json->unserialize($response);
-                        $this->saveLog($responseDataDecoded);
+                        $responseDataDecoded = $this->_json->unserialize($response); 
+                        $this->saveLog($responseDataDecoded); 
                         if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '0') {
                             $resultJson->setData(['is_error' => false,'message' => '' ]);
                         } else if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '3744') {
-                            $resultJson->setData(['is_error' => false,'message' => $responseDataDecoded['resultdesc']]);
+                            $resultJson->setData(['is_error' => true,'message' => $responseDataDecoded['resultdesc']]);
+                        }else if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '3742') {
+                            $resultJson->setData(['is_error' => true,'message' => $responseDataDecoded['resultdesc']]);
                         } else {
                             $message='Your seleted number '.$data['number'].' already locked. Please select other numbers';   
                             $resultJson->setData(['is_error' => true,'message' => $message ]);                           
