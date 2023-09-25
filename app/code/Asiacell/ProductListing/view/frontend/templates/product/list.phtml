@@ -7,6 +7,8 @@ use Magento\Framework\App\Action\Action;
 
 ?>
 <?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
 /**
  * Product list template
  *
@@ -15,6 +17,7 @@ use Magento\Framework\App\Action\Action;
  * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  */
 ?>
+
 <?php
 $_productCollection = $block->getLoadedProductCollection();
 /** @var \Magento\Catalog\Helper\Output $_helper */
@@ -22,7 +25,13 @@ $_helper = $block->getData('outputHelper');
 ?>
 <?php if (!$_productCollection->count()): ?>
     <div class="message info empty">
-        <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?></div>
+        <div><?= $escaper->escapeHtml(__('We can\'t find products matching the selection.')) ?>
+            <?= $escaper->escapeHtml(__('Please')) ?>
+            <a href= "<?= $this->getUrl('') ?>asiamall-cat.html?cat=<?=$categoryId->getId($escaper->escapeHtml(__("Mobile")))?>" id="reset-filter-link"><?=$escaper->escapeHtml(__("click here"))?></a>
+            <?= $escaper->escapeHtml(__('to reset filter')) ?>
+        </div>
+    </div>
+
     </div>
 <?php else: ?>
     <?= $block->getToolbarHtml() ?>
