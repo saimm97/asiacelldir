@@ -50,7 +50,7 @@
         <?php endif ?>
 
         <?php if ($_pAddsses = $block->getAdditionalAddresses()) : ?>
-            <?php foreach ($_pAddsses as $address) : ?>
+            <?php foreach ($_pAddsses as $address) : ?> <?php  ?>
                 <?php $add_count++;
                 $class = '';
                 if ($add_count > 3) {
@@ -110,6 +110,7 @@
 
 $('.addressslidermob').owlCarousel({
    loop:false,
+    rtl:true,
     margin:20,
     nav:false,
     dots:true,
