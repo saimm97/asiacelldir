@@ -237,8 +237,7 @@ class CheckOrderPaymentStatus
                                     $orderData = $this->_orderFactory->create()->loadByIncrementId($order->getIncrementId());
                                     $responseDataDecoded = json_decode($response);
                                     $this->saveLog($responseDataDecoded);
-                                    if ($responseDataDecoded->resultcode == '0') {
-                                       
+                                    if ($responseDataDecoded->Result->ErrorCode == '0' && $responseDataDecoded->Result->OrderStatus == '2') {
                                         $payment = $orderData->getPayment();
                                         $params['orderId'] = $orderData->getOnlinePaymentCcDcOrderRefNum();
                                         $this->_paymentMethod->postProcessing($orderData, $payment, $params);

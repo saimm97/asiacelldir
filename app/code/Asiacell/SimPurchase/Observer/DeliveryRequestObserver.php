@@ -61,13 +61,13 @@ class DeliveryRequestObserver implements ObserverInterface
                 $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                 if ($validatePostData) {
-                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                    /*if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
                         $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
                     } else {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
                         $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
-                    }
+                    }*/
                     $unit_price = 0;
                     // COD prices update
                     if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
@@ -84,9 +84,9 @@ class DeliveryRequestObserver implements ObserverInterface
                             $unit_price = $additionalOptions['selected_number_price']['value'];
                         }
                     }
-                    if (str_contains($selectedNumberLabel, 'reserv')){
+                    /*if (str_contains($selectedNumberLabel, 'reserv')){
                         $unit_price = $quoteItem->getPrice();
-                    }
+                    }*/
                     if ($quoteItem){
                         $qty = 1;  
                         if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ $qty = $quoteItem->getQtyOrdered();}
@@ -181,11 +181,7 @@ class DeliveryRequestObserver implements ObserverInterface
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                     $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
-                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
-                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
-                    } else {
-                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
-                    }
+                    $selectedNumberPrice = $additionalOptions['selected_number_full_price']['value'];
 
                     $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
                     $vanityClassId = $additionalOptions['selected_number_class_id']['value'];

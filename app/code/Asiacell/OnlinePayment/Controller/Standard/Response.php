@@ -98,7 +98,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 if ($response) {
                     $responseDataDecoded = json_decode($response);
                     $this->saveLog($responseDataDecoded);
-                    if ($responseDataDecoded->resultcode != '0') {
+                    if ($responseDataDecoded->Result->ErrorCode != '0' && $responseDataDecoded->Result->OrderStatus != '2') {
 						$this->getOrder()->addCommentToStatusHistory(
 							__('Notified customer about payment failed #%1.', $order->getId())
 						)

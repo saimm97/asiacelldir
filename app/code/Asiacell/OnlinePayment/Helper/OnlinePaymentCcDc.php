@@ -191,10 +191,8 @@ class OnlinePaymentCcDc extends AbstractHelper
 
                     if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
-                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
                     } else {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
-                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
                     }
 
                     $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
@@ -204,6 +202,16 @@ class OnlinePaymentCcDc extends AbstractHelper
                     if (str_contains($selectedNumberLabel, 'reserv')){
                         $full_paid = 0;
                     }
+
+                    // Online Payment Gateway prices update
+                    // unit price set 0 if online payment gateway with buy flow
+                    $selectedNumberPrice = 0;
+
+                    // unit price set sim purchase full price if online payment gateway with reservation flow 
+                    if (str_contains($selectedNumberLabel, 'reserv')){
+                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                    }
+                    
                     $requestDataJson = '{
                         "msisdn": "'.$msisdn.'",
                         "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
