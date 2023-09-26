@@ -42,7 +42,7 @@
                         <argument name="sortOrder" xsi:type="number">130</argument>
                     </arguments>
                 </block>
-                <block class="Magento\Customer\Block\Account\AuthorizationLink" name="authorization-link1"
+                <block class="Magento\Customer\Block\Account\AuthorizationLink" name="authorization-link1" cacheable="false"
                        template="Magento_Customer::account/link/authorization.phtml">
                        <arguments>
                         <argument name="sortOrder" xsi:type="number">140</argument>
