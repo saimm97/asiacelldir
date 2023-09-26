@@ -27,8 +27,7 @@ define([
          */
         getPureValue: function () {
             var totals = quote.getTotals()();
-            var quoteItemData = window.checkoutConfig.quoteItemData;
-            
+            /*var quoteItemData = window.checkoutConfig.quoteItemData;
             var isSimProduct = false;
             $.each(quoteItemData, function(index, v) {
                 $.each(v.options, function(m, n) {
@@ -38,21 +37,23 @@ define([
                         }
                     }
                 });
-            });
+            });*/
 
             if (totals) {
-                if (isSimProduct) {
+                return totals['grand_total'];
+                /*if (isSimProduct) {
                     return totals['subtotal_with_discount'];
                 } else {
                     return totals['grand_total'];
-                }
+                }*/
             }
 
-            if (isSimProduct) {
+            /*if (isSimProduct) {
                 return quote['subtotal_with_discount'];
             } else {
                 return quote['grand_total'];
-            }
+            }*/
+            return quote['grand_total'];
         },
 
         /**
