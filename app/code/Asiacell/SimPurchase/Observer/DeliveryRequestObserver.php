@@ -54,20 +54,51 @@ class DeliveryRequestObserver implements ObserverInterface
     public function execute(EventObserver $observer)
     {
         $order = $observer->getOrder();
+        $payment = $order->getPayment();
         $shippingMethod = $order->getShippingAddress()->getShippingMethod();
         if($shippingMethod==''){
             foreach ($order->getItems() as $quoteItem) {
-                if ($quoteItem){
-                      $qty = 1;  
-                    if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ $qty = $quoteItem->getQtyOrdered();}
-                    $quoteItemsData[]=array(
-                        "id"=> $quoteItem->getProductId(),
-                        "name"=>$quoteItem->getName(),
-                        "details"=> $quoteItem->getName(),
-                        "unit_price"=>$quoteItem->getPrice(),
-                        "quantity"=>(int)$qty,
-                        "total_price"=> $quoteItem->getPrice()*(int)$qty,
-                    );
+                $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
+                $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+                if ($validatePostData) {
+                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
+                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
+                    } else {
+                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
+                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                    }
+                    $unit_price = 0;
+                    // COD prices update
+                    if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
+                        // unit price set sim purchase full price in both case (Reservation & Buy now)
+                        $unit_price = $additionalOptions['selected_number_full_price']['value'];
+                    }
+
+                    // Online Payment Gateway prices update
+                    if ($payment->getMethod() == 'online_payment_cc_dc') {
+                        // unit price set 0 if online payment gateway with buy flow
+                        $unit_price = 0;
+                        // unit price set sim purchase full price if online payment gateway with reservation flow 
+                        if (str_contains($selectedNumberLabel, 'reserv')){
+                            $unit_price = $additionalOptions['selected_number_price']['value'];
+                        }
+                    }
+                    if (str_contains($selectedNumberLabel, 'reserv')){
+                        $unit_price = $quoteItem->getPrice();
+                    }
+                    if ($quoteItem){
+                        $qty = 1;  
+                        if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ $qty = $quoteItem->getQtyOrdered();}
+                        $quoteItemsData[]=array(
+                            "id"=> $quoteItem->getProductId(),
+                            "name"=>$quoteItem->getName(),
+                            "details"=> $quoteItem->getName(),
+                            "unit_price"=>$unit_price,
+                            "quantity"=>(int)$qty,
+                            "total_price"=> $quoteItem->getPrice()*(int)$qty,
+                        );
+                    }
                 }
             }
 
