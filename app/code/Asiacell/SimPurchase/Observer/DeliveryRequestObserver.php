@@ -61,13 +61,11 @@ class DeliveryRequestObserver implements ObserverInterface
                 $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                 if ($validatePostData) {
-                    /*if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
-                        $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
                     } else {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
-                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
-                    }*/
+                    }
                     $unit_price = 0;
                     // COD prices update
                     if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
