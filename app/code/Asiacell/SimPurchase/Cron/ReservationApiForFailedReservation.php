@@ -217,8 +217,17 @@ class ReservationApiForFailedReservation
                 $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
                 if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
-                    $selectedNumberPrice = $additionalOptions['selected_number_reserve']['value'];
+                    $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
                 } else {
+                    $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
+                }
+
+                // Online Payment Gateway prices update
+                // unit price set 0 if online payment gateway with buy flow
+                $selectedNumberPrice = 0;
+
+                // unit price set sim purchase full price if online payment gateway with reservation flow 
+                if (str_contains($selectedNumberLabel, 'reserv')){
                     $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
                 }
 

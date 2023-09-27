@@ -15,7 +15,7 @@
                 <label for="entry-phone" data-bind="i18n: 'Phone'"></label>
             </div>
             <div class="form-floating field field-set field-name-dob required">
-                <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="attr: {placeholder: ''}, datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob">
+                <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob">
                 <label for="manual-entry-dob" translate="'DOB'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
@@ -29,7 +29,7 @@
                     <input type='file' class='multi form-control' name='attachment' id='attachment'/>
                     <span class="file-error"></span>
                     <input type='hidden' value='' name='attachment-file' id='attachment-file'/>
-                    <span class="close">&times;</span> 
+                    <span class="close">&times;</span>
                 </span>
                 <span class="file_upload" name="submitajax" id="submitajax" data-bind="i18n: 'Upload'"></span>
                 <span id="responce1" class="request-approved-success"></span>
