@@ -209,7 +209,7 @@ class OnlinePaymentCcDc extends AbstractHelper
 
                     // unit price set sim purchase full price if online payment gateway with reservation flow 
                     if (str_contains($selectedNumberLabel, 'reserv')){
-                        $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                        $selectedNumberPrice = $orderItem->getPrice();
                     }
                     
                     $requestDataJson = '{
