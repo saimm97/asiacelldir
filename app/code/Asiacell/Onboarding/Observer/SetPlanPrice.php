@@ -27,7 +27,8 @@ class SetPlanPrice implements ObserverInterface
         try {
             $requestPost = $this->request->getPost();
             $planProductId = $requestPost['product_id'];
-            $upfrontPrice = isset($requestPost['upfront_price']) ? $requestPost['upfront_price'] : '';
+            $upfrontPrice = isset($requestPost['full_price']) ? $requestPost['full_price'] : '';
+
             if ($upfrontPrice != '') {
                 $items = $observer->getEvent()->getData('items');
                 foreach ($items as $item) {
