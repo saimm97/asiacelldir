@@ -187,6 +187,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     function setCountryDropdown(telInput, countryCode) {
         let countryCodeValue = countryCode.val();
         telInput.intlTelInput({
+             allowDropdown:false,
             separateDialCode: true,
             autoPlaceholder: false,
             formatOnDisplay: false,
