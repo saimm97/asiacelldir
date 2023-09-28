@@ -23,7 +23,9 @@ $categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\Categ
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $sorter=$objectManager->create('Asiacell\ProductListing\Block\Category\Sorter');
 $_productCollection = $sorter->getLoadedProductCollection();
-
+$storeManager = $objectManager->get(\Magento\Store\Model\StoreManagerInterface::class);
+$mediaUrl = $storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
+$sticerUrl= $mediaUrl."catalog/sticker.jpg";
 
 /** @var \Magento\Catalog\Helper\Output $_helper */
 $_helper = $block->getData('outputHelper');
@@ -93,6 +95,9 @@ $_helper = $block->getData('outputHelper');
                     }
                     ?>
                     <?php // Product Image?>
+                    <?php if ($_product->getIsInstallment()) {?>
+                        <div class="sticker-img"><img src="<?php echo $sticerUrl; ?>"></div>
+                    <?php } ?>
                     <a href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>"
                        class="product photo product-item-photo"
                        tabindex="-1">
