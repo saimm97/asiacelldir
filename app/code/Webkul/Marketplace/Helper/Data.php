@@ -11,23 +11,21 @@
 
 namespace Webkul\Marketplace\Helper;
 
-use Magento\Eav\Model\ResourceModel\Entity\Attribute\Set\CollectionFactory;
-use Webkul\Marketplace\Model\Product as SellerProduct;
-use Magento\Framework\App\Http\Context as HttpContext;
-use Magento\Customer\Model\Context as CustomerContext;
-use Magento\Store\Model\ScopeInterface;
-use Webkul\Marketplace\Model\ResourceModel\Product\CollectionFactory as MpProductCollection;
-use Webkul\Marketplace\Model\ResourceModel\Feedback\CollectionFactory as MpFeedbackCollection;
-use Webkul\Marketplace\Model\ResourceModel\Seller\CollectionFactory as SellerCollection;
-use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductCollection;
-use Webkul\Marketplace\Model\ResourceModel\VendorAttributeMapping\CollectionFactory as VendorMappingCollection;
-use Magento\Framework\DB\Sql\Expression as SqlExpression;
-use Magento\Framework\DB\Select as DBSelect;
-use Magento\Cms\Model\Wysiwyg\Config;
 use Magento\Catalog\Model\Product\Visibility;
-use Webkul\Marketplace\Model\ControllersRepository;
-use Magento\UrlRewrite\Model\UrlRewriteFactory;
+use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductCollection;
+use Magento\Cms\Model\Wysiwyg\Config;
+use Magento\Customer\Model\Context as CustomerContext;
+use Magento\Eav\Model\ResourceModel\Entity\Attribute\Set\CollectionFactory;
+use Magento\Framework\App\Http\Context as HttpContext;
 use Magento\Framework\App\ObjectManager;
+use Magento\Store\Model\ScopeInterface;
+use Magento\UrlRewrite\Model\UrlRewriteFactory;
+use Webkul\Marketplace\Model\ControllersRepository;
+use Webkul\Marketplace\Model\Product as SellerProduct;
+use Webkul\Marketplace\Model\ResourceModel\Feedback\CollectionFactory as MpFeedbackCollection;
+use Webkul\Marketplace\Model\ResourceModel\Product\CollectionFactory as MpProductCollection;
+use Webkul\Marketplace\Model\ResourceModel\Seller\CollectionFactory as SellerCollection;
+use Webkul\Marketplace\Model\ResourceModel\VendorAttributeMapping\CollectionFactory as VendorMappingCollection;
 use Webkul\Marketplace\Model\SaleperpartnerFactory as MpSalesPartner;
 
 /**
@@ -659,9 +657,9 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         $customer = $this->customerModel->create()->load($this->getCustomerId());
         foreach ($model as $value) {
             $data = $value->getData();
-            $bannerpic = $value->getBannerPic() ? $value->getBannerPic() :'';
-            $logopic = $value->getLogoPic() ? $value->getLogoPic() :'';
-            $countrylogopic = $value->getCountryPic() ? $value->getCountryPic() :'';
+            $bannerpic = $value->getBannerPic() ? $value->getBannerPic() : '';
+            $logopic = $value->getLogoPic() ? $value->getLogoPic() : '';
+            $countrylogopic = $value->getCountryPic() ? $value->getCountryPic() : '';
             if (strlen($bannerpic) <= 0) {
                 $bannerpic = $this->getProfileBannerImage();
                 $isDefaultBanner = 1;
@@ -837,7 +835,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function getConfigValue($group = '', $field = '')
     {
         return  $this->scopeConfig->getValue(
-            'marketplace/'.$group.'/'.$field,
+            'marketplace/' . $group . '/' . $field,
             ScopeInterface::SCOPE_STORE
         );
     }
@@ -952,11 +950,11 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         );
     }
 
-/**
- * Get allowedattribute set
- *
- * @return array
- */
+    /**
+     * Get allowedattribute set
+     *
+     * @return array
+     */
     public function getAllowedAttributesetIds()
     {
         return $this->scopeConfig->getValue(
@@ -1247,7 +1245,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/banner/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/banner/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/banner',
             ScopeInterface::SCOPE_STORE
         );
@@ -1295,7 +1293,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$icon;
+        ) . 'marketplace/icon/' . $icon;
     }
 
     /**
@@ -1327,7 +1325,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$icon;
+        ) . 'marketplace/icon/' . $icon;
     }
 
     /**
@@ -1359,7 +1357,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$icon;
+        ) . 'marketplace/icon/' . $icon;
     }
 
     /**
@@ -1389,7 +1387,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$icon;
+        ) . 'marketplace/icon/' . $icon;
     }
 
     /**
@@ -2167,7 +2165,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $targetUrl = $value->getTargetPath();
             }
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data getTargetUrlPath : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data getTargetUrlPath : " . $e->getMessage());
             $targetUrl = '';
         }
 
@@ -2183,7 +2181,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/placeholder/image.jpg';
+        ) . 'marketplace/placeholder/image.jpg';
     }
 
     /**
@@ -2436,7 +2434,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/banner/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/banner/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/bannerLayout2',
             ScopeInterface::SCOPE_STORE
         );
@@ -2495,7 +2493,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/banner/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/banner/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/bannerLayout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2551,7 +2549,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/icon/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/feature_icon1_layout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2575,7 +2573,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/icon/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/feature_icon2_layout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2599,7 +2597,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/icon/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/feature_icon3_layout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2625,7 +2623,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/icon/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/feature_icon4_layout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2649,7 +2647,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return  $this->_storeManager->getStore()->getBaseUrl(
             \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-        ).'marketplace/icon/'.$this->scopeConfig->getValue(
+        ) . 'marketplace/icon/' . $this->scopeConfig->getValue(
             'marketplace/landingpage_settings/feature_icon5_layout3',
             ScopeInterface::SCOPE_STORE
         );
@@ -2889,7 +2887,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             list($width, $height) = getimagesizefromstring($data);
             return ['width'=>$width, 'height'=>$height];
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data getImageSize : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data getImageSize : " . $e->getMessage());
             return [];
         }
     }
@@ -2999,7 +2997,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             'ontoggle',
         ];
         foreach ($notAllowedEvents as $event) {
-            $value = preg_replace("/".$event."=.*?/s", "", $value) ? : $value;
+            $value = preg_replace("/" . $event . "=.*?/s", "", $value) ?: $value;
         }
         return $value;
     }
@@ -3019,7 +3017,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         if ($storeLogoPath) {
             $url = $this->_storeManager->getStore()->getBaseUrl(
                 \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
-            ).'marketplace/logo/'.$storeLogoPath;
+            ) . 'marketplace/logo/' . $storeLogoPath;
         }
         return $url;
     }
@@ -3070,22 +3068,11 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function getSellerRegistrationUrl()
     {
         $url = $this->_urlBuilder->getUrl(
-            'customer/account/create',
+            'marketplace/',
             [
-                '_secure' => $this->_request->isSecure(),
-            ]
-        );
-        if ($this->moduleManager->isOutputEnabled('Webkul_MpVendorRegistration') && $this->scopeConfig->getValue(
-            'vendor_registration_section/vendor_registration/visible_registration',
-            ScopeInterface::SCOPE_STORE
-        )) {
-            $url = $this->_urlBuilder->getUrl(
-                'vendorregistration/seller/register',
-                [
                     '_secure' => $this->_request->isSecure(),
                 ]
-            );
-        }
+        );
 
         return $url;
     }
@@ -3115,7 +3102,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 }
             }
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data isProfileCompleted : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data isProfileCompleted : " . $e->getMessage());
             return false;
         }
 
@@ -3237,7 +3224,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
             $productImage = $imageBlock->getImage($product, $imageType);
             $imageUrl = $productImage->getImageUrl();
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data getImageUrl : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data getImageUrl : " . $e->getMessage());
             $imageUrl = "";
         }
 
@@ -3386,7 +3373,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $collection->addFieldToFilter('website_id', $websiteId);
             }
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data joinCustomer : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data joinCustomer : " . $e->getMessage());
             return $collection;
         }
 
@@ -3554,7 +3541,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 return true;
             }
         } catch (\Exception $e) {
-            $this->logDataInLogger("Helper_Data isAllowed : ".$e->getMessage());
+            $this->logDataInLogger("Helper_Data isAllowed : " . $e->getMessage());
         }
 
         return false;
@@ -3598,7 +3585,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 $idx = $this->indexerFactory->create()->load($index);
                 $idx->reindexAll($index);
             } catch (\Exception $e) {
-                $this->logDataInLogger("Helper_Data reIndexData : ".$e->getMessage());
+                $this->logDataInLogger("Helper_Data reIndexData : " . $e->getMessage());
                 $error = true;
             }
         }
@@ -3611,10 +3598,10 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getSellerFlagData($field)
     {
-          return $this->scopeConfig->getValue(
-              'marketplace/seller_flag/'.$field,
-              ScopeInterface::SCOPE_STORE
-          );
+        return $this->scopeConfig->getValue(
+            'marketplace/seller_flag/' . $field,
+            ScopeInterface::SCOPE_STORE
+        );
     }
     /**
      * To check seller flag status
@@ -3638,10 +3625,10 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getProductFlagData($field)
     {
-         return $this->scopeConfig->getValue(
-             'marketplace/product_flag/'.$field,
-             ScopeInterface::SCOPE_STORE
-         );
+        return $this->scopeConfig->getValue(
+            'marketplace/product_flag/' . $field,
+            ScopeInterface::SCOPE_STORE
+        );
     }
     /**
      * To check product flag status
@@ -3692,7 +3679,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         $sellerList[] = ['value' => '', 'label' => __('Please Select')];
         $customerGridFlat = $this->getSellerCollection()->getTable('customer_grid_flat');
         $sellerCollection->getSelect()->join(
-            $customerGridFlat.' as cgf',
+            $customerGridFlat . ' as cgf',
             'main_table.seller_id = cgf.entity_id',
             [
                 'name'=>'name',
@@ -3784,7 +3771,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         }
         return $sellerDetails;
     }
-    
+
     /**
      * Get assign product id.
      *
