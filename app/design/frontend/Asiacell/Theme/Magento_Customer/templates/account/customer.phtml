@@ -9,7 +9,7 @@
 <?php
 $om = \Magento\Framework\App\ObjectManager::getInstance();
 $customerSession = $om->get('Magento\Customer\Model\Session');
-if($customerSession->isLoggedIn()) {
+if($customerSession->isLoggedIn())
  $customerFirstName=$customerSession->getCustomer()->getFirstname(); ?>
 
 <?php if ($block->customerLoggedIn()) : ?>
