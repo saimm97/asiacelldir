@@ -4,7 +4,7 @@ namespace Asiacell\ProductListing\Block\Category;
 
 class Sorter extends \Magento\Catalog\Block\Product\ListProduct
 {
-    public function customPriceSort($product1, $product2, $ascending = true): int
+    public function customPriceSort($product1, $product2,$ascending): int
     {
         $price1 = $product1->getPrice();
         $price2 = $product2->getPrice();
@@ -26,11 +26,10 @@ class Sorter extends \Magento\Catalog\Block\Product\ListProduct
     {
         $collection = parent::getLoadedProductCollection();
         $collection->clear();
-        $currentUrl = $this->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
-        $queryParams = [];
-        parse_str(parse_url($currentUrl, PHP_URL_QUERY), $queryParams);
 
-        if (isset($queryParams['product_list_dir']) && $queryParams['product_list_dir'] === 'asc') {
+
+
+        if (isset($_GET['product_list_dir']) && $_GET['product_list_dir'] === 'asc') {
             $collectionArray = $collection->getItems();
             usort($collectionArray, function ($product1, $product2) {
                 return $this->customPriceSort($product1, $product2, true);
@@ -39,9 +38,10 @@ class Sorter extends \Magento\Catalog\Block\Product\ListProduct
             foreach ($collectionArray as $item) {
                 $collection->addItem($item);
             }
-        } elseif (isset($queryParams['product_list_dir']) && $queryParams['product_list_dir'] === 'desc') {
+        } elseif (isset($_GET['product_list_dir']) && $_GET['product_list_dir'] === 'desc') {
             $collectionArray = $collection->getItems();
             usort($collectionArray, function ($product1, $product2) {
+
                 return $this->customPriceSort($product1, $product2, false);
             });
             $collection->removeAllItems();

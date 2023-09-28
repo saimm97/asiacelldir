@@ -228,7 +228,7 @@ class ReservationApiForFailedReservation
 
                 // unit price set sim purchase full price if online payment gateway with reservation flow 
                 if (str_contains($selectedNumberLabel, 'reserv')){
-                    $selectedNumberPrice = $additionalOptions['selected_number_price']['value'];
+                    $selectedNumberPrice = $orderItem->getPrice();
                 }
 
                 $vanityClassName = $additionalOptions['selected_number_class_name']['value'];

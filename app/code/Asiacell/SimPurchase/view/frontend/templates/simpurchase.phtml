@@ -159,7 +159,7 @@
                                 <div class="create_own_number_container">
                                     <input type="hidden" class="number-selected" name="number-selected" value=0 />
                                     <input type="hidden" class="user-selected-number" name="user-selected-number" value='' />
-                                    <input type="hidden" class="user-sim-type" name="user-sim-type" value='prepaid' />
+                                    <input type="hidden" class="user-sim-type" name="user-sim-type" value='Prepaid sim' />
                                     <input type="hidden" class="user-sim-classid" name="user-sim-classid" value='208' />
                                     <input type="hidden" class="user-sim-classname" name="user-sim-classname" value='Regular Line' />
                                     <input type="hidden" class="user-prepaid-sim" name="user-prepaid-sim" value='create_own_no' />
@@ -397,16 +397,16 @@
                 var simtype ='';
                 var str = $(this).text().toLowerCase();
                 if(str.indexOf("prepaid") !== -1){
-                    simtype = 'prepaid';
+                    simtype = 'Prepaid sim';
                 }
                 if(str.indexOf("postpaid") !== -1){
-                    simtype = 'postpaid';
+                    simtype = 'Elite sim';
                 }
                 if(str.indexOf("swap") !== -1){
-                    simtype = 'swap';
+                    simtype = 'Swap sim';
                 }
                 if(str.indexOf("yooz") !== -1){
-                    simtype = 'yooz';
+                    simtype = 'Yooz sim';
                 }
                 $(".user-sim-type").val(simtype);
                 //$(".user-sim-classid").val(classid);
