@@ -1,0 +1,14 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var $block \Magento\Catalog\Block\Product\View */
+?>
+<?php $_product = $block->getProduct(); 
+$blockUser= $block->getLayout()->createBlock('Asiacell\User\Block\SwitcherUrlStore');
+$mediaUrl= $blockUser->getmediaUrl();
+$stickerUrl=$mediaUrl."catalog/sticker.jpg";
+?>
+<div class="sticker-img"><img src="<?= $stickerUrl; ?>"></div>

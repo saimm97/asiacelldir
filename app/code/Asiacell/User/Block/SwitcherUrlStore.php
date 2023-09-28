@@ -60,4 +60,8 @@ class SwitcherUrlStore extends Template
             ]
         );
     }
+    public function getmediaUrl()
+    {
+        return $this->storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
+    }
 }

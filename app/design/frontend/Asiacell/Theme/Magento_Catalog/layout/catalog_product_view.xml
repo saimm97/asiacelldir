@@ -39,5 +39,10 @@
             <block class="Magento\Catalog\Block\Product\View" name="product.info.addtocart.qty" as="product.info.addtocart.qty" template="Magento_Catalog::product/view/qty.phtml" before="-"/>
             <block class="Magento\Catalog\Block\Product\View" name="product.info.seller.info" as="product.info.seller.info" template="Magento_Catalog::product/view/vendor_info.phtml" before="product.info.addtocart" />
         </referenceContainer>
+        <referenceBlock name="product.info.media">
+            <block class="Magento\Catalog\Block\Product\View" name="sticker.image" template="Magento_Catalog::product/view/sticker.phtml">
+            </block>
+        </referenceBlock>
+        <move element="sticker.image" destination="product.info.media" after="skip_gallery_before.wrapper"/>
     </body>
 </page>
