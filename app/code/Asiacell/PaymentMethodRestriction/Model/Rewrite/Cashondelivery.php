@@ -98,14 +98,14 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
             }
         }
 
-        /*if ($quote) {
+        if ($quote) {
             if ($quote->getItemsCount() > 0) {
                 $quoteItems = $quote->getAllItems();
                 foreach ($quoteItems as $quoteItem) {
                     if ($quoteItem->getIsVirtual()) {
                         return false;
                     }
-                    $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                    /*$optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
                     if ($optionCollection->getSize() > 0) {
                         $options = $optionCollection->getOptionsByItem($quoteItem);
                         if ($options) {
@@ -122,10 +122,10 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                                 }
                             }
                         }
-                    }
+                    }*/
                 }
             }
-        }*/
+        }
 
         $checkResult = new DataObject();
         $checkResult->setData('is_available', true);
