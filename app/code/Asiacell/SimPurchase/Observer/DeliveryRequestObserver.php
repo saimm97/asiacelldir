@@ -61,16 +61,23 @@ class DeliveryRequestObserver implements ObserverInterface
                 $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                 if ($validatePostData) {
+                    $productName = $quoteItem->getName();
                     if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
                     } else {
                         $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
                     }
+
+                    if (isset($additionalOptions['sim_type']) && $additionalOptions['sim_type']['value'] != '') {
+                        $productName = $additionalOptions['sim_type']['value'];
+                    }
+
                     $unit_price = 0;
                     // COD prices update
                     if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
                         // unit price set sim purchase full price in both case (Reservation & Buy now)
-                        $unit_price = $additionalOptions['selected_number_full_price']['value'];
+                        //$unit_price = $additionalOptions['selected_number_full_price']['value'];
+                        $unit_price = $quoteItem->getPrice();
                     }
 
                     // Online Payment Gateway prices update
@@ -87,14 +94,16 @@ class DeliveryRequestObserver implements ObserverInterface
                     }*/
                     if ($quoteItem){
                         $qty = 1;  
-                        if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ $qty = $quoteItem->getQtyOrdered();}
+                        if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
+                            $qty = $quoteItem->getQtyOrdered();
+                        }
                         $quoteItemsData[]=array(
                             "id"=> $quoteItem->getProductId(),
-                            "name"=>$quoteItem->getName(),
-                            "details"=> $quoteItem->getName(),
+                            "name"=>$productName,
+                            "details"=> $productName,
                             "unit_price"=>$unit_price,
                             "quantity"=>(int)$qty,
-                            "total_price"=> $quoteItem->getPrice()*(int)$qty,
+                            "total_price"=> $unit_price*(int)$qty,
                         );
                     }
                 }
@@ -179,7 +188,7 @@ class DeliveryRequestObserver implements ObserverInterface
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                     $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
-                    $selectedNumberPrice = $additionalOptions['selected_number_full_price']['value'];
+                    $selectedNumberPrice = $orderItem->getPrice();
 
                     $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
                     $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
