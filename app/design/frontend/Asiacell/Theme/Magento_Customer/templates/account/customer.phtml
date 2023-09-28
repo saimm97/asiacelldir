@@ -42,7 +42,7 @@ if($customerSession->isLoggedIn())
         }
         </script>
         <?php if ($block->getChildHtml()) :?>
-            <span class="customer-show"><?php echo __("Hi,");?> <?php echo $customerFirstName; ?></span>
+            <span class="customer-show"><?php echo __("Hi,");?> <?php echo ucfirst($customerFirstName); ?></span>
             <div class="customer-menu" data-target="dropdown">
                 <ul class="header links navigation">
                     <li><a href="<?php echo $this->getUrl("customer/account/");?>"><span class="avatar"></span></a>
