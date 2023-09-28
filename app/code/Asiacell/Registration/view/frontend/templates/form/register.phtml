@@ -93,6 +93,7 @@ if ($logintypes=='email') {
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="<?= __("Enter Phone Number") ?>" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
                         <p class='mobileFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></p>
                         <p class='mobileLengthError custom-form-validation'><?= __("Mobile Number Digits Length should be 10") ?></p>
+                        <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                     </div>
 
                 <?php else : ?>
@@ -132,6 +133,8 @@ if ($logintypes=='email') {
                         <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="<?= __("Enter Phone Number") ?>" />
                         <p class='mobileFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></p>
                         <p class='mobileLengthError custom-form-validation'><?= __("Mobile Number Digits Length should be 10") ?></p>
+                        <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
+
                     <?php endif ?>
                     <input type="hidden" name="otp_url" id="otp_url" value="<?php echo $otpAction; ?>" />
                     <input type="hidden" id="otp_verify" name="otp_verify" value="<?php echo $otpEnterPath; ?>" />

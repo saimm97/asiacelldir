@@ -93,6 +93,7 @@ if ($helper->getPageLayout() == 2) {
                     <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
                     <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" min="10" maxlength="10" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                     <input type="hidden" id="country_code" name="country_code" value="964">
+                    <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                     <div class="available message" id="check"></div>
                 </div>
 
