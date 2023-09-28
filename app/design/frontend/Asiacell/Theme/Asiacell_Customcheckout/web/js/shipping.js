@@ -610,8 +610,8 @@ define([
             var result = false;
             $.each(cartItems, function(index, v) {
                 $.each(v.options, function(m, n) {
-                    if (m === 'sim_purchase_cat_id') {
-                        if (n.label === 'Sim Cat Id' && n.value != '') {
+                    if (m == 'sim_purchase_cat_id') {
+                        if (n.label == 'Sim Cat Id' && n.value != '') {
                             result = true;  
                         }
                     }
@@ -623,7 +623,7 @@ define([
         triggerFormSubmit: function () {
             $('#shipping-step-title').hide();
             $('#co-shipping-method-form').trigger('submit');
-            if (quote.shippingMethod()['method_code'] === "storepickup") {
+            if (quote.shippingMethod()['method_code'] == "storepickup") {
                 this.removeDeliveryParamsFromQuote();
             } else {
                 if( $('.auto-detect-location .controls .radio').is(':checked') ){
@@ -640,14 +640,14 @@ define([
                 }
             });
             if (!$.localStorage.get('is-initial-loading')) {
-                if (value === 'AUTO_DETECT') {
+                if (value == 'AUTO_DETECT') {
                     $('#checkout-step-shipping .field.addresses').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     if (editable) {
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                     }
-                    if (addressList().length === 0) {
+                    if (addressList().length == 0) {
                         $('#checkout-step-shipping #opc-new-shipping-address').show();
                         $('#checkout-step-shipping #shipping-new-address-form').show();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();

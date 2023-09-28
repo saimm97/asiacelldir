@@ -46,7 +46,7 @@ class Shipping
     )
     {
         if ($this->isOtherVendor()) {
-            if ($carrierCode === 'storepickup') {
+            if ($carrierCode == 'storepickup') {
                 return false;
             }
         }
@@ -75,7 +75,7 @@ class Shipping
                             $ownerId = $value['owner_id'];
                         }
                     }
-                    if ($sellerId !== "" && $ownerId !== "") {
+                    if ($sellerId != "" && $ownerId != "") {
                         $isSeller = true;
                     }
                 } else {
