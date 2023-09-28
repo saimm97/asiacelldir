@@ -55,8 +55,8 @@ class DeliveryRequestObserver implements ObserverInterface
     {
         $order = $observer->getOrder();
         $payment = $order->getPayment();
-        $shippingMethod = $order->getShippingAddress()->getShippingMethod();
-        if($shippingMethod==''){
+        $shippingMethod = $order->getShippingMethod();
+        if($shippingMethod=='delivery_fee_delivery_fee'){
             foreach ($order->getItems() as $quoteItem) {
                 $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                 $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
@@ -112,6 +112,7 @@ class DeliveryRequestObserver implements ObserverInterface
             $quoteItems = json_encode($quoteItemsData);
             $date = $this->_dateTime->date('Y-m-d');
             $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +3 days"));
+            $expected_delivery = $this->expectedDeliveryDate($nextdate);
             $hostURL = $this->_generalConfigHelper->getHostURL();
             $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
             $deliveryRequestAPI = $hostURL.$reservationAPI;
@@ -137,7 +138,7 @@ class DeliveryRequestObserver implements ObserverInterface
                 "city_id":'. $cityId .',
                 "district_id":'.$districtId.',
                 "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
-                "expected_delivery_datetime":"'.$nextdate.'",
+                "expected_delivery_datetime":"'.$expected_delivery.'",
                 "reference_point":"",
                 "customer_name":"'.$this->_simPurchaseHelperData->getCustomerName().'",
                 "customer_msisdn":"'.$msisdn.'",
@@ -165,7 +166,7 @@ class DeliveryRequestObserver implements ObserverInterface
                     $order->save();
                 }
             }
-            if ($order->getShippingMethod() != 'storepickup_storepickup') {
+            if ($order->getShippingMethod() == 'delivery_fee_delivery_fee') {
                 $this->sendOrderDetails($order);
             }
         }
@@ -198,6 +199,24 @@ class DeliveryRequestObserver implements ObserverInterface
             }
         }
         return $this;
+    }
+
+    /**
+     * talabty data format
+     * 
+     */
+    public function expectedDeliveryDate($date) {
+        $formatDateFromTlbt = $date;
+        $now = new \DateTime();
+        if ($now->format('H') > 22) {
+            // Add a day at 10am
+            $now->add(new \DateInterval('P1D'));
+            $now->setTime(10, 0);
+        } elseif ($now->format('H') <= 8) {
+            $now->setTime(10, 0);
+        }
+        $now->format($formatDateFromTlbt);
+        return $now->format("Y-M-d H:m");
     }
 
     /**

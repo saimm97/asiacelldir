@@ -186,7 +186,7 @@ class ReservationApiForFailedReservation
                                     if ($responseDataDecoded->resultcode == '0') {
                                         $orderData->setIsFailedReservation(false);
                                         $orderData->save();
-                                        if ($orderData->getShippingMethod() != 'storepickup_storepickup') {
+                                        if ($orderData->getShippingMethod() == 'delivery_fee_delivery_fee') {
                                             $this->sendOrderDetails($orderData, $msisdn);
                                         }
                                     }
