@@ -136,18 +136,18 @@ class SetPlanOptions implements ObserverInterface
                                 'value' => $additionalSimNumbers
                             ];
                         }
-                        if ($simCatId != '') {
+                    /*    if ($simCatId != '') {
                             $additionalOptions['sim_purchase_cat_id'] = [
                                 'label' => 'Sim Cat Id',
                                 'value' => $simCatId
                             ];
-                        }
-                        if ($selectedNumberClassId != '') {
+                        }*/
+                 /*       if ($selectedNumberClassId != '') {
                             $additionalOptions['selected_number_class_id'] = [
                                 'label' => 'Class Id',
                                 'value' => $selectedNumberClassId
                             ];
-                        }
+                        }*/
                         if ($selectedNumberClassName != '') {
                             $additionalOptions['selected_number_class_name'] = [
                                 'label' => 'Class Name',

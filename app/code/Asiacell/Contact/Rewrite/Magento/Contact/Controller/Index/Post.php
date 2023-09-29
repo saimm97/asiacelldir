@@ -10,8 +10,9 @@ use Magento\Framework\App\Action\HttpPostActionInterface as HttpPostActionInterf
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\App\Request\DataPersistorInterface;
+use Magento\Framework\App\CsrfAwareActionInterface;
 
-class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostActionInterface
+class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostActionInterface, CsrfAwareActionInterface
 {
   	/**
      * @inheritDoc

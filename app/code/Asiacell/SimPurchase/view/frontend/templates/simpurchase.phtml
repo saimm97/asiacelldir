@@ -502,6 +502,7 @@
                 } else {
                     $('.radio_options .reserve_radio').show();
                 }
+                $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
                 /* if (btntext.toLowerCase().indexOf('regular') != -1) {
                     $('.radio_options .reserve_radio').hide();
                     $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
