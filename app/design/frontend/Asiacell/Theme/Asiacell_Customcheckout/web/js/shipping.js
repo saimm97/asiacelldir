@@ -82,6 +82,21 @@ define([
          * @return {exports}
          */
         initialize: function () {
+            $.ajax({
+                url: url.build('acvendor/check/vendor'),
+                dataType: 'json',
+                success: function (data) {
+                    if (data.isSeller) {
+                        $.localStorage.set('isOtherVendor', true);
+                    } else {
+                        $.localStorage.set('isOtherVendor', false);
+                    }
+                },
+                error: function (data) {
+                    console.log(data);
+                }
+            });
+            
             $.localStorage.set('is-initial-loading', true);
             $.localStorage.set('isloadDeliveryShop', true);
             $.localStorage.set('is-delivery-destrict', false);
@@ -845,6 +860,11 @@ define([
                     console.log(data);
                 }
             });
+        },
+
+        isOtherVendor: function () {
+            console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
+            return $.localStorage.get('isOtherVendor');
         }
     });
 });

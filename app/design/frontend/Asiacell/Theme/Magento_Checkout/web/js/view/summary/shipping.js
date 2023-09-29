@@ -39,9 +39,6 @@ define([
                 shippingMethodTitle = ' - ' + shippingMethod['method_title'];
             }
 
-            console.log(shippingMethodTitle);
-            console.log(shippingMethod['carrier_title']);
-
             return shippingMethodTitle ?
                 shippingMethod['carrier_title'] :
                 shippingMethod['carrier_title'];

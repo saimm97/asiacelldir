@@ -44,10 +44,8 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $order = $this->getOrder();
 
 		// Check order payment status
+        $msisdn = $this->_generalConfigHelper->getCustomerNumber();
         try {
-			$msisdn = $this->_generalConfigHelper->getCustomerNumber();
-			if($msisdn == ''){   $msisdn = '9647702119995';}
-            //$msisdn = '9647702119995';
             $remarks = "msisdn:".$msisdn."|eCommerce:website|product:vanitynumber";
             $requestData = '{
                 "msisdn": "'.$msisdn.'",
@@ -151,7 +149,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     $_comment = $this->comment;
                     $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment);
                     
-                    $this->_checkoutHelper->callReservationAPI($order);
+                    $this->_checkoutHelper->callReservationAPI($order, false, $msisdn);
                     $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {
                     $this->getOrder()->cancel()->save();

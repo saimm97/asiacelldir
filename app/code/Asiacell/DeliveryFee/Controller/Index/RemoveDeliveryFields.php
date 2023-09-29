@@ -19,7 +19,7 @@ class RemoveDeliveryFields extends \Magento\Framework\App\Action\Action
     /**
      * @var ResultFactory
      */
-    protected $resultFactory;
+    protected $_resultFactory;
 
     /**
      * @var CheckoutSession
