@@ -3,6 +3,17 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
 
     $(document).ready(function(){
         $('.iti__selected-dial-code').text('+964');
+        $(".zeroBeginningError").css('display','none')
+        $("#mobile_number").on("input", function() {
+            $(".zeroBeginningError").css('display','none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".zeroBeginningError").css('display','block')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+        });
+
     })
 
     $('#OTPcontainer').hide();
@@ -11,6 +22,7 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     $('.mobileFormatError').css('display','none');
     $('.mobileLengthError').css('display','none');
     $('#emailError').css('display','none');
+
 
 
     $('#showConfirmPassword').click(function () {
