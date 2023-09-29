@@ -167,7 +167,7 @@ class OnlinePaymentCcDc extends AbstractHelper
         return $timeAllocation;
     }
 
-    public function callReservationAPI($order)
+    public function callReservationAPI($order, $isPaymetStatusCron, $msisdn)
     {
         $requestDataJson = '';
         try {
@@ -186,7 +186,6 @@ class OnlinePaymentCcDc extends AbstractHelper
                     $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
                     $numberReservationAPI = $hostURL.$reservationAPI;
 
-                    $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                     $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
 
                     if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
@@ -267,8 +266,8 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $this->saveLog($responseDataDecoded);
                             if ($responseDataDecoded['resultcode'] == '0') {
                                 $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                                if ($order->getShippingMethod() != 'storepickup_storepickup') {
-                                    $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId);
+                                if ($isPaymetStatusCron) {
+                                    $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
                                 }
                                 return $this;
                             } else {
