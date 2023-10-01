@@ -6,8 +6,8 @@ class Sorter extends \Magento\Catalog\Block\Product\ListProduct
 {
     public function customPriceSort($product1, $product2,$ascending): int
     {
-        $price1 = $product1->getPrice();
-        $price2 = $product2->getPrice();
+        $price1 = $product1->getData()['price'];
+        $price2 = $product2->getData()['price'];
 
         $price1 = floatval($price1);
         $price2 = floatval($price2);
