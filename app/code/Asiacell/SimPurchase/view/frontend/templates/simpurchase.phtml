@@ -174,7 +174,7 @@
                                             <div class="">
                                                 <input id="number-search" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
-                                                <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 10 numbers of your choice')); ?></label>
+                                                <label for="number-search" class="text-nowrap"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             </div>
                                         </div>
                                         <div class="col-3 actions">
