@@ -8,6 +8,7 @@
 namespace Asiacell\OnlinePayment\Model;
 
 use Magento\Sales\Api\Data\TransactionInterface;
+use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
 
 /**
  * class OnlinePaymentCcDc
@@ -52,6 +53,11 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     );
 
     /**
+     * @var ItemOptionCollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+
+    /**
      * @param \Magento\Framework\Model\Context $context
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\Api\ExtensionAttributesFactory $extensionFactory
@@ -64,6 +70,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @param \Magento\Framework\Model\ResourceModel\AbstractResource $resource
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
      * @param \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
+     * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
      * @param array $data
      */
       public function __construct(
@@ -79,7 +86,8 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         \Magento\Framework\HTTP\ZendClientFactory $httpClientFactory,
         \Magento\Checkout\Model\Session $checkoutSession,
         \Magento\Directory\Model\CountryFactory $countryFactory,
-        \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
+        \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper,
+        ItemOptionCollectionFactory $itemOptionCollectionFactory,
     ) {
         $this->helper = $onlinePaymentCcDcHelper;
         $this->orderSender = $orderSender;
@@ -87,6 +95,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $this->checkoutSession = $checkoutSession;
         $this->_countryFactory = $countryFactory;
         $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
 
         parent::__construct(
             $context,
@@ -271,7 +280,40 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function isAvailable(\Magento\Quote\Api\Data\CartInterface $quote = null)
     {
-        return $this->helper->getConfigValue(\Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc::ONLINE_PAYMENT_ACTIVE);
+        $isAvailable = $this->helper->getConfigValue(\Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc::ONLINE_PAYMENT_ACTIVE);
+        if ($isAvailable) {
+            if ($quote) {
+                if ($quote->getItemsCount() > 0) {
+                    $quoteItems = $quote->getAllItems();
+                    foreach ($quoteItems as $quoteItem) {
+                        if ($quoteItem->getIsVirtual()) {
+                            return false;
+                        }
+                        $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                        if ($optionCollection->getSize() > 0) {
+                            $options = $optionCollection->getOptionsByItem($quoteItem);
+                            if ($options) {
+                                $additionalOptions = [];
+                                foreach ($options as $option) {
+                                    if ($option->getCode() === 'additional_options') {
+                                        $additionalOptions = $this->_json->unserialize($option->getValue());
+                                    }
+                                }
+                                if (count($additionalOptions) > 0) {
+                                    $validatePostData = $this->validatePostData($additionalOptions);
+                                    if ($validatePostData) {
+                                        if (isset($additionalOptions['pay_type']) && $additionalOptions['pay_type'] != 'card') {
+                                            $isAvailable = false;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return $isAvailable;
     }
 
     /**

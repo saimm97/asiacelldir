@@ -105,7 +105,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                     if ($quoteItem->getIsVirtual()) {
                         return false;
                     }
-                    /*$optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                    $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
                     if ($optionCollection->getSize() > 0) {
                         $options = $optionCollection->getOptionsByItem($quoteItem);
                         if ($options) {
@@ -118,11 +118,13 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                             if (count($additionalOptions) > 0) {
                                 $validatePostData = $this->validatePostData($additionalOptions);
                                 if ($validatePostData) {
-                                    return false;
+                                    if (isset($additionalOptions['pay_type']) && $additionalOptions['pay_type'] != 'cash') {
+                                        return false;
+                                    }
                                 }
                             }
                         }
-                    }*/
+                    }
                 }
             }
         }
