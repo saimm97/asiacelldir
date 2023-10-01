@@ -9,6 +9,7 @@ namespace Asiacell\OnlinePayment\Model;
 
 use Magento\Sales\Api\Data\TransactionInterface;
 use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
+use Magento\Framework\Serialize\Serializer\Json;
 
 /**
  * class OnlinePaymentCcDc
@@ -58,6 +59,11 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     protected $_itemOptionCollectionFactory;
 
     /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
      * @param \Magento\Framework\Model\Context $context
      * @param \Magento\Framework\Registry $registry
      * @param \Magento\Framework\Api\ExtensionAttributesFactory $extensionFactory
@@ -71,6 +77,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      * @param \Magento\Framework\Data\Collection\AbstractDb $resourceCollection
      * @param \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
+     * @param Json $json
      * @param array $data
      */
       public function __construct(
@@ -88,6 +95,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         \Magento\Directory\Model\CountryFactory $countryFactory,
         \Asiacell\GeneralConfig\Helper\GeneralConfig $generalConfigHelper,
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
+        Json $json
     ) {
         $this->helper = $onlinePaymentCcDcHelper;
         $this->orderSender = $orderSender;
@@ -96,6 +104,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $this->_countryFactory = $countryFactory;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_json = $json;
 
         parent::__construct(
             $context,
