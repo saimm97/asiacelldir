@@ -29,6 +29,11 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
     {
         return true;
     }
+    private $storeManager;
+     /**
+     * @var  \Magento\Framework\Mail\Template\TransportBuilder
+     */
+    private $_transportBuilder;
         /**
      * Constructor
      *
@@ -45,10 +50,14 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
         \Magento\Contact\Model\MailInterface $mail,
         \Magento\Framework\App\Request\DataPersistorInterface $dataPersistor,
         \Asiacell\Contact\Helper\Data $helperdata,
-        \Psr\Log\LoggerInterface $logger = null
+        \Psr\Log\LoggerInterface $logger = null,
+        \Magento\Store\Model\StoreManagerInterface $storeManager,
+        \Magento\Framework\Mail\Template\TransportBuilder $transportBuilder
     ) {
         parent::__construct($context, $contactsConfig, $mail, $dataPersistor, $logger);
         $this->helperdata = $helperdata;
+        $this->storeManager = $storeManager; 
+         $this->_transportBuilder = $transportBuilder;
     }
 
     /**
@@ -70,9 +79,8 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                                         'message' => 'Thanks for the inquiry we will contact you  soon.',
                                         ];
                     $from = $this->helperdata->getContactConfig('contact/email/sender_email_identity');
-                    
-                    $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' => $this
-                    ->storeManager->getStore()->getId()];
+                     $storeId = $this->storeManager->getStore()->getId();
+                    $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' =>  $storeId];
                     $transport = $this->_transportBuilder
                     ->setTemplateIdentifier('send_email_email_template')
                     ->setTemplateOptions($templateOptions)
@@ -92,8 +100,7 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                                         'comment' => $data['comment'],
                                         ];
                     $from = $this->helperdata->getContactConfig('contact/email/sender_email_identity');
-                    $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' => $this
-                    ->storeManager->getStore()->getId()];
+                    $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' => $storeId];
                     $transport = $this->_transportBuilder
                     ->setTemplateIdentifier('send_email_admin_template')
                     ->setTemplateOptions($templateOptions)
