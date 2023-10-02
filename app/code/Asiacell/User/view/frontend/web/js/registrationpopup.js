@@ -40,8 +40,9 @@
     };
         var popup = modal(options, $('#modal'));
         $("#createAccount").click(function() {
-        $('#modal').css('display','block');
-        $('#modal').modal('openModal');
+        window.location.href =  $('#accountUrl').val() ;
+        //$('#modal').css('display','block');
+        //$('#modal').modal('openModal');
     });
 
      $(document).ready(function() {
