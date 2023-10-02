@@ -154,6 +154,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
     {
         $checkoutQuote = $this->_checkoutSession->getQuote();
         $isSimProducts = false;
+        $isInstallment = false;
         if ($checkoutQuote->getItemsCount() > 0) {
             $checkoutQuoteItems = $checkoutQuote->getAllItems();
             foreach ($checkoutQuoteItems as $checkoutQuoteItem) {
