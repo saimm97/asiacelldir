@@ -64,9 +64,14 @@
                                 </item>
                                 <item name="shipping" xsi:type="array">
                                     <item name="config" xsi:type="array">
-                                        <item name="title" xsi:type="string" translate="true">Delivery Charge</item>
+                                        <item name="componentDisabled" xsi:type="boolean">true</item>
                                     </item>
                                 </item>
+                                <!-- <item name="shipping" xsi:type="array">
+                                    <item name="config" xsi:type="array">
+                                        <item name="title" xsi:type="string" translate="true">Delivery Charge</item>
+                                    </item>
+                                </item> -->
                                 <item name="discount" xsi:type="array">
                                     <item name="config" xsi:type="array">
                                         <item name="title" xsi:type="string" translate="true">Discount Code</item>

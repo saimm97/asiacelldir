@@ -7,6 +7,17 @@ define([
     let mobileNumber = $('#mobile_number'),
     regi_email = $('#regi_email'),
         countryCodeInput = $('input[name="country_code"]');
+    $(".zeroBeginningError").css('display','none')
+    $("#mobile_number").on("input", function() {
+        $(".zeroBeginningError").css('display','none')
+        let inputValue = $(this).val();
+        if (inputValue.startsWith('0')) {
+            $(".zeroBeginningError").css('display','block').css("color","red")
+            $(".zeroBeginningError").css('display','block')
+            inputValue = inputValue.substring(1);
+            $(this).val(inputValue);
+        }
+    });
 
     if($('.sparsh-mobile-number-login-option').length) {
         countryCode.changeLoginUser($('input[name="user_option"]'), 'login[username]');

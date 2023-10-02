@@ -58,7 +58,8 @@ class Shipping
      * 
      * @return bool
      */
-    private function isOtherVendor() {
+    public function isOtherVendor()
+    {
         $isSeller = false;
         $quote = $this->_checkoutSession->getQuote();
         if ($quote->getItemsCount() > 0) {

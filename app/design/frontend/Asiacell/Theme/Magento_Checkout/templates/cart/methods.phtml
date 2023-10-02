@@ -10,7 +10,7 @@
 ?>
 <?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data'); ?>
 <div class="cart_grand_total">
-    <p><span><?= $block->escapeHtml(__('Total:')) ?></span> <?= $priceHelper->currency($block->getQuote()->getBaseGrandTotal(), true, false); ?></p>
+    <p><span><?= $block->escapeHtml(__('Total:')) ?></span> <?= $priceHelper->currency($block->getQuote()->getSubtotalWithDiscount(), true, false); ?></p>
 </div>
 <?php if (!$block->hasError()) :?>
     <?php $methods = $block->getMethods('methods') ?: $block->getMethods('top_methods') ?>

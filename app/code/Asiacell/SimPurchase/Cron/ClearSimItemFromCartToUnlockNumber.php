@@ -119,7 +119,7 @@ class ClearSimItemFromCartToUnlockNumber
         $quoteCollection = $this->_quoteCollectionFactory->create();
         $quoteCollection->addFieldToFilter('is_active', true);
         $quoteCollection->addFieldToFilter('is_unlock', false);
-        $quoteCollection->addFieldToFilter('created_at', ['lteq' => $fromDateTime]);
+        $quoteCollection->addFieldToFilter('updated_at', ['lteq' => $fromDateTime]);
  
         if($quoteCollection->getSize() > 0) {
             foreach ($quoteCollection as $quote) {

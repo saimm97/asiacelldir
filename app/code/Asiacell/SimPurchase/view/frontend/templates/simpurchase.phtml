@@ -174,7 +174,7 @@
                                             <div class="">
                                                 <input id="number-search" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
-                                                <label for="number-search"><?= $block->escapeHtmlAttr(__('Enter 4 to 10 numbers of your choice')); ?></label>
+                                                <label for="number-search" class="text-nowrap"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             </div>
                                         </div>
                                         <div class="col-3 actions">
@@ -209,6 +209,7 @@
                                             <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" onKeyPress="if(this.value==) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
                                             <div class="error field-error contact-same-error d-none"><?= $block->escapeHtmlAttr(__('Contact number and new number cannot be same')); ?></div>
+                                            <div class="error field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
                                         </div>
                                         <div class="payment_method purchase_options" style="display:none;">
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
@@ -219,7 +220,7 @@
                                                     <label><?= $block->escapeHtml(__('Credit Card')) ?></label>
                                                 </div>
                                                 <div class="poption cash">
-                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Cash')) ?>" />
+                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('cash')) ?>" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Cash')) ?></label>
                                                 </div>
@@ -359,6 +360,7 @@
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
             $('#country').addClass('form-control');
+            $(".zero-starting-error").addClass('d-none')
 
             var modal = $('#lock-number-modal');
 
@@ -378,7 +380,19 @@
 
             var currencyCode = $("#buysim .currency_code").val();
 
-            $(document).on('click','.toptabcount.sim-device a',function(){
+            $(document).on('input','#contact_num',function(){
+                $(".zero-starting-error").addClass('d-none')
+                let inputValue = $(this).val();
+                if (inputValue.startsWith('0')) {
+                    debugger;
+                    $(".zero-starting-error").removeClass('d-none')
+                    inputValue = inputValue.substring(1);
+                    $(this).val(inputValue);
+                }
+
+
+            });
+            $(document).on('input','.toptabcount.sim-device a',function(){
                 $('.toptabcount.sim-device a').removeClass('active-a');
                 $(this).addClass('active-a');
                 var curId = $(this).attr('data-id');
@@ -512,7 +526,7 @@
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
                 var selNumberFullPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-full-price').val();
-                
+
                 var simPurchaseOpt = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option').val();
                 var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
 
@@ -537,8 +551,8 @@
                     }
 
                     if(validationErr == 0){
-                        var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');  
-                        var numbercheck= selNumber;   
+                        var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');
+                        var numbercheck= selNumber;
                         $.ajax({
                             method:"POST",
                             url: numberAuthenticate,

@@ -71,18 +71,20 @@
                     <label class="label" for="auto_detect" text="'Auto Detect Location'"></label>
                 </div>
             </div>
-            <div class="select-shop">
-                <div class="controls radio">
-                    <input type ="radio" class="radio" id="select_shop" name="location_options" data-bind="checked: displayLocationAddresses('SELECT_SHOP')" />
-                    <label class="label" for="select_shop" text="'Select Shop'"></label>
+            <!--ko ifnot: isOtherVendor() -->
+                <div class="select-shop">
+                    <div class="controls radio">
+                        <input type ="radio" class="radio" id="select_shop" name="location_options" data-bind="checked: displayLocationAddresses('SELECT_SHOP')" />
+                        <label class="label" for="select_shop" text="'Select Shop'"></label>
+                    </div>
+                    <div class="controls select">
+                        <label class="label" id="delivery-shop" for="delivery-shop" text="'Select Delivery Shop'"></label>
+                        <select name="deliveryDistrict" class="delivery-shop" id="delivery-shop" data-bind="event:{ change: deliveryDistrict()}"></select>
+                        <label class="label" id="delivery-district" for="delivery-shop" text="'Select Delivery District'"></label>
+                        <select name="deliveryEstimation" class="delivery-district" id="delivery-district" data-bind="event:{ change: deliveryFeeEstimation()}"></select>
+                    </div>
                 </div>
-                <div class="controls select">
-                    <label class="label" id="delivery-shop" for="delivery-shop" text="'Select Delivery Shop'"></label>
-                    <select name="deliveryDistrict" class="delivery-shop" id="delivery-shop" data-bind="event:{ change: deliveryDistrict()}"></select>
-                    <label class="label" id="delivery-district" for="delivery-shop" text="'Select Delivery District'"></label>
-                    <select name="deliveryEstimation" class="delivery-district" id="delivery-district" data-bind="event:{ change: deliveryFeeEstimation()}"></select>
-                </div>
-            </div>
+            <!--/ko-->
         </div>
         <div id="checkout-step-shipping"
             class="step-content"
