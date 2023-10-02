@@ -48,7 +48,7 @@
                 <input type="hidden" name="selected_options[]" id="attoneoption" class="selected_options" value="" />
                 <input type="hidden" name="selected_options[]" id="atttwooption" class="selected_options" value="" />
                 <input type="submit" class="preorder_submit" value="Submit" style="display: none;" />
-                <button id="preorder"><span><?= $escaper->escapeHtml(__('Submit')) ?></span></button>
+                <!-- <button id="preorder"><span><?php //$escaper->escapeHtml(__('Submit')) ?></span></button> -->
             </fieldset>
             <span class="error" style="color: red;"></span>
         </div>
@@ -123,10 +123,11 @@
             }
         });
         
-        $("#preorder").click(function(e) {  
+        $(".select_pre_product").click(function(e) {  
             if ($('input:hidden[name=selected_product_sku]').val() == '') {
                 $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
-                return false;
+                $('.preorder_submit').click(); 
+                //return false;
             }else{
                 $('.preorder_submit').click(); 
             }
@@ -190,6 +191,7 @@
                 $('html, body').animate({
                     scrollTop: $(".preorder_form_main").offset().top - 70
                 }, 1000);
+
             });
            /* var checkExist = setInterval(function () {
                 if ($('#phone_number').length) {
