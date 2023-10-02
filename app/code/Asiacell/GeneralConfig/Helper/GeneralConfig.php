@@ -453,7 +453,9 @@ class GeneralConfig extends AbstractHelper
                     $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
                 }
             } else {
-                $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
+                if ($isOtherVendor == '') {
+                    $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
+                }
             }
         }
     }

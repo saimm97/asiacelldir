@@ -138,7 +138,9 @@ class DeliveryRequestObserver implements ObserverInterface
                     $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
                 }
             } else {
-                $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                if ($isOtherVendor == '') {
+                    $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                }
             }
         }
     }
