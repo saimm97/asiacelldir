@@ -60,7 +60,7 @@ class DeliveryRequestObserver implements ObserverInterface
         $isOtherVendor = '';
         $isTelecomProduct = false;
         if($shippingMethod=='delivery_fee_delivery_fee'){
-            foreach ($order->getItems() as $quoteItem) {
+            foreach ($order->getAllVisibleItems() as $quoteItem) {
                 $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($quoteItem);
                 if (!$isOtherVendor) {
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
@@ -133,12 +133,16 @@ class DeliveryRequestObserver implements ObserverInterface
                 }
             }
 
-            if ($isTelecomProduct) {
-                if (!$order->getIsFailedReservation()) {
-                    $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+            if ($shippingMethod=='delivery_fee_delivery_fee'){
+                if (!$isOtherVendor) {
+                    if ($isTelecomProduct) {
+                        if (!$order->getIsFailedReservation()) {
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                        }
+                    } else {
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                    }
                 }
-            } else {
-                $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
             }
         }
     }
@@ -215,7 +219,7 @@ class DeliveryRequestObserver implements ObserverInterface
     public function sendOrderDetails($order)
     {
         $payment = $order->getPayment();
-        foreach ($order->getItems() as $orderItem) {
+        foreach ($order->getAllVisibleItems() as $orderItem) {
             $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
             $hostURL = $this->_generalConfigHelper->getHostURL();

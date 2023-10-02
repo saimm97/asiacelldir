@@ -288,7 +288,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+            && (isset($data['selected_number']) && trim($data['selected_number']['value']) != '')
         ) {
             $validate = true;
         }
@@ -325,7 +325,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                                 if (count($additionalOptions) > 0) {
                                     $validatePostData = $this->validatePostData($additionalOptions);
                                     if ($validatePostData) {
-                                        if (isset($additionalOptions['pay_type']) && $additionalOptions['pay_type'] != 'card') {
+                                        if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type'] != 'card') {
                                             $isAvailable = false;
                                         }
                                     }
