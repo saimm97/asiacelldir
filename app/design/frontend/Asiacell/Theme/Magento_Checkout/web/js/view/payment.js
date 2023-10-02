@@ -31,6 +31,7 @@ define([
     $t
 ) {
     'use strict';
+    var quoteItemData = window.checkoutConfig.quoteItemData;
 
     /** Set payment methods to collection */
     paymentService.setPaymentMethods(methodConverter(window.checkoutConfig.paymentMethods));
@@ -45,6 +46,26 @@ define([
         isPaymentMethodsAvailable: ko.computed(function () {
             if (paymentService.getAvailablePaymentMethods().length > 0){
                 paymentService.getAvailablePaymentMethods().forEach(function (paymentMethod) {
+                    var isReservation = false, isCash = false;
+                    $.each(quoteItemData, function(index, v) {
+                        $.each(v.options, function(m, n) {
+                            if (m == 'selected_number_reserve') {
+                                isReservation = true;
+                            }
+                            if (m == 'sim_payment_type') {
+                                if (n.value == 'cash') {
+                                    isCash = true;
+                                }
+                            }
+                        });
+                    });
+
+                    if (isReservation && isCash) {
+                        if (paymentMethod.method === 'cashondelivery') {
+                            paymentMethod.title = $.mage.__('Pay From Balance');
+                        }
+                    }
+
                     // var shippingMethod = window.checkoutConfig.selectedShippingMethod;
                     // if(shippingMethod != null){
                     //     if (shippingMethod.method_code == 'storepickup'){

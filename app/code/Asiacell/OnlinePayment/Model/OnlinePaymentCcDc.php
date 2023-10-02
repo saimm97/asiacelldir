@@ -282,6 +282,20 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     }
 
     /**
+     * Validate the add to cart request
+     */
+    protected function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+        ) {
+            $validate = true;
+        }
+        return $validate;
+    }
+
+    /**
      * Check whether method is available
      *
      * @param  \Magento\Quote\Api\Data\CartInterface|\Magento\Quote\Model\Quote|null $quote
