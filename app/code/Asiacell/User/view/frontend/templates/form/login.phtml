@@ -61,7 +61,9 @@ $baseUrl=$this->getBaseUrl();?>
                                title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
+
                         <span class="merror" style="color: #ED1C24;"></span>
+                        <div class="merror field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
                     </div>
                 </div>
                 <div id="nameresponce"></div>
@@ -144,6 +146,22 @@ $baseUrl=$this->getBaseUrl();?>
                 }
             }
         }
+</script>
+    <script>
+    require(['jquery'], function($) {
+        $(".zero-starting-error").addClass('d-none')
+        $("#email").on("input", function () {
+            $(".zero-starting-error").addClass('d-none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".zero-starting-error").removeClass('d-none')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+
+
+        });
+    });
 </script>
 
 
