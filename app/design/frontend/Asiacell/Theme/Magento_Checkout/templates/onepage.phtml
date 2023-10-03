@@ -16,10 +16,13 @@ $mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\T
     var map_billing =  <?php echo json_encode($mapbilling); ?>;
 </script> 
 <?php 
-$blockCustomer = $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
-$isLoggedIn = $blockCustomer->isCustomerLoggedId();
+
+$om = \Magento\Framework\App\ObjectManager::getInstance();
+$customerSession = $om->get('Magento\Customer\Model\Session');
+$context = $om->get('Magento\Framework\App\Http\Context');
+$isLoggedIn = $context->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
 $displayCheckoutContainer = 0;
-if ($isLoggedIn) {
+if ($isLoggedIn || $customerSession->isLoggedIn()) {
     $displayCheckoutContainer = 1;
 } else { ?>
     <div class="checkout-login"><?php echo $this->getLayout()->createBlock("Magento\Customer\Block\Form\Login")->setTemplate("Asiacell_User::form/login.phtml")->toHtml(); ?></div>
