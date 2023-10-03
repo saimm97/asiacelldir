@@ -20,6 +20,17 @@ if ($helper->getPageLayout() == 2) {
     $termsConditionUrl  =   $helper->getTermsConditionUrlLayout3();
 }
 ?>
+<style type="text/css">
+    .iti__flag.iti__iq {
+        display: none;
+    }
+    .number-hint {
+        color: #898989;
+        font-size: 1.2rem;
+        font-family: 'IRANYekanRd Regular', sans-serif;
+        padding-top: 10px;
+    }
+</style>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box vendorotpsection" id="otp_wrap" style="display: none;">
     <div class="mb-set mbs-1">
@@ -93,7 +104,8 @@ if ($helper->getPageLayout() == 2) {
                     <label class="label"><?= /* @noEscape */ __('Owner Mobile Number');?></label>
                     <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" min="10" maxlength="10" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                     <input type="hidden" id="country_code" name="country_code" value="964">
-                    <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
+                    <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                    <p class='zeroBeginningError custom-form-validation d-none'><?= __("Zero not allowed in the beginning") ?></p>
                     <div class="available message" id="check"></div>
                 </div>
 
@@ -332,9 +344,5 @@ script;
         }
     }
 </script>
-<style type="text/css">
-    .iti__flag.iti__iq {
-        display: none;
-    }
-</style>
+
 

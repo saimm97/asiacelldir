@@ -946,7 +946,6 @@
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
              $('.civilIdFormatError').hide();
-             $('.civilIdLengthError').hide();
              $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
@@ -987,9 +986,6 @@
              if(civilId != ""){
                  if(/\D/.test(civilId)) {
                      $('.civilIdFormatError').show();
-                     simswapValidationError = 1;
-                 }else if(civilId.length < '7'){
-                     $('.civilIdLengthError').show();
                      simswapValidationError = 1;
                  }
              }
