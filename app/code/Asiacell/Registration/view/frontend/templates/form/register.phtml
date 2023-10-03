@@ -77,6 +77,13 @@ if ($logintypes=='email') {
          display: none;
      }
 
+    .number-hint {
+        color: #898989;
+        font-size: 1.2rem;
+        font-family: 'IRANYekanRd Regular', sans-serif;
+        padding-top: 10px;
+    }
+
 </style>
 
 <section class="new-customer-account">
@@ -91,6 +98,7 @@ if ($logintypes=='email') {
                     <div class="field">
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" class="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="<?= __("Enter Phone Number") ?>" value="<?php echo $this->getRequest()->getParam('value') ? $this->getRequest()->getParam('value') : '' ?>" />
+                        <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                         <p class='mobileFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></p>
                         <p class='mobileLengthError custom-form-validation'><?= __("Mobile Number Digits Length should be 10") ?></p>
                         <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
@@ -131,6 +139,7 @@ if ($logintypes=='email') {
                     <?php else : ?>
                         <label class="labels d-block" for="hello"><?= __('PHONE NUMBER') ?></label>
                         <input type="text" id="mobile_number" name="mobile_number"  class="input-text mb-0" maxlength="10" placeholder="<?= __("Enter Phone Number") ?>" />
+                        <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                         <p class='mobileFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></p>
                         <p class='mobileLengthError custom-form-validation'><?= __("Mobile Number Digits Length should be 10") ?></p>
                         <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>

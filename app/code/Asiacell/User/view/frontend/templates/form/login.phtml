@@ -14,6 +14,15 @@ $registerUrl=$blockinfo->getCreateAccountUrl();
 ?>
 <?php $label= __('Mobile Number or Email');
 $baseUrl=$this->getBaseUrl();?>
+
+<style>
+    .number-hint {
+        color: #898989;
+        font-size: 1.2rem;
+        font-family: 'IRANYekanRd Regular', sans-serif;
+        padding-top: 10px;
+    }
+</style>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
         <div class="mb-set mbs-1">
@@ -62,8 +71,10 @@ $baseUrl=$this->getBaseUrl();?>
                                data-mage-init='{"mage/trim-input":{}}'
                                data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
 
+                        <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                         <span class="merror" style="color: #ED1C24;"></span>
                         <div class="merror field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
+
                     </div>
                 </div>
                 <div id="nameresponce"></div>
