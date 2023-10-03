@@ -118,7 +118,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                             if (count($additionalOptions) > 0) {
                                 $validatePostData = $this->validatePostData($additionalOptions);
                                 if ($validatePostData) {
-                                    if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type'] != 'cash') {
+                                    if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type']['value'] != 'cash') {
                                         return false;
                                     }
                                 }
