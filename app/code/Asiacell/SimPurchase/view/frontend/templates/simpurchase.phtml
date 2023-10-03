@@ -106,7 +106,13 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <span class="price"><?=$simPriceWithCurrency?></span>
+                                                            <?php if (str_contains(strtolower($sCategory['name']), "yooz")): ?>
+                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__('Yooz SIM Free SIM ')) ?></span>
+                                                            <?php elseif (str_contains(strtolower($sCategory['name']), 'elite')): ?>
+                                                                <span class="price label elite-label"><?= $block->escapeHtml(__('Elite postpaid sim stand out and be special ')) ?></span>
+                                                            <?php else: ?>
+                                                                <span class="price"><?=$simPriceWithCurrency?></span>
+                                                            <?php endif; ?>
                                                         </span>
                                                     </div>
                                                 </div>
