@@ -16,6 +16,10 @@ $requestType = $this->getRequest()->getFullActionName();
 $shoptitle = '';
 $shop_url = '';
 ?>
+<?php $objectManager =  \Magento\Framework\App\ObjectManager::getInstance();
+$request = $objectManager->get('\Magento\Framework\App\Request\Http');
+$controllerUrl=$request->getFullActionName(); ?>
+
 <?php if ($requestType === 'catalog_product_view'): ?>
     <?php
         $productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
@@ -107,7 +111,7 @@ $shop_url = '';
                     <?php endif?>
                 <?php endif; ?>
             </td>
-            <?php if (count($allProducts) > 0): ?>
+            <?php if (count($allProducts) > 0 && $controllerUrl == 'catalog_product_view'): ?>
                 <td>
                     <?php $buttonTitle = __('Add to Cart'); ?>
                     <div class="actions main-product-addtocart d-none">
@@ -121,7 +125,7 @@ $shop_url = '';
                 </td>
             <?php endif; ?>
             </tr>
-            <?php if (count($allProducts) <= 0): ?>
+            <?php if (count($allProducts) <= 0 ): ?>
                 <tr class="asiacell-configurable-single-product">
                     <td colspan="3">
                         <?php $buttonTitle = __('Add to Cart'); ?>
