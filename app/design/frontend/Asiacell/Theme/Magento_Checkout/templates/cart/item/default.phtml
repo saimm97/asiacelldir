@@ -59,6 +59,9 @@ $checkForLabel='';
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
                             ?>
                                 <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option) ?>
+                                <?php if ($_option['label'] == 'Sim Cat Id' || $_option['label'] =='Class Id') {
+                                   
+                                }else{ ?>
                                 <dt><?= $block->escapeHtml(__($_option['label'])) ?></dt>
                                 <dd>
                                     <?php if (isset($_formatedOptionValue['full_view'])) : ?>
@@ -73,6 +76,7 @@ $checkForLabel='';
                                     <?php endif; ?>
 
                                 </dd>
+                           <?php } ?>
                             <?php } } ?>
                             <?php endforeach; ?>
                         </dl>
