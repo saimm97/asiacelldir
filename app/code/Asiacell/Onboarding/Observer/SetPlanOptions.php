@@ -157,7 +157,7 @@ class SetPlanOptions implements ObserverInterface
                         }
                         if ($paymentType != '') {
                             $additionalOptions['sim_payment_type'] = [
-                                'label' => 'Sim Payment Method',
+                                'label' => 'Payment Method',
                                 'value' => $paymentType
                             ];
                         }
