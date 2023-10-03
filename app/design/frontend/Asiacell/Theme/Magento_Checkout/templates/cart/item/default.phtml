@@ -54,21 +54,20 @@ $checkForLabel='';
                                 $checkForLabel != 'sim type' &&
                                 $checkForLabel != 'verification type' &&
                                 $checkForLabel != 'verification level' &&
-                                $checkForLabel != 'additional sim numbers'
+                                $checkForLabel != 'additional sim numbers' && 
+                                $checkForLabel != 'sim cat id' && 
+                                $checkForLabel != 'class id'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
                             ?>
                                 <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option) ?>
-                                <?php if ($_option['label'] == 'Sim Cat Id' || $_option['label'] =='Class Id') {
-                                   
-                                }else{ ?>
                                 <dt><?= $block->escapeHtml(__($_option['label'])) ?></dt>
                                 <dd>
                                     <?php if (isset($_formatedOptionValue['full_view'])) : ?>
                                         <!-- $block->escapeHtml($_formatedOptionValue['full_view']) -->
                                         <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
                                     <?php else : ?>
-                                        <?php if ($checkForLabel == 'number price') { ?>
+                                        <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price') { ?>
                                             <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
@@ -76,7 +75,6 @@ $checkForLabel='';
                                     <?php endif; ?>
 
                                 </dd>
-                           <?php } ?>
                             <?php } } ?>
                             <?php endforeach; ?>
                         </dl>
