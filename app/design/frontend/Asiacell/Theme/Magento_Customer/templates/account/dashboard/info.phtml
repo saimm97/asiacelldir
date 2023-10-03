@@ -1,7 +1,7 @@
 <?php if ($block->getMobileNumber()) { $is_mobile="true"; } else { $is_mobile="false"; }?>
 <?php $om = \Magento\Framework\App\ObjectManager::getInstance();
-$cdata = $om->create('Magento\Customer\Api\CustomerRepositoryInterface')->getById($block->getCustomer()->getId()); 
-if ( $userpasscount=$cdata->getCustomAttribute('password_change') ) { 
+$cdata = $om->create('Magento\Customer\Api\CustomerRepositoryInterface')->getById($block->getCustomer()->getId());
+if ( $userpasscount=$cdata->getCustomAttribute('password_change') ) {
 if ($userpasscount->getValue() == 0) {
     $userpasscount=$userpasscount->getValue();
      $curentpassword=$block->getMobileNumber().'T/'; $disable =1;
@@ -18,7 +18,7 @@ if ($userpasscount->getValue() == 0) {
         <div class="box box-information">
         <strong><h3><?php echo __("Account Details"); ?></h3></strong>
           <div class="account-details">
-            <div class="email">        
+            <div class="email">
                 <div class="field d-flex">
                     <div class="col-9 col-sm-9 col-md-9 col-xl-9 userfield">
                         <label><?php echo $block->escapeHtml(__('Email Address')) ?></label>
@@ -26,12 +26,12 @@ if ($userpasscount->getValue() == 0) {
                         <div class="userdataemail userdata"><?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>
                             <input type="hidden" name="old_email" class="old_email" id="old_email"  value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" class="input-text" />
                         </div>
-                        <div class="email-changes">     
+                        <div class="email-changes">
                             <input type="email" class="editfieldemail input-max-width1 form-control" style="display: none; " value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getEmail()) ?>" name="email" id="editfieldemail">
                             <input type="hidden" name="customerid" id="customerid" value="<?php echo $block->escapeHtmlAttr($block->getCustomer()->getId()) ?>">
-                            <span id="emailerror" ></span> 
-                        </div> 
-                          
+                            <span id="emailerror" ></span>
+                        </div>
+
                     </div>
                     <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <div id="emailnotvalid"></div>
@@ -50,22 +50,23 @@ if ($userpasscount->getValue() == 0) {
                         <div class="control countryflage">
                             <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
                             <input type="text" name="mobile_number" style="display: none; " oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
-                        <div id="mobilenotvalid"></div>    
+                            <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                            <div id="mobilenotvalid"></div>
                         </div>
-                          
-                        <input type="hidden" name="is_mobile" id="is_mobile" value="<?php echo $is_mobile; ?>">    
+
+                        <input type="hidden" name="is_mobile" id="is_mobile" value="<?php echo $is_mobile; ?>">
                         <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>">
                         <input type="hidden"  id="old_country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
                         <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
 
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
-                        <span id="mobileerror"></span>  
+                        <span id="mobileerror"></span>
                     </div>
-                    
+
                     <div class="col-3 col-sm-3 col-md-3 col-xl-3 editcta t-right">
                         <a href="javascript:void(0);" class="profileeditmobile"><?php echo $block->escapeHtml(__('Edit Phone Number')) ?></a>
                         <a href="javascript:void(0);" id="savedatamobile" style="display: none; " class="savedatamobile"><?php echo $block->escapeHtml(__('Save')) ?></a>
-                    <a href="javascript:void(0);" id="mobilecancel" style="display: none; " class="mobilecancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>    
+                    <a href="javascript:void(0);" id="mobilecancel" style="display: none; " class="mobilecancel"><?php echo $block->escapeHtml(__('cancel')) ?></a>
                     </div>
                 </div>
             </div>
@@ -80,7 +81,7 @@ if ($userpasscount->getValue() == 0) {
                                 <div class="input-group-prepend">
                                     <div class="pass-igt-box"><i class="pas pa-eye-slash" id="eyeCP"></i></div>
                                 </div>
-                                <input type="password" class="input-text peb-input-text form-control form-control" value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password"  autocomplete="off" /> 
+                                <input type="password" class="input-text peb-input-text form-control form-control" value="<?php echo $curentpassword; ?>" name="current_password" id="current-password" data-input="current-password"  autocomplete="off" />
                                 <input type="hidden" name="emailregister" id="emailregister" value="<?php echo $userpasscount; ?>">
                             </div>
                         </div>
@@ -101,7 +102,7 @@ if ($userpasscount->getValue() == 0) {
                                         <div id="password-strength-meter-container" data-role="strength-meter" aria-live="polite">
                                             <div id="password-strength-meter" class="password-strength-meter">
                                                 <span id="password-strength-meter-label" data-role="strength-meter-label">
-                                                    
+
                                                 </span>
                                             </div>
                                         </div>
@@ -152,17 +153,17 @@ if ($userpasscount->getValue() == 0) {
             <div class="box-content">
             <p>
                 <span><?= $block->escapeHtml(__('First Name')) ?></span>
-                <?= $block->escapeHtml($block->getCustomer()->getFirstname()) ?><br>                
+                <?= $block->escapeHtml($block->getCustomer()->getFirstname()) ?><br>
             </p>
-<!-- 
+<!--
             <p>
                 <span><?php //$block->escapeHtml(__('Last Name')) ?></span>
-                <?php //$block->escapeHtml($block->getCustomer()->getLastname()) ?><br>                
+                <?php //$block->escapeHtml($block->getCustomer()->getLastname()) ?><br>
             </p> -->
 
             <p>
                 <span><?= $block->escapeHtml(__('Mobile Number')) ?></span>
-                <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>               
+                <?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?> <br>
             </p>
                 <?= $block->getChildHtml('customer.account.dashboard.info.extra'); ?>
             </div>
@@ -196,12 +197,12 @@ if ($userpasscount->getValue() == 0) {
                 <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
             </div>
             <div class="field-set otp-resend-box">
-         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p> 
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend OTP')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
             </div>
             <button type="button" style="display: none;" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
             <button type="button" style="display: none;" class="check_otp2 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
         </div>
-    </div>  
+    </div>
 </div>
 </div>
 </div>
@@ -315,10 +316,16 @@ require([
         width: 25%;
     }
     @media (min-width: 993px){
-        body.account .block.block-dashboard-info .box.box-information .account-details .userfield label, 
-        body.account .block.block-dashboard-info .box.box-information .account-details .mobilenumberb label, 
+        body.account .block.block-dashboard-info .box.box-information .account-details .userfield label,
+        body.account .block.block-dashboard-info .box.box-information .account-details .mobilenumberb label,
         body.account .block.block-dashboard-info .box.box-information .account-details .password .password1 label {
             width: 25%;
         }
+    }
+    .number-hint {
+        color: #898989;
+        font-size: 1.2rem;
+        font-family: 'IRANYekanRd Regular', sans-serif;
+        padding-top: 10px;
     }
 </style>
