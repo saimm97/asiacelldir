@@ -64,9 +64,9 @@ if (preg_replace("/^https:/i", "http:", $url)) {
                 <?php endforeach; ?>
             </ul>
          </li>
-         <li class="level0 currency-switcher"><a href="#"><?= __("Currency")?></a> 
-         	<ul><?php echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
-         </li>
+<!--          <li class="level0 currency-switcher"><a href="#"><?php //echo __("Currency")?></a> 
+         	<ul><?php //echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
+         </li> -->
 	</ul>
 </nav>
 <?php if($vmenu['enabled']) : ?>

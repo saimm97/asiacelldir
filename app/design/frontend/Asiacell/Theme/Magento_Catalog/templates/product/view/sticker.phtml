@@ -11,4 +11,6 @@ $blockUser= $block->getLayout()->createBlock('Asiacell\User\Block\SwitcherUrlSto
 $mediaUrl= $blockUser->getmediaUrl();
 $stickerUrl=$mediaUrl."catalog/sticker.jpg";
 ?>
-<div class="sticker-img"><img src="<?= $stickerUrl; ?>"></div>
+<?php if ($_product->getIsInstallment()) {?>
+<div class="sticker-img"><img src="<?php echo $stickerUrl; ?>"></div>
+<?php } ?>
