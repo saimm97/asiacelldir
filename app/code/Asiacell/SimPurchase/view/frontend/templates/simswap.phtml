@@ -122,11 +122,10 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                                value=""
                                title="<?= $escaper->escapeHtmlAttr(__('Sim number to be swapped')) ?>"
                                class="input-text form-control input-text mb-0 form-control "
-                               maxlength="10"
-                               data-validate="{required:true}">
+                               maxlength="10">
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
-
                 </div>
+                <small class='swapNumberEmptyError custom-form-validation'><?=__("This is a required field") ?></small>
                 <small class='swapNumberFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
                 <small class='swapNumberLengthError custom-form-validation'><?=__("Sim Number Digits Length should be 10") ?></small>
                 <br>

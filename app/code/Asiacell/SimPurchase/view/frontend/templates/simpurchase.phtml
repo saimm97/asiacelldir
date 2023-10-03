@@ -964,6 +964,7 @@
                 }
 
              if(swapNumber != ""){
+                 $('.swapNumberEmptyError').hide();
                  swapNumber = swapNumber.replace(/\+/g, "");
                  if(/\D/.test(swapNumber)) {
                      $('.swapNumberFormatError').show();
@@ -972,6 +973,9 @@
                      $('.swapNumberLengthError').show();
                      simswapValidationError = 1;
                  }
+             }else{
+                 $('.swapNumberEmptyError').show();
+                 simswapValidationError = 1;
              }
 
              if(civilId != ""){
