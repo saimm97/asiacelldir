@@ -112,7 +112,7 @@ if ($this->getRequest()->getParam('cat')!=$categoryId->getId($block->escapeHtml(
 
                         <?php if ($brandSubCat->getId()): ?>
                             <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
-                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo" width="120" height="200"/></div>
+                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
                         <?php endif ?>
                     </a>
                 <?php endif ?>
