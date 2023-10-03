@@ -73,6 +73,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
         $validate = false;
         if (!empty($data)
             && (isset($data['selected_number']) && trim($data['selected_number']['value']) != '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
         ) {
             $validate = true;
         }

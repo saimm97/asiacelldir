@@ -289,6 +289,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $validate = false;
         if (!empty($data)
             && (isset($data['selected_number']) && trim($data['selected_number']['value']) != '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
         ) {
             $validate = true;
         }
