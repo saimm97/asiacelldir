@@ -24,6 +24,8 @@
     /** @var \Magento\Directory\Helper\Data $directoryHelper */
     $directoryHelper = $block2->getData('directoryHelper');
 
+    $customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
+
     $subcats = $block->getSimPurchaseSubCats();
    $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
@@ -105,8 +107,6 @@
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
                                                             <span class="price"><?=$simPriceWithCurrency?></span>
-                                                                <span class="months_label"><?= __(' / ') ?><?= __('Per Month'); ?></span>
-                                                            </span>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -174,7 +174,7 @@
                                             <div class="">
                                                 <input id="number-search" type="number" onKeyPress="if(this.value.length==10) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Type here')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                                 <div class="error field-error number-search-error d-none"><?= $block->escapeHtmlAttr(__('Enter minimum 4 digits to search')); ?></div>
-                                                <label for="number-search" class="text-nowrap"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                                                <label for="number-search" class="text-nowrap"><?= $block->escapeHtmlAttr(__('Enter 4 to 10 numbers of your choice')); ?></label>
                                             </div>
                                         </div>
                                         <div class="col-3 actions">
@@ -206,7 +206,8 @@
                                         </div>
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
-                                            <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" onKeyPress="if(this.value==) return false;" value="" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <input id="contact_num" type="number" onKeyPress="if(this.value.length==10) return false;" onKeyPress="if(this.value==) return false;" value="<?= $customerSession->isLoggedIn() ? $customerSession->getCustomer()->getMobileNumber() : '' ?>" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
+                                            <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
                                             <div class="error field-error contact-same-error d-none"><?= $block->escapeHtmlAttr(__('Contact number and new number cannot be same')); ?></div>
                                             <div class="error field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
@@ -345,6 +346,12 @@
 .d-none,.asiamalltabing {display:none;}
 .asiamalltabing.tab-active {display:block;}
 .hide_content .sp_img_desc {display:none;}
+.number-hint {
+    color: #898989;
+    font-size: 1.2rem;
+    font-family: 'IRANYekanRd Regular', sans-serif;
+    padding-top: 10px;
+}
 </style>
 <script type="text/javascript">
      require([
@@ -384,7 +391,6 @@
                 $(".zero-starting-error").addClass('d-none')
                 let inputValue = $(this).val();
                 if (inputValue.startsWith('0')) {
-                    debugger;
                     $(".zero-starting-error").removeClass('d-none')
                     inputValue = inputValue.substring(1);
                     $(this).val(inputValue);

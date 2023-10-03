@@ -3,32 +3,33 @@
     <form id="callbackdetail-checkout-form" class="form" data-bind="attr: {'data-hasrequired': $t('* Required Fields')}">
         <fieldset class="fieldset">
             <div class="mb-3 form-floating field field-set field-name-firstname required">
-                <input id="entry-firstname" name="entry-firstname" type="text" data-bind="attr: {value: customerFirstName}" class="form-control input-text required-entry">
-                <label for="entry-firstname" data-bind="i18n: 'First Name'"></label>
+                <input id="entry-firstname" name="entry-firstname" type="text" data-bind="attr: {value: customerFirstName}" class="form-control input-text required-entry" required="true">
+                <label for="entry-firstname" class="required-label" data-bind="i18n: 'First Name'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
-                <input id="entry-lastname" name="entry-lastname" type="text" data-bind="attr: {value: customerLastName}" class="form-control input-text required-entry">
+                <input id="entry-lastname" name="entry-lastname" type="text" data-bind="attr: {value: customerLastName}" class="form-control input-text">
                 <label for="entry-lastname" data-bind="i18n: 'Last Name'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
-                <input id="entry-phone" name="entry-phone" type="number" onKeyPress="if(this.value.length==10) return false;" data-bind="attr: {value: customerLastName}" class="form-control input-text required-entry">
-                <label for="entry-phone" data-bind="i18n: 'Phone'"></label>
+                <input id="entry-phone" name="entry-phone" data-bind="attr: {value: customerPhoneNumber}" type="number"  class="form-control input-text required-entry" required="true">
+                <label for="entry-phone" class="required-label" data-bind="i18n: 'Phone'"></label>
+                <div class="error field-error zero-starting-error d-none">Zero not allowed in the beginning</div>
             </div>
             <div class="form-floating field field-set field-name-dob required">
-                <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob">
-                <label for="manual-entry-dob" translate="'DOB'"></label>
+                <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob" required="true">
+                <label for="manual-entry-dob" class="required-label" translate="'DOB'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
-                <input id="verify-id" name="verify-id" type="number" value="" onKeyPress="if(this.value.length==12) return false;" class="form-control input-text required-entry">
-                <label for="verify-id" data-bind="i18n: 'Civil Id'"></label>
+                <input id="verify-id" name="verify-id" type="number" value="" onKeyPress="if(this.value.length==12) return false;" class="form-control input-text required-entry" required="true">
+                <label for="verify-id" class="required-label" data-bind="i18n: 'Civil Id'"></label>
             </div>
             <h3 class="vad-title mb-4" data-bind="i18n: 'DOCUMENTS VERIFICATION'"></h3>
             <h4 class="upload-s-title mb-4" data-bind="i18n: 'Upload documents to purchase this order'"></h4>
             <div class="field control">
                 <span class="upload-doc-set">
-                    <input type='file' class='multi form-control' name='attachment' id='attachment'/>
+                    <input type='file' class='multi form-control' name='attachment' id='attachment' required="true"/>
                     <span class="file-error"></span>
-                    <input type='hidden' value='' name='attachment-file' id='attachment-file'/>
+                    <input type='hidden' value='' name='attachment-file' id='attachment-file' required="true"/>
                     <span class="close">&times;</span>
                 </span>
                 <span class="file_upload" name="submitajax" id="submitajax" data-bind="i18n: 'Upload'"></span>
@@ -54,3 +55,11 @@
         </button>
     </form>
 </div>
+<style>
+    .required-label::after {
+        content: '*';
+        color: #e02b27;
+        font-size: 1.2rem;
+        margin: 0 0 0 5px;
+    }
+</style>

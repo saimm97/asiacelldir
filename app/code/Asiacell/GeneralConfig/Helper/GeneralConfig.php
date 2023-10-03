@@ -375,7 +375,7 @@ class GeneralConfig extends AbstractHelper
         $isOtherVendor = '';
         $isTelecomProduct = false;
         if($shippingMethod=='delivery_fee_delivery_fee'){
-            foreach ($order->getItems() as $quoteItem) {
+            foreach ($order->getAllVisibleItems() as $quoteItem) {
                 $isOtherVendor = $this->isOtherVendor($quoteItem);
                 if (!$isOtherVendor) {
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
@@ -448,12 +448,16 @@ class GeneralConfig extends AbstractHelper
                 }
             }
 
-            if ($isTelecomProduct) {
-                if (!$order->getIsFailedReservation()) {
-                    $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
+            if ($shippingMethod=='delivery_fee_delivery_fee'){
+                if (!$isOtherVendor) {
+                    if ($isTelecomProduct) {
+                        if (!$order->getIsFailedReservation()) {
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                        }
+                    } else {
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                    }
                 }
-            } else {
-                $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
             }
         }
     }
@@ -529,7 +533,7 @@ class GeneralConfig extends AbstractHelper
     public function sendOrderDetails($order, $msisdn)
     {
         $payment = $order->getPayment();
-        foreach ($order->getItems() as $orderItem) {
+        foreach ($order->getAllVisibleItems() as $orderItem) {
             $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->validatePostData($additionalOptions);
             $hostURL = $this->getHostURL();

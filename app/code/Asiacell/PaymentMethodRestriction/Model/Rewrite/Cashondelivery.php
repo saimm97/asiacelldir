@@ -72,7 +72,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
     {
         $validate = false;
         if (!empty($data)
-            && (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+            && (isset($data['selected_number']) && trim($data['selected_number']['value']) != '')
         ) {
             $validate = true;
         }
@@ -118,7 +118,7 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
                             if (count($additionalOptions) > 0) {
                                 $validatePostData = $this->validatePostData($additionalOptions);
                                 if ($validatePostData) {
-                                    if (isset($additionalOptions['pay_type']) && $additionalOptions['pay_type'] != 'cash') {
+                                    if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type']['value'] != 'cash') {
                                         return false;
                                     }
                                 }
