@@ -171,7 +171,7 @@ class OnlinePaymentCcDc extends AbstractHelper
     {
         $requestDataJson = '';
         try {
-            foreach ($order->getItems() as $orderItem) {
+            foreach ($order->getAllVisibleItems() as $orderItem) {
                 $this->saveLog('AdditionalOptions');
                 $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
                 $this->saveLog($additionalOptions);
