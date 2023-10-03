@@ -262,7 +262,7 @@ class CheckOrderPaymentStatus
                                             ->save();
                                         }
                                         $this->_generalConfigHelper->addCommentToOrder($orderData, 'DEPOSITED', $_comment);
-                                        $this->_checkoutHelper->callReservationAPI($orderData);
+                                        $this->_checkoutHelper->callReservationAPI($orderData, true, $msisdn);
                                     } else {
                                         $orderData->cancel()->save();
                                         $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);

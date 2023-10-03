@@ -387,6 +387,12 @@
 
             var currencyCode = $("#buysim .currency_code").val();
 
+            if($('#contact_num').val() != ''){
+                $('#contact_num').prop('disabled', true);
+            }else{
+                $('#contact_num').prop('disabled', false);
+            }
+
             $(document).on('input','#contact_num',function(){
                 $(".zero-starting-error").addClass('d-none')
                 let inputValue = $(this).val();
