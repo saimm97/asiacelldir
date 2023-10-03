@@ -384,7 +384,6 @@
                 $(".zero-starting-error").addClass('d-none')
                 let inputValue = $(this).val();
                 if (inputValue.startsWith('0')) {
-                    debugger;
                     $(".zero-starting-error").removeClass('d-none')
                     inputValue = inputValue.substring(1);
                     $(this).val(inputValue);
