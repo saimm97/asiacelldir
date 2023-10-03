@@ -76,18 +76,22 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
         <?php endforeach ?>
     </div>
 <?php endif ?>
-<?php
-if ($this->getRequest()->getParam('cat')!=$categoryId->getId($block->escapeHtml(__("Mobile")))) {
-                foreach ($atrributesRepository as $key => $element) {
-                    if ($element->getData()["label"] == "All") {
-                        unset($atrributesRepository[$key]);
-                        break;
-                    }
-                }
-}
 
-?>
-<div class="scroll-content brandcustombox">
+
+<?php
+//if ($this->getRequest()->getParam('cat')!=$categoryId->getId($block->escapeHtml(__("Mobile")))) {
+//    foreach ($atrributesRepository as $key => $element) {
+//        if ($element->getData()["label"] == "All") {
+//            unset($atrributesRepository[$key]);
+//            break;
+//        }
+//    }
+//}
+//
+//?>
+
+<?php if ($this->getRequest()->getParam('cat')==$categoryId->getId($block->escapeHtml(__("Mobile")))) : ?>
+    <div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $key=>$brand):?>
         <?php if ($brand->getData()['value']):?>
             <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
@@ -120,3 +124,4 @@ if ($this->getRequest()->getParam('cat')!=$categoryId->getId($block->escapeHtml(
         <?php endif ?>
     <?php endforeach ?>
 </div>
+<?php endif; ?>
