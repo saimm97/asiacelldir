@@ -129,7 +129,14 @@
     <div class="plan-info-container col col-12">
         <div class="row row-cols-1 row-cols-lg-2">
             <div class="col col-7">
-                <div class="plan-info-title pit-2"><!-- ko i18n: 'Due Today' --><!-- /ko --></div>
+                <div class="plan-info-title pit-2">
+                    <!-- ko if: window.location.search.includes('simswap=true') -->
+                       <!-- ko i18n: 'Swap Amount' --><!-- /ko -->
+                    <!-- /ko -->
+                    <!-- ko ifnot: window.location.search.includes('simswap=true') -->
+                       <!-- ko i18n: 'Due Today' --><!-- /ko -->
+                    <!-- /ko -->
+                </div>
             </div>
             <div class="col col-5 text-align-right">
                 <span class="plan-info-data plan-upfront-price" data-bind="text: getItemTotalPrice($parents[1])"></span>
