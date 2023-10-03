@@ -79,10 +79,11 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                                         'message' => 'Thanks for the inquiry we will contact you  soon.',
                                         ];
                     $from = $this->helperdata->getContactConfig('contact/email/sender_email_identity');
+                    $emailtemplate=$this->helperdata->getContactConfig('contact/email/email_template'); 
                      $storeId = $this->storeManager->getStore()->getId();
                     $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' =>  $storeId];
                     $transport = $this->_transportBuilder
-                    ->setTemplateIdentifier('send_email_email_template')
+                    ->setTemplateIdentifier($emailtemplate)
                     ->setTemplateOptions($templateOptions)
                     ->setTemplateVars($templateVars)
                     ->setFrom($from)
@@ -102,7 +103,7 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                     $from = $this->helperdata->getContactConfig('contact/email/sender_email_identity');
                     $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' => $storeId];
                     $transport = $this->_transportBuilder
-                    ->setTemplateIdentifier('send_email_admin_template')
+                    ->setTemplateIdentifier($emailtemplate)
                     ->setTemplateOptions($templateOptions)
                     ->setTemplateVars($templateVars)
                     ->setFrom($from)
@@ -121,7 +122,7 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                 } catch (\Exception $e) {
                     // $this->inlineTranslation->resume();
                     $this->saveLog($e);
-                    $this->messageManager->addSuccess(
+                    $this->messageManager->addWarning(
                         __('Thanks for contacting us with your comments and questions. 
                             There are some mailing issue so contact on '.$this
                             ->helperdata->getContactConfig('contact/email/recipient_email'))
