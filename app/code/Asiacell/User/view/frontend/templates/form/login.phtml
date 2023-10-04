@@ -95,6 +95,7 @@ $baseUrl=$this->getBaseUrl();?>
                          <span id="toggle_pwd" class="fa fa-fw fa-eye field_icon"></span>
                     </div><span id="pass-error"></span>
                 </div>
+                <input type="hidden" name="baseurl" value="1">
                 <?= $block->getChildHtml('form_additional_info') ?>
                 <div class="actions-toolbar display" style="display:none;">
                     <div class="secondary-1 t-right"><a class="action remind d-block mb-5" href="<?= $block->escapeUrl($block->getForgotPasswordUrl()) ?>"><span><?= $block->escapeHtml(__('Forgot Your Password?')) ?></span></a></div>

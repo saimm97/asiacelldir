@@ -15,8 +15,13 @@ class LoginPostPlugin
 	}
 	
 	public function afterExecute(\Magento\Customer\Controller\Account\LoginPost $subject, $result)
-	{
-		$redirectUrl= $this->_storemanager->getStore()->getBaseUrl();
+	{   
+	    $redirect=$subject->getRequest()->getParam('baseurl', false); 
+        if ($redirect) {
+        	$redirectUrl= $this->_storemanager->getStore()->getBaseUrl(); 
+        }else{
+        	$redirectUrl= $this->_storemanager->getStore()->getBaseUrl().'checkout/';
+        }
 		$this->_resultRedirect->setPath($redirectUrl);
 		return $this->_resultRedirect;
 	}

@@ -25,7 +25,7 @@ $displayCheckoutContainer = 0;
 if ($isLoggedIn || $customerSession->isLoggedIn()) {
     $displayCheckoutContainer = 1;
 } else { ?>
-    <div class="checkout-login"><?php echo $this->getLayout()->createBlock("Magento\Customer\Block\Form\Login")->setTemplate("Asiacell_User::form/login.phtml")->toHtml(); ?></div>
+    <div class="checkout-login"><?php echo $this->getLayout()->createBlock("Magento\Customer\Block\Form\Login")->setTemplate("Asiacell_User::form/logincheckout.phtml")->toHtml(); ?></div>
 <?php } ?>
 <div id="checkout" data-bind="scope:'checkout'" class="checkout-container" style="<?php if (!$displayCheckoutContainer) {?> display: none ; <?php } ?> ">
     <div id="checkout-loader" data-role="checkout-loader" class="loading-mask" data-mage-init='{"checkoutLoader": {}}'>

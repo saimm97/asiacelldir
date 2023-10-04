@@ -9,6 +9,23 @@
     $store_locale = $store->getLocale();
     $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
+    $store = $objectManager->get('Magento\Framework\Locale\Resolver');
+   echo $local = $store->getLocale();
+   
+    switch ($local) {
+
+    case 'en_US':
+        $simLable="Select number";
+        break;
+
+    case 'ar_SA':
+        $simLable="إختر الرقم";
+        break;
+
+    case 'ar_KW':
+        $simLable="ژمارەیەک هەڵبژێرە";
+        break;
+}
     $currency = $storeManager->getStore()->getCurrentCurrency();
     $currencyCode=$currency->getCurrencyCode();
     $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
@@ -111,7 +128,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="sp_select_addtobag buttonbox">
-                                                    <a href="javascript:void(0);" class="spselect_number"><?= $block->escapeHtml(__('Select number')) ?></a>
+                                                    <a href="javascript:void(0);" class="spselect_number"><?= $simLable; ?></a>
                                                 </div>
                                             </div>
                                         </div>

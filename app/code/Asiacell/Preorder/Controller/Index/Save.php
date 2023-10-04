@@ -98,6 +98,15 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
         $productSku=$postData['selected_product_sku'];
         $qty = 1; 
         $_product = $this->productRepository->get($productSku);
+        if (!$_product->getId()) {
+                throw new NoSuchEntityException(
+                    __("The product that was requested doesn't exist. Verify the product and try again.")
+                );
+        $this->messageManager->addErrorMessage(__("The product that was requested doesn't exist. Verify the product and try again."));    
+            $resultRedirect = $this->resultRedirectFactory->create();
+            $resultRedirect->setPath('preorder');
+            return $resultRedirect;    
+            }
         if (!empty($postData['selected_options'][0]) && $_product->getTypeId() == 'configurable' ) {
             $optionvalues=[];
             foreach ($postData['selected_options'] as $key => $value) {
