@@ -92,6 +92,10 @@ $checkForLabel='';
                     <?php endif; ?>
                 </div>
             </td>
+            <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
+                <?= /* @noEscape */ $block->getActions($_item) ?>
+            </td>
+            <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
         </tr>
       
 

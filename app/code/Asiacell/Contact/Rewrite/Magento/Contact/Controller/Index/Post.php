@@ -70,10 +70,14 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
         if ($isEnabled) {
             $data = $this->getRequest()->getPostValue();
                 try {
+                    if ($this->getRequest()->getParam('email', '') != '') {
+                        if (\strpos($this->getRequest()->getParam('email', ''), '@') === false) {
+                            throw new \Magento\Framework\Exception\LocalizedException(__('The email address is invalid. Verify the email address and try again.'));
+                        }
+                    }
                     $this->saveLog($data);
                     /* Send Email to Customer*/
-                    $storeScope = \Magento\Store\Model\ScopeInterface::SCOPE_STORE;
-                    $to = $data['email'];
+                    /* $to = $data['email'];
                     $templateVars = [
                                         'name' => $data['name'],
                                         'message' => 'Thanks for the inquiry we will contact you  soon.',
@@ -90,26 +94,37 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                     ->addTo($data['email'], $data['name'])
                     ->setReplyTo($this->helperdata->getContactConfig('contact/email/recipient_email'))
                     ->getTransport();
-                    $transport->sendMessage();
+                    $transport->sendMessage(); */
                     /* Email Sent  to Customer */
-                    $this->saveLog($transport);
                     /* Email Send to Admin */
-                    $templateVars = [
+                    $storeId = $this->storeManager->getStore()->getId();
+                    $emailtemplate=$this->helperdata->getContactConfig('contact/email/email_template');
+                    /* $templateVars = [
                                         'name' => $data['name'],
                                         'email' => $data['email'],
                                         'telephone' => $data['telephone'],
                                         'comment' => $data['comment'],
-                                        ];
+                                        ]; */
+                    $templateVars = ['data' => new \Magento\Framework\DataObject($this->getRequest()->getParams())];
                     $from = $this->helperdata->getContactConfig('contact/email/sender_email_identity');
                     $templateOptions = ['area' => \Magento\Framework\App\Area::AREA_FRONTEND, 'store' => $storeId];
-                    $transport = $this->_transportBuilder
+                    $this->_transportBuilder
                     ->setTemplateIdentifier($emailtemplate)
                     ->setTemplateOptions($templateOptions)
                     ->setTemplateVars($templateVars)
                     ->setFrom($from)
                     ->addTo($this->helperdata->getContactConfig('contact/email/recipient_email'))
-                    ->setReplyTo($this->helperdata->getContactConfig('contact/email/recipient_email'))
-                    ->getTransport();
+                    ->setReplyTo($this->helperdata->getContactConfig('contact/email/recipient_email'));
+
+                    $ccEmailAddresses = explode(',', $this->helperdata->getContactConfig('contact/email/copy_to'));
+                    if (!empty($ccEmailAddresses)) {
+                        foreach ($ccEmailAddresses as $ccEmailAddress) {
+                            $this->_transportBuilder->addCc(trim($ccEmailAddress));
+                            $this->saveLog('Added Admin CC: '.trim($ccEmailAddress));
+                        }
+                    }
+
+                    $transport = $this->_transportBuilder->getTransport();
                     $transport->sendMessage();
                     /* Email Sent to Admin */
                     
@@ -117,6 +132,10 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                         __('Thanks for contacting us with your comments and questions. 
                             We\'ll respond to you very soon.')
                     );
+                    $this->_redirect('contact/index');
+                    return;
+                } catch (\Magento\Framework\Exception\LocalizedException $e) {
+                    $this->messageManager->addErrorMessage($e->getMessage());
                     $this->_redirect('contact/index');
                     return;
                 } catch (\Exception $e) {

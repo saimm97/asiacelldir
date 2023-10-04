@@ -293,7 +293,7 @@ define([
             $("#checkout-step-shipping .new-address-popup").hide();
             $("#opc-shipping_method").hide();
             $('#shipping-step-title').hide();
-            $('.checkout-shipping-address .home-delivery-location-options').hide();
+            $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
         },
 
         /**
@@ -360,14 +360,14 @@ define([
                                 if ($('#checkout-step-shipping .field.addresses').length) {
                                     clearInterval(interval1);
                                     //console.log("interval if selected");
-                                    $('#checkout-step-shipping .field.addresses').hide();
+                                    $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').hide();
                                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                                     $('#checkout-step-shipping #shipping-new-address-form').hide();
                                     $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                                     $('#checkout-step-shipping .opc-help-cms').hide();
                                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
-                                    $('.checkout-shipping-address .home-delivery-location-options').hide();
+                                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
                                 }
                             }, 100);
                         } else {
@@ -379,7 +379,7 @@ define([
                             $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                             $('#checkout-step-shipping .opc-help-cms').hide();
                             $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
-                            $('.checkout-shipping-address .home-delivery-location-options').hide();
+                            $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
                         }
                     }
                 }
@@ -421,7 +421,7 @@ define([
                                 $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                                 $('#checkout-step-shipping .opc-help-cms').hide();
                                 $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
-                                $('.checkout-shipping-address .home-delivery-location-options').hide();
+                                $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
                             }
                         }, 100);
                     } else {
@@ -432,20 +432,21 @@ define([
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                         $('#checkout-step-shipping .opc-help-cms').hide();
                         $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
-                        $('.checkout-shipping-address .home-delivery-location-options').hide();
+                        $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
+                        $("#checkout-step-shipping .new-address-popup").show();
                     }
                 } else {
                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
-                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').show();
                     var deliveryRadio = $('.select-shop .controls .radio').is(':checked');
                     if (deliveryRadio) {
-                        $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').show();
+                        $('.select-shop-options .select-shop .controls.select #delivery-shop, .select-shop-options .new-address-popup, .select-shop-options .new-address-popup button').show();
                         if ($.localStorage.get('selected-delivery-shop-id')) {
-                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                            $('.select-shop-options .select-shop .controls.select #delivery-district').show();
                         } else {
-                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                            $('.select-shop-options .select-shop .controls.select #delivery-district').hide();
                         }
-                        $('#checkout-step-shipping .field.addresses').hide();
+                        $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').hide();
                         $('#checkout-step-shipping #opc-new-shipping-address').hide();
                         $('#checkout-step-shipping #shipping-new-address-form').hide();
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
@@ -454,7 +455,7 @@ define([
                         $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
                     } else {
                         if ($.localStorage.get('is-not-display-address-method-clicked')) {
-                            $('#checkout-step-shipping .field.addresses').show();
+                            $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').show();
                             $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
                             $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                             $.localStorage.set('is-not-display-address-method-clicked', false);
@@ -656,7 +657,7 @@ define([
             });
             if (!$.localStorage.get('is-initial-loading')) {
                 if (value == 'AUTO_DETECT') {
-                    $('#checkout-step-shipping .field.addresses').show();
+                    $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     if (editable) {
@@ -668,23 +669,23 @@ define([
                         $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
                         $('#checkout-step-shipping .opc-help-cms').show();
                     }
-                    $('.checkout-shipping-address .home-delivery-location-options').show();
-                    $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
-                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').show();
+                    $('.select-shop-options .select-shop .controls.select #delivery-shop, .select-shop-options .new-address-popup, .select-shop-options .new-address-popup button').hide();
+                    $('.select-shop-options .select-shop .controls.select #delivery-district').hide();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                 } else {
-                    $('#checkout-step-shipping .field.addresses').hide();
+                    $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').hide();
                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                     $('#checkout-step-shipping #shipping-new-address-form').hide();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').hide();
                     $('#checkout-step-shipping .opc-help-cms').hide();
                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
-                    $('.checkout-shipping-address .home-delivery-location-options').show();
-                    $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').show();
+                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').show();
+                    $('.select-shop-options .select-shop .controls.select #delivery-shop, .select-shop-options .new-address-popup, .select-shop-options .new-address-popup button').show();
                     if ($.localStorage.get('selected-delivery-shop-id')) {
-                        $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                        $('.select-shop-options .select-shop .controls.select #delivery-district').show();
                     } else {
-                        $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                        $('.select-shop-options .select-shop .controls.select #delivery-district').hide();
                     }
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     this.deliveryShop();
@@ -695,9 +696,9 @@ define([
                 $('.auto-detect-location .controls .radio').prop("checked", true);
 
                 $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').hide();
-                $('.checkout-shipping-address .home-delivery-location-options').show();
+                $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').show();
                 if ($.localStorage.get('is-not-display-address-method-clicked')) {
-                    $('#checkout-step-shipping .field.addresses').show();
+                    $('#checkout-step-shipping .field.addresses, #checkout-step-shipping .new-address-popup').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.new-address').show();
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').show();
                     $.localStorage.set('is-not-display-address-method-clicked', false);
@@ -714,8 +715,8 @@ define([
                     $('#checkout-step-shipping .new-address-popup .action-show-popup.continue-button').hide();
                     $('#checkout-step-shipping .opc-help-cms').show();
                 }
-                $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
-                $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
+                $('.select-shop-options .select-shop .controls.select #delivery-shop, .select-shop-options .new-address-popup, .select-shop-options .new-address-popup button').hide();
+                $('.select-shop-options .select-shop .controls.select #delivery-district').hide();
             }
         },
         
@@ -752,7 +753,7 @@ define([
                 var shopId = $('select#delivery-shop').val();
                 console.log(shopId);
                 if (shopId != '') {
-                    $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                    $('.select-shop-options .select-shop .controls.select #delivery-district').show();
                     $.localStorage.set('selected-delivery-shop-id', true);
                 } else {
                     $.localStorage.set('selected-delivery-shop-id', false);
@@ -834,7 +835,7 @@ define([
                             quote.shippingAddress().postcode = "123456";
 
                             $('.select-shop .controls .radio').prop("checked", true);
-                            $('.home-delivery-location-options .select-shop .controls.select #delivery-district').show();
+                            $('.select-shop-options .select-shop .controls.select #delivery-district').show();
                         } else {
                             console.log(data);
                         }

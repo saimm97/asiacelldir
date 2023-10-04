@@ -20,23 +20,7 @@
     <div class="checkout-summary-after-details">
         <!-- ko foreach: getRegion('after_details') -->
             <!-- ko template: getTemplate() --><!-- /ko -->
-        <div class="mb-2 white-box pt-0">
-            <div class="plan-info-container col col-12">
-                <!-- ko if: window.location.search.includes('simswap=true') -->
-                <div class="row row-cols-1 row-cols-lg-2">
-                    <div class="col col-7">
-                        <div class="plan-info-title pit-2"><!-- ko i18n: 'Reservation Fee' --><!-- /ko --></div>
-                    </div>
-                    <div class="col col-5 text-align-right">
-                        <span class="price" data-bind="text: calculateReservationFee()"></span>
-                    </div>
-                </div>
-                <!-- /ko -->
-            </div>
-        </div>
         <!-- /ko -->
-
-
     </div>
     <!-- ko if: (JSON.parse($parent.options).length > 0)-->
     <div class="product options" data-bind="mageInit: {'collapsible':{'openedState': 'active'}}">

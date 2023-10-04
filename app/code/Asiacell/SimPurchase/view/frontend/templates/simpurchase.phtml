@@ -121,7 +121,13 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <span class="price"><?=$simPriceWithCurrency?></span>
+                                                            <?php if (str_contains(strtolower($sCategory['name']), "yooz")): ?>
+                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__('Yooz SIM Free SIM ')) ?></span>
+                                                            <?php elseif (str_contains(strtolower($sCategory['name']), 'elite')): ?>
+                                                                <span class="price label elite-label"><?= $block->escapeHtml(__('Elite postpaid sim stand out and be special ')) ?></span>
+                                                            <?php else: ?>
+                                                                <span class="price"><?=$simPriceWithCurrency?></span>
+                                                            <?php endif; ?>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -232,14 +238,14 @@
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
                                             <div class="radio_options">
                                                 <div class="poption ccard">
-                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('card')) ?>" />
+                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Card')) ?>" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Credit Card')) ?></label>
                                                 </div>
                                                 <div class="poption cash">
-                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('cash')) ?>" />
+                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Pay From Balance')) ?>" />
                                                     <span class="checkmark"></span>
-                                                    <label><?= $block->escapeHtml(__('Cash')) ?></label>
+                                                    <label><?= $block->escapeHtml(__('Pay From Balance')) ?></label>
                                                 </div>
                                             </div>
                                             <div class="error field-error payment-method-error text-center d-none"><?= $block->escapeHtmlAttr(__('Select payment method')); ?></div>
@@ -962,7 +968,6 @@
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
              $('.civilIdFormatError').hide();
-             $('.civilIdLengthError').hide();
              $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
@@ -1003,9 +1008,6 @@
              if(civilId != ""){
                  if(/\D/.test(civilId)) {
                      $('.civilIdFormatError').show();
-                     simswapValidationError = 1;
-                 }else if(civilId.length < '7'){
-                     $('.civilIdLengthError').show();
                      simswapValidationError = 1;
                  }
              }

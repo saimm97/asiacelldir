@@ -278,10 +278,11 @@ define([
                     $('#checkout-step-shipping .field.addresses').hide();
                     $('#checkout-step-shipping #opc-new-shipping-address').hide();
                     $('#checkout-step-shipping #shipping-new-address-form').hide();
-                    $('.checkout-shipping-address .home-delivery-location-options').hide();
+                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').hide();
                     $('#checkout-step-shipping_method #onepage-checkout-shipping-method-additional-load').show();
+                    $("#checkout-step-shipping .new-address-popup").show();
                 } else {
-                    $('.checkout-shipping-address .home-delivery-location-options').show();
+                    $('.checkout-shipping-address .home-delivery-location-options, .checkout-shipping-address .select-shop-options').show();
                     var deliveryRadio = $('.select-shop .controls .radio').is(':checked');
                     if (deliveryRadio) {
                         $('.select-shop .controls .radio').prop("checked", true);
@@ -295,6 +296,7 @@ define([
                     } else {
                         $('.auto-detect-location .controls .radio').prop("checked", true);
                         $('#checkout-step-shipping .field.addresses').show();
+                        $("#checkout-step-shipping .new-address-popup").show();
                         $('.home-delivery-location-options .select-shop .controls.select #delivery-shop').hide();
                         $('.home-delivery-location-options .select-shop .controls.select #delivery-district').hide();
                     }
@@ -304,7 +306,7 @@ define([
             $("#callbackdetail").addClass('d-none');
             $("#shipping .step-title").show();
             //$("#checkout-step-shipping .addresses").show();
-            $("#checkout-step-shipping .new-address-popup").show();
+            /* $("#checkout-step-shipping .new-address-popup").show(); */
             $("#opc-shipping_method").show();
             $('#shipping-step-title').show();
         }
