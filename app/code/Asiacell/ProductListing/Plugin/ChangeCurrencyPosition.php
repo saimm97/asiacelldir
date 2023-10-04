@@ -34,9 +34,11 @@ class ChangeCurrencyPosition
         $options['precision']=0;
         if ($this->localeResolver->getLocale() === 'ar_SA' || $this->localeResolver->getLocale() === 'ar_KW') {
             $options['position'] = 16;
-            $options['symbol']='دينار‏';
+            $options['format']='¤###000';
 
-       }
+            $options['symbol']=' دينار‏';
+
+        }
 
        return [$price, $options];
     }
