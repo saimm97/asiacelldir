@@ -51,6 +51,7 @@ if ($userpasscount->getValue() == 0) {
                             <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
                             <input type="text" name="mobile_number" style="display: none; " oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
                             <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                            <p class='mobileBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                             <div id="mobilenotvalid"></div>
                         </div>
 
@@ -266,6 +267,17 @@ require([
                 }
             });
 
+            $(".mobileBeginningError").css('display','none')
+            $("#mobile_number").on("input", function() {
+                $(".mobileBeginningError").css('display','none')
+                let inputValue = $(this).val();
+                if (inputValue.startsWith('0')) {
+                    $(".mobileBeginningError").css('display','block')
+                    inputValue = inputValue.substring(1);
+                    $(this).val(inputValue);
+                }
+            });
+
         });
     });
 });
@@ -276,6 +288,12 @@ require([
     }
     a.resend_otps.disabled {
         opacity: 0.4;
+    }
+
+    .custom-form-validation{
+        color: #e02b27;
+        font-size: 1.2rem;
+        display: none;
     }
     .pass-eye-box {
         position: relative;
