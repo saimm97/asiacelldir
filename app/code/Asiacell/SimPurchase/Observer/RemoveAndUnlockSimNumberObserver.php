@@ -231,16 +231,18 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                                 $this->saveLog($quote->getId());
                                 $this->saveLog('Quote Item Id');
                                 $this->saveLog($quoteItem->getItemId());
-                                try {
-                                    $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
-                                } catch (\Exception $e) {
-                                    $this->saveLog($e->getMessage());
-                                    $this->saveLog($e);
+                                if ($isSimProducts) {
+                                    try {
+                                        $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                    } catch (\Exception $e) {
+                                        $this->saveLog($e->getMessage());
+                                        $this->saveLog($e);
+                                    }
                                 }
                             } else {
                                 if ($isSimProducts) {
                                     try {
-                                        $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                        //$this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                     } catch (\Exception $e) {
                                         $this->saveLog($e->getMessage());
                                         $this->saveLog($e);
@@ -250,7 +252,7 @@ class RemoveAndUnlockSimNumberObserver implements ObserverInterface
                         } else {
                             if ($isSimProducts) {
                                 try {
-                                    $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                    //$this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                 } catch (\Exception $e) {
                                     $this->saveLog($e->getMessage());
                                     $this->saveLog($e);

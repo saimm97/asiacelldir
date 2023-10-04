@@ -112,7 +112,7 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
                     }
                 }
                 $categoryIds = $quoteItem->getProduct()->getCategoryIds();
-                $simPurchaseCatId = $this->_simPurchaseData->getSPCatId();
+                /* $simPurchaseCatId = $this->_simPurchaseData->getSPCatId();
                 $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
                 $subCategories = $category->getChildrenCategories();
                 if (count($subCategories) > 0) {
@@ -126,7 +126,7 @@ class ClearCartAndAddOptionsObserver implements ObserverInterface
                     if (!empty($matchValue)) {
                         $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                     }
-                }
+                } */
 
                 if ($isInstallment) {
                     if ($productId != $quoteItem->getProduct()->getId()) {

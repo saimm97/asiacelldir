@@ -22,6 +22,11 @@ class AddPlanToCart extends Action
     private $httpContext;
 
     /**
+     * @var \Magento\Framework\Serialize\Serializer\Json
+     */
+    private $json;
+
+    /**
      * @var \Psr\Log\LoggerInterface
      */
     private $logger;
@@ -85,6 +90,11 @@ class AddPlanToCart extends Action
      * @var \Magento\Quote\Model\QuoteFactory
      */
     private $quote;
+
+    /**
+     * @var \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory
+     */
+    private $itemOptionCollectionFactory;
     
     /**
      * Core event manager proxy
@@ -101,6 +111,7 @@ class AddPlanToCart extends Action
     /**
      * @param \Magento\Framework\App\Action\Context $context
      * @param \Magento\Framework\App\Http\Context $httpContext
+     * @param \Magento\Framework\Serialize\Serializer\Json $json
      * @param \Psr\Log\LoggerInterface $logger
      * @param \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator
      * @param \Magento\Framework\Message\ManagerInterface $messageManager
@@ -114,12 +125,14 @@ class AddPlanToCart extends Action
      * @param \Magento\Quote\Api\CartRepositoryInterface $quoteRepository
      * @param \Magento\Catalog\Api\ProductRepositoryInterface $productRepository
      * @param \Magento\Quote\Model\QuoteFactory $quote
+     * @param \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory
      * @param \Magento\Framework\Event\ManagerInterface $eventManager
      * @param \Asiacell\Onboarding\Helper\Data $helperData
      */
     public function __construct(
         \Magento\Framework\App\Action\Context $context,
         \Magento\Framework\App\Http\Context $httpContext,
+        \Magento\Framework\Serialize\Serializer\Json $json,
         \Psr\Log\LoggerInterface $logger,
         \Magento\Framework\Data\Form\FormKey\Validator $formKeyValidator,
         \Magento\Framework\Message\ManagerInterface $messageManager,
@@ -133,10 +146,12 @@ class AddPlanToCart extends Action
         \Magento\Quote\Api\CartRepositoryInterface $quoteRepository,
         \Magento\Catalog\Api\ProductRepositoryInterface $productRepository,
         \Magento\Quote\Model\QuoteFactory $quote,
+        \Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory $itemOptionCollectionFactory,
         \Magento\Framework\Event\ManagerInterface $eventManager,
         \Asiacell\Onboarding\Helper\Data $helperData
     ) {
         $this->httpContext = $httpContext;
+        $this->json = $json;
         $this->logger = $logger;
         $this->formKeyValidator = $formKeyValidator;
         $this->messageManager = $messageManager;
@@ -150,6 +165,7 @@ class AddPlanToCart extends Action
         $this->quoteRepository = $quoteRepository;
         $this->productRepository = $productRepository;
         $this->quote = $quote;
+        $this->itemOptionCollectionFactory = $itemOptionCollectionFactory;
         $this->helperData = $helperData;
         $this->_eventManager = $eventManager;
         parent::__construct($context);
@@ -189,9 +205,9 @@ class AddPlanToCart extends Action
                             ['info' => $buyRequest, 'product' => $product]
                         );
                         //$quoteId = $this->cartManagement->createEmptyCart();
-                        //$quote = $this->checkoutSession->getQuote();
+                        $quote = $this->checkoutSession->getQuote();
                         //$quote = $this->checkoutSessionFactory->create()->getQuote();
-                        $quote = $this->quote->create(); // Create Quote Object
+                        //$quote = $this->quote->create(); // Create Quote Object
                         //echo $quote->getId(); exit;
                         if ($quote && $quote->getId()) {
                             $quoteId = $quote->getId();
@@ -301,16 +317,49 @@ class AddPlanToCart extends Action
     {
         $output = false;
         $quote = $this->checkoutSession->getQuote();
+        $includeProductIds = [];
+        if ($quote->getItemsCount() > 0) {
+            $checkoutQuoteItems = $quote->getAllItems();
+            foreach ($checkoutQuoteItems as $checkoutQuoteItem) {
+                $checkoutOptionCollection = $this->itemOptionCollectionFactory->create()->addItemFilter($checkoutQuoteItem);
+                if($checkoutOptionCollection->getSize() > 0){
+                    $checkoutOptions = $checkoutOptionCollection->getOptionsByItem($checkoutQuoteItem);
+                    if ($checkoutOptions) {
+                        $checkoutAdditionalOptions = [];
+                        foreach ($checkoutOptions as $checkoutOption) {
+                            if ($checkoutOption->getCode() == 'additional_options') {
+                                $checkoutAdditionalOptions = $this->json->unserialize($checkoutOption->getValue());
+                            }
+                        }
+                        if (count($checkoutAdditionalOptions) > 0) {
+                            $checkoutValidatePostData = $this->validatePostData($checkoutAdditionalOptions);
+                            if ($checkoutValidatePostData) {
+                                $includeProductIds[] = $checkoutQuoteItem->getProductId();
+                            }
+                        }
+                    }
+                }
+                $product = null;
+                $product = $this->productRepository->getById($checkoutQuoteItem->getProduct()->getId());
+                if ($product->getCustomAttribute('is_installment')) {
+                    $attributeValueData = $product->getCustomAttribute('is_installment')->getValue();
+                    if ($attributeValueData) {
+                        $includeProductIds[] = $checkoutQuoteItem->getProductId();
+                    }
+                }
+            }
+        }
+
         if ($quote->getItemsCount() > 0) {
             foreach ($quote->getAllVisibleItems() as $item) {
-                if (!in_array($item->getProductId(), $excludeProductIds)) {
+                if (in_array($item->getProductId(), $includeProductIds)) {
                     $this->cartItemRepository->deleteById($quote->getId(), $item->getItemId());
                     $output = true;
                 }
             }
             if ($output == false) {
                 foreach ($quote->getAllVisibleItems() as $item) {
-                    if (in_array($item->getProductId(), $excludeProductIds)) {
+                    if (!in_array($item->getProductId(), $includeProductIds)) {
                         $output = true;
                     }
                 }
@@ -319,5 +368,21 @@ class AddPlanToCart extends Action
             $output = true;
         }
         return $output;
+    }
+
+    protected function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
+            )
+        ) {
+            $validate = true;
+        }
+        return $validate;
     }
 }
