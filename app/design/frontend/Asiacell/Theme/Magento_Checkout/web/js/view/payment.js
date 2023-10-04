@@ -53,7 +53,7 @@ define([
                                 isReservation = true;
                             }
                             if (m == 'sim_payment_type') {
-                                if (n.value == 'Pay From Balance') {
+                                if (n.value == 'pay from balance') {
                                     isCash = true;
                                 }
                             }

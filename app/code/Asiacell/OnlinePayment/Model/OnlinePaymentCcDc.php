@@ -326,7 +326,7 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                                 if (count($additionalOptions) > 0) {
                                     $validatePostData = $this->validatePostData($additionalOptions);
                                     if ($validatePostData) {
-                                        if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type']['value'] != 'Card') {
+                                        if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type']['value'] != 'card') {
                                             $isAvailable = false;
                                         }
                                     }
