@@ -10,8 +10,7 @@
     $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $store = $objectManager->get('Magento\Framework\Locale\Resolver');
-   echo $local = $store->getLocale();
-   
+    $local = $store->getLocale();
     switch ($local) {
 
     case 'en_US':

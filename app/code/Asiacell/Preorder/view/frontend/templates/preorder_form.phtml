@@ -6,12 +6,17 @@
      $customerEmail=$blockCustomer->getcustomerEmail();
      $customerMobile=$_customer->getCustomAttribute('mobile_number')->getValue();
  }else{ $customerFirstName=''; $customerLastName=''; $customerEmail=''; $customerMobile='';} ?>
+
+<script type="text/x-magento-init">
+{
+    "*": {
+        "Sparsh_MobileNumberLogin/js/mobile-number": {}
+    }
+}
+</script>
 <div class="extra-text">
     <h3><?= $block->escapeHtmlAttr(__('LAUNCHED !!! PRE ORDER')) ?></h3>
 </div>
-
-
-
 <div class="preorder_form_products page-products" id="m-navigation-product-list-wrapper">
       <h3><?= $block->escapeHtmlAttr(__('Share your details')) ?></h3>
       <p><?= $block->escapeHtmlAttr(__('Lorem Ipsum is simply dummy text of the printing and typesetting industry.')) ?></p>
@@ -36,7 +41,7 @@
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
                 </div>
                 <div class="form-floating phone_number">
-                    <input name="phone_number" id="phone_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." />
+                    <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                 </div>
                 <div class="form-floating civil_id">
