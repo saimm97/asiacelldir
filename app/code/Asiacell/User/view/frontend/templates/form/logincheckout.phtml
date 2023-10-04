@@ -1,0 +1,189 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var \Magento\Customer\Block\Form\Login $block */
+/** @var \Magento\Customer\ViewModel\LoginButton $loginButtonViewModel */
+$loginButtonViewModel = $block->getData('login_button_view_model');
+$blockinfo= $block->getLayout()->createBlock('\Magento\Customer\Block\Form\Login\Info');
+$registerUrl=$blockinfo->getCreateAccountUrl();
+?>
+<?php $label= __('Mobile Number or Email');
+$baseUrl=$this->getUrl('checkout', ['_secure' => true]);?>
+
+<style>
+    .number-hint {
+        color: #898989;
+        font-size: 1.2rem;
+        font-family: 'IRANYekanRd Regular', sans-serif;
+        padding-top: 10px;
+    }
+</style>
+<!-- OTP form starts -->
+<div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
+        <div class="mb-set mbs-1">
+            <!-- <button type="button" data-dismiss="modal" aria-hidden="true" class="arrow-left"></button> -->
+            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
+            <p id="optsendnumber"><span class="user_number"></span><a class="change_number" href="#"><?php //echo $block->escapeHtml(__('Change Number')); ?></a></p>
+        </div>
+        <div class="mb-set mbs-2">
+            <div class="field-set otp-fields-box">
+                <h3 class="enter-pin-title text-nowrap"><?php echo $block->escapeHtml(__('Enter the PIN:')) ?></h3>
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs3">
+                <input type="text"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
+                <input type="hidden" id="mobile" name="mobile" value="">
+            </div>
+             <div id="nameresponce6"></div>
+            <div class="field-set otp-resend-box">
+         <p class="help-tip"><a href="javascript:void(0);" class="resend_otps" ><?php echo $block->escapeHtml(__('Resend PIN')) ?></a> <span class="otp-time" id="otp_timers">00:90</span></p>
+            </div>
+            <button type="button" class="check_otp1 cta-continue"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+        </div>
+    </div>
+ <!-- Ends -->
+<div class="block block-customer-login " id="user-login">
+    <div class="block-content" aria-labelledby="block-customer-login-heading">
+        <form class="form form-login"
+              action="<?= $block->escapeUrl($block->getPostActionUrl()) ?>"
+              method="post"
+              id="login-form"
+              data-mage-init='{"validation":{}}'>
+            <?= $block->getBlockHtml('formkey') ?>
+            <h3 id="mobile-main" style="display: none;"><?php echo __("We need to verify you with a PIN number"); ?></h3>
+            <fieldset class="fieldset login">
+                 <div class="title-txt"><?= $block->escapeHtml(__('Login')) ?></div>
+                <div class="field email required">
+                    <label class="labels d-block" for="email">
+                        <span id="login-label"><?php echo $block->escapeHtml(__('Mobile Number or Email')) ?></span>
+                    </label>
+                    <div class="controls d-block">
+                        <input type="hidden" name="country_code" value="+964" id="country_code">
+                        <input name="login[username]" placeholder="<?php echo $block->escapeHtml(__('Enter Mobile Number or Email')) ?>" onkeydown="return (event.keyCode!=13);" value="<?= $block->escapeHtmlAttr($block->getUsername()) ?>"
+                            <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
+                               id="email" type="text" class="input-text mb-0 form-control "
+                               title="<?= $block->escapeHtmlAttr(__('Enter Mobile Number or Email')) ?>"
+                               data-mage-init='{"mage/trim-input":{}}'
+                               data-validate="{required:true}" data-msg-required="<?= __('Enter your mobile number or email to continue') ?>" data-msg-minlength="<?= __('Enter a valid mobile number to continue') ?>">
+
+                        <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                        <span class="merror" style="color: #ED1C24;"></span>
+                        <div class="merror field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
+
+                    </div>
+                </div>
+                <div id="nameresponce"></div>
+                <p class="error" style="color: #ED1C24;"></p>
+                <div class="actions-toolbar otp-send" style="display:none;">
+                    <button id="otp-send" class="mb-4" type="submit"><?php echo __("Send OTP"); ?></button>
+                </div>
+                <p class="reg-link mb-0"></p><span
+                    class="git "></span><span class="reg-link-mob"></span>
+                <div class="field password required display" style="display:none;">
+                    <label for="pass" id="pass-label" class="labels d-block"><span><?= $block->escapeHtml(__('Password')) ?></span></label>
+                    <div class="controls d-block">
+                        <input name="login[password]" type="password"
+                            <?php if ($block->isAutocompleteDisabled()): ?> autocomplete="off"<?php endif; ?>
+                               class="input-text mb-0 form-control " id="pass"
+                               title="<?= $block->escapeHtmlAttr(__('Password')) ?>"
+                               data-validate="{required:true}">
+                         <span id="toggle_pwd" class="fa fa-fw fa-eye field_icon"></span>
+                    </div><span id="pass-error"></span>
+                </div>
+                <input type="hidden" name="baseurl" value="0">
+                <?= $block->getChildHtml('form_additional_info') ?>
+                <div class="actions-toolbar display" style="display:none;">
+                    <div class="secondary-1 t-right"><a class="action remind d-block mb-5" href="<?= $block->escapeUrl($block->getForgotPasswordUrl()) ?>"><span><?= $block->escapeHtml(__('Forgot Your Password?')) ?></span></a></div>
+                    <div class="primary-1 authenticate">
+                        <button id="login-check"><span><?= $escaper->escapeHtml(__('Log In')) ?></span></button>
+                    </div>
+                    <div class="primary-1" style="display: none;">
+                        <button type="submit" style="display: none;" class="action login primary d-block" name="send" id="send2" ><span><?= $block->escapeHtml(__('Log In')) ?></span></button>
+                    </div>
+                </div>
+
+            </fieldset>
+            <input type="hidden" id="is_vendor" name="vendor_login" value="0"/>
+        </form>
+    </div>
+    <div class="new-customer" id="new-customer">
+        <?= ($block->getChildHtml('customer.new')); ?>
+    </div>
+<!-- modal for select -->
+<style type="text/css">
+    .checkout-login {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    box-shadow: 0 2px 6px #aaa;
+    border-radius: 4px;
+    margin-top: 70px;
+    padding: 50px;
+    margin-bottom: 40px;
+}
+.registration-type-modal input[type="radio"] {
+    display: none !important;
+}
+</style>
+<div id="modalregister" style="display: none;">
+    <div class="modal-body-content">
+
+        <input type="radio" id="customer-reg" name="registercustomer" value="customernew">
+        <label for="customer-reg"><?= $block->escapeHtml(__('Public Profile Registration')) ?></label>
+        <!-- <input type="radio" id="vendor-reg" name="registercustomer" value="vendornew">
+        <label for="vendor-reg"><?php //$block->escapeHtml(__('Vendor Profile Registration')) ?></label>
+    </div> -->
+</div>
+<!-- ends -->
+
+    <script type="text/x-magento-init">
+        {
+            "*": {
+                "Magento_Customer/js/block-submit-on-send": {
+                    "formId": "login-form"
+                },
+                "Magento_Ui/js/core/app": {
+                    "components": {
+                        "showPassword": {
+                            "component": "Magento_Customer/js/show-password",
+                            "passwordSelector": "#pass"
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</div>
+<script type="text/x-magento-init">
+        {
+            "*": {
+                "Asiacell_User/js/customerajax": {
+                    "label": "<?php echo $label; ?>",
+                    "baseurl":"<?php echo $baseUrl; ?>"
+                }
+            }
+        }
+</script>
+    <script>
+    require(['jquery'], function($) {
+        $(".zero-starting-error").addClass('d-none')
+        $("#email").on("input", function () {
+            $(".zero-starting-error").addClass('d-none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".zero-starting-error").removeClass('d-none')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+
+
+        });
+    });
+</script>
+
+
