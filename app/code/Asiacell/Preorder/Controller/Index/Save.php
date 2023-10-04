@@ -90,9 +90,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
                 $item->delete();
             } 
         }
-        if ($postData) {
-
- 
+        if ($postData['selected_product_sku'] ) {
         $resultRedirect = $this->resultFactory->create(ResultFactory::TYPE_REDIRECT);
         $resultRedirect->setPath('checkout/cart/');
         $productSku=$postData['selected_product_sku'];
