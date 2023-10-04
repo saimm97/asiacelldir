@@ -7,6 +7,15 @@ define([
 ], function ($, Component, escaper, quote, priceUtils) {
     'use strict';
 
+    window.checkoutConfig.priceFormat.precision=0;
+    window.checkoutConfig.priceFormat.requiredPrecision=0;
+    window.LOCALE='en-US'
+
+
+    quote.getPriceFormat();
+
+
+
     var cartItems = window.checkoutConfig.totalsData.items,
         quoteItemData = window.checkoutConfig.quoteItemData;
 
