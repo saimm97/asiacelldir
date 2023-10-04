@@ -125,7 +125,7 @@ $controllerUrl=$request->getFullActionName(); ?>
                 </td>
             <?php endif; ?>
             </tr>
-            <?php if (count($allProducts) <= 0 ): ?>
+            <?php if (count($allProducts) <= 0 && $controllerUrl == 'catalog_product_view'): ?>
                 <tr class="asiacell-configurable-single-product">
                     <td colspan="3">
                         <?php $buttonTitle = __('Add to Cart'); ?>
