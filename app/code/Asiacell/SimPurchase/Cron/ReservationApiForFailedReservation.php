@@ -186,7 +186,7 @@ class ReservationApiForFailedReservation
                                     if ($responseDataDecoded->resultcode == '0') {
                                         $orderData->setIsFailedReservation(false);
                                         $orderData->save();
-                                        $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
+                                        $this->_generalConfigHelper->prepareTalabatiApiRequest($orderData, $msisdn);
                                     }
                                 }
                             }

@@ -554,7 +554,7 @@ class GeneralConfig extends AbstractHelper
                 if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
                     // unit price set sim purchase full price in both case (Reservation & Buy now)
                     //$unit_price = $additionalOptions['selected_number_full_price']['value'];
-                    $selectedNumberPrice = $quoteItem->getPrice();
+                    $selectedNumberPrice = $orderItem->getPrice();
                 }
 
                 // Online Payment Gateway prices update
