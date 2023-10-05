@@ -132,8 +132,8 @@ class Post extends \Magento\Contact\Controller\Index\Post implements HttpPostAct
                         __('Thanks for contacting us with your comments and questions. 
                             We\'ll respond to you very soon.')
                     );
-                    $this->_redirect('contact/index');
-                    return;
+                    //$this->_redirect('contact/index');
+                    return $this->resultRedirectFactory->create()->setPath('contact-us-thank-you');
                 } catch (\Magento\Framework\Exception\LocalizedException $e) {
                     $this->messageManager->addErrorMessage($e->getMessage());
                     $this->_redirect('contact/index');
