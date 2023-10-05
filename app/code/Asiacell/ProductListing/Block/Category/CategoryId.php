@@ -19,4 +19,19 @@ class CategoryId
         $categoryCollection->setPageSize(1);
         return $categoryCollection->getFirstItem()->getId();
     }
+    public function getTargetUrlBySku($sku,$storeCode)
+    {
+        if ($sku === 'online-payment-recharge') {
+            if ($storeCode === 'default') {
+                return 'https://www.asiacell.com/en/e-voucher';
+            } elseif ($storeCode === 'ar') {
+                return 'https://www.asiacell.com/e-voucher';
+            } elseif ($storeCode === 'ku') {
+                return 'https://www.asiacell.com/ku/e-voucher';
+            }
+            return 'https://www.asiacell.com/en/e-voucher';
+        }
+
+        return null;
+    }
 }
