@@ -8,14 +8,14 @@
 /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
 ?>
 <?php
-$mapshipping = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-shipping.phtml")->toHtml(); 
-$mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-billing.phtml")->toHtml(); 
+$mapshipping = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-shipping.phtml")->toHtml();
+$mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-billing.phtml")->toHtml();
 ?>
 <script type="text/javascript">
     var map_shipping = <?php echo json_encode($mapshipping); ?>;
     var map_billing =  <?php echo json_encode($mapbilling); ?>;
-</script> 
-<?php 
+</script>
+<?php
 
 $om = \Magento\Framework\App\ObjectManager::getInstance();
 $customerSession = $om->get('Magento\Customer\Model\Session');
@@ -64,6 +64,30 @@ script;
     ?>
     <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
 </div>
+<script>
+    require(['jquery'], function($) {
+        $(document).on("input", 'input[name="telephone"]', function () {
+            $(".error.field-error").css("display", "none");
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+                var errorMessage = $.mage.__("Zero is not allowed at the beginning.");
+                $(this).next('.error field-error').remove();
+                $(this).after('<span class="error field-error">' + errorMessage + '</span>');
+            }
+            else{
+                $(this).next('.error field-error').remove();
+            }
+
+            if (inputValue.length > 10) {
+                inputValue = inputValue.substring(0, 10);
+                $(this).val(inputValue);
+            }
+        });
+    });
+
+</script>
 <script type="text/javascript">
     require(['jquery', 'customjs'], function($, customjs) {
         mobileLogin();
