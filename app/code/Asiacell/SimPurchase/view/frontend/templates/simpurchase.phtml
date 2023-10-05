@@ -232,7 +232,7 @@
                                             <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
                                             <div class="error field-error contact-same-error d-none"><?= $block->escapeHtmlAttr(__('Contact number and new number cannot be same')); ?></div>
-                                            <div class="error field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
+                                            <div class="error field-error zero-starting-error"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
                                         </div>
                                         <div class="payment_method purchase_options" style="display:none;">
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
@@ -594,14 +594,14 @@
                             //showLoader: true,
                             data:{number:numbercheck},
                             success: function(data){
-                                console.log(data);
-                                if (data.is_error ) {
-                                    var msg = data.message;
-                                    displayLockNumberModal(msg);
-                                    return false;
-                                } else {
+                                // console.log(data);
+                                // if (data.is_error ) {
+                                //     var msg = data.message;
+                                //     displayLockNumberModal(msg);
+                                //     return false;
+                                // } else {
                                     addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
-                                }
+                                // }
 
                             }
                         });

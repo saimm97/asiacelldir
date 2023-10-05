@@ -11,7 +11,7 @@
                 <label for="entry-lastname" data-bind="i18n: 'Last Name'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
-                <input id="entry-phone" name="entry-phone" data-bind="attr: {value: customerPhoneNumber}" type="number"  class="form-control input-text required-entry" required="true">
+                <input id="entry-phone" name="entry-phone" data-bind="attr: {value: customerPhoneNumber, disabled: isCustomerLoggedIn()}" type="number"  class="form-control input-text required-entry" required="true">
                 <label for="entry-phone" class="required-label" data-bind="i18n: 'Phone'"></label>
                 <div class="error field-error zero-starting-error d-none">Zero not allowed in the beginning</div>
             </div>
