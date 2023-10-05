@@ -594,14 +594,14 @@
                             //showLoader: true,
                             data:{number:numbercheck},
                             success: function(data){
-                                // console.log(data);
-                                // if (data.is_error ) {
-                                //     var msg = data.message;
-                                //     displayLockNumberModal(msg);
-                                //     return false;
-                                // } else {
+                                console.log(data);
+                                if (data.is_error ) {
+                                    var msg = data.message;
+                                    displayLockNumberModal(msg);
+                                    return false;
+                                } else {
                                     addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
-                                // }
+                                }
 
                             }
                         });
