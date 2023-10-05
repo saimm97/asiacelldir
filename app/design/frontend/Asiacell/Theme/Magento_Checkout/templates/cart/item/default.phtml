@@ -54,8 +54,8 @@ $checkForLabel='';
                                 $checkForLabel != 'sim type' &&
                                 $checkForLabel != 'verification type' &&
                                 $checkForLabel != 'verification level' &&
-                                $checkForLabel != 'additional sim numbers' && 
-                                $checkForLabel != 'sim cat id' && 
+                                $checkForLabel != 'additional sim numbers' &&
+                                $checkForLabel != 'sim cat id' &&
                                 $checkForLabel != 'class id'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
@@ -71,7 +71,7 @@ $checkForLabel='';
                                             <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
-                                        <?php } ?>                                    
+                                        <?php } ?>
                                     <?php endif; ?>
 
                                 </dd>
@@ -97,7 +97,7 @@ $checkForLabel='';
             </td>
             <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
         </tr>
-      
+
 
     <?php }else{ ?>
         <tr class="item-info">
@@ -220,6 +220,11 @@ $checkForLabel='';
 
 <script>
     require(["jquery"],function($){
+
+        window.checkoutConfig.priceFormat.precision=0;
+        window.checkoutConfig.priceFormat.requiredPrecision=0;
+        window.LOCALE='en-US'
+
    var checkcart='<?php echo $addedProduct; ?>';
    console.log(checkcart);
    if (checkcart == 'number') { $(".cart-wrap-container").addClass("with-sim"); $("#shopping-cart-table").addClass("simcardsection"); $("#shopping-cart-table").removeClass("addedproduct"); }else{ $(".cart-wrap-container").removeClass("with-sim"); $("#shopping-cart-table").addClass("addedproduct"); $("#shopping-cart-table").removeClass("simcardsection"); }
