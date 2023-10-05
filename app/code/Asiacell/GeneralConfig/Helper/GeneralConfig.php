@@ -30,6 +30,9 @@ class GeneralConfig extends AbstractHelper
     const PRODUCTION_URL = 'asiacell_general_configuration/general_configuration/production_url';
     const SANDBOX_URL = 'asiacell_general_configuration/general_configuration/sandbox_url';
 
+    const ELITE_SIM_TEXT = 'asiacell_simpurchase/translation/elite_sim_text';
+    const YOOZ_SIM_TEXT = 'asiacell_simpurchase/translation/yooz_sim_text';
+
     /**
      * @var WriterInterface
      */
@@ -177,6 +180,22 @@ class GeneralConfig extends AbstractHelper
         } else {
             return 'OTHER DEVICE';
         }
+    }
+
+    /**
+     * Return the text for Elite
+     */
+    public function getEliteSimText()
+    {
+        return $this->scopeConfig->getValue(self::ELITE_SIM_TEXT, ScopeInterface::SCOPE_STORE);
+    }
+
+    /**
+     * Return the text for Yooz
+     */
+    public function getYoozSimText()
+    {
+        return $this->scopeConfig->getValue(self::YOOZ_SIM_TEXT, ScopeInterface::SCOPE_STORE);
     }
 
     /**
