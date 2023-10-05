@@ -120,6 +120,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                                maxlength="10">
                     <label for="swap-number" class="label"><span><?= $escaper->escapeHtml(__('SIM NUMBER TO BE SWAPPED')) ?></span></label>
                 </div>
+                <p class='swapBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                 <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label> <br>
                 <small class='swapNumberEmptyError custom-form-validation'><?=__("This is a required field") ?></small>
                 <small class='swapNumberFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
@@ -389,6 +390,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                                 <label for="telephone" class="label">
                                     <span><?= __("Telephone") ?></span>
                                 </label>
+                                <p class='telBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                                 <small class='telephoneEmptyError custom-form-validation'><?=__("This is a required field.") ?></small>
                                 <small class='telephoneFormatError custom-form-validation'><?= __("Digits Allowed Only") ?></small>
                                 <small class='telephoneLengthError custom-form-validation'><?= __("Telephone Digits Length should be 10") ?></small>
