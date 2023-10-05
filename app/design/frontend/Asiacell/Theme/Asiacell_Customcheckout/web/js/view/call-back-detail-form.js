@@ -50,11 +50,7 @@ define([
         $(document).on("click",'.close1', function(){
              $(this).closest("span.upload-doc-set").find("input[name='attachment1']").val("");
         });
-        if (isCustomerLoggedIn) {
-            $('#entry-phone').prop('disabled', true);
-        } else {
-            $('#entry-phone').prop('disabled', false);
-        }
+
         $(document).on("input", '#entry-phone', function () {
             $(".zero-starting-error").addClass('d-none');
             let inputValue = $(this).val();

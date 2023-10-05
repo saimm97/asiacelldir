@@ -30,6 +30,12 @@ if ($helper->getPageLayout() == 2) {
         font-family: 'IRANYekanRd Regular', sans-serif;
         padding-top: 10px;
     }
+
+    .custom-form-validation{
+        color: #e02b27;
+        font-size: 1.2rem;
+        display: none;
+    }
 </style>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box vendorotpsection" id="otp_wrap" style="display: none;">
@@ -105,7 +111,7 @@ if ($helper->getPageLayout() == 2) {
                     <input type="text" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" id="mobile_number" min="10" maxlength="10" name="mobile_number" value="" title="<?= $escaper->escapeHtml(__('Owner Mobile Number')) ?>" class="input-text required-entry" data-validate="{required:true}" autocomplete="off" aria-required="true">
                     <input type="hidden" id="country_code" name="country_code" value="964">
                     <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
-                    <p class='zeroBeginningError custom-form-validation d-none'><?= __("Zero not allowed in the beginning") ?></p>
+                    <p class='zeroBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                     <div class="available message" id="check"></div>
                 </div>
 

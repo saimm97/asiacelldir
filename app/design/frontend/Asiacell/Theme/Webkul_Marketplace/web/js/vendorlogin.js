@@ -17,6 +17,9 @@ define([
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
 
+
+
+
         $('#email').on('keyup', function() {
             if($(this).val().length == 0) {
                 $('.iti__flag-container').css('display', 'none');
@@ -91,7 +94,7 @@ define([
                     $(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();
-                    
+
                     checkSeller();
 
                 }
@@ -104,6 +107,17 @@ define([
             $("#pass").attr("type", type);
         });
         $(document).ready(function() {
+            $(".numberBeginningError").css('display','none')
+            $(".vendor-login-number-field").on("input", function() {
+                $(".numberBeginningError").css('display','none')
+                let inputValue = $(this).val();
+                if (inputValue.startsWith('0')) {
+                    $(".numberBeginningError").css('display','block')
+                    inputValue = inputValue.substring(1);
+                    $(this).val(inputValue);
+                }
+            });
+
             $("#otp-send").click(function(e) {
                 e.preventDefault();
                 $('#email-error').hide();
@@ -434,7 +448,7 @@ define([
         function otpreset() {
             //alert("coming here");
             var mobilenumber = jQuery('#email').val();
-            var countrycode = jQuery("#country_code").val();      
+            var countrycode = jQuery("#country_code").val();
             var otpreseturl=url.build('user/account/resetotp');
             var ajaxRequest = jQuery.ajax({
                 type: 'POST',
@@ -454,7 +468,7 @@ define([
                     }
                 },
                 error: function(result) {
-                    
+
                 }
             });
          }
@@ -497,7 +511,7 @@ define([
                                 if (result.newcustomer == 'true') {
                                     var type ="mobile";
                                     var Register=$.mage.__('Register');
-                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;  
+                                    var mobileredirect =url.build('customer/account/create/')+ "?type=" + type+ "&value=" + mobile_number+ "&verified=" + result.verified;
                                     $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>'+Register+'</a>');
                                     $(".reg-link-mob").css("display", "block");
                                 }else{

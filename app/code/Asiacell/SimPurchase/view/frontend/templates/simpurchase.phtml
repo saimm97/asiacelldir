@@ -50,6 +50,7 @@
     }
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+    $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
 ?>
 
 <aside role="dialog" id="lock-number-modal" class="modal-popup confirm" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
@@ -122,9 +123,9 @@
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
                                                             <?php if (str_contains(strtolower($sCategory['name']), "yooz")): ?>
-                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__('Yooz SIM Free SIM ')) ?></span>
+                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php elseif (str_contains(strtolower($sCategory['name']), 'elite')): ?>
-                                                                <span class="price label elite-label"><?= $block->escapeHtml(__('Elite postpaid sim stand out and be special ')) ?></span>
+                                                                <span class="price label elite-label"><?= $block->escapeHtml(__($generalConfigHelper->getEliteSimText())) ?></span>
                                                             <?php else: ?>
                                                                 <span class="price"><?=$simPriceWithCurrency?></span>
                                                             <?php endif; ?>
@@ -232,7 +233,7 @@
                                             <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
                                             <div class="error field-error contact-same-error d-none"><?= $block->escapeHtmlAttr(__('Contact number and new number cannot be same')); ?></div>
-                                            <div class="error field-error zero-starting-error d-none"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
+                                            <div class="error field-error zero-starting-error"><?= $block->escapeHtmlAttr(__("Zero not allowed in the beginning")); ?></div>
                                         </div>
                                         <div class="payment_method purchase_options" style="display:none;">
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>

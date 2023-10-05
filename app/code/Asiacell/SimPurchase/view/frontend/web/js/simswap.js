@@ -7,6 +7,30 @@ require([
 ],function($,urlBuilder){
     "use strict";
 
+    $(document).ready(function(){
+        $(".swapBeginningError").css('display','none')
+        $("#swap-number").on("input", function() {
+            $(".swapBeginningError").css('display','none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".swapBeginningError").css('display','block')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+        });
+
+        $(".telBeginningError").css('display','none')
+        $("#telephone").on("input", function() {
+            $(".telBeginningError").css('display','none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".telBeginningError").css('display','block')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+        });
+    })
+
     $('#country').addClass('form-floating');
 
     $('#home-delivery').click(function() {

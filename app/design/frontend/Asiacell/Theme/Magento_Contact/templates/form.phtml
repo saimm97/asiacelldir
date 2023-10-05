@@ -12,6 +12,13 @@
 
 $viewModel = $block->getViewModel();
 ?>
+<style>
+    .custom-form-validation{
+        color: #e02b27;
+        font-size: 1.2rem;
+        display: none;
+    }
+</style>
 <form class="form contact"
       action="<?= $block->escapeUrl($block->getFormAction()) ?>"
       id="contact-form"
@@ -61,6 +68,7 @@ $viewModel = $block->getViewModel();
                        minlength="10"
                        data-validate="{required:true, 'validate-number':true}"
                        type="tel" />
+                <p class='mobileBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
             </div>
         </div>
         <div class="field comment required">
@@ -89,6 +97,24 @@ $viewModel = $block->getViewModel();
         </div>
     </div>
 </form>
+
+
+<script>
+    require(['jquery'], function($) {
+        $(".mobileBeginningError").css('display','none')
+        $("#telephone").on("input", function() {
+            $(".mobileBeginningError").css('display','none')
+            let inputValue = $(this).val();
+            if (inputValue.startsWith('0')) {
+                $(".mobileBeginningError").css('display','block')
+                inputValue = inputValue.substring(1);
+                $(this).val(inputValue);
+            }
+        });
+    });
+
+</script>
+
 <script type="text/x-magento-init">
     {
         "*": {
