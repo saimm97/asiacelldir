@@ -5,7 +5,7 @@
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
-namespace AsiacellGeneralConfig\Model;
+namespace Asiacell\GeneralConfig\Model;
 
 use Magento\Framework\Exception\FileSystemException;
 use Magento\Framework\App\Filesystem\DirectoryList;
