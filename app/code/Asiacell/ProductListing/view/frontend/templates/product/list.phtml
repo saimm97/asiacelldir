@@ -29,17 +29,7 @@ $sticerUrl= $mediaUrl."catalog/sticker.jpg";
 
 /** @var \Magento\Catalog\Helper\Output $_helper */
 $_helper = $block->getData('outputHelper');
-foreach ($_productCollection as $_product)
-if($_product->getData()['sku']=='online-payment-recharge'){
-    $currentStoreCode = $storeManager->getStore()->getCode();
-    $targetUrl = $categoryId->getTargetUrlBySku($_product->getData()['sku'],$currentStoreCode);
-
-}
-
 ?>
-
-
-
 
 
 
