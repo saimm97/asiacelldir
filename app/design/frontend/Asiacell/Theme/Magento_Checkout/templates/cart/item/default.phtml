@@ -18,7 +18,7 @@ $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinima
 $checkForLabel='';
 ?>
 <?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data'); ?>
-<?php if ($_options = $block->getOptionList()): ?>
+<?php if ($_options = $block->getOptionList()): ?><?php //echo "<pre>"; print_r($block->getOptionList()); ?>
     <?php foreach ($_options as $_option): ?>
         <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option);
         $checkForLabel = strtolower($block->escapeHtml($_option['label']));
@@ -150,7 +150,7 @@ $checkForLabel='';
                 <?php if ($addInfoBlock): ?>
                     <?= $addInfoBlock->setItem($_item)->toHtml() ?>
                 <?php endif; ?>
-                <a href="<?php echo $this->getBaseUrl().'checkout/cart/configure/id/'.$_item->getId().'/product_id/'.$product->getId(); ?>" id="pro_id"><?= __("Edit") ?></a>
+                <a href="<?php echo $this->getBaseUrl().'checkout/cart/configure/id/'.$_item->getId().'/product_id/'.$product->getId().'/update/true/'; ?>" id="pro_id"><?= __("Edit") ?></a>
             </div>
         </td>
         <?php if ($_visible): ?>
