@@ -282,7 +282,8 @@ define([
             };
             $( "input[type='radio']" ).css( "display", "block" );
             modal(options, $('#modalregister'));
-            $("#modalregister").modal("openModal");
+            //$("#modalregister").modal("openModal");
+            window.location.href =  $('#accountUrl').val() ;
         });
         $('.check_otp1').click(function(e) {
             $(".error").remove();
