@@ -29,8 +29,17 @@ $sticerUrl= $mediaUrl."catalog/sticker.jpg";
 
 /** @var \Magento\Catalog\Helper\Output $_helper */
 $_helper = $block->getData('outputHelper');
+foreach ($_productCollection as $_product)
+if($_product->getData()['sku']=='online-payment-recharge'){
+    $currentStoreCode = $storeManager->getStore()->getCode();
+    $targetUrl = $categoryId->getTargetUrlBySku($_product->getData()['sku'],$currentStoreCode);
+
+}
 
 ?>
+
+
+
 
 
 
@@ -84,6 +93,18 @@ $_helper = $block->getData('outputHelper');
          ?>
 
             <li class="item product product-item">
+                <?php
+                if ($_product->getData()['sku'] == 'online-payment-recharge') {
+                    $currentStoreCode = $storeManager->getStore()->getCode();
+                    $targetUrl = $categoryId->getTargetUrlBySku($_product->getData()['sku'], $currentStoreCode);
+                    $productUrl = $targetUrl;
+                    $targetAttribute = 'target="_blank"';
+                } else {
+                    // Use the default product URL and no target attribute
+                    $productUrl = $_product->getProductUrl();
+                    $targetAttribute = '';
+                }
+                ?>
                 <div class="product-item-info"
                      id="product-item-info_<?= /* @noEscape */ $_product->getId() ?>"
                      data-container="product-<?= /* @noEscape */ $viewMode ?>">
@@ -98,16 +119,20 @@ $_helper = $block->getData('outputHelper');
                     <?php if ($_product->getIsInstallment()) {?>
                         <div class="sticker-img"><img src="<?php echo $sticerUrl; ?>"></div>
                     <?php } ?>
-                    <a href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>"
+
+                    <a href="<?=$productUrl?>"
                        class="product photo product-item-photo"
+                    <?= $targetAttribute ?>
                        tabindex="-1">
                         <?= $productImage->toHtml() ?>
                     </a>
                     <div class="product details product-item-details">
                         <?php $_productNameStripped = $block->stripTags($_product->getName(), null, true); ?>
+
+
                         <strong class="product name product-item-name">
                             <a class="product-item-link"
-                               href="<?= $escaper->escapeUrl($_product->getProductUrl()) ?>">
+                               href="<?= $escaper->escapeUrl($productUrl) ?>" <?= $targetAttribute ?>>
                                 <?=/* @noEscape */ $_helper->productAttribute($_product, $_product->getName(), 'name')?>
                             </a>
                         </strong>
@@ -140,12 +165,14 @@ $_helper = $block->getData('outputHelper');
                                                    /* @noEscape */ $postParams['data'][Action::PARAM_NAME_URL_ENCODED]
                                                     ?>">
                                             <?= $block->getBlockHtml('formkey') ?>
+                                            <?php if($_product->getData()['sku']!='online-payment-recharge'):?>
                                             <button type="submit"
                                                     title="<?= $escaper->escapeHtmlAttr(__('Add to Cart')) ?>"
                                                     class="action tocart primary"
                                                     disabled>
                                                 <span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
                                             </button>
+                                            <?php endif; ?>
                                         </form>
                                     <?php else:?>
                                         <?php if ($_product->isAvailable()):?>
