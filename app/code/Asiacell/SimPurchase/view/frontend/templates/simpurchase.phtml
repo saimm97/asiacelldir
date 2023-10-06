@@ -389,6 +389,7 @@
         var discountPrice = parseInt(0);
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
+            var isRegularLine = false;
             $('#country').addClass('form-control');
             $(".zero-starting-error").addClass('d-none')
 
@@ -464,6 +465,7 @@
                 //$(this).find('.sp_order_summary .product-main-price').show();
             });
             $(document).on('click','.number_options_buttons button',function(){
+                isRegularLine = false;
                 $('.number_options_buttons button.active').removeClass('active');
                 $(this).addClass('active');
                 var btntext = $(this).text();
@@ -527,17 +529,27 @@
             });
 
             $(document).on('click','.sp_continue',function(){
+                var text;
                 var btntext = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").text();
                 var names_arr = ['6','8','13600'];
-                var text = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").attr("data-value").toString();
+                var textData = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").attr("data-value");
+                if (textData) {
+                    text = textData.toString();
+                }
                 if ($.inArray(text, names_arr) >= 0) {
                     $('.radio_options .reserve_radio').hide();
-                    $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
-                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                    //$(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
+                    //$(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                    isRegularLine = true;
                 } else {
                     $('.radio_options .reserve_radio').show();
+                    isRegularLine = false;
                 }
-                $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                if (isRegularLine) {
+                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                } else {
+                    $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                }
                 /* if (btntext.toLowerCase().indexOf('regular') != -1) {
                     $('.radio_options .reserve_radio').hide();
                     $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
