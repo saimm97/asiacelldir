@@ -176,7 +176,6 @@ class ReservationApiForFailedReservation
                             $order->setReservationJsonResponse($response);
                             $order->save();
                             
-                            $orderData = $this->_orderFactory->create()->loadByIncrementId($order->getIncrementId());
                             if ($error) {
                                 $this->saveLog($error);
                             } else {
@@ -184,9 +183,10 @@ class ReservationApiForFailedReservation
                                     $responseDataDecoded = json_decode($response);
                                     $this->saveLog($responseDataDecoded);
                                     if ($responseDataDecoded->resultcode == '0') {
-                                        $orderData->setIsFailedReservation(false);
-                                        $orderData->save();
-                                        $this->_generalConfigHelper->prepareTalabatiApiRequest($orderData, $msisdn);
+                                        $order->setIsFailedReservation(false);
+                                        $order->save();
+                                        $this->saveLog("Calling Talabati");
+                                        $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
                                     }
                                 }
                             }
