@@ -29,9 +29,10 @@ class GeneralConfig extends AbstractHelper
     const ENVIRONMENT_MODE = 'asiacell_general_configuration/general_configuration/environment';
     const PRODUCTION_URL = 'asiacell_general_configuration/general_configuration/production_url';
     const SANDBOX_URL = 'asiacell_general_configuration/general_configuration/sandbox_url';
-
-    const ELITE_SIM_TEXT = 'asiacell_simpurchase/translation/elite_sim_text';
-    const YOOZ_SIM_TEXT = 'asiacell_simpurchase/translation/yooz_sim_text';
+    const ELITE_SIM_TEXT = 'asiacell_simpurchase/elite_sim/elite_sim_text';
+    const ELITE_SIM_CATEGORY_ID = 'asiacell_simpurchase/elite_sim/elite_sim_category_id';
+    const YOOZ_SIM_TEXT = 'asiacell_simpurchase/yooz_sim/yooz_sim_text';
+    const YOOZ_SIM_CATEGORY_ID = 'asiacell_simpurchase/yooz_sim/yooz_sim_category_id';
 
     /**
      * @var WriterInterface
@@ -183,7 +184,7 @@ class GeneralConfig extends AbstractHelper
     }
 
     /**
-     * Return the text for Elite
+     * Return the text for Elite Sim Tab
      */
     public function getEliteSimText()
     {
@@ -191,11 +192,27 @@ class GeneralConfig extends AbstractHelper
     }
 
     /**
-     * Return the text for Yooz
+     * Return the Elite Postpaid Sim Category Id
+     */
+    public function getEliteSimCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::ELITE_SIM_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the text for Yooz Sim Tab
      */
     public function getYoozSimText()
     {
         return $this->scopeConfig->getValue(self::YOOZ_SIM_TEXT, ScopeInterface::SCOPE_STORE);
+    }
+
+    /**
+     * Return the Yooz Postpaid Sim Category Id
+     */
+    public function getYoozSimCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::YOOZ_SIM_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
