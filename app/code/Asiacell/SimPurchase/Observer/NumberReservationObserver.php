@@ -118,20 +118,11 @@ class NumberReservationObserver implements ObserverInterface
         $payment = $quote->getPayment();
         if ($payment->getMethod() != 'online_payment_cc_dc') {
             try {
-                $quoteItemsData=[];
                 foreach ($quoteItems as $quoteItem) {
                     $categoryIds = $quoteItem->getProduct()->getCategoryIds();
                     $simPurchaseCatId = $this->_simPurchaseHelperData->getSPCatId();
                     $category = $this->_categoryFactory->create()->load($simPurchaseCatId);
                     $subCategories = $category->getChildrenCategories();
-                    $quoteItemsData[]=array(
-                        "id"=> $quoteItem->getProductId(),
-                        "name"=>$quoteItem->getName(),
-                        "details"=>$quoteItem->getProduct()->getDescription(),
-                        "unit_price"=>$quoteItem->getPrice(),
-                        "quantity"=>(int)$quoteItem->getQty(),
-                        "total_price"=> $quoteItem->getPrice()*(int)$quoteItem->getQty(),
-                    );
                     $this->saveLog('AdditionalOptions');
 
                     if (count($subCategories) > 0) {
