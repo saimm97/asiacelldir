@@ -30,9 +30,14 @@
         <!-- /ko -->
 
         <!-- ko if: element.notice -->
-            <div class="field-note" data-bind="attr: { id: element.noticeId }">
+            <div class="field-notice" data-bind="attr: { id: element.noticeId }">
                 <span data-bind="text: element.notice"></span>
             </div>
+        <!-- /ko -->
+        <!-- ko if: element.hint -->
+        <div class="text-nowrap number-hint" data-bind="attr: { id: element.hintId }">
+            <span data-bind="text: element.hint"></span>
+        </div>
         <!-- /ko -->
 
         <!-- ko if: element.error() -->
