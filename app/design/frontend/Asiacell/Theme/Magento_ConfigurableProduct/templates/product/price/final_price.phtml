@@ -115,7 +115,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
                     <?php endif?>
                 <?php endif; ?>
             </td>
-            <?php if (count($allProducts) > 0 && $addtocart = 'show'): ?>
+            <?php if (count($allProducts) > 0 && $addtocart == 'show'): ?>
                 <td>
                     <?php $buttonTitle = __('Add to Cart'); ?>
                     <div class="actions main-product-addtocart d-none">
@@ -129,7 +129,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
                 </td>
             <?php endif; ?>
             </tr>
-            <?php if (count($allProducts) <= 0 && $addtocart = 'show'): ?>
+            <?php if (count($allProducts) <= 0 && $addtocart == 'show'): ?>
                 <tr class="asiacell-configurable-single-product">
                     <td colspan="3">
                         <?php $buttonTitle = __('Add to Cart'); ?>
