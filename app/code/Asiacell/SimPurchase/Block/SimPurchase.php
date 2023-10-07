@@ -14,6 +14,7 @@ use Magento\Catalog\Model\ProductRepository;
 use Magento\Catalog\Helper\Output as CatalogHelper;
 use Magento\Catalog\Model\CategoryFactory;
 use Magento\Directory\Model\Currency;
+use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 
 /**
  * Simpurchase class
@@ -42,6 +43,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
      */
     protected $categoryFactory;
 
+    protected $categoryCollectionFactory;
     /**
      * @param Context $context
      * @param SimPurchaseData $helperData
@@ -57,7 +59,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         ProductRepository $productRepository,
         CatalogHelper $catalogHelper,
         CategoryFactory $categoryFactory,
-         Currency $currency,
+        Currency $currency,
+        CategoryCollectionFactory $categoryCollectionFactory,
         array $data = []
     ) {
         $this->helperData = $helperData;
@@ -66,6 +69,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $this->catalogHelper = $catalogHelper;
         $this->categoryFactory = $categoryFactory;
         $this->currency = $currency;
+        $this->categoryCollectionFactory=$categoryCollectionFactory;
         parent::__construct($context, $data);
     }
 
@@ -155,6 +159,29 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $subcats;
     }
 
+    public function getAsiacellProductsSubCats()
+    {
+        $catName = 'Asiacell Products';
+        $catId = $this->getCatId($catName);
+        $asiacellProducts = [];
+        if($catId != '')
+        {
+            $category = $this->categoryFactory->create()->load($catId);
+            $c = 0;
+            $productCol = $category->getProductCollection()->addAttributeToSelect('*');
+            foreach($productCol as $pro)
+            {
+                $pId = $pro->getId();
+                if($pId != '')
+                {
+                    $asiacellProducts[$c] = $this->getSimPurchaseProductdetails($pId);
+                }
+                $c++;
+            }
+        }
+        return $asiacellProducts;
+    }
+
     /**
      * Get details of sim
      */
@@ -172,6 +199,14 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $productData["vat"] = 12;
         $productData["shortdescription"] = $product->getShortDescription();
         $productData["description"] = $pDescription;
+        $productData["sku"] = $product->getSku();
         return $productData;
+    }
+
+    public function getCatId($catName){
+        $categoryCollection = $this->categoryCollectionFactory->create();
+        $categoryCollection->addAttributeToFilter('name', $catName);
+        $categoryCollection->setPageSize(1);
+        return $categoryCollection->getFirstItem()->getId();
     }
 }
