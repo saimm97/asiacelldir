@@ -216,6 +216,23 @@ class GeneralConfig extends AbstractHelper
     }
 
     /**
+     * Get customer name
+     * 
+     * @return string
+     */
+    public function getCustomerName()
+    {
+        $firstName = $this->_customerSession->getFirstname();
+        $lastName = $this->_customerSession->getLastname();
+
+        $fullName = $firstName;
+        if ($lastName != '') {
+            $fullName = $fullName.' '.$lastName;
+        }
+        return $fullName;
+    }
+
+    /**
      * Get customer phone number
      * 
      */
@@ -242,19 +259,6 @@ class GeneralConfig extends AbstractHelper
         //$msisdn = '9647701180504';
         //echo $msisdn;;exit;
         return $msisdn;
-    }
-
-    /**
-     * Print log
-     * 
-     * @return void
-     */
-    public function saveLog($data)
-    {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/generateToken.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('Token Authentication Data => ' . print_r($data, true));
     }
 
     public function callAPIRequest($apiurl, $api_request = '')
@@ -387,7 +391,6 @@ class GeneralConfig extends AbstractHelper
         $sellerId = '';
         $ownerId = '';
         $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
-        $this->saveLog($marketplaceProduct->getData());
         foreach ($marketplaceProduct as $value) {
             $sellerId = $value['seller_id'];
             if (isset($value['owner_id'])) {
@@ -410,13 +413,21 @@ class GeneralConfig extends AbstractHelper
         $orderSubTotal = 0;
         $isOtherVendor = '';
         $isTelecomProduct = false;
+        $this->saveTalabatiLog("prepareTalabatiApiRequest");
+        $this->saveTalabatiLog("Order Id");
+        $this->saveTalabatiLog($order->getIncrementId());
+        $this->saveTalabatiLog("shipping method");
+        $this->saveTalabatiLog($shippingMethod);
         if($shippingMethod=='delivery_fee_delivery_fee'){
             foreach ($order->getAllVisibleItems() as $quoteItem) {
+                $this->saveTalabatiLog("quote item");
                 $isOtherVendor = $this->isOtherVendor($quoteItem);
                 if (!$isOtherVendor) {
+                    $this->saveTalabatiLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->validatePostData($additionalOptions);
                     if ($validatePostData) {
+                        $this->saveTalabatiLog("validate post data");
                         $isTelecomProduct = true;
                         $productName = $quoteItem->getName();
                         if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
@@ -463,6 +474,8 @@ class GeneralConfig extends AbstractHelper
                                 "total_price"=> $unit_price*(int)$qty,
                             );
                             $orderSubTotal+= $unit_price*(int)$qty;
+                            $this->saveTalabatiLog("Quote Item Data");
+                            $this->saveTalabatiLog($quoteItemsData);
                         }
                     } else {
                         if ($quoteItem){
@@ -485,13 +498,17 @@ class GeneralConfig extends AbstractHelper
             }
 
             if ($shippingMethod=='delivery_fee_delivery_fee'){
+                $this->saveTalabatiLog("delivery_fee_delivery_fee");
                 if (!$isOtherVendor) {
+                    $this->saveTalabatiLog("isOtherVendor");
                     if ($isTelecomProduct) {
+                        $this->saveTalabatiLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                            $this->saveTalabatiLog("getIsFailedReservation");
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
                     }
                 }
             }
@@ -503,11 +520,12 @@ class GeneralConfig extends AbstractHelper
      */
     public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn)
     {
+        $this->saveTalabatiLog("talabatiApiRequst");
         $quoteItems = json_encode($quoteItemsData);
         $date = $this->_dateTime->date('Y-m-d');
         $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +3 days"));
         $expected_delivery = $this->expectedDeliveryDate($nextdate);
-        $this->saveLog("expected_delivery".$expected_delivery);
+        $this->saveTalabatiLog("expected_delivery".$expected_delivery);
         $hostURL = $this->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
         $deliveryRequestAPI = $hostURL.$reservationAPI;
@@ -534,7 +552,7 @@ class GeneralConfig extends AbstractHelper
             "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
             "expected_delivery_datetime":"'.$expected_delivery.'",
             "reference_point":"",
-            "customer_name":"'.$this->_simPurchaseHelperData->getCustomerName().'",
+            "customer_name":"'.$this->getCustomerName().'",
             "customer_msisdn":"'.$msisdn.'",
             "operator_id":"077",
             "operator_name":"ASIACELL",
@@ -545,14 +563,14 @@ class GeneralConfig extends AbstractHelper
             "channelid": "ASIAMALL"
         }';
         $orderTotal = $orderSubTotal+$order->getShippingAmount();
-        $this->saveLog("Request Data Json");
-        $this->saveLog($requestDataJson);
-        $this->saveLog("Request API");
-        $this->saveLog($deliveryRequestAPI);
+        $this->saveTalabatiLog("Request Data Json");
+        $this->saveTalabatiLog($requestDataJson);
+        $this->saveTalabatiLog("Request API");
+        $this->saveTalabatiLog($deliveryRequestAPI);
         
         $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
-        $this->saveLog("Response Data Json");
-        $this->saveLog($deliverResponse);
+        $this->saveTalabatiLog("Response Data Json");
+        $this->saveTalabatiLog($deliverResponse);
 
         if ($deliverResponse) {
             $responseDataDecoded = json_decode($deliverResponse);
@@ -638,7 +656,20 @@ class GeneralConfig extends AbstractHelper
      */
     public function saveLogDelivery($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/OrderDetailsRequest.txt');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VanityOrderDetailsRequest.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveTalabatiLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/TalabatiDeliveryRequest.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));
