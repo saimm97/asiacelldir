@@ -509,6 +509,7 @@ define([
                 setShippingInformationAction().done(
                     function () {
                         stepNavigator.next();
+                        $('#update-custom-total').trigger('click');
                     }
                 );
             }
