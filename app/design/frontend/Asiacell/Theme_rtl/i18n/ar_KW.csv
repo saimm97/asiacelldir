@@ -15317,141 +15317,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Please enter a date from the past.","Please enter a date from the past.",lib,web
 "custom.definition","custom.definition",lib,web
 "component.behaviours","component.behaviours",lib,web
-Price Filter,فلتەری نرخ
-High to Low,لە سەرتا تا لە خوێندنەوە
-Low to High,لە خوێندنەوە تا لە سەرتا
-Back to Top,گەڕانەوە بۆ سەرەوە
-All Devices,هەموو ئامرازەکان
-Color,ڕەنگ
-Features,تایبەتمەندیەکان
-Format,شێواز
-Purpose,ئەویش
-Storage,تخزینەکان
-Online Exclusive,تایبەتمەندییەکی تایبەت بۆ فرۆشتن لە ڕاگیراوە
-Show in-stock only,نیشاندانی تەنها کاڵاکانی لە کۆگای دەستپێکراو
-Subscribe for our Newsletter,بەشداری لە نیشانیاندنی ئەمانەوەی تازە
-Enter your email ID,ناونیشانی ئیمەیلەکەت بنووسە
-Catalogue,کاتالۆگ
-Mobile,مۆبایل
-Accessories,زیادکراوەکان
-Routers,ڕاوتەرەکان
-Mi-fi devices,ئامێری Mi-fi
-Lifestyle products,بەرهەمەکانی شێوازی ژیان
-Virtual products/digital vouchers,بەرهەمە مەجازییەکان/بۆنە دیجیتاڵییەکان
-B2B Products,بەرهەمەکانی B2B
-All Phones,هەموو تەلەفونەکان
-Don't Have an Account?,هیچ حسابێک نییە؟
-Register Here,تۆماربوون لێرە
-Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل
-Enter Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل بنووسە
-Vendor Profile Registration,تۆمارکردنی پرۆفایلی فرۆشەندەر
-Public Profile Registration,تۆمارکردنی پرۆفایلی عام
-Please Select a Profile Type Registration,تکایە جۆری پرۆفایلەکەت هەڵبژێرە بۆ تۆمارکردن
-You need to agree Asiacell's Terms and Conditions,پێویستە پەیوەندیمانی ئاسیاسێلەکە قبول بکەیت لەگەڵ شێوازەکان و ئەڵکەکان
-I agree with AsiaCell,من قبولم ئاسیاسێڵ
-Enter your mobile number or email to continue,ژمارەی مۆبایلەکەت یان ئیمەیلەکەت بنووسە بۆ پشتگوێ خستن
-Enter a valid mobile number to continue,ژمارەی مۆبایلی دروست بنووسە بۆ پشتگوێ خستن
-Send OTP,ناردنی کۆدی دەستنیشان (OTP)
-Register,تۆمارکردن
-Enter the OTP received on your mobile number,کۆدی دەستنیشانی ئەوەی کە لە ژمارەی مۆبایلەکەت داواکراوە بنووسە
-Verification PIN sent to,کۆدی دەستنیشانی پشتگوێی نێردرا بۆ
-Enter the PIN,کۆد بنووسە:
-VERIFY,پشتگوێی بکەوە
-Resend PIN,ناردنی کۆدی دواتر
-Verification Failed! Incorrect PIN,سەرکەوتوو نەبوو لە پشتگوێی دەستنیشانی! کۆدی نادرووستە
-Login Successfull,داخستن بە سەرکەوتووی داخرا
-Enter a Valid Email,تکایە ناونیشانی ئیمەیلەکەت دروست بنووسە
-Digits Allowed Only,تەنها ژمارەکان ڕێگەپێدراون
-Mobile Number Digits Length should be 7,پێویستە ژمارەی مۆبایلەکەت لە ٧ ژمارەبێت
-Enter Phone Number,ژمارەی مۆبایل بنووسە
-Enter Email,ئیمەیل بنووسە
-Enter Name,ناو بنووسە
-Enter a Valid Name,تکایە ناوی دروست بنووسە
-PHONE NUMBER,ژمارەی مۆبایل
-EMAIL,ئیمەیل
-NAME,ناو
-PASSWORD,تێپەڕەوشە
-CONFIRM PASSWORD,دڵنیاکردنەوەی تێپەڕەوشە
-Enter Password,تێپەڕەوشە بنووسە
-Confirm Password,دڵنیاکردنەوەی تێپەڕەوشە
-English,Kurdish
-EMAIL(OPTIONAL),ئیمەیل (ئاراستە)
-PHONE NUMBER(OPTIONAL),ژمارەی مۆبایل (ئاراستە)
-Buy Sim,خریدی سیمکرتەکە بکە
-Devices,ئامێرەکان
-Vendor Registration Form,فۆرمی تۆمارکردنی فرۆشەندەر
-Company Name,ناوی کۆمپانیا
-Owner First Name,ناوی یەکەمی خاوەندەکەر
-Owner Last Name,ناوی دروستی خاوەندەکەر
-Owner Mobile Number,ژمارەی مۆبایلی خاوەندەکەر
-Owner Email,ئیمەیلی خاوەندەکەر
-Type Of Firm,جۆری کۆمپانیا
-Validity of Registration (Date),ئامادەییەکی تۆمارکردن (بەروار)
-"Yes, I agree to",بەڵێ، من قبولم
-Shop URL For Your Marketplace Shop,ناونیشانی دوکانی تازەکانت لە ڕێگای ئینتەرنێت
-This field can't be Empty,ناتوانیت ئەم خانە بەتاڵ بگەیتە خاوەن
-Passwords don't match!,تێپەڕەوشەکان هاوشێوە نییە!
-Password should contain:,تێپەڕەوشە پێویستە دابین بووە:
-At least 8 characters,کمێک ٨ تیشەی تایبەتی هاتووە
-A Number,ژمارە
-A Special Character,پیتەی تایبەت
-An Alphabet,پیتەی ئەبجی
-seconds,چرکە
-EXPIRED,کاتێکی دواتر
-Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیل
-OTP has been sent again. Please Enter the OTP.,کۆدی دەستنیشانی نوێیەکی دواتر نێردرا. تکایە کۆدی دەستنیشان بنووسە.
-OTP expired.,کۆدی دەستنیشانی کاتێکیان تەواوبوو.
-Please enter a valid number.,تکایە ژمارەی دروست بنووسە.
-Thank you for registering with us.,سوپاس بۆ تۆمارکردنی تۆ لەگەڵ ئیمان.
-Enter the OTP received on your mobile number.,کۆدی دەستنیشانی کۆدی ناردووەکراوە لە ژمارەی مۆبایلەکەت بنووسە.
-Verification Failed!,سەرکەوتوو نەبوو لە پشتگوێی دەستنیشان!
-Incorrect PIN,کۆدی دەستنیشان هەڵەی نادرووست
-Verify,پشتگوێی بکەوە
-We need to verify you with a PIN number,پێویستە لە ژیانی تۆ دڵنیا بکرێیتەوە بە بەکارهێنانی کۆدی دەستنیشان
-Please enter a valid mobile number.,تکایە ژمارەی مۆبایلی دروست بنووسە.
-Enter a valid registered customer email,تکایە ناونیشانی ئیمەیلی دروست بنووسە بۆ کڕیاری تۆمارکراو
-Customer already registered with email,کریار پێشتر تۆمارکراوە بە بەکارهێنانی ئیمەیل
-Seller is not Approved,فرۆشەندەر پەسەند نەکراوە
-MOBILE NUMBER,ژمارەی مۆبایل
-Sending the OTP to your Mobile Number,ناردنی کۆدی دەستنیشان (OTP) بۆ ژمارەی مۆبایلی تۆ
-Type of Firm,جۆری کۆمپانیا
-"Yes, I agree to ",بەڵێ، من قبولم
-Already have account! click here to login,هەیەت حیوەڵی؟ کلیک لێرە بکە بۆ چوونەژوورەوە
-Mobile number avaliable,ژمارەی مۆبایل ئامادەیە
-Mobile number already exist,ژمارەی مۆبایل پێشتر هەبێت
-Congratulations! Shop name is available.,تۆ زۆریت! ناوی دوکان ئامادەیە.
-"Sorry! But this shop name is not available, please set another shop name.",ببورە! بەلێ، بەڵام ناوی دۆکانەکە ئامادەیە، تکایە ناوی دۆکانی تر دیاری بکە.
-Remove,لابردن
-5 Attachment (2 Mandatory),٥ پەیوەندی (٢ پێویستە)
-"allowed file type (pdf,doc,xls,docx) 2Mb",جۆری پەیوەندی داگرتن (pdf، doc، xls، docx) ٢Mb
-Change Number,گۆڕینی ژمارە
-Resend OTP,ناردنی کۆدی دەستنیشان (OTP) دواتر
-Otp has been sent again. Please Enter the Otp,کۆدی دەستنیشانی نوێیەکی دواتر نێردرا. تکایە کۆدی دەستنیشان بنووسە.
-You have entered a wrong code. Please try again,تۆ کۆدێکی هەڵە دانەیت. تکایە دووبارە هەول بەکرێت.
-Delivery Options,هەڵبژاردنەکانی نەووبوون
-Your Order Summary,پوختەی داواکاریت
-Your Cart,کارتی خۆت
-Your Details,وردەکاریت
-Explore More Offers,ئامرازی پشکنین
-English,Kurdish
-Explore More Offers,ئامرازی پشکنینی زیاتر
-Bag Total,کۆی کارت
-Edit,دەستکاری بکە
-Item(s),تایبەتمەندی (تایبەتمەندیەکان)
-OTP verified.,کۆدی دەستنیشان دڵنیابوو.
-You have entered a wrong code. Please try again.,تۆ کۆدی هەڵە دانەیت. تکایە دووبارە هەول بەکرێت.
-Thank you for choosing Asiacell,سوپاس بۆ هەڵبژاردنی ئاسیاسێڵ
-Your order has been placed,داواکاریت پێشکرا
-Order Received,داواکاری پێشکرا
-Status:,حاڵت:
-Click here to view the ordered product,کلیک لێرە بکە بۆ بینینی کاڵای داواکراو
-Your Reference Number is:,ژمارەی نووسینی توندیت هەیە:
-Log In,چوونەژوورەوە
-Wrong Password,تێپەڕەوشەی هەڵە
-Wrong Details,وردەکاری هەڵە
-Per Month,بەمانگەیەک
-Select number,ژمارەیەک هەڵبژێر
-Add to bag,زیادکردن بۆ کارت
 ENTER PERSONAL DETAILS,دانانی وردەکارییەکانی تایبەتی
 Sim number to be swapped,ژمارەی سیمکرتە بۆ گۆڕینی
 Digits Allowed Only,تەنها ژمارەکان ڕێگەپێدراون
@@ -15655,7 +15520,275 @@ to reset filter,بۆ ڕیزکردنی ڕیز
 We can't find products matching the selection.,.مەتوانین كاڵا يەكگرتە ناكريوە لەگەڵ هەڵبژاردنی دیاریكراو
 All Products,هەموو بەرهەمەکان
 Asiacell Products,منتجات آسياسيل
-Zero not allowed in the beginning,مصرف کردنی سفرۆک لە پێشووند ناچار
+Zero is not allowed at the beginning.,مصرف کردنی سفرۆک لە پێشووند ناچار
 Please enter a number like this 7xxxxxx,7xxxxxx تکایە ژمارەیەک بنووسەوە وەرەنامەکە بکەوە
 Swap Amount,لەبەرزکردنی بڕۆ
 Reservation Fee,
+
+Details,	وردەکاری
+Alert: No message defined for %s,	ئاگاداری: هیچ پەیامێک پێناسە نەکراوە بۆ ٪s
+Backup options,	بژاردەکانی کۆپی یەدەک
+Alert,	ئاگاداری
+Cancel,	هەڵوەشاندنەوە
+Ok,	باشه
+Insert Variable,	داخڵکردنی گۆڕاو
+Insert Widget,	داخڵکردنی ویجێت
+The widget %1 is no longer available. Select a different widget.,	ویجیتی ٪1 چیتر بەردەست نیە. ویجیتێکی جیاواز هەڵبژێرە
+No records found.,	هیچ تۆمارێک نەدۆزرایەوە.
+Recent items,	بابەتەکانی ئەم دواییە
+Show all...,	پیشاندانی هەمووی...
+Please enter a number greater 0 in this field.,	تکایە لە ژمارە 0 گەورەتر داخڵ بکە لەم خانەیەدا
+Please select one of each ratings above.,	تکایە یەکێک لە هەڵسەنگاندنەکانی سەرەوە هەڵبژێرە.
+Please specify URL.,	تکایە URL دیاری بکە.
+Method %s does not exist on jQuery.decorate,	شێوازی ٪s لەسەر jQuery.decorate بوونی نیە
+Close,	داخستن
+Next,	دواتر
+Previous,	پێشوو
+Please wait...,	تکایه چاوەڕوان بە...
+Loading...,	ئەپلۆدکردن...
+All %1,	هەموو ٪1
+more,	زیاتر
+Save,	هەڵگرتن
+Translate,	وەرگێڕان
+Submit,	ناردن
+Please enter {0} words or less.,	تکایە {0} وشە یان کەمتر داخڵ بکە.
+Please enter at least {0} words.,	تکایە لانی کەم {0} وشە داخڵ بکە.
+Please enter between {0} and {1} words.,	تکایە لە نێوان وشەی {0} و {1} داخڵ بکە.
+Letters or punctuation only please,	تەنها یان پیتەکان یان خاڵبەندی تکایە
+Letters, numbers, spaces or underscores only please,	پیتەکان، ژمارەکان، بۆشاییەکان یان تەنها ئەندەرسکۆر تکایە
+Letters only please,	تەنها پیتەکان تکایە
+No white space please,	تکایە بۆشایی سپی نییە
+No marginal white space please,	هیچ بۆشایییەکی سپی پەراوێز نییە تکایە
+Your ZIP-code must be in the range 902xx-xxxx to 905-xx-xxxx,	پێویستە زیپ کۆدەکەت لە مەودای 902xx-xxxx بۆ 905-xxxx بێت
+A positive or negative non-decimal number please,	تکایە ژمارەیەکی موجەب یان سالبی نا دەیی
+The specified vehicle identification number (VIN) is invalid.,	ژمارەی دیاریکراوی ناسنامەی ئۆتۆمبێل (VIN) کارا نیە.
+Please enter a correct date,	تکایە بەروارێکی دروست داخڵ بکە
+Please enter a valid time between 00:00 and 23:59,	تکایە کاتێکی دروست داخڵ بکە لە نێوان کاتژمێر 00:00 و 23:59
+Please enter a valid time, between 00:00 am and 12:00 pm,	تکایە کاتێکی گونجاو داخڵ بکە لە نێوان کاتژمێر 00:00 بەیانی و 12:00 نیوەڕۆ
+Please specify a valid phone number,	تکایە ژمارە تەلەفۆنێکی دروست دیاریبکە
+Please specify a valid mobile number,	تکایە ژمارە مۆبایلێکی دروست دیاریبکە
+Please enter at least {0} characters,	تکایە لانی کەم {0} کارەکتەر داخڵ بکە
+Please remove invalid characters: {0}.,	تکایە پیتە نادرووستەکان بسڕەوە: {0}.
+Please enter a valid credit card number.,	تکایە ژمارەیەکی دروستی کرێد کارت داخڵ بکە
+Please enter a valid IP v4 address.,	تکایە ناونیشانێکی دروستی IP v4 داخڵ بکە.
+Please enter a valid IP v6 address.,	تکایە ناونیشانێکی دروستی IP v6 داخڵ بکە.
+Invalid format.,	فۆرمات دروست نیە
+HTML tags are not allowed.,	تاگەکانی HTML ڕێگە پێدراو نین.
+Please select an option.,	تکایە بژاردەیەک هەڵبژێرە.
+Empty Value.,	بەهای بەتاڵ.
+Please use only letters (a-z or A-Z), numbers (0-9) or spaces only in this field.,	تکایە تەنها پیتەکان (a-z یان A-Z) ، ژمارەکان (0-9) یان بۆشاییەکان لەم خانەیەدا بەکاربهێنە.
+Please use only letters (a-z or A-Z), numbers (0-9) or underscore (_) in this field, and the first character should be a letter.,	تکایە تەنها پیتەکان (a-z یان A-Z)، ژمارەکان (0-9) یان ئەندەرسکۆر (_) لەم خانەیەدا بەکاربهێنە، و پێویستە کارەکتەری یەکەم پیت بێت.
+Please use only letters (a-z or A-Z), numbers (0-9), spaces and "#" in this field.,	تکایە تەنها پیتەکان بەکاربهێنە (a-z یان A-Z)، ژمارەکان (0-9)، بۆشایی و "#" لەم خانەیەدا.
+Please enter a valid phone number. For example (123) 456-7890 or 123-456-7890.,	تکایە ژمارە تەلەفۆنێکی دروست داخڵ بکە. بۆ نموونە (123) 456-7890 یان 123-456-7890.
+Please enter a valid fax number (Ex: 123-456-7890).,	تکایە ژمارە فاکسێکی دروست داخڵ بکە، نمونە (نمونە: 123-456-7890).
+Please enter a valid email address (Ex: johndoe@domain.com).,	تکایە ئیمەیڵێکی دروست داخڵ بکە (بۆ نمونە: johndoe@domain.com).
+Please enter 6 or more characters. Leading and trailing spaces will be ignored.,	تکایە 6 پیت یان زیاتر داخڵ بکە. بۆشایی پێشەوە و بۆشایی دواوە پشتگوێ دەخرێن
+Please enter 7 or more characters, using both numeric and alphabetic.,	تکایە 7 پیت یان زیاتر داخڵ بکە بە بەکارهێنانی هەردوو ژمارە و ئەلفوبێ.
+Minimum length of this field must be equal or greater than %1 symbols., Leading and trailing spaces will be ignored.	کەمترین درێژی ئەم خانەیە پێویستە یەکسان یان گەورەتر بێت لە ٪1 هێماکان. شوێنی سەرەکی و شوێنەکان پشتگوێ دەخرێن
+Minimum of different classes of characters in password is %1. Classes of characters:, Lower Case, Upper Case, Digits, Special Characters.	کەمترین گروپی جیاواز لە کارەکتەرەکان لە وشەی نهێنی ٪1 ــە. گروپی کارەکتەرەکان: پیتی بچوک، پیتی گەورە، ژمارەکان، پیتی تایبەت.
+Please enter a valid URL. Protocol is required (http://, https:// or ftp://).,	تکایە ناونیشانی URL ێکی دروست داخڵ بکە. پرۆتۆکۆل پێویستە (http://، https:// یان ftp://).
+Please enter a valid URL. For example http://www.example.com or www.example.com.,	تکایە URLێکی دروست داخڵ بکە. بۆ نموونە http://www.example.com یان www.example.com.
+Please enter a valid XML-identifier (Ex: something_1, block5, id-4).,	تکایە ناسێنەرێکی کارا ی XML داخڵ بکە (بۆ نمونە: ex: something_1، block5، id-4).
+Please enter a valid social security number (Ex: 123-45-6789).,	تکایە ژمارەی دەستەبەری کۆمەڵایەتی دروست داخڵ بکە (بۆ نمونە: 123-45-6789).
+Please enter a valid zip code (Ex: 90602 or 90602-1234).,	تکایە کۆدی پۆستی یاسایی داخڵ بکە: (بۆ نمونە: Ex: 90602 یان 90602-1234).
+Please use this date format: dd/mm/yyyy., For example 17/03/2006 for the 17th of March, 2006.	تکایە ئەم جۆرە بەروارە بەکاربهێنە: yyyy/mm/dd. بۆ نموونە 2006/03/17 بۆ ١٧ی ئازاری ٢٠٠٦
+Please enter a valid $ amount. For example $100.00.,	تکایە بڕێکی گونجاوی $داخڵ بکە. بۆ نموونە 100.00 دۆلار.
+Please enter a number 0 or greater in this field.,	تکایە ژمارە 0 یان زیاتر داخڵ بکە لەم خانەیەدا.
+Please enter a number greater than 0 in this field.,	تکایە ژمارەی زیاتر لە 0 لەم خانەیەدا داخڵ بکە.
+Please input a valid CSS-length (Ex: 100px, 77pt, 20em, .5ex or 50%).,	تکایە درێژییەکی کارای CSS داخڵ بکە (Ex: 100px، 77pt، 20em، .5ex یان 50٪).
+Please enter a valid number in this field.,	تکایە ژمارەیەکی دروست داخڵ بکە لەم خانەیەدا.
+The value is not within the specified range.,	بەهاکە لەناو مەودای دیاریکراودا نییە.
+Forbidden extensions has been used. Avoid usage of, 	ئێکستێنشنی قەدەغەکراو بەکاردەهێنرێت. خۆت بەدوور بگرە لە بەکارهێنانی..
+Please use letters only (a-z or A-Z) in this field.,	تکایە تەنها پیتەکان (a-z) یان A-Z بەکاربێنە لەم خانەیەدا.
+Please use only letters (a-z or A-Z) or numbers (0-9) in this field. No spaces or other characters are allowed.,	تکایە تەنها پیتەکان (a-z یان A-Z) یان ژمارەکان (0-9) لەم خانەیەدا بەکاربهێنە. ڕێگە بە هیچ بۆشایی و کارەکتەرێکی تر نادرێت.
+First character must be letter.,	دەبێت کارەکتەری یەکەم پیت بێت.
+Please enter a valid date.,	تکایە بەروارێکی دروست داخڵ بکە.
+Make sure the To Date is later than or the same as the From Date.,	دڵنیابە لەوەی بەرواری "تا" درەنگترە یان هەمان بەرواری "لە" یە.
+Please make sure your passwords match.,	تکایە دڵنیابە لەوەی کە وشەی نهێنییەکانت هاوشێوەن.
+Please enter a valid URL Key (Ex: "example-page", "example-page.html" or "anotherlevel/example-page").,	تکایە کلیلی URLی دروست داخڵ بکە (بۆ نمونە: "example-page"، "example-page.html" یان "anotherlevel/example-page").
+Please enter a valid zip code.,	تکایە زیپ کۆدێکی دروست داخڵ بکە.
+Please select one of the options above.,	تکایە یەکێک لە بژاردەکانی سەرەوە هەڵبژێرە.
+Please select State/Province.,	تکایە پارێزگا هەڵبژێرە.
+Please select a file.,	تکایە فایلێک هەڵبژێرە.
+The field isn't complete.,	خانەکە تەواو نییە.
+This is a required field.,	ئەمە خانەیە داواکراو نیە.
+Please select one of the options.,	تکایە یەکێک لە بژاردەکان هەڵبژێرە.
+Please enter a value less than or equal to %s.,	تکایە بەهایەکی کەمتر یان یەکسان بە ٪s داخڵ بکە.
+Please enter a value greater than or equal to %s.,	تکایە بەهایەکی گەورەتر یان یەکسان بە ٪s داخڵ بکە.
+Please enter valid email addresses, separated by commas. For example, johndoe@domain.com, johnsmith@domain.com.	تکایە ناونیشانی ئیمەیڵی یاسایی داخڵ بکە، جیاکراونەتەوە بە کۆما. بۆ نموونە، ,johndoe@domain.com، johnsmith@domain.com.
+Card type does not match credit card number.,	جۆری کارتەکە لەگەڵ ژمارەی کرێدت کارتەکە ناگونجێت.
+Credit card number does not match credit card type.,	ژمارەی کرێدت کارتەکە لەگەڵ جۆری کرێدت کارتەکە ناگونجێت.
+Incorrect credit card expiration date.,	بەرواری بەسەرچوونی کرێدت کارتەکە هەڵەیە.
+Please enter a valid credit card verification number.,	تکایە ژمارەیەکی دروستی پشتڕاستکردنەوەی کرێدت کارت داخڵ بکە.
+Please enter issue number or start date for switch/solo card type.,	تکایە ژمارەی دەرچوون یان بەرواری دەستپێکردنی جۆری کارتی سویچ/کارتی تاک داخڵ بکە.
+Please enter less or equal than %1 symbols.,	تکایە هێمای کەمتر یان یەکسان بە  ٪1 داخڵ بکە.
+Please enter more or equal than %1 symbols.,	تکایە هێمای زیاتر یان یەکسان داخڵ بکە لە ٪1 هێماکان.
+Please enter positive number in this field.,	تکایە ژمارەی ئەرێنی تێبنووسە لەم بوارەدا.
+Please enter a valid value, ex: 10,20,30,	تکایە بەهایەکی یاسایی داخڵ بکە، پێشوو: ۱۰-۲۰-۳۰
+Please enter a valid value from list,	تکایە بەهایەکی دروست لە لیست تێبنووسە
+Please enter valid SKU key.,	تکایە کلیلی یاسایی SKU تێبنووسە.
+Please enter a valid number.,	تکایە ژمارەیەکی دروست داخڵ بکە.
+This is required field,	ئەم خانەیە پێویستە
+Admin is a required field in each row.,	ئەدمین خانەیەکی پێویستە لە هەر ڕیزێکدا.
+Please enter a quantity greater than 0.,	تکایە بڕێکی زیاتر لە 0 داخڵ بکە.
+The fewest you may purchase is %1.,	کەمترین ژمارە کە دەتوانیت بیکڕیت ٪1 ـە.
+The maximum you may purchase is %1.,	زۆرترین ژمارە کە دەتوانیت بیکڕیت ٪1 یە.
+You can buy this product only in quantities of %1 at a time.,	دەتوانیت ئەم بەرهەمە بکڕیت تەنها بە بڕی ٪1 لە یەک کاتدا.
+The password can't be the same as the email address. Create a new password and try again.,	ناکرێت وشەی نهێنی هەمان ناونیشانی ئیمەیڵ بێت. وشەیەکی نهێنی نوێ دروست بکە و دووبارە هەوڵبدەرەوە.
+Please fix this field.,	تکایە ئەم خانەیە چاک بکە.
+Please enter a valid email address.,	تکایە ناونیشانێکی ئیمەیڵی دروست داخڵ بکە.
+Please enter a valid URL.,	تکایە URLێکی دروست داخڵ بکە.
+Please enter a valid date (ISO).,	تکایە بەروارێکی دروستی (ISO) داخڵ بکە.
+Please enter only digits.,	تکایە تەنها ژمارەکان داخڵ بکە.
+Please enter the same value again.,	تکایە هەمان بەها دووبارە داخڵ بکەرەوە.
+Please enter no more than {0} characters.,	تکایە زیاتر لە {0} کارەکتەر داخڵ مەکە.
+Please enter at least {0} characters.,	تکایە لانی کەم {0} کارەکتەر داخڵ بکە.
+Please enter a value between {0} and {1} characters long.,	تکایە بەهایەک داخڵ بکە درێژییەکەی لە نێوان {0} و {1} پیت بێت.
+Please enter a value between {0} and {1}.,	تکایە بەهایەک داخڵ بکە لە نێوان {0} و {1}.
+Please enter a value less than or equal to {0}.,	تکایە بەهایەکی کەمتر یان یەکسان بە {0} داخڵ بکە.
+Please enter a value greater than or equal to {0}.,	تکایە بەهایەکی گەورەتر یان یەکسان بە {0} داخڵ بکە.
+Please specify the quantity of product(s).,	تکایە بڕی بەرهەمە (بەرهەمەکان)کە دیاری بکە.
+Please enter a date between %min and %max.,	تکایە بەروارێک داخڵ بکە لە نێوان ٪min و ٪max.
+Please enter a valid full date.,	تکایە بەروارێکی تەواوی دروست داخڵ بکە.
+Please enter a valid month (1-12).,	تکایە مانگێکی دروست داخڵ بکە (1-12).
+Please enter a valid year (1900-%1).,	تکایە ساڵێکی دروست داخڵ بکە (1900-1٪1).
+Please enter a valid day (1-%1).,	تکایە ڕۆژێکی دروست داخڵ بکە (1-1٪).
+Please enter a date from the past.,	تکایە بەروارێک لە ڕابردووەوە داخڵ بکە.
+custom.definition,	پێناسەی تایبەت
+component.behaviours,	پێکهاتە. ڕەفتار
+Price Filter,	فلتەری نرخ
+High to Low,	بەرز بۆ نزم
+Low to High,	نزم بۆ بەرز
+Back to Top,	گەڕانەوە بۆ سەرەوە
+All Devices,	هەموو ئامێرەکان
+Color,	ڕەنگ
+Features,	تایبەتمەندیەکان
+Format,	فۆرمات
+Purpose,	مەبەست
+Storage,	سەیڤکردن
+Online Exclusive,	تایبەت بە ئۆنلاین
+Show in-stock only,	تەنها کۆگادا نیشان بدە
+Subscribe for our Newsletter,	بەشداری بکە لە هەواڵنامەکەمان
+Enter your email ID,	ناسنامەی ئیمەیڵەکەت داخڵ بکە
+Catalogue,	کەتەلۆگ
+Mobile,	مۆبایل
+Accessories,	ئیکسسوارات
+Routers,	ڕاوتەر
+Mi-fi devices,	ئامێرەکانی مای فای
+Lifestyle products,	بەرهەمەکانی لایف ستایڵ
+Virtual products/digital vouchers,	بەرهەمی ڤێرچواڵ/ ڤاوچەری دیجیتاڵی
+B2B Products,	بەرهەمەکانی B2B
+All Phones,	هەموو تەلەفۆنەکان
+Don't Have an Account?,	هەژمارت نییە؟
+Register Here,	لێرە خۆت تۆمار بکە
+Mobile Number or Email,	ژمارەی مۆبایل یان ئیمەیڵ
+Enter Mobile Number or Email,	ژمارەی مۆبایل یان ئیمەیڵ داخڵ بکە
+Vendor Profile Registration,	تۆمارکردنی پرۆفایلی فرۆشیار
+Public Profile Registration,	تۆمارکردنی پرۆفایلی گشتی
+Please Select a Profile Type Registration,	تکایە جۆری تۆمارکردنی پرۆفایل دیاریبکە
+You need to agree Asiacell's Terms and Conditions,	پێویستە ڕەزامەندی بۆ بەند و مەرجەکانی ئاسیاسێڵ نیشانبدەیت
+I agree with AsiaCell,	من هاوڕام لەگەڵ ئاسیاسێڵ
+Enter your mobile number or email to continue,	ژمارەی مۆبایلەکەت یان ئیمەیڵەکەت داخڵ بکە بۆ بەردەوامبوون
+Enter a valid mobile number to continue,	ژمارە مۆبایلێکی دروست داخڵ بکە بۆ بەردەوامبوون
+Send OTP,	ناردنی وشەی نهێنی OTP
+Register,	تۆمارکردن
+Enter the OTP received on your mobile number,	ئەو OTP ـەی لە ژمارە مۆبایلەکەتەوە وەرتگرتووە داخڵ بکە
+Verification PIN sent to,	کۆدی PIN بۆ پشتڕاستکردنەوە نێردرا بۆ
+Enter the PIN,	کۆدی PIN داخڵ بکە
+VERIFY,	پشتڕاستکردنەوە
+Resend PIN,	کۆدی PIN دووبارە بنێرەوە
+Verification Failed! Incorrect PIN,	پشتڕاستکردنەوە سەرکەوتوو نەبوو! کۆدی PIN دروست نیە
+Login Successfull,	چوونەژوورەوەی سەرکەوتوو بوو
+Enter a Valid Email,	ئیمەیڵێکی دروست داخڵ بکە
+Digits Allowed Only,	تەنها ژمارە ڕێگە پێدراوە
+Mobile Number Digits Length should be 7,	پێویستە درێژی ژمارەی مۆبایل 7 خانە بێت
+Enter Phone Number,	ژمارەی تەلەفۆن داخڵ بکە
+Enter Email,	ئیمەیڵ داخڵ بکە
+Enter Name,	ناو داخڵ بکە
+Enter a Valid Name,	ناوێکی دروست داخڵ بکە
+PHONE NUMBER,	ژمارەی تەلەفۆن
+EMAIL,	ئیمەیڵ
+NAME,	ناو
+PASSWORD,	وشەی نهێنی
+CONFIRM PASSWORD,	پشتڕاستکردنەوەی وشەی نهێنی
+Enter Password,	وشەی نهێنی داخڵ بکە
+Confirm Password,	پشتڕاستکردنەوەی وشەی نهێنی
+English,	ئینگلیزی
+EMAIL(OPTIONAL),	ئیمەیڵ (ئارەزوومەندانە)
+PHONE NUMBER(OPTIONAL),	ژمارەی تەلەفۆن (ئارەزوومەندانە)
+Buy Sim,	سیم کارت بکڕە
+Devices,	ئامێرەکان
+Vendor Registration Form,	فۆرمی تۆمارکردنی فرۆشیار
+Company Name,	ناوی کۆمپانیا
+Owner First Name,	ناوی یەکەمی خاوەنەکەی
+Owner Last Name,	دوایین سێهەمی خاوەنەکەی
+Owner Mobile Number,	خاوەنی ژمارەی مۆبایل
+Owner Email,	ئیمەیڵی خاوەنەکەی
+Type Of Firm,	جۆری کۆمپانیا
+Validity of Registration (Date),	کارایی تۆمارکردن (Date)
+Yes, I agree to,	بەڵێ، من ڕازیم بەوەی
+Shop URL For Your Marketplace Shop,	ناونیشانی URL بۆ بازاڕیکردن لە مارکێتەکەت
+This field can't be Empty,	نابیت ئەم خانەیە بەتاڵ بێت
+Passwords don't match!,	وشەی نهێنییەکان لەگەڵ یەك ناگونجێن!
+Password should contain:,	پێویستە وشەی نهێنی ..... تێدابێت
+At least 8 characters,	لانیکەم 8 کارەکتەر
+A Number,	ژمارەیەک
+A Special Character,	کارەکتەرێکی تایبەت
+An Alphabet,	پیتێکی ئەلفوبێ
+seconds,	چرکە
+EXPIRED,	بەسەرچوو
+Mobile Number or Email,	ژمارەی مۆبایل یان ئیمەیڵ
+OTP has been sent again. Please Enter the OTP.,	 OTP جارێکی تر نێردرایەوە. تکایە OTP داخڵ بکە
+OTP expired.,	OTP بەسەرچووە.
+Please enter a valid number.,	تکایە ژمارەیەکی دروست داخڵ بکە.
+Thank you for registering with us.,	سوپاس بۆ خۆتۆمارکردنت لەگەڵمان.
+Enter the OTP received on your mobile number.,	ئەو OTP ـەی لە ژمارە مۆبایلەکەتەوە وەرتگرتووە داخڵ بکە
+Verification Failed!,	پشتڕاستکردنەوە سەرکەوتوو نەبوو!
+Incorrect PIN,	کۆدی PIN دروست نیە
+Verify,	پشتڕاستکردنەوە
+We need to verify you with a PIN number,	پێویستە پشتڕاستت بکەینەوە بە بەکارهێنانی کۆدی PIN ـەکەت
+Please enter a valid mobile number.,	تکایە ژمارەیەکی دروستی مۆبایل داخڵ بکە.
+Enter a valid registered customer email,	ئیمەیڵێکی بەکارهێنەری تۆمارکراوی دروست داخڵ بکە
+Customer already registered with email,	کڕیار پێشتر بە ئیمەیڵ تۆمارکراوە
+Seller is not Approved,	فرۆشیار پەسەند نەکراوە
+MOBILE NUMBER,	ژمارەی مۆبایل
+Sending the OTP to your Mobile Number,	ناردنی OTP بۆ ژمارەی مۆبایلەکەت
+Type of Firm,	جۆری کۆمپانیا
+Yes, I agree to, 	بەڵێ، من ڕەزامەندم بەوەی
+Already have account! click here to login,	خۆت هەژمارت هەیە! کلیک لێرە بکە بۆ چوونەژوورەوە
+Mobile number avaliable,	ژمارەی مۆبایل بەردەستە
+Mobile number already exist,	ژمارەی مۆبایل پێشتر هەیە
+Congratulations! Shop name is available.,	پیرۆزە! ناوی فرۆشیار بەردەستە.
+Sorry! But this shop name is not available, please set another shop name.,	ببووره! بەڵام ناوی ئەم فرۆشگایە بەردەست نییە. تکایە ناوێکی فرۆشگایەکی تر دابنێ.
+Remove,	لابردن
+5 Attachment (2 Mandatory),	5 پاشکۆ (2 ناچاری)
+allowed file type (pdf,doc,xls,docx) 2Mb,	جۆری فایلی ڕێپێدراو (pdf - doc - xls -docx)  ٢مێگابایت
+Change Number,	گۆڕینی ژمارە
+Resend OTP,	دووبارە کۆدی OTP بنێرەوە
+Otp has been sent again. Please Enter the Otp,	جارێکی تر کۆدی OTP نێردرایەوە. تکایە کۆدی OTP یەکە داخڵ بکە
+You have entered a wrong code. Please try again,	کۆدێکی هەڵەت داخڵ کرد. تکایە دووبارە هەوڵبدەرەوە
+Delivery Options,	بژاردەکانی گەیاندن
+Your Order Summary,	پوختەی داواکارییەکەت
+Your Cart,	عەرەبانەی بازاڕیکردنەکەت
+Your Details,	ووردەکاریەکانت
+Explore More Offers,	گەڕان بەدوای ئۆفەری زیاتر
+English,	ئینگلیزی
+Explore More Offers,	گەڕان بەدوای ئۆفەری زیاتر
+Bag Total,	کۆی گشتی جانتا
+Edit,	دەستکاریکردن
+Item(s),	ئایتم(ەکان)
+OTP verified.,	کۆدی OTP پشتڕاستکرایەوە.
+You have entered a wrong code. Please try again.,	کۆدێکی هەڵەت داخڵ کرد. تکایە دووبارە هەوڵبدەرەوە
+Thank you for choosing Asiacell!,	سوپاس بۆ هەڵبژاردنی ئاسیاسێڵ!
+Your order has been placed,	داواکارییەکەت ڕەوانەکرا
+Order Received,	داواکارییەکەت وەرگیرا
+Status:,	ڕەوش:
+Click here to view the ordered product,	کلیک لێرە بکە بۆ بینینی بەرهەمی داواکراو
+Your Reference Number is:,	ژمارەی سەرچاوەت بریتییە لە:
+Log In,	چوونەژوورەوە
+Wrong Password,	وشەی نهێنیی هەڵەیە
+Wrong Details,	ووردەکاری هەڵە
+Per Month,	مانگانە
+Select number,	ژمارەکە دیاریبکە
+Add to bag,	بیخەرە ناو جانتاکە
+Show Details, پیشاندانی دیتاڵەکان

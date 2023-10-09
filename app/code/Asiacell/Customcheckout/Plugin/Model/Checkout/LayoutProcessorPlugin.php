@@ -38,6 +38,10 @@ class LayoutProcessorPlugin
                 ]
             ]
         ];
+        $jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']['children']
+        ['shippingAddress']['children']['shipping-address-fieldset']['children']['telephone']['hint'] =
+            __('Please enter a number like this 7xxxxxx');
+
         return $jsLayout;
     }
 }

@@ -1,0 +1,35 @@
+<table class="data table table-totals custom-totals d-none" afterRender="getCustomTotal()">
+    <tbody>
+        <tr class="pay-now custom-total">
+            <td class="mark" scope="row">
+                <strong data-bind="i18n: 'Pay Now'"></strong>
+            </td>
+            <td class="amount" data-bind="attr: {'data-th': $t('Pay Now')}">
+                <strong><span class="price"></span></strong>
+                <!-- ko foreach: elems() -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!-- /ko -->
+            </td>
+            <td class="d-none"></td>
+        </tr>
+        <tr class="pay-later custom-total">
+            <td class="mark" scope="row">
+                <strong data-bind="i18n: 'Pay Later'"></strong>
+            </td>
+            <td class="amount" data-bind="attr: {'data-th': $t('Pay Later')}">
+                <strong><span class="price"></span></strong>
+                <!-- ko foreach: elems() -->
+                    <!-- ko template: getTemplate() --><!-- /ko -->
+                <!-- /ko -->
+            </td>
+            <td class="d-none">
+                <button type="button"
+                    id="update-custom-total"
+                    class="action rounded-button"
+                    data-bind="click: getCustomTotal">
+                    <span data-bind="i18n: 'Update Total'"></span>
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>

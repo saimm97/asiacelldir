@@ -42,6 +42,7 @@
     $customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
 
     $subcats = $block->getSimPurchaseSubCats();
+    $asiacellProducts = $block->getAsiacellProductsSubCats();
    $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());
@@ -81,6 +82,12 @@
                         <a href="JavaScript:void(0)"  id="tab<?= $sCategory['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $sCategory['name'] ?></a>
                     </li>
                 <?php $j++; } ?>
+                  <?php $j=0; foreach($asiacellProducts as $asiacellProduct){
+                      ?>
+                      <li class="spcat_title">
+                          <a href="JavaScript:void(0)"  id="tab<?= $asiacellProduct['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $asiacellProduct['name'] ?></a>
+                      </li>
+                      <?php $j++; } ?>
               </ul>
            </div>
         </div>
@@ -122,10 +129,10 @@
                                                     <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <?php if ($sCategory['id'] == 46): ?>
-                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
-                                                            <?php elseif ($sCategory['id'] == 44): ?>
+                                                            <?php if ($sCategory['id'] == $generalConfigHelper->getEliteSimCategoryId()): ?>
                                                                 <span class="price label elite-label"><?= $block->escapeHtml(__($generalConfigHelper->getEliteSimText())) ?></span>
+                                                            <?php elseif ($sCategory['id'] == $generalConfigHelper->getYoozSimCategoryId()): ?>
+                                                                <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php else: ?>
                                                                 <span class="price"><?=$simPriceWithCurrency?></span>
                                                             <?php endif; ?>
@@ -355,6 +362,49 @@
                     </div>
                 <?php $i++; } ?>
             </div>
+
+            <div class="container">
+                <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
+//                    if($asiacellProduct['name'] == 'Online Payment'){
+//                        dd($asiacellProduct);
+//                    }
+                    $totalAmount = 0;
+                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
+                    ?>
+                    <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
+                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
+                            <div class = "col-xl-7 leftsectiondata">
+                            </div>
+                            <div class = "col-xl-5 prepaidsim">
+                                <div class="spproduct_details">
+                                    <div class="innersection">
+                                        <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $asiacellProduct['id']; ?>" />
+                                        <div class="spextra_details_price pricebox">
+                                            <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $asiacellProduct['id']; ?>" data-price-box="product-id-<?= $asiacellProduct['id']; ?>">
+                                                     <span class="price-container price-final_price tax weee">
+                                                        <span id="product-price-<?= $asiacellProduct['id']; ?>" data-price-amount="<?= $asiacellProduct['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                            <span class="price"><?=$productPriceWithCurrency?></span>
+                                                    </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="sp_select_addtobag buttonbox">
+                                            <input type="hidden" id="store-locale" value="<?= $local ?>" />
+                                            <a href="javascript:void(0);" class="ap_button" data-sku ="<?= $asiacellProduct['sku']; ?>"><?= $block->escapeHtml(__('Show Details'))  ?></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="spcat_desc col-xl-11 mx-auto">
+                                 <?= $asiacellProduct['shortdescription'] ?>
+                            </div>
+
+                        </div>
+                    </div>
+                    <?php $i++; } ?>
+            </div>
+
+
         </div>
     <?php } else { ?>
         <div class="sp_no_data">
@@ -389,6 +439,7 @@
         var discountPrice = parseInt(0);
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
+            var isRegularLine = false;
             $('#country').addClass('form-control');
             $(".zero-starting-error").addClass('d-none')
 
@@ -407,8 +458,27 @@
                 modal.removeClass('_show');
             }
 
+             $(document).on('click','.ap_button',function(){
+                 var sku = $(this).data('sku')
+                if(sku == 'online-payment-recharge'){
+                    var storecode = $('#store-locale').val();
+                    var rechargeUrl = '';
+                    if(storecode == 'ar_SA'){
+                        rechargeUrl = 'https://www.asiacell.com/e-voucher';
+                    }else if(storecode == 'ar_KW'){
+                        rechargeUrl = 'https://www.asiacell.com/ku/e-voucher';
+                    }else{
+                        rechargeUrl = 'https://www.asiacell.com/en/e-voucher';
+                    }
+                    window.open(rechargeUrl, '_blank');
+                }else{
+                    var productUrl = '<?php echo $block->getBaseUrl() ?>' + sku + '.html';
+                    window.location.href = productUrl;
+                }
+             });
 
-            var currencyCode = $("#buysim .currency_code").val();
+
+             var currencyCode = $("#buysim .currency_code").val();
 
             if($('#mobile_number').val() != ''){
                 $('#mobile_number').prop('disabled', true);
@@ -464,6 +534,7 @@
                 //$(this).find('.sp_order_summary .product-main-price').show();
             });
             $(document).on('click','.number_options_buttons button',function(){
+                isRegularLine = false;
                 $('.number_options_buttons button.active').removeClass('active');
                 $(this).addClass('active');
                 var btntext = $(this).text();
@@ -527,17 +598,27 @@
             });
 
             $(document).on('click','.sp_continue',function(){
+                var text;
                 var btntext = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").text();
                 var names_arr = ['6','8','13600'];
-                var text = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").attr("data-value").toString();
+                var textData = $(this).closest('.spcat_content.tab-active').find(".number_options_buttons .create_own_no.active").attr("data-value");
+                if (textData) {
+                    text = textData.toString();
+                }
                 if ($.inArray(text, names_arr) >= 0) {
                     $('.radio_options .reserve_radio').hide();
-                    $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
-                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                    //$(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);
+                    //$(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                    isRegularLine = true;
                 } else {
                     $('.radio_options .reserve_radio').show();
+                    isRegularLine = false;
                 }
-                $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                if (isRegularLine) {
+                    $(".spcat_content.tab-active #buy_opt").attr('checked', true).trigger('click');
+                } else {
+                    $(".spcat_content.tab-active #reservation_opt").attr('checked', true).trigger('click');
+                }
                 /* if (btntext.toLowerCase().indexOf('regular') != -1) {
                     $('.radio_options .reserve_radio').hide();
                     $(this).closest('.spcat_content.tab-active').find('.number_purchase_options').find('.poption #buy_opt').find('.purchase_option_val').prop("checked",1);

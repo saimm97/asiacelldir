@@ -21,10 +21,20 @@ $sellerAccountUrl   =   $block->getUrl(
 if (!$helper->isCustomerLoggedIn()) {
     $sellerAccountUrl = '#register-as-seller';
 } ?>
+<style type="text/css">
+.wk-list-container-class.white-box-shadow.mt-5.vendor-otp-section {
+    max-width: 550px;
+    margin: 0 auto;
+}
+body.marketplace-index-index .seller-container .message.success {padding: 10px;}
+@media screen and (max-width: 767px) {
+    body.marketplace-index-index .seller-container {padding: 20px;}
+}
+</style>
 <link rel="stylesheet" type="text/css" href="<?= /* @noEscape */ $block
 ->getViewFileUrl('Webkul_Marketplace::css/landingpage_one.css');?>">
 <div class="wk-mp-design wk-mp-landingpage2  wk-mp-landingpage-layout2">
-    <div class="wk-list-container-class white-box-shadow mt-5">
+    <div class="wk-list-container-class white-box-shadow mt-5 vendor-otp-section">
         <div class="row m-0">
             <?php if (!$helper->isCustomerLoggedIn()): ?>
                 <div class="container seller-container" id="register-as-seller">
