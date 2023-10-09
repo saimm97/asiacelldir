@@ -103,8 +103,8 @@ class Check extends Action
         if (!empty($mobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load()->getFirstItem();
             $coll=$collection->getData();
-            //print_r($coll);
-            if (!empty($coll)) {
+            //print_r($coll); exit();
+         if (!empty($coll)) {
                 if ($isVendor == 1) {
                     $_customerid=$coll['entity_id'];
                     $checkVendor=$this->helperData->getSellerStatus($_customerid);
@@ -123,7 +123,11 @@ class Check extends Action
                     }
                 }
                 
-            }else{ 
+            }elseif ($isVendor == 0 && empty($coll)) {
+                 $result=true;
+                 $message= "";
+            }
+            else{ 
                 $result=false;
                 $message= __("Seller not registered.Please Register");
             }

@@ -18,7 +18,7 @@ $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinima
 $checkForLabel='';
 ?>
 <?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data'); ?>
-<?php if ($_options = $block->getOptionList()): ?><?php //echo "<pre>"; print_r($block->getOptionList()); ?>
+<?php if ($_options = $block->getOptionList()): ?>
     <?php foreach ($_options as $_option): ?>
         <?php $_formatedOptionValue = $block->getFormatedOptionValue($_option);
         $checkForLabel = strtolower($block->escapeHtml($_option['label']));
@@ -28,7 +28,11 @@ $checkForLabel='';
          } ?>
     <?php endforeach; ?>
 <?php endif; ?>
-<tbody class="cart item"> <?php $addedProduct = $checkForLabel; ?>
+<?php 
+if ($checkForLabel == 'number') {
+    $tableClass='simcardsection';
+}else{ $tableClass='addedproduct'; } ?>
+<tbody class="cart item  <?=  $tableClass ?>"> <?php $addedProduct = $checkForLabel; ?>
     <?php if($checkForLabel == 'number'){ ?>
         <tr class="item-info">
             <td>
@@ -54,8 +58,8 @@ $checkForLabel='';
                                 $checkForLabel != 'sim type' &&
                                 $checkForLabel != 'verification type' &&
                                 $checkForLabel != 'verification level' &&
-                                $checkForLabel != 'additional sim numbers' &&
-                                $checkForLabel != 'sim cat id' &&
+                                $checkForLabel != 'additional sim numbers' && 
+                                $checkForLabel != 'sim cat id' && 
                                 $checkForLabel != 'class id'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
@@ -71,7 +75,7 @@ $checkForLabel='';
                                             <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
-                                        <?php } ?>
+                                        <?php } ?>                                    
                                     <?php endif; ?>
 
                                 </dd>
@@ -93,11 +97,11 @@ $checkForLabel='';
                 </div>
             </td>
             <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
-                <?= /* @noEscape */ $block->getActions($_item) ?>
+                <?php ///* @noEscape */ $block->getActions($_item) ?>
             </td>
             <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
         </tr>
-
+      
 
     <?php }else{ ?>
         <tr class="item-info">
@@ -220,11 +224,6 @@ $checkForLabel='';
 
 <script>
     require(["jquery"],function($){
-
-        window.checkoutConfig.priceFormat.precision=0;
-        window.checkoutConfig.priceFormat.requiredPrecision=0;
-        window.LOCALE='en-US'
-
    var checkcart='<?php echo $addedProduct; ?>';
    console.log(checkcart);
    if (checkcart == 'number') { $(".cart-wrap-container").addClass("with-sim"); $("#shopping-cart-table").addClass("simcardsection"); $("#shopping-cart-table").removeClass("addedproduct"); }else{ $(".cart-wrap-container").removeClass("with-sim"); $("#shopping-cart-table").addClass("addedproduct"); $("#shopping-cart-table").removeClass("simcardsection"); }

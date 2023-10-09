@@ -5,19 +5,31 @@ use Magento\Framework\Pricing\Helper\Data;
 use Magento\Framework\View\Element\Template;
 
 class Cart extends Template
-{
+{   
+	private $request;
     protected $priceHelper; 
     protected $storeManager;
+    /**
+     * @var \Magento\Catalog\Helper\Product\Configuration
+     */
+    protected $configurationHelper;/**
+     /**
+     * @param \Magento\Catalog\Helper\Product\Configuration $configurationHelper
+     */
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,
         \Magento\Checkout\Model\Session $checkoutSession,
         \Magento\Store\Model\StoreManagerInterface $storeManager,
+        \Magento\Framework\App\Request\Http $request,
+        \Magento\Catalog\Helper\Product\Configuration $configurationHelper,
         Data $priceHelper,
         array $data = []
     ) { 
     	$this->priceHelper = $priceHelper;
     	$this->storeManager = $storeManager;
-        $this->_checkoutSession = $checkoutSession;;
+        $this->_checkoutSession = $checkoutSession;
+        $this->request = $request;
+        $this->configurationHelper = $configurationHelper;
         parent::__construct($context, $data);
     }
 
@@ -58,5 +70,28 @@ class Cart extends Template
 	{
 	    return $this->priceHelper->currency($price, true, false);
 	}
-
-}
+    public function getModuleName()
+    {
+    	return $this->request->getModuleName();
+    }
+    public function getControllerName()
+    {
+    	return $this->request->getControllerName();
+    }
+    public function getActionName()
+    {
+    	return $this->request->getActionName();
+    }
+    public function getRouteName()
+    {
+    	return $this->request->getRouteName();;
+    }
+    /**
+     * @param \Magento\Catalog\Model\Product\Configuration\Item\ItemInterface $item
+     * @return array
+     */
+    public function getSelectedOptionsOfQuoteItem(\Magento\Catalog\Model\Product\Configuration\Item\ItemInterface $item)
+    {
+        return $this->configurationHelper->getCustomOptions($item);
+    }
+} 
