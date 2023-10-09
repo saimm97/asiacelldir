@@ -10,12 +10,12 @@ namespace Asiacell\SimPurchase\Cron;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Sales\Model\ResourceModel\Order\CollectionFactory;
-use Magento\Customer\Model\CustomerFactory;
 use Magento\Sales\Model\OrderFactory;
 use Magento\Sales\Model\Service\InvoiceService;
 use Magento\Framework\DB\Transaction;
 use Magento\Sales\Model\Order\Email\Sender\InvoiceSender;
 use Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
 class ReservationApiForFailedReservation
 {
@@ -33,11 +33,6 @@ class ReservationApiForFailedReservation
      * @var CollectionFactory
      */
     protected $_orderCollectionFactory;
-
-    /**
-     * @var CustomerFactory
-     */
-    protected $_customerFactory;
 
     /**
      * @var OrderFactory
@@ -65,36 +60,41 @@ class ReservationApiForFailedReservation
     protected $_checkoutHelper;
 
     /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
      * @param SimPurchaseData $simPurchaseData
      * @param GeneralConfig $generalConfigHelper
      * @param CollectionFactory $orderCollectionFactory
-     * @param CustomerFactory $customerFactory
      * @param OrderFactory $orderFactory
      * @param InvoiceService $invoiceService
      * @param Transaction $transaction
      * @param InvoiceSender $invoiceSender
      * @param OnlinePaymentCcDc $checkoutHelper
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         SimPurchaseData $simPurchaseData,
         GeneralConfig $generalConfigHelper,
         CollectionFactory $orderCollectionFactory,
-        CustomerFactory $customerFactory,
         OrderFactory $orderFactory,
         InvoiceService $invoiceService,
         Transaction $transaction,
         InvoiceSender $invoiceSender,
-        OnlinePaymentCcDc $checkoutHelper
+        OnlinePaymentCcDc $checkoutHelper,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_simPurchaseData = $simPurchaseData;
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_orderCollectionFactory = $orderCollectionFactory;
-        $this->_customerFactory = $customerFactory;
         $this->_orderFactory = $orderFactory;
         $this->_invoiceService = $invoiceService;
         $this->_transaction = $transaction;
         $this->_invoiceSender = $invoiceSender;
         $this->_checkoutHelper = $checkoutHelper;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
     }
 
     /**
@@ -112,21 +112,16 @@ class ReservationApiForFailedReservation
         if (count($collection) > 0) {
             foreach($collection as $order) {
                 if ($order->getCustomerId()) {
-                    $customerData = $this->_customerFactory->create()->getCollection()
-                        ->addFieldToFilter("entity_id", ['in' => $order->getCustomerId()])
-                        ->load();
-                    foreach($customerData as $customer) {
-                        if (isset($customer['country_code'])) {
-                            $customerCountryCode = $customer['country_code'];
-                        } else {
-                            $customerCountryCode = '964';
-                        }
-                        $msisdn = $customer['mobile_number'];
-                        $this->saveLog($msisdn);
-                        if (@strlen($msisdn) <= 10) {
-                            $msisdn = $customerCountryCode.$msisdn;
-                        }
+                    $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
+                    $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+                    $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+                    if ($customerCountryCode == '') {
+                        $customerCountryCode = '964';
                     }
+                    if (@strlen($msisdn) <= 10) {
+                        $msisdn = $customerCountryCode.$msisdn;
+                    }
+
                     $this->saveLog("Order Data");
                     $this->saveLog($order->getData());
 

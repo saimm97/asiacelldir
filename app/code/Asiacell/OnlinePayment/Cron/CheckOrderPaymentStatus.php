@@ -9,7 +9,6 @@ namespace Asiacell\OnlinePayment\Cron;
 
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Magento\Sales\Model\ResourceModel\Order\CollectionFactory;
-use Magento\Customer\Model\CustomerFactory;
 use Magento\Sales\Model\OrderFactory;
 use Magento\Sales\Model\Service\InvoiceService;
 use Magento\Framework\DB\Transaction;
@@ -20,6 +19,7 @@ use Asiacell\OnlinePayment\Model\Comment;
 use Asiacell\OnlinePayment\Model\OnlinePaymentCcDc as OnlinePaymentCcDcModel;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Framework\Stdlib\DateTime\DateTime;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
 class CheckOrderPaymentStatus
 {
@@ -32,11 +32,6 @@ class CheckOrderPaymentStatus
      * @var CollectionFactory
      */
     protected $_orderCollectionFactory;
-
-    /**
-     * @var CustomerFactory
-     */
-    protected $_customerFactory;
 
     /**
      * @var OrderFactory
@@ -89,9 +84,13 @@ class CheckOrderPaymentStatus
     protected $_date;
 
     /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
      * @param GeneralConfig $generalConfigHelper
      * @param CollectionFactory $orderCollectionFactory
-     * @param CustomerFactory $customerFactory
      * @param OrderFactory $orderFactory
      * @param InvoiceService $invoiceService
      * @param Transaction $transaction
@@ -102,11 +101,11 @@ class CheckOrderPaymentStatus
      * @param OnlinePaymentCcDcModel $onlinePaymentCcDcModel
      * @param TimezoneInterface $timezoneInterface
      * @param DateTime $date
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         GeneralConfig $generalConfigHelper,
         CollectionFactory $orderCollectionFactory,
-        CustomerFactory $customerFactory,
         OrderFactory $orderFactory,
         InvoiceService $invoiceService,
         Transaction $transaction,
@@ -116,11 +115,11 @@ class CheckOrderPaymentStatus
         Comment $comment,
         OnlinePaymentCcDcModel $onlinePaymentCcDcModel,
         TimezoneInterface $timezoneInterface,
-        DateTime $date
+        DateTime $date,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_orderCollectionFactory = $orderCollectionFactory;
-        $this->_customerFactory = $customerFactory;
         $this->_orderFactory = $orderFactory;
         $this->_invoiceService = $invoiceService;
         $this->_transaction = $transaction;
@@ -131,6 +130,7 @@ class CheckOrderPaymentStatus
         $this->_paymentMethod = $onlinePaymentCcDcModel;
         $this->_timezoneInterface = $timezoneInterface;
         $this->_date = $date;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
     }
 
     /**
@@ -164,21 +164,14 @@ class CheckOrderPaymentStatus
         if (count($collection) > 0) {
             foreach($collection as $order) {
                 if ($order->getCustomerId()) {
-                    $customerData = $this->_customerFactory->create()->getCollection()
-                        ->addAttributeToSelect('mobile_number')
-                        ->addAttributeToSelect('country_code')
-                        ->addFieldToFilter("entity_id", ['in' => $order->getCustomerId()])
-                        ->load();
-                    foreach($customerData as $customer) {
-                        if (isset($customer['country_code'])) {
-                            $customerCountryCode = $customer['country_code'];
-                        } else {
-                            $customerCountryCode = '964';
-                        }
-                        $msisdn = $customer['mobile_number'];
-                        if (strlen($msisdn) <= 10) {
-                            $msisdn = $customerCountryCode.$msisdn;
-                        }
+                    $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
+                    $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+                    $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+                    if ($customerCountryCode == '') {
+                        $customerCountryCode = '964';
+                    }
+                    if (@strlen($msisdn) <= 10) {
+                        $msisdn = $customerCountryCode.$msisdn;
                     }
                     //$this->saveLog("Order Data");
                     //$this->saveLog($order->getData());
