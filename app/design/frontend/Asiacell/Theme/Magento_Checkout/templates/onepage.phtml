@@ -64,8 +64,3 @@ script;
     ?>
     <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
 </div>
-<script type="text/javascript">
-    require(['jquery', 'customjs'], function($, customjs) {
-        mobileLogin();
-    });
-</script>

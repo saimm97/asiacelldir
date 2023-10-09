@@ -283,7 +283,7 @@ define([
             $( "input[type='radio']" ).css( "display", "block" );
             modal(options, $('#modalregister'));
             //$("#modalregister").modal("openModal");
-            window.location.href =  $('#accountUrl').val() ;
+            window.location.href = url.build('customer/account/create/');
         });
         $('.check_otp1').click(function(e) {
             $(".error").remove();

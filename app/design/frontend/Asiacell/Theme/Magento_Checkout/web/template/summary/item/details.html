@@ -12,9 +12,12 @@
     <div class="product-item-inner">
         <div class="product-item-name-block">
             <strong class="product-item-name" data-bind="html: getNameUnsanitizedHtml($parent)"></strong>
+            <!-- ko if: getProductUrl($parent) -->
              <a data-bind="attr: { href: getProductUrl($parent) }">
                    <span data-bind="i18n: 'Edit'"></span>
                 </a>
+            <!-- /ko -->
+             
         </div>
     </div>
     <div class="checkout-summary-after-details">

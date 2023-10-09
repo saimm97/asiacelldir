@@ -25,7 +25,7 @@ class CustomProductDataConfigProvider implements ConfigProviderInterface
             $product = $quoteItem->getProduct();
             if ($product->getTypeId() == 'simple' && str_contains($product->getName(), 'sim')) {
                 $customProductData[$quoteItem->getItemId()] = [
-                'producturl' => $baseUrl
+                'producturl' => ''
             ];
             } else {
               $customProductData[$quoteItem->getItemId()] = [
