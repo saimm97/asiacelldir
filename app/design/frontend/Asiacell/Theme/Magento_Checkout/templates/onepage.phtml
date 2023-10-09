@@ -65,7 +65,7 @@ script;
     <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $scriptString, false) ?>
 </div>
 <script>
-    require(['jquery'], function($) {
+    require(['jquery', 'mage/translate'], function($) {
         $(document).on("input", 'input[name="telephone"]', function () {
             $(".error.field-error").css("display", "none");
             let inputValue = $(this).val();
