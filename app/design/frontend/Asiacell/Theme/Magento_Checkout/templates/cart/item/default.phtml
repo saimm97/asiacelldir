@@ -28,7 +28,11 @@ $checkForLabel='';
          } ?>
     <?php endforeach; ?>
 <?php endif; ?>
-<tbody class="cart item"> <?php $addedProduct = $checkForLabel; ?>
+<?php 
+if ($checkForLabel == 'number') {
+    $tableClass='simcardsection';
+}else{ $tableClass='addedproduct'; } ?>
+<tbody class="cart item  <?=  $tableClass ?>"> <?php $addedProduct = $checkForLabel; ?>
     <?php if($checkForLabel == 'number'){ ?>
         <tr class="item-info">
             <td>
@@ -93,7 +97,7 @@ $checkForLabel='';
                 </div>
             </td>
             <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
-                <?= /* @noEscape */ $block->getActions($_item) ?>
+                <?php ///* @noEscape */ $block->getActions($_item) ?>
             </td>
             <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
         </tr>
