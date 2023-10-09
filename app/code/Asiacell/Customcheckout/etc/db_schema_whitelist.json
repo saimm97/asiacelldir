@@ -1,0 +1,14 @@
+{
+    "quote": {
+        "column": {
+            "paynow_amount": true,
+            "paylater_amount": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "paynow_amount": true,
+            "paylater_amount": true
+        }
+    }
+}
