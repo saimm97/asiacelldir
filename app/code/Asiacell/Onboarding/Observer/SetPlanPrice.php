@@ -35,6 +35,12 @@ class SetPlanPrice implements ObserverInterface
                 $upfrontPrice = isset($requestPost['upfront_price']) ? $requestPost['upfront_price'] : '';
             }
 
+            if (isset($requestPost['pay_type']) && $requestPost['pay_type'] != '') {
+                if (isset($requestPost['reservation_price']) && $requestPost['reservation_price'] != '') {
+                    $upfrontPrice = $requestPost['full_price'] + $requestPost['reservation_price'];
+                }
+            }
+
             if ($upfrontPrice != '') {
                 $items = $observer->getEvent()->getData('items');
                 foreach ($items as $item) {
