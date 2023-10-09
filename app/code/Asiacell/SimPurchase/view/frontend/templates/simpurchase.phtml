@@ -42,7 +42,7 @@
     $customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
 
     $subcats = $block->getSimPurchaseSubCats();
-    $asiacellProducts = $block->getAsiacellProductsSubCats();
+    $asiacellProducts = $block->getAsiacellProductsSubCats($block->escapeHtml(__('Asiacell Products')));
    $currencyCode = $block->getCurrencyCode();
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());

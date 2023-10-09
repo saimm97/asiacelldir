@@ -159,9 +159,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $subcats;
     }
 
-    public function getAsiacellProductsSubCats()
+    public function getAsiacellProductsSubCats($catName)
     {
-        $catName = 'Asiacell Products';
         $catId = $this->getCatId($catName);
         $asiacellProducts = [];
         if($catId != '')
