@@ -57,17 +57,25 @@ class DeliveryRequestObserver implements ObserverInterface
         $payment = $order->getPayment();
         $shippingMethod = $order->getShippingMethod();
         $orderSubTotal = 0;
-        $isOtherVendor = '';
+        $orderSubTotalForVanity = 0;
         $isTelecomProduct = false;
-        $this->saveLog("Shipping Method");
+        $isOtherVendorSuper = true;
+        $this->saveLog("prepareTalabatiApiRequest");
+        $this->saveLog("Order Id");
+        $this->saveLog($order->getIncrementId());
+        $this->saveLog("shipping method");
         $this->saveLog($shippingMethod);
         if($shippingMethod=='delivery_fee_delivery_fee'){
             foreach ($order->getAllVisibleItems() as $quoteItem) {
+                $this->saveLog("quote item");
                 $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($quoteItem);
                 if (!$isOtherVendor) {
+                    $isOtherVendorSuper = false;
+                    $this->saveLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
                     if ($validatePostData) {
+                        $this->saveLog("validate post data");
                         $isTelecomProduct = true;
                         $productName = $quoteItem->getName();
                         if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
@@ -84,8 +92,8 @@ class DeliveryRequestObserver implements ObserverInterface
                         // COD prices update
                         if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
                             // unit price set sim purchase full price in both case (Reservation & Buy now)
-                            //$unit_price = $additionalOptions['selected_number_full_price']['value'];
-                            $unit_price = $quoteItem->getPrice();
+                            $unit_price = $additionalOptions['selected_number_full_price']['value'];
+                            //$unit_price = $quoteItem->getPrice();
                         }
 
                         // Online Payment Gateway prices update
@@ -113,7 +121,10 @@ class DeliveryRequestObserver implements ObserverInterface
                                 "quantity"=>(int)$qty,
                                 "total_price"=> $unit_price*(int)$qty,
                             );
-                            $orderSubTotal+= $unit_price*(int)$qty;
+                            $orderSubTotal += $unit_price*(int)$qty;
+                            $orderSubTotalForVanity += $unit_price*(int)$qty;
+                            $this->saveLog("Quote Item Data");
+                            $this->saveLog($quoteItemsData);
                         }
                     } else {
                         if ($quoteItem){
@@ -121,28 +132,40 @@ class DeliveryRequestObserver implements ObserverInterface
                             if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
                                 $qty = $quoteItem->getQtyOrdered();
                             }
+
+                            $unit_price = 0;
+                            if ($payment->getMethod() != 'online_payment_cc_dc') {
+                                $unit_price = $quoteItem->getPrice();
+                            }
+
                             $quoteItemsData[]=array(
                                 "id"=> $quoteItem->getProductId(),
                                 "name"=>$quoteItem->getName(),
                                 "details"=> $quoteItem->getName(),
-                                "unit_price"=>$quoteItem->getPrice(),
+                                "unit_price"=>$unit_price,
                                 "quantity"=>(int)$qty,
-                                "total_price"=> $quoteItem->getPrice()*(int)$qty,
+                                "total_price"=> $unit_price*(int)$qty,
                             );
-                            $orderSubTotal+= $quoteItem->getPrice()*(int)$qty;
+                            $orderSubTotal+= $unit_price*(int)$qty;
+                            $this->saveLog("Quote Item Data");
+                            $this->saveLog($quoteItemsData);
                         }
                     }
                 }
             }
 
             if ($shippingMethod=='delivery_fee_delivery_fee'){
-                if (!$isOtherVendor) {
+                $this->saveLog("delivery_fee_delivery_fee");
+                if (!$isOtherVendorSuper) {
+                    $this->saveLog("isOtherVendor");
                     if ($isTelecomProduct) {
+                        $this->saveLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                            $this->saveLog("getIsFailedReservation");
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
                     }
                 }
             }
@@ -152,7 +175,7 @@ class DeliveryRequestObserver implements ObserverInterface
     /**
      * Talabati API Request
      */
-    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal)
+    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity)
     {
         $quoteItems = json_encode($quoteItemsData);
         $date = $this->_dateTime->date('Y-m-d');
@@ -197,8 +220,8 @@ class DeliveryRequestObserver implements ObserverInterface
             "channelid": "ASIAMALL"
         }';
 
-
         $orderTotal = $orderSubTotal+$order->getShippingAmount();
+        $orderSubTotalForVanity = $orderSubTotalForVanity+$order->getShippingAmount();
 
         $this->saveLog("Request Data Json");
         $this->saveLog($requestDataJson);
@@ -214,7 +237,7 @@ class DeliveryRequestObserver implements ObserverInterface
             if ($responseDataDecoded->resultcode == '0') {
                 $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
                 $order->save();
-                $this->sendOrderDetails($order, $orderTotal);
+                $this->sendOrderDetails($order, $orderSubTotalForVanity);
             }
         }
     }
@@ -222,15 +245,21 @@ class DeliveryRequestObserver implements ObserverInterface
     /**
      * Send Order Details after reservation success
      */
-    public function sendOrderDetails($order, $orderTotal)
+    public function sendOrderDetails($order, $orderSubTotalForVanity)
     {
+        $this->saveLogDelivery("sendOrderDetails");
         $payment = $order->getPayment();
         foreach ($order->getAllVisibleItems() as $orderItem) {
+            $this->saveLogDelivery("orderItem");
             $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
             $hostURL = $this->_generalConfigHelper->getHostURL();
+
+            $this->saveLogDelivery("additionalOptions");
+            $this->saveLogDelivery($additionalOptions);
             
             if ($validatePostData) {
+                $this->saveLogDelivery("validatePostData");
                 $msisdn = $this->_generalConfigHelper->getCustomerNumber();
                 $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                 $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
@@ -245,8 +274,8 @@ class DeliveryRequestObserver implements ObserverInterface
                 // COD prices update
                 if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
                     // unit price set sim purchase full price in both case (Reservation & Buy now)
-                    //$unit_price = $additionalOptions['selected_number_full_price']['value'];
-                    $selectedNumberPrice = $orderItem->getPrice();
+                    $selectedNumberPrice = $additionalOptions['selected_number_full_price']['value'];
+                    //$selectedNumberPrice = $orderItem->getPrice();
                 }
 
                 // Online Payment Gateway prices update
@@ -262,7 +291,8 @@ class DeliveryRequestObserver implements ObserverInterface
                 $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
                 $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
 
-                $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId, $orderTotal);
+                $this->saveLogDelivery("sendOrderDetailRequestAfterSuccessfullReservation");
+                $this->_generalConfigHelper->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId, $orderSubTotalForVanity);
             }
         }
         return $this;
@@ -295,6 +325,19 @@ class DeliveryRequestObserver implements ObserverInterface
     public function saveLog($data)
     {
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/TalabatiDeliveryRequest.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLogDelivery($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VanityOrderDetailsRequest.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));
