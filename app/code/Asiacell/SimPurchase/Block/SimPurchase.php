@@ -159,9 +159,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $subcats;
     }
 
-    public function getAsiacellProductsSubCats()
+    public function getAsiacellProductsSubCats($catName)
     {
-        $catName = 'Asiacell Products';
         $catId = $this->getCatId($catName);
         $asiacellProducts = [];
         if($catId != '')
@@ -175,6 +174,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
                 if($pId != '')
                 {
                     $asiacellProducts[$c] = $this->getSimPurchaseProductdetails($pId);
+                    $apProductImageUrl = $this->getProductImageUrl($pId);
+                    $asiacellProducts[$c]['imageurl'] = $apProductImageUrl ? $apProductImageUrl : '';
                 }
                 $c++;
             }
@@ -208,5 +209,14 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $categoryCollection->addAttributeToFilter('name', $catName);
         $categoryCollection->setPageSize(1);
         return $categoryCollection->getFirstItem()->getId();
+    }
+
+    public function getProductImageUrl($pId){
+        $product = $this->productRepository->getById($pId);
+        if($product->getData('image')){
+            return $product->getData('image');
+        }else{
+            return null;
+        }
     }
 }
