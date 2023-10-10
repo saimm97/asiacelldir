@@ -407,7 +407,7 @@ define([
                 if (distance < 0) {
                     clearInterval(interval);
                     otpreset();
-                    document.getElementById("otp_timers").innerHTML = $.mage.__("Please enter a valid number.");
+                    document.getElementById("otp_timers").innerHTML = $.mage.__("Timer is up.");
                     $('.resend_otps').removeClass('disabled');
                 }
 
@@ -489,7 +489,7 @@ define([
                                         $(".sp_proceed").trigger('click');
                                         return false;
                                     }
-                                    
+
                                     window.location.replace(baseurl);
                                 }
                             }
