@@ -411,8 +411,9 @@ class GeneralConfig extends AbstractHelper
         $payment = $order->getPayment();
         $shippingMethod = $order->getShippingMethod();
         $orderSubTotal = 0;
-        $isOtherVendor = '';
+        $orderSubTotalForVanity = 0;
         $isTelecomProduct = false;
+        $isOtherVendorSuper = true;
         $this->saveTalabatiLog("prepareTalabatiApiRequest");
         $this->saveTalabatiLog("Order Id");
         $this->saveTalabatiLog($order->getIncrementId());
@@ -423,6 +424,7 @@ class GeneralConfig extends AbstractHelper
                 $this->saveTalabatiLog("quote item");
                 $isOtherVendor = $this->isOtherVendor($quoteItem);
                 if (!$isOtherVendor) {
+                    $isOtherVendorSuper = false;
                     $this->saveTalabatiLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->validatePostData($additionalOptions);
@@ -441,13 +443,6 @@ class GeneralConfig extends AbstractHelper
                         }
 
                         $unit_price = 0;
-                        // COD prices update
-                        if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
-                            // unit price set sim purchase full price in both case (Reservation & Buy now)
-                            //$unit_price = $additionalOptions['selected_number_full_price']['value'];
-                            $unit_price = $quoteItem->getPrice();
-                        }
-
                         // Online Payment Gateway prices update
                         if ($payment->getMethod() == 'online_payment_cc_dc') {
                             // unit price set 0 if online payment gateway with buy flow
@@ -474,6 +469,7 @@ class GeneralConfig extends AbstractHelper
                                 "total_price"=> $unit_price*(int)$qty,
                             );
                             $orderSubTotal+= $unit_price*(int)$qty;
+                            $orderSubTotalForVanity += $unit_price*(int)$qty;
                             $this->saveTalabatiLog("Quote Item Data");
                             $this->saveTalabatiLog($quoteItemsData);
                         }
@@ -483,15 +479,23 @@ class GeneralConfig extends AbstractHelper
                             if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
                                 $qty = $quoteItem->getQtyOrdered();
                             }
+
+                            $unit_price = 0;
+                            if ($payment->getMethod() != 'online_payment_cc_dc') {
+                                $unit_price = $quoteItem->getPrice();
+                            }
+
                             $quoteItemsData[]=array(
                                 "id"=> $quoteItem->getProductId(),
                                 "name"=>$quoteItem->getName(),
                                 "details"=> $quoteItem->getName(),
-                                "unit_price"=>$quoteItem->getPrice(),
+                                "unit_price"=>$unit_price,
                                 "quantity"=>(int)$qty,
-                                "total_price"=> $quoteItem->getPrice()*(int)$qty,
+                                "total_price"=> $unit_price*(int)$qty,
                             );
-                            $orderSubTotal+= $quoteItem->getPrice()*(int)$qty;
+                            $orderSubTotal+= $unit_price*(int)$qty;
+                            $this->saveTalabatiLog("Quote Item Data");
+                            $this->saveTalabatiLog($quoteItemsData);
                         }
                     }
                 }
@@ -499,16 +503,16 @@ class GeneralConfig extends AbstractHelper
 
             if ($shippingMethod=='delivery_fee_delivery_fee'){
                 $this->saveTalabatiLog("delivery_fee_delivery_fee");
-                if (!$isOtherVendor) {
+                if (!$isOtherVendorSuper) {
                     $this->saveTalabatiLog("isOtherVendor");
                     if ($isTelecomProduct) {
                         $this->saveTalabatiLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
                             $this->saveTalabatiLog("getIsFailedReservation");
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn, $orderSubTotalForVanity);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn, $orderSubTotalForVanity);
                     }
                 }
             }
@@ -518,7 +522,7 @@ class GeneralConfig extends AbstractHelper
     /**
      * Talabati API Request
      */
-    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn)
+    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $msisdn, $orderSubTotalForVanity)
     {
         $this->saveTalabatiLog("talabatiApiRequst");
         $quoteItems = json_encode($quoteItemsData);
@@ -562,7 +566,10 @@ class GeneralConfig extends AbstractHelper
             "total_price":'.$orderSubTotal+$order->getShippingAmount().'},
             "channelid": "ASIAMALL"
         }';
+
         $orderTotal = $orderSubTotal+$order->getShippingAmount();
+        $orderSubTotalForVanity = $orderSubTotalForVanity+$order->getShippingAmount();
+
         $this->saveTalabatiLog("Request Data Json");
         $this->saveTalabatiLog($requestDataJson);
         $this->saveTalabatiLog("Request API");
@@ -577,7 +584,7 @@ class GeneralConfig extends AbstractHelper
             if ($responseDataDecoded->resultcode == '0') {
                 $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
                 $order->save();
-                $this->sendOrderDetails($order, $msisdn, $orderTotal);
+                $this->sendOrderDetails($order, $msisdn, $orderSubTotalForVanity);
             }
         }
     }
@@ -585,15 +592,21 @@ class GeneralConfig extends AbstractHelper
     /**
      * Send Order Details after reservation success
      */
-    public function sendOrderDetails($order, $msisdn, $orderTotal)
+    public function sendOrderDetails($order, $msisdn, $orderSubTotalForVanity)
     {
+        $this->saveLogDelivery("sendOrderDetails");
         $payment = $order->getPayment();
         foreach ($order->getAllVisibleItems() as $orderItem) {
+            $this->saveLogDelivery("orderItem");
             $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->validatePostData($additionalOptions);
             $hostURL = $this->getHostURL();
+
+            $this->saveLogDelivery("additionalOptions");
+            $this->saveLogDelivery($additionalOptions);
             
             if ($validatePostData) {
+                $this->saveLogDelivery("validatePostData");
                 $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
                 $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
 
@@ -604,13 +617,6 @@ class GeneralConfig extends AbstractHelper
                 }
 
                 $selectedNumberPrice = 0;
-                // COD prices update
-                if ($payment->getMethod() != 'online_payment_cc_dc' && $payment->getMethod() != 'al_qula') {
-                    // unit price set sim purchase full price in both case (Reservation & Buy now)
-                    //$unit_price = $additionalOptions['selected_number_full_price']['value'];
-                    $selectedNumberPrice = $orderItem->getPrice();
-                }
-
                 // Online Payment Gateway prices update
                 if ($payment->getMethod() == 'online_payment_cc_dc') {
                     // unit price set 0 if online payment gateway with buy flow
@@ -624,7 +630,8 @@ class GeneralConfig extends AbstractHelper
                 $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
                 $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
 
-                $this->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId, $orderTotal);
+                $this->saveLogDelivery("sendOrderDetailRequestAfterSuccessfullReservation");
+                $this->sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId, $orderSubTotalForVanity);
             }
         }
         return $this;
