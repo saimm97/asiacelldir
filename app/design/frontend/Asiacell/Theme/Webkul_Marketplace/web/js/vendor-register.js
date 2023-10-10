@@ -4,7 +4,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
     return function () {
         url.setBaseUrl(BASE_URL);
             var interval  = null;
-
+        $('.wk-list-container-class').removeClass('vendor-otp-section');
         var dtToday = new Date();
         var month = dtToday.getMonth() + 1;
         var day = dtToday.getDate();
@@ -252,7 +252,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 if (!result.error) {
                     $('.check_otp1').prop('disabled', true);
                     $("#otp_wrap").css("display", "none");
-                    $('.wk-list-container-class').removeClass('vendor-otp-section')
+                    $('.wk-list-container-class').removeClass('vendor-otp-section');
                       $("#vendor-reg").css("display", "block");
                     $("#otp-verify").html('<p class="success message">' + result.message + '</p>');
                     $("#send2").click()
