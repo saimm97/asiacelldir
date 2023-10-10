@@ -477,6 +477,13 @@ define([
                                     $(".reg-link-mob").html('<a class="reg-link" href='+mobileredirect+'>'+Register+'</a>');
                                     $(".reg-link-mob").css("display", "block");
                                 }else{
+                                    if($('#loginpopup').val()){
+                                        $("#iscustomerlogin").val(1);
+                                        $("#login-popup-modal-close-btn").trigger('click');
+                                        $(".sp_proceed").trigger('click');
+                                        return false;
+                                    }
+                                    
                                     window.location.replace(baseurl);
                                 }
                             }
