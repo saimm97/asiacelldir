@@ -11,7 +11,7 @@
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $store = $objectManager->get('Magento\Framework\Locale\Resolver');
     $local = $store->getLocale();
-    
+
     $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $isLoggedIn = $userContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
     if($isLoggedIn) { ?>
@@ -370,10 +370,62 @@
                     </div>
                 <?php $i++; } ?>
             </div>
-<div id="popup-modal" style="display:none">
+            <div class="container">
+                <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
+                    $totalAmount = 0;
+                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
+                    ?>
+                    <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
+                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
+                            <div class = "col-xl-7 leftsectiondata">
+                                <div class="sp_img_desc">
+                                    <?php if($asiacellProduct['imageurl'] != '') { ?>
+                                        <img src="/media/catalog/product/<?= $block->escapeHtmlAttr(__($asiacellProduct['imageurl'])) ?>" class="spcat_img" />
+                                    <?php } ?>
+                                </div>
+                            </div>
+                            <div class = "col-xl-5 prepaidsim">
+                                <div class="spproduct_details">
+                                    <div class="innersection">
+                                        <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $asiacellProduct['id']; ?>" />
+                                        <div class="spextra_details_price pricebox">
+                                            <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $asiacellProduct['id']; ?>" data-price-box="product-id-<?= $asiacellProduct['id']; ?>">
+                                                     <span class="price-container price-final_price tax weee">
+                                                        <span id="product-price-<?= $asiacellProduct['id']; ?>" data-price-amount="<?= $asiacellProduct['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
+                                                            <span class="price">
+                                                                <?php
+                                                                  if ($asiacellProduct['sku'] == 'online-payment-recharge'){
+                                                                      echo $block->escapeHtml(__('Recharge or Bill Payment'));
+                                                                  }else{
+                                                                      echo $productPriceWithCurrency;
+                                                                  }
+                                                                ?>
+                                                            </span>
+                                                    </span>
+                                            </div>
+                                        </div>
+
+                                        <div class="sp_select_addtobag buttonbox">
+                                            <input type="hidden" id="store-locale" value="<?= $local ?>" />
+                                            <a href="javascript:void(0);" class="ap_button" data-sku ="<?= $asiacellProduct['sku']; ?>"><?= $block->escapeHtml(__('Show Details'))  ?></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="spcat_desc col-xl-11 mx-auto">
+                                <?= $asiacellProduct['shortdescription'] ?>
+                            </div>
+
+                        </div>
+                    </div>
+                    <?php $i++; } ?>
+            </div>
+
+
+            <div id="popup-modal" style="display:none">
     <?php //echo $block->getChildHtml('login_popup');  ?>
-    
-    
+
+
 </div>
 <aside role="dialog" id="login-popup-modal" class="modal-popup confirm" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
     <div data-role="focusable-start" tabindex="0"></div>
@@ -405,52 +457,6 @@
     </div>
     <div data-role="focusable-end" tabindex="0"></div>
 </aside>
-            <div class="container">
-                <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
-//                    if($asiacellProduct['name'] == 'Online Payment'){
-//                        dd($asiacellProduct);
-//                    }
-                    $totalAmount = 0;
-                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
-                    ?>
-                    <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
-                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
-                            <div class = "col-xl-7 leftsectiondata">
-                                <div class="sp_img_desc">
-                                    <?php if($asiacellProduct['imageurl'] != '') { ?>
-                                        <img src="/media/catalog/product/<?= $block->escapeHtmlAttr(__($asiacellProduct['imageurl'])) ?>" class="spcat_img" />
-                                    <?php } ?>
-                                </div>
-                            </div>
-                            <div class = "col-xl-5 prepaidsim">
-                                <div class="spproduct_details">
-                                    <div class="innersection">
-                                        <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $asiacellProduct['id']; ?>" />
-                                        <div class="spextra_details_price pricebox">
-                                            <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $asiacellProduct['id']; ?>" data-price-box="product-id-<?= $asiacellProduct['id']; ?>">
-                                                     <span class="price-container price-final_price tax weee">
-                                                        <span id="product-price-<?= $asiacellProduct['id']; ?>" data-price-amount="<?= $asiacellProduct['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
-                                                            <span class="price"><?=$productPriceWithCurrency?></span>
-                                                    </span>
-                                            </div>
-                                        </div>
-
-                                        <div class="sp_select_addtobag buttonbox">
-                                            <input type="hidden" id="store-locale" value="<?= $local ?>" />
-                                            <a href="javascript:void(0);" class="ap_button" data-sku ="<?= $asiacellProduct['sku']; ?>"><?= $block->escapeHtml(__('Show Details'))  ?></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="spcat_desc col-xl-11 mx-auto">
-                                 <?= $asiacellProduct['shortdescription'] ?>
-                            </div>
-
-                        </div>
-                    </div>
-                    <?php $i++; } ?>
-            </div>
-
 
         </div>
     <?php } else { ?>
@@ -518,7 +524,7 @@
                 $('#loginpopup').val(1);
                 loginmodal.removeClass('_show');
             }
-            
+
 
              $(document).on('click','.ap_button',function(){
                  var sku = $(this).data('sku')
