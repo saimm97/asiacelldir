@@ -278,9 +278,9 @@ $serializedFormData = $jsonHelper->jsonEncode($formData);
             $(".upload_document_file").change(function(){
                 $(this).next(".cancel-file").show();
             });
-            $(document).on('click', '.cancel-file', function(){
-                $(this).hide();
-                $(this).prev($(".upload_document_file").val('').clone(true));
+            $(document).on('click', '.cancel-file', function(){ 
+                $(this).hide(); 
+                $(this).closest("div.col-md-12").find("input[type='file']").val('').clone(true);
             });
             $(document).on('click', '.btn_remove', function(){
                 if(i > minField){

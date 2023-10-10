@@ -241,6 +241,7 @@ define([
                             $(".reg-link").html(`<a id="new-cus" href="#">${$.mage.__("Register")}</a>`);
                         }
                     }else{
+                        $(".otp-send").hide();
                         $(".reg-link").html('');
                         $(".display").show(); $(".error").html("");
                     }
