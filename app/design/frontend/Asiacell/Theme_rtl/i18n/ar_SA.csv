@@ -15545,33 +15545,33 @@ Please enter a number greater 0 in this field.,	یرجی إدخال رقم أك�
 Please select one of each ratings above.,	يرجى تحديد واحد من كل التقييمات أعلاه.
 Please specify URL.,	يرجى تحديد عنوان URL.
 Method %s does not exist on jQuery.decorate,	الطريقة ٪s غير موجودة على jQuery.decorate
-Close,	غلق
-Next,	التالي
-Previous,	سابق
+Close,غلق
+Next,التالي
+Previous,سابق
 Please wait...,	یرجی الإنتظار...
 Loading...,	تحميل...
 All %1,	الكل ٪1
-more,	أكثر
-Save,	حفظ
-Translate,	ترجمة
-Submit,	إرسال
+more,أكثر
+Save,حفظ
+Translate,ترجمة
+Submit,إرسال
 Please enter {0} words or less.,	یرجی إدخال {0} كلمات أو أقل.
 Please enter at least {0} words.,	یرجی إدخال {0} كلمات على الأقل.
 Please enter between {0} and {1} words.,	یرجی إدخال بين {0} و {1} كلمة.
 Letters or punctuation only please,	الحروف أو علامات الترقيم فقط من فضلك
-Letters, numbers, spaces or underscores only please,	الحروف أو الأرقام أو المسافات أو الشرطات السفلية فقط من فضلك
-Letters only please,	الحروف فقط من فضلك
-No white space please,	لا توجد مساحة بيضاء من فضلك
-No marginal white space please,	لا توجد مساحة بيضاء هامشية من فضلك
+Letters, numbers, spaces or underscores only please,الحروف أو الأرقام أو المسافات أو الشرطات السفلية فقط من فضلك
+Letters only please,الحروف فقط من فضلك
+No white space please,لا توجد مساحة بيضاء من فضلك
+No marginal white space please,لا توجد مساحة بيضاء هامشية من فضلك
 Your ZIP-code must be in the range 902xx-xxxx to 905-xx-xxxx,	يجب أن يكون الرمز البريدي الخاص بك في النطاق 902xx-xxxx إلى 905-xx-xxxx
-A positive or negative non-decimal number please,	رقم غير عشري موجب أو سالب من فضلك
+A positive or negative non-decimal number please,رقم غير عشري موجب أو سالب من فضلك
 The specified vehicle identification number (VIN) is invalid.,	رقم تعريف السيارة المحدد (VIN) غير صالح.
-Please enter a correct date,	یرجی إدخال تأريخ صحيح
+Please enter a correct date,یرجی إدخال تأريخ صحيح
 Please enter a valid time between 00:00 and 23:59,	يرجى إدخال وقت صالح بين 00:00 و 23:59
-Please enter a valid time, between 00:00 am and 12:00 pm,	يرجى إدخال وقت صالح، بين الساعة 00:00 صباحاً و12:00 ظهراً
-Please specify a valid phone number,	يرجى تحديد رقم هاتف صحيح
-Please specify a valid mobile number,	يرجى تحديد رقم جوال صحيح
-Please enter at least {0} characters,	یرجی إدخال {0} حرفاً على الأقل
+Please enter a valid time, between 00:00 am and 12:00 pm,يرجى إدخال وقت صالح، بين الساعة 00:00 صباحاً و12:00 ظهراً
+Please specify a valid phone number,يرجى تحديد رقم هاتف صحيح
+Please specify a valid mobile number,يرجى تحديد رقم جوال صحيح
+Please enter at least {0} characters,یرجی إدخال {0} حرفاً على الأقل
 Please remove invalid characters: {0}.,	یرجی إزالة الحروف غير الصالحة: {0}.
 Please enter a valid credit card number.,	يرجى إدخال رقم بطاقة ائتمان صالحة.
 Please enter a valid IP v4 address.,	یرجی إدخال عنوان IP v4 صالح.
@@ -15658,90 +15658,90 @@ Please enter a valid month (1-12).,	یرجی إدخال شهر صالح (1-12).
 Please enter a valid year (1900-%1).,	یرجی إدخال سنة صالحة (1900-٪1).
 Please enter a valid day (1-%1).,	یرجی إدخال يوم صالح (1-٪1).
 Please enter a date from the past.,	یرجی إدخال تاريخ من الماضي.
-custom.definition,	تعريف مخصص
-component.behaviours,	المكون.السلوكيات
-Price Filter,	فلتر الأسعار
-High to Low,	من الأعلى إلى الأدنى
-Low to High,	من الأدنی إلى الأعلى
-Back to Top,	العودة إلى الأعلى
-All Devices,	جميع الأجهزة
-Color,	لون
-Features,	مزایا
-Format,	نسق
-Purpose,	قصد
-Storage,	خزن
-Online Exclusive,	حصرياً عبر الإنترنت
-Show in-stock only,	إظهار الموقع فقط
-Subscribe for our Newsletter,	إشترك في نشرتنا الإخبارية
-Enter your email ID,	أدخل معرف البريد الإلكتروني الخاص بك
-Catalogue,	فهرس
-Mobile,	موبایل
-Accessories,	اكسسوارات
-Routers,	اجهزه الراوتر
-Mi-fi devices,	أجهزة الماي فاي
-Lifestyle products,	منتجات نمط الحياة
-Virtual products/digital vouchers,	المنتجات الافتراضية / القسائم الرقمية
+custom.definition,تعريف مخصص
+component.behaviours,المكون.السلوكيات
+Price Filter,فلتر الأسعار
+High to Low,من الأعلى إلى الأدنى
+Low to High,من الأدنی إلى الأعلى
+Back to Top,العودة إلى الأعلى
+All Devices,جميع الأجهزة
+Color,لون
+Features,مزایا
+Format,نسق
+Purpose,قصد
+Storage,خزن
+Online Exclusive,حصرياً عبر الإنترنت
+Show in-stock only,إظهار الموقع فقط
+Subscribe for our Newsletter,إشترك في نشرتنا الإخبارية
+Enter your email ID,أدخل معرف البريد الإلكتروني الخاص بك
+Catalogue,فهرس
+Mobile,موبایل
+Accessories,اكسسوارات
+Routers,اجهزه الراوتر
+Mi-fi devices,أجهزة الماي فاي
+Lifestyle products,منتجات نمط الحياة
+Virtual products/digital vouchers,المنتجات الافتراضية / القسائم الرقمية
 B2B Products,	منتجات B2B
-All Phones,	جميع الهواتف
+All Phones,جميع الهواتف
 Don't Have an Account?,	ليس لديك حساب؟
-Register Here,	سجّل هنا
-Mobile Number or Email,	رقم الموبایل أو البريد الإلكتروني
-Enter Mobile Number or Email,	أدخل رقم الموبایل أو البريد الإلكتروني
-Vendor Profile Registration,	تسجيل بروفایل البائع
-Public Profile Registration,	تسجيل البروفایل العام
-Please Select a Profile Type Registration,	یرجی اختيار نوع تسجیل البروفایل
-You need to agree Asiacell's Terms and Conditions,	يجب أن توافق على شروط وأحكام آسياسيل
-I agree with AsiaCell,	أتفق مع آسياسيل
-Enter your mobile number or email to continue,	أدخل رقم موبایلك أو بريدك الإلكتروني للمتابعة
-Enter a valid mobile number to continue,	أدخل رقم موبایل صالح للمتابعة
+Register Here,سجّل هنا
+Mobile Number or Email,رقم الموبایل أو البريد الإلكتروني
+Enter Mobile Number or Email,أدخل رقم الموبایل أو البريد الإلكتروني
+Vendor Profile Registration,تسجيل بروفایل البائع
+Public Profile Registration,تسجيل البروفایل العام
+Please Select a Profile Type Registration,یرجی اختيار نوع تسجیل البروفایل
+You need to agree Asiacell's Terms and Conditions,يجب أن توافق على شروط وأحكام آسياسيل
+I agree with AsiaCell,أتفق مع آسياسيل
+Enter your mobile number or email to continue,أدخل رقم موبایلك أو بريدك الإلكتروني للمتابعة
+Enter a valid mobile number to continue,أدخل رقم موبایل صالح للمتابعة
 Send OTP,	إرسال کلمة مرور OTP
-Register,	سجّل
+Register,سجّل
 Enter the OTP received on your mobile number,	أدخل كلمة مرور الـ OTP المستلمة على رقم موبایلك
 Verification PIN sent to,	تم إرسال رقم الـ PIN للتحقق إلى
 Enter the PIN,	أدخل رقم الـ PIN
-VERIFY,	التحقق
+VERIFY,التحقق
 Resend PIN,	إعادة إرسال رقم الـ PIN
 Verification Failed! Incorrect PIN,	لم ینجح التحقق! رقم الـ PIN غير صحيح
-Login Successfull,	تم تسجيل الدخول بنجاح
-Enter a Valid Email,	أدخل بريد إلكتروني صحيح
-Digits Allowed Only,	فقط الأرقام مسموح بها
-Mobile Number Digits Length should be 7,	يجب أن يكون طول رقم الهاتف المحمول 7 أرقام
-Enter Phone Number,	أدخل رقم الهاتف
-Enter Email,	أدخل البريد الإلكتروني
-Enter Name,	أدخل الإسم
-Enter a Valid Name,	أدخل إسم صالح
-PHONE NUMBER,	رقم الهاتف
-EMAIL,	البريد الإلكتروني
-NAME,	إسم
-PASSWORD,	کلمة المرور
-CONFIRM PASSWORD,	تأكيد كلمة المرور
-Enter Password,	أدخل كلمة المرور
-Confirm Password,	تأكيد كلمة المرور
-English,	الإنكليزية
-EMAIL(OPTIONAL),	البريد الإلكتروني(اختياري)
-PHONE NUMBER(OPTIONAL),	رقم الهاتف (اختياري)
-Buy Sim,	شراء بطاقة سيم
-Devices,	الأجهزه
-Vendor Registration Form,	نموذج تسجيل مورد
-Company Name,	اسم الشركة
-Owner First Name,	الاسم الأول للمالك
-Owner Last Name,	اسم عائلة المالك
-Owner Mobile Number,	رقم موبایل المالك
-Owner Email,	البريد الإلكتروني للمالك
-Type Of Firm,	نوع الشركة
-Validity of Registration (Date),	صلاحية التسجيل (التاريخ)
-Yes, I agree to,	نعم، أوافق على
+Login Successfull,تم تسجيل الدخول بنجاح
+Enter a Valid Email,أدخل بريد إلكتروني صحيح
+Digits Allowed Only,فقط الأرقام مسموح بها
+Mobile Number Digits Length should be 7,يجب أن يكون طول رقم الهاتف المحمول 7 أرقام
+Enter Phone Number,أدخل رقم الهاتف
+Enter Email,أدخل البريد الإلكتروني
+Enter Name,أدخل الإسم
+Enter a Valid Name,أدخل إسم صالح
+PHONE NUMBER,رقم الهاتف
+EMAIL,البريد الإلكتروني
+NAME,إسم
+PASSWORD,کلمة المرور
+CONFIRM PASSWORD,تأكيد كلمة المرور
+Enter Password,أدخل كلمة المرور
+Confirm Password,تأكيد كلمة المرور
+English,الإنكليزية
+EMAIL(OPTIONAL),البريد الإلكتروني(اختياري)
+PHONE NUMBER(OPTIONAL),رقم الهاتف (اختياري)
+Buy Sim,شراء بطاقة سيم
+Devices,الأجهزه
+Vendor Registration Form,نموذج تسجيل مورد
+Company Name,اسم الشركة
+Owner First Name,الاسم الأول للمالك
+Owner Last Name,اسم عائلة المالك
+Owner Mobile Number,رقم موبایل المالك
+Owner Email,البريد الإلكتروني للمالك
+Type Of Firm,نوع الشركة
+Validity of Registration (Date),صلاحية التسجيل (التاريخ)
+Yes, I agree to,نعم، أوافق على
 Shop URL For Your Marketplace Shop,	عنوان الـ URL للتسوق في متجرك
-This field can't be Empty,	لا يمكن أن يكون هذا الحقل فارغ
+This field can't be Empty,لا يمكن أن يكون هذا الحقل فارغ
 Passwords don't match!,	كلمات المرور غير متطابقة!
 Password should contain:,	يجب أن تحتوي كلمة المرور على:
-At least 8 characters,	علی الأقل 8 أحرف
-A Number,	رقم
-A Special Character,	حرف خاص
-An Alphabet,	حرف أبجدي
-seconds,	الثواني
-EXPIRED,	إنتهت صلاحیتە
-Mobile Number or Email,	رقم الموبایل أو البريد الإلكتروني
+At least 8 characters,علی الأقل 8 أحرف
+A Number,رقم
+A Special Character,حرف خاص
+An Alphabet,حرف أبجدي
+seconds,الثواني
+EXPIRED,إنتهت صلاحیتە
+Mobile Number or Email,رقم الموبایل أو البريد الإلكتروني
 OTP has been sent again. Please Enter the OTP.,	تم إرسال الـ OTP مرة أخرى. یرجی إدخال الـ OTP.
 OTP expired.,	إنتهت صلاحية الـ OTP.
 Please enter a valid number.,	یرجی إدخال رقم صحيح.
@@ -15749,50 +15749,52 @@ Thank you for registering with us.,	شكرا لك على التسجيل معنا
 Enter the OTP received on your mobile number.,	أدخل كلمة مرور الـ OTP المستلمة على رقم موبایلك
 Verification Failed!,	لم ینجح التحقق!
 Incorrect PIN,	رقم الـ PIN غیر صحیح
-Verify,	التحقق
+Verify,التحقق
 We need to verify you with a PIN number,	نحتاج إلى التحقق منك باستخدام رقم الـ PIN الخاص بك
 Please enter a valid mobile number.,	یرجی إدخال رقم موبایل صالح.
-Enter a valid registered customer email,	أدخل بريد إلكتروني مسجل وصالح للعميل
-Customer already registered with email,	العميل مسجل مسبقاً عن طریق البريد الإلكتروني
-Seller is not Approved,	البائع غير معتمد
-MOBILE NUMBER,	رقم الموبايل
+Enter a valid registered customer email,أدخل بريد إلكتروني مسجل وصالح للعميل
+Customer already registered with email,العميل مسجل مسبقاً عن طریق البريد الإلكتروني
+Seller is not Approved,البائع غير معتمد
+MOBILE NUMBER,رقم الموبايل
 Sending the OTP to your Mobile Number,	إرسال رمز الـ OTP إلى موبایلك
-Type of Firm,	نوع الشركة
-Yes, I agree to, 	نعم، أوافق على
-Already have account! click here to login,	لديك حساب مسبقاً! أنقر هنا لتسجيل الدخول
-Mobile number avaliable,	رقم الموبایل متاح
-Mobile number already exist,	رقم الموبایل موجود مسبقاً
+Type of Firm,نوع الشركة
+Yes, I agree to, نعم، أوافق على
+Already have account! click here to login,لديك حساب مسبقاً! أنقر هنا لتسجيل الدخول
+Mobile number avaliable,رقم الموبایل متاح
+Mobile number already exist,رقم الموبایل موجود مسبقاً
 Congratulations! Shop name is available.,	مبروك! إسم المتجر متاح.
 Sorry! But this shop name is not available, please set another shop name.,	عذراً! لكن إسم المتجر هذا غير متوفر. يرجى تحدید إسم متجر آخر.
-Remove,	حذف
+Remove,حذف
 5 Attachment (2 Mandatory),	5 مرفق (2 إلزامي)
 allowed file type (pdf,doc,xls,docx) 2Mb,	نوع الملف المسموح به (PDF ، doc ، XLS ، docx) - ٢میجابایت
-Change Number,	تغيير الرقم
+Change Number,تغيير الرقم
 Resend OTP,	إعادة إرسال رمز الـ OTP
 Otp has been sent again. Please Enter the Otp,	تم إرسال رمز الـ OTP مرة أخرى. یرجی إدخال رمز الـ OTP
-You have entered a wrong code. Please try again,	لقد أدخلت رمزا غیر صحیح. يرجى المحاولة مجدداً
-Delivery Options,	خيارات التوصیل
-Your Order Summary,	ملخص طلبك
-Your Cart,	عربة التسوق الخاصة بك
-Your Details,	تفاصیلك
-Explore More Offers,	اكتشف المزيد من العروض
-English,	الإنكليزية
-Explore More Offers,	اكتشف المزيد من العروض
-Bag Total,	مجموع الحقائب
-Edit,	حرر
-Item(s),	العنصر (العناصر)
+You have entered a wrong code. Please try again,لقد أدخلت رمزا غیر صحیح. يرجى المحاولة مجدداً
+Delivery Options,خيارات التوصیل
+Your Order Summary,ملخص طلبك
+Your Cart,عربة التسوق الخاصة بك
+Your Details,تفاصیلك
+Explore More Offers,اكتشف المزيد من العروض
+English,الإنكليزية
+Explore More Offers,اكتشف المزيد من العروض
+Bag Total,مجموع الحقائب
+Edit,حرر
+Item(s),العنصر (العناصر)
 OTP verified.,	تم التحقق من رمز الـ OTP
-You have entered a wrong code. Please try again.,	لقد أدخلت رمزا غیر صحیح. يرجى المحاولة مجدداً
+You have entered a wrong code. Please try again.,لقد أدخلت رمزا غیر صحیح. يرجى المحاولة مجدداً
 Thank you for choosing Asiacell!,	شكراً لإختيارك آسياسيل!
-Your order has been placed,	تم تقديم طلبك
-Order Received,	تم استلام الطلب
+Your order has been placed,تم تقديم طلبك
+Order Received,تم استلام الطلب
 Status:,	حالة:
-Click here to view the ordered product,	انقر هنا لعرض المنتج المطلوب
+Click here to view the ordered product,انقر هنا لعرض المنتج المطلوب
 Your Reference Number is:,	رقمك المرجعي هو:
-Log In,	تسجيل الدخول
-Wrong Password,	كلمة المرور غیر صحیحة
-Wrong Details,	تفاصيل غیر صحیحة
-Per Month,	شهرياً
-Select number,	إختر الرقم
-Add to bag,	أضف إلى الحقيبة
-Show Details, عرض التفاصيل
+Log In,تسجيل الدخول
+Wrong Password,كلمة المرور غیر صحیحة
+Wrong Details,تفاصيل غیر صحیحة
+Per Month,شهرياً
+Select number,إختر الرقم
+Add to bag,أضف إلى الحقيبة
+Show Details,عرض التفاصيل
+Mobile Number Digits Length should be 10,رقم الهاتف المحمول يجب أن يكون طول 10
+This account isn't confirmed. Verify and try again.,هذا الحساب غير مؤكد. التحقق ومحاولة مرة أخرى
