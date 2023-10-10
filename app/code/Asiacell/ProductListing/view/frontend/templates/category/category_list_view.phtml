@@ -6,7 +6,9 @@
 /** @var $block \Magento\Catalog\Block\Category\View */
 $currentCategoryId = $block->getData()['current_category']->getId();
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$atrributesRepository  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository')->get('brand')->getOptions();
+$atrributesRepositoryObject  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository');
+$atrributesRepository  = $atrributesRepositoryObject->get('brand')->getOptions();
+$superMarketAttributes  = $atrributesRepositoryObject->get('supermarket_brands')->getOptions();
 $categoryUrl = [];
 $categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
 $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
@@ -44,6 +46,10 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
         height: 15%;
         margin-left: auto;
         margin-right: auto;
+    }
+
+    .supermarketcustombox{
+        width: 30%;
     }
 
     @media screen and (max-width: 769px) {
@@ -124,4 +130,35 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
         <?php endif ?>
     <?php endforeach ?>
 </div>
+<?php endif; ?>
+
+
+<?php if ($this->getRequest()->getParam('cat')==$categoryId->getId($block->escapeHtml(__("Super Market")))) : ?>
+    <div class="scroll-content brandcustombox supermarketcustombox">
+        <?php  foreach ($superMarketAttributes as $key=>$SMBrand):
+            ?>
+            <?php if ($SMBrand->getData()['value']):?>
+                <?php $activeSMBrand = ($this->getRequest()->getParam('smbrand') == $SMBrand->getData()['value']) ? 'active' : ''; ?>
+                <div class="div1 supermarketCatContainer <?php echo $activeSMBrand ?>">
+                    <?php $url = $block->getRequest()->getUriString();
+                    if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                        $brandUrl = strtok($url, "&") . "&smbrand=" . $SMBrand->getData()['value'];
+                    else:
+                        $brandUrl = strtok($url, "&") . "?smbrand=" . $SMBrand->getData()['value'];
+                    endif ?>
+
+                    <a href="<?php echo $brandUrl ?>">
+                        <?php $brandSubCat = $categoryFactory->create()->getCollection()
+                            ->addAttributeToFilter('name', $SMBrand->getData()["label"])
+                            ->getFirstItem(); ?>
+
+                        <?php if ($brandSubCat->getId()): ?>
+                            <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
+                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
+                        <?php endif ?>
+                    </a>
+                </div>
+            <?php endif ?>
+        <?php endforeach ?>
+    </div>
 <?php endif; ?>
