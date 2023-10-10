@@ -11,7 +11,7 @@
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $store = $objectManager->get('Magento\Framework\Locale\Resolver');
     $local = $store->getLocale();
-    
+
     $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $isLoggedIn = $userContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
     if($isLoggedIn) { ?>
@@ -52,6 +52,12 @@
     $subcats = $block->getSimPurchaseSubCats();
     $asiacellProducts = $block->getAsiacellProductsSubCats($block->escapeHtml(__('Asiacell Products')));
    $currencyCode = $block->getCurrencyCode();
+   if($local=='ar_SA'||$local=='ar_KW')
+   {
+       $currencyCode=' دينار‏';
+   }
+
+
     if ($block->getReservationFee()) {
         $reservationFee = number_format($block->getReservationFee());
     } else {
@@ -372,8 +378,8 @@
             </div>
 <div id="popup-modal" style="display:none">
     <?php //echo $block->getChildHtml('login_popup');  ?>
-    
-    
+
+
 </div>
 <aside role="dialog" id="login-popup-modal" class="modal-popup confirm" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
     <div data-role="focusable-start" tabindex="0"></div>
@@ -518,7 +524,7 @@
                 $('#loginpopup').val(1);
                 loginmodal.removeClass('_show');
             }
-            
+
 
              $(document).on('click','.ap_button',function(){
                  var sku = $(this).data('sku')
@@ -820,8 +826,8 @@
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
-                var  selNumberPrice=parseFloat(Number(selNumberPriceNew)* Number(rate)).toFixed(2);
-                var  selNumberResPrice=parseFloat(Number(selNumberResPriceNew)* Number(rate)).toFixed(2);
+                var  selNumberPrice=parseInt(Number(selNumberPriceNew)* Number(rate));
+                var  selNumberResPrice=parseInt(Number(selNumberResPriceNew)* Number(rate));
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);

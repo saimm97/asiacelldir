@@ -15750,6 +15750,7 @@ Enter the OTP received on your mobile number.,	أدخل كلمة مرور الـ
 Verification Failed!,	لم ینجح التحقق!
 Incorrect PIN,	رقم الـ PIN غیر صحیح
 Verify,التحقق
+Reservation Fee,رسوم الحجز
 We need to verify you with a PIN number,	نحتاج إلى التحقق منك باستخدام رقم الـ PIN الخاص بك
 Please enter a valid mobile number.,	یرجی إدخال رقم موبایل صالح.
 Enter a valid registered customer email,أدخل بريد إلكتروني مسجل وصالح للعميل
@@ -15799,3 +15800,29 @@ Show Details,عرض التفاصيل
 Mobile Number Digits Length should be 10,رقم الهاتف المحمول يجب أن يكون طول 10
 This account isn't confirmed. Verify and try again.,هذا الحساب غير مؤكد. التحقق ومحاولة مرة أخرى
 Timer is up.,انتهى الوقت
+Enter 4 to 10 numbers of your choice,أدخل 4 إلى 10 أرقام من اختيارك
+Pay From Balance,الدفع من الرصيد
+Class Name,اسم الفصل
+SIM Full Price,SIM السعر الكامل
+Discount Code,رمز الخصم
+Remaning Amount,مبلغ إصلاح
+Discount In Percentage,الخصم في النسبة المئوية
+Phone Number,رقم الهاتف
+Auto Detect Location,كشف السيارات الموقع
+Pay Now,ادفع الآن
+Pay Later,ادفع لاحقا
+Select Shop,اختر متجر
+Number Price,عدد السعر
+Select Delivery Shop,اختر متجر التسليم
+Recharge or Bill Payment,إعادة الشحن أو دفع الفواتير
+Ship To:,السفينة إلى:
+Shipping Method:,طريقة الشحن:
+Select Delivery District,اختر منطقة التسليم
+Select Delivery Shop,اختر متجر التسليم
+DOCUMENTS VERIFICATION,الوثائق التحقق
+Upload documents to purchase this order,تحميل المستندات لشراء هذا الطلب
+allowed file type (pdf,doc,xls) 2Mb,نوع الملف المسموح به (pdf,doc,xls) 2Mb
+Upload,تحميل
+
+
+

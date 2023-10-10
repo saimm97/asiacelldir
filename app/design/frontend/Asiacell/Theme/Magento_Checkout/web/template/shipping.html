@@ -68,7 +68,7 @@
             <div class="auto-detect-location">
                 <div class="controls radio">
                     <input type ="radio" class="radio" id="auto_detect" name="location_options" data-bind="checked: displayLocationAddresses('AUTO_DETECT')" />
-                    <label class="label" for="auto_detect" text="'Auto Detect Location'"></label>
+                    <label class="label" for="auto_detect" data-bind="i18n: 'Auto Detect Location'"></label>
                 </div>
             </div>
         </div>
@@ -145,12 +145,12 @@
             <div class="select-shop">
                 <div class="controls radio">
                     <input type ="radio" class="radio" id="select_shop" name="location_options" data-bind="checked: displayLocationAddresses('SELECT_SHOP')" />
-                    <label class="label" for="select_shop" text="'Select Shop'"></label>
+                    <label class="label" for="select_shop" data-bind="i18n: 'Select Shop'"></label>
                 </div>
                 <div class="controls select">
-                    <label class="label" id="delivery-shop" for="delivery-shop" text="'Select Delivery Shop'"></label>
+                    <label class="label" id="delivery-shop" for="delivery-shop" data-bind="i18n: 'Select Delivery Shop'"></label>
                     <select name="deliveryDistrict" class="delivery-shop" id="delivery-shop" data-bind="event:{ change: deliveryDistrict()}"></select>
-                    <label class="label" id="delivery-district" for="delivery-shop" text="'Select Delivery District'"></label>
+                    <label class="label" id="delivery-district" for="delivery-shop" data-bind="i18n: 'Select Delivery District'"></label>
                     <select name="deliveryEstimation" class="delivery-district" id="delivery-district" data-bind="event:{ change: deliveryFeeEstimation()}"></select>
                 </div>
             </div>
@@ -198,7 +198,7 @@
     .autologin {
         display: none;
     }
-    .home-delivery-location-options .auto-detect-location, 
+    .home-delivery-location-options .auto-detect-location,
     .home-delivery-location-options .select-shop {
         margin-bottom: 10px;
         width: 50%;
