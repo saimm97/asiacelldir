@@ -229,16 +229,35 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     public function buildCheckoutRequest()
     {
         $order = $this->checkoutSession->getLastRealOrder();
-
+        $isThereOtherVendor = false;
+        $otherVendorItemPrice = 0;
         foreach ($order->getAllVisibleItems() as $orderItem) {
-            $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+            $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($orderItem);
+            if ($isOtherVendor) {
+                $isThereOtherVendor = true;
+                $qty = 1;
+                if($orderItem->getQtyOrdered() != "" && $orderItem->getQtyOrdered() >= 0){ 
+                    $qty = $orderItem->getQtyOrdered();
+                }
+                $unit_price = $orderItem->getPrice();
+                $otherVendorItemPrice += $unit_price*(int)$qty;
+            }
+            /* $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
             if ($validatePostData) {
                 $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
             } else {
                 $onlinePaymentAmount = $order->getGrandTotal();
-            }
+            } */
         }
+
+        if ($isThereOtherVendor) {
+            $onlinePaymentAmount = ($order->getGrandTotal() - $otherVendorItemPrice - $order->getShippingAmount());
+        } else {
+            $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
+        }
+
+
 
         $currencyId = '';
         if ($order->getOrderCurrencyCode() === 'IQD') {
@@ -304,6 +323,8 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
      */
     public function isAvailable(\Magento\Quote\Api\Data\CartInterface $quote = null)
     {
+        $isCustomerSelected = false;
+        $isThereOtherVendor = false;
         $isAvailable = $this->helper->getConfigValue(\Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc::ONLINE_PAYMENT_ACTIVE);
         if ($isAvailable) {
             if ($quote) {
@@ -312,6 +333,10 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                     foreach ($quoteItems as $quoteItem) {
                         if ($quoteItem->getIsVirtual()) {
                             return false;
+                        }
+                        $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($quoteItem);
+                        if ($isOtherVendor) {
+                            $isThereOtherVendor = true;
                         }
                         $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
                         if ($optionCollection->getSize() > 0) {
@@ -328,6 +353,8 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                                     if ($validatePostData) {
                                         if (isset($additionalOptions['sim_payment_type']) && $additionalOptions['sim_payment_type']['value'] != 'card') {
                                             $isAvailable = false;
+                                        } else {
+                                            $isCustomerSelected = true;
                                         }
                                     }
                                 }
@@ -337,6 +364,13 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                 }
             }
         }
+
+        if ($isCustomerSelected && $isThereOtherVendor) {
+            $isAvailable = true;
+        } elseif ($isThereOtherVendor) {
+            $isAvailable = false;
+        }
+
         return $isAvailable;
     }
 
