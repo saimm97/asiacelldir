@@ -15523,8 +15523,6 @@ Asiacell Products,زیادکراوەکان
 Zero is not allowed at the beginning.,مصرف کردنی سفرۆک لە پێشووند ناچار
 Please enter a number like this 7xxxxxx,7xxxxxx تکایە ژمارەیەک بنووسەوە وەرەنامەکە بکەوە
 Swap Amount,لەبەرزکردنی بڕۆ
-Reservation Fee,
-
 Details,وردەکاری
 Alert: No message defined for %s,	ئاگاداری: هیچ پەیامێک پێناسە نەکراوە بۆ ٪s
 Backup options,بژاردەکانی کۆپی یەدەک
@@ -15821,16 +15819,23 @@ Select Delivery Shop,دوکانی ئەرزی نیشان بکە
 Phone Number,ژمارەی تلفۆن
 Add New Address,ناونیشانی نوێ زیاد بکە
 Order,داواکاری
-Phone Number,رقم الهاتف
 Recharge or Bill Payment,لێشارکردن یان پرۆسی پارەکردن
 Reservation Fee,کرێی پێشاندن
 Ship To:,بنێردراوە بۆ:
 Shipping Method:,شێوازی ناردن:
 Select Delivery Shop,دوکانی پێشاندن هەڵبژێرە
 Select Delivery District,ناوچەی پێشاندان هەڵبژێرە
+DOCUMENTS VERIFICATION,پشووکەکانی پشکیندن
+Upload documents to purchase this order,بەرزکردنی بەلگەکان بۆ خریدنی ئەم فەرمانە
+allowed file type (pdf,doc,xls) 2Mb,جۆری پەڕگەی پێڕستراو (pdf, doc, xls) 2Mb
+Upload,بارکردن
 Confirm,پشتیوانی بکە
 Number,العدد
 Total:,کۆتایی
 Apply Discount Code,کۆدی هەبات
 Checkout,پڕختەکردنەوە
 Update Shopping Cart,نوێکردنەوەی گۆڕانکاریی خۆرایی
+Super Market,سوپەرمارکێت
+Home Care,چاوپێکه‌وتنی خانە
+Personal Care,چاوپێکه‌وتنی شخصی
+Hair Care,چاوپێکه‌وتنی مو

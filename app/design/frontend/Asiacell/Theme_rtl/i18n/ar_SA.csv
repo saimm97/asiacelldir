@@ -15379,7 +15379,6 @@ Reservation Fee,رسوم الحجز
 Phone number,رقم الجوال
 Credit Card,بطاقة الائتمان
 Proceed,استمرار
-Reservation Fee,رسوم الحجز
 Signout,تسجيل الخروج
 "Hi,",مرحبًا،
 Order are not available.,لا تتوفر طلبات.
@@ -15527,7 +15526,6 @@ Zero not allowed in the beginning,لا يسمح صفر في البداية
 Zero is not allowed at the beginning.,لا يسمح صفر في البداية
 Please enter a number like this 7xxxxxx, 7xxxxxx الرجاء إدخال رقم مثل هذا
 Swap Amount,مقايضة المبلغ
-Reservation Fee,مصاريف حجز
 
 Details,التفاصيل
 Alert: No message defined for %s,	تنویە: لم يتم تعريف أي رسالة ل ٪s
@@ -15750,7 +15748,6 @@ Enter the OTP received on your mobile number.,	أدخل كلمة مرور الـ
 Verification Failed!,	لم ینجح التحقق!
 Incorrect PIN,	رقم الـ PIN غیر صحیح
 Verify,التحقق
-Reservation Fee,رسوم الحجز
 We need to verify you with a PIN number,	نحتاج إلى التحقق منك باستخدام رقم الـ PIN الخاص بك
 Please enter a valid mobile number.,	یرجی إدخال رقم موبایل صالح.
 Enter a valid registered customer email,أدخل بريد إلكتروني مسجل وصالح للعميل
@@ -15807,13 +15804,15 @@ SIM Full Price,SIM السعر الكامل
 Discount Code,رمز الخصم
 Remaning Amount,مبلغ إصلاح
 Discount In Percentage,الخصم في النسبة المئوية
-Phone Number,رقم الهاتف
 Auto Detect Location,كشف السيارات الموقع
 Pay Now,ادفع الآن
 Pay Later,ادفع لاحقا
 Select Shop,اختر متجر
 Number Price,عدد السعر
 Select Delivery Shop,اختر متجر التسليم
+Phone Number,رقم الهاتف
+Add New Address,إضافة عنوان جديد
+Order,النظام
 Recharge or Bill Payment,إعادة الشحن أو دفع الفواتير
 Ship To:,السفينة إلى:
 Shipping Method:,طريقة الشحن:
@@ -15823,6 +15822,13 @@ DOCUMENTS VERIFICATION,الوثائق التحقق
 Upload documents to purchase this order,تحميل المستندات لشراء هذا الطلب
 allowed file type (pdf,doc,xls) 2Mb,نوع الملف المسموح به (pdf,doc,xls) 2Mb
 Upload,تحميل
-
-
-
+Confirm,تأكيد
+Number,العدد
+Total:,المجموع
+Apply Discount Code,تطبيق رمز الخصم
+Checkout,الخروج
+Update Shopping Cart,تحديث عربة التسوق
+Super Market,سوبرماركت
+Home Care,العناية المنزلية
+Personal Care,العناية الشخصية
+Hair Care,العناية بالشعر
