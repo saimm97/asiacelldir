@@ -374,6 +374,11 @@
                     <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
                             <div class = "col-xl-7 leftsectiondata">
+                                <div class="sp_img_desc">
+                                    <?php if($asiacellProduct['imageurl'] != '') { ?>
+                                        <img src="/media/catalog/product/<?= $block->escapeHtmlAttr(__($asiacellProduct['imageurl'])) ?>" class="spcat_img" />
+                                    <?php } ?>
+                                </div>
                             </div>
                             <div class = "col-xl-5 prepaidsim">
                                 <div class="spproduct_details">
