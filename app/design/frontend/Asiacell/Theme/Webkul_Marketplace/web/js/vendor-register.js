@@ -90,6 +90,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     $('#mobile').val(mobile);
                    $("#vendor-reg").css("display", "none");
                    $("#otp_wrap").css("display", "block");
+                   $(".wk-list-container-class").addClass('vendor-otp-section');
                    $('.user_number').text(mobile);
                    var otpapiresponce = otpapisend();
                 }
@@ -251,6 +252,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 if (!result.error) {
                     $('.check_otp1').prop('disabled', true);
                     $("#otp_wrap").css("display", "none");
+                    $('.wk-list-container-class').removeClass('vendor-otp-section')
                       $("#vendor-reg").css("display", "block");
                     $("#otp-verify").html('<p class="success message">' + result.message + '</p>');
                     $("#send2").click()

@@ -40,7 +40,8 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 ?>
 <nav class="navigation mean-nav navigation-mobile" role="navigation" data-action="navigation" <?php echo $menu['exclude_html_desktop'] ? 'data-exclude_html_desktop="1"' : '' ?> >
 	<ul class="nav-mobile" data-alo-init='{"menu":{"responsive":true, "expanded":true, "position":{"my":"left top","at":"left bottom"}}}'>
-		<?php echo $mobileMenu ?>
+		<?php //echo $mobileMenu ?>
+		<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('mobile_topmenu')->toHtml(); ?>
 		<?php echo $drawExtraMenu ?>
          <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("checkout/cart");?>"><span><?= __("My Cart")?></span></a></li>
         <?php if($isLoggedin){ ?>
@@ -120,14 +121,14 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 			data-fullwidth="<?php /* @escapeNotVerified */ echo $menu['fullWidth'] ?>"
 			data-breakpoint="<?php /* @escapeNotVerified */ echo $menu['switcher'] ?>"
 			>
-			<?php echo $drawHomeMenu ?>
-			<?php echo $drawMainMenu ?>
-			<?php echo $drawExtraMenu ?>
+			<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('desktop_topmenu')->toHtml(); ?>
+			<?php //echo $drawHomeMenu ?>
+			<?php //echo $drawMainMenu ?>
+			<?php //echo $drawExtraMenu ?>
 		</ul>
 	</div>
 <?php endif ?>
 <script type="text/javascript">
 	require(['jquery','magicmenu']);
 </script>
-<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('mobile_topmenu')->toHtml(); ?>
-<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('desktop_topmenu')->toHtml(); ?>
+
