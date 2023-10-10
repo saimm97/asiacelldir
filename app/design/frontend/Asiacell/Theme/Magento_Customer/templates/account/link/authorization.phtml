@@ -19,9 +19,6 @@ if ($block->isLoggedIn()) {
  $sellerStatus='';
 if ($customerBlock->getCusId()) {
    $sellerStatus =$sellerHelper->getSellerStatus($customerBlock->getCusId());
-/*   if ($sellerStatus) {
-     print_r($sellerStatus);  
-   }*/
 }
 
 if($block->isLoggedIn() ) {
@@ -47,9 +44,9 @@ if($block->isLoggedIn() ) {
 <?php } ?>
 
 <?php if (!$sellerStatus) { ?>
-<li class="link authorization-link contact" data-label="or">
+ <li class="link authorization-link contact" data-label="or">
     <a href="<?php echo $this->getUrl("marketplace/account/login");?>"><?php echo __('Partner login'); ?></a>
-</li>
+</li> 
 <?php } ?>
 
  <script>
