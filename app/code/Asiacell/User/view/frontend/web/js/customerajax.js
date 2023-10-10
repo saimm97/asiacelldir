@@ -27,6 +27,9 @@ define([
             var inputValue = $(this).val();
             if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
+                if(inputValue!='') {
+                    $(".number-hint").addClass('d-none')
+                }
                 console.log("email"); $(".reg-link").html('');
                 $('.d-block .iti__flag-container').css('display', 'none');
                 $('#mobile-main').css('display', 'none');
@@ -36,7 +39,7 @@ define([
                 $(this).removeAttr('number');
                 $(this).removeAttr('validate-mobile-number');
                 $(this).attr('email', true);
-                $('#login-label').html(label).css('color', '#999999');
+                $('#login-label').html($.mage.__("Mobile Number or Email")).css('color', '#999999');
                 var re = /([A-Z0-9a-z_-][^@])+?@[^$#<>?]+?\.[\w]{3,4}/.test(inputValue);
                 if(!re) {
                     //$('.error').show().html("Enter a valid register email");
@@ -93,7 +96,10 @@ define([
                     $("#error").hide();$(".display").hide();$(".otp-send").show();
 
                 }
-                console.log("mobile");
+                if ($(".number-hint").hasClass("d-none")) {
+                    $(".number-hint").removeClass("d-none");
+                }
+
             }
         });
         $("#toggle_pwd").click(function () {

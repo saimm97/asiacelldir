@@ -49,7 +49,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
         $customerId=$this->getCustomerIdByEmail($email);
         if ($customerId) {
             if ($this->isAccountConfirmed($customerId)== 'account_confirmation_required') {
-                $message= __(" This account isn't confirmed. Verify and try again.");
+                $message= __("This account isn't confirmed. Verify and try again.");
                 return $resultJson->setData(['customer' => false,'message' => $message ]);
             }else{
             try {
@@ -67,8 +67,8 @@ class Authenticate extends \Magento\Framework\App\Action\Action
                 return $resultJson->setData(['customer' => $result,'message' => $message ]);
             }
             }
-           
-        } 
+
+        }
 
       $resultJson->setData(['customer' => $result,'message' => $message ]);
         return $resultJson;
