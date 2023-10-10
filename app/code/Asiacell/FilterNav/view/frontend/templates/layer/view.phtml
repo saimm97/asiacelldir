@@ -10,6 +10,13 @@
  *
  * @var $block \Asiacell\FilterNav\Block\Navigation
  */
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
+$currentSubCat='';
+if (isset($_GET['cat'])) {
+    $currentSubCat=$_GET['cat'];
+}
+
 ?>
 
 <style>
@@ -34,7 +41,7 @@
     }
 
 </style>
-
+<?php if ($currentSubCat!=$categoryId->getId($block->escapeHtml(__("Asiacell Products")))) : ?>
 <?php if ($block->canShowBlock()) : ?>
     <div class="block filter">
         <div class="block-title filter-title">
@@ -70,6 +77,7 @@
         <?php endif; ?>
         </div>
     </div>
+<?php endif; ?>
 <?php endif; ?>
 
 <script type="text/x-magento-init">
