@@ -210,18 +210,29 @@ define([
         });
         function authenticate(inputValue,pass){
             var customerAuthenticate=url.build('user/index/authenticate/');
+            var loginpopup = 0
+            if($('#loginpopup').val()){
+                loginpopup = 1;
+            }
             $.ajax({
                 method:"POST",
                 url: customerAuthenticate,
                 type: 'POST',
-                data:{emailId:inputValue, pass: pass},
+                data:{emailId:inputValue, pass: pass, loginpopup:loginpopup},
                 success: function(data){
                     //console.log(data);
                     if (data.customer== true) {
                         $("#pass-error").html("");
                         $('label#pass-label').css('color', '#999999');
                         $('#pass').css('border-color', '1px solid rgba(0, 0, 0, 0.12)');
-                        $('#send2').click();
+                        if($('#loginpopup').val()){
+                            $("#iscustomerlogin").val(1);
+                            $("#login-popup-modal-close-btn").trigger('click');
+                            $(".sp_proceed").trigger('click');
+                            return false;
+                        }else{
+                            $('#send2').click();
+                        }
                     }else{
                         $('label#pass-label').css('color', 'red');
                         $('#pass').css('border-color', 'red');

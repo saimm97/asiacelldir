@@ -1,12 +1,14 @@
 <?php
 
 namespace Asiacell\User\Controller\Index;
- use Magento\Customer\Api\AccountManagementInterface;
- use Magento\Framework\Controller\Result\JsonFactory;
+
+use Magento\Customer\Api\AccountManagementInterface;
+use Magento\Framework\Controller\Result\JsonFactory;
 use Magento\Customer\Api\CustomerRepositoryInterface;
+
 class Authenticate extends \Magento\Framework\App\Action\Action
 {
-    public $storemanager;
+    protected $_storemanager;
     protected $resultFactory;
      protected $accountManagementInterface;
          /**
@@ -14,6 +16,8 @@ class Authenticate extends \Magento\Framework\App\Action\Action
      */
     protected $_resultJsonFactory;
     private $logger;
+    protected $_customerSession;
+    protected $customer;
         /**
      * @var CustomerRepositoryInterface
      */
@@ -25,6 +29,8 @@ class Authenticate extends \Magento\Framework\App\Action\Action
      AccountManagementInterface $accountManagementInterface ,
      \Psr\Log\LoggerInterface $logger,
       CustomerRepositoryInterface $customerRepository,
+      \Magento\Customer\Model\Session $customerSession,
+      \Magento\Customer\Model\Customer $customer,
     \Magento\Framework\Controller\ResultFactory $resultFactory
     )
     {
@@ -33,7 +39,9 @@ class Authenticate extends \Magento\Framework\App\Action\Action
         $this->accountManagementInterface = $accountManagementInterface;
         $this->resultFactory = $resultFactory;
         $this->logger = $logger;
+        $this->customer = $customer;
         $this->customerRepository = $customerRepository;
+        $this->_customerSession = $customerSession;
         parent::__construct($context);
     }
     public function execute()
@@ -46,15 +54,17 @@ class Authenticate extends \Magento\Framework\App\Action\Action
             $result=false; $message= __("Wrong Details");
             return $resultJson->setData(['customer' => $result,'message' => $message ]);
         }
-        $customerId=$this->getCustomerIdByEmail($email);
+        $customer = $this->getCustomerIdByEmail($email);
+        $customerId= $customer->getId();
         if ($customerId) {
             if ($this->isAccountConfirmed($customerId)== 'account_confirmation_required') {
-                $message= __("This account isn't confirmed. Verify and try again.");
+                $message= __(" This account isn't confirmed. Verify and try again.");
                 return $resultJson->setData(['customer' => false,'message' => $message ]);
             }else{
             try {
                  $Authenticate=$this->accountManagementInterface->authenticate($email, $password);
                 if ( strtolower($Authenticate->getEmail())  == strtolower($email) ) {
+                    $this->_customerSession->setCustomerAsLoggedIn($customer);
                     $result=true; $message= " ";
                 } else {
                     $result=false; $message= __("Wrong Password");
@@ -67,8 +77,8 @@ class Authenticate extends \Magento\Framework\App\Action\Action
                 return $resultJson->setData(['customer' => $result,'message' => $message ]);
             }
             }
-
-        }
+           
+        } 
 
       $resultJson->setData(['customer' => $result,'message' => $message ]);
         return $resultJson;
@@ -81,11 +91,16 @@ class Authenticate extends \Magento\Framework\App\Action\Action
     {
         $customerId = null;
         try {
-            $customerData = $this->customerRepository->get($email);
-            $customerId = (int)$customerData->getId();
+            $websiteId = (int)$this->_storemanager->getWebsite()->getId();
+            $customer = $this->customer;
+            if ($websiteId) {
+                $customer->setWebsiteId($websiteId);
+            }
+            $customer->loadByEmail($email);
+            $customerId = (int)$customer->getId();
         }catch (NoSuchEntityException $noSuchEntityException){
         }
-        return $customerId;
+        return $customer;
     }
     public function isAccountConfirmed($customerId)
     {

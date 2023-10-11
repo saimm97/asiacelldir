@@ -710,38 +710,37 @@
             });
 
             $(document).on('click','.sp_proceed',function(){
-                if($("#iscustomerlogin").val()){
-                    var contactNum = $(this).closest('.spcat_content.tab-active').find('#mobile_number').val();
-                    var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
-                    var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
-                    var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
-                    var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
-                    var selNumberFullPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-full-price').val();
+                var contactNum = $(this).closest('.spcat_content.tab-active').find('#mobile_number').val();
+                var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
+                var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
+                var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
+                var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
+                var selNumberFullPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-full-price').val();
+                var simPurchaseOpt = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option').val();
+                var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
 
-                    var simPurchaseOpt = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option').val();
-                    var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
-
-                    //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
-                    if(selectedOpt){
-                        var validationErr = 0;
-                        if(selectedOpt=='reservation'){
-                            if (contactNum!="" && contactNum.length < 10){
-                                $('.contact-same-error').addClass('d-none');
-                                $('.contact-number-length-error').removeClass('d-none');
-                                validationErr = 1;
-                            }else if (contactNum == selNumber){
-                                $('.contact-number-length-error').addClass('d-none');
-                                $('.contact-same-error').removeClass('d-none');
-                                validationErr = 1;
-                            }
-                        }
-
-                        if ($(this).closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").length < 1  && selectedOpt=='reservation'){
-                            $('.payment-method-error').removeClass('d-none');
+                //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
+                if(selectedOpt){
+                    var validationErr = 0;
+                    if(selectedOpt=='reservation'){
+                        if (contactNum!="" && contactNum.length < 10){
+                            $('.contact-same-error').addClass('d-none');
+                            $('.contact-number-length-error').removeClass('d-none');
+                            validationErr = 1;
+                        }else if (contactNum == selNumber){
+                            $('.contact-number-length-error').addClass('d-none');
+                            $('.contact-same-error').removeClass('d-none');
                             validationErr = 1;
                         }
+                    }
 
-                        if(validationErr == 0){
+                    if ($(this).closest('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").length < 1  && selectedOpt=='reservation'){
+                        $('.payment-method-error').removeClass('d-none');
+                        validationErr = 1;
+                    }
+
+                    if(validationErr == 0){
+                        if($("#iscustomerlogin").val()){
                             var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');
                             var numbercheck= selNumber;
                             $.ajax({
@@ -762,10 +761,10 @@
 
                                 }
                             });
+                        }else{
+                            displayLoginPopupModal(); return false;
                         }
                     }
-                }else{
-                    displayLoginPopupModal(); return false;
                 }
             });
 
