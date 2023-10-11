@@ -113,13 +113,23 @@ class ReservationApiForFailedReservation
             foreach($collection as $order) {
                 if ($order->getCustomerId()) {
                     $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
-                    $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
-                    $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
-                    if ($customerCountryCode == '') {
+                    
+                    $customerCountryCode = '';
+                    $msisdn = '';
+                    if ($customerData->getCustomAttribute('country_code')) {
+                        $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+                    }
+                    if ($customerData->getCustomAttribute('mobile_number')) {
+                        $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+                    }
+                    
+                    if ($customerCountryCode == '' || $customerCountryCode != '964') {
                         $customerCountryCode = '964';
                     }
-                    if (@strlen($msisdn) <= 10) {
+                    if (@strlen($msisdn) == 10) {
                         $msisdn = $customerCountryCode.$msisdn;
+                    } else {
+                        $msisdn = '';
                     }
 
                     $this->saveLog("Order Data");

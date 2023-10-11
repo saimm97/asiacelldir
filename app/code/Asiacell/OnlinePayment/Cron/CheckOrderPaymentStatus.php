@@ -161,20 +161,42 @@ class CheckOrderPaymentStatus
             )
             ->where('sop.method = ?', 'online_payment_cc_dc');
         
+        $this->saveLog("collection");
         if (count($collection) > 0) {
+            $this->saveLog("count");
+            $this->saveLog(count($collection));
             foreach($collection as $order) {
+                $orderData = $this->_orderFactory->create()->loadByIncrementId($order->getIncrementId());
+                $_comment = $this->_comment;
+                $this->saveLog("order");
+                $this->saveLog($order->getIncrementId());
                 if ($order->getCustomerId()) {
+                    $this->saveLog("customerId");
+                    $this->saveLog($order->getCustomerId());
                     $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
-                    $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
-                    $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
-                    if ($customerCountryCode == '') {
+                    $this->saveLog("customerData");
+                    
+                    $customerCountryCode = '';
+                    $msisdn = '';
+                    if ($customerData->getCustomAttribute('country_code')) {
+                        $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+                    }
+                    if ($customerData->getCustomAttribute('mobile_number')) {
+                        $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+                    }
+                    
+                    if ($customerCountryCode == '' || $customerCountryCode != '964') {
                         $customerCountryCode = '964';
                     }
-                    if (@strlen($msisdn) <= 10) {
+                    if (@strlen($msisdn) == 10) {
                         $msisdn = $customerCountryCode.$msisdn;
+                    } else {
+                        $msisdn = '';
                     }
                     //$this->saveLog("Order Data");
                     //$this->saveLog($order->getData());
+
+                    //$this->saveLog($msisdn);
 
                     if ($msisdn != '' && $order->getOnlinePaymentCcDcOrderRefNum() != '') {
                         try {
@@ -221,13 +243,11 @@ class CheckOrderPaymentStatus
                             $error = curl_error($curl);
                             $this->saveLog('Response Data Error');
                             $this->saveLog($error);
-
-                            $_comment = $this->_comment;    
+ 
                             if ($error) {
                                 $this->saveLog($error);
                             } else {
                                 if ($response) {
-                                    $orderData = $this->_orderFactory->create()->loadByIncrementId($order->getIncrementId());
                                     $responseDataDecoded = json_decode($response);
                                     $this->saveLog($responseDataDecoded);
                                     if ($responseDataDecoded->Result->ErrorCode == '0' && $responseDataDecoded->Result->OrderStatus == '2') {
@@ -267,7 +287,15 @@ class CheckOrderPaymentStatus
                             $this->saveLog($e->getMessage());
                             continue;
                         }
+                    } else {
+                        $this->saveLog("Order Reference id is not available");
+                        $orderData->cancel()->save();
+                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
                     }
+                } else {
+                    $this->saveLog("Customer id is not available");
+                    $orderData->cancel()->save();
+                    $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
                 }
             }
         }
