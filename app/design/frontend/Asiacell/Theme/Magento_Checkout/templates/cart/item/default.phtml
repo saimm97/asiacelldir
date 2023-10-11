@@ -35,7 +35,7 @@ if ($checkForLabel == 'number') {
 <tbody class="cart item  <?=  $tableClass ?>"> <?php $addedProduct = $checkForLabel; ?>
     <?php if($checkForLabel == 'number'){ ?>
         <tr class="item-info">
-            <td>
+            <td colspan="3">
                 <div class="product-item-details">
                     <strong class="product-item-name">
                         <?php if ($block->hasProductUrl()): ?>
@@ -96,10 +96,7 @@ if ($checkForLabel == 'number') {
                     <?php endif; ?>
                 </div>
             </td>
-            <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
-                <?php ///* @noEscape */ $block->getActions($_item) ?>
-            </td>
-            <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
+            
         </tr>
       
 
