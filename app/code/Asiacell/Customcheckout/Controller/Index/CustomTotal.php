@@ -103,6 +103,10 @@ class CustomTotal extends \Magento\Framework\App\Action\Action
                     }
                     $paynowAmount = $simPrice;
                     $paylaterAmount = $itemPrice + $shippingAmount;
+                    if (!$hasProductBySeller && $asiaCellItemPrice > 0) {
+                        $paynowAmount = $simPrice + $asiaCellItemPrice;
+                        $paylaterAmount = $itemPrice + $shippingAmount - $asiaCellItemPrice;
+                    }
                     if ($paymentMethod == 'cashondelivery' || $hasProductBySeller) {
                         $paynowAmount = 0;
                         $paylaterAmount = $simPrice + $itemPrice + $shippingAmount;
