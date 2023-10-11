@@ -3,7 +3,8 @@ define([
     'uiComponent',
     'escaper',
     'Magento_Checkout/js/model/quote',
-    'Magento_Catalog/js/price-utils'
+    'Magento_Catalog/js/price-utils',
+    'mage/translate'
 ], function ($, Component, escaper, quote, priceUtils) {
     'use strict';
 
@@ -251,13 +252,40 @@ define([
             var confirmedNumberPriceLabel = '';
             $.each(itemOptions, function(index, v) {
                 if (v.label == 'Number Price' || v.label == 'Reservation Fee') {
-                    confirmedNumberPriceLabel = v.label;
+                    confirmedNumberPriceLabel = $.mage.__(v.label);
                 }
             });
             var ntxt = document.createElement('textarea');
             ntxt.innerHTML = confirmedNumberPriceLabel;
-
             return escaper.escapeHtml(ntxt.value, this.allowedTags);
+        },
+
+        checkIfReservationSim: function(quoteItem) {
+            var result = false;
+            var itemOptions = JSON.parse(quoteItem.options);
+            $.each(itemOptions, function(index, v) {
+                if (index == 'selected_number_reserve') {
+                    result = true;
+                }
+            });
+
+            return result;
+        },
+
+        getSelectedNumberFullPrice: function (quoteItem) {
+            var price = 0;
+            $.each(cartItems, function(index, v) {
+                if (v.item_id == quoteItem.item_id) {
+                    var itemOptions = JSON.parse(v.options);
+                    $.each(itemOptions, function(m, n) {
+                        if (m == 'selected_number_full_price') {
+                            price = n.value;
+                        }
+                    });
+                }
+            });
+
+            return priceUtils.formatPrice(price, quote.getPriceFormat());
         }
     });
 });
