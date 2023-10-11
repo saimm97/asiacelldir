@@ -54,7 +54,7 @@
    $currencyCode = $block->getCurrencyCode();
    if($local=='ar_SA'||$local=='ar_KW')
    {
-       $currencyCode=' دينار”';
+       $currencyCode=' دينار‏';
    }
 
 
@@ -110,8 +110,8 @@
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                      $simPriceWithCurrency=$priceHelper->currency($sCategory['productData']['price'], true, false);
-                    $simPriceWithouturrency=$currency->format($simPriceWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+                    $simPrice = number_format($sCategory['productData']['price'], 0, '.', ',');
+                    $formattedSimPriceWithCurrency = $simPrice." ".$currencyCode;
                     /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
@@ -148,7 +148,7 @@
                                                             <?php elseif ($sCategory['id'] == $generalConfigHelper->getYoozSimCategoryId()): ?>
                                                                 <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php else: ?>
-                                                                <span class="price"><?=$simPriceWithCurrency?></span>
+                                                                <span class="price"><?= $formattedSimPriceWithCurrency ?></span>
                                                             <?php endif; ?>
                                                         </span>
                                                     </div>
@@ -379,7 +379,8 @@
             <div class="container">
                 <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
                     $totalAmount = 0;
-                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
+                    $ApProductPrice = number_format($asiacellProduct['price'], 0, '.', ',');
+                    $formattedApProductPrice = $ApProductPrice." ".$currencyCode;
                     ?>
                     <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -403,7 +404,7 @@
                                                                   if ($asiacellProduct['sku'] == 'online-payment-recharge'){
                                                                       echo $block->escapeHtml(__('Recharge or Bill Payment'));
                                                                   }else{
-                                                                      echo $productPriceWithCurrency;
+                                                                      echo $formattedApProductPrice;
                                                                   }
                                                                 ?>
                                                             </span>
@@ -831,9 +832,12 @@
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
-                var  selNumberPrice=parseInt(Number(selNumberPriceNew)* Number(rate));
-                var  selNumberResPrice=parseInt(Number(selNumberResPriceNew)* Number(rate));
-                var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
+                var  unformattedSelNumberPrice = Number(selNumberPriceNew)* Number(rate);
+                var  unformattedSelNumberResPrice = Number(selNumberResPriceNew)* Number(rate);
+                var  selNumberPrice = addCommas(unformattedSelNumberPrice);
+                var  selNumberResPrice = addCommas(unformattedSelNumberResPrice);
+                var UnformattedSelNumberTotalPrice = Number(unformattedSelNumberPrice) + Number(unformattedSelNumberResPrice);
+                var selNumberTotalPrice = addCommas(UnformattedSelNumberTotalPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-info-data').html(selNumberPrice+" "+currencyCode);
@@ -852,7 +856,7 @@
                     } else {
                         selectedprice = $('.product-reservation-price .order-number-reservation').val();
                     }
-                    finalCalculatedPrice = parseInt(selectedprice);
+                    finalCalculatedPrice = selectedprice;
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
                 }
@@ -878,7 +882,8 @@
                     } else {
                         $('.spcat_content.tab-active .product-main-price').hide();
                         $('.spcat_content.tab-active .product-reservation-price').show();
-                        selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                        var priceWithCommas = $('.product-reservation-price .order-number-reservation').val();
+                        selectedprice = removeCommas(priceWithCommas);
                         $(this).closest('.spcat_content.tab-active').find('.contact_number_div').show();
                         $(this).closest('.spcat_content.tab-active').find('.payment_method').show();
                     }
@@ -917,17 +922,16 @@
             });
         });
 
-        function addCommas(price) {
-            price += '';
-            var x = price.split('.');
-            var x1 = x[0];
-            var x2 = x.length > 1 ? '.' + x[1] : '';
-            var rgx = /(\d+)(\d{3})/;
-            while (rgx.test(x1)) {
-                x1 = x1.replace(rgx, '$1' + ',' + '$2');
-            }
-            return x1 + x2;
-        }
+         function addCommas(price) {
+             price += '';
+             var x = price.split('.');
+             var x1 = x[0];
+             return x1.replace(/(\d)(?=(\d{3})+$)/g, '$1,');
+         }
+
+         function removeCommas(price) {
+             return price.replace(/,/g, '');
+         }
 
         var numbersResponse = null;
         var mediaQuery = '(max-width: 360px)';

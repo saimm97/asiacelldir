@@ -16,6 +16,17 @@ $isVisibleProduct = $product->isVisibleInSiteVisibility();
 $helper = $this->helper(Magento\Msrp\Helper\Data::class);
 $canApplyMsrp = $helper->isShowBeforeOrderConfirm($product) && $helper->isMinimalPriceLessMsrp($product);
 $checkForLabel='';
+
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$store = $objectManager->get('Magento\Framework\Locale\Resolver');
+$local = $store->getLocale();
+if($local=='ar_SA'||$local=='ar_KW')
+{
+    $currencyCode=' دينار‏';
+}else{
+    $currencyCode='IQD';
+}
+
 ?>
 <?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data'); ?>
 <?php if ($_options = $block->getOptionList()): ?>
@@ -28,7 +39,7 @@ $checkForLabel='';
          } ?>
     <?php endforeach; ?>
 <?php endif; ?>
-<?php 
+<?php
 if ($checkForLabel == 'number') {
     $tableClass='simcardsection';
 }else{ $tableClass='addedproduct'; } ?>
@@ -58,8 +69,8 @@ if ($checkForLabel == 'number') {
                                 $checkForLabel != 'sim type' &&
                                 $checkForLabel != 'verification type' &&
                                 $checkForLabel != 'verification level' &&
-                                $checkForLabel != 'additional sim numbers' && 
-                                $checkForLabel != 'sim cat id' && 
+                                $checkForLabel != 'additional sim numbers' &&
+                                $checkForLabel != 'sim cat id' &&
                                 $checkForLabel != 'class id'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
@@ -72,10 +83,10 @@ if ($checkForLabel == 'number') {
                                         <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
                                     <?php else : ?>
                                         <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price') { ?>
-                                            <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
+                                            <?=  number_format($_formatedOptionValue['value'], 0, '.', ',')." ".$currencyCode; ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
-                                        <?php } ?>                                    
+                                        <?php } ?>
                                     <?php endif; ?>
 
                                 </dd>
@@ -101,7 +112,7 @@ if ($checkForLabel == 'number') {
             </td>
             <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>"></td>
         </tr>
-      
+
 
     <?php }else{ ?>
         <tr class="item-info">
