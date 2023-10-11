@@ -10,17 +10,18 @@
  * @license   https://store.webkul.com/license.html
  */
 -->
-<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="seller-login" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="marketplace_styles"/>
     <head>
         <css src="Webkul_Marketplace::css/login.css"/>
         <script src="//cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.3/js/intlTelInput.min.js" src_type="url"></script>
     </head>
     <body>
-        <move element="messages" destination="seller.login.content" before="-"/>
+        <!-- <move element="messages" destination="seller.login.content" before="-"/>
         <move element="copyright" destination="seller.login.footer" before="-"/>
-        <move element="logo" destination="seller.login.header" before="-"/>
-        <referenceContainer name="seller.login.content">
+        <move element="logo" destination="seller.login.header" before="-"/> -->
+        <referenceBlock name="page.main.title" remove="true" />
+        <referenceContainer name="content">
             <block class="Magento\Framework\View\Element\FormKey" name="formkey"/>
             <container name="customer.login.container" label="Vendor Login Container" htmlTag="div" htmlClass="wk-mp-login-container">
                 <block class="Magento\Customer\Block\Form\Login" name="seller_form_login" template="Webkul_Marketplace::account/login.phtml">
