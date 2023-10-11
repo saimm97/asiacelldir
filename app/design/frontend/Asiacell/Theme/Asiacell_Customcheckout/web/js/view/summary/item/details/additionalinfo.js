@@ -258,6 +258,34 @@ define([
             var ntxt = document.createElement('textarea');
             ntxt.innerHTML = confirmedNumberPriceLabel;
             return escaper.escapeHtml(ntxt.value, this.allowedTags);
+        },
+
+        checkIfReservationSim: function(quoteItem) {
+            var result = false;
+            var itemOptions = JSON.parse(quoteItem.options);
+            $.each(itemOptions, function(index, v) {
+                if (index == 'selected_number_reserve') {
+                    result = true;
+                }
+            });
+
+            return result;
+        },
+
+        getSelectedNumberFullPrice: function (quoteItem) {
+            var price = 0;
+            $.each(cartItems, function(index, v) {
+                if (v.item_id == quoteItem.item_id) {
+                    var itemOptions = JSON.parse(v.options);
+                    $.each(itemOptions, function(m, n) {
+                        if (m == 'selected_number_full_price') {
+                            price = n.value;
+                        }
+                    });
+                }
+            });
+
+            return priceUtils.formatPrice(price, quote.getPriceFormat());
         }
     });
 });
