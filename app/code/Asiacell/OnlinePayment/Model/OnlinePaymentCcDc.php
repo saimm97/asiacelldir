@@ -231,6 +231,9 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         $order = $this->checkoutSession->getLastRealOrder();
         $isThereOtherVendor = false;
         $otherVendorItemPrice = 0;
+        $isTelecomProduct = false;
+        $isReservation = false;
+        $simFullPrice = 0;
         foreach ($order->getAllVisibleItems() as $orderItem) {
             $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($orderItem);
             if ($isOtherVendor) {
@@ -242,13 +245,16 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
                 $unit_price = $orderItem->getPrice();
                 $otherVendorItemPrice += $unit_price*(int)$qty;
             }
-            /* $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+
+            $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
             $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
             if ($validatePostData) {
-                $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
-            } else {
-                $onlinePaymentAmount = $order->getGrandTotal();
-            } */
+                $isTelecomProduct = true;
+                if (isset($additionalOptions['selected_number_reserve']) && trim($additionalOptions['selected_number_reserve']['value']) != '') {
+                    $isReservation = true;
+                    $simFullPrice = $additionalOptions['selected_number_full_price']['value'];
+                }
+            }
         }
 
         if ($isThereOtherVendor) {
@@ -257,6 +263,11 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
             $onlinePaymentAmount = ($order->getGrandTotal() - $order->getShippingAmount());
         }
 
+        if ($isTelecomProduct) {
+            if ($isReservation) {
+                $onlinePaymentAmount = $onlinePaymentAmount - $simFullPrice;
+            }
+        }
 
 
         $currencyId = '';
