@@ -55,7 +55,8 @@ body.checkout-index-index div#shipping-new-address-form.fieldset.address button[
 body .contact_number_div .iti--separate-dial-code .iti__flag-container {display: none;}
 body .contact_number_div .iti--separate-dial-code #mobile_number {padding-left:10px !important;}
 
-#login-popup-modal .modal-inner-wrap {
+#login-popup-modal .modal-inner-wrap,
+#lock-number-modal .modal-inner-wrap {
     max-width: 500px;
     margin: auto;
     background: #fff;
@@ -72,7 +73,8 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-left:1
 #login-popup-modal .modal-inner-wrap .fieldset>.field {
     margin-bottom: 15px;
 }
-#login-popup-modal:before {
+#login-popup-modal:before,
+#lock-number-modal:before {
     content:"";
     background: rgba(70,70,70,0.5);
     display:block;
@@ -81,13 +83,17 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-left:1
     width: 100%;
 }
 #login-popup-modal .actions-toolbar.otp-send #otp-send,
-#login-popup-modal button.check_otp1.cta-continue {
+#login-popup-modal button.check_otp1.cta-continue,
+#login-popup-modal button#login-check {
     border: 2px solid #ED1C24;
     font-family: @font_family_IRANYekanRd_Bold;
     font-size: 18px;
     background: #ED1C24;
     color: #fff;
     border-radius: 4px;
+}
+#login-popup-modal a.action.remind.d-block.mb-5 {
+    color: #ed1d25;
 }
 #login-popup-modal #otp_wrap .mb-set.mbs-2 .otp-fields-box {
     width:100%;
@@ -97,6 +103,9 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-left:1
 }
 #login-popup-modal #otp_wrap .modal-title {
     border: none;
+}
+#lock-number-modal #lock-number-modal-msg {
+    margin-top: 0;
 }
 @media (min-width: 600px){
     html:lang(en) .page-layout-seller-login .wk-mp-page-wrapper {

@@ -47,7 +47,8 @@ body.account.page-layout-seller-2columns-left #wk-mp-nav .nav {
 body .contact_number_div .iti--separate-dial-code .iti__flag-container {display: none;}
 body .contact_number_div .iti--separate-dial-code #mobile_number {padding-right:10px !important;}
 
-#login-popup-modal .modal-inner-wrap {
+#login-popup-modal .modal-inner-wrap,
+#lock-number-modal .modal-inner-wrap {
     max-width: 500px;
     margin: auto;
     background: #fff;
@@ -64,7 +65,8 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-right:
 #login-popup-modal .modal-inner-wrap .fieldset>.field {
     margin-bottom: 15px;
 }
-#login-popup-modal:before {
+#login-popup-modal:before,
+#lock-number-modal:before {
     content:"";
     background: rgba(70,70,70,0.5);
     display:block;
@@ -73,13 +75,17 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-right:
     width: 100%;
 }
 #login-popup-modal .actions-toolbar.otp-send #otp-send,
-#login-popup-modal button.check_otp1.cta-continue {
+#login-popup-modal button.check_otp1.cta-continue,
+#login-popup-modal button#login-check {
     border: 2px solid #ED1C24;
     font-family: @font_noto_kufi_arabic;
     font-size: 18px;
     background: #ED1C24;
     color: #fff;
     border-radius: 4px;
+}
+#login-popup-modal a.action.remind.d-block.mb-5 {
+    color: #ed1d25;
 }
 #login-popup-modal #otp_wrap .mb-set.mbs-2 .otp-fields-box {
     width:100%;
@@ -90,7 +96,19 @@ body .contact_number_div .iti--separate-dial-code #mobile_number {padding-right:
 #login-popup-modal #otp_wrap .modal-title {
     border: none;
 }
-
+#lock-number-modal #lock-number-modal-msg {
+    margin-top: 0;
+}
+html:lang(ar) #login-popup-modal .modal-inner-wrap .iti--separate-dial-code input[type=tel],
+html:lang(ar) .iti--separate-dial-code input[type=tel] {
+    padding-left: 10px !important;
+    padding-right: 100px !important;
+}
+html:lang(ar) #login-popup-modal .modal-inner-wrap .iti--separate-dial-code .iti__selected-dial-code,
+html:lang(ar) .iti--separate-dial-code .iti__selected-dial-code {
+    margin-left: 0;
+    margin-right: 6px;
+}
 
 html:lang(ar) .fl,
 html:lang(ar) .wk-mp-float-left,
