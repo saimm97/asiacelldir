@@ -8,12 +8,9 @@ define([
     'underscore',
     'Magento_Checkout/js/view/summary/abstract-total',
     'Magento_Checkout/js/model/quote',
-    'Magento_SalesRule/js/view/summary/discount',
-    'Magento_Checkout/js/model/step-navigator'
-], function ($, _, Component, quote, discountView, stepNavigator) {
+    'Magento_SalesRule/js/view/summary/discount'
+], function ($, _, Component, quote, discountView) {
     'use strict';
-
-    var steps = stepNavigator.steps;
 
     return Component.extend({
         defaults: {
@@ -66,7 +63,6 @@ define([
             price =  this.totals()['shipping_amount'];
 
             if (window.location.hash == '#shipping') {
-                //console.log(quote.shippingMethod());
                 price = quote.shippingMethod().amount;
             }
 
