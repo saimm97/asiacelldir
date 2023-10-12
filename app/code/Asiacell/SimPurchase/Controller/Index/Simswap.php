@@ -164,6 +164,9 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $customer = $this->customerSession->getCustomer();
             $store = $this->storeManager->getStore();
 
+            $quote = $this->checkoutSession->getQuote();
+            $quote->removeAllItems()->save();
+
             $quote = $this->quoteFactory->create();
             $quote->setStore($store);
             $quote->setCurrency();
@@ -210,15 +213,10 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 $this->saveLog('Logged in customer save to address book');
             }
 
-//            if (isset($simswapDetails['store_pickup_flag']) && $simswapDetails['store_pickup_flag'] == "true") {
-//                $shippingMethod = 'storepickup_storepickup';
-//            }else{
-                $shippingMethod = 'delivery_fee_delivery_fee';
-//            }
+            $shippingMethod = 'delivery_fee_delivery_fee';
             $this->saveLog('Shipping method');
             $this->saveLog($shippingMethod);
 
-//            $paymentMethod = $simswapDetails['payment-mode'];
             $paymentMethod = 'cashondelivery';
             $this->saveLog('Payment method');
             $this->saveLog($paymentMethod);
@@ -239,21 +237,16 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 
             $this->saveLog('Successful saved quote');
             $this->checkoutSession->replaceQuote($quote);
+            $order = $this->orderManagement->placeOrder($quote->getId());
 
             $resultJson->setData(
                 [
                     "success" => true,
                     "message" => 'successful quote',
-                    "result" => $quote->getid()
+                    "result" => $quote->getid(),
+                    "order_details" => $order
                 ]
             );
-//            $order = $this->orderManagement->placeOrder($quote->getId());
-//            $this->saveLog('Successful Order placement');
-//            $this->saveLog($quote->getId());
-//            $quote->removeAllItems()->save();
-//            $this->saveLog('Cart items removal');
-//            $successUrl = '/checkout/onepage/success';
-//            $this->response->setRedirect($successUrl)->sendResponse();
         } catch (\Exception $e) {
             $this->saveLog('Sim Swap Exception!');
             $this->messageManager->addErrorMessage($e->getMessage());

@@ -1123,6 +1123,21 @@
         }
 
 // SIMSWAP JS
+         var modal = $('#lock-number-modal');
+
+         $('#lock-number-modal-close-btn').click(function() {
+             hideSimswapErrorModal();
+         });
+
+         function displaySimswapErrorModal(msg) {
+             modal.addClass('_show');
+             $('#lock-number-modal-msg').html(msg);
+         }
+
+         function hideSimswapErrorModal() {
+             modal.removeClass('_show');
+         }
+
          $('#swap-submit').click(function() {
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
@@ -1133,7 +1148,6 @@
              $('.telephoneEmptyError').hide();
              $('.postcodeFormatError').hide();
              $('.termsAgreedError').hide();
-             // $('.pickupStoreError').hide();
 
 
              let swapNumber = $("#swap-number").val();
@@ -1206,22 +1220,6 @@
              }
 
              if (!$('#add-new-address').is(':checked')) {
-                 // if($('#pickup-from-store').is(':checked')){
-                 //     if($('select[name="pickup_store"]').val() != ''){
-                 //         //case when pickup from store is selected
-                 //         let storeDetails = $('select[name="pickup_store"]');
-                 //         $("#company").val(storeDetails.find('option:selected').data('storename').trim());
-                 //         $("#telephone").val(storeDetails.find('option:selected').data('storetelephone'));
-                 //         $("#street_1").val(storeDetails.find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
-                 //         $("#country").val(storeDetails.find('option:selected').data('storecountry'));
-                 //         $("#custom_region").val(storeDetails.find('option:selected').data('storestate'));
-                 //         $("#city").val(storeDetails.find('option:selected').data('storecity').trim());
-                 //         $("#zip").val(storeDetails.find('option:selected').data('storezipcode'));
-                 //     }else{
-                 //         simswapValidationError = 1;
-                 //         $('.pickupStoreError').show();
-                 //     }
-                 // }else{
                      //case when existing address is selected
                      let selectedValue = $("input[name='home-delivery-options']:checked");
                      $("#firstname").val(selectedValue.data("firstname"));
@@ -1233,7 +1231,6 @@
                      $("#custom_region").val(selectedValue.data("customregion"));
                      $("#city").val(selectedValue.data("city"));
                      $("#zip").val(selectedValue.data("postcode"));
-                 // }
              }else{
                  //case when address form is submitted
                  if ($("#form_region_id").val() !== '0') {
@@ -1248,10 +1245,6 @@
              if ($('#save_address_book').is(':checked')) {
                  $('#save_to_address_book_flag').val("true");
              }
-
-             // if ($('#pickup-from-store').is(':checked')) {
-             //     $('#store_pickup_flag').val("true");
-             // }
 
              if (simswapValidationError == 0){
                  var postData = [];
@@ -1276,7 +1269,6 @@
                      { name: 'default_billing', value: $("#default_billing").val() },
                      { name: 'default_shipping', value: $("#default_shipping").val() },
                      { name: 'save_to_address_book_flag', value: $('#save_to_address_book_flag').val() },
-                     // { name: 'store_pickup_flag', value: $('#store_pickup_flag').val() }
                  );
 
                  $.ajax({
@@ -1289,17 +1281,12 @@
                          if (data.success) {
                              let quote_id = data.result;
                              if (quote_id > 0) {
-                                // var storepickup = $('#store_pickup_flag').val();
-                                 if ($("body").hasClass('mobile-app')) {
-                                         // window.location.href = urlBuilder.build('checkout/cart/?simswap=true&storepickup='+ storepickup +'&mobileApp=true#payment');
-                                         window.location.href = urlBuilder.build('checkout/cart/?simswap=true&mobileApp=true#payment');
-                                 } else {
-                                    // window.location.href = urlBuilder.build('checkout/?simswap=true&storepickup='+ storepickup +'#payment');
-                                    window.location.href = urlBuilder.build('checkout/?simswap=true#payment');
-                                 }
+                                 window.location.href = urlBuilder.build('checkout/onepage/success');
                              } else {
-                                 data.message = $t('Something went wrong. Please refresh the page and try again.');
+                                 displaySimswapErrorModal('Something went wrong. Please try again.');
                              }
+                         }else{
+                             displaySimswapErrorModal('Something went wrong. Please try again.');
                          }
                      },
                      error: function (data) {
