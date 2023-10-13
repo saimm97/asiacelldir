@@ -50,17 +50,15 @@ if($block->isLoggedIn() ) {
  <script>
         require(['jquery'], function($) {
             $(document).ready(function(){
-
-
             if ($(window).width() < 960) {
-                   $(".navigation li").click(function(){
+                   $('ul[class="navigation"] li').click(function(){
                     var clicked = $(this).data('clicked', true);
                     if (clicked) {
-                    $(".dropdown").toggle();
+                    $('ul[class="dropdown"]').toggle();
                   }
                 });
             }else {
-                   $(".navigation li").hover(function() {
+                   $('ul[class="navigation"] li').hover(function() {
                   var isHovered = $(this).is(":hover");
                   if (isHovered) {
                     $(this).children("ul").stop().slideDown(300);

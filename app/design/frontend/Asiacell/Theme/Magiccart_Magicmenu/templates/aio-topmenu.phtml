@@ -44,11 +44,7 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 		<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('mobile_topmenu')->toHtml(); ?>
 		<?php echo $drawExtraMenu ?>
          <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("checkout/cart");?>"><span><?= __("My Cart")?></span></a></li>
-        <?php if($isLoggedin){ ?>
-            <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("checkout");?>"><span><?= __("Checkout")?></span></a></li>
-            <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("wishlist");?>"><span><?= __("Wishlist")?></span></a></li>
-            <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("customer/account/logout");?>"><span><?= __("Logout")?></span></a></li>
-        <?php } else { ?>
+        <?php if(!$isLoggedin){ ?>
 			<li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $unSecureURL; ?>"><span><?= __("Auto Login")?></span></a></li>
 		<?php } ?>
             <li class="level0 language-switcher"><a href="#"><?= __("Language")?></a> 

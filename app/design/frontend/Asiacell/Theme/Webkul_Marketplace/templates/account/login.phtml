@@ -86,7 +86,7 @@ if ($pageLayoutValue != 1 && $registrationBlockStatus == 0) {
                         <input name="login[username]" class="vendor-login-number-field"
                         value="<?= $escaper->escapeHtml($block->getUsername()) ?>"
                         <?php if ($block->isAutocompleteDisabled()): ?>
-                            autocomplete="off"<?php endif; ?> id="mobile_number" type="email"
+                            autocomplete="off"<?php endif; ?> id="mobile_number" type="text"
                             class="input-text" title="<?= $escaper->escapeHtml(__('Email')) ?>"
                              data-validate="{required:true, 'validate-email':true}">
                         <p class='numberBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
