@@ -15839,3 +15839,67 @@ Super Market,سوپەرمارکێت
 Home Care,چاوپێکه‌وتنی خانە
 Personal Care,چاوپێکه‌وتنی شخصی
 Hair Care,چاوپێکه‌وتنی مو
+Confirm password doesnt match,گشتەکێک دووبارە دابین نیشان ناکات
+Please add valid email,تکایە پۆستی ئەلیکترۆنی سەرانەیە بنێرە
+Email is required,پۆستی ئەلیکترۆنی پێویستە
+Please update email,تکایە پۆستی ئەلیکترۆنی نوێ بکەوە
+Email already registered.,پۆستی ئەلیکترۆنی بەلاژەکاندرا
+Please enter a valid number.,تکایە ژمارەیەکی سەرانەیە بنووسە.
+New password is seems like currentpassword,يبدو كلمة المرور الجديدة مثل كلمة المرور الحالية
+"Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character","وشەی تایبەتی دواوە حروف بەم پان 8 تایبەتی دابەش داگیری بکات و پێویستە ئازۆڕێوێ بێت، ئازەیی و پیتەخۆیی ئازەیی ئازارەیەکی ئازەیی بیت."
+Your password changed.,وشەی تایبەتیت گونجاوە.
+Your password not changed.,وشەی تایبەتیت گونجانەگونجاوە
+nationality  is required,وچوونی پێویستە
+You saved the account information.,زانیاری ژمارەیەکەت پاراستیت
+Not saved the account information.,زانیاری ژمارەیەکەت پاراست نەکراوە
+mobile number is required,ژمارەی مۆبایل پێویستە
+Please first update mobile number.,تکایە یەکەمەوە ژمارەی مۆبایل نوێ بکەوە.
+Mobile number already registered.,ژمارەی مۆبایل پێشتر بلاژکراوە
+OTP verified. Your Phone number changed Successfully.,OTP پشکاوکرا. ژمارەی مۆبایلت بە سەرکەوتویی نوێ کراوە.
+All,هەموو
+Cancelation Approved,داخستنی پەسەندکرا
+Cancelation Rejected,داخستنی پەسەند نەکرا
+Canceled,داخستن
+Cancelled By Company,داخستنی لەلایەن کۆمپانی
+Cancelled By Supervisior,داخستنی لەلایەن سوپێرڤایزەر
+Cancelled By Customer,داخستن لەلایەن کڕیار
+Closed,داخرا
+Complete,توو
+Customer Cannot Reached,کریار ناتوانێت بگەیتەوێت
+Delivered,داواکرا
+Draft,پڕۆپۆز
+En Route,لە دۆروازە"
+Suspected Fraud,شیکسپەری کردنەوەی شیک
+On Hold,لە کاتی تایبەتی
+Out Of Delivery,دەرەوەی هاتوون
+Payment Review,پارەدانی پاراستن
+Packaging,بستکردن
+Pending,بەرەوپێش
+Processing,پڕکردنەوە
+Recheck,پشکاندن
+Reschedule,جەدوولکردن
+cancel,داخستن
+All field is required,هەموو خشتە پێویستن
+Your current password doesn't match,وشەی تایبەتی نوێیەکت وەکو گرنگ نییە
+Longitude,خطرەشتی
+Latitude,درجەی نوێژ
+My Orders,داواکاریەکانم
+Address Book,پەڕگەی ناونیشان
+First Name,ناوی یەکەم
+Email Address,ناونیشانی ئیمەیل
+Change Password,گۆڕینی وشەی تایبەتی
+Current Password,وشەی تایبەتی نوێیەکت
+New Password,وشەی تایبەتی نوێ
+Confirm New Password,وشەی تایبەتی نوێ دووبارە بپشکنە
+Last Name,ناوی کاتیی
+Update,نوێکردنەوە
+Address,ناونیشان
+Street Address,ناونیشانی کۆچ
+State/Province,پارێزگا / ھەرێمە
+region,ناوچە / هەرێمە
+Zip/Postal Code,کۆدی پۆستی
+Save Address,حفظ العنوان
+Edit Address,چاکسازی ناونیشان
+Sim Number Digits Length should be 10,ژمارەی سیم بۆ ژمارەی ڕق بە 10 ئاریشە.
+This is a required field,ئەمە خشتەیەکی پێویستییە.
+

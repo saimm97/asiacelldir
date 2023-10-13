@@ -293,6 +293,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                            id="home-delivery"
                            value="Home delivery"
                            title="Home delivery"
+                           checked="true"
                     >
                     <label for="home-delivery" class="label"><span><?= $escaper->escapeHtml(__('Home Delivery')) ?></span></label>
                 </div>
@@ -403,7 +404,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 
                             <div class="field street required form-floating">
                                 <input type="text"
-                                       name="street[0]"
+                                       name="street"
                                        value=""
                                        title="Street"
                                        id="street_1"
