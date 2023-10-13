@@ -62,6 +62,10 @@ define([
             }
             price =  this.totals()['shipping_amount'];
 
+            if (window.location.hash == '#shipping') {
+                price = quote.shippingMethod().amount;
+            }
+
             return this.getFormattedPrice(price);
         },
 

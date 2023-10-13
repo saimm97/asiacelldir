@@ -54,7 +54,7 @@
    $currencyCode = $block->getCurrencyCode();
    if($local=='ar_SA'||$local=='ar_KW')
    {
-       $currencyCode=' دينار‏';
+       $currencyCode=' دينار”';
    }
 
 
@@ -110,8 +110,8 @@
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                    $simPrice = number_format($sCategory['productData']['price'], 0, '.', ',');
-                    $formattedSimPriceWithCurrency = $simPrice." ".$currencyCode;
+                      $simPriceWithCurrency=$priceHelper->currency($sCategory['productData']['price'], true, false);
+                    $simPriceWithouturrency=$currency->format($simPriceWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
                     /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
@@ -148,7 +148,7 @@
                                                             <?php elseif ($sCategory['id'] == $generalConfigHelper->getYoozSimCategoryId()): ?>
                                                                 <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php else: ?>
-                                                                <span class="price"><?= $formattedSimPriceWithCurrency ?></span>
+                                                                <span class="price"><?=$simPriceWithCurrency?></span>
                                                             <?php endif; ?>
                                                         </span>
                                                     </div>
@@ -379,8 +379,7 @@
             <div class="container">
                 <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
                     $totalAmount = 0;
-                    $ApProductPrice = number_format($asiacellProduct['price'], 0, '.', ',');
-                    $formattedApProductPrice = $ApProductPrice." ".$currencyCode;
+                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
                     ?>
                     <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -404,7 +403,7 @@
                                                                   if ($asiacellProduct['sku'] == 'online-payment-recharge'){
                                                                       echo $block->escapeHtml(__('Recharge or Bill Payment'));
                                                                   }else{
-                                                                      echo $formattedApProductPrice;
+                                                                      echo $productPriceWithCurrency;
                                                                   }
                                                                 ?>
                                                             </span>
@@ -832,12 +831,9 @@
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
-                var  unformattedSelNumberPrice = Number(selNumberPriceNew)* Number(rate);
-                var  unformattedSelNumberResPrice = Number(selNumberResPriceNew)* Number(rate);
-                var  selNumberPrice = addCommas(unformattedSelNumberPrice);
-                var  selNumberResPrice = addCommas(unformattedSelNumberResPrice);
-                var UnformattedSelNumberTotalPrice = Number(unformattedSelNumberPrice) + Number(unformattedSelNumberResPrice);
-                var selNumberTotalPrice = addCommas(UnformattedSelNumberTotalPrice);
+                var  selNumberPrice=parseInt(Number(selNumberPriceNew)* Number(rate));
+                var  selNumberResPrice=parseInt(Number(selNumberResPriceNew)* Number(rate));
+                var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-info-data').html(selNumberPrice+" "+currencyCode);
@@ -856,7 +852,7 @@
                     } else {
                         selectedprice = $('.product-reservation-price .order-number-reservation').val();
                     }
-                    finalCalculatedPrice = selectedprice;
+                    finalCalculatedPrice = parseInt(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
                 }
@@ -882,8 +878,7 @@
                     } else {
                         $('.spcat_content.tab-active .product-main-price').hide();
                         $('.spcat_content.tab-active .product-reservation-price').show();
-                        var priceWithCommas = $('.product-reservation-price .order-number-reservation').val();
-                        selectedprice = removeCommas(priceWithCommas);
+                        selectedprice = $('.product-reservation-price .order-number-reservation').val();
                         $(this).closest('.spcat_content.tab-active').find('.contact_number_div').show();
                         $(this).closest('.spcat_content.tab-active').find('.payment_method').show();
                     }
@@ -922,16 +917,17 @@
             });
         });
 
-         function addCommas(price) {
-             price += '';
-             var x = price.split('.');
-             var x1 = x[0];
-             return x1.replace(/(\d)(?=(\d{3})+$)/g, '$1,');
-         }
-
-         function removeCommas(price) {
-             return price.replace(/,/g, '');
-         }
+        function addCommas(price) {
+            price += '';
+            var x = price.split('.');
+            var x1 = x[0];
+            var x2 = x.length > 1 ? '.' + x[1] : '';
+            var rgx = /(\d+)(\d{3})/;
+            while (rgx.test(x1)) {
+                x1 = x1.replace(rgx, '$1' + ',' + '$2');
+            }
+            return x1 + x2;
+        }
 
         var numbersResponse = null;
         var mediaQuery = '(max-width: 360px)';
@@ -1127,6 +1123,21 @@
         }
 
 // SIMSWAP JS
+         var modal = $('#lock-number-modal');
+
+         $('#lock-number-modal-close-btn').click(function() {
+             hideSimswapErrorModal();
+         });
+
+         function displaySimswapErrorModal(msg) {
+             modal.addClass('_show');
+             $('#lock-number-modal-msg').html(msg);
+         }
+
+         function hideSimswapErrorModal() {
+             modal.removeClass('_show');
+         }
+
          $('#swap-submit').click(function() {
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
@@ -1137,7 +1148,6 @@
              $('.telephoneEmptyError').hide();
              $('.postcodeFormatError').hide();
              $('.termsAgreedError').hide();
-             // $('.pickupStoreError').hide();
 
 
              let swapNumber = $("#swap-number").val();
@@ -1210,22 +1220,6 @@
              }
 
              if (!$('#add-new-address').is(':checked')) {
-                 // if($('#pickup-from-store').is(':checked')){
-                 //     if($('select[name="pickup_store"]').val() != ''){
-                 //         //case when pickup from store is selected
-                 //         let storeDetails = $('select[name="pickup_store"]');
-                 //         $("#company").val(storeDetails.find('option:selected').data('storename').trim());
-                 //         $("#telephone").val(storeDetails.find('option:selected').data('storetelephone'));
-                 //         $("#street_1").val(storeDetails.find('option:selected').data('storestreet').replace(/\\n/g, '').trim());
-                 //         $("#country").val(storeDetails.find('option:selected').data('storecountry'));
-                 //         $("#custom_region").val(storeDetails.find('option:selected').data('storestate'));
-                 //         $("#city").val(storeDetails.find('option:selected').data('storecity').trim());
-                 //         $("#zip").val(storeDetails.find('option:selected').data('storezipcode'));
-                 //     }else{
-                 //         simswapValidationError = 1;
-                 //         $('.pickupStoreError').show();
-                 //     }
-                 // }else{
                      //case when existing address is selected
                      let selectedValue = $("input[name='home-delivery-options']:checked");
                      $("#firstname").val(selectedValue.data("firstname"));
@@ -1237,7 +1231,6 @@
                      $("#custom_region").val(selectedValue.data("customregion"));
                      $("#city").val(selectedValue.data("city"));
                      $("#zip").val(selectedValue.data("postcode"));
-                 // }
              }else{
                  //case when address form is submitted
                  if ($("#form_region_id").val() !== '0') {
@@ -1252,10 +1245,6 @@
              if ($('#save_address_book').is(':checked')) {
                  $('#save_to_address_book_flag').val("true");
              }
-
-             // if ($('#pickup-from-store').is(':checked')) {
-             //     $('#store_pickup_flag').val("true");
-             // }
 
              if (simswapValidationError == 0){
                  var postData = [];
@@ -1280,7 +1269,6 @@
                      { name: 'default_billing', value: $("#default_billing").val() },
                      { name: 'default_shipping', value: $("#default_shipping").val() },
                      { name: 'save_to_address_book_flag', value: $('#save_to_address_book_flag').val() },
-                     // { name: 'store_pickup_flag', value: $('#store_pickup_flag').val() }
                  );
 
                  $.ajax({
@@ -1293,17 +1281,12 @@
                          if (data.success) {
                              let quote_id = data.result;
                              if (quote_id > 0) {
-                                // var storepickup = $('#store_pickup_flag').val();
-                                 if ($("body").hasClass('mobile-app')) {
-                                         // window.location.href = urlBuilder.build('checkout/cart/?simswap=true&storepickup='+ storepickup +'&mobileApp=true#payment');
-                                         window.location.href = urlBuilder.build('checkout/cart/?simswap=true&mobileApp=true#payment');
-                                 } else {
-                                    // window.location.href = urlBuilder.build('checkout/?simswap=true&storepickup='+ storepickup +'#payment');
-                                    window.location.href = urlBuilder.build('checkout/?simswap=true#payment');
-                                 }
+                                 window.location.href = urlBuilder.build('checkout/onepage/success');
                              } else {
-                                 data.message = $t('Something went wrong. Please refresh the page and try again.');
+                                 displaySimswapErrorModal('Something went wrong. Please try again.');
                              }
+                         }else{
+                             displaySimswapErrorModal('Something went wrong. Please try again.');
                          }
                      },
                      error: function (data) {
