@@ -15839,6 +15839,9 @@ Super Market,سوپەرمارکێت
 Home Care,چاوپێکه‌وتنی خانە
 Personal Care,چاوپێکه‌وتنی شخصی
 Hair Care,چاوپێکه‌وتنی مو
+Call Back Details,وانەی نەگەڕاندن
+DOB,ڕۆژی لەدایک بوون
+Civil Id,ژمارەی تایبەتی سوپاس
 Confirm password doesnt match,گشتەکێک دووبارە دابین نیشان ناکات
 Please add valid email,تکایە پۆستی ئەلیکترۆنی سەرانەیە بنێرە
 Email is required,پۆستی ئەلیکترۆنی پێویستە
@@ -15902,4 +15905,3 @@ Save Address,حفظ العنوان
 Edit Address,چاکسازی ناونیشان
 Sim Number Digits Length should be 10,ژمارەی سیم بۆ ژمارەی ڕق بە 10 ئاریشە.
 This is a required field,ئەمە خشتەیەکی پێویستییە.
-
