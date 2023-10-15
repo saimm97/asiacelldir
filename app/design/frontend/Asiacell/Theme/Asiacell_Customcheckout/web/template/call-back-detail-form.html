@@ -13,13 +13,13 @@
             <div class="mb-3 form-floating field field-set field-name-lastname required">
                 <input id="entry-phone" name="entry-phone" data-bind="attr: {value: customerPhoneNumber, disabled: isCustomerLoggedIn()}" type="number"  class="form-control input-text required-entry" required="true">
                 <label for="entry-phone" class="required-label" data-bind="i18n: 'Phone'"></label>
-                <div class="error field-error zero-starting-error d-none" data-bind="i18n: 'Zero not allowed in the beginning'"></div>
+                <div class="error field-error zero-starting-error d-none">Zero not allowed in the beginning</div>
             </div>
             <label class="text-nowrap number-hint" data-bind="i18n: 'Please enter a number like this 7xxxxxx'"></label>
 
             <div class="form-floating field field-set field-name-dob required">
                 <input id="manual-entry-dob" name="manual-entry-dob" type="text" value="" data-bind="datepickerCallback: true" class="form-control input-text required-entry manual-entry-dob" required="true">
-                <label for="manual-entry-dob" class="required-label" data-bind="i18n: 'DOB'"></label>
+                <label for="manual-entry-dob" class="required-label" translate="'DOB'"></label>
             </div>
             <div class="mb-3 form-floating field field-set field-name-lastname required">
                 <input id="verify-id" name="verify-id" type="number" value="" class="form-control input-text required-entry" required="true">
