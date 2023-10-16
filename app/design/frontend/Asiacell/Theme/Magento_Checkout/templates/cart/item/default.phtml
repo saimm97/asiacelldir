@@ -96,7 +96,9 @@ if ($checkForLabel == 'number') {
                     <?php endif; ?>
                 </div>
             </td>
-            
+            <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
+            <?= /* @noEscape */ $block->getActions($_item) ?>
+        </td>
         </tr>
       
 
