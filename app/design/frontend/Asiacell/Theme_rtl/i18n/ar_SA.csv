@@ -15804,7 +15804,7 @@ SIM Full Price,SIM السعر الكامل
 Discount Code,رمز الخصم
 Remaning Amount,مبلغ إصلاح
 Discount In Percentage,الخصم في النسبة المئوية
-Auto Detect Location,كشف السيارات الموقع
+Auto Detect Location,الكشف التلقائي عن الموقع
 Pay Now,ادفع الآن
 Pay Later,ادفع لاحقا
 Select Shop,اختر متجر
@@ -15832,3 +15832,68 @@ Super Market,سوبرماركت
 Home Care,العناية المنزلية
 Personal Care,العناية الشخصية
 Hair Care,العناية بالشعر
+Call Back Details,اتصل بالتفاصيل
+DOB,تاريخ الميلاد
+Civil Id,الهوية المدنية
+Confirm password doesnt match,تأكيد كلمة المرور لا تتطابق
+Please add valid email,يرجى إضافة بريد إلكتروني صالح
+Email is required,مطلوب البريد الإلكتروني
+Please update email,يرجى تحديث البريد الإلكتروني
+Email already registered.,البريد الإلكتروني المسجل بالفعل.
+Please enter a valid number.,يرجى إدخال رقم صالح.
+New password is seems like currentpassword,يبدو كلمة المرور الجديدة مثل كلمة المرور الحالية
+"Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character","كلمة المرور يجب أن تكون على الأقل 8 أرقام طويلة وتحتوي على واحد أعلى حالة واحدة أقل وحرف خاص واحد"
+Your password changed,تغيرت كلمة المرور الخاصة بك
+Your password not changed.,لم تتغير كلمة المرور الخاصة بك.
+nationality  is required,الجنسية مطلوبة
+You saved the account information.,لقد حفظت معلومات الحساب.
+Not saved the account information.,لم يتم حفظ معلومات الحساب.
+mobile number is required,رقم الهاتف المحمول مطلوب
+Please first update mobile number.,يرجى أولا تحديث رقم الهاتف المحمول.
+Mobile number already registered.,رقم الهاتف المحمول المسجل بالفعل.
+OTP verified. Your Phone number changed Successfully.,تم التحقق من OTP. تغير رقم هاتفك بنجاح.
+All,الكل
+Cancelation Approved,تمت الموافقة على الإلغاء
+Cancelation Rejected,رفض الإلغاء
+Canceled,إلغاء
+Cancelled By Company,إلغاء من قبل الشركة
+Cancelled By Customer,إلغاء من قبل العميل
+Cancelled By Supervisior,إلغاء من قبل المشرف
+Closed,مغلق
+Complete,كاملة
+Customer Cannot Reached,لا يمكن الوصول إلى العميل
+Delivered,تسليم
+Draft,مشروع
+En Route,في الطريق
+Suspected Fraud,يشتبه في الاحتيال
+On Hold,على عقد
+Out Of Delivery,خارج التسليم
+Payment Review,مراجعة الدفع
+Packaging,التعبئة والتغليف،
+Pending,لم يبت فيها
+Processing,المعالجة
+Recheck,إعادة التحقق
+Reschedule,إعادة جدولة
+cancel,إلغاء
+All field is required,جميع الحقول مطلوبة
+Your current password doesn't match,كلمة المرور الحالية لا تتطابق
+Longitude,خط الطول
+Latitude,خط العرض
+My Orders,أوامر بلدي
+Address Book,دفتر العناوين
+First Name,الاسم الأول
+Email Address,عنوان البريد الإلكتروني
+Change Password,تغيير كلمة المرور
+Current Password,كلمة المرور الحالية
+New Password,كلمة المرور الجديدة
+Confirm New Password,تأكيد كلمة المرور الجديدة
+Last Name,الاسم الأخير
+Update,تحديث
+Address,ناونیشان
+Street Address,عنوان الشارع
+State/Province,الدولة / المقاطعة
+region,المنطقة
+Zip/Postal Code,الرمز البريدي / الرمز البريدي
+Edit Address,تحرير العنوان
+Sim Number Digits Length should be 10,يجب أن يكون طول رقم Sim 10
+This is a required field,هذا حقل مطلوب,
