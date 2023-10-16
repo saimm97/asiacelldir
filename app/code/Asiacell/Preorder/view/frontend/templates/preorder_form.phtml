@@ -1,6 +1,6 @@
 <?php  $blockCustomer= $block->getLayout()->createBlock('Asiacell\Preorder\Block\Customer');
  if ($blockCustomer->isCustomerLoggedId()) {
-    $_customer=$blockCustomer->getCustomerData();    
+    $_customer=$blockCustomer->getCustomerData();
      $customerFirstName=$blockCustomer->getcustomerFirstName();
      $customerLastName=$blockCustomer->getcustomerLastName();
      $customerEmail=$blockCustomer->getcustomerEmail();
@@ -20,7 +20,7 @@
 
         <div class="preorder_form_main">
             <!--<div class="topheading">
-               
+
             </div>-->
             <fieldset class="fieldset">
                 <div class="form-floating first_name">
@@ -41,7 +41,7 @@
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                 </div>
                 <div class="form-floating civil_id">
-                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"  data-validate="{required:true,'minlength':12}" data-msg-minlength="Please enter at least 12 digits." oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="12" />
+                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Civil ID')) ?></span></label>
                 </div>
                 <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
@@ -56,7 +56,7 @@
     </form>
 </div>
         <?php if($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())) { ?>
-            <?php $productsCollection = $block->getProductCollection()->getItems(); 
+            <?php $productsCollection = $block->getProductCollection()->getItems();
                   $productOptions = '';
             ?>
             <div class="preorder_products products wrapper grid products-grid device-products-wrapper">
@@ -65,13 +65,13 @@
                    <p><?= $block->escapeHtmlAttr(__('Lorem Ipsum is simply dummy text of the printing and typesetting industry.')) ?></p>
                 </div>
                 <ul class="products_list products list items product-items device-products-items">
-                    <?php foreach($productsCollection as $product) { 
+                    <?php foreach($productsCollection as $product) {
                         $productType = $product->getTypeId();
                     ?>
                         <li class="product_item item product product-item">
                             <div class="product-item-info" id="product-item-info_70" data-container="product-grid">
                                 <input style="opacity:0;" id="<?= $product->getSku(); ?>" name="products_group" data-validate="{'validate-one-required-by-name':true}" type="radio" value="" class="radio" />
-                                
+
                                <!-- <div class="pro_label">
                                     <label class="pre_excl_label"><?= $block->escapeHtmlAttr(__('Online Exclusive')) ?></label>
                                 </div>-->
@@ -109,7 +109,7 @@
          'owl-carousel'
     ], function($) {
         'use strict';
-        
+
         var dataForm = $('#preorder_form');
         dataForm.mage('validation', {
             errorPlacement: function(error, element) {
@@ -126,10 +126,10 @@
         function preordersubmit(){
             if ($('input:hidden[name=selected_product_sku]').val() == '') {
                 $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
-                $('.preorder_submit').click(); 
+                $('.preorder_submit').click();
                 return false;
             }else{
-                $('.preorder_submit').click(); 
+                $('.preorder_submit').click();
             }
         }
         $(document).ready(function() {
@@ -140,7 +140,7 @@
                         if($(this).find(".product_options .swatch-attribute").length)
                         {
                             $(this).find(".product_options .swatch-attribute").each(function(e){
-                               $(this).find(".swatch-option").first().trigger("click"); 
+                               $(this).find(".swatch-option").first().trigger("click");
                             });
                         }
                     });
@@ -159,31 +159,31 @@
                     var data=[];
                     var newdata;
                     $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(i, value) {
-                        var checkAttr = $(this).attr("data-option-selected"); 
+                        var checkAttr = $(this).attr("data-option-selected");
                         if (typeof checkAttr !== 'undefined' && checkAttr !== false) {
                             var option_code = $(this).attr("data-attribute-code");
                             console.log("option_code"+option_code);
-                            
+
                             $(this).find(".swatch-attribute-options .swatch-option").each(function(i, value){
                                 if($(this).attr("data-option-id") == checkAttr)
                                 {
                                     optionsSelected.push($(this).attr("data-option-label"));
                                     console.log("select"+$(this).attr("data-option-label"));
                                     //data[option_code]=$(this).attr("data-option-label");
-                                     data.push(option_code+","+$(this).attr("data-option-label"));  
+                                     data.push(option_code+","+$(this).attr("data-option-label"));
 
                                 }
-                            });                            
+                            });
                         }
                     });
                 } else {
                     optionsSelected = '';
                 }
                 console.log(data);
-                //console.log("optionsCount:"+optionsCount);                
-                //console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
+                //console.log("optionsCount:"+optionsCount);
+                //console.log("radio:"+$(this).closest(".product_item").find(".radio").length);
                 $(".selected_product_name").val(product_name);
-                $(".selected_product_sku").val(product_sku);    
+                $(".selected_product_sku").val(product_sku);
                 $("#attoneoption").val(data[0]);
                 $("#atttwooption").val(data[1]);
                 $(this).closest(".product_item").find(".radio").prop("checked", true);

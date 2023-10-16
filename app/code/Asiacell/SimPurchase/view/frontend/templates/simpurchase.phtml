@@ -11,8 +11,8 @@
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $store = $objectManager->get('Magento\Framework\Locale\Resolver');
     $local = $store->getLocale();
-
-    $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
+    $simSwap=$escaper->escapeHtml(__('SIM SWAP'));
+$userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $isLoggedIn = $userContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
     if($isLoggedIn) { ?>
         <input type="hidden" name="iscustomerlogin" id="iscustomerlogin" value="1" />
@@ -63,6 +63,7 @@
     } else {
         $reservationFee = 0;
     }
+    $simSwapreservationFee=5000;
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
     $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
@@ -122,25 +123,27 @@
                                 <h1><?= __("SIM SWAP") ?></h1>
                                 <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
                             </div>
-                        <?php } ?>
-                        <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
-                            <?php if ($sCategory['name'] ==  $block->escapeHtml(__('Sim Swap'))): ?>
-                                <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
-                            <?php else: ?>
-                                <div class = "col-xl-7 leftsectiondata">
-                                    <div class="sp_img_desc">
-                                        <?php if($sCategory['imageurl'] != '') { ?>
-                                            <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
-                                        <?php } ?>
+                        <?php }
+                        ?>
+                        <div class="d-flex">
+                            <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
+                                <?php if ($sCategory['name'] ==  $block->escapeHtml(__('Sim Swap'))): ?>
+                                    <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
+                                <?php else: ?>
+                                    <div class = "col-xl-7 leftsectiondata">
+                                        <div class="sp_img_desc">
+                                            <?php if($sCategory['imageurl'] != '') { ?>
+                                                <img src="<?= $block->escapeHtmlAttr(__($sCategory['imageurl'])) ?>" class="spcat_img" />
+                                            <?php } ?>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class = "col-xl-5 prepaidsim">
-                                    <?php if(isset($sCategory['productData'])){ ?>
-                                        <div class="spproduct_details">
-                                            <div class="innersection">
-                                                <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
-                                                <div class="spextra_details_price pricebox">
-                                                    <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
+                                    <div class = "col-xl-5 prepaidsim">
+                                        <?php if(isset($sCategory['productData'])){ ?>
+                                            <div class="spproduct_details">
+                                                <div class="innersection">
+                                                    <input type="hidden" name="spproduct_id" class="spproduct_id" value="<?= $sCategory['productData']['id']; ?>" />
+                                                    <div class="spextra_details_price pricebox">
+                                                        <div class="rightbox price-box price-final_price" data-role="priceBox" data-product-id="<?= $sCategory['productData']['id']; ?>" data-price-box="product-id-<?= $sCategory['productData']['id']; ?>">
                                                          <span class="price-container price-final_price tax weee">
                                                             <span id="product-price-<?= $sCategory['productData']['id']; ?>" data-price-amount="<?= $sCategory['productData']['price']; ?>" data-price-type="finalPrice" class="price-wrapper ">
                                                             <?php if ($sCategory['id'] == $generalConfigHelper->getEliteSimCategoryId()): ?>
@@ -151,21 +154,81 @@
                                                                 <span class="price"><?=$simPriceWithCurrency?></span>
                                                             <?php endif; ?>
                                                         </span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="sp_select_addtobag buttonbox">
+                                                        <a href="javascript:void(0);" class="spselect_number"><?= $simLable; ?></a>
                                                     </div>
                                                 </div>
-                                                <div class="sp_select_addtobag buttonbox">
-                                                    <a href="javascript:void(0);" class="spselect_number"><?= $simLable; ?></a>
+                                            </div>
+                                        <?php } ?>
+                                    </div>
+                                    <div class="spcat_desc col-xl-11 mx-auto">
+                                        <?= $sCategory['description'] ?>
+                                    </div>
+                                <?php endif ?>
+
+                            </div>
+                            <div class="simswap-order-summary col-md-4 d-flex" style="display: none">
+                                <div class = "sp_order_summary simswap-summary-container">
+                                    <div class="innersection">
+                                        <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
+                                        <div class="sectionbox">
+                                            <div class="order-summary-container">
+                                                <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                                                    <div class="order-summary-container-close-icon close close-icon"></div>
+                                                    <div class="order-name-container col col-12">
+                                                        <span class="order-name"><?= $sCategory['name'] ?></span>
+                                                        <span class="edit-icon"><a href="javascript:void(0);"><?= $block->escapeHtml(__('Edit')) ?></a></span>
+                                                    </div>
+                                                    <div class="order-info-container col col-12">
+                                                        <div class="row row-cols-1 row-cols-lg-2">
+                                                            <div class="col col-5 row-title product-main-price">
+                                                                <div class="order-info-title"><?= $block->escapeHtml(__('Swap Amount')) ?></div>
+                                                            </div>
+                                                            <div class="col col-7 row-values text-align-right product-main-price">
+                                                                <span class="order-info-data"><?= (number_format($sCategory['productData']['price'], 0, '.', ','))." ".$currencyCode ?></span>
+                                                                <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
+                                                            </div>
+                                                            <div class="col col-5 row-title product-reservation-price">
+                                                                <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
+                                                            </div>
+
+                                                            <div class="col col-7 row-values text-align-right product-reservation-price">
+                                                                <span class="order-info-data"><?= number_format($simSwapreservationFee,0,'.',',')." ".$currencyCode; ?></span>
+                                                                <input type="hidden" value="<?= $simSwapreservationFee ?>" class="order-number-reservation" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    <?php } ?>
-                                </div>
-                                <div class="spcat_desc col-xl-11 mx-auto">
-                                    <?= $sCategory['description'] ?>
-                                </div>
-                            <?php endif ?>
+                                        <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
+                                            <div class="order-info-container col col-12">
+                                                <div class="dashed-border"></div>
+                                                <div class="row row-cols-1 row-cols-lg-2">
+                                                    <div class="col col-6">
+                                                        <div class="order-info-title pit-total"><?= __('Total') ?></div>
+                                                    </div>
+                                                    <div class="col col-6 text-align-right">
+                                                        <?php
+                                                        $totalAmount += ($sCategory['productData']['price'] +  $simSwapreservationFee);
 
+                                                        $totalAmountFormated = $totalAmount;
+                                                        $totalAmountFormated=number_format($totalAmountFormated,0,'.',',')
+
+
+                                                        ?>
+                                                        <span class="order-info-data final-price"><?= $totalAmountFormated ." ".$currencyCode;?></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+
                         <div class="row col-xl-10 mx-auto justify-content-between number_order_details" style="display:none;">
                             <div class="col-xl-12 select_number_container choosnumbercount">
                                 <div class="choose_number_type_container">
@@ -498,6 +561,8 @@
         var discountPrice = parseInt(0);
         var vatPrice = parseInt(0); */
         $(document).ready(function() {
+            hideSimSwapOrderSummary();
+
             var isRegularLine = false;
             $('#country').addClass('form-control');
             $(".zero-starting-error").addClass('d-none')
@@ -507,6 +572,16 @@
             $('#lock-number-modal-close-btn').click(function() {
                 hideLockNumberModal();
             });
+            function showSimSwapOrderSummary()
+            {
+                $('.simswap-order-summary').removeClass('d-none')
+            }
+            function hideSimSwapOrderSummary()
+            {
+                $('.simswap-order-summary').addClass('d-none')
+            }
+
+
 
             function displayLockNumberModal(msg) {
                 modal.addClass('_show');
@@ -552,13 +627,25 @@
              });
 
 
-             var currencyCode = $("#buysim .currency_code").val();
+            var currencyCode = $("#buysim .currency_code").val();
 
             if($('#mobile_number').val() != ''){
                 $('#mobile_number').prop('disabled', true);
             }else{
                 $('#mobile_number').prop('disabled', false);
             }
+            $(document).on('click','.spcat_title',function (){
+                var text=$(this).text();
+                var text=text.trim();
+                var text2=`<?php echo $simSwap?>`;
+                if(text.toUpperCase()==text2)
+                {
+                    showSimSwapOrderSummary();
+                }
+                else {
+                    hideSimSwapOrderSummary()
+                }
+            });
 
             $(document).on('input','#mobile_number',function(){
                 $(".zero-starting-error").addClass('d-none')
@@ -1222,8 +1309,8 @@
              if (!$('#add-new-address').is(':checked')) {
                      //case when existing address is selected
                      let selectedValue = $("input[name='home-delivery-options']:checked");
-                     $("#firstname").val(selectedValue.data("firstname"));
-                     $("#lastname").val(selectedValue.data("lastname"));
+                     // $("#firstname").val(selectedValue.data("firstname"));
+                     // $("#lastname").val(selectedValue.data("lastname"));
                      $("#company").val(selectedValue.data("company"));
                      $("#telephone").val(selectedValue.data("telephone"));
                      $("#street_1").val(selectedValue.data("street"));
