@@ -70,6 +70,11 @@ $_helper = $block->getData('outputHelper');
      display: none;
  }
 
+ .custom-ap-label {
+     font-size: 2.6rem;
+     font-family: 'IRANYekanRd Bold', sans-serif;
+     color: #ed1c24;
+ }
 
 </style>
 
@@ -127,7 +132,12 @@ $_helper = $block->getData('outputHelper');
                             </a>
                         </strong>
 <!--                        --><?php //= $block->getReviewsSummaryHtml($_product, $templateType)?>
-                        <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+
+                        <?php if ($_product->getData()['sku'] !== 'online-payment-recharge'): ?>
+                            <?= /* @noEscape */ $block->getProductPrice($_product) ?>
+                        <?php else: ?>
+                            <span class="custom-ap-label"><?= $block->escapeHtml(__('Recharge or Bill Payment')) ?></span>
+                        <?php endif; ?>
 
                         <?= $block->getProductDetailsHtml($_product) ?>
 

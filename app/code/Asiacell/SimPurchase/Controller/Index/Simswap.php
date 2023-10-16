@@ -190,7 +190,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $addressData = [
                 'firstname' => $simswapDetails['firstname'],
                 'lastname' => $simswapDetails['lastname'],
-                'street' => $simswapDetails['street'][0],
+                'street' => $simswapDetails['street'],
                 'city' => $simswapDetails['city'],
                 'postcode' => $simswapDetails['postcode'],
                 'country_id' => $simswapDetails['country_id'],

@@ -25,10 +25,10 @@ define([
         $('.savedataemail').hide();
         $('.emailcancel').hide();
         $('.editfieldemail').hide();
-        $('.profileeditemail').show(); 
-        $('.userdataemail').show(); 
+        $('.profileeditemail').show();
+        $('.userdataemail').show();
         $('#emailerror').hide();
-      });  
+      });
       $("#savedataemail").click(function(e) {
                 //e.preventDefault();
                 var siteurl = url.build('user/index/changeuseremail');
@@ -36,16 +36,16 @@ define([
                 var old_email= $('#old_email').val();
                 var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{3,4})+$/;
                 $(".error").remove();
-                if (!regex.test(newemail)) { 
-                   $('#emailerror').empty().show().html('<span class="error message">Please add valid email</span>').delay(3000).fadeOut(300);
+                if (!regex.test(newemail)) {
+                   $('#emailerror').empty().show().html(`<span class="error message">${$.mage.__("Please add valid email")}</span>`).delay(3000).fadeOut(300);
                   return false;
                 }
                 if(newemail == "") {
-                  $('#emailerror').empty().show().html('<span class="error message">Email is required</span>').delay(3000).fadeOut(300);
+                  $('#emailerror').empty().show().html(`<span class="error message">${$.mage.__("Email is required")}</span>`).delay(3000).fadeOut(300);
                   return false;
                 }
                 if (newemail == old_email) {
-                  $('#emailerror').empty().show().html('<span class="error message">Please update email</span>').delay(3000).fadeOut(300);  
+                  $('#emailerror').empty().show().html(`<span class="error message">${$.mage.__("Please update email")}</span>`).delay(3000).fadeOut(300);
                   return false;
                 }
                 var checkemail=checkCustomerEmail();
@@ -65,7 +65,7 @@ define([
                 success: function(data){
                     console.log(data);
                   if (data.customer == true) {
-                     $('#emailnotvalid').html('<span class="error message">Email already registered.</span>');
+                     $('#emailnotvalid').html(`<span class="error message">${$.mage.__("Email already registered.")}</span>`);
                      return false;
                   }else{
                     jQuery("#popup-modal").css("display", "block");
@@ -211,13 +211,13 @@ define([
                 var emailregister=$('#emailregister').val();
                 $(".error").remove();
                 if(currentpassword == "" || newpassword== "" || confirmpassword== "") {
-                  $('#currentpassword').before('<span class="error message">All field is required</span>');
+                  $('#currentpassword').before(`<span class="error message">${$.mage.__("All field is required")}</span>`);
                   return false;
                 }else if(currentpassword==newpassword){
-                    $('#password').after('<span class="error message">New password is seems like currentpassword</span>');
+                    $('#password').after(`<span class="error message">${$.mage.__("New password is seems like currentpassword")}</span>`);
                   return false;
                 }else if(confirmpassword!==newpassword){
-                    $('#password-confirmation').after('<span class="error message">Confirm password doesnt match</span>');
+                    $('#password-confirmation').after(`<span class="error message">${$.mage.__("Confirm password doesnt match")}</span>`);
                   return false;
                 }
                 var password_regex1=/[A-Z]{3}([0-9]{1,4})?|[A-Z]{1,3}/i;
@@ -228,9 +228,9 @@ define([
                 console.log(password_regex3.test(confirmpassword));
                 if(confirmpassword.length<8 || password_regex1.test(confirmpassword)==false || password_regex2.test(confirmpassword)==false || password_regex3.test(confirmpassword)==false)
                  {
-                  $('#password-confirmation').after('<span class="error message">Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character</span>');
+                  $('#password-confirmation').after(`<span class="error message">${$.mage.__("Password Must Be At Least 8 Digits Long And Contains One UpperCase, One LowerCase And One Special Character")}</span>`);
                   return false;
-                 } 
+                 }
            $.ajax({
             type: 'POST',
             url: siteurl,
@@ -240,14 +240,14 @@ define([
             success: function (response) { console.log(response);
                  if(response.trim() =='success')
                  {
-                   var result = '<p class="success message">Your password changed.</p>';
+                   var result = `<p class="success message">${$.mage.__("Your password changed")}</p>`;
                    $('#nameresponce4').html(result);
                    setTimeout(function () {
                     location.reload(true);}, 5000);
                  }
                  else
                  {
-                   $("#nameresponce4").html('<p class="error message">Your password not changed.</p>');
+                   $("#nameresponce4").html(`<p class="error message">${$.mage.__("Your password not changed.")}</p>`);
                  }
             }
              });
@@ -273,7 +273,7 @@ define([
         $(".error").remove();
         $("#nameresponce6").html('');
         if (nationality == "") {
-            $('#manual-entry-nationality').after('<span class="error">nationality  is required</span>');
+            $('#manual-entry-nationality').after(`<span class="error">${$.mage.__("nationality  is required")}</span>`);
             return false;
         }
         $.ajax({
@@ -285,14 +285,14 @@ define([
             success: function (response) {
                  if($.trim(response)=='success')
                  {
-                   var result = '<p class="success message">You saved the account information.</p>';
+                   var result = `<p class="success message">${$.mage.__("You saved the account information.")}</p>`;
                    $('#nameresponce90').html(result);
                    setTimeout(function () {
                     location.reload(true);}, 5000);
                  }
                  else
                  {
-                   $("#nameresponce90").html('<p class="error message">Not saved the account information.</p>');
+                   $("#nameresponce90").html(`<p class="error message">${$.mage.__("Not saved the account information.")}</p>`);
                  }
             }
              });
@@ -323,8 +323,8 @@ define([
         $('.profileeditmobile').show();
         $('.userdatamobile').show();
 
-          
-    });  
+
+    });
     $("#savedatamobile").click(function(e) {
         e.preventDefault();
         var siteurl = window.location.origin + "/changeusermobile/index/changeusermobile";
@@ -336,7 +336,7 @@ define([
         $(".error").remove();
         $("#nameresponce6").html('');
         if (mobilenumber == "") {
-            $('#mobile_number').after('<span class="error message">mobile number is required</span>');
+            $('#mobile_number').after(`<span class="error message">${$.mage.__("mobile number is required")}</span>`);
             return false;
         }
         var ccode = $("#country_code").val();
@@ -351,7 +351,7 @@ define([
         var old_country_code = $("#old_country_code").val();
         old_mobile = old_country_code + old_mobile;
         if (cmobilenumber == old_mobile) {
-            $('#mobile_number').after('<span class="error message">Please first update mobile number.</span>');
+            $('#mobile_number').after(`<span class="error message">${$.mage.__("Please first update mobile number.")}</span>`);
             return false;
         }
         var checkmobile=checkCustomerMobile(); console.log(checkmobile);
@@ -441,7 +441,7 @@ define([
         var ccode = $("#country_code").val();
         $('.myinputs').val('');
         $('.check_otp1').prop('disabled', true);
-        $("#nameresponce6").html('<p class="success message">Sending the OTP to your Mobile Number</p>');
+        $("#nameresponce6").html(`<p class="success message">${$.mage.__("Sending the OTP to your Mobile Number")}</p>`);
          var siteurl = url.build('user/account/generateotp');
         var ajaxRequest = jQuery.ajax({
             type: 'POST',
@@ -500,8 +500,8 @@ define([
             if (distance < 0) {
                 clearInterval(interval);
                 document.getElementById("otp_timers").innerHTML = $.mage.__("EXPIRED");
-                 //alert("coming here"); 
-                 otpreset(); 
+                 //alert("coming here");
+                 otpreset();
                 $('.resend_otps').removeClass('disabled');
             }
 
@@ -510,7 +510,7 @@ define([
      function otpreset() {
         //alert("coming here");
         var mobilenumber = jQuery('#mobile_number').val();
-        var countrycode = jQuery("#country_code").val();      
+        var countrycode = jQuery("#country_code").val();
         var otpreseturl=url.build('user/account/resetotp');
         var ajaxRequest = jQuery.ajax({
             type: 'POST',
@@ -530,7 +530,7 @@ define([
                 }
             },
             error: function(result) {
-                
+
             }
         });
      }
