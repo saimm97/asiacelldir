@@ -16,16 +16,12 @@ define([
         url.setBaseUrl(BASE_URL);
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
-
-
-
-
-        $('#email').on('keyup', function() {
+        $('#mobile_number').on('keyup', function() {
             if($(this).val().length == 0) {
                 $('.iti__flag-container').css('display', 'none');
             }
         });
-        $(document).on("keyup", "#email", function(event) {
+        $(document).on("keyup", "#mobile_number", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
             if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}
@@ -33,7 +29,7 @@ define([
                 console.log("email"); $(".reg-link").html('');
                 $('.d-block .iti__flag-container').css('display', 'none');
                 $('#mobile-main').css('display', 'none');
-                $('#email').css('border', '');
+                $('#mobile_number').css('border', '');
                 $(".title-txt").css("display", "block");
                 $(this).removeAttr('maxlength');
                 $(this).removeAttr('number');
@@ -75,18 +71,18 @@ define([
                 if(!mob) {
                     $(".otp-send").hide();
                     $('#login-label').html($.mage.__('MOBILE NUMBER'));
-                    $('#email').css('border', '1px solid red');
+                    $('#mobile_number').css('border', '1px solid red');
                     //$('.merror').empty().show().html('Enter a valid register mobile number').delay(1000).fadeOut(300);
                 } else {
                     $("#mobile-main").css("display", "none");
                     $('#login-label').html($.mage.__('MOBILE NUMBER')).css('color', 'black');
-                    $('#email').css('border', '');
-                    $('#email').attr('type', 'tel');
+                    $('#mobile_number').css('border', '');
+                    $('#mobile_number').attr('type', 'tel');
                     /*country flag select start*/
                     var countryCodeValue=$("#country_code").val();
-                    var input = document.querySelector("#email");
+                    var input = document.querySelector("#mobile_number");
 
-                    let mobileNumber = $('#email'),
+                    let mobileNumber = $('#mobile_number'),
                     countryCodeInput = $('input[name="country_code"]');
                     setCountryDropdown(mobileNumber, countryCodeInput);
                     validateMobileNumber(mobileNumber, countryCodeInput);
@@ -121,8 +117,8 @@ define([
             $("#otp-send").click(function(e) {
                 e.preventDefault();
                 $('#email-error').hide();
-                var cmobile = $("#email").val(); console.log(cmobile);
-                $('#mobile').val($("#email").val());
+                var cmobile = $("#mobile_number").val(); console.log(cmobile);
+                $('#mobile').val($("#mobile_number").val());
                 var vendor =  $("#is_vendor").val();
                 $.ajax({
                     method:"POST",
@@ -140,7 +136,7 @@ define([
                             $(".title-txt").css("display", "none");
                             $("#mobile-main").css("display", "block");
                             $('#login-label').html($.mage.__('MOBILE NUMBER')).css('color', 'red');
-                            $('#email').css('border', '1px solid red');
+                            $('#mobile_number').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
 
                             /*$(".register").show();
@@ -164,8 +160,8 @@ define([
         });
         function checkSeller() {
               $('#email-error').hide();
-                var cmobile = $("#email").val(); console.log(cmobile);
-                $('#mobile').val($("#email").val());
+                var cmobile = $("#mobile_number").val(); console.log(cmobile);
+                $('#mobile').val($("#mobile_number").val());
                 var vendor =  $("#is_vendor").val();
                 $.ajax({
                     method:"POST",
@@ -183,7 +179,7 @@ define([
                             $(".title-txt").css("display", "none");
                             $("#mobile-main").css("display", "block");
                             $('#login-label').html($.mage.__('MOBILE NUMBER')).css('color', 'red');
-                            $('#email').css('border', '1px solid red');
+                            $('#mobile_number').css('border', '1px solid red');
                             $('.merror').empty().show().html(data.message).delay(3000).fadeOut(300);
                         }else{
                             $(".otp-send").show();
@@ -291,7 +287,7 @@ define([
         }
         $(".reg-link").on('click',function(e){
             var type ="email";
-            var inputValue =$("#email").val();
+            var inputValue =$("#mobile_number").val();
             var options = {
                 type: 'popup',
                 responsive: true,
@@ -322,7 +318,8 @@ define([
             };
             $( "input[type='radio']" ).css( "display", "block" );
             modal(options, $('#modalregister'));
-            $("#modalregister").modal("openModal");
+            //$("#modalregister").modal("openModal");
+            //window.location.href = 
         });
         $('.check_otp1').click(function(e) {
             $(".error").remove();
@@ -447,7 +444,7 @@ define([
         }
         function otpreset() {
             //alert("coming here");
-            var mobilenumber = jQuery('#email').val();
+            var mobilenumber = jQuery('#mobile_number').val();
             var countrycode = jQuery("#country_code").val();
             var otpreseturl=url.build('user/account/resetotp');
             var ajaxRequest = jQuery.ajax({
