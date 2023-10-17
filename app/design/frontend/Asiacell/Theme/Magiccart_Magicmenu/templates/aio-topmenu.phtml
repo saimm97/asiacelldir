@@ -59,7 +59,7 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 <nav class="navigation mean-nav navigation-mobile" role="navigation" data-action="navigation" <?php echo $menu['exclude_html_desktop'] ? 'data-exclude_html_desktop="1"' : '' ?> >
 	<ul class="nav-mobile" data-alo-init='{"menu":{"responsive":true, "expanded":true, "position":{"my":"left top","at":"left bottom"}}}'>
 		<?php //echo $mobileMenu ?>
-		<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId($menuDesktop)->toHtml(); ?>
+		<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId($menuMobile)->toHtml(); ?>
 		<?php echo $drawExtraMenu ?>
          <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("checkout/cart");?>"><span><?= __("My Cart")?></span></a></li>
         <?php if(!$isLoggedin){ ?>
