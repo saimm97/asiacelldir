@@ -1,0 +1,57 @@
+@font-face {
+    font-family: 'Iranyekan Black';
+    src: url('iranyekanblackrd-webfont.woff2') format('woff2'),
+         url('iranyekanblackrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan ExtraBlack';
+    src: url('iranyekanextrablackrd-webfont.woff2') format('woff2'),
+         url('iranyekanextrablackrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan Bold';
+    src: url('iranyekanboldrd-webfont.woff2') format('woff2'),
+         url('iranyekanboldrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan ExtraBold';
+    src: url('iranyekanextraboldrd-webfont.woff2') format('woff2'),
+         url('iranyekanextraboldrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan Light';
+    src: url('iranyekanlightrd-webfont.woff2') format('woff2'),
+         url('iranyekanlightrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan Medium';
+    src: url('iranyekanmediumrd-webfont.woff2') format('woff2'),
+         url('iranyekanmediumrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+@font-face {
+    font-family: 'Iranyekan Regular';
+    src: url('iranyekanregularrd-webfont.woff2') format('woff2'),
+         url('iranyekanregularrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Iranyekan Thin';
+    src: url('iranyekanthinrd-webfont.woff2') format('woff2'),
+         url('iranyekanthinrd-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
