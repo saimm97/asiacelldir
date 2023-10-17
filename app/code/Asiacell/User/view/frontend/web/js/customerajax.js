@@ -19,7 +19,8 @@ define([
 
         $('#email').on('keyup', function() {
             if($(this).val().length == 0) {
-                $('iti__flag-container').css('display', 'none');
+                $(".otp-send").hide();
+                $('.d-block .iti__flag-container').css('display', 'none');
             }
         });
         $(document).on("keyup", "#email", function(event) {
@@ -64,11 +65,12 @@ define([
                 }
 
             } else {
+                 $('iti__flag-container').css('display', 'block');
                 $(this).attr('number', true);
                 $(this).attr('maxlength','10');
                 $(this).attr('validate-mobile-number', true);
                 $(this).removeAttr('email');
-                $('.dropdown_wrap .iti__flag-container').css('display', 'block');
+                $('.d-block .iti__flag-container').css('display', 'block');
                 var countryCodeValue=$("#country_code").val();
                 let regex = /\+964\d\d\d\d\d\d\d\d\d\d/i;
                 var mob = regex.test(countryCodeValue+inputValue);
@@ -91,7 +93,7 @@ define([
                     setCountryDropdown(mobileNumber, countryCodeInput);
                     validateMobileNumber(mobileNumber, countryCodeInput);
                     /*ends*/
-                    $(".iti__flag.iti__iq").css("display", "none");
+                    //$(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();$(".otp-send").show();
 

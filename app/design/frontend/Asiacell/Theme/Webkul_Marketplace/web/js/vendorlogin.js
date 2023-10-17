@@ -18,7 +18,7 @@ define([
         var customerCheckUrl =url.build('user/index/check/');
         $('#mobile_number').on('keyup', function() {
             if($(this).val().length == 0) {
-                $('.iti__flag-container').css('display', 'none');
+                //$('.iti__flag-container').css('display', 'none');
             }
         });
         $(document).on("keyup", "#mobile_number", function(event) {
@@ -26,7 +26,7 @@ define([
             var inputValue = $(this).val();
             if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
-                console.log("email"); $(".reg-link").html('');
+/*                console.log("email"); $(".reg-link").html('');
                 $('.d-block .iti__flag-container').css('display', 'none');
                 $('#mobile-main').css('display', 'none');
                 $('#mobile_number').css('border', '');
@@ -57,7 +57,7 @@ define([
                             authenticate(inputValue,pass);
                         }
                     });
-                }
+                }*/
 
             } else {
                 $(this).attr('number', true);
@@ -87,7 +87,7 @@ define([
                     setCountryDropdown(mobileNumber, countryCodeInput);
                     validateMobileNumber(mobileNumber, countryCodeInput);
                     /*ends*/
-                    $(".iti__flag.iti__iq").css("display", "none");
+                    //$(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();$(".display").hide();
 
