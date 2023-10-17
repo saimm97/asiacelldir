@@ -89,7 +89,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                            name="lastname"
                            autocomplete="lastname"
                            id="lastname"
-                           value="<?= $customerLoggedIn ? $customerData->getLastName() : '' ?>"
+                           value="<?= $customerLoggedIn ? $customerData->getLastName()!= " " : '' ?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>"
                            class="input-text form-control"
                            data-validate="{required:true}">

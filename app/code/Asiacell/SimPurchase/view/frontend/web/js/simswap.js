@@ -8,6 +8,7 @@ require([
     "use strict";
 
     $(document).ready(function(){
+        $('#home-delivery').click();
         $(".swapBeginningError").css('display','none')
         $("#swap-number").on("input", function() {
             $(".swapBeginningError").css('display','none')
