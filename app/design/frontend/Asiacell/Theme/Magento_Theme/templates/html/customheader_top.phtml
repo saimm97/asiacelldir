@@ -9,6 +9,8 @@
  */
 $_customhelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $isLoggedin = $_customhelper->getCurrentCustomer();
+$generalConfigHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+$languageCode = $generalConfigHelper->getLanguageCode();
 ?>
 <div class="site_selection_links">
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_left_links')->toHtml(); ?>
@@ -28,7 +30,17 @@ $isLoggedin = $_customhelper->getCurrentCustomer();
     <?php endif; ?>
 </div>
 <div class="other_links_right">
-    <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links')->toHtml(); ?>
+    <?php if ($languageCode == 'en'): ?>
+        <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links_english')->toHtml(); ?>
+    <?php endif; ?>
+
+    <?php if ($languageCode == 'ar'): ?>
+        <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links_arabic')->toHtml(); ?>
+    <?php endif; ?>
+
+    <?php if ($languageCode == 'ku'): ?>
+        <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('header_top_right_links_kurdish')->toHtml(); ?>
+    <?php endif; ?>
 </div>
 <script type="text/javascript">
 require([
