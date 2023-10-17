@@ -9,8 +9,8 @@
 $_product = $block->getProduct();
 $brand = $_product->getData('brand');
 ?>
-<div class="brand-name"> 
-   <?php 
+<div class="brand-name">
+   <?php
             $optionText = ''; $attr = $_product->getResource()->getAttribute('brand');
             if ($attr) {
                $optionText = $attr->getSource()->getOptionText($_product->getBrand());
@@ -19,3 +19,6 @@ $brand = $_product->getData('brand');
    <?php if($optionText){ ?>
         <span class="brand"><?php echo __("Brand : "); ?></span><?php echo "" . $optionText . "<br>"; ?>
    <?php } ?></div>
+<script>
+    LOCALE='en-US';
+</script>

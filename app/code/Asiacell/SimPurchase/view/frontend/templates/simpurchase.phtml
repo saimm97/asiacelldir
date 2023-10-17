@@ -6,6 +6,7 @@
     $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
     $store = $objectManager->get('\Magento\Framework\Locale\Resolver');
+    $scopeConfig=$objectManager->get('Magento\Framework\App\Config\ScopeConfigInterface');
     $store_locale = $store->getLocale();
     $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
@@ -52,6 +53,10 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $subcats = $block->getSimPurchaseSubCats();
     $asiacellProducts = $block->getAsiacellProductsSubCats($block->escapeHtml(__('Asiacell Products')));
    $currencyCode = $block->getCurrencyCode();
+$configPath = 'carriers';
+$carrierConfig = $scopeConfig->getValue($configPath, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+$simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
+
    if($local=='ar_SA'||$local=='ar_KW')
    {
        $currencyCode=' دينار‏';
@@ -63,7 +68,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     } else {
         $reservationFee = 0;
     }
-    $simSwapreservationFee=5000;
+
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
     $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
@@ -119,7 +124,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <?php if ($sCategory['name'] == "Sim Swap"){ ?>
-                            <div class="sim-swap-header row col-xl-10 mx-auto">
+                            <div class="sim-swap-header row col-xl-14 mx-auto">
                                 <h1><?= __("SIM SWAP") ?></h1>
                                 <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
                             </div>
@@ -637,13 +642,18 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
             $(document).on('click','.spcat_title',function (){
                 var text=$(this).text();
                 var text=text.trim();
+                var choosnumbercount = $('.choosnumbercount.cat_pro_details');
+
+
                 var text2=`<?php echo $simSwap?>`;
                 if(text.toUpperCase()==text2)
                 {
                     showSimSwapOrderSummary();
+                    choosnumbercount.removeClass('col-xl-10').addClass('col-xl-9');
                 }
                 else {
                     hideSimSwapOrderSummary()
+                    choosnumbercount.removeClass('col-xl-9').addClass('col-xl-10');
                 }
             });
 
