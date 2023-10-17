@@ -212,6 +212,7 @@ a.wk-mp-logo:hover,
     visibility: visible;
     z-index: 798;
 }
+html:lang(ar) .wk-mp-menu .level-0.active.show > .wk-mp-submenu {transform: translateX(-100%);}
 .wk-mp-menu .wk-mp-submenu-title {
     color: #ffffff;
     display: block;
