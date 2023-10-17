@@ -35,7 +35,7 @@ if ($checkForLabel == 'number') {
 <tbody class="cart item  <?=  $tableClass ?>"> <?php $addedProduct = $checkForLabel; ?>
     <?php if($checkForLabel == 'number'){ ?>
         <tr class="item-info">
-            <td colspan="3">
+            <td colspan="2">
                 <div class="product-item-details">
                     <strong class="product-item-name">
                         <?php if ($block->hasProductUrl()): ?>
@@ -96,7 +96,7 @@ if ($checkForLabel == 'number') {
                     <?php endif; ?>
                 </div>
             </td>
-            <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
+            <td class="col action other_actions simcard-action" data-th="<?= $block->escapeHtml(__('Action')) ?>">
             <?= /* @noEscape */ $block->getActions($_item) ?>
         </td>
         </tr>
