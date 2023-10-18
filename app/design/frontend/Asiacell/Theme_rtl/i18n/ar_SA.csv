@@ -15403,7 +15403,7 @@ OTP verified. Thankyou for registering with us,تم التحقق من رمز ا�
 You do not Have an Account. Please,ليس لديك حساب. من فضلك
 to proceed further.,للمتابعة
 Home delivery,توصيل منزلي
-AsiaMall,آسيامول
+Asiamall,آسيامول
 Sim Purchase,شراء بطاقة SIM
 Prepaid Sim,بطاقة SIM مدفوعة مسبقًا
 Elite Postpaid Sim,بطاقة SIM بعقد Elite
@@ -15826,7 +15826,7 @@ Confirm,تأكيد
 Number,العدد
 Total:,المجموع
 Apply Discount Code,تطبيق رمز الخصم
-Checkout,الخروج
+Checkout,الدفع
 Update Shopping Cart,تحديث عربة التسوق
 Super Market,سوبرماركت
 Home Care,العناية المنزلية
@@ -15897,3 +15897,23 @@ Zip/Postal Code,الرمز البريدي / الرمز البريدي
 Edit Address,تحرير العنوان
 Sim Number Digits Length should be 10,يجب أن يكون طول رقم Sim 10
 This is a required field,هذا حقل مطلوب,
+"%1 Items","%1 عناصر"
+"allowed file type (pdf,doc,xls,docx) 2Mb",نوع الملف المسموح به (PDF ، doc ، XLS ، docx) - ٢میجابایت
+"Yes, I agree to ","نعم، أوافق على ذلك"
+"Sorry, something went wrong. Please try again.",".عذرا، حدث خطأ ما. يرجى المحاولة مرة أخرى"
+"Invalid Format! Format Must Be pdf, doc, xls or docx.","تنسيق غير صالح! تنسيق يجب أن يكون pdf, doc, xls أو docx."
+"Don't have account?","ليس لديك حساب؟"
+"Seller not registered.Please Register","البائع غير مسجل.يرجى التسجيل"
+"الموردين تسجيل الدخول","Vendor Login"
+"Timer is up","انتهى الوقت"
+"Sorry, something went wrong. Please try again. %1","عذرا، حدث خطأ ما. يرجى المحاولة مرة أخرى. %1"
+"Error Message","رسالة خطأ"
+"* Required Fields","* حقول مطلوبة"
+"Write Us","راسلنا"
+"Jot us a note and we’ll get back to you as quickly as possible.","راسلنا بما يدور ببالك وسنرد عليك في اسرع وقت ممكن."
+"Name","اسم"
+"Email","البريد الإلكتروني"
+"Phone Number","رقم الهاتف"
+"What’s on your mind?","ما الذي يجول ببالك؟"
+"Submit","إرسال"
+"Contact Form","نموذج الاتصال"

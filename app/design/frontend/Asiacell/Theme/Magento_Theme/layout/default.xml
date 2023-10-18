@@ -84,11 +84,7 @@
         </referenceContainer>
         <referenceContainer name="footer">
             <container name="footer_custom_links" as="footer_custom_links" htmlTag="div" htmlClass="footer_custom_links" before="-">
-                <block class="Magento\Cms\Block\Block" name="footer_links_4">
-                    <arguments>
-                        <argument name="block_id" xsi:type="string">footer_custom_links</argument>
-                    </arguments>
-                </block>
+                <block class="Magento\Framework\View\Element\Template" name="footer_custom_links_templates" template="Magento_Theme::html/footer_custom_link.phtml"/>
             </container>
             <container name="footer_copyright_socialmedia" as="footer_copyright_socialmedia" htmlTag="div" htmlClass="footer_copyright_socialmedia" after="footer_custom_links">
                 <container name="footer_copyright_contacts" htmlTag="div" htmlClass="footer_last_left">

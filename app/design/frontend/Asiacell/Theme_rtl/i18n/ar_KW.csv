@@ -15388,7 +15388,7 @@ OTP verified. Thankyou for registering with us,کۆدی دەستنیشان دڵ�
 You do not Have an Account. Please,تۆ هەژمارێک نییە. تکایە
 to proceed further.,بۆ پاشەکەوتبەرایەتی دیکە
 Home delivery,ناردن بۆ ناوخانە
-AsiaMall,ئاسیامۆڵ
+Asiamall,ئاسیامۆڵ
 Sim Purchase,کڕینی سیمکرتە
 Prepaid Sim,سیمکرتەی پیشخواردەوە
 Elite Postpaid Sim,سیمکرتەی پاشخواردەوەی نیشانی هەڵبژاردن
@@ -15905,3 +15905,35 @@ Save Address,حفظ العنوان
 Edit Address,چاکسازی ناونیشان
 Sim Number Digits Length should be 10,ژمارەی سیم بۆ ژمارەی ڕق بە 10 ئاریشە.
 This is a required field,ئەمە خشتەیەکی پێویستییە.
+Enter discount code,كودى ئيسى زياره بكه یت
+Apply Discount,بەکارهێنانی کۆدی کورتکردن
+Added,زیاد کرا
+Adding...,زیادکردن...
+Brand,نۆشانییەکان
+"%1 Items","%1 دانه‌یەک"
+"allowed file type (pdf,doc,xls,docx) 2Mb","جۆری په‌ڕگه‌ی پێبه‌ستراو (پی‌دی‌ئێف، دۆک، زانیاری، دۆکس) 2Mb"
+"Yes, I agree to ","به‌ڵێم، من دڵنیابم"
+"Invalid Format! Format Must Be pdf, doc, xls or docx.","فۆرمات نادروست! فۆرماتەکە دەبێت بێت پی‌دی‌ئێف، دۆک، زانیاری، یان دۆکس."
+"Don't have account?","هه‌ژمارت نییه‌؟"
+"Seller not registered.Please Register","فرۆشیار نه‌گه‌ڕاوه‌. تکایه‌ جیاکردنیکرێت."
+"Vendor Login","تسجيل البائع"
+"Timer is up","زمانه ڕەت بوو"
+"Sorry, something went wrong. Please try again.", "ماڵه‌وه‌، چیه‌ یه‌کگرت. تکایه‌ دووباره‌ هه‌وڵبده."
+,"پەیامی هەڵە","Error Message"
+"Write Us","راسلنا"
+"Jot us a note and we’ll get back to you as quickly as possible."
+"Name","اسم"
+"Email","البريد الإلكتروني"
+"Phone Number","رقم الهاتف"
+"What’s on your mind?","ما الذي يجول ببالك؟"
+"Submit","إرسال"
+"Write Us","پیام بنووس"
+"Jot us a note and we’ll get back to you as quickly as possible.","پەیامی خۆکراو لەمان بنووس و بە ئەنجامێکی زووی تا لێرە دابەش بەیت.""
+"Name","ناو"
+"Email","ئیمەیل"
+"Phone Number","ژمارەی مۆبایل"
+"What’s on your mind?","چی دچوویت؟"
+"Submit","ناردن"
+"Contact Form","فۆرمی پەیوەندی"
+
+

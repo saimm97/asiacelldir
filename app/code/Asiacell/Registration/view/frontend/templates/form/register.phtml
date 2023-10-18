@@ -51,7 +51,20 @@ if ($logintypes=='email') {
     $mobile=$cookieManager->getCookie('mobile');
     $country_code=$cookieManager->getCookie('country_code');
 }
+$generalConfigHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+$languageCode = $generalConfigHelper->getLanguageCode();
 
+if ($languageCode == 'en'):
+    $termAndConditionUrl = "https://www.asiacell.com/en/about-us/terms-and-conditions";
+endif;
+
+if ($languageCode == 'ar'):
+    $termAndConditionUrl = "https://www.asiacell.com/about-us/terms-and-conditions";
+endif;
+
+if ($languageCode == 'ku'):
+    $termAndConditionUrl = "https://www.asiacell.com/ku/about-us/terms-and-conditions";
+endif;
 ?>
 <?php $displayAll = $block->getConfig('general/region/display_all'); ?>
 <?= $block->getChildHtml('form_fields_before') ?>
@@ -152,7 +165,7 @@ if ($logintypes=='email') {
                 </div>
 
                 <div class="form-check justify-content-center mb-5 ps-0">
-                    <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="#!" class="text-body"><?= __('Terms and Conditions') ?></a>
+                    <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="<?= $escaper->escapeUrl($termAndConditionUrl) ?>" alt="<?= __('Terms and Conditions') ?>" class="text-body"><?= __('Terms and Conditions') ?></a>
                         <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
                         <span class="tickmark"></span>
                     </label>

@@ -6,6 +6,7 @@
     $currency = $objectManager->get('Magento\Directory\Model\Currency');
     $block2 = $objectManager->get('\Magento\Customer\Block\Form\Register');
     $store = $objectManager->get('\Magento\Framework\Locale\Resolver');
+    $scopeConfig=$objectManager->get('Magento\Framework\App\Config\ScopeConfigInterface');
     $store_locale = $store->getLocale();
     $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
@@ -52,6 +53,10 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $subcats = $block->getSimPurchaseSubCats();
     $asiacellProducts = $block->getAsiacellProductsSubCats($block->escapeHtml(__('Asiacell Products')));
    $currencyCode = $block->getCurrencyCode();
+$configPath = 'carriers';
+$carrierConfig = $scopeConfig->getValue($configPath, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
+$simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
+
    if($local=='ar_SA'||$local=='ar_KW')
    {
        $currencyCode=' دينار‏';
@@ -63,7 +68,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     } else {
         $reservationFee = 0;
     }
-    $simSwapreservationFee=5000;
+
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
     $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
@@ -111,15 +116,15 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                      $simPriceWithCurrency=$priceHelper->currency($sCategory['productData']['price'], true, false);
-                    $simPriceWithouturrency=$currency->format($simPriceWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+                    $simPrice = number_format($sCategory['productData']['price'], 0, '.', ',');
+                    $formattedSimPriceWithCurrency = $simPrice." ".$currencyCode;
                     /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <?php if ($sCategory['name'] == "Sim Swap"){ ?>
-                            <div class="sim-swap-header row col-xl-10 mx-auto">
+                            <div class="sim-swap-header row col-xl-14 mx-auto">
                                 <h1><?= __("SIM SWAP") ?></h1>
                                 <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
                             </div>
@@ -151,7 +156,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
                                                             <?php elseif ($sCategory['id'] == $generalConfigHelper->getYoozSimCategoryId()): ?>
                                                                 <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php else: ?>
-                                                                <span class="price"><?=$simPriceWithCurrency?></span>
+                                                                <span class="price"><?=$formattedSimPriceWithCurrency?></span>
                                                             <?php endif; ?>
                                                         </span>
                                                         </div>
@@ -312,7 +317,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
                                         </div>
                                         <div class="contact_number_div" style="display:none;">
                                             <div class="buy_option_title"><?= $block->escapeHtml(__('Contact number')) ?></div>
-                                             <input type="hidden" id="country_code" style="display: none; " name="country_code" value="+964">
+                                             <input type="hidden" id="country_code"  name="country_code" value="964">
                                             <input id="mobile_number" type="number" onKeyPress="if(this.value.length==10) return false;" onKeyPress="if(this.value==) return false;" value="<?= $customerSession->isLoggedIn() ? $customerSession->getCustomer()->getMobileNumber() : '' ?>" placeholder="<?= $block->escapeHtmlAttr(__('Enter Phone Number')) ?>" class="form-control input-text" role="combobox" aria-haspopup="false" aria-autocomplete="both" autocomplete="off" aria-expanded="false">
                                             <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                                             <div class="error field-error contact-number-length-error d-none"><?= $block->escapeHtmlAttr(__('Asiacell number length should be 10')); ?></div>
@@ -442,7 +447,8 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
             <div class="container">
                 <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
                     $totalAmount = 0;
-                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
+                    $ApProductPrice = number_format($asiacellProduct['price'], 0, '.', ',');
+                    $formattedApProductPrice = $ApProductPrice." ".$currencyCode;
                     ?>
                     <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -466,7 +472,7 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
                                                                   if ($asiacellProduct['sku'] == 'online-payment-recharge'){
                                                                       echo $block->escapeHtml(__('Recharge or Bill Payment'));
                                                                   }else{
-                                                                      echo $productPriceWithCurrency;
+                                                                      echo $formattedApProductPrice;
                                                                   }
                                                                 ?>
                                                             </span>
@@ -637,13 +643,18 @@ $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
             $(document).on('click','.spcat_title',function (){
                 var text=$(this).text();
                 var text=text.trim();
+                var choosnumbercount = $('.choosnumbercount.cat_pro_details');
+
+
                 var text2=`<?php echo $simSwap?>`;
                 if(text.toUpperCase()==text2)
                 {
                     showSimSwapOrderSummary();
+                    choosnumbercount.removeClass('col-xl-10').addClass('col-xl-8');
                 }
                 else {
                     hideSimSwapOrderSummary()
+                    choosnumbercount.removeClass('col-xl-8').addClass('col-xl-10');
                 }
             });
 

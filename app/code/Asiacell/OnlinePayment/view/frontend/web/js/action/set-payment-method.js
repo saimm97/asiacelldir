@@ -23,12 +23,12 @@ define(
             var serviceUrl,
                 email,
                 form;
-            
+
             var options = {
                 type: 'popup',
                 responsive: true,
                 innerScroll: true,
-                title: 'Error Message',
+                title:  $.mage.__('Error Message'),
                 modalClass: 'asiacell-checkout-popup',
                 buttons: [{
                     text: $.mage.__('Ok'),
@@ -50,8 +50,8 @@ define(
 
             serviceUrl = window.checkoutConfig.payment.online_payment_cc_dc.redirectUrl+'?email='+email;
             fullScreenLoader.startLoader();
-            
-            // Getting the data for online_payment_cc_dc request page via ajax request 
+
+            // Getting the data for online_payment_cc_dc request page via ajax request
             $.ajax({
                 url: serviceUrl,
                 type: 'post',
@@ -65,7 +65,7 @@ define(
                                 $('#popup-modal').modal('openModal');
                                 $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again. ' + response.errormsg));
 
-                            } else {  
+                            } else {
                                 $('#online_payment_cc_dc_form').remove();
                                 form = formBuilder.build(
                                     {
@@ -76,7 +76,7 @@ define(
                                 form.submit();
                             }
                         } else {
-                            fullScreenLoader.stopLoader();                            
+                            fullScreenLoader.stopLoader();
                             $('#popup-modal').modal('openModal');
                             $('#popup-modal').append($.mage.__('Sorry, something went wrong. Please try again.'));
                         }
