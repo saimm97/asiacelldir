@@ -69,13 +69,13 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
         </div>
         <div class="prepaidsim sp_order_summary col-xl-6">
             <?php if ($block->escapeHtml(__($methodTitle)) == $block->escapeHtml(__("Cash On Delivery"))): ?>
-                <div class="canceltheorder">
+                <!-- <div class="canceltheorder">
                     <div class="icon">
-                        <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
+                        <img src='<?php //echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
                     </div>
-                    <div class="cta"><a href="#"><?= __("Cancel the Order") ?></a></div>
-                    <p><?= __("Kindly select the link within 30 Sec to cancel the order") ?></p>
-                </div>
+                    <div class="cta"><a href="#"><?php //echo __("Cancel the Order") ?></a></div>
+                    <p><?php //echo __("Kindly select the link within 30 Sec to cancel the order") ?></p>
+                </div> -->
             <?php endif ?>
             <div class="innersection" style="margin-left:0;">
                 <div class="col step-title mb-5"><?= __("Your Order Summary") ?></div>
