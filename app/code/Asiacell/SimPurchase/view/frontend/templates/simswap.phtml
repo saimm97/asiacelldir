@@ -58,6 +58,9 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
         display: flex;
         align: center;
     }
+    .form.sim-swap-form .right-section {
+        width: 380px;
+    }
 </style>
 
 <form class="form sim-swap-form row col-xl-12"
@@ -68,7 +71,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
       enctype="multipart/form-data"
       autocomplete="off">
 
-    <div class = "col-xl-7 left-section">
+    <div class = "col-xl-6 left-section">
         <h2><?= __("ENTER PERSONAL DETAILS") ?></h2>
         <div class=personal-details-container>
             <fieldset>
@@ -203,7 +206,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 
     </div>
 
-    <div class = "col-xl-5 right-section">
+    <div class = "col-xl-6 right-section">
         <h2><?= $escaper->escapeHtml(__('Delivery Options')) ?></h2>
         <fieldset>
             <div class="field required" id="delivery-options-container">
