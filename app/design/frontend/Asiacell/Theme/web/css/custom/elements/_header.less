@@ -343,32 +343,41 @@ li.link.authorization-link a {color: #ED1C24; border: solid 1px #ED1C24; padding
 .block.block-content.active .action.search:before {display: none;}
 
 
-div#switcher-language {
-    float: right;
+@media (min-width: 993px){
+    div#switcher-language {
+        float: right;
+    }
+    div#switcher-language ul {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        display: flex;
+    }
+    div#switcher-language ul li {
+        margin: 0;
+        margin-left: 25px;
+    }
+    div#switcher-language ul li:last-child {
+        margin-top: 2px;
+    }
+    div#switcher-language ul li a {
+        margin-right: 0 !important;
+        font-weight: normal;
+        color: #221E20;
+        font-size: 1.4rem;
+        font-family: @font_family_IRANYekanRd_Regular;
+    }
+}
+@media (max-width: 767px){
+    div#switcher-language ul li {
+        list-style:none;
+        padding:0;
+    }
+    div#switcher-language ul li a {
+        padding-left: 0;
+    }
 }
 
-div#switcher-language ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    display: flex;
-}
-
-div#switcher-language ul li {
-    margin: 0;
-    margin-left: 25px;
-}
-div#switcher-language ul li:last-child {
-    margin-top: 2px;
-}
-
-div#switcher-language ul li a {
-    margin-right: 0 !important;
-    font-weight: normal;
-    color: #221E20;
-    font-size: 1.4rem;
-    font-family: @font_family_IRANYekanRd_Regular;
-}
 .site_selection_links a {color: #221E20; font-size: 1.4rem; font-family: @font_family_IRANYekanRd_Regular; margin-right: 15px !important;}
 
 .navigation .level0.active > .level-top, .navigation .level0.has-active > .level-top {

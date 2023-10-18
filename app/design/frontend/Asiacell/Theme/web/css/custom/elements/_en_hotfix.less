@@ -197,3 +197,38 @@ body .nav-sections .mean-nav ul li .expand:before{
         height: 50px;
     }
 }
+
+
+@media (min-width: 993px){
+    body.checkout-cart-index table#shopping-cart-table.cart.items.data.table.addedproduct tbody.simcardsection .product-item-details {
+        width: 100% !important;
+    }
+    body.checkout-cart-index .cart.table-wrapper #shopping-cart-table tbody.simcardsection .product-item-name+.item-options dt, 
+    body.checkout-cart-index .cart.table-wrapper #shopping-cart-table tbody.simcardsection .product-item-name+.item-options dd {
+        width: 50%;
+        margin: 0 !important;
+        margin-bottom: 5px !important;
+    }
+    body.checkout-cart-index .cart.table-wrapper #shopping-cart-table tbody.simcardsection .product-item-name+.item-options dd {
+        text-align:right;
+    }
+    body .cart-container .cart.table-wrapper #shopping-cart-table tbody.simcardsection a.action.action-delete {
+        margin-top:30px
+    }
+    html:lang(en) body.checkout-cart-index table#shopping-cart-table.cart.items.data.table.addedproduct tbody.simcardsection .item-info td.col.action.other_actions.simcard-action a.action.action-delete {
+        left: 30px;
+        position: relative;
+    }
+    /* desktop menu fix*/
+    .magicmenu .nav-desktop .level0.cat.nav-1.hasChild.parent {
+        margin-top: 5px;
+    }
+    .magicmenu .nav-desktop .level0.cat.nav-1.hasChild.parent .level-top-mega {
+        display: none;
+    }
+    .magicmenu .nav-desktop .level0.cat.nav-1.hasChild.parent:hover .level-top-mega {
+        display:block;
+    }
+    /* desktop menu fix*/
+}
+
