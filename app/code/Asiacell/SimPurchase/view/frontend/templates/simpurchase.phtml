@@ -591,7 +591,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
 
             function displayLockNumberModal(msg) {
                 modal.addClass('_show');
-                $('#lock-number-modal-msg').html(msg);
+                $('#lock-number-modal-msg').html($.mage.__(msg));
             }
 
             function hideLockNumberModal() {
@@ -605,7 +605,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             function displayLoginPopupModal(msg) {
                 $('#loginpopup').val(1);
                 loginmodal.addClass('_show');
-                $('#login-popup-modal-msg').html(msg);
+                $('#login-popup-modal-msg').html($.mage.__(msg));
             }
             function hideLoginPopupModal() {
                 $('#loginpopup').val(1);
@@ -1381,10 +1381,10 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                              if (quote_id > 0) {
                                  window.location.href = urlBuilder.build('checkout/onepage/success');
                              } else {
-                                 displaySimswapErrorModal('Something went wrong. Please try again.');
+                                 displaySimswapErrorModal($.mage.__('Something went wrong. Please try again.'));
                              }
                          }else{
-                             displaySimswapErrorModal('Something went wrong. Please try again.');
+                             displaySimswapErrorModal($.mage.__('Something went wrong. Please try again.'));
                          }
                      },
                      error: function (data) {
