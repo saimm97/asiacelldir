@@ -843,25 +843,23 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         if($("#iscustomerlogin").val()){
                             var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');
                             var numbercheck= selNumber;
-                            addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
-                            // $.ajax({
-                            //     method:"POST",
-                            //     url: numberAuthenticate,
-                            //     type: 'POST',
-                            //     //showLoader: true,
-                            //     data:{number:numbercheck},
-                            //     success: function(data){
-                            //         console.log(data);
-                            //         if (data.is_error ) {
-                            //             var msg = data.message;
-                            //             displayLockNumberModal(msg);
-                            //             return false;
-                            //         } else {
-                            //
-                            //         }
-                            //
-                            //     }
-                            // });
+                            $.ajax({
+                                method:"POST",
+                                url: numberAuthenticate,
+                                type: 'POST',
+                                //showLoader: true,
+                                data:{number:numbercheck},
+                                success: function(data){
+                                    console.log(data);
+                                    if (data.is_error ) {
+                                        var msg = data.message;
+                                        displayLockNumberModal(msg);
+                                        return false;
+                                    } else {
+                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
+                                    }
+                                }
+                            });
                         }else{
                             displayLoginPopupModal(); return false;
                         }
