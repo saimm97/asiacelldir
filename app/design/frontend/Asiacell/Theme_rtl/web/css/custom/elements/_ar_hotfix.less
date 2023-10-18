@@ -203,6 +203,25 @@ body .cart-container .cart.table-wrapper tbody.cart.item.simcardsection .product
     color: #221E20;
     margin-top: 10px;
 }
+html:lang(ar) body .navigation .level0>.level-top,
+html:lang(ar) body .navigation a, 
+html:lang(ar) body .navigation a:hover,
+html:lang(ar) body .nav-sections .mean-nav ul li .collapse:before, 
+html:lang(ar) body .nav-sections .mean-nav ul li .expand:before{
+    color: #000 !important;
+}
+@media only screen and (max-width: 767px){
+    html:lang(ar) body .nav-sections .mean-nav ul li .collapse, 
+    html:lang(ar) body .nav-sections .mean-nav ul li .expand {
+        left: 15px;
+        right: auto;
+    }
+}
+@media only screen and (max-width: 768px){
+    html:lang(ar) body .navigation li.level0:last-child {
+        border-bottom: none;
+    }
+}
 @media (min-width: 600px){
     html:lang(ar) .page-layout-seller-login .wk-mp-page-wrapper {
         max-width: 500px;
