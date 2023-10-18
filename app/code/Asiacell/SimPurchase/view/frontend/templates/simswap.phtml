@@ -28,6 +28,20 @@ $customerAddresses = $block->getCustomerAddresses();
 
 $asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
 $googleMapsApiKey = $asiacellHelper->getConfigValue();
+
+$generalConfigHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+$languageCode = $generalConfigHelper->getLanguageCode();
+if ($languageCode == 'en'):
+    $termAndConditionUrl = "https://www.asiacell.com/en/about-us/terms-and-conditions";
+endif;
+
+if ($languageCode == 'ar'):
+    $termAndConditionUrl = "https://www.asiacell.com/about-us/terms-and-conditions";
+endif;
+
+if ($languageCode == 'ku'):
+    $termAndConditionUrl = "https://www.asiacell.com/ku/about-us/terms-and-conditions";
+endif;
 ?>
 
 <?php if (trim($googleMapsApiKey) != '') {
@@ -176,7 +190,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                    <?php if ($formData->getTermsAgreed()): ?>checked="checked"<?php endif; ?>
                    class="checkbox">
             <label for="terms_agreed" class="label">
-                <small><?= __("I agree with AsiaCell") ?> <span style="color: red;"><?= __("Terms and Conditions") ?></span></small><br>
+                <small><?= __("I agree with AsiaCell") ?> <a href="<?= $escaper->escapeUrl($termAndConditionUrl) ?>" alt="<?= __("Terms and Conditions") ?>"><span style="color: red;"><?= __("Terms and Conditions") ?></span></a></small><br>
                 <small class='termsAgreedError text-nowrap custom-form-validation'><?=__("You need to agree Asiacell's Terms and Conditions") ?></small>
             </label>
         </div>
