@@ -41,7 +41,7 @@ if (isset($_GET['cat'])) {
     }
 
 </style>
-<?php if ($currentSubCat!=$categoryId->getId($block->escapeHtml(__("Asiacell Products")))) : ?>
+<?php if ($currentSubCat!=$categoryId->getId($block->escapeHtml(__("Asiacell Products"))) && $currentSubCat!=$categoryId->getId($block->escapeHtml(__("Super Market")))) : ?>
 <?php if ($block->canShowBlock()) : ?>
     <div class="block filter">
         <div class="block-title filter-title">
