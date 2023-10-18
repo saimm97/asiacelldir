@@ -110,7 +110,7 @@ define([
                     jQuery('.pay-later.custom-total .price').attr('data-price',OrginalPayLater);
                     clearInterval(interval12);
                 }
-            },100);
+            },200);
             this.removeDeliveryParamsFromQuote();
             var self = this,
                 hasNewAddress,
