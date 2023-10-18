@@ -66,18 +66,7 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 			<li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $unSecureURL; ?>"><span><?= __("Auto Login")?></span></a></li>
 		<?php } ?>
             <li class="level0 language-switcher"><a href="#"><?= __("Language")?></a> 
-         	<ul class="submenu dropdown switcher-dropdown"
-                data-target="dropdown">
-                <?php foreach ($blockStore->getStores() as $_lang) : ?><?php //echo "<pre>"; print_r($_lang->getData()); exit(); ?>
-                    <?php if ($_lang->getId() != $blockStore->getCurrentStoreId()) : ?>
-                        <li class="view-<?= $blockStore->escapeHtml($_lang->getCode()) ?> switcher-option">
-                            <a id="aren" href="<?= $blockStoreUrl->getTargetStoreRedirectUrl($_lang) ?>" value="<?= $blockStore->escapeHtml($_lang->getName()) ?>">
-                                <?= $blockStore->escapeHtml($_lang->getName()) ?>
-                            </a>
-                        </li>
-                    <?php endif; ?>
-                <?php endforeach; ?>
-            </ul>
+             <?= ($block->getChildHtml('store_language_asiacell')) ?>
          </li>
 <!--          <li class="level0 currency-switcher"><a href="#"><?php //echo __("Currency")?></a> 
          	<ul><?php //echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
