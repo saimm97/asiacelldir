@@ -174,7 +174,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                 <?php endif ?>
 
                             </div>
-                            <div class="simswap-order-summary col-md-4 d-flex" style="display: none">
+                            <div class="simswap-order-summary col-md-4 d-none">
                                 <div class = "sp_order_summary simswap-summary-container">
                                     <div class="innersection">
                                         <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
@@ -581,10 +581,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             function showSimSwapOrderSummary()
             {
                 $('.simswap-order-summary').removeClass('d-none')
+                $('.simswap-order-summary').addClass('d-flex')
             }
             function hideSimSwapOrderSummary()
             {
                 $('.simswap-order-summary').addClass('d-none')
+                $('.simswap-order-summary').removeClass('d-flex')
             }
 
 
@@ -841,24 +843,25 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         if($("#iscustomerlogin").val()){
                             var numberAuthenticate = urlBuilder.build('simpurchase/index/checknumber');
                             var numbercheck= selNumber;
-                            $.ajax({
-                                method:"POST",
-                                url: numberAuthenticate,
-                                type: 'POST',
-                                //showLoader: true,
-                                data:{number:numbercheck},
-                                success: function(data){
-                                    console.log(data);
-                                    if (data.is_error ) {
-                                        var msg = data.message;
-                                        displayLockNumberModal(msg);
-                                        return false;
-                                    } else {
-                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
-                                    }
-
-                                }
-                            });
+                            addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
+                            // $.ajax({
+                            //     method:"POST",
+                            //     url: numberAuthenticate,
+                            //     type: 'POST',
+                            //     //showLoader: true,
+                            //     data:{number:numbercheck},
+                            //     success: function(data){
+                            //         console.log(data);
+                            //         if (data.is_error ) {
+                            //             var msg = data.message;
+                            //             displayLockNumberModal(msg);
+                            //             return false;
+                            //         } else {
+                            //
+                            //         }
+                            //
+                            //     }
+                            // });
                         }else{
                             displayLoginPopupModal(); return false;
                         }
