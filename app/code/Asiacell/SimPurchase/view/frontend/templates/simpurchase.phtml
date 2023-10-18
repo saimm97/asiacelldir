@@ -116,8 +116,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 <?php $i=0; foreach($subcats as $sCategory){
                     $activeCls = $i==0 ? ' tab-active' : '';
                     $totalAmount = 0;
-                      $simPriceWithCurrency=$priceHelper->currency($sCategory['productData']['price'], true, false);
-                    $simPriceWithouturrency=$currency->format($simPriceWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
+                    $simPrice = number_format($sCategory['productData']['price'], 0, '.', ',');
+                    $formattedSimPriceWithCurrency = $simPrice." ".$currencyCode;
                     /* $isOffer = $sCategory['productData']['offer']?$sCategory['productData']['offer']:false;
                     $isDiscount = $sCategory['productData']['discount']?$sCategory['productData']['discount']:false;
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
@@ -156,7 +156,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                                             <?php elseif ($sCategory['id'] == $generalConfigHelper->getYoozSimCategoryId()): ?>
                                                                 <span class="price label yooz-label"><?= $block->escapeHtml(__($generalConfigHelper->getYoozSimText())) ?></span>
                                                             <?php else: ?>
-                                                                <span class="price"><?=$simPriceWithCurrency?></span>
+                                                                <span class="price"><?=$formattedSimPriceWithCurrency?></span>
                                                             <?php endif; ?>
                                                         </span>
                                                         </div>
@@ -447,7 +447,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             <div class="container">
                 <?php $i=0; foreach($asiacellProducts as $asiacellProduct){
                     $totalAmount = 0;
-                    $productPriceWithCurrency = $priceHelper->currency($asiacellProduct['price'], true, false);
+                    $ApProductPrice = number_format($asiacellProduct['price'], 0, '.', ',');
+                    $formattedApProductPrice = $ApProductPrice." ".$currencyCode;
                     ?>
                     <div class="spcat_content tab" data-id="tab<?= $asiacellProduct['id'] ?>">
                         <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
@@ -471,7 +472,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                                                   if ($asiacellProduct['sku'] == 'online-payment-recharge'){
                                                                       echo $block->escapeHtml(__('Recharge or Bill Payment'));
                                                                   }else{
-                                                                      echo $productPriceWithCurrency;
+                                                                      echo $formattedApProductPrice;
                                                                   }
                                                                 ?>
                                                             </span>

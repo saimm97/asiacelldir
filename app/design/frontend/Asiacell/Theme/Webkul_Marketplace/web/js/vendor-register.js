@@ -19,7 +19,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
         $(document).on("change",'.upload_document_file', function(){
         var fileExtension = ['pdf','doc','xls','docx'];
         if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
-            $(this).next().text("Invalid Format! Format Must Be pdf, doc, xls or docx.").show();
+            $(this).next().text($.mage.__('Invalid Format! Format Must Be pdf, doc, xls or docx.')).show();
             $(this).replaceWith($(this).val('').clone(true));
         }else{
             if (this.files[0].size > 2097152) {
@@ -176,7 +176,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 // If the count down is finished, write some text
                 if (distance < 0) {
                     clearInterval(interval);
-                    document.getElementById("otp_timers").innerHTML = $.mage.__("EXPIRED");
+                    document.getElementById("otp_timers").innerHTML = $.mage.__("Timer is up.");
                     $('.resend_otps').removeClass('disabled');
                 }
 
@@ -207,7 +207,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 return false;
             }
             var otp = otp1 + otp2 + otp3 + otp4;
-            if ($('#otp_timers').text() == $.mage.__("EXPIRED")) {
+            if ($('#otp_timers').text() == $.mage.__("Timer is up.")) {
                 $('.resend_otps').removeClass('disabled');
                 $('.otp-fields-box').after(`<span class="error">${$.mage.__("otp is required")}</span>`);
                 return false;

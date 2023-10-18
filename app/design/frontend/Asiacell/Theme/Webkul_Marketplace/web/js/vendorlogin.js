@@ -11,6 +11,7 @@ define([
     function main(config, element) {
         var $element = $(element);
         var label = config.label;
+        label=$.mage.__('Mobile Number');
         var baseurl= config.baseurl;
         //console.log(baseurl);
         url.setBaseUrl(BASE_URL);
@@ -319,7 +320,7 @@ define([
             $( "input[type='radio']" ).css( "display", "block" );
             modal(options, $('#modalregister'));
             //$("#modalregister").modal("openModal");
-            //window.location.href = 
+            //window.location.href =
         });
         $('.check_otp1').click(function(e) {
             $(".error").remove();
