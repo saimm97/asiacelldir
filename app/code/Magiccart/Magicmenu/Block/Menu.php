@@ -245,7 +245,7 @@ class Menu extends \Magento\Catalog\Block\Navigation
             $itemPositionClassPrefix = $parentPositionClass ? $parentPositionClass . '-' : 'nav-';
             $idTop    = $catTop->getEntityId();
 
-            if( $catTop->getData()['name'] == $this->_escaper->escapeHtml( __("AsiaMall"))) {
+            if( $catTop->getData()['name'] == $this->_escaper->escapeHtml( __("Asiamall"))) {
                 $categoryName =$this->_escaper->escapeHtml( __("Mobile"));
                 $categoryCollection = $this->categoryCollectionFactory->create();
                 $categoryCollection->addAttributeToFilter('name', $categoryName);
