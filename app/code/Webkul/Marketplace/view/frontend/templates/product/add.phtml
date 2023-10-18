@@ -145,7 +145,7 @@ if (!empty($data['set'])) {
                                     $count++;
                                     if (count($category_model->getAllChildren($category_model
                                     ->load($_category['entity_id'])))-1 > 0) { ?>
-                                        <div class="wk-cat-container <?php echo $_category->getName() == "AsiaMall" ? "asiamall-cat" : "simpurchase-cat" ?>" style="margin-left:0px;">
+                                        <div class="wk-cat-container <?php echo $_category->getName() == "Asiamall" ? "asiamall-cat" : "simpurchase-cat" ?>" style="margin-left:0px;">
                                             <span class="wk-plus">
                                             </span><span class="wk-foldersign"></span>
                                             <span class="wk-elements wk-cat-name">
@@ -166,7 +166,7 @@ if (!empty($data['set'])) {
                                         </div>
                                         <?php
                                     } else { ?>
-                                        <div class="wk-cat-container <?php echo $_category->getName() == "AsiaMall" ? "asiamall-cat" : "simpurchase-cat" ?>"">
+                                        <div class="wk-cat-container <?php echo $_category->getName() == "Asiamall" ? "asiamall-cat" : "simpurchase-cat" ?>"">
                                             </span><span class="wk-foldersign"></span>
                                             <span class="wk-elements wk-cat-name">
                                                 <?= $escaper->escapeHtml($_category->getName()) ?></span>

@@ -32,12 +32,12 @@ class Format
         if ($this->priceDecimalHelperData->isEnable()) {
             if ($this->priceDecimalHelperData->showDecimal()) {
                 $precision = $this->priceDecimalHelperData->getDecimalLength();
-                $result['precision'] = $precision;
-                $result['requiredPrecision'] = $precision;
+                $result['precision'] = 0;
+                $result['requiredPrecision'] = 0;
             } else {
                 $precision = 0;
-                $result['precision'] = $precision;
-                $result['requiredPrecision'] = $precision;
+                $result['precision'] = 0;
+                $result['requiredPrecision'] = 0;
             }
         }
 
