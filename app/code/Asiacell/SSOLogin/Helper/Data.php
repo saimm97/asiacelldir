@@ -164,6 +164,7 @@ class Data extends AbstractHelper
                 $customer->setFirstname("Asiacell Firstname");
                 $customer->setLastname("Asiacell Lastname");
                 $customer->setCustomAttribute('mobile_number', $mobile);
+                $customer->setCustomAttribute('country_code', 964);
                 $hashedPassword = $this->_encryptorInterface->getHash((string)$mobile, true);
                 $this->_customerRepositoryInterface->save($customer, $hashedPassword);
                 $customer = $this->_customerFactory->create();
