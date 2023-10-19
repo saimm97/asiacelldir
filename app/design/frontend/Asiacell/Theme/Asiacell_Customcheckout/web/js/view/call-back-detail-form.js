@@ -37,18 +37,21 @@ define([
     dobYearRange = '1930:'+(currentDate.getFullYear() - 13),
     kycYearRange = currentDate.getFullYear()+':'+(currentDate.getFullYear() + 10),
     cartItems = window.checkoutConfig.quoteItemData;
-    $(document).on("change",'.multi', function(){
-        var fileExtension = ['pdf','doc','xls'];
-        if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
-        $(this).next('.file-error').empty().show().html($.mage.__('Invalid Format! Format Must Be pdf, doc, xls or docx.')).delay(3000).fadeOut(300);
-        $(this).replaceWith($(this).val('').clone(true));
-        }
-         });
+        $(document).on("change",'.multi', function(){
+            var fileExtension = ['pdf','doc','docx','xls','xlsx'];
+            if ($.inArray($(this).val().split('.').pop().toLowerCase(), fileExtension) == -1) {
+                $(this).next('.file-error').empty().show().html($.mage.__('Invalid Format! Format Must Be pdf, doc, xls or docx.')).delay(3000).fadeOut(300);
+                $(this).replaceWith($(this).val('').clone(true));
+            }
+            jQuery("#submitajax").css("display", "block");
+        });
         $(document).on("click",'.close', function(){
              $(this).closest("span.upload-doc-set").find("input[name='attachment']").val("");
+             jQuery("#submitajax").css("display", "block");
         });
         $(document).on("click",'.close1', function(){
              $(this).closest("span.upload-doc-set").find("input[name='attachment1']").val("");
+             jQuery("#submitajax").css("display", "block");
         });
 
         $(document).on("input", '#entry-phone', function () {
