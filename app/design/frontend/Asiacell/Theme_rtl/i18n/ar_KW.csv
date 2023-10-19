@@ -15341,7 +15341,7 @@ City,شار
 Postcode,کۆدی پۆستی
 Save to Address book,پاشەکەوت کردن لە کتێبخانەی ناونیشانی
 Country,وڵات
-SIM SWAP,گۆڕینی سیمکرتە
+SIM SWAP,سیم سویپ
 Choose number type,جۆری ژمارە هەڵبژێرە
 Search numbers,ژمارە هەڵبژێرە
 Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
@@ -15946,3 +15946,7 @@ Brand,نۆشانییەکان
 "Payment Method - ","پرداختی شێواز - "
 "card","كارت"
 "Gold +","زەر+"
+"Address Information","معلومات العنوان"
+"Please select a region, state or province.","تكايه‌ هه‌ره‌مونه‌ت ، پارێزگا یان ولایەت هه‌ڵبژێره"
+"You have no items in your shopping cart.","توانی خرید کردنی تەنیا نییە لە سەوزی خریدار."
+"Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">کلیک لێرە</a> بۆ پشتیوانی کڕین جۆر ببە."
