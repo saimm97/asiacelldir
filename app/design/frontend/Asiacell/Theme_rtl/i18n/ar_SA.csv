@@ -15371,7 +15371,7 @@ Order Summary,ملخص الطلب
 Contact number,رقم الاتصال
 Reservation,الحجز
 Buy,شراء
-card,بطاقة
+card,البطاقة
 Cash,نقدًا
 Type here,اكتب هنا
 Price,السعر
@@ -15889,7 +15889,7 @@ New Password,كلمة المرور الجديدة
 Confirm New Password,تأكيد كلمة المرور الجديدة
 Last Name,الاسم الأخير
 Update,تحديث
-Address,ناونیشان
+Address,العنوان
 Street Address,عنوان الشارع
 State/Province,الدولة / المقاطعة
 region,المنطقة
@@ -15927,7 +15927,6 @@ This is a required field,هذا حقل مطلوب,
 "Contact Us","اتصل بنا"
 "Payment Method - ","طريقة الدفع - "
 "card","البطاقة"
-"Gold +","ذهبي+"
 "Please select a region, state or province.","من فضلك اختر منطقة، ولاية أو محافظة."
 "You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك."
 "Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">اضفط هنا</a> لمواصلة التسوق."
@@ -15937,3 +15936,33 @@ This is a required field,هذا حقل مطلوب,
 "An error occurred while placing the order.","حدث خطأ أثناء وضع النظام."
 "Sorry, no quotes are available for this order at this time","عذرا، لا توجد عروض أسعار متاحة لهذا النظام في هذا الوقت"
 Manage Assign Product,إدارة تعيين المنتج
+"Clear Shopping Cart","إفراغ سلة التسوق"
+"Payment","الدفع"
+"Regular Line","خط عادي"
+"Silver","فضي"
+"Gold","ذهبي"
+"Gold +","ذهبي+"
+"Platinum","بلاتيني"
+"Platinum+","بلاتيني+"
+"Yakoot","ياقوتي"
+"Yakoot +","ياقوتي+"
+"Yakoot++","ياقوتي++"
+Al-Anbar,الأنبار
+Al-Basrah,البصرة
+Al-Muthanna,المثنى
+Al-Qadisiyah,القادسية
+An-Najaf,النجف
+As-Sulaymaniyah,السليمانية
+Babil,بابل
+Baghdad,بغداد
+Dhi Qar,ذي قار
+Diyala,ديالى
+Dohuk,دهوك
+Erbil,أربيل
+Iraqi Kurdistan,كردستان العراق
+Karbala,كربلاء
+Kirkuk,كركوك
+Maysan,ميسان
+Ninawa,نينوى
+Salah ad-Din,صلاح الدين
+Wasit,واسط
