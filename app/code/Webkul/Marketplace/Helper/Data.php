@@ -27,6 +27,7 @@ use Webkul\Marketplace\Model\ResourceModel\Product\CollectionFactory as MpProduc
 use Webkul\Marketplace\Model\ResourceModel\Seller\CollectionFactory as SellerCollection;
 use Webkul\Marketplace\Model\ResourceModel\VendorAttributeMapping\CollectionFactory as VendorMappingCollection;
 use Webkul\Marketplace\Model\SaleperpartnerFactory as MpSalesPartner;
+use Magento\Framework\Locale\Resolver;
 
 /**
  * Webkul Marketplace Helper Data.
@@ -130,6 +131,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     protected $moduleManager;
 
+    protected $resolver;
+
     /**
      * @param \Magento\Framework\App\Helper\Context $context
      * @param \Magento\Framework\ObjectManagerInterface $objectManager
@@ -190,7 +193,8 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         \Webkul\Marketplace\Logger\Logger $logger = null,
         MpSalesPartner $mpSalesPartner = null,
         VendorMappingCollection $mappingColl,
-        \Magento\Framework\Module\Manager $moduleManager = null
+        \Magento\Framework\Module\Manager $moduleManager = null,
+        Resolver $resolver
     ) {
         $this->_objectManager = $objectManager;
         $this->_customerSessionFactory = $customerSessionFactory;
@@ -228,6 +232,7 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                                 ->create(MpSalesPartner::class);
         $this->moduleManager = $moduleManager ?: \Magento\Framework\App\ObjectManager::getInstance()
         ->create(\Magento\Framework\Module\Manager::class);
+        $this->resolver = $resolver;
     }
 
     /**
@@ -2809,10 +2814,24 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getFormatedPrice($price = 0)
     {
-        $currency = $this->_localeCurrency->getCurrency(
-            $this->getBaseCurrencyCode()
-        );
-        return $currency->toCurrency(sprintf("%f", $price));
+        $locale = $this->resolver->getLocale();
+          if ( $locale == "ar_SA" || $locale == "ar_KW" ) {
+              $currencySymbol = 'دينار';
+              $currencyPosition = \Magento\Framework\Currency::RIGHT;
+              $formattedPrice = number_format($price, 0, '.', ',');
+              if ($currencyPosition == \Magento\Framework\Currency::RIGHT) {
+                  $formattedPrice = $formattedPrice . ' ' . $currencySymbol;
+              } else {
+                  $formattedPrice = $currencySymbol . ' ' . $formattedPrice;
+              }
+              $formattedPrice = str_replace('د.ع', 'دينار', $formattedPrice);
+
+          } else {
+              $currencySymbol = 'IQD';
+              $formattedPrice = number_format($price, 0, '.', ',');
+              $formattedPrice = $currencySymbol . ' ' . $formattedPrice;
+          }
+        return $formattedPrice;
     }
 
     /**

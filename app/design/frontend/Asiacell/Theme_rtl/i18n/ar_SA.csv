@@ -15673,7 +15673,7 @@ Show in-stock only,إظهار الموقع فقط
 Subscribe for our Newsletter,إشترك في نشرتنا الإخبارية
 Enter your email ID,أدخل معرف البريد الإلكتروني الخاص بك
 Catalogue,فهرس
-Mobile,موبایل
+Mobile,موبايل
 Accessories,اكسسوارات
 Routers,اجهزه الراوتر
 Mi-fi devices,أجهزة الماي فاي
@@ -15776,12 +15776,12 @@ Your Details,تفاصیلك
 Explore More Offers,اكتشف المزيد من العروض
 English,الإنكليزية
 Explore More Offers,اكتشف المزيد من العروض
-Bag Total,مجموع الحقائب
+Bag Total,مجموع الحقيبة
 Edit,حرر
 Item(s),العنصر (العناصر)
 OTP verified.,	تم التحقق من رمز الـ OTP
 You have entered a wrong code. Please try again.,لقد أدخلت رمزا غیر صحیح. يرجى المحاولة مجدداً
-Thank you for choosing Asiacell!,	شكراً لإختيارك آسياسيل!
+Thank you for choosing Asiacell,شكراً لإختيارك آسياسيل
 Your order has been placed,تم تقديم طلبك
 Order Received,تم استلام الطلب
 Status:,	حالة:
@@ -15799,10 +15799,10 @@ This account isn't confirmed. Verify and try again.,هذا الحساب غير �
 Timer is up.,انتهى الوقت
 Enter 4 to 10 numbers of your choice,أدخل 4 إلى 10 أرقام من اختيارك
 Pay From Balance,الدفع من الرصيد
-Class Name,اسم الفصل
-SIM Full Price,SIM السعر الكامل
+Class Name,اسم الفئة
+SIM Full Price,السعر الكامل للخط
 Discount Code,رمز الخصم
-Remaning Amount,مبلغ إصلاح
+Remaning Amount,المبلغ المتبقي
 Discount In Percentage,الخصم في النسبة المئوية
 Auto Detect Location,الكشف التلقائي عن الموقع
 Pay Now,ادفع الآن
@@ -15823,7 +15823,7 @@ Upload documents to purchase this order,تحميل المستندات لشراء
 allowed file type (pdf,doc,xls) 2Mb,نوع الملف المسموح به (pdf,doc,xls) 2Mb
 Upload,تحميل
 Confirm,تأكيد
-Number,العدد
+Number,الرقم
 Total:,المجموع
 Apply Discount Code,تطبيق رمز الخصم
 Checkout,الدفع
@@ -15879,8 +15879,8 @@ All field is required,جميع الحقول مطلوبة
 Your current password doesn't match,كلمة المرور الحالية لا تتطابق
 Longitude,خط الطول
 Latitude,خط العرض
-My Orders,أوامر بلدي
-Address Book,دفتر العناوين
+My Orders,طلباتي
+Address Book,سجل العناوين
 First Name,الاسم الأول
 Email Address,عنوان البريد الإلكتروني
 Change Password,تغيير كلمة المرور
@@ -15917,3 +15917,14 @@ This is a required field,هذا حقل مطلوب,
 "What’s on your mind?","ما الذي يجول ببالك؟"
 "Submit","إرسال"
 "Contact Form","نموذج الاتصال"
+"Brand : ","العلامة التجارية:"
+"Something went wrong. Please refresh the page and try again.","حدث خطأ ما. يرجى تحديث الصفحة ومحاولة مرة أخرى."
+"My billing and shipping address are the same","عنوان الدفع و الاستلام هما عنوان واحد"
+"Category:","القسم:"
+"View Details","عرض التفاصيل"
+"Online Payment Credit/Debit Card","بطاقة الائتمان / الخصم عبر الإنترنت"
+"Delivery Fee","رسوم الدفع"
+"Contact Us","اتصل بنا"
+"Payment Method - ","طريقة الدفع - "
+"card","كارت"
+"Gold +","ذهبي+"

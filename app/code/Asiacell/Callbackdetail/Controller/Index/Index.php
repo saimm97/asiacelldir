@@ -59,7 +59,7 @@ class Index extends \Magento\Framework\App\Action\Action
             if(isset($data['attachment']['name']) && $data['attachment']['name'] != '') {
                 try{
                     $uploaderFactories = $this->uploaderFactory->create(['fileId' => 'attachment']);
-                    $uploaderFactories->setAllowedExtensions(['jpg', 'jpeg', 'gif', 'png', 'pdf']);
+                    $uploaderFactories->setAllowedExtensions(['doc','docx','xls','xlsx','pdf']);
                     $uploaderFactories->setAllowRenameFiles(true);
                     $uploaderFactories->setFilesDispersion(true);
                     $uploaderFactories->setAllowCreateFolders(true);
@@ -86,7 +86,7 @@ class Index extends \Magento\Framework\App\Action\Action
             elseif(isset($data['attachment1']['name']) && $data['attachment1']['name'] != '') {
                 try{
                     $uploaderFactories = $this->uploaderFactory->create(['fileId' => 'attachment1']);
-                    $uploaderFactories->setAllowedExtensions(['jpg', 'jpeg', 'gif', 'png', 'pdf']);
+                    $uploaderFactories->setAllowedExtensions(['doc','docx','xls','xlsx','pdf']);
                     $uploaderFactories->setAllowRenameFiles(true);
                     $uploaderFactories->setFilesDispersion(true);
                     $uploaderFactories->setAllowCreateFolders(true);
