@@ -49,10 +49,26 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 $requestBody = $this->_request->getBodyParams();
                 $mobile = '';
                 if (isset($requestBody['msisdn']) && $requestBody['msisdn'] != '') {
-                    $mobile = @mb_substr($requestBody['msisdn'], -10);
+                    if (@strlen($requestBody['msisdn']) >= 10 && @strlen($requestBody['msisdn']) <= 13) {
+                        $mobile = @mb_substr($requestBody['msisdn'], -10);
+                        $checkZero = @mb_substr($mobile, 0, 1);
+                        if ($checkZero == '0') {
+                            throw new \Magento\Framework\Webapi\Exception(
+                                __('Zero(0) is not allowed at starting of the number. Please remove zero(0) and enter valid iraqy number.'),
+                                0,
+                                \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
+                            );
+                        }
+                    } else {
+                        throw new \Magento\Framework\Webapi\Exception(
+                            __('Specified msisdn number should be either 10 or 13(including country code 964) digit.'),
+                            0,
+                            \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
+                        );
+                    }
                 } else {
                     throw new \Magento\Framework\Webapi\Exception(
-                        __('Specified request cannot be processed.'),
+                        __('Specified request cannot be processed. Msisdn number is missing.'),
                         0,
                         \Magento\Framework\Webapi\Exception::HTTP_BAD_REQUEST
                     );
@@ -61,7 +77,7 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
                 if ($generatedToken == '') {
                     throw new \Magento\Framework\Webapi\Exception(
-                        __('Specified request cannot be processed.'),
+                        __('Specified request cannot be processed. Authentication Failed.'),
                         0,
                         \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
                     );
@@ -74,14 +90,14 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 return $jsonResponse;
             } else {
                 throw new \Magento\Framework\Webapi\Exception(
-                    __('Specified request cannot be processed.'),
+                    __('Specified request cannot be processed. Authentication Failed.'),
                     0,
                     \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
                 );
             }
         } else {
             throw new \Magento\Framework\Webapi\Exception(
-                __('Specified request cannot be processed.'),
+                __('Specified request cannot be processed. Authentication Failed.'),
                 0,
                 \Magento\Framework\Webapi\Exception::HTTP_UNAUTHORIZED
             );
