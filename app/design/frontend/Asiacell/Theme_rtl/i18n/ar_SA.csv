@@ -15801,7 +15801,7 @@ Enter 4 to 10 numbers of your choice,أدخل 4 إلى 10 أرقام من اخت
 Pay From Balance,الدفع من الرصيد
 Class Name,اسم الفئة
 SIM Full Price,السعر الكامل للخط
-Discount Code,رمز الخصم
+Discount Code,رقم الخصم
 Remaning Amount,المبلغ المتبقي
 Discount In Percentage,الخصم في النسبة المئوية
 Auto Detect Location,الكشف التلقائي عن الموقع
@@ -15926,7 +15926,7 @@ This is a required field,هذا حقل مطلوب,
 "Delivery Fee","رسوم الدفع"
 "Contact Us","اتصل بنا"
 "Payment Method - ","طريقة الدفع - "
-"card","كارت"
+"card","البطاقة"
 "Gold +","ذهبي+"
 "Please select a region, state or province.","من فضلك اختر منطقة، ولاية أو محافظة."
 "You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك."
@@ -15935,3 +15935,4 @@ This is a required field,هذا حقل مطلوب,
 "Your selected number (%1) already locked. Please select other numbers.","رقمك المختار (%1) مغلق بالفعل. يرجى اختيار أرقام أخرى."
 "%1. Something Went Wrong!. Please try again later.","%1. شيء خاطئ! . يرجى المحاولة مرة أخرى في وقت لاحق."
 "An error occurred while placing the order.","حدث خطأ أثناء وضع النظام."
+"Sorry, no quotes are available for this order at this time","عذرا، لا توجد عروض أسعار متاحة لهذا النظام في هذا الوقت"
