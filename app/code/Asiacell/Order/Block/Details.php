@@ -39,16 +39,6 @@ class Details extends \Magento\Sales\Block\Order\Totals
      */
     protected $formatPrice;
     private $productRepository;
-    
-    /**
-     * @var CategoryFactory
-     */
-    protected $_categoryFactory;
-
-    /**
-     * @var SimPurchaseData
-     */
-    protected $_simPurchaseHelperData;
 
     /**
      * Order Details Constructor
