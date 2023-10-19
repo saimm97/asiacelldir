@@ -1156,7 +1156,7 @@ Average Value Rating,متوسط ​​تقييم القيمة
 Menu,قائمة طعام
 Products list,قائمة منتجات
 Configurable,شكلي
-Attribute,ميزة	
+Attribute,ميزة
 filters,فلتر
 Apply,تطبق
 Portable document file,ملف وثيقة محمولة
@@ -1176,3 +1176,14 @@ Average Quality Rating (%1),متوسط تقييم الجودة
 Vendor Dashboard,لوحة معلومات البائع
 Do You Want To Become A Seller / Vendor?,هل تريد أن تصبح بائع / بائع؟
 Profile information was successfully saved,تم حفظ معلومات الملف الشخصي بنجاح
+"%1 days ago","%1 أيام مضت"
+"Order #%1 is %2.","ترتيب #%1 هو %2."
+"%1 المبيعات","%1 Sales"
+"Enter Contact Number with country code ex: (123) 456-7890","أدخل رقم الاتصال مع رمز البلد السابق: (123) 456-7890 ، أدخل رقم الاتصال مع رمز البلد السابق: (123) 456-7890"
+"Enter Tax or VAT number","أدخل الضريبة أو رقم ضريبة القيمة المضافة"
+"Attached Documents","الوثائق المرفقة"
+"Privacy Policy","سياسة الخصوصية"
+"Edit Payment Information","تحرير معلومات الدفع"
+"Google Analytic Id","جوجل تحليلية Id"
+"Set Google Analytic Details","تعيين تفاصيل تحليلية جوجل"
+
