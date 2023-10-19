@@ -163,7 +163,7 @@ class Validateotp extends Action
     {
         if ($customerOtp == $otp) {
             $this->_customerSession->setCustomerAsLoggedIn($customer);
-            $result = ['error' => false,'newcustomer'=>'false', 'success' => true, 'message' => __('Login Successfull')];
+            $result = ['error' => false,'newcustomer'=>'false', 'success' => true, 'cname' => $customer->getFirstname(),'message' => __('Login Successfull')];
        }else{
             $result = ['error' => true, 'success' => false, 'message' => __('Verification Failed! Incorrect PIN')];
        }  
