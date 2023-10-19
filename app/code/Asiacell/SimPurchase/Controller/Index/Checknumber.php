@@ -25,7 +25,7 @@ class Checknumber extends \Magento\Framework\App\Action\Action
      * @var PsrLoggerInterface
      */
     private $_logger;
-    
+
     /**
      * @var ManagerInterface
      */
@@ -111,14 +111,14 @@ class Checknumber extends \Magento\Framework\App\Action\Action
             try {
                 $requestData = [];
                 $responseData = [];
-                
+
                 $token = $this->_generalConfigHelper->getGeneratedToken();
                 $authToken = "Bearer ".$token;
                 $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
                 $hostURL = $this->_generalConfigHelper->getHostURL();
                 $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
                 $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
-                
+
                 $vanityMsisdn = '964'.$data['number'];
                 $requestData = '{
                     "msisdn": "'.$this->_generalConfigHelper->getCustomerNumber().'",
@@ -136,7 +136,7 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                     'Content-Type: application/json; charset=utf-8',
                     'Content-Length: '.strlen($requestDataJson)
                 ];
-                
+
                 $curl = curl_init();
                 curl_setopt_array($curl, array(
                     CURLOPT_URL => $numberLockUnlockAPI,
@@ -156,13 +156,13 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                 $error = curl_error($curl);
                 $this->saveLog('Response Data Error');
                 $this->saveLog($error);
-                
+
                 if ($error) {
                     $resultJson->setData(['is_error' => true,'message' => $error ]);
                 } else {
-                    if ($response) { 
-                        $responseDataDecoded = $this->_json->unserialize($response); 
-                        $this->saveLog($responseDataDecoded); 
+                    if ($response) {
+                        $responseDataDecoded = $this->_json->unserialize($response);
+                        $this->saveLog($responseDataDecoded);
                         if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '0') {
                             $resultJson->setData(['is_error' => false,'message' => '' ]);
                         } else if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '3744') {
@@ -170,12 +170,12 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                         }else if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '3742') {
                             $resultJson->setData(['is_error' => true,'message' => $responseDataDecoded['resultdesc']]);
                         } else {
-                            $message='Your seleted number '.$data['number'].' already locked. Please select other numbers';   
-                            $resultJson->setData(['is_error' => true,'message' => $message ]);                           
+                            $message = __('Your seleted number (%1) already locked. Please select other numbers.', $data['number']);
+                            $resultJson->setData(['is_error' => true,'message' => $message ]);
                         }
                     } else {
-                        $message="Something Went Wrong. Please try again later.";
-                        $resultJson->setData(['is_error' => true,'message' => $message ]); 
+                        $message=__("Something went wrong. Please try again later.");
+                        $resultJson->setData(['is_error' => true,'message' => $message ]);
                     }
                 }
             } catch (\Exception $e) {
@@ -184,11 +184,11 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                 $this->_logger->critical($e);
                 $this->saveLog('Number Lock Exception!');
                 $this->saveLog($e);
-                $message = 'Something Went Wrong!. Please try again later. '.$e->getMessage();
+                $message = __("%1. Something Went Wrong!. Please try again later.", $e->getMessage());
                 $resultJson->setData(['is_error' => true,'message' => $message]);
             }
         } else {
-            $message = 'Something Went Wrong!. Please try again later.';
+            $message = __("Something went wrong. Please try again later.");
             $resultJson->setData(['is_error' => true,'message' => $message]);
         }
         return $resultJson;
@@ -196,7 +196,7 @@ class Checknumber extends \Magento\Framework\App\Action\Action
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLog($data)
