@@ -883,6 +883,12 @@ table.table-checkout-shipping-method thead tr.row {
     .checkout-container .opc-sidebar {
         margin-top: 0;
     }
+    .address span.desktop_telephone_number, .billing-address-details span.desktop_telephone_number {
+        display: block;
+    }
+    .address a.mobile_telephone_number, .billing-address-details a.mobile_telephone_number {
+        display: none;
+    }
 }
 
 @media only screen and (max-width: 767px) {
@@ -904,5 +910,12 @@ table.table-checkout-shipping-method thead tr.row {
     body.checkout-index-index .plan-summary-sidebar .step-title,
     body.checkout-index-index .opc-wrapper .step-title {
         color: #fff;
+    }
+    .address span.desktop_telephone_number, .billing-address-details span.desktop_telephone_number {
+        display: none;
+    }
+    .address a.mobile_telephone_number, .billing-address-details a.mobile_telephone_number {
+        display: block;
+        font-size: 15px;
     }
 }

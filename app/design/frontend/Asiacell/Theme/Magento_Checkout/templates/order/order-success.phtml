@@ -1,43 +1,46 @@
 <?php /** @var $block \Asiacell\Order\Block\Details */ ?>
 <?php
-$order = $block->getOrder();
-$payment = $order->getPayment();
-$method = $payment->getMethodInstance();
-$methodTitle = $method->getTitle();
-$reorderurl = $block->getReorder();
-$printurl = $block->getPrint();
-$date = $order->getCreatedAt();
-$formatdate = $block->formatDate($date);
-$simProduct = 0;
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
-$priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
-$currency = $objectManager->get('Magento\Directory\Model\Currency');
-$currency = $storeManager->getStore()->getCurrentCurrency();
-$currencyCode=$currency->getCurrencyCode();
-$rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
-
+    $order = $block->getOrder();
+    $payment = $order->getPayment();
+    $method = $payment->getMethodInstance();
+    $methodTitle = $method->getTitle();
+    $printurl = $block->getPrint();
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $priceHelper = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
+    $isSimProduct = false;
+    $isSetReservation = false;
+    $simReservationFee = 0;
+    $isSetFullPrice = false;
+    $simFullPrice = 0;
 ?>
 <div class="orderrecived">
     <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
         <div class="col-xl-5">
             <div class="successpagetop">
-                <div class="placeholder"><img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'></div>
+                <div class="placeholder">
+                    <img src='<?php echo $this->getViewFileUrl('images/oeder-Success-icon.png'); ?>'>
+                </div>
                 <h4><?= __("Thank you for choosing Asiacell") ?></h4>
-                <div class="ordertext"><?= __("Your order has been placed") ?></div>
-                <div class="status"><?= __("Status:") ?> <span><?= __("Order Received") ?></span></div>
+                <div class="ordertext">
+                    <?= __("Your order has been placed") ?>
+                </div>
+                <div class="status">
+                    <?= __("Status:") ?> <span><?= __("Order Received") ?></span>
+                </div>
                 <div class="cta item-modal">
                     <a href="#"><?= __("Click here to view the ordered product") ?></a>
                 </div>
-                <div class="ordersum"><?= __("Your Order Summary") ?> </div>
+                <div class="ordersum">
+                    <?= __("Your Order Summary") ?>
+                </div>
                 <div class="odernumber">
                     <p><?= __("Your Reference Number is:") ?></p>
                     <span>
-                       <?php if($order->getIncrementId()):?>
-<!--                        --><?php //if ($block->getCustomerId()) :?>
-                            <?php echo $order->getIncrementId(); ?>
-<!--                        --><?php //endif;?>
-                        <?php endif;?>
+                       <?php 
+                            if($order->getIncrementId()): 
+                                echo $order->getIncrementId();
+                            endif;
+                        ?>
                     </span>
                 </div>
                 <div class="payment">
@@ -46,13 +49,15 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                     </strong>
                     <div class="box-content payment-method-text">
                         <?= __("Payment Method - ") . $block->escapeHtml(__($methodTitle)) ?>
-                        <?php if ($methodTitle === $block->escapeHtml(__('Pay in Installment'))):
-                            $emailSenderHelper = $objectManager->get('\Asiacell\Order\Helper\EmailSender');
-                            $bankEmail = $block->getBankEmail();
-                            if($bankEmail):
-                                $emailSenderHelper->sendEmail($bankEmail);
+                        <?php
+                            if ($payment->getMethod() == 'al_qula'):
+                                $bankEmail = $block->getBankEmail();
+                                $emailSenderHelper = $objectManager->get('\Asiacell\Order\Helper\EmailSender');
+                                if ($bankEmail):
+                                    $emailSenderHelper->sendEmail($bankEmail);
+                                endif;
                             endif;
-                            endif; ?>
+                        ?>
                     </div>
                 </div>
                 <div class="printinvoice">
@@ -68,69 +73,109 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
             </div>
         </div>
         <div class="prepaidsim sp_order_summary col-xl-6">
-            <?php if ($block->escapeHtml(__($methodTitle)) == $block->escapeHtml(__("Cash On Delivery"))): ?>
-                <!-- <div class="canceltheorder">
+            <?php if ($payment->getMethod() == 'cashondelivery'): ?>
+                <?php /*
+                <div class="canceltheorder">
                     <div class="icon">
-                        <img src='<?php //echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
+                        <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
                     </div>
-                    <div class="cta"><a href="#"><?php //echo __("Cancel the Order") ?></a></div>
-                    <p><?php //echo __("Kindly select the link within 30 Sec to cancel the order") ?></p>
-                </div> -->
+                    <div class="cta"><a href="#"><?php echo __("Cancel the Order") ?></a></div>
+                    <p><?php echo __("Kindly select the link within 30 Sec to cancel the order") ?></p>
+                </div> */ ?>
             <?php endif ?>
             <div class="innersection" style="margin-left:0;">
                 <div class="col step-title mb-5"><?= __("Your Order Summary") ?></div>
                 <div class="sectionbox">
                     <div class="order-summary-container">
-                      <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
-                        <div class="order-summary-container-close-icon close close-icon"></div>
-                        <?php
-
-                          $categoryFactory = $objectManager->get('Magento\Catalog\Model\CategoryFactory');
-                          $items = $order->getItemsCollection();
-                          foreach ($items as $item) :
-                              $categoryIds = $item->getProduct()->getCategoryIds();
-                              foreach ($categoryIds as $categoryId) :
-                                  $category = $categoryFactory->create()->load($categoryId);
-                                  $parentCategory = $category->getParentCategory();
-                                  if(($parentCategory) && $parentCategory->getName() == $block->escapeHtml(__("Sim Purchase"))):
-                                      $simProduct = 1;
-                                  endif; ?>
-                              <?php endforeach ?>
-                              <?php if($simProduct == 1): ?>
-                                  <div class="order-name-container col col-12">
-                                      <span class="order-name"><?= $block->escapeHtml(__($item->getName())) ?></span>
-                                  </div>
-                              <?php endif ?>
-                          <?php endforeach ?>
-
-                          <div class="order-info-container col col-12">
-                            <div class="row row-cols-1 row-cols-lg-2">
-<!--                                <div class="col col-5 row-title">-->
-<!--                                    <div class="order-info-title">--><?php //= __("Phone number") ?><!--</div>-->
-<!--                                </div>-->
-<!--                                <div class="col col-7 row-values text-align-right">-->
-<!--                                    <span class="order-info-data order-selected-number">Phone</span>-->
-<!--                                </div>-->
-                                <div class="col col-5 row-title product-main-price">
-                                    <div class="order-info-title"><?= __("Price") ?></div>
-                                </div>
-                                <div class="col col-7 row-values text-align-right product-main-price">
-                                    <span class="order-info-data"><span><?= $priceHelper->currency($order->getBaseSubTotal(), true, false); ?></span></span>
-                                </div>
-
-                                <?php if($simProduct == 1): ?>
-                                    <div class="col col-5 row-title product-reservation-price">
-                                        <div class="order-info-title text-nowrap"><?= __("Reservation Fee") ?></div>
+                        <div class="order-details-wrapper row row-cols-1 row-cols-lg-2 mb-4 white-box">
+                            <div class="order-summary-container-close-icon close close-icon"></div>
+                            <?php $items = $order->getItemsCollection(); ?>
+                            <?php foreach ($items as $item): ?>
+                                <?php
+                                    $checkSimProduct = false;
+                                    $additionalOptions = $item->getProductOptionByCode('additional_options');
+                                    if ($additionalOptions) {
+                                        if (isset($additionalOptions['selected_number']) && $additionalOptions['selected_number']['value'] != '') {
+                                            $checkSimProduct = true;
+                                        }
+                                        if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['value'] != '') {
+                                            $isSetReservation = true;
+                                            $simReservationFee = $additionalOptions['selected_number_reserve']['value'];
+                                        }
+                                        if (isset($additionalOptions['selected_number_full_price']) && $additionalOptions['selected_number_full_price']['value'] != '') {
+                                            $isSetFullPrice = true;
+                                            $simFullPrice = $additionalOptions['selected_number_full_price']['value'];
+                                        }
+                                    }
+                                ?>
+                                <?php if($checkSimProduct): ?>
+                                    <?php $isSimProduct = true; ?>
+                                    <div class="order-name-container col col-12">
+                                        <span class="order-name"><?= $block->escapeHtml(__($item->getName())) ?></span>
                                     </div>
-                                    <div class="col col-7 row-values text-align-right product-reservation-price">
-                                        <span class="order-info-data"><span><?= $priceHelper->currency($order->getBaseSubTotal(), true, false); ?></span>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                            <div class="order-info-container col col-12">
+                                <div class="row row-cols-1 row-cols-lg-2">
+                                    <?php // For price ?>
+                                    <div class="col col-5 row-title product-main-price">
+                                        <div class="order-info-title"><?= __("Price") ?></div>
                                     </div>
-                                <?php endif ?>
+                                    <div class="col col-7 row-values text-align-right product-main-price">
+                                        <span class="order-info-data"><span><?= $priceHelper->currency($order->getSubTotal(), true, false); ?></span></span>
+                                    </div>
+
+                                    <?php // For Sim Product Only ?>
+                                    <?php if($isSimProduct): ?>
+                                        <?php // For Reservation Price ?>
+                                        <?php if($isSetReservation): ?>
+                                            <div class="col col-5 row-title product-reservation-price">
+                                                <div class="order-info-title text-nowrap"><?= __("Reservation Fee") ?></div>
+                                            </div>
+                                            <div class="col col-7 row-values text-align-right product-reservation-price">
+                                                <span class="order-info-data"><span><?= $priceHelper->currency($simReservationFee, true, false); ?></span>
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <?php // For Number Price ?>
+                                        <?php if($isSetFullPrice): ?>
+                                            <div class="col col-5 row-title product-reservation-price">
+                                                <div class="order-info-title text-nowrap"><?= __("Number Price") ?></div>
+                                            </div>
+                                            <div class="col col-7 row-values text-align-right product-reservation-price">
+                                                <span class="order-info-data"><span><?= $priceHelper->currency($simFullPrice, true, false); ?></span>
+                                            </div>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+
+                                    <?php // For Subtotal ?>
+                                    <div class="col col-5 row-title product-main-price">
+                                        <span><?= __("Subtotal") ?></span>
+                                    </div>
+                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                        <span class="price"><?= $priceHelper->currency($order->getSubTotal(), true, false); ?></span>
+                                    </div>
+
+                                    <?php // For Shipping ?>
+                                    <div class="col col-5 row-title product-main-price">
+                                        <span><?= __("Delivery Fee") ?></span>
+                                    </div>
+                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                        <span class="price"><?= $priceHelper->currency($order->getShippingAmount(), true, false); ?></span>
+                                    </div>
+
+                                    <?php // For Grand Total ?>
+                                    <div class="col col-5 row-title product-main-price">
+                                        <strong><?= __("Grand Total") ?></strong>
+                                    </div>
+                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                        <strong><span class="price"><?= $priceHelper->currency($order->getGrandTotal(), true, false); ?></span></strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                        <?php //echo $block->getChildHtml('order.totals') ?>
                     </div>
-                    <?php echo $block->getChildHtml('order.totals') ?>
-                </div>
                 </div>
                 <div class="order-total-wrapper row row-cols-1 row-cols-lg-2">
                     <div class="order-info-container col col-12">
@@ -140,14 +185,14 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                                 <div class="order-info-title pit-total"><?= __("Total") ?></div>
                             </div>
                             <div class="col col-8 text-align-right">
-                                <span class="order-info-data final-price"><span><?= $priceHelper->currency($order->getBaseGrandTotal(), true, false); ?></span></span>
+                                <span class="order-info-data final-price"><span><?= $priceHelper->currency($order->getGrandTotal(), true, false); ?></span></span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <?php if($simProduct == 1): ?>
+            <?php if($isSimProduct): ?>
                 <br>
                 <div class="simpurchasetext">
                     <small><?= $block->escapeHtml(__("We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.")) ?></small>
@@ -158,7 +203,8 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
             <?php $formatship = $block->formatShipping(); ?>
             <div class="shipping-address mt-5">
                 <strong class="box-title">
-                    <span class="box-des"><?php echo __('Shipping Address') ?></span></strong>
+                    <span class="box-des"><?php echo __('Shipping Address') ?></span>
+                </strong>
                 <div class="box-content">
                     <?php if ($formatship) : ?>
                         <address><?php echo $formatship;?></address>
@@ -166,8 +212,6 @@ $rate= $storeManager->getStore()->getBaseCurrency()->getRate($currencyCode);
                         <?php echo __('No shipping Address available'); ?>
                     <?php endif; ?>
                 </div>
-            </div>
-
             </div>
         </div>
     </div>
