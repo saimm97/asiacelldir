@@ -43,7 +43,6 @@ define([
                 $(this).next('.file-error').empty().show().html($.mage.__('Invalid Format! Format Must Be pdf, doc, xls or docx.')).delay(3000).fadeOut(300);
                 $(this).replaceWith($(this).val('').clone(true));
             }
-            jQuery("#submitajax").css("display", "block");
         });
         $(document).on("click",'.close', function(){
              $(this).closest("span.upload-doc-set").find("input[name='attachment']").val("");
@@ -51,7 +50,7 @@ define([
         });
         $(document).on("click",'.close1', function(){
              $(this).closest("span.upload-doc-set").find("input[name='attachment1']").val("");
-             jQuery("#submitajax").css("display", "block");
+             jQuery("#submitajax1").css("display", "block");
         });
 
         $(document).on("input", '#entry-phone', function () {
