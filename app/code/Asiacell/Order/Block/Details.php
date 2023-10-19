@@ -1,4 +1,10 @@
 <?php
+/**
+ * @category   Asiacell
+ * @package    Asiacell_Order
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
 namespace Asiacell\Order\Block;
 
 class Details extends \Magento\Sales\Block\Order\Totals
@@ -33,6 +39,17 @@ class Details extends \Magento\Sales\Block\Order\Totals
      */
     protected $formatPrice;
     private $productRepository;
+    
+    /**
+     * @var CategoryFactory
+     */
+    protected $_categoryFactory;
+
+    /**
+     * @var SimPurchaseData
+     */
+    protected $_simPurchaseHelperData;
+
     /**
      * Order Details Constructor
      * @param \Magento\Checkout\Model\Session $checkoutSession
@@ -248,7 +265,16 @@ class Details extends \Magento\Sales\Block\Order\Totals
         return $result;
     }
 
-    public function getBankEmail(){
-        return $this->customerSession->getCustomData()['bank_email'];
+    /**
+     * Return list of bank email
+     */
+    public function getBankEmail()
+    {
+        $customerBankDetails = $this->customerSession->getCustomData();
+        if (isset($customerBankDetails['bank_email'])) {
+            return $customerBankDetails['bank_email'];
+        } else {
+            return '';
+        }
     }
 }

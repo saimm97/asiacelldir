@@ -20,7 +20,8 @@
         <text args="_.values(address().street).join(', ')"></text>
         <text args="address().city "></text>, <span text="address().region"></span>, <text args="address().postcode"></text>,
         <text args="getCountryName(address().countryId)"></text>,
-        <a if="address().telephone" attr="'href': 'tel:' + address().telephone" text="address().telephone"></a><br>
+        <span text="address().telephone" class="desktop_telephone_number"></span>
+        <a if="address().telephone" attr="'href': 'tel:' + address().telephone" text="address().telephone" class="mobile_telephone_number"></a>
         <if args="address().vatId">
             <!-- ko i18n: 'VAT' --><!-- /ko -->: <text args="address().vatId"></text>,
         </if>
