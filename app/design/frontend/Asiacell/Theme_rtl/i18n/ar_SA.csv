@@ -15931,3 +15931,7 @@ This is a required field,هذا حقل مطلوب,
 "Please select a region, state or province.","من فضلك اختر منطقة، ولاية أو محافظة."
 "You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك."
 "Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">اضفط هنا</a> لمواصلة التسوق."
+"Something went wrong. Please try again later.","حدث خطأ ما. الرجاء المحاولة مرة أخرى لاحقاً."
+"Your selected number (%1) already locked. Please select other numbers.","رقمك المختار (%1) مغلق بالفعل. يرجى اختيار أرقام أخرى."
+"%1. Something Went Wrong!. Please try again later.","%1. شيء خاطئ! . يرجى المحاولة مرة أخرى في وقت لاحق."
+"An error occurred while placing the order.","حدث خطأ أثناء وضع النظام."
