@@ -137,7 +137,7 @@ class Productlist extends \Magento\Framework\View\Element\Template
         return $this->_priceCurrency->format(
             $price,
             true,
-            2,
+            0,
             null,
             $currency
         );
@@ -342,7 +342,7 @@ class Productlist extends \Magento\Framework\View\Element\Template
 
         return $this;
     }
-    
+
     /**
      * Get product data
      *
