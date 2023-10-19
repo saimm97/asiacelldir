@@ -8,7 +8,7 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
         <section id="payment">
-            <group id="online_payment_cc_dc" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="0">
+            <group id="online_payment_cc_dc" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Online Payment Credit/Debit Card</label>
                 <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Enabled</label>
@@ -41,7 +41,7 @@
                 <field id="frequency" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Order Payment Status Frequency</label>
                 </field>
-                <field id="time_allocation" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="1">
+                <field id="time_allocation" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Time to check order status payment</label>
                     <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
                     <comment>Please enter valid number in minutes.</comment>
