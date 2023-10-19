@@ -935,11 +935,11 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-selected-number').val(selNumber);
                 $(this).closest('.spcat_content.tab-active').find('.order-selected-number').html(selNumber);
-                $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-info-data').html(selNumberPrice+" "+currencyCode);
+                $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-info-data').html(selNumberPrice.toLocaleString("en-US")+" "+currencyCode);
                 $(this).closest('.spcat_content.tab-active').find('.product-main-price .order-number-price').val(selNumberPrice);
-                $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-info-data').html(selNumberResPrice+" "+currencyCode);
+                $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-info-data').html(selNumberResPrice.toLocaleString("en-US")+" "+currencyCode);
                 $(this).closest('.spcat_content.tab-active').find('.product-reservation-price .order-number-reservation').val(selNumberResPrice);
-                $(this).closest('.spcat_content.tab-active').find('.order-total-wrapper .order-info-data.final-price').html(selNumberTotalPrice+" "+currencyCode);
+                $(this).closest('.spcat_content.tab-active').find('.order-total-wrapper .order-info-data.final-price').html(selNumberTotalPrice.toLocaleString("en-US")+" "+currencyCode);
                 var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-full-price').val(selNumberPrice);
 
@@ -953,7 +953,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     }
                     finalCalculatedPrice = parseInt(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
-                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
+                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(finalCalculatedPrice.toLocaleString("en-US")+' '+currencyCode);
                 }
             });
 
@@ -1003,7 +1003,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     } */
 
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
-                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(addCommas(finalCalculatedPrice)+' '+currencyCode);
+                    $(this).closest('.spcat_content.tab-active').find('.number_order_details').find('.sp_order_summary .order-total-wrapper .order-info-data.final-price').text(finalCalculatedPrice.toLocaleString("en-US")+' '+currencyCode);
                 }
             });
 
