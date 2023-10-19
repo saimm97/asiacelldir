@@ -174,7 +174,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                 <?php endif ?>
 
                             </div>
-                            <div class="simswap-order-summary col-md-4 d-flex" style="display: none">
+                            <div class="simswap-order-summary col-md-4 d-none">
                                 <div class = "sp_order_summary simswap-summary-container">
                                     <div class="innersection">
                                         <div class="col step-title mb-5"><?= __("Order Summary") ?></div>
@@ -196,7 +196,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                                                 <input type="hidden" value="<?= $sCategory['productData']['price']; ?>" class="order-number-price" />
                                                             </div>
                                                             <div class="col col-5 row-title product-reservation-price">
-                                                                <div class="order-info-title"><?= $block->escapeHtml(__('Reservation Fee')) ?></div>
+                                                                <div class="order-info-title"><?= $block->escapeHtml(__('Delivery Fee')) ?></div>
                                                             </div>
 
                                                             <div class="col col-7 row-values text-align-right product-reservation-price">
@@ -581,10 +581,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             function showSimSwapOrderSummary()
             {
                 $('.simswap-order-summary').removeClass('d-none')
+                $('.simswap-order-summary').addClass('d-flex')
             }
             function hideSimSwapOrderSummary()
             {
                 $('.simswap-order-summary').addClass('d-none')
+                $('.simswap-order-summary').removeClass('d-flex')
             }
 
 
@@ -856,7 +858,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                     } else {
                                         addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
                                     }
-
                                 }
                             });
                         }else{
