@@ -15685,7 +15685,6 @@ Owner Mobile Number,خاوەنی ژمارەی مۆبایل
 Owner Email,ئیمەیڵی خاوەنەکەی
 Type Of Firm,جۆری کۆمپانیا
 Validity of Registration (Date),	کارایی تۆمارکردن (Date)
-Yes, I agree to,بەڵێ، من ڕازیم بەوەی
 Shop URL For Your Marketplace Shop,	ناونیشانی URL بۆ بازاڕیکردن لە مارکێتەکەت
 This field can't be Empty,نابیت ئەم خانەیە بەتاڵ بێت
 Passwords don't match!,	وشەی نهێنییەکان لەگەڵ یەك ناگونجێن!
@@ -15713,7 +15712,6 @@ Seller is not Approved,فرۆشیار پەسەند نەکراوە
 MOBILE NUMBER,ژمارەی مۆبایل
 Sending the OTP to your Mobile Number,	ناردنی OTP بۆ ژمارەی مۆبایلەکەت
 Type of Firm,جۆری کۆمپانیا
-Yes, I agree to,بەڵێ، من ڕەزامەندم بەوەی
 Already have account! click here to login,خۆت هەژمارت هەیە! کلیک لێرە بکە بۆ چوونەژوورەوە
 Mobile number avaliable,ژمارەی مۆبایل بەردەستە
 Mobile number already exist,ژمارەی مۆبایل پێشتر هەیە
@@ -15873,7 +15871,7 @@ Adding...,زیادکردن...
 Brand,برەند
 "%1 Items","%1 دانه‌یەک"
 "allowed file type (pdf,doc,xls,docx) 2Mb","جۆری په‌ڕگه‌ی پێبه‌ستراو (پی‌دی‌ئێف، دۆک، زانیاری، دۆکس) 2Mb"
-"Yes, I agree to ","به‌ڵێم، من دڵنیابم"
+"Yes, I agree to","بەلە، ئەز رازیمە"
 "Invalid Format! Format Must Be pdf, doc, xls or docx.","فۆرمات نادروست! فۆرماتەکە دەبێت بێت پی‌دی‌ئێف، دۆک، زانیاری، یان دۆکس."
 "Don't have account?","هه‌ژمارت نییه‌؟"
 "Seller not registered.Please Register","فرۆشیار نه‌گه‌ڕاوه‌. تکایه‌ جیاکردنیکرێت."
@@ -15999,4 +15997,5 @@ Menu,"لیستی مەخمووی"
 "Upload Images Zip","بارکردنی وێنەکانی زیپ"
 "Run Profile","پڕۆفایل بچه‌کان"
 "Select Profile","پڕۆفایل هه‌ڵبژێرە"
-
+"Yes","بەڵێ"
+"No","نا"

@@ -15720,7 +15720,6 @@ Owner Mobile Number,رقم موبایل المالك
 Owner Email,البريد الإلكتروني للمالك
 Type Of Firm,نوع الشركة
 Validity of Registration (Date),صلاحية التسجيل (التاريخ)
-Yes, I agree to,نعم، أوافق على
 Shop URL For Your Marketplace Shop,	عنوان الـ URL للتسوق في متجرك
 This field can't be Empty,لا يمكن أن يكون هذا الحقل فارغ
 Passwords don't match!,	كلمات المرور غير متطابقة!
@@ -15748,7 +15747,6 @@ Seller is not Approved,البائع غير معتمد
 MOBILE NUMBER,رقم الموبايل
 Sending the OTP to your Mobile Number,	إرسال رمز الـ OTP إلى موبایلك
 Type of Firm,نوع الشركة
-Yes, I agree to, نعم، أوافق على
 Already have account! click here to login,لديك حساب مسبقاً! أنقر هنا لتسجيل الدخول
 Mobile number avaliable,رقم الموبایل متاح
 Mobile number already exist,رقم الموبایل موجود مسبقاً
@@ -15891,7 +15889,7 @@ Sim Number Digits Length should be 10,يجب أن يكون طول رقم Sim 10
 This is a required field,هذا حقل مطلوب,
 "%1 Items","%1 عناصر"
 "allowed file type (pdf,doc,xls,docx) 2Mb",نوع الملف المسموح به (PDF ، doc ، XLS ، docx) - ٢میجابایت
-"Yes, I agree to ","نعم، أوافق على ذلك"
+"Yes, I agree to","نعم، أوافق على ذلك"
 "Sorry, something went wrong. Please try again.",".عذرا، حدث خطأ ما. يرجى المحاولة مرة أخرى"
 "Invalid Format! Format Must Be pdf, doc, xls or docx.","تنسيق غير صالح! تنسيق يجب أن يكون pdf, doc, xls أو docx."
 "Don't have account?","ليس لديك حساب؟"
@@ -15983,3 +15981,5 @@ Upload CSV/XLS File,تحميل ملف CSV / XLS
 Upload Images Zip,تحميل الصور البريدي
 Run Profile,تشغيل الملف الشخصي
 Select Profile,اختر الملف الشخصي
+"Yes","نعم"
+"No","لا"
