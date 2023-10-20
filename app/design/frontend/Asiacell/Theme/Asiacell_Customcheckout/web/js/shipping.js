@@ -908,7 +908,8 @@ define([
 
         isOtherVendor: function () {
             console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
-            return $.localStorage.get('isOtherVendor');
+            //return $.localStorage.get('isOtherVendor');
+            return $.cookie('is_other_vendor');
         }
     });
 });
