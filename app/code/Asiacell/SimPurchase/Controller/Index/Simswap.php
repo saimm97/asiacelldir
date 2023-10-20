@@ -20,6 +20,7 @@ use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\ResultFactory;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
 
 class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
@@ -36,6 +37,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
     protected $addressInterfaceFactory;
     protected $addressRepository;
     protected $categoryCollectionFactory;
+    protected $generalConfigHelper;
 
 
     /**
@@ -94,6 +96,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         AddressInterfaceFactory $addressInterfaceFactory,
         AddressRepositoryInterface $addressRepository,
         CategoryCollectionFactory $categoryCollectionFactory,
+        GeneralConfig $generalConfigHelper,
         PsrLoggerInterface $logger,
         \Magento\Framework\Escaper $escaper,
         \Magento\Checkout\Model\Session $checkoutSession,
@@ -113,6 +116,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $this->addressInterfaceFactory = $addressInterfaceFactory;
         $this->addressRepository = $addressRepository;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
+        $this->generalConfigHelper = $generalConfigHelper;
         $this->_logger = $logger;
         $this->_escaper = $escaper;
         $this->checkoutSession = $checkoutSession;
@@ -145,12 +149,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
 
         try {
-            $categoryName =$this->_escaper->escapeHtml( __("Sim Swap"));
-            $categoryCollection = $this->categoryCollectionFactory->create();
-            $categoryCollection->addAttributeToFilter('name', $categoryName);
-            $categoryCollection->setPageSize(1);
-
-            $categoryId = $categoryCollection->getFirstItem()->getId();
+            $categoryId = $this->generalConfigHelper->getSimSwapCategoryId();
             $this->saveLog('Fetched category ID');
             $this->saveLog($categoryId);
 
