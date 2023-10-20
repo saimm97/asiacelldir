@@ -18,9 +18,9 @@
     ?>
     <?php if ($block->getIsBottom()):?>
         <div class="toolbar bottom-products" data-mage-init='{"productListToolbarForm":<?= /* @noEscape */ $widgetOptions?>}'>
-            <?= $block->getPagerHtml()?>
             <?= $block->fetchView($block->getTemplateFile('Asiacell_ProductListing::product/list/toolbar/amount.phtml')) ?>
             <a class="back-to-top-btn"><?= $block->escapeHtml(__('Back to Top')) ?></a>
+            <?= $block->getPagerHtml()?>
         </div>
     <?php endif?>
 
