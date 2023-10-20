@@ -5,7 +5,7 @@ define([
     'Magento_Checkout/js/model/quote',
     'Magento_Catalog/js/price-utils',
     'mage/translate'
-], function ($, Component, escaper, quote, priceUtils) {
+], function ($, Component, escaper, quote, priceUtils, $t) {
     'use strict';
 
     window.checkoutConfig.priceFormat.precision=0;
@@ -247,17 +247,15 @@ define([
             return priceUtils.formatPrice(price, quote.getPriceFormat());
         },
 
-        getSelectedNumberPriceTypeLabel: function (quoteItem) {
+        isSimProduct: function (quoteItem) {
+            var result = false;
             var itemOptions = JSON.parse(quoteItem.options);
-            var confirmedNumberPriceLabel = '';
             $.each(itemOptions, function(index, v) {
-                if (v.label == 'Number Price' || v.label == 'Reservation Fee') {
-                    confirmedNumberPriceLabel = $.mage.__(v.label);
+                if (index == 'selected_number') {
+                    result = true;
                 }
             });
-            var ntxt = document.createElement('textarea');
-            ntxt.innerHTML = confirmedNumberPriceLabel;
-            return escaper.escapeHtml(ntxt.value, this.allowedTags);
+            return result
         },
 
         checkIfReservationSim: function(quoteItem) {
