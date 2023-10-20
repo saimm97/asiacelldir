@@ -123,10 +123,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
-                        <div class="sim-swap-header row col-xl-14 mx-auto d-none">
-                            <h1><?= __("SIM SWAP") ?></h1>
-                            <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
-                        </div>
+                        <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
+                            <div class="sim-swap-header row col-xl-14 mx-auto">
+                                <h1><?= __("SIM SWAP") ?></h1>
+                                <p class="sim-swap-desc"><?= $sCategory['description'] ?></p>
+                            </div>
+                        <?php endif ?>
                         <div class="d-flex">
                             <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
                                 <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
@@ -577,13 +579,11 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             });
             function showSimSwapOrderSummary()
             {
-                $('.sim-swap-header').removeClass('d-none')
                 $('.simswap-order-summary').removeClass('d-none')
                 $('.simswap-order-summary').addClass('d-flex')
             }
             function hideSimSwapOrderSummary()
             {
-                $('.sim-swap-header').addClass('d-none')
                 $('.simswap-order-summary').addClass('d-none')
                 $('.simswap-order-summary').removeClass('d-flex')
             }
