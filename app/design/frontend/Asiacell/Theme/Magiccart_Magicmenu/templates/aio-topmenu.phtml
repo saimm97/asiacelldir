@@ -9,21 +9,20 @@
  * @@Modify Date: 2019-12-02 15:21:53
  * @@Function:
  */
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$store = $objectManager->get('Magento\Framework\Locale\Resolver');
-$local = $store->getLocale();
-    switch ($local) {
-    case 'en_US':
+$helperGeneralConfig = $this->helper('Asiacell\GeneralConfig\Helper\GeneralConfig');
+$local = $helperGeneralConfig->getLanguageCode();
+switch ($local) {
+    case 'en':
        $menuDesktop='desktop_topmenu_en';
        $menuMobile='mobile_topmenu_en';
         break;
 
-    case 'ar_SA':
+    case 'ar':
        $menuDesktop='desktop_topmenu_ar';
        $menuMobile='mobile_topmenu_ar';
         break;
 
-    case 'ar_KW':
+    case 'ku':
        $menuDesktop='desktop_topmenu_kw';
        $menuMobile='mobile_topmenu_kw';
         break;
@@ -59,14 +58,15 @@ if (preg_replace("/^https:/i", "http:", $url)) {
 <nav class="navigation mean-nav navigation-mobile" role="navigation" data-action="navigation" <?php echo $menu['exclude_html_desktop'] ? 'data-exclude_html_desktop="1"' : '' ?> >
 	<ul class="nav-mobile" data-alo-init='{"menu":{"responsive":true, "expanded":true, "position":{"my":"left top","at":"left bottom"}}}'>
 		<?php //echo $mobileMenu ?>
-		<?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId($menuMobile)->toHtml(); ?>
+		<?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId($menuMobile)->toHtml(); ?>
 		<?php echo $drawExtraMenu ?>
          <li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $this->getUrl("checkout/cart");?>"><span><?= __("My Cart")?></span></a></li>
         <?php if(!$isLoggedin){ ?>
 			<li class="level0 category-item level-top ext first dropdown"><a class="level-top" href="<?= $unSecureURL; ?>"><span><?= __("Auto Login")?></span></a></li>
 		<?php } ?>
+		      
             <li class="level0 language-switcher"><a href="#"><?= __("Language")?></a> 
-             <?= ($block->getChildHtml('store_language_asiacell')) ?>
+             <?= ($block->getChildHtml('store.settings.language')) ?>
          </li>
 <!--          <li class="level0 currency-switcher"><a href="#"><?php //echo __("Currency")?></a> 
          	<ul><?php //echo $this->getLayout()->createBlock("Magento\Directory\Block\Currency")->setTemplate("Magento_Directory::currency.phtml")->toHtml() ?></ul>
