@@ -372,3 +372,32 @@ html:lang(ar) body .cart-container .cart.table-wrapper tbody.cart.item.simcardse
     font-weight: bold;
 }
 
+/*css fix for old price line-through*/
+html:lang(ar) body .products.wrapper.grid.products-grid .item.product-item .product-item-info .price-box .old-price .price, 
+html:lang(ar) body .price-box .old-price .price {
+    color: #221E20;
+    display: inline-block;
+    font-size: 1.8rem;
+    position: relative;
+    padding: 0;
+}
+html:lang(ar) body .price-box .old-price .price:after {
+    content:"";
+    display:block;
+    position: absolute;
+    height: 2px;
+    background: #221E20;
+    width: 110%;
+    top: 12px;
+    left: -5px;
+}
+html:lang(ar) body .price-box .old-price {
+    text-decoration: inherit;
+}
+
+@media only screen and (max-width: 767px) {
+    html:lang(ar) body .price-box .old-price .price:after {
+        top: 12px;
+    }
+}
+/*css fix for old price line-through end*/
