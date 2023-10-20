@@ -34,6 +34,14 @@ class GeneralConfig extends AbstractHelper
     const YOOZ_SIM_TEXT = 'asiacell_simpurchase/yooz_sim/yooz_sim_text';
     const YOOZ_SIM_CATEGORY_ID = 'asiacell_simpurchase/yooz_sim/yooz_sim_category_id';
 
+    const SIM_SWAP_CATEGORY_ID = 'asiacell_simpurchase/sim_swap/sim_swap_category_id';
+
+    const ASIAMALL_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiamall_category_id';
+
+    const MOBILE_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/mobile_category_id';
+
+    const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
+
     /**
      * @var WriterInterface
      */
@@ -93,7 +101,7 @@ class GeneralConfig extends AbstractHelper
 
      /**
      * Return generated token
-     * 
+     *
      * @return string
      */
     public function getGeneratedToken()
@@ -104,7 +112,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Return merchant api key
-     * 
+     *
      * @return string
      */
     public function getMerchantApiKey()
@@ -115,7 +123,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Return channel id
-     * 
+     *
      * @return string
      */
     public function getChannelId()
@@ -126,7 +134,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Return host url according to environment
-     * 
+     *
      * @return string
      */
     public function getHostURL()
@@ -143,7 +151,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Set generated token to system configuration and flushed the required cache
-     * 
+     *
      * @param $value = '1'
      */
     public function setDataToSystemConfiguration($value) {
@@ -157,25 +165,25 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Return the device type
-     * 
+     *
      * @return string
      */
     public function getDeviceType()
     {
-        // Platform check  
+        // Platform check
         $isWin = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "windows"));
         $isLinux = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "linux"));
-        $isAndroid = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android")); 
-        $isIPhone = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone")); 
-        $isIPad = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad")); 
+        $isAndroid = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "android"));
+        $isIPhone = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "iphone"));
+        $isIPad = is_numeric(@strpos(strtolower($_SERVER["HTTP_USER_AGENT"]), "ipad"));
         $isIOS = $isIPhone || $isIPad;
 
-        if ($isIOS) { 
-            return 'iOS'; 
-        } elseif($isAndroid) { 
-            return 'ANDROID'; 
-        } elseif ($isWin) { 
-            return  'WINDOWS'; 
+        if ($isIOS) {
+            return 'iOS';
+        } elseif($isAndroid) {
+            return 'ANDROID';
+        } elseif ($isWin) {
+            return  'WINDOWS';
         } elseif ($isLinux) {
             return  'LINUX';
         } else {
@@ -216,8 +224,41 @@ class GeneralConfig extends AbstractHelper
     }
 
     /**
+     * Return the Simswap Category Id
+     */
+    public function getSimSwapCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::SIM_SWAP_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Asiamall Category Id
+     */
+    public function getAsiamallCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::ASIAMALL_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Mobile Category Id
+     */
+    public function getMobileCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::MOBILE_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+
+    /**
+     * Return the Mobile Category Id
+     */
+    public function getSuperMarketCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::SUPER_MARKET_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
      * Get customer name
-     * 
+     *
      * @return string
      */
     public function getCustomerName()
@@ -234,7 +275,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Get customer phone number
-     * 
+     *
      */
     public function getCustomerNumber()
     {
@@ -266,7 +307,7 @@ class GeneralConfig extends AbstractHelper
         $token = $this->getGeneratedToken();
         $merchantApiKey = $this->getMerchantApiKey();
         $authToken = "Bearer ".$token;
-        
+
         $curl = curl_init();
         curl_setopt_array($curl, array(
         CURLOPT_URL => $apiurl,
@@ -284,7 +325,7 @@ class GeneralConfig extends AbstractHelper
             'Authorization: '.$authToken
           ),
         ));
-        
+
         return $response = curl_exec($curl);
     }
 
@@ -387,7 +428,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Checked the vendor whether it is asiacell or not
-     * 
+     *
      * @return bool
      */
     public function isOtherVendor($quoteItem) {
@@ -451,7 +492,7 @@ class GeneralConfig extends AbstractHelper
                         if ($payment->getMethod() == 'online_payment_cc_dc') {
                             // unit price set 0 if online payment gateway with buy flow
                             $unit_price = 0;
-                            // unit price set sim purchase full price if online payment gateway with reservation flow 
+                            // unit price set sim purchase full price if online payment gateway with reservation flow
                             if (str_contains($selectedNumberLabel, 'reserv')){
                                 $unit_price = $additionalOptions['selected_number_full_price']['value'];
                             }
@@ -460,8 +501,8 @@ class GeneralConfig extends AbstractHelper
                             $unit_price = $quoteItem->getPrice();
                         }*/
                         if ($quoteItem){
-                            $qty = 1;  
-                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
+                            $qty = 1;
+                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){
                                 $qty = $quoteItem->getQtyOrdered();
                             }
                             $quoteItemsData[]=array(
@@ -479,8 +520,8 @@ class GeneralConfig extends AbstractHelper
                         }
                     } else {
                         if ($quoteItem){
-                            $qty = 1;  
-                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
+                            $qty = 1;
+                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){
                                 $qty = $quoteItem->getQtyOrdered();
                             }
 
@@ -578,7 +619,7 @@ class GeneralConfig extends AbstractHelper
         $this->saveTalabatiLog($requestDataJson);
         $this->saveTalabatiLog("Request API");
         $this->saveTalabatiLog($deliveryRequestAPI);
-        
+
         $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
         $this->saveTalabatiLog("Response Data Json");
         $this->saveTalabatiLog($deliverResponse);
@@ -608,7 +649,7 @@ class GeneralConfig extends AbstractHelper
 
             $this->saveLogDelivery("additionalOptions");
             $this->saveLogDelivery($additionalOptions);
-            
+
             if ($validatePostData) {
                 $this->saveLogDelivery("validatePostData");
                 $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
@@ -625,7 +666,7 @@ class GeneralConfig extends AbstractHelper
                 if ($payment->getMethod() == 'online_payment_cc_dc') {
                     // unit price set 0 if online payment gateway with buy flow
                     $selectedNumberPrice = 0;
-                    // unit price set sim purchase full price if online payment gateway with reservation flow 
+                    // unit price set sim purchase full price if online payment gateway with reservation flow
                     if (str_contains($selectedNumberLabel, 'reserv')){
                         $selectedNumberPrice = $additionalOptions['selected_number_full_price']['value'];
                     }
@@ -643,7 +684,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * talabty date format
-     * 
+     *
      */
     public function expectedDeliveryDate($date)
     {
@@ -662,7 +703,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLogDelivery($data)
@@ -675,7 +716,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveTalabatiLog($data)
