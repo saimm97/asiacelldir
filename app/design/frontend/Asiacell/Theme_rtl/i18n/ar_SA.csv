@@ -15371,7 +15371,7 @@ Order Summary,ملخص الطلب
 Contact number,رقم الاتصال
 Reservation,الحجز
 Buy,شراء
-card,بطاقة
+card,البطاقة
 Cash,نقدًا
 Type here,اكتب هنا
 Price,السعر
@@ -15801,14 +15801,14 @@ Enter 4 to 10 numbers of your choice,أدخل 4 إلى 10 أرقام من اخت
 Pay From Balance,الدفع من الرصيد
 Class Name,اسم الفئة
 SIM Full Price,السعر الكامل للخط
-Discount Code,رمز الخصم
+Discount Code,رقم الخصم
 Remaning Amount,المبلغ المتبقي
 Discount In Percentage,الخصم في النسبة المئوية
 Auto Detect Location,الكشف التلقائي عن الموقع
 Pay Now,ادفع الآن
 Pay Later,ادفع لاحقا
 Select Shop,اختر متجر
-Number Price,عدد السعر
+Number Price,سعر الخط
 Select Delivery Shop,اختر متجر التسليم
 Phone Number,رقم الهاتف
 Add New Address,إضافة عنوان جديد
@@ -15889,7 +15889,7 @@ New Password,كلمة المرور الجديدة
 Confirm New Password,تأكيد كلمة المرور الجديدة
 Last Name,الاسم الأخير
 Update,تحديث
-Address,ناونیشان
+Address,العنوان
 Street Address,عنوان الشارع
 State/Province,الدولة / المقاطعة
 region,المنطقة
@@ -15926,5 +15926,52 @@ This is a required field,هذا حقل مطلوب,
 "Delivery Fee","رسوم الدفع"
 "Contact Us","اتصل بنا"
 "Payment Method - ","طريقة الدفع - "
-"card","كارت"
+"card","البطاقة"
+"Please select a region, state or province.","من فضلك اختر منطقة، ولاية أو محافظة."
+"You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك."
+"Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">اضفط هنا</a> لمواصلة التسوق."
+"Something went wrong. Please try again later.","حدث خطأ ما. الرجاء المحاولة مرة أخرى لاحقاً."
+"Your selected number (%1) already locked. Please select other numbers.","رقمك المختار (%1) مغلق بالفعل. يرجى اختيار أرقام أخرى."
+"%1. Something Went Wrong!. Please try again later.","%1. شيء خاطئ! . يرجى المحاولة مرة أخرى في وقت لاحق."
+"An error occurred while placing the order.","حدث خطأ أثناء وضع النظام."
+"Sorry, no quotes are available for this order at this time","عذرا، لا توجد عروض أسعار متاحة لهذا النظام في هذا الوقت"
+Manage Assign Product,إدارة تعيين المنتج
+"Clear Shopping Cart","إفراغ سلة التسوق"
+"Payment","الدفع"
+"Regular Line","خط عادي"
+"Silver","فضي"
+"Gold","ذهبي"
 "Gold +","ذهبي+"
+"Platinum","بلاتيني"
+"Platinum+","بلاتيني+"
+"Yakoot","ياقوتي"
+"Yakoot +","ياقوتي+"
+"Yakoot++","ياقوتي++"
+Al-Anbar,الأنبار
+Al-Basrah,البصرة
+Al-Muthanna,المثنى
+Al-Qadisiyah,القادسية
+An-Najaf,النجف
+As-Sulaymaniyah,السليمانية
+Babil,بابل
+Baghdad,بغداد
+Dhi Qar,ذي قار
+Diyala,ديالى
+Dohuk,دهوك
+Erbil,أربيل
+Iraqi Kurdistan,كردستان العراق
+Karbala,كربلاء
+Kirkuk,كركوك
+Maysan,ميسان
+Ninawa,نينوى
+Salah ad-Din,صلاح الدين
+Wasit,واسط
+I agree to,نعم
+"Edit Payment Information","تحرير معلومات الدفع"
+"Privacy Policy","سياسة الخصوصية"
+Add Products,إضافة المنتجات
+Assign Product,تعيين المنتج
+Assigned Product List,قائمة المنتجات المخصصة
+Mass Assigned Product Upload,كتلة تحميل المنتج المخصصة
+Menu,القائمة
+Simple,بسيطة

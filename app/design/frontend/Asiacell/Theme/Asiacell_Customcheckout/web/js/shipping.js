@@ -103,14 +103,18 @@ define([
             $.localStorage.set('is-delivery-estimation', false);
             $.localStorage.set('selected-delivery-shop-id', false);
             var interval12 = setInterval(function(){
-                if ( $( ".opc-block-summary .grand.totals .price" ).length ) {
+                if ( $( ".opc-block-summary .grand.totals .price" ).length ) { 
                     var OrginalTotal = jQuery('.opc-block-summary .grand.totals .price').text().replace('IQD','').replace(',','').trim();        
                     jQuery('.opc-block-summary .grand.totals .price').attr('data-price',OrginalTotal);
                     var OrginalPayLater = jQuery('.pay-later.custom-total .price').text().replace('IQD','').replace(',','').trim();
-                    jQuery('.pay-later.custom-total .price').attr('data-price',OrginalPayLater);
+                    console.log('OrginalPayLater',jQuery('.pay-later.custom-total .price').text());
+                    if(OrginalPayLater !=''){
+                        jQuery('.pay-later.custom-total .price').attr('data-price',OrginalPayLater);
+                    }
                     clearInterval(interval12);
                 }
-            },200);
+                $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
+            },300);
             this.removeDeliveryParamsFromQuote();
             var self = this,
                 hasNewAddress,

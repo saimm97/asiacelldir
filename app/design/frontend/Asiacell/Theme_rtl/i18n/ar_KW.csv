@@ -15341,7 +15341,7 @@ City,شار
 Postcode,کۆدی پۆستی
 Save to Address book,پاشەکەوت کردن لە کتێبخانەی ناونیشانی
 Country,وڵات
-SIM SWAP,گۆڕینی سیمکرتە
+SIM SWAP,سیم سویپ
 Choose number type,جۆری ژمارە هەڵبژێرە
 Search numbers,ژمارە هەڵبژێرە
 Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
@@ -15363,7 +15363,6 @@ Reservation Fee,ڕاجومەتی خولەکردن
 Phone number,ژمارەی مۆبایل
 Credit Card,کارتی پارەدان
 Proceed,ڕاگرتن
-Reservation Fee,ڕاجومەتی خولەکردن
 Signout,دەرچوون
 "Hi,",سڵاو،
 Order are not available.,داواکارییەکان بەردەست نین.
@@ -15859,7 +15858,7 @@ mobile number is required,ژمارەی مۆبایل پێویستە
 Please first update mobile number.,تکایە یەکەمەوە ژمارەی مۆبایل نوێ بکەوە.
 Mobile number already registered.,ژمارەی مۆبایل پێشتر بلاژکراوە
 OTP verified. Your Phone number changed Successfully.,OTP پشکاوکرا. ژمارەی مۆبایلت بە سەرکەوتویی نوێ کراوە.
-All,هەموو
+All,هه‌موو
 Cancelation Approved,داخستنی پەسەندکرا
 Cancelation Rejected,داخستنی پەسەند نەکرا
 Canceled,داخستن
@@ -15909,7 +15908,7 @@ Enter discount code,كودى ئيسى زياره بكه یت
 Apply Discount,بەکارهێنانی کۆدی کورتکردن
 Added,زیاد کرا
 Adding...,زیادکردن...
-Brand,نۆشانییەکان
+Brand,برەند
 "%1 Items","%1 دانه‌یەک"
 "allowed file type (pdf,doc,xls,docx) 2Mb","جۆری په‌ڕگه‌ی پێبه‌ستراو (پی‌دی‌ئێف، دۆک، زانیاری، دۆکس) 2Mb"
 "Yes, I agree to ","به‌ڵێم، من دڵنیابم"
@@ -15945,4 +15944,73 @@ Brand,نۆشانییەکان
 "Contact Us","پەیوەندیدان بن"
 "Payment Method - ","پرداختی شێواز - "
 "card","كارت"
-"Gold +","زەر+"
+"Address Information","معلومات العنوان"
+"Please select a region, state or province.","تكايه‌ هه‌ره‌مونه‌ت ، پارێزگا یان ولایەت هه‌ڵبژێره"
+"You have no items in your shopping cart.","توانی خرید کردنی تەنیا نییە لە سەوزی خریدار."
+"Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">کلیک لێرە</a> بۆ پشتیوانی کڕین جۆر ببە."
+"Something went wrong. Please try again later.","چیچیشتیک هه‌یه‌. تکایه‌ دووباره‌ هه‌وڵ ده‌به‌شیت."
+"Your selected number (%1) already locked. Please select other numbers.","ژمارەی هەڵبژراوت (%1) پێشتر قفل کراوە. تکایە ژمارەکانی تر هەڵبژێرە."
+"%1. Something Went Wrong!. Please try again later.","%1. چیچیشتیک هه‌یه‌!. تکایه‌ دووباره‌ هه‌وڵ ده‌به‌شیت."
+"An error occurred while placing the order.","هه‌ڵه‌یه‌ک ڕووداویان بەچووهێنا."
+"Sorry, no quotes are available for this order at this time","ببوورە، هیچ وەرگرتنێک بۆ ئەم داواکاریە نییە لە ئەم کاتەدا"
+Yearly,ساڵانه
+"Always", هەمیشە
+"Hourly", بەشەوێن
+"Daily", ڕوزانە
+"Weekly",هەفتانە
+"Monthly", مانگانە
+View All,سەیربکەوە هەمو.
+"Lifetime Sales",فرۆشی ژیانی
+"View", سەیر
+"Status", وەرزش
+"Customer",کڕیار
+"Products",کاڵا
+Dashboard,تابلۆی ماڵەوەر
+Orders,داواکاریکان
+Manage Assign Product,بەڕێوەبردنی کاڵا
+Language,زمان
+My Cart,سەبەتی من
+"In the next steps, you’ll need","له‌ ده‌ره‌وه‌، هونه‌ی بیخوازن"
+"Clear Shopping Cart","کرمه‌ که‌رێنگکرن"
+"Payment","شاندن"
+"Regular Line","هێڵی ئاسایی"
+"Silver","زیوی"
+"Gold","ئاڵتونی"
+"Gold +","ئاڵتونی+"
+"Platinum","پلاتینی"
+"Platinum+","پلاتینی+"
+"Yakoot","یاقوتی"
+"Yakoot +","یاقوتی+"
+"Yakoot++","یاقوتی++"
+Al-Anbar,الأنبار
+Al-Basrah,البصرة
+Al-Muthanna,المثنى
+Al-Qadisiyah,القادسية
+An-Najaf,النجف
+As-Sulaymaniyah,السليمانية
+Babil,بابل
+Baghdad,بغداد
+Dhi Qar,ذي قار
+Diyala,ديالى
+Dohuk,دهوك
+Erbil,أربيل
+Iraqi Kurdistan,كردستان العراق
+Karbala,كربلاء
+Kirkuk,كركوك
+Maysan,ميسان
+Ninawa,نينوى
+Salah ad-Din,صلاح الدين
+Wasit,واسط
+I agree to,به‌ڵێ
+"Edit Payment Information","دەسڕیت کردنی زانیاری پارەدان"
+"Privacy Policy", "پەڕوازی تایبەتی"
+"Shipping Policy","پۆلی ناردن"
+"Meta Keywords","Meta:کلیلەکانی "
+"Meta Description","Meta: کلیلەکانی"
+"Payment Information","زانیاری پارەدان"
+"Account Setting","ڕێکخستنەکانی هەژمار"
+Add Products,"زیاد کردنی کاڵا"
+Assign Product,"دیاری کردنی کاڵا"
+Assigned Product List,لیستی کاڵای دیاری کراو
+Mass Assigned Product Upload,"بارکردنی کاڵای دیاری کراوی گروپی"
+Menu,"لیستی مەخمووی"

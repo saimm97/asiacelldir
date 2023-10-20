@@ -28,7 +28,7 @@ $checkForLabel='';
          } ?>
     <?php endforeach; ?>
 <?php endif; ?>
-<?php 
+<?php
 if ($checkForLabel == 'number') {
     $tableClass='simcardsection';
 }else{ $tableClass='addedproduct'; } ?>
@@ -58,8 +58,8 @@ if ($checkForLabel == 'number') {
                                 $checkForLabel != 'sim type' &&
                                 $checkForLabel != 'verification type' &&
                                 $checkForLabel != 'verification level' &&
-                                $checkForLabel != 'additional sim numbers' && 
-                                $checkForLabel != 'sim cat id' && 
+                                $checkForLabel != 'additional sim numbers' &&
+                                $checkForLabel != 'sim cat id' &&
                                 $checkForLabel != 'class id'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
@@ -74,8 +74,8 @@ if ($checkForLabel == 'number') {
                                         <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price') { ?>
                                             <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
-                                        <?= $block->escapeHtml($_formatedOptionValue['value'], ['span', 'a']) ?>
-                                        <?php } ?>                                    
+                                        <?= $block->escapeHtml(__($_formatedOptionValue['value'], ['span', 'a'])); ?>
+                                        <?php } ?>
                                     <?php endif; ?>
 
                                 </dd>
@@ -100,7 +100,7 @@ if ($checkForLabel == 'number') {
             <?= /* @noEscape */ $block->getActions($_item) ?>
         </td>
         </tr>
-      
+
 
     <?php }else{ ?>
         <tr class="item-info">
