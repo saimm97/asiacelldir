@@ -66,27 +66,29 @@
                     <span class="plan-info-data">KD 0</span>
                 </div>
             </div>
-            <div class="row row-cols-1 row-cols-lg-2">
-                <div class="col col-7">
-                    <div class="plan-info-title pit-2">
-                        <span class="price-label" data-bind="text: getSelectedNumberPriceTypeLabel($parents[1])"></span>
+            <!-- ko if: (isSimProduct($parents[1])) -->
+                <!-- ko if: checkIfReservationSim($parents[1]) -->
+                <div class="row row-cols-1 row-cols-lg-2">
+                    <div class="col col-7">
+                        <div class="plan-info-title pit-2">
+                            <span class="price-label"><!-- ko i18n: 'Reservation Fee' --><!-- /ko --></span>
+                        </div>
+                    </div>
+                    <div class="col col-5 text-align-right">
+                        <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberPrice($parents[1])"></span>
                     </div>
                 </div>
-                <div class="col col-5 text-align-right">
-                    <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberPrice($parents[1])"></span>
-                </div>
-            </div>
-            <!-- ko if: checkIfReservationSim($parents[1]) -->
-            <div class="row row-cols-1 row-cols-lg-2">
-                <div class="col col-7">
-                    <div class="plan-info-title pit-2">
-                        <span class="price-label"><!-- ko i18n: 'Number Price' --><!-- /ko --></span>
+                <!-- /ko -->
+                <div class="row row-cols-1 row-cols-lg-2">
+                    <div class="col col-7">
+                        <div class="plan-info-title pit-2">
+                            <span class="price-label"><!-- ko i18n: 'Number Price' --><!-- /ko --></span>
+                        </div>
+                    </div>
+                    <div class="col col-5 text-align-right">
+                        <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberFullPrice($parents[1])"></span>
                     </div>
                 </div>
-                <div class="col col-5 text-align-right">
-                    <span class="plan-info-data selected-number-price" data-bind="text: getSelectedNumberFullPrice($parents[1])"></span>
-                </div>
-            </div>
             <!-- /ko -->
             <!-- ko if: checkIfPrepaidPlan($parents[1]) -->
             <div class="row row-cols-1 row-cols-lg-2">
