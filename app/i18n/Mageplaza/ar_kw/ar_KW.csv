@@ -474,7 +474,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Deselect all","Deselect all",module,Magento_B2b
 "Cancel","Cancel",module,Magento_B2b
 "Done","Done",module,Magento_B2b
-"We couldn't find any records.","We couldn't find any records.",module,Magento_B2b
 "Show","Show",module,Magento_B2b
 "per page","per page",module,Magento_B2b
 "Please Select","Please Select",module,Magento_B2b
@@ -614,7 +613,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "[ deleted ]","[ deleted ]",module,Magento_Backend
 "Select All","Select All",module,Magento_Backend
 " [deleted]"," [deleted]",module,Magento_Backend
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Backend
 "Add New","Add New",module,Magento_Backend
 "Invalid export type supplied for grid export block","Invalid export type supplied for grid export block",module,Magento_Backend
 "Export","Export",module,Magento_Backend
@@ -1364,7 +1362,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Please confirm that you want to delete this credit card","Please confirm that you want to delete this credit card",module,Magento_Braintree
 "Cardholder Name","Cardholder Name",module,Magento_Braintree
 "Back","Back",module,Magento_Braintree
-"* Required Fields","* Required Fields",module,Magento_Braintree
 "CVV","CVV",module,Magento_Braintree
 "Card Verification Number Visual Reference","Card Verification Number Visual Reference",module,Magento_Braintree
 "Make Default","Make Default",module,Magento_Braintree
@@ -1523,7 +1520,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Buy %1 with %2 discount each","Buy %1 with %2 discount each",module,Magento_Bundle
 "Go back to product details","Go back to product details",module,Magento_Bundle
 "Customize and Add to Cart","Customize and Add to Cart",module,Magento_Bundle
-"* Required Fields","* Required Fields",module,Magento_Bundle
 "Your Customization","Your Customization",module,Magento_Bundle
 "Availability","Availability",module,Magento_Bundle
 "In stock","In stock",module,Magento_Bundle
@@ -2232,7 +2228,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "View as","View as",module,Magento_Catalog
 "More Information","More Information",module,Magento_Catalog
 "Maximum %1 characters","Maximum %1 characters",module,Magento_Catalog
-"* Required Fields","* Required Fields",module,Magento_Catalog
 "Availability","Availability",module,Magento_Catalog
 "Selected Attributes\:","Selected Attributes\:",module,Magento_Catalog
 "Warning message","Warning message",module,Magento_Catalog
@@ -4337,7 +4332,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Enter the Name and try again.","Enter the Name and try again.",module,Magento_Contact
 "Enter the comment and try again.","Enter the comment and try again.",module,Magento_Contact
 "The email address is invalid. Verify the email address and try again.","The email address is invalid. Verify the email address and try again.",module,Magento_Contact
-"* Required Fields","* Required Fields",module,Magento_Contact
 "Write Us","Write Us",module,Magento_Contact
 "Jot us a note and we’ll get back to you as quickly as possible.","Jot us a note and we’ll get back to you as quickly as possible.",module,Magento_Contact
 "Name","Name",module,Magento_Contact
@@ -4798,7 +4792,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "You have no default billing address in your address book.","You have no default billing address in your address book.",module,Magento_Customer
 "Change Shipping Address","Change Shipping Address",module,Magento_Customer
 "You have no default shipping address in your address book.","You have no default shipping address in your address book.",module,Magento_Customer
-"* Required Fields","* Required Fields",module,Magento_Customer
 "Address","Address",module,Magento_Customer
 "Street Address: Line %1","Street Address: Line %1",module,Magento_Customer
 "Street Address %1","Street Address %1",module,Magento_Customer
@@ -5204,7 +5197,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "This fieldset is not empty!","This fieldset is not empty!",module,Magento_CustomerCustomAttributes
 "Choose Website:","Choose Website:",module,Magento_CustomerCustomAttributes
 "Please confirm site switching. All data that hasn't been saved will be lost.","Please confirm site switching. All data that hasn't been saved will be lost.",module,Magento_CustomerCustomAttributes
-"* Required Fields","* Required Fields",module,Magento_CustomerCustomAttributes
 "Contact Information","Contact Information",module,Magento_CustomerCustomAttributes
 "Company","Company",module,Magento_CustomerCustomAttributes
 "Phone Number","Phone Number",module,Magento_CustomerCustomAttributes
@@ -6717,7 +6709,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "First Name","First Name",module,Magento_GiftRegistry
 "Name","Name",module,Magento_GiftRegistry
 "Email","Email",module,Magento_GiftRegistry
-"* Required Fields","* Required Fields",module,Magento_GiftRegistry
 "Sender","Sender",module,Magento_GiftRegistry
 "Invitee","Invitee",module,Magento_GiftRegistry
 "Maximum %1 email addresses.","Maximum %1 email addresses.",module,Magento_GiftRegistry
@@ -7317,7 +7308,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Integration configuration file","Integration configuration file",module,Magento_Integration
 "Integrations API Configuration","Integrations API Configuration",module,Magento_Integration
 "Integrations API configuration file","Integrations API configuration file",module,Magento_Integration
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Integration
 "Status","Status",module,Magento_Integration
 "Delete","Delete",module,Magento_Integration
 "Invitations","Invitations",module,Magento_Invitation
@@ -7418,7 +7408,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Sign Up At","Sign Up At",module,Magento_Invitation
 "Inviter Information","Inviter Information",module,Magento_Invitation
 "Admin","Admin",module,Magento_Invitation
-"* Required Fields","* Required Fields",module,Magento_Invitation
 "Invite your friends by entering their email addresses","Invite your friends by entering their email addresses",module,Magento_Invitation
 "Maximum %1 email addresses allowed.","Maximum %1 email addresses allowed.",module,Magento_Invitation
 "Add","Add",module,Magento_Invitation
@@ -10327,7 +10316,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Ratings Review Summary","Ratings Review Summary",module,Magento_Review
 "Be the first to review this product","Be the first to review this product",module,Magento_Review
 "Write Your Own Review","Write Your Own Review",module,Magento_Review
-"* Required Fields","* Required Fields",module,Magento_Review
 "You're reviewing:","You're reviewing:",module,Magento_Review
 "Your Rating","Your Rating",module,Magento_Review
 "%1 %2","%1 %2",module,Magento_Review
@@ -12361,7 +12349,6 @@ Usage limit enforced for logged in customers only.,module,Magento_SalesRule
 "Remove","Remove",module,Magento_SendFriend
 "Name","Name",module,Magento_SendFriend
 "Email","Email",module,Magento_SendFriend
-"* Required Fields","* Required Fields",module,Magento_SendFriend
 "Sender","Sender",module,Magento_SendFriend
 "Message","Message",module,Magento_SendFriend
 "Invitee","Invitee",module,Magento_SendFriend
@@ -12943,7 +12930,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Scheduled Changes","Scheduled Changes",module,Magento_Staging
 "Select","Select",module,Magento_Staging
 "Selected","Selected",module,Magento_Staging
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Staging
 "Start","Start",module,Magento_Staging
 "End","End",module,Magento_Staging
 "Selected Update\:","Selected Update\:",module,Magento_Staging
@@ -13848,7 +13834,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Save View As...","Save View As...",module,Magento_Ui
 "Submit","Submit",module,Magento_Ui
 "Edit","Edit",module,Magento_Ui
-"Columns","Columns",module,Magento_Ui
 "Reset","Reset",module,Magento_Ui
 "Apply","Apply",module,Magento_Ui
 "All in Column","All in Column",module,Magento_Ui
@@ -13863,7 +13848,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Filters","Filters",module,Magento_Ui
 "Advanced filter","Advanced filter",module,Magento_Ui
 "Apply Filters","Apply Filters",module,Magento_Ui
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Ui
 "records found","records found",module,Magento_Ui
 "selected","selected",module,Magento_Ui
 "of","of",module,Magento_Ui
@@ -15038,7 +15022,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Product","Product",module,Magento_Wishlist
 "Back","Back",module,Magento_Wishlist
 "Wish List is empty now.","Wish List is empty now.",module,Magento_Wishlist
-"* Required Fields","* Required Fields",module,Magento_Wishlist
 "Sharing Information","Sharing Information",module,Magento_Wishlist
 "Email addresses, separated by commas","Email addresses, separated by commas",module,Magento_Wishlist
 "Check here to link an RSS feed to your Wish List.","Check here to link an RSS feed to your Wish List.",module,Magento_Wishlist

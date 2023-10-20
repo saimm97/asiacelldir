@@ -474,7 +474,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Deselect all","إزالة كل الإختيارات",module,Magento_B2b
 "Cancel","إلغاء",module,Magento_B2b
 "Done","انتهى",module,Magento_B2b
-"We couldn't find any records.","We couldn't find any records.",module,Magento_B2b
 "Show","Show",module,Magento_B2b
 "per page","per page",module,Magento_B2b
 "Please Select","أختر من فضلك",module,Magento_B2b
@@ -614,7 +613,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "[ deleted ]","[محذوف]",module,Magento_Backend
 "Select All","اختيار الكل",module,Magento_Backend
 " [deleted]"," [محذوف]",module,Magento_Backend
-"We couldn't find any records.","لم يتم العثور على أي سجلات.",module,Magento_Backend
 "Add New","إضافة جديد",module,Magento_Backend
 "Invalid export type supplied for grid export block","Invalid export type supplied for grid export block",module,Magento_Backend
 "Export","استخراج",module,Magento_Backend
@@ -4828,7 +4826,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "State","State",module,Magento_Customer
 "Zip/Postal Code","الرمز البريدي",module,Magento_Customer
 "Phone","رقم الهاتف",module,Magento_Customer
-"Actions","Actions",module,Magento_Customer
 "You have no other address entries in your address book.","لا يوجد لديك عنوان اضافي مداخل في دفتر العناوين.",module,Magento_Customer
 "Please enter your email below and we will send you the confirmation link.","الرجاء إدخال بريدك الإلكتروني أدناه، وسوف نرسل لك رسالة التاكيد.",module,Magento_Customer
 "Email","البريد الإلكتروني",module,Magento_Customer
@@ -7329,7 +7326,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Integration configuration file","Integration configuration file",module,Magento_Integration
 "Integrations API Configuration","تكوين التكامل API",module,Magento_Integration
 "Integrations API configuration file","Integrations API configuration file",module,Magento_Integration
-"We couldn't find any records.","لم يتم العثور على أي سجلات.",module,Magento_Integration
 "Status","الحاله",module,Magento_Integration
 "Delete","Delete",module,Magento_Integration
 "Invitations","دعوات",module,Magento_Invitation
@@ -12957,7 +12953,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Scheduled Changes","التغييرات المقررة",module,Magento_Staging
 "Select","Select",module,Magento_Staging
 "Selected","Selected",module,Magento_Staging
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Staging
 "Start","ابدء",module,Magento_Staging
 "End","نهاية",module,Magento_Staging
 "Selected Update\:","Selected Update\:",module,Magento_Staging
@@ -13862,7 +13857,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Save View As...","Save View As...",module,Magento_Ui
 "Submit","Submit",module,Magento_Ui
 "Edit","Edit",module,Magento_Ui
-"Columns","Columns",module,Magento_Ui
 "Reset","Reset",module,Magento_Ui
 "Apply","Apply",module,Magento_Ui
 "All in Column","All in Column",module,Magento_Ui
@@ -13876,8 +13870,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Clear all","Clear all",module,Magento_Ui
 "Filters","تصفيات",module,Magento_Ui
 "Advanced filter","Advanced filter",module,Magento_Ui
-"Apply Filters","Apply Filters",module,Magento_Ui
-"We couldn't find any records.","We couldn't find any records.",module,Magento_Ui
 "records found","تم العثور على سجلات",module,Magento_Ui
 "selected","مُحدد",module,Magento_Ui
 "of","من",module,Magento_Ui
@@ -15975,3 +15967,19 @@ Assigned Product List,قائمة المنتجات المخصصة
 Mass Assigned Product Upload,كتلة تحميل المنتج المخصصة
 Menu,القائمة
 Simple,بسيطة
+"Columns","الأعمدة"
+Apply Filters,تطبيق مرشحات
+Print Invoice Slip,طباعة فتوى الانزلاق
+Print Shipping Slip,طباعة الشحن زلة
+Your Profile,ملفك الشخصي
+Assign product is available for Simple, Configurable and Virtual type products.,تعيين المنتج متاح لمنتجات بسيطة، قابلة للتكوين والافتراضية النوع.
+Search For Product,البحث عن المنتج
+Marketplace Assigned Product List,السوق المخصصة قائمة المنتجات،
+Assign New Product,تعيين منتج جديد
+No Product Found,لم يتم العثور على منتج
+Sample Simple Csv File,عينة ملف Csv بسيطة
+Sample Simple XLS File,عينة ملف XLS بسيطة
+Upload CSV/XLS File,تحميل ملف CSV / XLS
+Upload Images Zip,تحميل الصور البريدي
+Run Profile,تشغيل الملف الشخصي
+Select Profile,اختر الملف الشخصي
