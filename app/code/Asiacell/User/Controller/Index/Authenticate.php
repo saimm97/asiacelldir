@@ -50,6 +50,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
         $resultJson = $this->_resultJsonFactory->create();
         $email=$this->getRequest()->getParam('emailId');
         $password=$this->getRequest()->getParam('pass');
+        $customerFname = '';
         if (empty($email)  && empty($password) ) {
             $result=false; $message= __("Wrong Details");
             return $resultJson->setData(['customer' => $result,'message' => $message ]);
@@ -66,6 +67,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
                 if ( strtolower($Authenticate->getEmail())  == strtolower($email) ) {
                     $this->_customerSession->setCustomerAsLoggedIn($customer);
                     $result=true; $message= " ";
+                    $customerFname = $customer->getFirstName();
                 } else {
                     $result=false; $message= __("Wrong Password");
                 }
@@ -80,7 +82,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
            
         } 
 
-      $resultJson->setData(['customer' => $result,'message' => $message ]);
+      $resultJson->setData(['customer' => $result,'message' => $message,'cname'=>$customerFname ]);
         return $resultJson;
     }
         /**
