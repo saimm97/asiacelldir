@@ -72,7 +72,7 @@ if ($checkForLabel == 'number') {
                                         <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
                                     <?php else : ?>
                                         <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price') { ?>
-                                            <?= $priceHelper->currency(__($_formatedOptionValue['value'], true, false)); ?>
+                                            <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml(__($_formatedOptionValue['value'], ['span', 'a'])); ?>
                                         <?php } ?>
