@@ -235,7 +235,7 @@ define([
 
                             $("li.link.authorization-link").replaceWith("<div class='login-customer'>\
                                 <span class='customer-show'>Hi, "+data.cname+"</span>\
-                                <ul class='navigation'>\
+                                <ul class='navigation' onmouseout='jQuery('ul.dropdown').hide();' onmouseover='jQuery('ul.dropdown').show();'  >\
                                 <li><a href='#'><span class='avatar'></span></a>\
                                     <ul class='dropdown' style='display: none; height: 145px; padding-top: 20px; margin-top: 0px; padding-bottom: 20px; margin-bottom: 0px;'>\
                                         <li><a class='header_account_link' href='/customer/account/'>My Account</a></li>\
@@ -515,7 +515,7 @@ define([
                                         $("#iscustomerlogin").val(1);
                                         $("li.link.authorization-link").replaceWith("<div class='login-customer'>\
      <span class='customer-show'>Hi, "+result.cname+"</span>\
-     <ul class='navigation'>\
+     <ul class='navigation' onmouseout='jQuery('ul.dropdown').hide();' onmouseover='jQuery('ul.dropdown').show();'>\
      <li><a href='#'><span class='avatar'></span></a>\
 		<ul class='dropdown' style='display: none; height: 145px; padding-top: 20px; margin-top: 0px; padding-bottom: 20px; margin-bottom: 0px;'>\
 			<li><a class='header_account_link' href='/customer/account/'>My Account</a></li>\

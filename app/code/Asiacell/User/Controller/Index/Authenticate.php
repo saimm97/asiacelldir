@@ -55,7 +55,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
             $result=false; $message= __("Wrong Details");
             return $resultJson->setData(['customer' => $result,'message' => $message ]);
         }
-        $customer = $this->getCustomerIdByEmail($email);
+        $customer = $this->getCustomerIdByEmail($email); 
         $customerId= $customer->getId();
         if ($customerId) {
             if ($this->isAccountConfirmed($customerId)== 'account_confirmation_required') {
@@ -67,7 +67,7 @@ class Authenticate extends \Magento\Framework\App\Action\Action
                 if ( strtolower($Authenticate->getEmail())  == strtolower($email) ) {
                     $this->_customerSession->setCustomerAsLoggedIn($customer);
                     $result=true; $message= " ";
-                    $customerFname = $customer->getFirstName();
+                    $customerFname = $customer->getFirstname();
                 } else {
                     $result=false; $message= __("Wrong Password");
                 }
