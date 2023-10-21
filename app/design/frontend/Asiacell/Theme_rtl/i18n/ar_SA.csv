@@ -15802,9 +15802,9 @@ Number Price,سعر الخط
 Select Delivery Shop,اختر متجر التسليم
 Phone Number,رقم الهاتف
 Add New Address,إضافة عنوان جديد
-Order,النظام
+Order,الإجمالي
 Recharge or Bill Payment,إعادة الشحن أو دفع الفواتير
-Ship To:,السفينة إلى:
+Ship To:,الشحن إلى:
 Shipping Method:,طريقة الشحن:
 Select Delivery District,اختر منطقة التسليم
 Select Delivery Shop,اختر متجر التسليم
@@ -15983,3 +15983,4 @@ Run Profile,تشغيل الملف الشخصي
 Select Profile,اختر الملف الشخصي
 "Yes","نعم"
 "No","لا"
+"Prepaid Sim","خطوط الدفع المسبق"
