@@ -1,4 +1,3 @@
-"All","الكل",module,Magento_AdminGws
 "None","لا شئ",module,Magento_AdminGws
 "Allowed Scopes","النطاقات المسموح بها",module,Magento_AdminGws
 "More permissions are needed to delete the ""%1"" item.","تحتاج إلى مزيد من الصلاحيات لحذف العنصر ""%1"".",module,Magento_AdminGws
@@ -88,7 +87,6 @@ Please select a website for this product in ""Product in Websites"".","يجب ت
 "Quantity","الكمية",module,Magento_AdvancedCheckout
 "Products in the Comparison List (%1)","المنتجات في قائمة المقارنة (%1)",module,Magento_AdvancedCheckout
 "Last ordered items (%1)","آخر الأصناف المطلوبة (%1)",module,Magento_AdvancedCheckout
-"Products","المنتجات",module,Magento_AdvancedCheckout
 "ID","التعريف",module,Magento_AdvancedCheckout
 "SKU","رمز المنتج",module,Magento_AdvancedCheckout
 "Recently Compared Products (%1)","آخر المنتجات المقارنة  (%1)",module,Magento_AdvancedCheckout
@@ -236,7 +234,6 @@ Please select a website for this product in ""Product in Websites"".","يجب ت
 "Uses","استخدام",module,Magento_AdvancedSearch
 "Redirect URL","اعادة توجيه الموقع",module,Magento_AdvancedSearch
 "Suggested Term","الاختصاصات المقترحة",module,Magento_AdvancedSearch
-"Yes","نعم",module,Magento_AdvancedSearch
 "No","لا",module,Magento_AdvancedSearch
 "Action","إجراء",module,Magento_AdvancedSearch
 "Edit","تعديل",module,Magento_AdvancedSearch
@@ -1064,7 +1061,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Name","اسم",module,Magento_Backup
 "Size(bytes)","الحجم(بايت)",module,Magento_Backup
 "Type","النوع",module,Magento_Backup
-"Download","تحميل",module,Magento_Backup
 "Action","إجراء",module,Magento_Backup
 "Dynamic Blocks","الكتل ديناميكية",module,Magento_Banner
 "Add Dynamic Block","الكتل الديناميكية",module,Magento_Banner
@@ -10041,7 +10037,7 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Number of times Wish Lists have been shared (emailed): %1","Number of times Wish Lists have been shared (emailed): %1",module,Magento_Reports
 "Number of Wish List referrals: %1","Number of Wish List referrals: %1",module,Magento_Reports
 "Number of Wish List conversions: %1","Number of Wish List conversions: %1",module,Magento_Reports
-"Show Report For:","Show Report For:",module,Magento_Reports
+"Show Report For:","Show Report Fobrandsr:",module,Magento_Reports
 "All Websites","جميع المواقع",module,Magento_Reports
 "Recently Viewed","المشاهد حديثا",module,Magento_Reports
 "Add to Cart","أضف لسلة التسوق",module,Magento_Reports
@@ -15395,10 +15391,6 @@ to proceed further.,للمتابعة
 Home delivery,توصيل منزلي
 Asiamall,آسيامول
 Sim Purchase,شراء بطاقة SIM
-Elite Postpaid Sim,بطاقة SIM بعقد Elite
-Sim Swap,تبديل الشريحة
-SIM SWAP,تبديل الشريحة
-Yooz Sim,بطاقة SIM يوز
 "Elite SIM Enjoy the mobile network with the widest coverage in Iraq with various package tailored for your needs. Price starts from 3,000 IQD. Buy new vanity line and get Free balance.","بطاقة SIM النخبة استمتع بشبكة الهاتف المتنقل ذات التغطية الأوسع في العراق مع مجموعة متنوعة من الباقات المصممة حسب احتياجاتك. السعر يبدأ من 3,000 دينار عراقي. اشترِ خط فاني الجديد واحصل على رصيد مجاني."
 About Asiacell,حول آسياسيل
 Support,الدعم
@@ -15458,15 +15450,6 @@ Storepickup - StorePickup,استلام من المتجر - StorePickup
 Please change your billing address,يرجى تغيير عنوان الفاتورة الخاص بك
 Ship Here,سفينة هنا
 Please check the shipping address information.,يرجى التحقق من معلومات عنوان الشحن.
-Samsung,سامسونج
-IPhone,ايفون
-Nokia,نوكيا
-Oneplus,ون بلس
-Xiaomi,شاومي
-Honor,هونر
-Sony,سوني
-Oppo,اوبو
-Huawei,هواوي
 Address Type,نوع العنوان
 Home Delivery - Home Delivery,توصيل منزلي - توصيل منزلي
 Are you sure you want to remove all items from your shopping cart?,هل أنت متأكد من أنك تريد إزالة جميع العناصر من سلة التسوق الخاصة بك؟
@@ -15484,7 +15467,6 @@ Select Store To Pickup,اختر متجرًا للاستلام
 Become Seller,أصبح البائع
 My Address,عنوان بلدي
 Main Address,العنوان الرئيسي
-أسود,Black
 You have no main shipping address in your address book.,ليس لديك عنوان الشحن الرئيسي في دفتر العناوين الخاص بك.
 لا يمكن أن يكون رقم الاتصال والرقم الجديد متماثلين,Contact number and new number cannot be same
 You already have an account with us. Please Sign in to continue proceed at checkout.,لديك حساب معنا بالفعل. يرجى تسجيل الدخول لمواصلة المتابعة عند الخروج.
@@ -15511,7 +15493,6 @@ Please,لو سمحت
 click here,انقر هنا
 to reset filter,لإعادة ضبط الفلتر
 All Products,جميع المنتجات
-Asiacell Products,منتجات آسياسيل
 Zero not allowed in the beginning,لا يسمح صفر في البداية
 Zero is not allowed at the beginning.,لا يسمح صفر في البداية
 Please enter a number like this 7xxxxxx, 7xxxxxx الرجاء إدخال رقم مثل هذا
@@ -15655,22 +15636,14 @@ Back to Top,العودة إلى الأعلى
 All Devices,جميع الأجهزة
 Color,لون
 Features,مزایا
-Format,نسق
-Purpose,قصد
 Storage,خزن
-Online Exclusive,حصرياً عبر الإنترنت
-Show in-stock only,إظهار الموقع فقط
 Subscribe for our Newsletter,إشترك في نشرتنا الإخبارية
 Enter your email ID,أدخل معرف البريد الإلكتروني الخاص بك
 Catalogue,فهرس
-Mobile,موبايل
-Accessories,اكسسوارات
 Routers,اجهزه الراوتر
 Mi-fi devices,أجهزة الماي فاي
 Lifestyle products,منتجات نمط الحياة
 Virtual products/digital vouchers,المنتجات الافتراضية / القسائم الرقمية
-B2B Products,	منتجات B2B
-All Phones,جميع الهواتف
 Don't Have an Account?,	ليس لديك حساب؟
 Register Here,سجّل هنا
 Mobile Number or Email,رقم الموبایل أو البريد الإلكتروني
@@ -15816,7 +15789,6 @@ Total:,المجموع
 Apply Discount Code,تطبيق رمز الخصم
 Checkout,إستمرار
 Update Shopping Cart,تحديث عربة التسوق
-Super Market,سوبرماركت
 Home Care,العناية المنزلية
 Personal Care,العناية الشخصية
 Hair Care,العناية بالشعر
@@ -15979,10 +15951,58 @@ Upload CSV/XLS File,تحميل ملف CSV / XLS
 Upload Images Zip,تحميل الصور البريدي
 Run Profile,تشغيل الملف الشخصي
 Select Profile,اختر الملف الشخصي
-"Yes","نعم"
 "No","لا"
-"Prepaid Sim","خطوط الدفع المسبق"
 "Your selected number (%1) has been unlocked and removed from the cart.","تم إلغاء قفل رقمك المختار (%1) وإزالته من العربة."
 "Item(s) Price","سعر العنصر/العناصر"
 "Select Store","تحديد المتجر"
 You already locked this vanity number,أنت بالفعل قفل هذا الرقم الغرور
+"Prepaid Sim","خط الدفع المسبق"
+"Elite Postpaid Sim","خط ELITE للدفع الآجل"
+"Sim Swap","تبديل الشريحة"
+"SIM SWAP","تبديل الشريحة"
+"Yooz Sim","سیم کارتی یووز"
+"Online Recharge","الدفع الإلكتروني"
+"ASIACONNECT CPE","جهاز  ASIACONNECT"
+"4G LTE MIFI","4G LTE ماي فاي"
+"black","أسود"
+"blue","أزرق"
+"gray","رمادي"
+"green","أخضر"
+"Multi","متعدد"
+"orange","برتقالي"
+"purple","أرجواني"
+"red","أحمر"
+"white","أبيض"
+"yellow","أصفر"
+"Download","تنزيل"
+"DVD","دي في دي"
+"Products","المنتجات"
+"Video Streaming","بث الفيديو"
+"All-Purpose","جميع الأغراض"
+"All","كل"
+"Samsung","Samsung"
+"IPhone","IPhone"
+"Nokia","Nokia"
+"Oneplus","Oneplus"
+"Xiaomi","Xiaomi"
+"Honor","Honor"
+"Sony","Sony"
+"Oppo","Oppo"
+"Huawei","Huawei"
+"Yes","نعم"
+"Show in-stock only","عرض الموجود في المخزن"
+"Allow installment","منح التقسيط"
+"Online Exclusive","حصرياً على الإنترنت"
+"Mobile","موبايل"
+"Asiacell Products","منتجات آسياسيل"
+"Computer","حاسوب"
+"Gaming","ألعاب"
+"B2B Products","خدمات الشركات"
+"Electronic","إلكتروني"
+"Accessories","ملحقات"
+"Super Market","سوبرماركت"
+"All Phones","كل الأجهزة"
+"Colors","ألوان"
+"Format","شكل"
+"Purpose","غرض"
+"brands","العلامات التجارية"
