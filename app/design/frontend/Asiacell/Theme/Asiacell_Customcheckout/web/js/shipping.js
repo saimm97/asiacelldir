@@ -492,9 +492,12 @@ define([
             if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
                 var NewTotal = 0;
                 var paylaterNewTotal = 0;
-                var dollarIndianLocale = Intl.NumberFormat('en-IN')
-                var ShippingMethodSelected = jQuery(this).find('.radio').val();
-                var paylatertotal = jQuery('.pay-later.custom-total .price').attr('data-price').trim();
+                var dollarIndianLocale = Intl.NumberFormat('en-IN');
+                if ($(".pay-later.custom-total .price").attr('data-price') !== undefined) {
+                    var paylatertotal = jQuery('.pay-later.custom-total .price').attr('data-price').trim();
+                }else{
+                    var paylatertotal = 0;
+                }
                 var CurrentTotal = jQuery('.opc-block-summary .grand.totals .price').attr('data-price').trim();
                 var CurrentShipPrice = jQuery('.opc-block-summary .shipping.totals .price').text().replace('IQD','').replace(',','').trim();
                 
@@ -503,7 +506,11 @@ define([
                             NewTotal = parseFloat(CurrentTotal) - 3000;
                             jQuery('.opc-block-summary .grand.totals .price').html('IQD&nbsp;'+dollarIndianLocale.format(NewTotal));
                             jQuery('.opc-block-summary .shipping.totals .price').html('IQD&nbsp;0');
-                            paylaterNewTotal = parseFloat(paylatertotal) - 3000;
+                            if(paylatertotal>0){
+                                paylaterNewTotal = parseFloat(paylatertotal) - 3000;
+                            }else{
+                                paylaterNewTotal = parseFloat(paylatertotal);
+                            }
                             jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal));
                     }
                 }else{
