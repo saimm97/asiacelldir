@@ -263,3 +263,85 @@ html:lang(en) body .price-box .old-price {
 /*css fix for old price line-through end*/
 
 body.checkout-index-index .checkout-payment-method .checkout-agreement.field.choice label.label button span {color: #ed1c24;}
+
+.cart-container .cart.table-wrapper .cart.item .field.qty .control.qty a.decrement_qty {
+    line-height: 31px;
+}
+.cart-container .cart.table-wrapper .cart.item .field.qty .control.qty a.increment_qty {
+    line-height: 30px;
+}
+.scroll-content.brandcustombox.supermarketcustombox {
+    justify-content: flex-start;
+}
+.scroll-content.brandcustombox.supermarketcustombox .div1.supermarketCatContainer {
+    max-width: 95px;
+    overflow: hidden;
+}
+@media screen and (max-width: 769px) {
+    .scroll-content.brandcustombox.supermarketcustombox .div1.supermarketCatContainer {
+        max-width: 180px;
+        overflow: hidden;
+    }
+    .scroll-content.brandcustombox.supermarketcustombox .div1.supermarketCatContainer a .brand-logo img {
+        width: 50%;
+    }
+}
+
+html:lang(en) .checkout-index-index #checkout-step-shipping_method #checkout-shipping-method-load table.table-checkout-shipping-method tr.row td.col.col-price {
+    padding-right: 20px;
+    text-align: right;
+}
+html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show button.action-close {
+    right: 0;
+    left: initial;
+}
+html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show .modal-header,
+html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show .modal-title {
+    border-bottom:none;
+}
+html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show .modal-inner-wrap footer.modal-footer {
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show .modal-inner-wrap footer.modal-footer button {
+    background: #ed1c24;
+    color: #fff;
+    border: solid 1px #ed1c24;
+    padding: 10px 30px;
+    border-radius: 3px;
+}
+
+html:lang(en) .cart-container .cart.table-wrapper .cart.item .field.qty .control.qty a.decrement_qty {
+    line-height: 31px;
+}
+html:lang(en) .cart-container .cart.table-wrapper .cart.item .field.qty .control.qty a.increment_qty {
+    line-height: 30px;
+}
+body.checkout-cart-index .cart-container .cart.table-wrapper .cart.item td.col.qty,
+body.checkout-cart-index tbody.cart.item.addedproduct td.col.action.other_actions {
+    text-align: center;
+}
+body.checkout-cart-index .cart-container .cart.table-wrapper .cart.item td.col.qty .field.qty {
+    display: inline-block;
+}
+body.checkout-cart-index tbody.cart.item.addedproduct td.col.action.other_actions .action.action-delete{
+    display: inline-block;
+    float:inherit;
+    margin: 0;
+}
+
+@media (min-width: 1024px), print {
+    html:lang(en) .checkout-index-index .modal-popup .modal-inner-wrap {
+        margin-left: -200px;
+        width: 400px;
+        left: 50%;
+    }
+    body.checkout-onepage-success aside.modal-popup .modal-inner-wrap {
+        max-width: 500px;
+    }
+}
+@media only screen and (max-width: 768px) {
+    html:lang(en) .checkout-index-index aside.modal-popup.asiacell-checkout-popup.modal-slide._inner-scroll._show .modal-inner-wrap {
+        background-color: #fff;
+    }
+}
