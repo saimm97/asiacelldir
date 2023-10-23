@@ -170,7 +170,7 @@ class Checknumber extends \Magento\Framework\App\Action\Action
                         }else if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '3742') {
                             $resultJson->setData(['is_error' => true,'message' => $responseDataDecoded['resultdesc']]);
                         } else {
-                            $message = __('Your seleted number (%1) already locked. Please select other numbers.', $data['number']);
+                            $message = __('Your selected number (%1) already locked. Please select other numbers.', $data['number']);
                             $resultJson->setData(['is_error' => true,'message' => $message ]);
                         }
                     } else {

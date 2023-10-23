@@ -24,7 +24,7 @@ class LockNumberObserver implements ObserverInterface
      * @var PsrLoggerInterface
      */
     private $_logger;
-    
+
     /**
      * @var ManagerInterface
      */
@@ -114,14 +114,14 @@ class LockNumberObserver implements ObserverInterface
             try {
                 $requestData = [];
                 $responseData = [];
-                
+
                 $token = $this->_generalConfigHelper->getGeneratedToken();
                 $authToken = "Bearer ".$token;
                 $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
                 $hostURL = $this->_generalConfigHelper->getHostURL();
                 $lockUnlockAPI = $this->_simPurchaseHelperData->getNumberLockUnlockApiUrl();
                 $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
-                
+
                 $vanityMsisdn = '964'.$data['number'];
                 $requestData = '{
                     "msisdn": "'.$this->_generalConfigHelper->getCustomerNumber().'",
@@ -139,7 +139,7 @@ class LockNumberObserver implements ObserverInterface
                     'Content-Type: application/json; charset=utf-8',
                     'Content-Length: '.strlen($requestDataJson)
                 ];
-                
+
                 $curl = curl_init();
                 curl_setopt_array($curl, array(
                     CURLOPT_URL => $numberLockUnlockAPI,
@@ -159,7 +159,7 @@ class LockNumberObserver implements ObserverInterface
                 $error = curl_error($curl);
                 $this->saveLog('Response Data Error');
                 $this->saveLog($error);
-                
+
                 if ($error) {
                     $this->_messageManager->addErrorMessage(__($error));
                     return $this;
@@ -170,8 +170,8 @@ class LockNumberObserver implements ObserverInterface
                         if (isset($responseDataDecoded['resultcode']) && $responseDataDecoded['resultcode'] == '0') {
                             return $this;
                             //$this->_messageManager->addSuccessMessage(__("Your selected number (%1) has been locked and addeded to cart suceessfully.", $data['number']));
-                        } else {        
-                            $this->_messageManager->addErrorMessage(__('Your seleted number (%1) already locked. Please select other numbers.', $data['number']));                            
+                        } else {
+                            $this->_messageManager->addErrorMessage(__('Your selected number (%1) already locked. Please select other numbers.', $data['number']));
                         }
                     } else {
                         $this->_messageManager->addErrorMessage(__("Something Went Wrong. Please try again later."));
@@ -191,7 +191,7 @@ class LockNumberObserver implements ObserverInterface
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLog($data)
