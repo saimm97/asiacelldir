@@ -15816,7 +15816,7 @@ Confirm,تأكيد
 Number,الرقم
 Total:,المجموع
 Apply Discount Code,تطبيق رمز الخصم
-Checkout,الدفع
+Checkout,إستمرار
 Update Shopping Cart,تحديث عربة التسوق
 Super Market,سوبرماركت
 Home Care,العناية المنزلية
@@ -15985,3 +15985,4 @@ Select Profile,اختر الملف الشخصي
 "No","لا"
 "Prepaid Sim","خطوط الدفع المسبق"
 "Your selected number (%1) has been unlocked and removed from the cart.","تم إلغاء قفل رقمك المختار (%1) وإزالته من العربة."
+"Item Price","سعر البند"
