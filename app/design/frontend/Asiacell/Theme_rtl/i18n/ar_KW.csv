@@ -1247,7 +1247,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Verify for Specific Countries","Verify for Specific Countries",module,Magento_Braintree
 "Dynamic Descriptors","Dynamic Descriptors",module,Magento_Braintree
 "Name","Name",module,Magento_Braintree
-"Phone","Phone",module,Magento_Braintree
 "URL","URL",module,Magento_Braintree
 "CVV is required.","CVV is required.",module,Magento_Braintree
 "CVV must be 4 digits for American Express and 3 digits for other card types.","CVV must be 4 digits for American Express and 3 digits for other card types.",module,Magento_Braintree
@@ -2218,7 +2217,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Set Ascending Direction","Set Ascending Direction",module,Magento_Catalog
 "Set Descending Direction","Set Descending Direction",module,Magento_Catalog
 "View as","View as",module,Magento_Catalog
-"More Information","More Information",module,Magento_Catalog
 "Maximum %1 characters","Maximum %1 characters",module,Magento_Catalog
 "Availability","Availability",module,Magento_Catalog
 "Selected Attributes\:","Selected Attributes\:",module,Magento_Catalog
@@ -3031,7 +3029,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Apply Discount Code","Apply Discount Code",module,Magento_Checkout
 "Enter discount code","Enter discount code",module,Magento_Checkout
 "Apply Discount","Apply Discount",module,Magento_Checkout
-"Cancel Coupon","Cancel Coupon",module,Magento_Checkout
 "Shopping Cart Items","Shopping Cart Items",module,Magento_Checkout
 "Item","Item",module,Magento_Checkout
 "Price","Price",module,Magento_Checkout
@@ -3040,7 +3037,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Continue Shopping","Continue Shopping",module,Magento_Checkout
 "Clear Shopping Cart","Clear Shopping Cart",module,Magento_Checkout
 "Update Shopping Cart","Update Shopping Cart",module,Magento_Checkout
-"Update Cart","Update Cart",module,Magento_Checkout
 "See price before order confirmation.","See price before order confirmation.",module,Magento_Checkout
 "What's this?","What's this?",module,Magento_Checkout
 "Edit item parameters","Edit item parameters",module,Magento_Checkout
@@ -3097,7 +3093,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Cart Subtotal","Cart Subtotal",module,Magento_Checkout
 "No Payment Methods","No Payment Methods",module,Magento_Checkout
 "Payment Information","Payment Information",module,Magento_Checkout
-"No Payment method available.","No Payment method available.",module,Magento_Checkout
 "You can track your order status by creating an account.","You can track your order status by creating an account.",module,Magento_Checkout
 "Create an Account","Create an Account",module,Magento_Checkout
 "Place Order","Place Order",module,Magento_Checkout
@@ -4329,7 +4324,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "What’s on your mind?","What’s on your mind?",module,Magento_Contact
 "Submit","Submit",module,Magento_Contact
 "Contact Form","Contact Form",module,Magento_Contact
-"Phone","Phone",module,Magento_Contact
 "Message","Message",module,Magento_Contact
 "Contacts Section","Contacts Section",module,Magento_Contact
 "Contacts","Contacts",module,Magento_Contact
@@ -4799,7 +4793,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Country","Country",module,Magento_Customer
 "State","State",module,Magento_Customer
 "Zip/Postal Code","Zip/Postal Code",module,Magento_Customer
-"Phone","Phone",module,Magento_Customer
 "Actions","Actions",module,Magento_Customer
 "You have no other address entries in your address book.","You have no other address entries in your address book.",module,Magento_Customer
 "Please enter your email below and we will send you the confirmation link.","Please enter your email below and we will send you the confirmation link.",module,Magento_Customer
@@ -5023,7 +5016,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Customer notified","Customer notified",module,Magento_CustomerBalance
 "Notified","Notified",module,Magento_CustomerBalance
 "No","No",module,Magento_CustomerBalance
-"More information","More information",module,Magento_CustomerBalance
 "Update Balance","Update Balance",module,Magento_CustomerBalance
 "An amount on which to change the balance","An amount on which to change the balance",module,Magento_CustomerBalance
 "Notify Customer by Email","Notify Customer by Email",module,Magento_CustomerBalance
@@ -5421,7 +5413,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Name","Name",module,Magento_CustomerSegment
 "Email","Email",module,Magento_CustomerSegment
 "Group","Group",module,Magento_CustomerSegment
-"Phone","Phone",module,Magento_CustomerSegment
 "ZIP","ZIP",module,Magento_CustomerSegment
 "Country","Country",module,Magento_CustomerSegment
 "State/Province","State/Province",module,Magento_CustomerSegment
@@ -6300,7 +6291,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Action","Action",module,Magento_GiftCardAccount
 "Balance Change","Balance Change",module,Magento_GiftCardAccount
 "Balance","Balance",module,Magento_GiftCardAccount
-"More Information","More Information",module,Magento_GiftCardAccount
 "Information","Information",module,Magento_GiftCardAccount
 "Gift Card Code","Gift Card Code",module,Magento_GiftCardAccount
 "Status","Status",module,Magento_GiftCardAccount
@@ -11709,7 +11699,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Template","Template",module,Magento_Sales
 "Default Template","Default Template",module,Magento_Sales
 "Name","Name",module,Magento_Sales
-"Phone","Phone",module,Magento_Sales
 "ZIP/Post Code","ZIP/Post Code",module,Magento_Sales
 "Signed-up Point","Signed-up Point",module,Magento_Sales
 "Website","Website",module,Magento_Sales
@@ -15303,7 +15292,6 @@ City,شار
 Postcode,کۆدی پۆستی
 Save to Address book,پاشەکەوت کردن لە کتێبخانەی ناونیشانی
 Country,وڵات
-SIM SWAP,سیم سویپ
 Choose number type,جۆری ژمارە هەڵبژێرە
 Search numbers,ژمارە هەڵبژێرە
 Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
@@ -15321,7 +15309,6 @@ card,کارت
 Cash,ناقد
 Type here,لێی بنووسە
 Price,نرخ
-Reservation Fee,ڕاجومەتی خولەکردن
 Phone number,ژمارەی مۆبایل
 Credit Card,کارتی پارەدان
 Proceed,ڕاگرتن
@@ -15353,7 +15340,8 @@ Asiamall,ئاسیامۆڵ
 Sim Purchase,کڕینی سیمکرتە
 Prepaid Sim,سیمکرتەی پیشخواردەوە
 Elite Postpaid Sim,سیمکرتەی پاشخواردەوەی نیشانی هەڵبژاردن
-Sim Swap,سیم سویپ
+Sim Swap,گۆڕینی سیمکارت
+SIM SWAP,گۆڕینی سیمکارت
 Yooz Sim,سیمکرتەی یوز
 "Elite SIM Enjoy the mobile network with the widest coverage in Iraq with various package tailored for your needs. Price starts from 3,000 IQD. Buy new vanity line and get Free balance.","سیمکرتەی نیشانی هەڵبژاردن Elite لە خزمەتی ڕایکردنی مۆبایل بە بزووترین بنەواچوونی لە عێراق بە باقاتی گونجاوی کاریزەیەک بۆ نیازەکانت. نرخ داواکراو لە ٣,٠٠٠ دیناری عیراقی دەست پێ بە ژمارەی دەنگی خۆش داگرتن و گۆڕانکارییەکی بەرامبەر بگرە."
 About Asiacell,دەربارەی ئاسیاسێڵ
@@ -15685,7 +15673,6 @@ Owner Mobile Number,خاوەنی ژمارەی مۆبایل
 Owner Email,ئیمەیڵی خاوەنەکەی
 Type Of Firm,جۆری کۆمپانیا
 Validity of Registration (Date),	کارایی تۆمارکردن (Date)
-Yes, I agree to,بەڵێ، من ڕازیم بەوەی
 Shop URL For Your Marketplace Shop,	ناونیشانی URL بۆ بازاڕیکردن لە مارکێتەکەت
 This field can't be Empty,نابیت ئەم خانەیە بەتاڵ بێت
 Passwords don't match!,	وشەی نهێنییەکان لەگەڵ یەك ناگونجێن!
@@ -15713,7 +15700,6 @@ Seller is not Approved,فرۆشیار پەسەند نەکراوە
 MOBILE NUMBER,ژمارەی مۆبایل
 Sending the OTP to your Mobile Number,	ناردنی OTP بۆ ژمارەی مۆبایلەکەت
 Type of Firm,جۆری کۆمپانیا
-Yes, I agree to,بەڵێ، من ڕەزامەندم بەوەی
 Already have account! click here to login,خۆت هەژمارت هەیە! کلیک لێرە بکە بۆ چوونەژوورەوە
 Mobile number avaliable,ژمارەی مۆبایل بەردەستە
 Mobile number already exist,ژمارەی مۆبایل پێشتر هەیە
@@ -15873,7 +15859,7 @@ Adding...,زیادکردن...
 Brand,برەند
 "%1 Items","%1 دانه‌یەک"
 "allowed file type (pdf,doc,xls,docx) 2Mb","جۆری په‌ڕگه‌ی پێبه‌ستراو (پی‌دی‌ئێف، دۆک، زانیاری، دۆکس) 2Mb"
-"Yes, I agree to ","به‌ڵێم، من دڵنیابم"
+"Yes, I agree to","بەلە، ئەز رازیمە"
 "Invalid Format! Format Must Be pdf, doc, xls or docx.","فۆرمات نادروست! فۆرماتەکە دەبێت بێت پی‌دی‌ئێف، دۆک، زانیاری، یان دۆکس."
 "Don't have account?","هه‌ژمارت نییه‌؟"
 "Seller not registered.Please Register","فرۆشیار نه‌گه‌ڕاوه‌. تکایه‌ جیاکردنیکرێت."
@@ -15906,7 +15892,7 @@ Brand,برەند
 "Contact Us","پەیوەندیدان بن"
 "Payment Method - ","پرداختی شێواز - "
 "card","كارت"
-"Address Information","معلومات العنوان"
+"Address Information","زانیاری ناونیشان"
 "Please select a region, state or province.","تكايه‌ هه‌ره‌مونه‌ت ، پارێزگا یان ولایەت هه‌ڵبژێره"
 "You have no items in your shopping cart.","توانی خرید کردنی تەنیا نییە لە سەوزی خریدار."
 "Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">کلیک لێرە</a> بۆ پشتیوانی کڕین جۆر ببە."
@@ -15926,7 +15912,7 @@ View All,سەیربکەوە هەمو.
 "View", سەیر
 "Status", وەرزش
 "Customer",کڕیار
-"Products",کاڵا
+Products,پرۆدوکت
 Dashboard,تابلۆی ماڵەوەر
 Orders,داواکاریکان
 Manage Assign Product,بەڕێوەبردنی کاڵا
@@ -15999,4 +15985,14 @@ Menu,"لیستی مەخمووی"
 "Upload Images Zip","بارکردنی وێنەکانی زیپ"
 "Run Profile","پڕۆفایل بچه‌کان"
 "Select Profile","پڕۆفایل هه‌ڵبژێرە"
-
+"Yes","بەڵێ"
+"No","نا"
+"Prepaid Sim","هێڵی پریپەید"
+"Category:","گەنج:"
+"Cancel Coupon","چاک کردنی کوپون"
+"No Payment method available.","هیچ شێوەی پارە دانی لە دەست نیە"
+"Phone","تلفون"
+"Your selected number (%1) has been unlocked and removed from the cart.","ژمارەی هەڵبژراوت (%1) لەسەر کارت بەکارهێنراو و لابرانەکراوە."
+"Update Cart","نوێکردنەوەی کارت"
+"More Information","زانیاری زیاتر"
+"Prod"

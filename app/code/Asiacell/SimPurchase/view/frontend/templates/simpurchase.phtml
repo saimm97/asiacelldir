@@ -123,13 +123,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
-                        <?php if ($sCategory['id'] == $generalConfigHelper->getSimSwapCategoryId()){ ?>
+                        <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
                             <div class="sim-swap-header row col-xl-14 mx-auto">
                                 <h1><?= __("SIM SWAP") ?></h1>
-                                <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
+                                <p class="sim-swap-desc"><?= $sCategory['description'] ?></p>
                             </div>
-                        <?php }
-                        ?>
+                        <?php endif ?>
                         <div class="d-flex">
                             <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
                                 <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
