@@ -13010,7 +13010,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Your Language:","لغتك:",module,Magento_Store
 "Your Language","لغتك",module,Magento_Store
 "Language","لغة",module,Magento_Store
-"Select Store","تحديد مخزن",module,Magento_Store
 "Configuration","الضبط",module,Magento_Store
 "Various XML configurations that were collected across modules and merged","مختلف تكوينات XML التي تم جمعها عبر الوحدات النمطية ودمجها",module,Magento_Store
 "Layouts","أشكال الصفحة",module,Magento_Store
@@ -15985,4 +15984,6 @@ Select Profile,اختر الملف الشخصي
 "No","لا"
 "Prepaid Sim","خطوط الدفع المسبق"
 "Your selected number (%1) has been unlocked and removed from the cart.","تم إلغاء قفل رقمك المختار (%1) وإزالته من العربة."
-"Item Price","سعر البند"
+"Item(s) Price","سعر العنصر/العناصر"
+"Select Store","تحديد المتجر"
+You already locked this vanity number,أنت بالفعل قفل هذا الرقم الغرور

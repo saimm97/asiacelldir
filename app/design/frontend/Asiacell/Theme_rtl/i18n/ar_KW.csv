@@ -12961,7 +12961,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Your Language:","Your Language:",module,Magento_Store
 "Your Language","Your Language",module,Magento_Store
 "Language","Language",module,Magento_Store
-"Select Store","Select Store",module,Magento_Store
 "Configuration","Configuration",module,Magento_Store
 "Various XML configurations that were collected across modules and merged","Various XML configurations that were collected across modules and merged",module,Magento_Store
 "Layouts","Layouts",module,Magento_Store
@@ -15777,7 +15776,7 @@ Upload documents to purchase this order,بەرزکردنی بەلگەکان بۆ
 allowed file type (pdf,doc,xls) 2Mb,جۆری پەڕگەی پێڕستراو (pdf, doc, xls) 2Mb
 Upload,بارکردن
 Confirm,پشتیوانی بکە
-Number,العدد
+Number,ژمارەی مۆبایل
 Total:,کۆتایی
 Apply Discount Code,کۆدی هەبات
 Checkout,پڕختەکردنەوە
@@ -15988,12 +15987,13 @@ Menu,"لیستی مەخمووی"
 "Yes","بەڵێ"
 "No","نا"
 "Prepaid Sim","هێڵی پریپەید"
-"Category:","گەنج:"
+"Category","گەنج"
 "Cancel Coupon","چاک کردنی کوپون"
 "No Payment method available.","هیچ شێوەی پارە دانی لە دەست نیە"
 "Phone","تلفون"
 "Your selected number (%1) has been unlocked and removed from the cart.","ژمارەی هەڵبژراوت (%1) لەسەر کارت بەکارهێنراو و لابرانەکراوە."
 "Update Cart","نوێکردنەوەی کارت"
 "More Information","زانیاری زیاتر"
-"Prod"
-"Item Price","نرخی کاڵا"
+"Item(s) Price","نرخی کاڵا/کاڵاکان"
+"Select Store","دوکان هەڵبژێرە"
+You already locked this vanity number,تۆ پێشوه‌ست کردوەم ئه‌م ژماره‌ی شێوه‌پیشاندانی
