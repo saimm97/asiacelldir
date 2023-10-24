@@ -125,7 +125,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
                         <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
                             <div class="sim-swap-header row col-xl-14 mx-auto">
-                                <h1><?= __("SIM SWAP") ?></h1>
+                                <h1><?= strtoupper(__($sCategory['name'])); ?></h1>
                                 <p class="sim-swap-desc"><?= $sCategory['description'] ?></p>
                             </div>
                         <?php endif ?>
