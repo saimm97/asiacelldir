@@ -1237,7 +1237,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
          $('#swap-submit').click(function() {
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
-             $('.civilIdFormatError').hide();
              $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
@@ -1272,13 +1271,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
              }else{
                  $('.swapNumberEmptyError').show();
                  simswapValidationError = 1;
-             }
-
-             if(civilId != ""){
-                 if(/\D/.test(civilId)) {
-                     $('.civilIdFormatError').show();
-                     simswapValidationError = 1;
-                 }
              }
 
              if($('#home-delivery').is(':checked') && $('#add-new-address').is(':checked')){

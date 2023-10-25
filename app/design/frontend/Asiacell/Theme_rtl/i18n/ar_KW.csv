@@ -15741,7 +15741,7 @@ Select Delivery Shop,دوکانی ئەرزی نیشان بکە
 Phone Number,ژمارەی تلفۆن
 Add New Address,ناونیشانی نوێ زیاد بکە
 Order,داواکاری
-Recharge or Bill Payment,لێشارکردن یان پرۆسی پارەکردن
+"Recharge/Pay Bill","لێشارکردن یان پرۆسی پارەکردن"
 Reservation Fee,کرێی پێشاندن
 Ship To:,بنێردراوە بۆ:
 Shipping Method:,شێوازی ناردن:
@@ -16018,3 +16018,4 @@ Computer,کۆمپیوتەر
 "Format","شێوە"
 "Purpose","مەبەست"
 "brands","براندەکان"
+"Civil/Passport","سڤيل / گه‌ڤاره‌ سه‌ير"

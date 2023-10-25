@@ -15774,7 +15774,7 @@ Select Delivery Shop,اختر متجر التسليم
 Phone Number,رقم الهاتف
 Add New Address,إضافة عنوان جديد
 Order,الإجمالي
-Recharge or Bill Payment,إعادة الشحن أو دفع الفواتير
+"Recharge/Pay Bill","إعادة الشحن أو دفع الفواتير"
 Ship To:,الشحن إلى:
 Shipping Method:,طريقة الشحن:
 Select Delivery District,اختر منطقة التسليم
@@ -16006,3 +16006,4 @@ You already locked this vanity number,أنت بالفعل قفل هذا الرق
 "Format","شكل"
 "Purpose","غرض"
 "brands","العلامات التجارية"
+"Civil/Passport","المدني / جواز السفر"

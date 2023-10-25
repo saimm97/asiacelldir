@@ -134,7 +134,7 @@ $_helper = $block->getData('outputHelper');
                         <?php if ($_product->getData()['sku'] !== 'online-payment-recharge'): ?>
                             <?= /* @noEscape */ $block->getProductPrice($_product) ?>
                         <?php else: ?>
-                            <span class="custom-ap-label"><?= $block->escapeHtml(__('Recharge or Bill Payment')) ?></span>
+                            <span class="custom-ap-label"><?= $block->escapeHtml(__('Recharge/Pay Bill')) ?></span>
                         <?php endif; ?>
 
                         <?= $block->getProductDetailsHtml($_product) ?>
