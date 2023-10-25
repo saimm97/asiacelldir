@@ -41,7 +41,7 @@
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                 </div>
                 <div class="form-floating civil_id">
-                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil/Passport')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" />
+                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil/Passport')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}"/>
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Civil/Passport')) ?></span></label>
                 </div>
                 <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
