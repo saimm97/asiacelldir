@@ -15,4 +15,6 @@
     <preference for ="Magento\Checkout\Controller\Cart\CouponPost" type="Asiacell\User\Controller\Rewrite\Cart\CouponPost"/>
     <preference for="Magento\Checkout\Controller\Cart\UpdateItemOptions" type="Asiacell\User\Controller\Rewrite\Cart\UpdateItemOptions"/>
     <preference for="Magento\Checkout\Controller\Cart\UpdateItemQty" type="Asiacell\User\Controller\Rewrite\Cart\UpdateItemQty"/>
+    <preference for="Magento\Checkout\Controller\Cart\Add" type="Asiacell\User\Controller\Rewrite\Checkout\Cart\Add"/>
+    <preference for="Magento\Checkout\Controller\Cart\Delete" type="Asiacell\User\Controller\Rewrite\Checkout\Cart\Delete"/>
 </config>
