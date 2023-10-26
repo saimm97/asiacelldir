@@ -16,50 +16,46 @@
 $selectedFilter = $block->getRequest()->getParam('product_list_dir');
 ?>
 
-<div class="toolbar-sorter sorter">
-    <label class="sorter-label" for="sorter"><?= $block->escapeHtml(__('Price Filter')) ?></label>
-    <button title="<?= $block->escapeHtmlAttr(__('Low to High')) ?>"
-            href="#"
-            data-value="asc"
-            class="sorter-button<?php echo $selectedFilter === 'asc' ? ' active' : '' ?>">
-        <span><?= $block->escapeHtml(__('Low to High')) ?></span>
-    </button>
-    <button title="<?= $block->escapeHtmlAttr(__('High to Low')) ?>"
-            href="#"
-            data-value="desc"
-            class="sorter-button<?php echo $selectedFilter === 'desc' ? ' active' : '' ?>">
-        <span><?= $block->escapeHtml(__('High to Low')) ?></span>
-    </button>
+<div class="toolbar-sorter sorter sorter-container">
+    <label class="sorter-label" for="sorter"><?= $block->escapeHtml(__('Price Sorting')) ?></label>
+    <select id="price-filter-dropdown" name="dropdown" class="sorter-dropdown">
+        <option value="default" class="sorter-opt sorter-default-opt"></option>
+        <option value="lowtohighoption" class="sorter-opt" <?php echo $selectedFilter === 'asc' ? 'selected' : ''; ?>>
+            <?= $block->escapeHtml(__('Low to High')) ?>
+        </option>
+        <option value="hightolowoption" class="sorter-opt" <?php echo $selectedFilter === 'desc' ? 'selected' : ''; ?>>
+            <?= $block->escapeHtml(__('High to Low')) ?>
+        </option>
+    </select>
 </div>
 
-
 <script>
-    require(['jquery'], function($) {
-        $('.toolbar-sorter button').click(function() {
-            var direction = $(this).data("value");
-            var isActive = $(this).hasClass('active');
+    require(['jquery'], function ($) {
+        $('#price-filter-dropdown').change(function () {
+            const selectedOption = $(this).val();
+            const params = new URLSearchParams(window.location.search);
 
-            if (isActive) {
-                var params = new URLSearchParams(window.location.search);
+            if ((selectedOption === 'lowtohighoption' && params.get('product_list_dir') === 'asc') ||
+                (selectedOption === 'hightolowoption' && params.get('product_list_dir') === 'desc')) {
                 params.delete('product_list_order');
                 params.delete('product_list_dir');
-                window.location.search = params.toString();
-            } else {
-                var params = new URLSearchParams(window.location.search);
+            } else if (selectedOption === 'lowtohighoption' || selectedOption === 'hightolowoption') {
                 params.set('product_list_order', 'price');
-                params.set('product_list_dir', direction);
-                window.location.search = params.toString();
+                params.set('product_list_dir', selectedOption === 'lowtohighoption' ? 'asc' : 'desc');
+            } else {
+                params.delete('product_list_order');
+                params.delete('product_list_dir');
             }
+
+            window.location.search = params.toString();
         });
 
-        var params = new URLSearchParams(window.location.search);
-        var order = params.get('product_list_order');
-        var dir = params.get('product_list_dir');
+        const params = new URLSearchParams(window.location.search);
+        const order = params.get('product_list_order');
+        const dir = params.get('product_list_dir');
 
         if (order === 'price' && (dir === 'asc' || dir === 'desc')) {
-            $('.toolbar-sorter button').removeClass('active');
-            $('.toolbar-sorter button[data-value="' + dir + '"]').addClass('active');
+            $('#price-filter-dropdown').val(dir === 'asc' ? 'lowtohighoption' : 'hightolowoption');
         }
     });
-
 </script>
