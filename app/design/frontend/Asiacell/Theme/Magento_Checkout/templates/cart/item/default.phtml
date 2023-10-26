@@ -185,7 +185,7 @@ if ($checkForLabel == 'number') {
         <td class="col action other_actions" data-th="<?= $block->escapeHtml(__('Action')) ?>">
             <?= /* @noEscape */ $block->getActions($_item) ?>
         </td>
-         <?php if ($_visible): ?>
+         <?php //if ($_visible): ?>
         <td class="col qty" data-th="<?= $block->escapeHtml(__('Qty')) ?>">
             <div class="field qty">
                 <div class="control qty">
@@ -209,7 +209,7 @@ if ($checkForLabel == 'number') {
                 </div>
             </div>
         </td>
-         <?php endif; ?>
+         <?php //endif; ?>
         <td class="col subtotal" data-th="<?= $block->escapeHtml(__('Subtotal')) ?>">
             <?php if ($canApplyMsrp): ?>
                 <span class="cart msrp subtotal">--</span>

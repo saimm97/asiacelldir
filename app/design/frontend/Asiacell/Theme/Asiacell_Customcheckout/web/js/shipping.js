@@ -105,14 +105,15 @@ define([
             var interval12 = setInterval(function(){
                 if ( $( ".opc-block-summary .grand.totals .price" ).length ) { 
                     var OrginalTotal = jQuery('.opc-block-summary .grand.totals .price').text().replace('IQD','').replace(',','').trim();        
-                    jQuery('.opc-block-summary .grand.totals .price').attr('data-price',OrginalTotal);
-                    var OrginalPayLater = jQuery('.pay-later.custom-total .price').text().replace('IQD','').replace(',','').trim();
+                    jQuery('.opc-block-summary .grand.totals .price').attr('data-price',OrginalTotal.match(/\d+/g));
+                    /*var OrginalPayLater = jQuery('.pay-later.custom-total .price').text().replace('IQD','').replace(',','').trim();
                     console.log('OrginalPayLater',jQuery('.pay-later.custom-total .price').text());
                     if(OrginalPayLater !=''){
                         jQuery('.pay-later.custom-total .price').attr('data-price',OrginalPayLater);
-                    }
+                    } */
                     clearInterval(interval12);
                 }
+                $(".table.data.table.table-totals.custom-totals").hide();
                 $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
             },300);
             this.removeDeliveryParamsFromQuote();
@@ -492,31 +493,40 @@ define([
             if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
                 var NewTotal = 0;
                 var paylaterNewTotal = 0;
-                var dollarIndianLocale = Intl.NumberFormat('en-IN')
-                var ShippingMethodSelected = jQuery(this).find('.radio').val();
-                var paylatertotal = jQuery('.pay-later.custom-total .price').attr('data-price').trim();
+                var dollarIndianLocale = Intl.NumberFormat('en-IN');
+                /*if ($(".pay-later.custom-total .price").attr('data-price') !== undefined) {
+                    var paylatertotal = jQuery('.pay-later.custom-total .price').attr('data-price').trim();
+                }else{
+                    var paylatertotal = 0;
+                } */
                 var CurrentTotal = jQuery('.opc-block-summary .grand.totals .price').attr('data-price').trim();
                 var CurrentShipPrice = jQuery('.opc-block-summary .shipping.totals .price').text().replace('IQD','').replace(',','').trim();
-                
+                var CurrentShipPrice = shippingMethod['amount'];
                 if (shippingMethod['method_code'] === 'storepickup') {
-                    if(CurrentShipPrice == '3000'){
+                    if(CurrentShipPrice == 3000){
                             NewTotal = parseFloat(CurrentTotal) - 3000;
                             jQuery('.opc-block-summary .grand.totals .price').html('IQD&nbsp;'+dollarIndianLocale.format(NewTotal));
                             jQuery('.opc-block-summary .shipping.totals .price').html('IQD&nbsp;0');
-                            paylaterNewTotal = parseFloat(paylatertotal) - 3000;
-                            jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal));
+                            /*if(paylatertotal>0){
+                                paylaterNewTotal = parseFloat(paylatertotal) - 3000;
+                            }else{
+                                paylaterNewTotal = parseFloat(paylatertotal);
+                            }
+                            jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal));*/
                     }
                 }else{
-                        if(CurrentShipPrice == '0'){
+                        if(CurrentShipPrice == 0){
                             NewTotal = parseFloat(CurrentTotal);
                             jQuery('.opc-block-summary .grand.totals .price').html('IQD&nbsp;'+dollarIndianLocale.format(NewTotal));
                             jQuery('.opc-block-summary .shipping.totals .price').html('IQD&nbsp;3,000');
-                            paylaterNewTotal = parseFloat(paylatertotal);
-                            jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal));
+                            /* paylaterNewTotal = parseFloat(paylatertotal);
+                            jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal)); */
                         }	
                 }
             }
-
+            jQuery('.checkout-progress-step.shipping').on( "click", function() {
+                $(".table.data.table.table-totals.custom-totals").hide();
+            });
             selectShippingMethodAction(shippingMethod);
             checkoutData.setSelectedShippingRate(shippingMethod['carrier_code'] + '_' + shippingMethod['method_code']);
 
@@ -681,6 +691,7 @@ define([
 
         triggerFormSubmit: function () {
             $('#shipping-step-title').hide();
+            $(".table.data.table.table-totals.custom-totals").show();
             $('#co-shipping-method-form').trigger('submit');
             if (quote.shippingMethod()['method_code'] == "storepickup") {
                 this.removeDeliveryParamsFromQuote();
@@ -907,8 +918,14 @@ define([
         },
 
         isOtherVendor: function () {
-            console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
-            return $.localStorage.get('isOtherVendor');
+            //console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
+            if ($.cookie('vendor_cookie_for_delivery_shop') == 'vendor_cookie_for_delivery_shop') {
+                console.log("Cookie is set");
+                return $.cookie('is_other_vendor');
+            } else {
+                console.log("Cookie is not set");
+                return $.localStorage.get('isOtherVendor');
+            }
         }
     });
 });

@@ -13,7 +13,7 @@ $categoryUrl = [];
 $categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
 $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
 $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory');
-
+$generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
 ?>
 
 <style>
@@ -48,10 +48,6 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
         margin-right: auto;
     }
 
-    .supermarketcustombox{
-        width: 30%;
-    }
-
     @media screen and (max-width: 769px) {
         .categorycustombox, .brandcustombox{
             display: block !important;
@@ -63,8 +59,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 
 
 </style>
-
-<?php if ($categoryObject->get($currentCategoryId)->getData()["name"] == $block->escapeHtml(__("Asiamall"))): ?>
+<?php if ($categoryObject->get($currentCategoryId)->getId() == $generalConfigHelper->getAsiamallCategoryId()): ?>
     <div class="scroll-content categorycustombox">
         <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
             <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
@@ -95,8 +90,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 //}
 //
 //?>
-
-<?php if ($this->getRequest()->getParam('cat')==$categoryId->getId($block->escapeHtml(__("Mobile")))) : ?>
+<?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getMobileCategoryId()) : ?>
     <div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $key=>$brand):?>
         <?php if ($brand->getData()['value']):?>
@@ -133,7 +127,7 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 <?php endif; ?>
 
 
-<?php if ($this->getRequest()->getParam('cat')==$categoryId->getId($block->escapeHtml(__("Super Market")))) : ?>
+<?php if ($this->getRequest()->getParam('cat')== $generalConfigHelper->getSuperMarketCategoryId()) : ?>
     <div class="scroll-content brandcustombox supermarketcustombox">
         <?php  foreach ($superMarketAttributes as $key=>$SMBrand):
             ?>

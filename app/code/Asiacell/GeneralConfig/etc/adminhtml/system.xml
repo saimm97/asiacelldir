@@ -78,6 +78,38 @@
                     <comment>To find category id, go to Catalog > Category > Sim Purchase > Yooz Sim.</comment>
                 </field>
             </group>
+            <group id="sim_swap" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Sim Swap Tab</label>
+                <field id="sim_swap_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Sim Swap Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Sim Purchase > Sim Swap.</comment>
+                </field>
+            </group>
+        </section>
+        <section id="asiacell_menu_configuration" translate="label" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Menu Configuration</label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_GeneralConfig::menu_configuration_tab</resource>
+            <group id="menu_settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Category Menu Settings</label>
+                <field id="asiamall_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Asiamall Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Asiamall.</comment>
+                </field>
+                <field id="mobile_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Mobile Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Asiamall > Mobile.</comment>
+                </field>
+                <field id="super_market_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Super Market Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Asiamall > Super Market.</comment>
+                </field>
+            </group>
         </section>
     </system>
 </config>

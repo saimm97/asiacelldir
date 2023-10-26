@@ -12,8 +12,7 @@
     $storeManager = $objectManager->get('Magento\Store\Model\StoreManagerInterface');
     $store = $objectManager->get('Magento\Framework\Locale\Resolver');
     $local = $store->getLocale();
-    $simSwap=$escaper->escapeHtml(__('SIM SWAP'));
-$userContext = $objectManager->get('Magento\Framework\App\Http\Context');
+    $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $isLoggedIn = $userContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
     if($isLoggedIn) { ?>
         <input type="hidden" name="iscustomerlogin" id="iscustomerlogin" value="1" />
@@ -72,6 +71,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
     $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+    $simSwapCatId = $generalConfigHelper->getSimSwapCategoryId();
 ?>
 
 <aside role="dialog" id="lock-number-modal" class="modal-popup confirm" data-role="modal" data-type="popup" tabindex="0" style="z-index: 902;">
@@ -123,16 +123,15 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     $isVat = $sCategory['productData']['vat']?$sCategory['productData']['vat']:false; */
                 ?>
                     <div class="spcat_content<?= $activeCls; ?> tab" data-id="tab<?= $sCategory['id'] ?>">
-                        <?php if ($sCategory['name'] == "Sim Swap"){ ?>
+                        <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
                             <div class="sim-swap-header row col-xl-14 mx-auto">
-                                <h1><?= __("SIM SWAP") ?></h1>
-                                <p class="sim-swap-desc"><?= __("Now! Asiacell customers can replace their SIM if they need to, easily via Asiacell E-shop for only")?> 3,000 IDQ <?= __("through delivery service from Asiacell for limited fees.") ?></p>
+                                <h1><?= strtoupper(__($sCategory['name'])); ?></h1>
+                                <p class="sim-swap-desc"><?= $sCategory['description'] ?></p>
                             </div>
-                        <?php }
-                        ?>
+                        <?php endif ?>
                         <div class="d-flex">
                             <div class="row col-xl-10 mx-auto justify-content-between choosnumbercount cat_pro_details">
-                                <?php if ($sCategory['name'] ==  $block->escapeHtml(__('Sim Swap'))): ?>
+                                <?php if ($sCategory['id'] ==  $generalConfigHelper->getSimSwapCategoryId()): ?>
                                     <?= $this->getLayout()->createBlock("Asiacell\SimPurchase\Block\SimSwap")->setTemplate("Asiacell_SimPurchase::simswap.phtml")->toHtml(); ?>
                                 <?php else: ?>
                                     <div class = "col-xl-7 leftsectiondata">
@@ -643,13 +642,11 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 $('#mobile_number').prop('disabled', false);
             }
             $(document).on('click','.spcat_title',function (){
-                var text=$(this).text();
-                var text=text.trim();
                 var choosnumbercount = $('.choosnumbercount.cat_pro_details');
-
-
-                var text2=`<?php echo $simSwap?>`;
-                if(text.toUpperCase()==text2)
+                var tabId = $(this).find("a:first").attr("id");
+                var categoryId = `<?php echo $simSwapCatId?>`
+                var condition = 'tab' + categoryId;
+                if(tabId == condition)
                 {
                     showSimSwapOrderSummary();
                     choosnumbercount.removeClass('col-xl-10').addClass('col-xl-8');
@@ -1240,7 +1237,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
          $('#swap-submit').click(function() {
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
-             $('.civilIdFormatError').hide();
              $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
@@ -1275,13 +1271,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
              }else{
                  $('.swapNumberEmptyError').show();
                  simswapValidationError = 1;
-             }
-
-             if(civilId != ""){
-                 if(/\D/.test(civilId)) {
-                     $('.civilIdFormatError').show();
-                     simswapValidationError = 1;
-                 }
              }
 
              if($('#home-delivery').is(':checked') && $('#add-new-address').is(':checked')){

@@ -1,8 +1,8 @@
 <div class="tab-menu toptabcount sim-device">
     <?php
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-    $filterIdBlock = $objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
-    $categoryId = $filterIdBlock->getId($block->escapeHtml(__('Mobile')));
+    $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+    $categoryId = $generalConfigHelper->getMobileCategoryid();
 
     // Get the current URL
     $currentUrl = $block->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
