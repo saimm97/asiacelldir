@@ -159,9 +159,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         return $subcats;
     }
 
-    public function getAsiacellProductsSubCats($catName)
+    public function getAsiacellProducts($catId)
     {
-        $catId = $this->getCatId($catName);
         $asiacellProducts = [];
         if($catId != '')
         {
@@ -202,13 +201,6 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         $productData["description"] = $pDescription;
         $productData["sku"] = $product->getSku();
         return $productData;
-    }
-
-    public function getCatId($catName){
-        $categoryCollection = $this->categoryCollectionFactory->create();
-        $categoryCollection->addAttributeToFilter('name', $catName);
-        $categoryCollection->setPageSize(1);
-        return $categoryCollection->getFirstItem()->getId();
     }
 
     public function getProductImageUrl($pId){

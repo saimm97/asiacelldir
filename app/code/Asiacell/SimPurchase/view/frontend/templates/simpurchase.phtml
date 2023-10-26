@@ -14,6 +14,8 @@
     $local = $store->getLocale();
     $userContext = $objectManager->get('Magento\Framework\App\Http\Context');
     $isLoggedIn = $userContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
+    $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
+
     if($isLoggedIn) { ?>
         <input type="hidden" name="iscustomerlogin" id="iscustomerlogin" value="1" />
     <?php }else{ ?>
@@ -50,7 +52,7 @@
     $customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
 
     $subcats = $block->getSimPurchaseSubCats();
-    $asiacellProducts = $block->getAsiacellProductsSubCats($block->escapeHtml(__('Asiacell Products')));
+    $asiacellProducts = $block->getAsiacellProducts($generalConfigHelper->getAsiacellProductCatId());
    $currencyCode = $block->getCurrencyCode();
 $configPath = 'carriers';
 $carrierConfig = $scopeConfig->getValue($configPath, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
@@ -70,7 +72,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
 
      $reservationFeeWithCurrency=$priceHelper->currency($reservationFee, true, false);
     $reservationFeeWithoutCurrency=$currency->format($reservationFeeWithCurrency, ['display'=>\Zend_Currency::NO_SYMBOL], false);
-    $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
     $simSwapCatId = $generalConfigHelper->getSimSwapCategoryId();
 ?>
 
@@ -469,7 +470,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                                             <span class="price">
                                                                 <?php
                                                                   if ($asiacellProduct['sku'] == 'online-payment-recharge'){
-                                                                      echo $block->escapeHtml(__('Recharge or Bill Payment'));
+                                                                      echo $block->escapeHtml(__('Recharge/Pay Bill'));
                                                                   }else{
                                                                       echo $formattedApProductPrice;
                                                                   }
@@ -493,6 +494,9 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         </div>
                     </div>
                     <?php $i++; } ?>
+                <div class="latest-device-block-container">
+                    <?php echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('get-your-latest-device-homepage')->toHtml();?>
+                </div>
             </div>
 
 

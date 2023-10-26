@@ -15749,7 +15749,7 @@ Select Delivery Shop,دوکانی پێشاندن هەڵبژێرە
 Select Delivery District,ناوچەی پێشاندان هەڵبژێرە
 DOCUMENTS VERIFICATION,پشووکەکانی پشکیندن
 Upload documents to purchase this order,بەرزکردنی بەلگەکان بۆ خریدنی ئەم فەرمانە
-allowed file type (pdf,doc,xls) 2Mb,جۆری پەڕگەی پێڕستراو (pdf, doc, xls) 2Mb
+"allowed file type (pdf,doc,xls) 2Mb","جۆری پەڕگەی پێڕستراو (pdf, doc, xls) 2Mb"
 Upload,بارکردن
 Confirm,پشتیوانی بکە
 Number,ژمارەی مۆبایل
@@ -16019,3 +16019,12 @@ Computer,کۆمپیوتەر
 "Purpose","مەبەست"
 "brands","براندەکان"
 "Civil/Passport","سڤيل / گه‌ڤاره‌ سه‌ير"
+"LAUNCHED !!! PRE ORDER","ئاراستەی !!! پێشخستنی پێشخراو"
+"Share your details","زانیاریەکانی خۆت بڕوانە"
+"Select the Product","کاچێک هەڵبژێرە"
+"Show Interest","بزانەیەکی نیشانبدە"
+"Please select the Product","تکایە کاچێک هەڵبژێرە"
+"Browse All","هەموو بگه‌رێ"
+"You may also like","تۆ ئەوەمزە هەڵبژێکرێیت"
+"Get your latest device from our eShop","بەرهەمی جیاکەکانتان وەکوو جاچ لە ماڵپەڕی ئۆنڵاینی ما"
+"With free delivery!","بە گونجای پێشکراو!"

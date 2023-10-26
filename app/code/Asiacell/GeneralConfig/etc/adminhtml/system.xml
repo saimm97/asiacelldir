@@ -104,6 +104,11 @@
                     <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
                     <comment>To find category id, go to Catalog > Category > Asiamall > Mobile.</comment>
                 </field>
+                <field id="asiacell_products_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Asiacell Products Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Asiamall > Asiacell Products.</comment>
+                </field>
                 <field id="super_market_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Super Market Category Id</label>
                     <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
