@@ -9,6 +9,7 @@ use Magento\Framework\View\Result\PageFactory;
 use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Webkul\Otp\Api\OtpRepositoryInterface;
+use Magento\Customer\Model\CustomerFactory;
 
 class Validateotp extends Action
 {   
@@ -62,6 +63,7 @@ class Validateotp extends Action
         \Magento\Customer\Model\Customer $customer,
         OtpRepositoryInterface $otpRepositoryInterface,
         \Webkul\Marketplace\Helper\Data $helperData,
+        CustomerFactory $customerModelFactory,
         \Magento\Customer\Model\Session $customerSession)
     {
  
@@ -75,6 +77,7 @@ class Validateotp extends Action
         $this->customerFactory = $customerFactory;
         $this->helperData = $helperData;
         $this->otpRepositoryInterface = $otpRepositoryInterface;
+        $this->customerModelFactory = $customerModelFactory;
         parent::__construct($context);
     }
  
@@ -89,7 +92,8 @@ class Validateotp extends Action
          $country_code = $this->getRequest()->getPost('country_code'); 
          $is_vendor= $this->getRequest()->getPost('vendor'); 
          $cmobile_number =  $mobile_number;
-         
+        $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile_number)->load()->getFirstItem(); 
+        $coll=$collection->getData(); 
          $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); //echo "<pre>"; print_r($otpData->getData()); exit();
             if (is_array($otpData->getData() && count($otpData->getData()))) {
                 $updated_at = $otpData->getUpdatedAt(); 
@@ -98,6 +102,14 @@ class Validateotp extends Action
                 if ($otpData->getOtp() == $otp) {  
                     if (strtotime($newTime) >= strtotime($today)) {
                         try {
+                        if ($coll) {
+                        $customer = $this->customer; 
+                            if ($websiteId) {
+                                $customer->setWebsiteId($websiteId);
+                            }
+                           $customer->loadByEmail($coll['email']);
+                           $this->otpExpire($customer); 
+                        }
                             $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
                         } catch (\Exception $e) {
                             $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
@@ -113,9 +125,7 @@ class Validateotp extends Action
 
                 }
             } else {
-                $collection=$this->customerFactory->create()->addAttributeToSelect("*")
-                ->addAttributeToFilter("mobile_number", $mobile_number)->load()->getFirstItem(); 
-                $coll=$collection->getData();  
+ 
                 if (is_array($coll) && !empty($coll)) { 
                      $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
                 }else{
@@ -160,8 +170,9 @@ class Validateotp extends Action
                 }
     }
     public function checkOtp($customer, $customerOtp, $otp)
-    {
-        if ($customerOtp == $otp) {
+    {   
+        if ($customerOtp == $otp && $customer->getOtpExpired() != 1) {
+            $this->otpExpire($customer); 
             $this->_customerSession->setCustomerAsLoggedIn($customer);
             $result = ['error' => false,'newcustomer'=>'false', 'success' => true, 'cname' => $customer->getFirstname(),'message' => __('Login Successfull')];
        }else{
@@ -195,6 +206,19 @@ class Validateotp extends Action
                 }
             }
         }
+    }
+    public function otpExpire($customer)
+    {
+            $websiteId = $this->storeManager->getStore()->getWebsiteId();
+            // load customer info by email
+            $updatedCustomer = $this->customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($customer->getEmail());
+            $firstname=$updatedCustomer->getFirstname();
+            $updatedCustomer->setFirstname($firstname); 
+            $customerDataModel = $updatedCustomer->getDataModel();
+            $customerDataModel->setCustomAttribute('otp_expired', 1);
+            $updatedCustomer->updateData($customerDataModel);
+            $updatedCustomer->save();
+
     }
     
 
