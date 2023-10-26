@@ -24,12 +24,12 @@
             </div>-->
             <fieldset class="fieldset">
                 <div class="form-floating first_name">
-                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
-                    <label class="label" for="first_name"><span><?= $block->escapeHtml(__('First name')) ?></span></label>
+                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
+                    <label class="label" for="first_name"><span><?= $block->escapeHtml(__('First Name')) ?></span></label>
                 </div>
                 <div class="form-floating last_name">
-                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" />
-                    <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last name')) ?></span></label>
+                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" />
+                    <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last Name')) ?></span></label>
                 </div>
                 <div class="form-floating email">
                     <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true}" />
@@ -89,7 +89,7 @@
                                     <div class="pro_select product-item-actions">
                                         <div class="actions-primary">
                                             <a href="javascript:void(0);" class="select_pre_product" data-product-name="<?= $product->getName(); ?>" data-product-sku="<?= $product->getSku(); ?>">
-                                                <?= $block->escapeHtmlAttr(__('Show Intrest')) ?>
+                                                <?= $block->escapeHtmlAttr(__('Show Interest')) ?>
                                             </a>
                                         </div>
                                     </div>

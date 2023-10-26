@@ -15781,7 +15781,7 @@ Select Delivery District,اختر منطقة التسليم
 Select Delivery Shop,اختر متجر التسليم
 DOCUMENTS VERIFICATION,الوثائق التحقق
 Upload documents to purchase this order,تحميل المستندات لشراء هذا الطلب
-allowed file type (pdf,doc,xls) 2Mb,نوع الملف المسموح به (pdf,doc,xls) 2Mb
+"allowed file type (pdf,doc,xls) 2Mb","نوع الملف المسموح به (pdf,doc,xls) 2Mb"
 Upload,تحميل
 Confirm,تأكيد
 Number,الرقم
@@ -16007,3 +16007,12 @@ You already locked this vanity number,أنت بالفعل قفل هذا الرق
 "Purpose","غرض"
 "brands","العلامات التجارية"
 "Civil/Passport","المدني / جواز السفر"
+"LAUNCHED !!! PRE ORDER","أُطلقت!! ! أمر قبل"
+"Share your details","شارك بياناتك"
+"Select the Product","اختر المنتج"
+"Show Interest","إظهار الاهتمام"
+"Please select the Product","يرجى اختيار المنتج"
+"Browse All","تصفح الكل"
+"You may also like","قد تحب أيضا"
+"Get your latest device from our eShop","احصل على أحدث جهازك من متجرنا الإلكتروني"
+"With free delivery!","بە گونجای پێشکراو!"
