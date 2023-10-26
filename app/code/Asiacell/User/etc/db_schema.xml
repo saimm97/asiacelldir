@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+   <table name="check_otp" resource="default" engine="innodb" comment="Check OTP Limit">
+      <column xsi:type="int" name="check_otp_id" padding="10" unsigned="false" nullable="false" identity="true" comment="ID" />
+      <column xsi:type="varchar" name="mobile_numer" nullable="false" length="20" comment="MISIDN Number" />
+      <column xsi:type="int" name="otp" padding="5" unsigned="true" nullable="false" comment="OTP"/>
+      <column xsi:type="smallint" name="limit_sent" padding="3" unsigned="true" nullable="false" comment="Limit Sent"/>
+      <column xsi:type="smallint" name="sent_sms" padding="3" unsigned="true" nullable="false" comment="Sent SMS"/>
+      <column xsi:type="varchar" name="address_ip" nullable="false" length="255" comment="Server IP" />
+      <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Creation Time"/>
+      <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+      <constraint xsi:type="primary" referenceId="PRIMARY">
+         <column name="check_otp_id" />
+      </constraint>
+   </table>
+</schema>
