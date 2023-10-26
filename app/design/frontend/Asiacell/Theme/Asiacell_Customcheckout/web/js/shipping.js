@@ -914,9 +914,14 @@ define([
         },
 
         isOtherVendor: function () {
-            console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
-            return $.localStorage.get('isOtherVendor');
-            //return $.cookie('is_other_vendor');
+            //console.log("IS OTHER VENDOR", $.localStorage.get('isOtherVendor'));
+            if ($.cookie('vendor_cookie_for_delivery_shop') == 'vendor_cookie_for_delivery_shop') {
+                console.log("Cookie is set");
+                return $.cookie('is_other_vendor');
+            } else {
+                console.log("Cookie is not set");
+                return $.localStorage.get('isOtherVendor');
+            }
         }
     });
 });

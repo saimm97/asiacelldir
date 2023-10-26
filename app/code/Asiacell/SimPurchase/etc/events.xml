@@ -9,12 +9,12 @@
     <event name="sales_model_service_quote_submit_before">
         <observer name="additional_options_quote_to_order" instance="Asiacell\SimPurchase\Observer\QuoteToOrderItemAdditionalOptions" />
     </event>
-    <!-- <event name="checkout_onepage_controller_success_action">
+    <event name="checkout_onepage_controller_success_action">
         <observer name="deliveryRequest" instance="Asiacell\SimPurchase\Observer\DeliveryRequestObserver" />
     </event>
     <event name="checkout_submit_before">
         <observer name="numberReservation" instance="Asiacell\SimPurchase\Observer\NumberReservationObserver" />
-    </event> -->
+    </event>
     <!-- <event name="checkout_cart_product_add_before">
         <observer name="lock_number" instance="Asiacell\SimPurchase\Observer\LockNumberObserver" />
     </event> -->
