@@ -16,7 +16,7 @@
 $selectedFilter = $block->getRequest()->getParam('product_list_dir');
 ?>
 
-<div class="toolbar-sorter sorter sorter-container">
+<div class="toolbar-sorter sorter sorter-container d-flex">
     <label class="sorter-label" for="sorter"><?= $block->escapeHtml(__('Price Sorting')) ?></label>
     <select id="price-filter-dropdown" name="dropdown" class="sorter-dropdown">
         <option value="default" class="sorter-opt sorter-default-opt"></option>
