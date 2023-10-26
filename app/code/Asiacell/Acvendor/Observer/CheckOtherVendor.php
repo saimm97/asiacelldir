@@ -59,6 +59,7 @@ class CheckOtherVendor implements ObserverInterface
             }
         }
 
+        setcookie("vendor_cookie_for_delivery_shop", "vendor_cookie_for_delivery_shop");
         if ($isOtherVendor) {
             setcookie("is_other_vendor", true);
         } else {

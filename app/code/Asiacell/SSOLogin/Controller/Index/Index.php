@@ -108,7 +108,7 @@ class Index extends \Magento\Framework\App\Action\Action
 
             $headersData = getallheaders();
             if (isset($headersData['msisdn']) && $headersData['msisdn'] != '') {
-                $mobile = $headersData['msisdn'];
+                $mobile = @mb_substr($headersData['msisdn'], -10);
                 $loginToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
             } else {
                 $this->messageManager->addErrorMessage(
