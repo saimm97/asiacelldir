@@ -40,6 +40,8 @@ class GeneralConfig extends AbstractHelper
 
     const MOBILE_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/mobile_category_id';
 
+    const ASIACELL_PRODUCTS_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiacell_products_category_id';
+
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
 
     /**
@@ -247,9 +249,16 @@ class GeneralConfig extends AbstractHelper
         return $this->scopeConfig->getValue(self::MOBILE_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
+    /**
+     * Return the Asiacell products Category Id
+     */
+    public function getAsiacellProductCatId()
+    {
+        return $this->scopeConfig->getValue(self::ASIACELL_PRODUCTS_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
 
     /**
-     * Return the Mobile Category Id
+     * Return the Super market Category Id
      */
     public function getSuperMarketCategoryId()
     {
