@@ -124,7 +124,7 @@ class Generateotp extends Action
         }
     }
     public function generateOtpLocally($mobilenumber, $resend,$mobile_number,$password)
-    {
+    {   
         if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
             $coll=$collection->getData();
@@ -136,6 +136,7 @@ class Generateotp extends Action
                     $updatedCustomer->setFirstname($firstname); 
                     $customerDataModel = $updatedCustomer->getDataModel();
                     $customerDataModel->setCustomAttribute('customer_otp', $password);
+                    $customerDataModel->setCustomAttribute('otp_expired', 0);
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
                 if ($resend == 1) {
