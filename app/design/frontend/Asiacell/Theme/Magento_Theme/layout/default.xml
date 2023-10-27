@@ -109,5 +109,10 @@
 <!--        <referenceBlock name="form.subscribe" remove="true" />-->
         <move element="copyright" destination="footer_copyright_contacts" after="footer_contacts_links" />
         <!-- Footer -->
+         <referenceContainer name="logo" remove="true" />
+         <referenceContainer name="footer-container" remove="true" /> 
+         <referenceContainer name="footer" remove="true" /> 
+         <referenceContainer name="header.panel" remove="true" />
+         
     </body>
 </page>
