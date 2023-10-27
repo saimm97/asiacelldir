@@ -12246,7 +12246,6 @@ Usage limit enforced for logged in customers only.,module,Magento_SalesRule
 "All Websites","All Websites",module,Magento_Search
 "    All Store Views","    All Store Views",module,Magento_Search
 "All Store Views","All Store Views",module,Magento_Search
-"Search entire store here...","Search entire store here...",module,Magento_Search
 "There are no search terms available.","There are no search terms available.",module,Magento_Search
 "Search Engine","Search Engine",module,Magento_Search
 "CSV","CSV",module,Magento_Search
@@ -16028,3 +16027,4 @@ Computer,کۆمپیوتەر
 "You may also like","تۆ ئەوەمزە هەڵبژێکرێیت"
 "Get your latest device from our eShop","بەرهەمی جیاکەکانتان وەکوو جاچ لە ماڵپەڕی ئۆنڵاینی ما"
 "With free delivery!","بە گونجای پێشکراو!"
+"Search entire store here...","لەم فرۆشگاهەی تۆماربکەن..."
