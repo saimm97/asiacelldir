@@ -171,7 +171,7 @@ class Validateotp extends Action
     }
     public function checkOtp($customer, $customerOtp, $otp)
     {   
-        if ($customerOtp == $otp && $customer->getOtpExpired() != 1) {
+        if ($customerOtp == $otp && $customer->getOtpExpire() != 1) {
             $this->otpExpire($customer); 
             $this->_customerSession->setCustomerAsLoggedIn($customer);
             $result = ['error' => false,'newcustomer'=>'false', 'success' => true, 'cname' => $customer->getFirstname(),'message' => __('Login Successfull')];
@@ -215,7 +215,7 @@ class Validateotp extends Action
             $firstname=$updatedCustomer->getFirstname();
             $updatedCustomer->setFirstname($firstname); 
             $customerDataModel = $updatedCustomer->getDataModel();
-            $customerDataModel->setCustomAttribute('otp_expired', 1);
+            $customerDataModel->setCustomAttribute('otp_expire', 1);
             $updatedCustomer->updateData($customerDataModel);
             $updatedCustomer->save();
 

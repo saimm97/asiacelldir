@@ -16,7 +16,7 @@ use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
 
-class AddOtpExpiredCustomerAttribute implements DataPatchInterface, PatchRevertableInterface
+class AddOtpExpireCustomerAttribute implements DataPatchInterface, PatchRevertableInterface
 {
 
     /**
@@ -66,12 +66,12 @@ class AddOtpExpiredCustomerAttribute implements DataPatchInterface, PatchReverta
         
         $customerSetup->addAttribute(
             Customer::ENTITY,
-            'otp_expired',
+            'otp_expire',
             [
-                'label' => 'otp_expired',
+                'label' => 'Otp Expire',
                 'input' => 'boolean',
                 'type' => 'int',
-                'source' => '',
+                'source' => 'Magento\Eav\Model\Entity\Attribute\Source\Boolean',
                 'required' => false,
                 'position' => 333,
                 'visible' => true,
@@ -84,7 +84,7 @@ class AddOtpExpiredCustomerAttribute implements DataPatchInterface, PatchReverta
             ]
         );
         
-        $attribute = $customerSetup->getEavConfig()->getAttribute(Customer::ENTITY, 'otp_expired');
+        $attribute = $customerSetup->getEavConfig()->getAttribute(Customer::ENTITY, 'otp_expire');
         $attribute->addData([
             'used_in_forms' => [
                 'adminhtml_customer'
@@ -105,7 +105,7 @@ class AddOtpExpiredCustomerAttribute implements DataPatchInterface, PatchReverta
         $this->moduleDataSetup->getConnection()->startSetup();
         /** @var CustomerSetup $customerSetup */
         $customerSetup = $this->customerSetupFactory->create(['setup' => $this->moduleDataSetup]);
-        $customerSetup->removeAttribute(\Magento\Customer\Model\Customer::ENTITY, 'otp_expired');
+        $customerSetup->removeAttribute(\Magento\Customer\Model\Customer::ENTITY, 'otp_expire');
 
         $this->moduleDataSetup->getConnection()->endSetup();
     }

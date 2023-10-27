@@ -149,6 +149,7 @@ class Generateotp extends Action
                     $updatedCustomer->setFirstname($firstname); 
                     $customerDataModel = $updatedCustomer->getDataModel();
                     $customerDataModel->setCustomAttribute('customer_otp', $password);
+                    $customerDataModel->setCustomAttribute('otp_expire', 0);
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
                 if ($resend == 1) {
