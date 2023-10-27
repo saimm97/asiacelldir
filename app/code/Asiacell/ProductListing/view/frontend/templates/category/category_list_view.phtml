@@ -104,8 +104,7 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
                 endif ?>
 
                 <?php if ($brand->getData()["label"] == $block->escapeHtml(__("All"))): ?>
-
-                    <a href="<?php echo $block->getBaseUrl() . 'asiamall-cat.html' ?>">
+                    <a href="<?php echo $block->getBaseUrl() . 'asiamall-cat.html?cat=' . $generalConfigHelper->getMobileCategoryId() ?>">
                         <h3><?= $block->escapeHtml(__('All Phones')) ?></h3>
                     </a>
                 <?php else: ?>
