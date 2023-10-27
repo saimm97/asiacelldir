@@ -11,6 +11,7 @@ use Magento\Store\Model\StoreManagerInterface;
 use Webkul\Otp\Api\OtpRepositoryInterface;
 use Webkul\Otp\Api\Data\OtpInterface;
 use Magento\Customer\Model\CustomerFactory;
+use Magento\Framework\App\ResourceConnection;
 
 class Resetotp extends Action
 {
@@ -46,6 +47,7 @@ class Resetotp extends Action
     protected $_customerRepositoryInterface;
     protected $otpRepositoryInterface;
     protected $otpInterface;
+    protected $resourceConnection;
     /**
      * View constructor.
      * @param Context $context
@@ -63,6 +65,7 @@ class Resetotp extends Action
         \Magento\Customer\Model\Customer $customer,
         \Magento\Customer\Model\Session $customerSession,
         CustomerFactory $customerModelFactory,
+        ResourceConnection $resourceConnection,
         OtpRepositoryInterface $otpRepositoryInterface,
         OtpInterface $otpInterface)
     {
@@ -79,6 +82,7 @@ class Resetotp extends Action
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
         $this->otpRepositoryInterface = $otpRepositoryInterface;
         $this->otpInterface = $otpInterface;
+        $this->resourceConnection = $resourceConnection;
         parent::__construct($context);
     }
 
@@ -139,7 +143,6 @@ class Resetotp extends Action
                     $updatedCustomer->setFirstname($firstname); 
                     $customerDataModel = $updatedCustomer->getDataModel(); 
                     $customerDataModel->setCustomAttribute('customer_otp', $password);
-                    $customerDataModel->setCustomAttribute('otp_expired', 1);
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
                     
@@ -176,18 +179,18 @@ class Resetotp extends Action
                 $ipaddress = $_SERVER['REMOTE_ADDR'];
                 $sql1 = "SELECT check_otp_id, created_at, updated_at,TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM check_otp WHERE mobile_numer=" . $mobilenumber ."";
                 $difftime = $connection->fetchAll($sql1);
-                $limit = (int)$data['limit_sent'];
+                $limit = $data['limit_sent'];
                 $minute = $difftime[0]['difference']; 
                 $day = FLOOR($minute/1440);
                 if($minute<=60 || $limit <5){
-                    $limit = (int)$data['limit_sent']+1;
+                    $limit = $data['limit_sent']+1;
                     $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
                     $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
                          where mobile_numer = ".$mobilenumber."";
                     $connection->query($sql);
                     return $jsonArray = ['error' => ''];
                 }else if($day< 1 || $limit <15){
-                    $limit = (int)$data['limit_sent']+1;
+                    $limit = $data['limit_sent']+1;
                     $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
                     $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
                          where mobile_numer = ".$mobilenumber."";
