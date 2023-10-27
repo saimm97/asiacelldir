@@ -98,7 +98,7 @@ class Generateotp extends Action
     {
         try {
             $countrycode = $this->getRequest()->getPost('countrycode');
-            $mobilenumber = 7712365478; //$this->getRequest()->getPost('cmobilenumber');
+            $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
             $password = rand(1000, 9999);
@@ -185,18 +185,17 @@ class Generateotp extends Action
         $connection = $this->resourceConnection->getConnection();
         // $table is table name
         $tableName = $connection->getTableName('check_otp');
-        $query = "Select * FROM `" . $tableName . "` WHERE mobile_numer=" . $mobilenumber ."";
-        $result = $connection->fetchAll($query);
+       $query = "Select * FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' ";
+        $result = $connection->fetchAll($query); 
         if(count($result)>0){
             foreach ($result as $data){
                 $ipaddress = $_SERVER['REMOTE_ADDR'];
                 $sql1 = "SELECT check_otp_id, created_at, updated_at,TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM check_otp WHERE mobile_numer=" . $mobilenumber ."";
                 $difftime = $connection->fetchAll($sql1);
-                echo 'dd'.$limit = $data['limit_sent'];
-                echo '<br>';
-                echo $minute = $difftime[0]['difference']; 
-                echo '<br>';
-                echo $day = FLOOR($minute/1440); 
+                //echo "<pre>";print_r($difftime);exit;
+                $limit = (int)$data['limit_sent'];
+                $minute = (int)$difftime[0]['difference']; 
+                $day = FLOOR($minute/1440); 
                 if($limit < 5 && $minute<=60 ){
                     $limit = $data['limit_sent']+1;
                     $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
