@@ -17,20 +17,22 @@ define([
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
 
-        $('#email').on('keyup', function() {
-            if($(this).val().length == 0) {
+        $('#email').on('keyup', function(e) {
+            if($(this).val().length === 0 || e.keyCode == 8 || e.keyCode == 46) {
                 $(".otp-send").hide();
+                $(".display").hide();
                 $('.d-block .iti__flag-container').css('display', 'none');
+                $(".reg-link").html('');  $(".new-customer").show();
             }
         });
         $(document).on("keyup", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            if ( inputValue.length == 0){ $(".reg-link").html(''); $(".display").hide(); $(".new-customer").show();}
+            
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
                 if(inputValue!='') {
                     $(".number-hint").addClass('d-none')
-                }
+                } $(".otp-send").hide();
                 console.log("email"); $(".reg-link").html('');
                 $('.d-block .iti__flag-container').css('display', 'none');
                 $('#mobile-main').css('display', 'none');
@@ -84,6 +86,7 @@ define([
                     $('#login-label').html($.mage.__('MOBILE NUMBER')).css('color', 'black');
                     $('#email').css('border', '');
                     $('#email').attr('type', 'tel');
+                    $(".display").hide();$(".otp-send").show();
                     /*country flag select start*/
                     var countryCodeValue=$("#country_code").val();
                     var input = document.querySelector("#email");
@@ -95,7 +98,7 @@ define([
                     /*ends*/
                     //$(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
-                    $("#error").hide();$(".display").hide();$(".otp-send").show();
+                    $("#error").hide();
 
                 }
                 if ($(".number-hint").hasClass("d-none")) {
@@ -260,6 +263,7 @@ define([
 
         }
         function checkCustomer(inputValue){
+            $('body').trigger('processStart');
             $.ajax({
                 method:"POST",
                 url: customerCheckUrl,
@@ -267,6 +271,7 @@ define([
                 data:{emailId:inputValue},
                 success: function(data){
                     console.log(data);
+                    $('body').trigger('processStop'); 
                     if (data.customer != true) {
                         $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);
                         if (data.newcustomer == 'true') {
