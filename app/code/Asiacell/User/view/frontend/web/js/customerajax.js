@@ -99,7 +99,6 @@ define([
                     //$(".iti__flag.iti__iq").css("display", "none");
                     $(".error").html(""); /*$(".register").hide();$(".new-customer").show();*/
                     $("#error").hide();
-
                 }
                 if ($(".number-hint").hasClass("d-none")) {
                     $(".number-hint").removeClass("d-none");
