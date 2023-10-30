@@ -229,6 +229,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         $responseData[$key]['class_id'] = $number->CLASS_ID;
                         $responseData[$key]['price'] = $number->PRICE;
                         $responseData[$key]['reservation_price'] = $number->RESERVATION_FEE;
+                        $responseData[$key]['secreate_price'] = $this->_generalConfigHelper->encodePrice("$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE");
                     }
                 }
             }    

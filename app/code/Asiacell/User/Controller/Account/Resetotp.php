@@ -12,6 +12,7 @@ use Webkul\Otp\Api\OtpRepositoryInterface;
 use Webkul\Otp\Api\Data\OtpInterface;
 use Magento\Customer\Model\CustomerFactory;
 use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 class Resetotp extends Action
 {
@@ -48,6 +49,7 @@ class Resetotp extends Action
     protected $otpRepositoryInterface;
     protected $otpInterface;
     protected $resourceConnection;
+    protected $timezoneInterface;
     /**
      * View constructor.
      * @param Context $context
@@ -67,6 +69,7 @@ class Resetotp extends Action
         CustomerFactory $customerModelFactory,
         ResourceConnection $resourceConnection,
         OtpRepositoryInterface $otpRepositoryInterface,
+        TimezoneInterface $timezoneInterface,
         OtpInterface $otpInterface)
     {
 
@@ -83,6 +86,7 @@ class Resetotp extends Action
         $this->otpRepositoryInterface = $otpRepositoryInterface;
         $this->otpInterface = $otpInterface;
         $this->resourceConnection = $resourceConnection;
+        $this->timezoneInterface = $timezoneInterface;
         parent::__construct($context);
     }
 
@@ -173,24 +177,47 @@ class Resetotp extends Action
         $connection = $this->resourceConnection->getConnection();
         // $table is table name
         $tableName = $connection->getTableName('check_otp');
+        $ipaddress = $_SERVER['REMOTE_ADDR'];  
+        
+        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE address_ip = '" . $ipaddress ."' ORDER BY `check_otp_id` DESC";
+        $result = $connection->fetchAll($query);
+        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 5 && $firstLimit <=2){
+            $message = __("Exceeded otp sent limit");
+            return $jsonArray = ['error' => $message];
+        }
+        
+        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' ORDER BY `check_otp_id` DESC";
+        $result = $connection->fetchAll($query);
+        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 3 && $firstLimit <=2){
+            $message = __("Exceeded otp sent limit");
+            return $jsonArray = ['error' => $message];
+        }
+
+        $ipaddress = $_SERVER['REMOTE_ADDR'];
+        $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
+        $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at)
+        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."')";
+        $connection->query($sql);
+        return $jsonArray = ['error' => ''];
+        
+        
+        /*
         $query = "Select * FROM `" . $tableName . "` WHERE mobile_numer=" . $mobilenumber ."";
         $result = $connection->fetchAll($query);
+
         if(count($result)>0){
-            foreach ($result as $data){
+             foreach ($result as $data){
                 $ipaddress = $_SERVER['REMOTE_ADDR'];
                 $sql1 = "SELECT check_otp_id, created_at, updated_at,TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM check_otp WHERE mobile_numer=" . $mobilenumber ."";
                 $difftime = $connection->fetchAll($sql1);
-                $limit = $data['limit_sent'];
-                $minute = $difftime[0]['difference']; 
-                $day = FLOOR($minute/1440);
-                if($minute<=60 || $limit <5){
-                    $limit = $data['limit_sent']+1;
-                    $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-                    $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
-                         where mobile_numer = ".$mobilenumber."";
-                    $connection->query($sql);
-                    return $jsonArray = ['error' => ''];
-                }else if($day< 1 || $limit <15){
+                echo 'dd'.$limit = $data['limit_sent'];
+                echo '<br>';
+                echo $minute = $difftime[0]['difference']; 
+                echo '<br>';
+                echo $day = FLOOR($minute/1440); exit;
+                if($limit < 5 && $minute<=60 ){
                     $limit = $data['limit_sent']+1;
                     $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
                     $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
@@ -201,7 +228,18 @@ class Resetotp extends Action
                     $message = __("Exceeded otp sent limit");
                     return $jsonArray = ['error' => $message];
                 }
-            }
+                if($limit < 15 && $day< 1 ){
+                    $limit = $data['limit_sent']+1;
+                    $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
+                    $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
+                         where mobile_numer = ".$mobilenumber."";
+                    $connection->query($sql);
+                    return $jsonArray = ['error' => ''];
+                }else{
+                    $message = __("Exceeded otp sent limit");
+                    return $jsonArray = ['error' => $message];
+                }
+            } 
         }else{
             $ipaddress = $_SERVER['REMOTE_ADDR'];
             $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
@@ -209,7 +247,7 @@ class Resetotp extends Action
             Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."')";
             $connection->query($sql);
             return $jsonArray = ['error' => ''];
-        }
+        }*/
 
     }
 

@@ -43,6 +43,7 @@ class GeneralConfig extends AbstractHelper
     const ASIACELL_PRODUCTS_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiacell_products_category_id';
 
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
+    const SECREATE_PRICEKEY  = '690a4fea15d64168';
 
     /**
      * @var WriterInterface
@@ -734,5 +735,20 @@ class GeneralConfig extends AbstractHelper
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));
+    }
+
+    public function encodePrice($PriceStr)
+    {
+        $PriceStr = $PriceStr.self::SECREATE_PRICEKEY;
+        $PriceStrEncode = base64_encode($PriceStr);
+        $FinalPriceEncoding = str_rot13($PriceStrEncode);
+        return $FinalPriceEncoding;
+    }
+
+    public function decodePrice($PriceStr)
+    {
+        $FinalPriceDeEncoding = str_rot13($PriceStr);
+        $FinalPriceEncoding = base64_decode($FinalPriceDeEncoding);
+        return $FinalPriceEncoding;
     }
 }

@@ -178,7 +178,15 @@ class AddPlanToCart extends Action
         $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
         $isLoggedIn = $this->httpContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
 
-        if ($this->getRequest()->isPost() && $validatePostData) {
+        $secreatePriceKey = $data['secreate_price'];
+        $decodesecreatePrice = $this->decodePrice($secreatePriceKey);
+        $secreatePriceArray = explode('#',$decodesecreatePrice);
+        $secreatePrice = explode('||', $secreatePriceArray[0]);
+        $mnumber = $secreatePrice[0];
+        $simPrice = $secreatePrice[1];
+        $reserPrice = $secreatePrice[2];
+
+        if ($this->getRequest()->isPost() && $validatePostData && $mnumber==$data['number'] && $simPrice==$data['full_price']) {
             //if ($this->formKeyValidator->validate($this->getRequest())) {
                 try {
                     $outstandingBillProductId = $this->helperData->getConfigValue(\Asiacell\Onboarding\Helper\Data::DISCOVERY_API_OUTSTANDINGBILLPRODUCTID);
@@ -384,5 +392,12 @@ class AddPlanToCart extends Action
             $validate = true;
         }
         return $validate;
+    }
+
+    public function decodePrice($PriceStr)
+    {
+        $FinalPriceDeEncoding = str_rot13($PriceStr);
+        $FinalPriceEncoding = base64_decode($FinalPriceDeEncoding);
+        return $FinalPriceEncoding;
     }
 }

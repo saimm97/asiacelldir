@@ -277,6 +277,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                     <input type="hidden" class="user-prepaid-option" name="user-prepaid-option" value='' />
                                     <input type="hidden" class="user-prepaid-option-price" name="user-prepaid-option-price" value='' />
                                     <input type="hidden" class="user-prepaid-option-full-price" name="user-prepaid-option-full-price" value='' />
+                                    <input type="hidden" class="user-prepaid-option-secreate-price" name="user-prepaid-option-secreate-price" value='' />
                                     <input type="hidden" class="user-prepaid-payment" name="user-prepaid-payment" value='' />
 
                                     <div class="number-search-container row mb-5 justify-content-center">
@@ -817,6 +818,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-price').val();
                 var selNumberFullPrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-full-price').val();
+                var selNumberSecreatePrice = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option-secreate-price').val();
                 var simPurchaseOpt = $(this).closest('.spcat_content.tab-active').find('.user-prepaid-option').val();
                 var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
 
@@ -857,7 +859,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                         displayLockNumberModal(msg);
                                         return false;
                                     } else {
-                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice, selNumberFullPrice,simtype,simPurchaseOpt);
+                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice, selNumberFullPrice,simtype,simPurchaseOpt);
                                     }
                                 }
                             });
@@ -931,6 +933,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 var selNumber = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.number-item-container.selected-number .msisdn-number').text();
                 var selNumberPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select').attr("data-price");
                 var selNumberResPriceNew = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-reservation-price').attr("data-price");
+                var selNumberSecreatePrice = $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.selected-number .toggle-number-select-secreate-price').attr("data-price");
                 var  selNumberPrice=parseInt(Number(selNumberPriceNew)* Number(rate));
                 var  selNumberResPrice=parseInt(Number(selNumberResPriceNew)* Number(rate));
                 var selNumberTotalPrice = Number(selNumberPrice) + Number(selNumberResPrice);
@@ -943,6 +946,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 $(this).closest('.spcat_content.tab-active').find('.order-total-wrapper .order-info-data.final-price').html(selNumberTotalPrice.toLocaleString("en-US")+" "+currencyCode);
                 var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-full-price').val(selNumberPrice);
+                $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-secreate-price').val(selNumberSecreatePrice);
+                
 
                 if(selectedOpt != undefined){
                     var selectedprice = '';
@@ -1092,7 +1097,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         firstNumber = numberData.msisdn;
                     }
                     if(n%itemToCombine == 1){optStrs +='<div class="item">';}
-                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-reservation" class="toggle-number-select-reservation-price" data-price="'+numberData.reservation_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
+                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-reservation" class="toggle-number-select-reservation-price" data-price="'+numberData.reservation_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-secreate" class="toggle-number-select-secreate-price" data-price="'+numberData.secreate_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
                     if(n%itemToCombine == 0){optStrs +='</div>';}
                     if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
                     n++;
@@ -1146,7 +1151,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             }
         }
 
-        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberFullPrice,simtype,simPurchaseOpt) {
+        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice,selNumberFullPrice,simtype,simPurchaseOpt) {
             $('.number-selection-confirm').attr('disabled', true);
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
@@ -1165,7 +1170,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 { name: 'sim_class_id', value: simClassId },
                 { name: 'sim_class_name', value: simClassName },
                 { name: 'pay_type', value: paytype },
-                { name: 'full_price', value: selNumberFullPrice }
+                { name: 'full_price', value: selNumberFullPrice },
+                { name: 'secreate_price', value: selNumberSecreatePrice }
             );
             if ($('.is-postpaid-user').val() == 1) {
                 postData.push({
