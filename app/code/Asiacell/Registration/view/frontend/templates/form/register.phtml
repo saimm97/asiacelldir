@@ -43,8 +43,11 @@ $cookieManager = $objectManager->get('Magento\Framework\Stdlib\CookieManagerInte
 $country_code='';
 $email='';
 $type = $this->getRequest()->getParam('type');
+if(isset($type)){  $type = strip_tags($type); }
 $validate = $this->getRequest()->getParam('validate');
+if(isset($validate)){  $validate = strip_tags($validate); }
 $logintypes=$cookieManager->getCookie('logintypes');
+if(isset($logintypes)){  $logintypes = strip_tags($logintypes); }
 if ($logintypes=='email') {
     $email=$cookieManager->getCookie('mobile');
 } else {

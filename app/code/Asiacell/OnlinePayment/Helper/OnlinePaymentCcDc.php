@@ -26,6 +26,7 @@ class OnlinePaymentCcDc extends AbstractHelper
 {
     const ONLINE_PAYMENT_ACTIVE = 'payment/online_payment_cc_dc/active';
     const ONLINE_PAYMENT_STATUS_CHECK_TIME = 'payment/online_payment_cc_dc/time_allocation';
+    const IS_DOMAIN_AVAILABLE = "payment/online_payment_cc_dc/is_domain_available";
 
     /**
      * @var \Magento\Checkout\Model\Session
@@ -165,6 +166,17 @@ class OnlinePaymentCcDc extends AbstractHelper
     {
         $timeAllocation = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_STATUS_CHECK_TIME, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $timeAllocation;
+    }
+
+    /**
+     * Is domain available
+     * 
+     * @return boolean
+     */
+    public function IsDomainAvailableForCallBackURL()
+    {
+        $isDomainAvailable = $this->scopeConfig->getValue(self::IS_DOMAIN_AVAILABLE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $isDomainAvailable;
     }
 
     public function callReservationAPI($order, $isPaymetStatusCron, $msisdn)
