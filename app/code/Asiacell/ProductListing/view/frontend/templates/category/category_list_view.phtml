@@ -131,13 +131,13 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
         <?php  foreach ($superMarketAttributes as $key=>$SMBrand):
             ?>
             <?php if ($SMBrand->getData()['value']):?>
-                <?php $activeSMBrand = ($this->getRequest()->getParam('smbrand') == $SMBrand->getData()['value']) ? 'active' : ''; ?>
+                <?php $activeSMBrand = ($this->getRequest()->getParam('supermarket_brands') == $SMBrand->getData()['value']) ? 'active' : ''; ?>
                 <div class="div1 supermarketCatContainer <?php echo $activeSMBrand ?>">
                     <?php $url = $block->getRequest()->getUriString();
                     if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
-                        $brandUrl = strtok($url, "&") . "&smbrand=" . $SMBrand->getData()['value'];
+                        $brandUrl = strtok($url, "&") . "&supermarket_brands=" . $SMBrand->getData()['value'];
                     else:
-                        $brandUrl = strtok($url, "&") . "?smbrand=" . $SMBrand->getData()['value'];
+                        $brandUrl = strtok($url, "&") . "?supermarket_brands=" . $SMBrand->getData()['value'];
                     endif ?>
 
                     <a href="<?php echo $brandUrl ?>">
@@ -148,6 +148,7 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
                         <?php if ($brandSubCat->getId()): ?>
                             <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
                             <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
+                            <div class="supermarket-cat-name"><?php echo $brandIcon['name'] ?></div>
                         <?php endif ?>
                     </a>
                 </div>
