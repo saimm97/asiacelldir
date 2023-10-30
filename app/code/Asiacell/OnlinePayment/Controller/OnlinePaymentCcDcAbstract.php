@@ -137,7 +137,7 @@ abstract class OnlinePaymentCcDcAbstract extends \Magento\Framework\App\Action\A
      * @param \Magento\Sales\Model\OrderFactory $orderFactory
      * @param \Psr\Log\LoggerInterface $logger
      * @param \Asiacell\OnlinePayment\Model\OnlinePaymentCcDc $paymentMethod
-     * @param \Asiacell\OnlinePayment\Helper\Ccavenue $checkoutHelper
+     * @param \Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc $checkoutHelper
      * @param \Magento\Quote\Api\CartManagementInterface $cartManagement
      * @param \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory
      * @param \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfigInterface

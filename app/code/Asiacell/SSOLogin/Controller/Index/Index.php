@@ -80,14 +80,16 @@ class Index extends \Magento\Framework\App\Action\Action
         $params = $this->getRequest()->getParams();
         try {
             if (!empty($params)) {
+                $this->saveLog("params");
+                $this->saveLog($params);
                 if (isset($params['autoLoginToken']) && $params['autoLoginToken'] != '') {
                     $customerToken = rtrim($params['autoLoginToken']);
                     $customerAccessToken = str_replace(" ", "+", $customerToken);
-                    /* $this->saveLog("Before Dedecrypt");
-                    $this->saveLog($customerAccessToken); */
+                    $this->saveLog("Before Dedecrypt");
+                    $this->saveLog($customerAccessToken);
                     $tokenDecrypt = $this->_ssoDataHelper->decryptCustomerLoginToken($customerAccessToken);
-                    /* $this->saveLog("After Dedecrypt");
-                    $this->saveLog($tokenDecrypt); */
+                    $this->saveLog("After Dedecrypt");
+                    $this->saveLog($tokenDecrypt);
                     $customerTokenFactory = $this->_tokenFactory->create();
                     $tokenData = $customerTokenFactory->loadByToken($tokenDecrypt);
                     if (!$tokenData->getId()) {
@@ -107,9 +109,13 @@ class Index extends \Magento\Framework\App\Action\Action
             }
 
             $headersData = getallheaders();
+            $this->saveLog("Header Enrichment Web Data");
+            $this->saveLog($headersData);
             if (isset($headersData['msisdn']) && $headersData['msisdn'] != '') {
                 $mobile = @mb_substr($headersData['msisdn'], -10);
                 $loginToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
+                $this->saveLog("loginToken");
+                $this->saveLog($loginToken);
             } else {
                 $this->messageManager->addErrorMessage(
                     __("Something went wrong. Please try again.")
@@ -125,6 +131,8 @@ class Index extends \Magento\Framework\App\Action\Action
         }
         $redirectPath = 'autologin?autoLoginToken='.$loginToken;
         $url = $this->_ssoDataHelper->getUrl($redirectPath);
+        $this->saveLog("Redirect URL");
+        $this->saveLog($url);
         return $resultRedirect->setPath($url);
     }
 

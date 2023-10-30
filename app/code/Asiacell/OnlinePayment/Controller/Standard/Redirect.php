@@ -108,8 +108,14 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $quote->setCustomerEmail($email);
         $quote->save();
 
-        $urlSuccess = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/response/';
-        $urlFail = 'https://asiacell.ihorizons.biz/online_payment_cc_db/standard/cancel/';
+        $isDomainAvailable = $this->_checkoutHelper->IsDomainAvailableForCallBackURL();
+        if ($isDomainAvailable) {
+            $urlSuccess = $this->_checkoutHelper->getUrl('online_payment_cc_db/standard/response/');
+            $urlFail = $this->_checkoutHelper->getUrl('online_payment_cc_db/standard/cancel/');
+        } else {
+            $urlSuccess = 'https://www.asiacell.com/online_payment_cc_db/standard/response/';
+            $urlFail = 'https://www.asiacell.com/online_payment_cc_db/standard/cancel/';
+        }
 
         /*$productsDescription = '';
         if (count($orderItems) === 1) {
