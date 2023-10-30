@@ -46,6 +46,10 @@
                     <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
                     <comment>Please enter valid number in minutes.</comment>
                 </field>
+                <field id="is_domain_available" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Is domain available</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
             </group>
         </section>
     </system>
