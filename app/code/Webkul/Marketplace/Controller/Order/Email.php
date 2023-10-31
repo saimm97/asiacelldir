@@ -10,35 +10,12 @@
  */
 
 namespace Webkul\Marketplace\Controller\Order;
-use Magento\Framework\App\Action\Context;
-use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
-use Magento\Framework\App\RequestInterface;
 
 /**
  * Webkul Marketplace Order Email Controller.
  */
 class Email extends \Webkul\Marketplace\Controller\Order
 {
-	protected $formKeyValidator;
-    /**
-     * Marketplace send order email to buyer controller.
-     *
-     * @return \Magento\Framework\Controller\Result\RedirectFactory
-     */
-	 
-	/*public function __construct(
-        Context $context,
-        FormKeyValidator $formKeyValidator
-    ) {
-        $this->_formKeyValidator = $formKeyValidator;
-        parent::__construct($context);
-    }
-
-    public function __construct(Context $context, FormKeyValidator $formKeyValidator, array $data = [])
-    {
-        $this->_formKeyValidator = $formKeyValidator;
-        parent::__construct($context, $data);
-    }*/
 	
     public function execute()
     {

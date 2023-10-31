@@ -178,14 +178,14 @@ class Resetotp extends Action
         // $table is table name
         $tableName = $connection->getTableName('check_otp');
         $ipaddress = $_SERVER['REMOTE_ADDR'];  
-        
+        /*
         $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE address_ip = '" . $ipaddress ."' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
         $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
         if(count($result) > 5 && $firstLimit <=2){
             $message = __("Exceeded otp sent limit");
             return $jsonArray = ['error' => $message];
-        }
+        }*/
         
         $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
