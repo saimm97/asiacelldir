@@ -40,9 +40,11 @@ use Webkul\Marketplace\Model\SellerFactory as MpSellerModel;
 use Magento\Sales\Model\Service\InvoiceService;
 use Magento\Framework\Controller\Result\JsonFactory;
 use Magento\Framework\Controller\Result\RawFactory;
+use Magento\Framework\Data\Form\FormKey\Validator;
 
 abstract class Order extends Action
 {
+	protected $formKeyValidator;
     /**
      * @var InvoiceSender
      */
@@ -278,7 +280,8 @@ abstract class Order extends Action
         \Psr\Log\LoggerInterface $logger,
         InvoiceService $invoiceService = null,
         JsonFactory $resultJsonFactory = null,
-        RawFactory $resultRawFactory = null
+        RawFactory $resultRawFactory = null,
+		 Validator $formKeyValidator = null
     ) {
         $this->_coreRegistry = $coreRegistry;
         $this->_invoiceSender = $invoiceSender;
@@ -316,6 +319,7 @@ abstract class Order extends Action
         \Magento\Framework\App\ObjectManager::getInstance()->create(JsonFactory::class);
         $this->resultRawFactory = $resultRawFactory ?:
         \Magento\Framework\App\ObjectManager::getInstance()->create(RawFactory::class);
+		$this->formKeyValidator = $formKeyValidator ?: \Magento\Framework\App\ObjectManager::getInstance()->get(Validator::class);
         parent::__construct($context);
     }
 

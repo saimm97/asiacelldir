@@ -5,6 +5,19 @@
  */
 
 /** @var \Magento\Store\Block\Switcher $block */
+
+$redirectUrl = '';
+$defaultArabicUrl = '';
+$languageCode = '';
+if (isset($_GET['lang']) && $_GET['lang'] != '') {
+    if ($_GET['lang'] == 'en') {
+        $languageCode = 'default';    
+    } else {
+        $languageCode = $_GET['lang'];
+    }
+}/*  else {
+    $languageCode = 'ar';
+} */
 ?>
 <?php if (count($block->getStores())>1) : ?>
     <?php $id = $block->getIdModifier() ? '-' . $block->getIdModifier() : '' ?>
@@ -26,6 +39,11 @@
                 <?php foreach ($block->getStores() as $_lang) : ?>
                     <?php if ($_lang->getId() != $block->getCurrentStoreId()) : ?>
                         <li class="view-<?= $block->escapeHtml($_lang->getCode()) ?> switcher-option">
+                            <?php
+                                if ($languageCode == $_lang->getCode()) {
+                                    $redirectUrl = $block->escapeUrl($block->getViewModel()->getTargetStoreRedirectUrl($_lang));
+                                }
+                            ?>
                             <a id="aren" href="<?= $block->escapeUrl($block->getViewModel()->getTargetStoreRedirectUrl($_lang)) ?>" value="<?= $block->escapeHtml($_lang->getName()) ?>">
                                 <?= $block->escapeHtml($_lang->getName()) ?>
                             </a>
@@ -36,3 +54,10 @@
         </div>
     </div>
 <?php endif; ?>
+<?php
+    if ($redirectUrl != '') {
+        $redirectUrl = $redirectUrl."?".$_SERVER['QUERY_STRING'];
+        header('Location: '.$redirectUrl);
+        exit();
+    }
+?>
