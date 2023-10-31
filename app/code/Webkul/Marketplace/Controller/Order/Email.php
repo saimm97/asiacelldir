@@ -10,16 +10,38 @@
  */
 
 namespace Webkul\Marketplace\Controller\Order;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
+use Magento\Framework\App\RequestInterface;
 
 /**
  * Webkul Marketplace Order Email Controller.
  */
 class Email extends \Webkul\Marketplace\Controller\Order
 {
+	protected $_formKeyValidator;
+    /**
+     * Marketplace send order email to buyer controller.
+     *
+     * @return \Magento\Framework\Controller\Result\RedirectFactory
+     */
+	 
+	/*public function __construct(
+        Context $context,
+        FormKeyValidator $formKeyValidator
+    ) {
+        $this->_formKeyValidator = $formKeyValidator;
+        parent::__construct($context);
+    }*/
 	
     public function execute()
     {
-		if (!$this->_formKeyValidator->validate($this->getRequest())) {
+        $formKeyValidator = \Magento\Framework\App\ObjectManager::getInstance()->get('Magento\Framework\Data\Form\FormKey\Validator');
+		$params = $this->getRequest()->getParams('form_key');
+        $form_key = isset($params['form_key'])?$params['form_key']:"";
+        $oid = isset($params['id'])?$params['id']:"";
+        $form_key2 = isset($_GET['form_key'])?$_GET['form_key']:"";
+        if (!$formKeyValidator->validate($this->getRequest())  || ($form_key != $form_key2) || $oid == "") {
 			echo "Invalid request";
             exit;
         }
