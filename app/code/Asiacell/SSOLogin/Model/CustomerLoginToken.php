@@ -123,14 +123,25 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
     public function authenticateSourceIp($headersData)
     {
         $authenticate = false;
-        if (isset($headersData['x-forwarded-ip']) && $headersData['x-forwarded-ip'] != '') {
+        if (isset($headersData['X-Forwarded-For']) && $headersData['X-Forwarded-For'] != '') {
             $sourceIp = $this->_ssoDataHelper->getWhitelistedIPs();
             $this->saveLog("sourceIp");
             $this->saveLog($sourceIp);
-            foreach($sourceIp as $ip) {
-                if ($headersData['x-forwarded-ip'] == $ip) {
+            $ipList = str_replace(' ', '', $headersData['X-Forwarded-For']);
+            $xForwardedForIps = (explode(",", $ipList));
+            foreach ($xForwardedForIps as $key => $value) {
+                if ($value == '127.0.0.1') {
+                    unset($xForwardedForIps[$key]);
+                }
+            }
+            $this->saveLog($xForwardedForIps);
+            foreach($sourceIp as $key => $ip) {
+                if (in_array($ip, $xForwardedForIps)) {
                     $authenticate = true;
                 }
+                /* if ($headersData['x-forwarded-ip'] == $ip) {
+                    $authenticate = true;
+                } */
             }
         } else {
             return $authenticate;
