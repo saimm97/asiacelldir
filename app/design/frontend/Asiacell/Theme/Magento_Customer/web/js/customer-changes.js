@@ -339,6 +339,10 @@ define([
             $('#mobile_number').after(`<span class="error message">${$.mage.__("mobile number is required")}</span>`);
             return false;
         }
+        if (mobilenumber.length != 10) {
+            $('#mobile_number').after(`<span class="error message">${$.mage.__("Mobile Number Required 10 Digits")}</span>`);
+            return false;
+        }
         var ccode = $("#country_code").val();
         if (!isNaN(mobilecode)) {
             var mobilenumber = mobilenumber.replace(ccode, '');

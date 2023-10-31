@@ -82,6 +82,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                 var status = dataForm.validation('isValid');
                 var mobile = $("#mobile_number").val();
                 var country= $("#country_code").val();
+                var mobnumber= country+mobile;
                 if (mobile.length != 10 && mobile != "") {
                     $('#submiterr').empty().show().html('Please enter the valid mobile number').delay(3000).fadeOut(300);
                     return false;
@@ -91,16 +92,17 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                    $("#vendor-reg").css("display", "none");
                    $("#otp_wrap").css("display", "block");
                    $(".wk-list-container-class").addClass('vendor-otp-section');
-                   $('.user_number').text(mobile);
+                   $('.user_number').text(mobnumber);
                    var otpapiresponce = otpapisend();
                 }
 
             });
-/*        $(".change_number").click(function(e) {
+        $(".change_number").click(function(e) {
             e.preventDefault();
+            $('.wk-list-container-class').removeClass('vendor-otp-section');
             $("#otp_wrap").css("display", "none");
             $("#vendor-reg").css("display", "block");
-        });*/
+        });
         $(".resend_otps").click(function(e) {
             if (!$('.resend_otps').hasClass('disabled')) {
                 otpapisend(1);
