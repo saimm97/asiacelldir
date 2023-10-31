@@ -44,6 +44,7 @@ class GeneralConfig extends AbstractHelper
 
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
+    const USER_ID_FOR_TOKEN = 'asiacell_general_configuration/token_configuration/user_id_for_token';
 
     /**
      * @var WriterInterface
@@ -264,6 +265,14 @@ class GeneralConfig extends AbstractHelper
     public function getSuperMarketCategoryId()
     {
         return $this->scopeConfig->getValue(self::SUPER_MARKET_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the User Id
+     */
+    public function getUserIdForToken()
+    {
+        return $this->scopeConfig->getValue(self::USER_ID_FOR_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
