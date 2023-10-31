@@ -29,6 +29,7 @@ use Magento\Sales\Model\Order\InvoiceFactory;
 use Webkul\Marketplace\Model\SaleslistFactory;
 use Magento\Catalog\Api\ProductRepositoryInterfaceFactory;
 use Magento\Sales\Model\ResourceModel\Order\Item\CollectionFactory as OrderItemCollection;
+use Magento\Framework\Data\Form\FormKey;
 
 class View extends \Magento\Framework\View\Element\Template
 {
@@ -126,6 +127,8 @@ class View extends \Magento\Framework\View\Element\Template
      * @var \Magento\Shipping\Model\CarrierFactory
      */
     protected $carrierFactory;
+	
+	protected $formKey;
 
     /**
      * @var OrderItemCollection
@@ -176,6 +179,7 @@ class View extends \Magento\Framework\View\Element\Template
         \Magento\Shipping\Model\Config $shippingConfig,
         \Magento\Shipping\Model\CarrierFactory $carrierFactory,
         OrderItemCollection $itemCollectionFactory,
+		FormKey $formKey,
         array $data = []
     ) {
         $this->_coreRegistry = $coreRegistry;
@@ -196,6 +200,7 @@ class View extends \Magento\Framework\View\Element\Template
         $this->shippingConfig = $shippingConfig;
         $this->carrierFactory = $carrierFactory;
         $this->itemCollectionFactory = $itemCollectionFactory;
+		$this->formKey = $formKey;
         parent::__construct($context, $data);
     }
 
@@ -216,6 +221,11 @@ class View extends \Magento\Framework\View\Element\Template
     public function getCustomerId()
     {
         return $this->_customerSession->getCustomerId();
+    }
+	
+	public function getFormKey()
+    {
+        return $this->formKey->getFormKey();
     }
 
     /**

@@ -10,19 +10,35 @@
  */
 
 namespace Webkul\Marketplace\Controller\Order;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\Data\Form\FormKey\Validator as FormKeyValidator;
 
 /**
  * Webkul Marketplace Order Email Controller.
  */
 class Email extends \Webkul\Marketplace\Controller\Order
 {
+	protected $_formKeyValidator;
     /**
      * Marketplace send order email to buyer controller.
      *
      * @return \Magento\Framework\Controller\Result\RedirectFactory
      */
+	 
+	public function __construct(
+        Context $context,
+        FormKeyValidator $formKeyValidator
+    ) {
+        $this->_formKeyValidator = $formKeyValidator;
+        parent::__construct($context);
+    }
+	
     public function execute()
     {
+		if (!$this->_formKeyValidator->validate($this->getRequest())) {
+			echo "Invalid request";
+            exit;
+        }
         $helper = $this->helper;
         $isPartner = $helper->isSeller();
         if ($isPartner == 1) {
