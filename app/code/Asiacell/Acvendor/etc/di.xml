@@ -18,4 +18,5 @@
     <preference for="Webkul\Marketplace\Controller\Product\MassDelete" type="Asiacell\Acvendor\Controller\Rewrite\Product\MassDelete" />
     <preference for="Webkul\MpAssignProduct\Controller\Product\Save" type="Asiacell\Acvendor\Controller\Rewrite\MpAssignProduct\Product\Save" />
     <preference for="Webkul\MpAssignProduct\Controller\Product\MassDelete" type="Asiacell\Acvendor\Controller\Rewrite\MpAssignProduct\Product\MassDelete" />
+    <preference for="Webkul\MpAssignProduct\Controller\Product\Delete" type="Asiacell\Acvendor\Controller\Rewrite\MpAssignProduct\Product\Delete" />
 </config>
