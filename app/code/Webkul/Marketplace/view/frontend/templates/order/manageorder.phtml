@@ -16,6 +16,7 @@ $order = $block->getOrder();
 $orderStatusLabel = $order->getStatusLabel();
 $paymentCode = '';
 $paymentMethod = '';
+$formKey = $block->getFormKey();
 if ($order->getPayment()) {
     $paymentCode = $order->getPayment()->getMethod();
     $paymentMethod = $order->getPayment()->getMethodInstance()->getTitle();
@@ -110,7 +111,7 @@ if (count($marketplaceOrders)) {
                         <?php if (($itemCancelStatus!="1" && !$order->isCanceled()) || $qtyToCancelAvail) { ?>
                             <a href="<?= $escaper->escapeUrl($block
                             ->getUrl('marketplace/order/email', ['id'=>$orderId, '_secure' => $block
-                            ->getRequest()->isSecure()]))?>" onclick="return confirm('<?= /* @noEscape */
+                            ->getRequest()->isSecure(),'form_key'=>$formKey])).'?form_key='.$formKey;?>" onclick="return confirm('<?= /* @noEscape */
                              __("Are you sure you want to send order email to customer?") ?>')" class="action">
                                 <button class="button wk-mp-btn" 
                                 title="<?= /* @noEscape */ __('Send Email To Customer') ?>"
