@@ -10,6 +10,8 @@ use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
 use Webkul\Otp\Api\OtpRepositoryInterface;
 use Magento\Customer\Model\CustomerFactory;
+use Magento\Framework\App\ResourceConnection;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 class Validateotp extends Action
 {   
@@ -47,6 +49,8 @@ class Validateotp extends Action
      * @var \Webkul\Marketplace\Helper\Data
      */
     protected $helperData;
+    protected $resourceConnection;
+    protected $timezoneInterface;
     /**
      * View constructor.
      * @param Context $context
@@ -64,6 +68,8 @@ class Validateotp extends Action
         OtpRepositoryInterface $otpRepositoryInterface,
         \Webkul\Marketplace\Helper\Data $helperData,
         CustomerFactory $customerModelFactory,
+        ResourceConnection $resourceConnection,
+        TimezoneInterface $timezoneInterface,
         \Magento\Customer\Model\Session $customerSession)
     {
  
@@ -78,6 +84,8 @@ class Validateotp extends Action
         $this->helperData = $helperData;
         $this->otpRepositoryInterface = $otpRepositoryInterface;
         $this->customerModelFactory = $customerModelFactory;
+        $this->resourceConnection = $resourceConnection;
+        $this->timezoneInterface = $timezoneInterface;
         parent::__construct($context);
     }
  
@@ -92,47 +100,60 @@ class Validateotp extends Action
          $country_code = $this->getRequest()->getPost('country_code'); 
          $is_vendor= $this->getRequest()->getPost('vendor'); 
          $cmobile_number =  $mobile_number;
-        $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile_number)->load()->getFirstItem(); 
-        $coll=$collection->getData(); 
+         $websiteId = (int)$this->storeManager->getWebsite()->getId();
+         $checksmslimit = $this->checkotplimit($mobile_number, $otp);
+         $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile_number)->load()->getFirstItem(); 
+         $coll=$collection->getData(); 
+         if($checksmslimit['error'] == ''){
          $otpData = $this->otpRepositoryInterface->getByEmail($cmobile_number); //echo "<pre>"; print_r($otpData->getData()); exit();
-            if (is_array($otpData->getData() && count($otpData->getData()))) {
-                $updated_at = $otpData->getUpdatedAt(); 
-                $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
-                $today = date("Y-m-d H:i:s");  
-                if ($otpData->getOtp() == $otp) {  
-                    if (strtotime($newTime) >= strtotime($today)) {
-                        try {
-                        if ($coll) {
-                        $customer = $this->customer; 
-                            if ($websiteId) {
-                                $customer->setWebsiteId($websiteId);
+                if (is_array($otpData->getData() && count($otpData->getData()))) {
+                    $updated_at = $otpData->getUpdatedAt(); 
+                    $newTime = date("Y-m-d H:i:s", strtotime(date($updated_at) . " +1 minutes"));
+                    $today = date("Y-m-d H:i:s");  
+                    if ($otpData->getOtp() == $otp) {  
+                        if (strtotime($newTime) >= strtotime($today)) {
+                            try {
+                            if ($coll) {
+                            $customer = $this->customer; 
+                                if ($websiteId) {
+                                    $customer->setWebsiteId($websiteId);
+                                }
+                               $customer->loadByEmail($coll['email']);
+                               $this->otpExpire($customer); 
                             }
-                           $customer->loadByEmail($coll['email']);
-                           $this->otpExpire($customer); 
+                                $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
+                            } catch (\Exception $e) {
+                                $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
+                            }
+                        } else {
+                            $result = ['error' => true, 'success' => false, 'message' => __('OTP expired.')];
                         }
-                            $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
-                        } catch (\Exception $e) {
-                            $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
-                        }
+                        $this->getResponse()->setBody(json_encode($result))->sendResponse();
                     } else {
-                        $result = ['error' => true, 'success' => false, 'message' => __('OTP expired.')];
+                        $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
+                        $result = ['error' => true, 'success' => false, 'message' => __('You have entered a wrong code. Please try again.')];
+                        $this->getResponse()->setBody(json_encode($result))->sendResponse();
+
                     }
-                    $this->getResponse()->setBody(json_encode($result))->sendResponse();
                 } else {
-                    $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
-                    $result = ['error' => true, 'success' => false, 'message' => __('You have entered a wrong code. Please try again.')];
-                    $this->getResponse()->setBody(json_encode($result))->sendResponse();
-
+                    if (is_array($coll) && !empty($coll)) { 
+                         $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
+                    }else{
+                        $newCustomerMob=$country_code.$mobile_number;
+                        $this->newCustomer($newCustomerMob,$otp);  
+                    }
                 }
-            } else {
- 
-                if (is_array($coll) && !empty($coll)) { 
-                     $this->verifyOtpLocally($mobile_number,$otp,$is_vendor);
-                }else{
-                    $newCustomerMob=$country_code.$mobile_number;
-                    $this->newCustomer($newCustomerMob,$otp);  
+            }else{
+                if ($coll) {
+                        $customer = $this->customer; 
+                    if ($websiteId) {
+                        $customer->setWebsiteId($websiteId);
+                    }
+                    $customer->loadByEmail($coll['email']);
+                    $this->otpExpire($customer); 
                 }
-
+                $result = ['error' => true, 'success' => false, 'message' => $checksmslimit['error']];
+                $this->getResponse()->setBody(json_encode($result))->sendResponse();
             }
 
     }    
@@ -218,6 +239,37 @@ class Validateotp extends Action
             $customerDataModel->setCustomAttribute('otp_expire', 1);
             $updatedCustomer->updateData($customerDataModel);
             $updatedCustomer->save();
+
+    }
+    public function checkotplimit($mobilenumber, $password)
+    {
+        $connection = $this->resourceConnection->getConnection();
+        // $table is table name
+        $tableName = $connection->getTableName('check_otp');
+        $ipaddress = $_SERVER['REMOTE_ADDR'];  
+        
+        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE address_ip = '" . $ipaddress ."' ORDER BY `check_otp_id` DESC";
+        $result = $connection->fetchAll($query);
+        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 5 && $firstLimit <=2){
+            $message = __("Exceeded otp sent limit");
+            return $jsonArray = ['error' => $message];
+        }
+        
+        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' ORDER BY `check_otp_id` DESC";
+        $result = $connection->fetchAll($query);
+        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 3 && $firstLimit <=2){
+            $message = __("Exceeded otp sent limit");
+            return $jsonArray = ['error' => $message];
+        }
+
+        $ipaddress = $_SERVER['REMOTE_ADDR'];
+        $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
+        $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at)
+        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."')";
+        $connection->query($sql);
+        return $jsonArray = ['error' => ''];
 
     }
     
