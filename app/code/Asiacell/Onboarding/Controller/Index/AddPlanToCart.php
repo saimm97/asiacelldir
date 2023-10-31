@@ -178,7 +178,7 @@ class AddPlanToCart extends Action
         $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
         $isLoggedIn = $this->httpContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
 
-        $secreatePriceKey = isset($data['secreate_price'])?$data['secreate_price']:"";
+        $secreatePriceKey = isset($data['product_session_id'])?$data['product_session_id']:"";
         $decodesecreatePrice = $this->decodePrice($secreatePriceKey);
         $secreatePriceArray = @explode('#',$decodesecreatePrice);
         $secreatePrice = @explode('||', $secreatePriceArray[0]);

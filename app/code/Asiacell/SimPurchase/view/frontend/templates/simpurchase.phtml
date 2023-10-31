@@ -1097,7 +1097,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         firstNumber = numberData.msisdn;
                     }
                     if(n%itemToCombine == 1){optStrs +='<div class="item">';}
-                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-reservation" class="toggle-number-select-reservation-price" data-price="'+numberData.reservation_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-secreate" class="toggle-number-select-secreate-price" data-price="'+numberData.secreate_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
+                    optStrs +='<div class="number-item-container'+selectedClass+'"><label class="number-select radio-btn"><span class="msisdn-number">'+numberData.msisdn+'</span><input type="radio" name="number-selection" class="toggle-number-select" data-price="'+numberData.price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-reservation" class="toggle-number-select-reservation-price" data-price="'+numberData.reservation_price+'" value="'+numberData.msisdn+'" '+checkedAttr+'><input type="radio" name="number-selection-secreate" class="toggle-number-select-secreate-price" data-price="'+numberData.product_session_id+'" value="'+numberData.msisdn+'" '+checkedAttr+'><span class="checkmark"></span></label></div>';
                     if(n%itemToCombine == 0){optStrs +='</div>';}
                     if(n == totalCount && n%itemToCombine != 0){optStrs +='</div>';}
                     n++;
@@ -1171,7 +1171,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 { name: 'sim_class_name', value: simClassName },
                 { name: 'pay_type', value: paytype },
                 { name: 'full_price', value: selNumberFullPrice },
-                { name: 'secreate_price', value: selNumberSecreatePrice }
+                { name: 'product_session_id', value: selNumberSecreatePrice }
             );
             if ($('.is-postpaid-user').val() == 1) {
                 postData.push({
