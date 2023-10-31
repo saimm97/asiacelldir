@@ -137,9 +137,34 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
     {
         $helper = $this->helper;
         $isPartner = $helper->isSeller();
+        //$allowedTags = array("<br/>");
         if ($isPartner == 1) {
             $productId = $this->getRequest()->getParam('id');
-            $wholedata = $this->getRequest()->getParams();
+            if ($productId != '') {
+                $productId = strip_tags($productId);
+            }
+            $requestData = $this->getRequest()->getParams();            
+            $wholedata = array();
+            foreach ($requestData as $key => $requestDataValue) {
+                if (is_array($requestDataValue)) {
+                    foreach ($requestDataValue as $key1 => $value) {
+                        if ($key1 == 'description' || $key1 == 'short_description') {
+                            $wholedata[strip_tags($key)][strip_tags($key1)] = $value;
+                        } else {
+                            if (is_array($value)) {
+                                foreach ($value as $key2 => $value1) {
+                                    $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)] = strip_tags($value1);
+                                }
+                            } else {
+                                $wholedata[strip_tags($key)][strip_tags($key1)] = strip_tags($value);
+                            }
+                        }
+                    }
+                } else {
+                    $wholedata[strip_tags($key)] = strip_tags($requestDataValue);
+                }
+            }
+
             if (!empty($productId) && (isset($wholedata['type']) && $wholedata['type'] == 'configurable')) {
                 $productObj = $this->_productFactory->create()->load($productId);
                 if ($productObj->getTypeId() == 'simple') {
