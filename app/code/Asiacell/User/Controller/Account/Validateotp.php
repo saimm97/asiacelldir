@@ -256,7 +256,7 @@ class Validateotp extends Action
             return $jsonArray = ['error' => $message];
         }*/
         
-        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' ORDER BY `check_otp_id` DESC";
+        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp_type = 'verify' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
         $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
         if(count($result) > 4 && $firstLimit < 60){
@@ -266,8 +266,8 @@ class Validateotp extends Action
 
         $ipaddress = $_SERVER['REMOTE_ADDR'];
         $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-        $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at)
-        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."')";
+        $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at, otp_type)
+        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."', 'verify')";
         $connection->query($sql);
         return $jsonArray = ['error' => ''];
 

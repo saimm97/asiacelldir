@@ -9,7 +9,8 @@
       <column xsi:type="varchar" name="address_ip" nullable="false" length="255" comment="Server IP" />
       <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Creation Time"/>
       <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
-      <constraint xsi:type="primary" referenceId="PRIMARY">
+      <column xsi:type="varchar" name="otp_type" nullable="false" length="255" comment="Otp Type" />
+	  <constraint xsi:type="primary" referenceId="PRIMARY">
          <column name="check_otp_id" />
       </constraint>
    </table>
