@@ -93,7 +93,7 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
 <?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getMobileCategoryId()) : ?>
     <div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $key=>$brand):?>
-        <?php if ($brand->getData()['value']):?>
+        <?php if ($brand->getData()['value']  &&  $brand->getData()['label']!=$block->escapeHtml(__("Apple"))):?>
             <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
