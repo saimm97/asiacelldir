@@ -379,6 +379,7 @@ define([
             var mobilenumber = $('#mobile').val(); console.log(mobilenumber);
             var countrycode = $('#country_code').val();
             var cmobilenumber = mobilenumber;
+            var formkey = $("input[name='form_key']").val();
             $('.myinputs').val('');
             //$('.check_otp1').prop('disabled', true);
             $("#nameresponce6").html(`<p class="success message">${$.mage.__("Sending the OTP to your Mobile Number")}</p>`);
@@ -389,7 +390,8 @@ define([
                 data: {
                     countrycode: countrycode,
                     cmobilenumber: cmobilenumber,
-                    resend: resendFlag
+                    resend: resendFlag,
+                    form_key:formkey
                 },
                 async: true,
                 dataType: 'json',

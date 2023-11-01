@@ -239,7 +239,7 @@ class Data extends AbstractHelper
                 "msisdn": "'.str_replace("+", "", $reciver).'",
                 "senderid": "'.$sender_name.'", 
                 "languageid": "3",
-                "comment": "ihorizone-service",
+                "comment": "Asiacell SMS",
                 "messagerequest": "'.$message.'",
                 "channel": "'.$sender_name.'",
                 "messageid": -1 

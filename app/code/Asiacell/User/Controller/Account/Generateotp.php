@@ -96,6 +96,14 @@ class Generateotp extends Action
      */
     public function execute()
     {
+        $formKeyValidator = \Magento\Framework\App\ObjectManager::getInstance()->get('Magento\Framework\Data\Form\FormKey\Validator');
+        $params = $this->getRequest()->getParams('form_key');
+        $form_key = isset($params['form_key'])?$params['form_key']:"";        
+        if ( (!$formKeyValidator->validate($this->getRequest()) )  || ($form_key == "") ) {
+            $result = ['status' => 'fail', 'status_code' => 0 , 'message' => "Invalid Request"];
+            $this->getResponse()->setBody(json_encode($result))->sendResponse();
+            exit;
+        }
         try {
             $countrycode = $this->getRequest()->getPost('countrycode');
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');

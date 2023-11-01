@@ -103,32 +103,25 @@ class Resetotp extends Action
             //$resend = isset($param['resend']) ? $param['resend'] : 0;
             $password = '';
             $mobile_number = $countrycode.$mobilenumber;
-            $checksmslimit = $this->checkotplimit($mobilenumber, $password);
-            if($checksmslimit['error'] == ''){
-                $om = \Magento\Framework\App\ObjectManager::getInstance();
-                $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
-                $results = $OtpController->sendOTPToPhone($mobile_number, $password);
-                if ($results['error'] != 1) {
-                    if($results['error'] == ''){ 
-                        $status_code = 200;
-                        $status = 'success';
-                        $message = __("OTP has been sent again. Please Enter the OTP.");
-                    }else{                
-                        $message =  $results['error'];
-                        $status_code = 0;
-                        $status = 'fail';
-                    }
-                    $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code]; 
-                    $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
-                }else{
-                
-                $this->generateOtpLocally($mobilenumber,$mobile_number,$password);  
-
+            $om = \Magento\Framework\App\ObjectManager::getInstance();
+            $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
+            $results = $OtpController->sendOTPToPhone($mobile_number, $password);
+            if ($results['error'] != 1) {
+                if($results['error'] == ''){ 
+                    $status_code = 200;
+                    $status = 'success';
+                    $message = __("OTP has been sent again. Please Enter the OTP.");
+                }else{                
+                    $message =  $results['error'];
+                    $status_code = 0;
+                    $status = 'fail';
                 }
+                $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code]; 
+                $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
             }else{
-                $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $checksmslimit['error']];
-                $this->getResponse()->setBody(json_encode($result))->sendResponse();
+                $this->generateOtpLocally($mobilenumber,$mobile_number,$password);
             }
+            
         } catch (Exception $e) {
              $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
             $this->getResponse()->setBody(json_encode($result))->sendResponse();
@@ -172,83 +165,5 @@ class Resetotp extends Action
             }
     }
 
-    public function checkotplimit($mobilenumber, $password)
-    {
-        $connection = $this->resourceConnection->getConnection();
-        // $table is table name
-        $tableName = $connection->getTableName('check_otp');
-        $ipaddress = $_SERVER['REMOTE_ADDR'];  
-        /*
-        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM `" . $tableName . "` WHERE address_ip = '" . $ipaddress ."' ORDER BY `check_otp_id` DESC";
-        $result = $connection->fetchAll($query);
-        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
-        if(count($result) > 5 && $firstLimit <=2){
-            $message = __("Exceeded otp sent limit");
-            return $jsonArray = ['error' => $message];
-        }*/
-        
-        $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp_type = 'resend' ORDER BY `check_otp_id` DESC";
-        $result = $connection->fetchAll($query);
-        $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
-        if(count($result) > 3 && $firstLimit <= 60){
-            $message = __("Exceeded otp sent limit");
-            return $jsonArray = ['error' => $message];
-        }
-
-        $ipaddress = $_SERVER['REMOTE_ADDR'];
-        $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-        $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at, otp_type)
-        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."', 'resend')";
-        $connection->query($sql);
-        return $jsonArray = ['error' => ''];
-        
-        
-        /*
-        $query = "Select * FROM `" . $tableName . "` WHERE mobile_numer=" . $mobilenumber ."";
-        $result = $connection->fetchAll($query);
-
-        if(count($result)>0){
-             foreach ($result as $data){
-                $ipaddress = $_SERVER['REMOTE_ADDR'];
-                $sql1 = "SELECT check_otp_id, created_at, updated_at,TIMESTAMPDIFF(MINUTE, created_at,updated_at ) AS difference FROM check_otp WHERE mobile_numer=" . $mobilenumber ."";
-                $difftime = $connection->fetchAll($sql1);
-                echo 'dd'.$limit = $data['limit_sent'];
-                echo '<br>';
-                echo $minute = $difftime[0]['difference']; 
-                echo '<br>';
-                echo $day = FLOOR($minute/1440); exit;
-                if($limit < 5 && $minute<=60 ){
-                    $limit = $data['limit_sent']+1;
-                    $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-                    $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
-                         where mobile_numer = ".$mobilenumber."";
-                    $connection->query($sql);
-                    return $jsonArray = ['error' => ''];
-                }else{
-                    $message = __("Exceeded otp sent limit");
-                    return $jsonArray = ['error' => $message];
-                }
-                if($limit < 15 && $day< 1 ){
-                    $limit = $data['limit_sent']+1;
-                    $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-                    $sql = "Update " . $tableName . " Set limit_sent = ".$limit.", updated_at = '".$date."' 
-                         where mobile_numer = ".$mobilenumber."";
-                    $connection->query($sql);
-                    return $jsonArray = ['error' => ''];
-                }else{
-                    $message = __("Exceeded otp sent limit");
-                    return $jsonArray = ['error' => $message];
-                }
-            } 
-        }else{
-            $ipaddress = $_SERVER['REMOTE_ADDR'];
-            $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
-            $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at)
-            Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."')";
-            $connection->query($sql);
-            return $jsonArray = ['error' => ''];
-        }*/
-
-    }
 
 }
