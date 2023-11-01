@@ -41,7 +41,7 @@ class Email extends \Webkul\Marketplace\Controller\Order
         $form_key = isset($params['form_key'])?$params['form_key']:"";
         $oid = isset($params['id'])?$params['id']:"";
         $form_key2 = isset($_GET['form_key'])?$_GET['form_key']:"";
-        if (!$formKeyValidator->validate($this->getRequest())  || ($form_key != $form_key2) || $oid == "") {
+        if (!$formKeyValidator->validate($this->getRequest())  || ($form_key2 != md5($form_key)) || $oid == "") {
 			echo "Invalid request";
             exit;
         }

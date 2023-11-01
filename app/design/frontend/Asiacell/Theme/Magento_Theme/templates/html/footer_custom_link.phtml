@@ -13,3 +13,25 @@
 <?php if ($languageCode == 'ku'): ?>
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('footer_custom_links_kurdish')->toHtml(); ?>
 <?php endif; ?>
+
+<?php if (isset($_COOKIE['asiacell_theme']) && $_COOKIE['asiacell_theme'] == 'mobile'): ?>
+    <style type="text/css">
+        .page-header .panel.wrapper,
+        .header.content a.logo,
+        .header.content li.link.authorization-link,
+        .page-wrapper .page-footer .footer.content {
+            display: none !important;
+        }
+    </style>
+<?php endif; ?>
+
+<?php if (isset($_GET['theme']) && $_GET['theme'] == 'mobile'): ?>
+    <style type="text/css">
+        .page-header .panel.wrapper,
+        .header.content a.logo,
+        .header.content li.link.authorization-link,
+        .page-wrapper .page-footer .footer.content {
+            display: none !important;
+        }
+    </style>
+<?php endif; ?>

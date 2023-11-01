@@ -353,7 +353,7 @@ body.checkout-cart-index tbody.cart.item.addedproduct td.col.action.other_action
 
 
 
-/*Cart page  en*/
+/*Cart page en*/
 html:lang(en) .header.content {
     padding: 12px 20px 0 !important;
 }
@@ -434,3 +434,44 @@ html:lang(en) .header.content {
     }
 }
 
+@media only screen and (max-width: 767px) {
+    body.checkout-cart-index .cart-title-container {
+        margin-bottom: 0;
+    }
+    body.checkout-cart-index .cart.items.data.table.simcardsection tbody.cart.item.addedproduct .item-info td.col.action.other_actions,
+    body.checkout-cart-index .cart.items.data.table.simcardsection tbody.cart.item.addedproduct .item-info td.col.qty,
+    body.checkout-cart-index .cart.items.data.table.simcardsection tbody.cart.item.addedproduct .item-info td.col.subtotal {
+        float: left;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.item {
+        padding-top: 0;
+        padding-bottom:15px;
+        margin-right: 0;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.item a.product-item-photo {
+        margin-right: 20px;
+        margin-top: 20px;
+        top:0;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.item .product-item-details {
+        margin-top:20px;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.action.other_actions {
+        position: relative !important;
+        top: inherit !important;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.action.other_actions a.action.action-delete,
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.action.other_actions a.action.action-delete span {
+        width: 28px;
+        height: 28px;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.action.other_actions a.action.action-delete span {
+        background-size: 13px;
+        background-position-y: 6px;
+        background-position-x: 6px;
+    }
+    body.checkout-cart-index .cart.items.data.table tbody.cart.item.addedproduct .item-info td.col.qty .field.qty {
+        width: 100px;
+    }
+}
+/*Cart page en end*/
