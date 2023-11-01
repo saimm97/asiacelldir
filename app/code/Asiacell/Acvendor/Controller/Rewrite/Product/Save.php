@@ -149,7 +149,9 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
                 if (is_array($requestDataValue)) {
                     foreach ($requestDataValue as $key1 => $value) {
                         if ($key1 == 'description' || $key1 == 'short_description') {
-                            $wholedata[strip_tags($key)][strip_tags($key1)] = $value;
+                            $htmlen = htmlentities($value);
+                            $htmlen1 = str_replace("script", "", $htmlen);
+                            $wholedata[strip_tags($key)][strip_tags($key1)] = html_entity_decode($htmlen1);
                         } else {
                             if (is_array($value)) {
                                 foreach ($value as $key2 => $value1) {
