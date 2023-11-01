@@ -27,7 +27,7 @@ class SetPlanPrice implements ObserverInterface
         try {
             $requestPost = $this->request->getPost();
             $planProductId = $requestPost['product_id'];
-            $secreatePriceKey = $requestPost['secreate_price'];
+            $secreatePriceKey = $requestPost['product_session_id'];
             $decodesecreatePrice = $this->decodePrice($secreatePriceKey);
             $secreatePriceArray = explode('#',$decodesecreatePrice);
             $secreatePrice = explode('||', $secreatePriceArray[0]);

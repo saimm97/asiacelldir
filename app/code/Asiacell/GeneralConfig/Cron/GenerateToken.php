@@ -41,8 +41,9 @@ class GenerateToken
         $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
         $generateTokenUrl = $hostURL."/v1/apigee/generatetoken";
         $curlAuthToken = curl_init();
-        $userId = $this->_generalConfigHelper->getUserIdForToken();
+        $userId = $this->_generalConfigHelper->getMerchantApiKey();
         $authorizationToken = 'Basic '.base64_encode($userId.":".$merchantApiKey);
+        $base64Key = $this->_generalConfigHelper->getBase64Key();
         curl_setopt_array($curlAuthToken, array(
             CURLOPT_URL => $generateTokenUrl,
             CURLOPT_RETURNTRANSFER => true,
@@ -52,7 +53,7 @@ class GenerateToken
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => array(
-                'Authorization: '.$authorizationToken,
+                'Authorization: Basic '.$base64Key,
                 'Content-Type: application/json; charset=utf-8',
                 'x-apikey: '.$merchantApiKey
             )

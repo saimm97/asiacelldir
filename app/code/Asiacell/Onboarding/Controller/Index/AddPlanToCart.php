@@ -178,15 +178,57 @@ class AddPlanToCart extends Action
         $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
         $isLoggedIn = $this->httpContext->getValue(\Magento\Customer\Model\Context::CONTEXT_AUTH);
 
-        $secreatePriceKey = $data['secreate_price'];
+        $secreatePriceKey = isset($data['product_session_id'])?$data['product_session_id']:"";
         $decodesecreatePrice = $this->decodePrice($secreatePriceKey);
-        $secreatePriceArray = explode('#',$decodesecreatePrice);
-        $secreatePrice = explode('||', $secreatePriceArray[0]);
-        $mnumber = $secreatePrice[0];
-        $simPrice = $secreatePrice[1];
-        $reserPrice = $secreatePrice[2];
+        $secreatePriceArray = @explode('#',$decodesecreatePrice);
+        $secreatePrice = @explode('||', $secreatePriceArray[0]);
+        $mnumber = isset($secreatePrice[0])?$secreatePrice[0]:"";
+        $simPrice = isset($secreatePrice[1])?$secreatePrice[1]:"";
+        $reservePrice = isset($secreatePrice[2])?$secreatePrice[2]:"";
+        $reservation_price =  isset($data['reservation_price'])?$data['reservation_price']:"";
+        $reservation_number =  isset($data['number'])?$data['number']:"";
+        $full_price =  isset($data['full_price'])?$data['full_price']:"";
+        $upfront_price =  isset($data['upfront_price'])?$data['upfront_price']:"";
+        $number_price =  isset($data['number_price'])?$data['number_price']:"";
 
-        if ($this->getRequest()->isPost() && $validatePostData && $mnumber==$data['number'] && $simPrice==$data['full_price']) {
+        if($reservation_price == "" && $secreatePrice != ""){ 
+                if( ($number_price != $simPrice) || ( $upfront_price != $simPrice ) || ( $full_price != $simPrice) ){
+                    $resultJson->setData(
+                        [
+                            "success" => false,
+                            "message" => 'Something went wrong',
+                            "result" => ''
+                        ]
+                    );
+                    return $resultJson;
+                }
+        }else if($reservation_price != "" && $simPrice != "" && $secreatePrice != ""){
+            if( ($reservation_price != $reservePrice) || ($full_price != $simPrice)){
+                $resultJson->setData(
+                    [
+                        "success" => false,
+                        "message" => 'Something went wrong',
+                        "result" => ''
+                    ]
+                );
+                return $resultJson;
+            }
+
+        }else if($secreatePrice == "" && $reservation_number != ""){
+
+            $message = __('Something went wrong with your request. Please try again later.');
+            $this->messageManager->addErrorMessage($message);
+            $resultJson->setData(
+                [
+                    "success" => false,
+                    "message" => $message,
+                    "result" => ''
+                ]
+            );
+            return $resultJson;
+        } 
+
+        if ($this->getRequest()->isPost() && $validatePostData && $mnumber == $reservation_number && $simPrice == $full_price) {
             //if ($this->formKeyValidator->validate($this->getRequest())) {
                 try {
                     $outstandingBillProductId = $this->helperData->getConfigValue(\Asiacell\Onboarding\Helper\Data::DISCOVERY_API_OUTSTANDINGBILLPRODUCTID);

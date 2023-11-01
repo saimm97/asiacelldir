@@ -224,12 +224,14 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     $temp2 = (array)$temp['s:Body']->BwfRQResponse->BwfRQResult;
                     $numData = (array)$temp2['a:RESPONSE_RESULT'];
                     $totalnumber = (array)json_decode($numData[0]);
+                    
                     foreach($totalnumber['Data'] as $key => $number){
                         $responseData[$key]['msisdn'] = $number->MSISDN;
                         $responseData[$key]['class_id'] = $number->CLASS_ID;
                         $responseData[$key]['price'] = $number->PRICE;
                         $responseData[$key]['reservation_price'] = $number->RESERVATION_FEE;
-                        $responseData[$key]['secreate_price'] = $this->_generalConfigHelper->encodePrice("$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE");
+                        //echo "$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE#";exit;
+                        $responseData[$key]['product_session_id'] = $this->_generalConfigHelper->encodePrice("$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE#");
                     }
                 }
             }    
