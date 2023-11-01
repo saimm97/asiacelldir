@@ -24,6 +24,8 @@ use Magento\Framework\Stdlib\DateTime\DateTime;
 class GeneralConfig extends AbstractHelper
 {
     const GENERATED_TOKEN = 'asiacell_general_configuration/token_configuration/token';
+    const USER_ID_FOR_TOKEN = 'asiacell_general_configuration/token_configuration/user_id_for_token';
+    const BASE64_key = 'asiacell_general_configuration/token_configuration/base64_key';
     const MERCHANT_API_KEY = 'asiacell_general_configuration/general_configuration/merchant_api_key';
     const CHANNEL_ID = 'asiacell_general_configuration/general_configuration/channel_id';
     const ENVIRONMENT_MODE = 'asiacell_general_configuration/general_configuration/environment';
@@ -44,7 +46,6 @@ class GeneralConfig extends AbstractHelper
 
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
-    const USER_ID_FOR_TOKEN = 'asiacell_general_configuration/token_configuration/user_id_for_token';
 
     /**
      * @var WriterInterface
@@ -273,6 +274,14 @@ class GeneralConfig extends AbstractHelper
     public function getUserIdForToken()
     {
         return $this->scopeConfig->getValue(self::USER_ID_FOR_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the base64 key
+     */
+    public function getBase64Key()
+    {
+        return $this->scopeConfig->getValue(self::BASE64_key, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
