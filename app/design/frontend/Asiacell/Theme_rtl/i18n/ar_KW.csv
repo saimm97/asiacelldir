@@ -15901,25 +15901,25 @@ My Cart,سەبەتی من
 "Yakoot","یاقوتی"
 "Yakoot +","یاقوتی+"
 "Yakoot++","یاقوتی++"
-Al-Anbar,الأنبار
-Al-Basrah,البصرة
-Al-Muthanna,المثنى
+Al-Anbar,ئەنبار
+Al-Basrah,بەصره
+Al-Muthanna,موسەننا
 Al-Qadisiyah,القادسية
-An-Najaf,النجف
-As-Sulaymaniyah,السليمانية
+An-Najaf,نەجەف
+As-Sulaymaniyah,سلێمانی
 Babil,بابل
-Baghdad,بغداد
+Baghdad,بەغداد
 Dhi Qar,ذي قار
-Diyala,ديالى
-Dohuk,دهوك
-Erbil,أربيل
+Diyala,ديالە
+Dohuk,دهۆك
+Erbil,هەولێر
 Iraqi Kurdistan,كردستان العراق
-Karbala,كربلاء
-Kirkuk,كركوك
+Karbala,کەربەلا
+Kirkuk,کەرکوک
 Maysan,ميسان
 Ninawa,نينوى
-Salah ad-Din,صلاح الدين
-Wasit,واسط
+Salah ad-Din,صەلاحەدین
+Wasit,واست
 I agree to,به‌ڵێ
 "Edit Payment Information","دەسڕیت کردنی زانیاری پارەدان"
 "Privacy Policy", "پەڕوازی تایبەتی"
@@ -16029,3 +16029,6 @@ Computer,کۆمپیوتەر
 "With free delivery!","بە گونجای پێشکراو!"
 "Search entire store here...","لەم فرۆشگاهەی تۆماربکەن..."
 "Price Sorting","ڕیزکردنی نرخ"
+"Order ID","ئایدی داواکاری"
+"Date","رۆژ"
+"Value","قیمەت"
