@@ -246,8 +246,10 @@ class Data extends AbstractHelper
               }';
               $response = $this->_generalConfigHelper->callAPIRequest($sms_api_url, $api_request);
               
-            $this->saveLog("SMS API Response Data");
-            $this->saveLog($response);
+              $this->saveLog("SMS API Request Data"); 
+              $this->saveLog($api_request);
+              $this->saveLog("SMS API Response Data");
+              $this->saveLog($response);
             $step = 7;
             if ($response) {
                 $responseDataDecoded = (array)json_decode($response);
