@@ -156,3 +156,17 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
         <?php endforeach ?>
     </div>
 <?php endif; ?>
+<script>
+    require(['jquery'], function($) {
+        $(document).ready(function() {
+           var height=$('.sidebar.sidebar-main').outerHeight(true);
+
+           if(height<=130)
+           {
+               $('.column.main').css('width', '100%');
+               var width=$('.column.main').css('width');
+           }
+
+        });
+    });
+</script>
