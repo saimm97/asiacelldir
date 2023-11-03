@@ -58,7 +58,9 @@ class Vendor extends Action
                 if (!$isSeller) {
                     $sellerId = '';
                     $ownerId = '';
-                    $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    //$marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    $sellerId = $this->_marketplaceHelperData->getSellerIdByProductId($quoteItem->getProduct()->getId());
+                    /* $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
                         $sellerId = $value['seller_id'];
                         if (isset($value['owner_id'])) {
@@ -66,6 +68,9 @@ class Vendor extends Action
                         }
                     }
                     if ($sellerId != "" && $ownerId != "") {
+                        $isSeller = true;
+                    } */
+                    if ($sellerId != "") {
                         $isSeller = true;
                     }
                 } else {
