@@ -98,7 +98,11 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
                 if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
-                    $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
+                    if ((strpos($url, '?brand'))):
+                        $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'] . '&cat=' . $_GET['cat'];
+                    else:
+                         $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
+                    endif;
                 else:
                     $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
                 endif ?>
