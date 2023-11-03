@@ -253,6 +253,25 @@ define([
                                     var id = $(this).attr("data-id");
                                     var productUrl = $(this).attr("product-url");
                                     if (id) {
+                                        if (typeof jsonResult[product_id] === "undefined") {
+                                            $(this).hide();
+                                            return;
+                                        } else {
+                                            if (typeof jsonResult[product_id][id] === "undefined") {
+                                                $(this).hide();
+                                                return;
+                                            } else if (typeof jsonResult[product_id][id]['qty'] === "undefined") {
+                                                $(this).hide();
+                                                return;
+                                            } else if (jsonResult[product_id][id]['qty'] <= 0 ) {
+                                                $(this).hide();
+                                                return;
+                                            } else {
+                                                $(this).show();
+                                                console.log(productId);
+                                                console.log(id);
+                                            }
+                                        }
                                         if (typeof jsonResult[product_id] != "undefined") {
                                             $(this).find(".wk-ap-product-price").html(symbol+jsonResult[product_id][id]['price']);
                                             var qty = jsonResult[product_id][id]['qty'];

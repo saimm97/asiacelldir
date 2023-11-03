@@ -43,8 +43,14 @@ class Save extends \Webkul\MpAssignProduct\Controller\Product\Save implements Cs
         $data = array();
         foreach ($requestData as $key => $requestDataValue) {
             if (is_array($requestDataValue)) {
-                foreach ($requestDataValue as $key1 => $value) {
-                    $data[strip_tags($key)][strip_tags($key1)] = strip_tags($value);
+                foreach ($requestDataValue as $key1 => $value1) {
+                    if (is_array($value1)) {
+                        foreach ($value1 as $key2 => $value2) {
+                            $data[strip_tags($key)][strip_tags($key1)][strip_tags($key2)] = strip_tags($value2);    
+                        }
+                    } else {
+                        $data[strip_tags($key)][strip_tags($key1)] = strip_tags($value1);
+                    }
                 }
             } else {
                 $data[strip_tags($key)] = strip_tags($requestDataValue);
