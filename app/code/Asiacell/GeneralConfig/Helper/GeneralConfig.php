@@ -122,7 +122,7 @@ class GeneralConfig extends AbstractHelper
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 5,
+            CURLOPT_TIMEOUT => 0,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => array(
@@ -492,18 +492,24 @@ class GeneralConfig extends AbstractHelper
      *
      * @return bool
      */
-    public function isOtherVendor($quoteItem) {
+    public function isOtherVendor($quoteItem)
+    {
         $isSeller = false;
         $sellerId = '';
         $ownerId = '';
-        $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
-        foreach ($marketplaceProduct as $value) {
+        //$marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+        $sellerId = $this->_marketplaceHelperData->getSellerIdByProductId($quoteItem->getProduct()->getId());
+        /* foreach ($marketplaceProduct as $value) {
             $sellerId = $value['seller_id'];
             if (isset($value['owner_id'])) {
                 $ownerId = $value['owner_id'];
             }
         }
         if ($sellerId != "" && $ownerId != "") {
+            $isSeller = true;
+        } */
+
+        if ($sellerId != '') {
             $isSeller = true;
         }
         return $isSeller;

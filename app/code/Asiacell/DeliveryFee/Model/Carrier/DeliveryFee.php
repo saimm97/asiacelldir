@@ -150,7 +150,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
      * 
      * @return bool
      */
-    private function isOtherVendor() {
+    protected function isOtherVendor()
+    {
         $isSeller = false;
         $quote = $this->_checkoutSession->getQuote();
         if ($quote->getItemsCount() > 0) {
@@ -159,8 +160,9 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
                 if (!$isSeller) {
                     $sellerId = '';
                     $ownerId = '';
-                    $marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
-                    $this->saveLog($marketplaceProduct->getData());
+                    //$marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
+                    $sellerId = $this->_marketplaceHelperData->getSellerIdByProductId($quoteItem->getProduct()->getId());
+                    /* $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
                         $sellerId = $value['seller_id'];
                         if (isset($value['owner_id'])) {
@@ -168,6 +170,9 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
                         }
                     }
                     if ($sellerId != "" && $ownerId != "") {
+                        $isSeller = true;
+                    } */
+                    if ($sellerId != '') {
                         $isSeller = true;
                     }
                 } else {
