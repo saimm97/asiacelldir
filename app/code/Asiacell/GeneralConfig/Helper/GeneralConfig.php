@@ -24,7 +24,6 @@ use Magento\Framework\Stdlib\DateTime\DateTime;
 class GeneralConfig extends AbstractHelper
 {
     const GENERATED_TOKEN = 'asiacell_general_configuration/token_configuration/token';
-    const USER_ID_FOR_TOKEN = 'asiacell_general_configuration/token_configuration/user_id_for_token';
     const BASE64_key = 'asiacell_general_configuration/token_configuration/base64_key';
     const MERCHANT_API_KEY = 'asiacell_general_configuration/general_configuration/merchant_api_key';
     const CHANNEL_ID = 'asiacell_general_configuration/general_configuration/channel_id';
@@ -111,8 +110,50 @@ class GeneralConfig extends AbstractHelper
      */
     public function getGeneratedToken()
     {
-        $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-        return $generatedToken;
+        /* $generatedToken = $this->scopeConfig->getValue(self::GENERATED_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $generatedToken; */
+        $hostURL = $this->getHostURL();
+        $merchantApiKey = $this->getMerchantApiKey();
+        $generateTokenUrl = $hostURL."/v1/apigee/generatetoken";
+        $curlAuthToken = curl_init();
+        $baseKey = 'Basic '.$this->getBase64Key();
+        curl_setopt_array($curlAuthToken, array(
+            CURLOPT_URL => $generateTokenUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 5,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => array(
+                'Authorization: '.$baseKey,
+                'Content-Type: application/json; charset=utf-8',
+                'x-apikey: '.$merchantApiKey
+            )
+        ));
+        $curlAuthTokenresponse = curl_exec($curlAuthToken);
+        $this->saveLog('Success');
+        $this->saveLog($curlAuthTokenresponse);
+        $curlAuthTokenErr = curl_error($curlAuthToken);
+        $this->saveLog('Error');
+        $this->saveLog($curlAuthTokenErr);
+        curl_close($curlAuthToken);
+        
+        $generatedRandomString = '';
+        if ($curlAuthTokenErr) {
+            $this->saveLog($curlAuthTokenErr);
+            $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
+        } else {
+            $authTokenResponse = json_decode($curlAuthTokenresponse);
+            $this->saveLog($authTokenResponse);
+            if ($authTokenResponse->status === 'Verified' && $authTokenResponse->accessToken !== '') {
+                $generatedRandomString = $authTokenResponse->accessToken;
+            } else {
+                $this->saveLog(array('else error'));
+                $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
+            }
+        }
+        return $generatedRandomString;
     }
 
     /**
@@ -266,14 +307,6 @@ class GeneralConfig extends AbstractHelper
     public function getSuperMarketCategoryId()
     {
         return $this->scopeConfig->getValue(self::SUPER_MARKET_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-    }
-
-    /**
-     * Return the User Id
-     */
-    public function getUserIdForToken()
-    {
-        return $this->scopeConfig->getValue(self::USER_ID_FOR_TOKEN, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
@@ -768,5 +801,19 @@ class GeneralConfig extends AbstractHelper
         $FinalPriceDeEncoding = str_rot13($PriceStr);
         $FinalPriceEncoding = base64_decode($FinalPriceDeEncoding);
         return $FinalPriceEncoding;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/generateToken.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Exception');
+        $logger->info('Token Authentication Data => ' . print_r($data, true));
     }
 }
