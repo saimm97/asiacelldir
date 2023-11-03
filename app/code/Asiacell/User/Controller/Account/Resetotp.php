@@ -95,7 +95,7 @@ class Resetotp extends Action
      * @return \Magento\Framework\Controller\Result\Json
      */
     public function execute()
-    {
+    { 
         try {
             $countrycode = $this->getRequest()->getPost('countrycode');
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');

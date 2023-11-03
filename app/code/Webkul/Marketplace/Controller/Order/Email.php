@@ -49,6 +49,28 @@ class Email extends \Webkul\Marketplace\Controller\Order
         $isPartner = $helper->isSeller();
         if ($isPartner == 1) {
             if ($order = $this->_initOrder()) {
+				
+				$connection = \Magento\Framework\App\ObjectManager::getInstance()->get('Magento\Framework\App\ResourceConnection')->getConnection();
+				$query = "Select entity_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference 
+				FROM `sales_order` WHERE entity_id = '" . $order->getEntityId() ."' ORDER BY `entity_id` DESC";
+				$result = $connection->fetchAll($query);
+				$timeLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+				if(count($result) > 0 && $timeLimit <= 60){
+					 $this->messageManager->addError(
+                        __('We can\'t send the email order right now.')
+                    );
+					return $this->resultRedirectFactory->create()->setPath(
+						'*/*/view',
+						[
+							'id' => $order->getEntityId(),
+							'_secure' => $this->getRequest()->isSecure(),
+						]
+					);
+				}
+
+                $sql = "update `sales_order` set updated_at = now() where entity_id = '" . $order->getEntityId() ."' ";
+				$connection->query($sql);
+				
                 try {
                     $this->_orderManagement->notify($order->getEntityId());
                     $this->messageManager->addSuccess(
