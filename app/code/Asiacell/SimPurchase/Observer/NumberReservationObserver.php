@@ -21,9 +21,15 @@ use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as Ite
 use Magento\Catalog\Model\CategoryFactory;
 use Magento\Framework\App\Response\Http;
 use Magento\Framework\UrlInterface;
+use Magento\Quote\Api\CartItemRepositoryInterface;
 
 class NumberReservationObserver implements ObserverInterface
 {
+    /**
+     * @var CartItemRepositoryInterface
+     */
+    protected $_cartItemRepository;
+
     /**
      * @var PsrLoggerInterface
      */
@@ -80,6 +86,7 @@ class NumberReservationObserver implements ObserverInterface
      * @param CategoryFactory $categoryFactory
      * @param Http $http
      * @param UrlInterface $urlInterface
+     * @param CartItemRepositoryInterface $cartItemRepository
      */
     public function __construct(
         Context $context,
@@ -91,7 +98,8 @@ class NumberReservationObserver implements ObserverInterface
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
         CategoryFactory $categoryFactory,
         Http $httpRedirect,
-        UrlInterface $urlInterface
+        UrlInterface $urlInterface,
+        CartItemRepositoryInterface $cartItemRepository,
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -102,6 +110,7 @@ class NumberReservationObserver implements ObserverInterface
         $this->_categoryFactory = $categoryFactory;
         $this->_httpRedirect = $httpRedirect;
         $this->_urlInterface = $urlInterface;
+        $this->_cartItemRepository = $cartItemRepository;
     }
 
     /**
@@ -221,7 +230,8 @@ class NumberReservationObserver implements ObserverInterface
                                                 );
                                                 return $this;
                                             } else if ($responseDataDecoded['resultcode'] == '106') {
-                                                $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $error = $responseDataDecoded['Result']['extra_data'][0]['esb_response_desc'];
                                                 $this->_messageManager->addErrorMessage(
                                                     __($error)
@@ -230,7 +240,8 @@ class NumberReservationObserver implements ObserverInterface
                                                 //$this->_httpRedirect->setRedirect($url.'?errorMessage='.$error);
                                                 exit();
                                             } else {
-                                                $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $this->_messageManager->addErrorMessage(
                                                     __($responseDataDecoded['resultdesc'])
                                                 );
@@ -239,7 +250,8 @@ class NumberReservationObserver implements ObserverInterface
                                                 exit();
                                             }
                                         } else {
-                                            $this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                            //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
+                                            $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                             $this->_messageManager->addErrorMessage(
                                                 __("Something Went Wrong.")
                                             );
