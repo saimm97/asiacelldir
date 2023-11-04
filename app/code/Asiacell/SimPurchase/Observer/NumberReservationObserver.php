@@ -218,6 +218,7 @@ class NumberReservationObserver implements ObserverInterface
                                             __("Something Went Wrong. Your number has not been reserved. Please try after some time.")
                                         );
                                         //header('Location: '.$url.'?errorMessage=Something Went Wrong.');
+                                        $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                         $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                         exit();
                                     } else {
@@ -275,6 +276,7 @@ class NumberReservationObserver implements ObserverInterface
                 $this->saveLog("Number Reservation Exception");
                 $this->saveLog($e);
                 //header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                 $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                 exit();
             }
