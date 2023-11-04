@@ -217,7 +217,8 @@ class NumberReservationObserver implements ObserverInterface
                                         $this->_messageManager->addErrorMessage(
                                             __("Something Went Wrong. Your number has not been reserved. Please try after some time.")
                                         );
-                                        header('Location: '.$url.'?errorMessage=Something Went Wrong.');
+                                        //header('Location: '.$url.'?errorMessage=Something Went Wrong.');
+                                        $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                         exit();
                                     } else {
                                         if ($response) {
@@ -236,8 +237,8 @@ class NumberReservationObserver implements ObserverInterface
                                                 $this->_messageManager->addErrorMessage(
                                                     __($error)
                                                 );
-                                                header('Location: '.$url.'?errorMessage='.$error);
-                                                //$this->_httpRedirect->setRedirect($url.'?errorMessage='.$error);
+                                                //header('Location: '.$url.'?errorMessage='.$error);
+                                                $this->_httpRedirect->setRedirect($url.'?errorMessage='.$error);
                                                 exit();
                                             } else {
                                                 //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
@@ -245,8 +246,8 @@ class NumberReservationObserver implements ObserverInterface
                                                 $this->_messageManager->addErrorMessage(
                                                     __($responseDataDecoded['resultdesc'])
                                                 );
-                                                //$this->_httpRedirect->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
-                                                header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
+                                                //header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
+                                                $this->_httpRedirect->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 exit();
                                             }
                                         } else {
@@ -255,8 +256,8 @@ class NumberReservationObserver implements ObserverInterface
                                             $this->_messageManager->addErrorMessage(
                                                 __("Something Went Wrong.")
                                             );
-                                            //$this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
-                                            header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                                            //header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                                            $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                             exit();
                                         }
                                     }
@@ -273,8 +274,8 @@ class NumberReservationObserver implements ObserverInterface
                 $this->_logger->critical($e);
                 $this->saveLog("Number Reservation Exception");
                 $this->saveLog($e);
-                //$this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
-                header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                //header('Location: '.$url.'?errorMessage=Something Went Wrong');
+                $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                 exit();
             }
         }
