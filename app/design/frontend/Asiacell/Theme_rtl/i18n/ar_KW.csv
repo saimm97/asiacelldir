@@ -2186,8 +2186,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Buy %1 for %2 each and <strong class=""benefit"">save<span class=""percent tier-%3"">&nbsp;%4</span>%</strong>","Buy %1 for %2 each and <strong class=""benefit"">save<span class=""percent tier-%3"">&nbsp;%4</span>%</strong>",module,Magento_Catalog
 "Buy %1 for %2 each","Buy %1 for %2 each",module,Magento_Catalog
 "You added product %1 to the <a href=""%2"">comparison list</a>.","You added product %1 to the <a href=""%2"">comparison list</a>.",module,Magento_Catalog
-"Shop By","Shop By",module,Magento_Catalog
-"Shopping Options","Shopping Options",module,Magento_Catalog
 "Compare Products","Compare Products",module,Magento_Catalog
 "Print This Page","Print This Page",module,Magento_Catalog
 "Remove Product","Remove Product",module,Magento_Catalog
@@ -2789,7 +2787,6 @@ Time in seconds between the widget updates.,module,Magento_Catalog
 "List","List",module,Magento_CatalogSearch
 "Search Weight","Search Weight",module,Magento_CatalogSearch
 "Relevance","Relevance",module,Magento_CatalogSearch
-"Search results for: '%1'","Search results for: '%1'",module,Magento_CatalogSearch
 "Minimum Search query length is %1","Minimum Search query length is %1",module,Magento_CatalogSearch
 "Search term is empty","Search term is empty",module,Magento_CatalogSearch
 "Enter a search term and try again.","Enter a search term and try again.",module,Magento_CatalogSearch
@@ -7446,9 +7443,7 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Previous","Previous",module,Magento_LayeredNavigation
 "Remove","Remove",module,Magento_LayeredNavigation
 "Remove This Item","Remove This Item",module,Magento_LayeredNavigation
-"Shop By","Shop By",module,Magento_LayeredNavigation
 "Clear All","Clear All",module,Magento_LayeredNavigation
-"Shopping Options","Shopping Options",module,Magento_LayeredNavigation
 "Layered Navigation","Layered Navigation",module,Magento_LayeredNavigation
 "Display Product Count","Display Product Count",module,Magento_LayeredNavigation
 "Price Navigation Step Calculation","Price Navigation Step Calculation",module,Magento_LayeredNavigation
@@ -15089,9 +15084,7 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Previous","Previous",theme,frontend/Magento/luma
 "Remove","Remove",theme,frontend/Magento/luma
 "Remove This Item","Remove This Item",theme,frontend/Magento/luma
-"Shop By","Shop By",theme,frontend/Magento/luma
 "Clear All","Clear All",theme,frontend/Magento/luma
-"Shopping Options","Shopping Options",theme,frontend/Magento/luma
 "Welcome to %store_name","Welcome to %store_name",theme,frontend/Magento/luma
 "%name,","%name,",theme,frontend/Magento/luma
 "Welcome to %store_name.","Welcome to %store_name.",theme,frontend/Magento/luma
@@ -16039,3 +16032,6 @@ I agree with Asiacell's Terms & Conditions.,"ڕازیم بەمەرج و ڕێنم
 "Shipping Method:"," :شێوازی گەیاندن"
 Select Shop,ناواندی فرۆآتن هەڵبژێرە
 "My billing and shipping address are the same","شوێنی وەرگرتنی پسوڵەو گەیاندنم یەک شتە"
+"Shop By","خۆپەری"
+"Shopping Options","هەڵبژاردنەکانی خۆپەر"
+"Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"
