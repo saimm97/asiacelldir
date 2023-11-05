@@ -26,11 +26,6 @@ use Magento\Quote\Api\CartItemRepositoryInterface;
 class NumberReservationObserver implements ObserverInterface
 {
     /**
-     * @var CartItemRepositoryInterface
-     */
-    protected $_cartItemRepository;
-
-    /**
      * @var PsrLoggerInterface
      */
     private $_logger;
@@ -76,6 +71,11 @@ class NumberReservationObserver implements ObserverInterface
     protected $_urlInterface;
 
     /**
+     * @var CartItemRepositoryInterface
+     */
+    protected $_cartItemRepository;
+
+    /**
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
@@ -99,7 +99,7 @@ class NumberReservationObserver implements ObserverInterface
         CategoryFactory $categoryFactory,
         Http $httpRedirect,
         UrlInterface $urlInterface,
-        CartItemRepositoryInterface $cartItemRepository,
+        CartItemRepositoryInterface $cartItemRepository
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -124,7 +124,9 @@ class NumberReservationObserver implements ObserverInterface
         $url = $this->_urlInterface->getUrl('checkout/cart');
         $quote = $observer->getQuote();
         $quoteItems = $quote->getAllItems();
-        $payment = $quote->getPayment();
+        $quoteIntemsCnt = count($quote->getAllVisibleItems());
+
+        $payment = $quote->getPayment(); 
         if ($payment->getMethod() != 'online_payment_cc_dc') {
             try {
                 foreach ($quoteItems as $quoteItem) {
@@ -217,14 +219,15 @@ class NumberReservationObserver implements ObserverInterface
                                         $this->_messageManager->addErrorMessage(
                                             __("Something Went Wrong. Your number has not been reserved. Please try after some time.")
                                         );
-                                        //header('Location: '.$url.'?errorMessage=Something Went Wrong.');
                                         $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                        $this->ClearCart($quoteIntemsCnt, $quote);
+                                        //header('Location: '.$url.'?errorMessage=Something Went Wrong.');
                                         $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                         exit();
                                     } else {
                                         if ($response) {
                                             $responseDataDecoded = $this->_json->unserialize($response);
-                                            $this->saveLog("Response Data Decoded");
+                                            $this->saveLog("Response Data Decoded ".$quoteIntemsCnt);
                                             $this->saveLog($responseDataDecoded);
                                             if ($responseDataDecoded['resultcode'] == '0') {
                                                 $this->_messageManager->addSuccessMessage(
@@ -233,30 +236,33 @@ class NumberReservationObserver implements ObserverInterface
                                                 return $this;
                                             } else if ($responseDataDecoded['resultcode'] == '106') {
                                                 //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
-                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $error = $responseDataDecoded['Result']['extra_data'][0]['esb_response_desc'];
                                                 $this->_messageManager->addErrorMessage(
                                                     __($error)
                                                 );
+                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                                $this->ClearCart($quoteIntemsCnt, $quote);
                                                 //header('Location: '.$url.'?errorMessage='.$error);
                                                 $this->_httpRedirect->setRedirect($url.'?errorMessage='.$error);
                                                 exit();
                                             } else {
                                                 //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
-                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $this->_messageManager->addErrorMessage(
                                                     __($responseDataDecoded['resultdesc'])
                                                 );
+                                                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                                $this->ClearCart($quoteIntemsCnt, $quote);
                                                 //header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 $this->_httpRedirect->setRedirect($url.'?errorMessage='.$responseDataDecoded['resultdesc']);
                                                 exit();
                                             }
                                         } else {
                                             //$this->_simPurchaseHelperData->unlockNumber($vanityNumber);
-                                            $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                             $this->_messageManager->addErrorMessage(
                                                 __("Something Went Wrong.")
                                             );
+                                            $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+                                            $this->ClearCart($quoteIntemsCnt, $quote);
                                             //header('Location: '.$url.'?errorMessage=Something Went Wrong');
                                             $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                                             exit();
@@ -275,12 +281,42 @@ class NumberReservationObserver implements ObserverInterface
                 $this->_logger->critical($e);
                 $this->saveLog("Number Reservation Exception");
                 $this->saveLog($e);
+                $this->ClearWholeCart($quote);
                 //header('Location: '.$url.'?errorMessage=Something Went Wrong');
-                $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                 $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
                 exit();
             }
         }
+    }
+
+    /**
+     * It will clear the cart based on condition
+     */
+    public function ClearCart($quoteIntemsCnt, $quote)
+    {
+        $this->saveLog('Cart Item: => ' . $quoteIntemsCnt);
+        if ($quoteIntemsCnt <= 1){
+            $quote->setIsActive(0)->save();
+            $this->saveLog('Tried to clear cart');
+        } else {
+            $quoteQuantity = $quote->getItemsQty();
+            $quote->setItemsCount($quoteIntemsCnt - 1)->save();
+            $quote->setItemsQty($quoteQuantity - 1)->save();
+            $this->saveLog('Tried to clear only number item');
+        }
+    }
+
+    /**
+     * It will clear whole cart
+     */
+    public function ClearWholeCart($quote)
+    {
+        $quoteItems = $quote->getAllItems();
+        foreach ($quoteItems as $quoteItem) {
+            $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
+        }
+        $quote->setIsActive(0)->save();
+        $this->saveLog('Tried to clear whole cart');
     }
 
     /**
