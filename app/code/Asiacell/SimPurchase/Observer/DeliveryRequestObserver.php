@@ -305,24 +305,18 @@ class DeliveryRequestObserver implements ObserverInterface
     public function expectedDeliveryDate()
     {
         $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $this->_dateTime = $objectManager->create('\Magento\Framework\Stdlib\DateTime\DateTime');
-        $Hours = $this->_dateTime->date('H');
-        $date = $this->_dateTime->date('Y-m-d');
+        $dateTime = $objectManager->create('\Magento\Framework\Stdlib\DateTime\TimezoneInterface');
+        $Hours = $dateTime->date()->format('H');
+        $date = $dateTime->date()->format('Y-m-d');
         if ($Hours >= 22) {
-            // Add a day at 10am
-            //$now->add(new \DateInterval('P1D'));
-            //$now->setTime(10, 0);
-            echo "sdfsdf";exit;
-            $next_date = $this->_dateTime->date('Y-m-d', strtotime($date." +4 days"));
+            $next_date = $dateTime->date('Y-m-d', strtotime($date." +1 day"));
             $final_date = $next_date.' 10:00:00';
-        } elseif ($Hours <= 8) { echo "oooosdfsdf";exit;
-            //$now->setTime(10, 0);
-            $date = $this->_dateTime->date('Y-m-d', strtotime($date." +3 days")); 
+        } elseif ($Hours <= 8) { 
             $final_date = $date.' 10:00:00';
         }else{
-            $final_date = $this->_dateTime->date('Y-m-d H:i:s');
-        } 
-        $expected_date = $this->_dateTime->date('Y-m-d m:s', strtotime($final_date));
+           $final_date = $dateTime->date()->format('Y-m-d H:i:s');
+        }  
+        $expected_date = $dateTime->date(new \DateTime($final_date))->format('Y-m-d m:s');
         return $expected_date;
     }
 
