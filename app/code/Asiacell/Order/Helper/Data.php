@@ -92,6 +92,9 @@ class Data extends AbstractHelper
        $sender_name = $this->getsenderName();
       
       if ($reciver) {
+        if(strpos($reciver, '964') === false){
+          $reciver = '964'.$reciver;
+        }
          $api_request = '{ 
                 "msisdn": "'.str_replace("+", "", $reciver).'",
                 "senderid": "'.$sender_name.'", 
@@ -102,6 +105,7 @@ class Data extends AbstractHelper
                 "messageid": -1 
               }';
       }
+      $this->saveLog("Order SMS API Request Data");
       $this->saveLog($api_request); //print_r($api_request); //exit();
       $response = $this->_generalConfigHelper->callAPIRequest($sms_api_url, $api_request);
       $this->saveLog("Order SMS API Response Data");
