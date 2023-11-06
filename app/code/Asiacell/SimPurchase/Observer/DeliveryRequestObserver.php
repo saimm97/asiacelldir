@@ -179,8 +179,8 @@ class DeliveryRequestObserver implements ObserverInterface
     {
         $quoteItems = json_encode($quoteItemsData);
         $date = $this->_dateTime->date('Y-m-d');
-        $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +3 days"));
-        $expected_delivery = $this->expectedDeliveryDate($nextdate);
+        $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +1 day"));
+        $expected_delivery = $this->expectedDeliveryDate(); 
         $this->saveLog("expected_delivery".$expected_delivery);
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
@@ -302,19 +302,22 @@ class DeliveryRequestObserver implements ObserverInterface
      * talabty date format
      * 
      */
-    public function expectedDeliveryDate($date)
+    public function expectedDeliveryDate()
     {
-        $formatDateFromTlbt = $date;
-        $now = new \DateTime();
-        if ($now->format('H') > 22) {
-            // Add a day at 10am
-            $now->add(new \DateInterval('P1D'));
-            $now->setTime(10, 0);
-        } elseif ($now->format('H') <= 8) {
-            $now->setTime(10, 0);
-        }
-        $now->format($formatDateFromTlbt);
-        return $now->format("Y-m-d m:s");
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $dateTime = $objectManager->create('\Magento\Framework\Stdlib\DateTime\TimezoneInterface');
+        $Hours = $dateTime->date()->format('H');
+        $date = $dateTime->date()->format('Y-m-d');
+        if ($Hours >= 22) {
+            $next_date = $dateTime->date('Y-m-d', strtotime($date." +1 day"));
+            $final_date = $next_date.' 10:00:00';
+        } elseif ($Hours <= 8) { 
+            $final_date = $date.' 10:00:00';
+        }else{
+           $final_date = $dateTime->date()->format('Y-m-d H:i:s');
+        }  
+        $expected_date = $dateTime->date(new \DateTime($final_date))->format('Y-m-d m:s');
+        return $expected_date;
     }
 
     /**
