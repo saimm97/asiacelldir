@@ -2154,7 +2154,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Input Type","Input Type",module,Magento_Catalog
 "%1 <span>x</span> %2 <span>px.</span>","%1 <span>x</span> %2 <span>px.</span>",module,Magento_Catalog
 "Sort Custom Option","Sort Custom Option",module,Magento_Catalog
-"Item Price","Item Price",module,Magento_Catalog
 "Action","Action",module,Magento_Catalog
 "and above","and above",module,Magento_Catalog
 "Delete Tier","Delete Tier",module,Magento_Catalog
@@ -2187,8 +2186,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Buy %1 for %2 each and <strong class=""benefit"">save<span class=""percent tier-%3"">&nbsp;%4</span>%</strong>","Buy %1 for %2 each and <strong class=""benefit"">save<span class=""percent tier-%3"">&nbsp;%4</span>%</strong>",module,Magento_Catalog
 "Buy %1 for %2 each","Buy %1 for %2 each",module,Magento_Catalog
 "You added product %1 to the <a href=""%2"">comparison list</a>.","You added product %1 to the <a href=""%2"">comparison list</a>.",module,Magento_Catalog
-"Shop By","Shop By",module,Magento_Catalog
-"Shopping Options","Shopping Options",module,Magento_Catalog
 "Compare Products","Compare Products",module,Magento_Catalog
 "Print This Page","Print This Page",module,Magento_Catalog
 "Remove Product","Remove Product",module,Magento_Catalog
@@ -2790,7 +2787,6 @@ Time in seconds between the widget updates.,module,Magento_Catalog
 "List","List",module,Magento_CatalogSearch
 "Search Weight","Search Weight",module,Magento_CatalogSearch
 "Relevance","Relevance",module,Magento_CatalogSearch
-"Search results for: '%1'","Search results for: '%1'",module,Magento_CatalogSearch
 "Minimum Search query length is %1","Minimum Search query length is %1",module,Magento_CatalogSearch
 "Search term is empty","Search term is empty",module,Magento_CatalogSearch
 "Enter a search term and try again.","Enter a search term and try again.",module,Magento_CatalogSearch
@@ -3072,7 +3068,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Email Address","Email Address",module,Magento_Checkout
 "Password","Password",module,Magento_Checkout
 "Forgot Your Password?","Forgot Your Password?",module,Magento_Checkout
-"My billing and shipping address are the same","My billing and shipping address are the same",module,Magento_Checkout
 "Update","Update",module,Magento_Checkout
 "Cancel","Cancel",module,Magento_Checkout
 "Save in address book","Save in address book",module,Magento_Checkout
@@ -7448,9 +7443,7 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Previous","Previous",module,Magento_LayeredNavigation
 "Remove","Remove",module,Magento_LayeredNavigation
 "Remove This Item","Remove This Item",module,Magento_LayeredNavigation
-"Shop By","Shop By",module,Magento_LayeredNavigation
 "Clear All","Clear All",module,Magento_LayeredNavigation
-"Shopping Options","Shopping Options",module,Magento_LayeredNavigation
 "Layered Navigation","Layered Navigation",module,Magento_LayeredNavigation
 "Display Product Count","Display Product Count",module,Magento_LayeredNavigation
 "Price Navigation Step Calculation","Price Navigation Step Calculation",module,Magento_LayeredNavigation
@@ -15091,9 +15084,7 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Previous","Previous",theme,frontend/Magento/luma
 "Remove","Remove",theme,frontend/Magento/luma
 "Remove This Item","Remove This Item",theme,frontend/Magento/luma
-"Shop By","Shop By",theme,frontend/Magento/luma
 "Clear All","Clear All",theme,frontend/Magento/luma
-"Shopping Options","Shopping Options",theme,frontend/Magento/luma
 "Welcome to %store_name","Welcome to %store_name",theme,frontend/Magento/luma
 "%name,","%name,",theme,frontend/Magento/luma
 "Welcome to %store_name.","Welcome to %store_name.",theme,frontend/Magento/luma
@@ -15273,10 +15264,8 @@ Sim Number Digits Length should be 8,پێویستە ژمارەی سیمکرتە�
 SIM NUMBER TO BE SWAPPED,ژمارەی سیمکرتە بۆ گۆڕینی
 CIVIL ID,ژمارەی ڕێنماییی پارێزگا
 Civil ID Digits Length should be 7,پێویستە ژمارەی ڕێنماییی پارێزگا لە ٧ ژمارەبێت
-You are eligible to use,تۆ ئامادەیت بە بەکارهێنان هەیە
 Pay rest from the following mode,باشتراکردنی باشتراکی دیاریکراو لە ژێر وضاعیتی خوارەوە
 Payment mode,وضاعیتی پارەدان
-Cash On Delivery,پارەدانی ناقد لە کاتی ناردن
 Terms &amp; Conditions,شێوازەکان و شرایطەکان
 Pickup from Store,گرتن لە دوکان
 Home Delivery,ناردن بۆ ناوخانە
@@ -15299,7 +15288,6 @@ Search,گەڕان
 Enter minimum of 3 digits,٣ ژمارە لە کەمترین بنووسە
 Enter minimum 4 digits to search,٤ ژمارە لە کەمترین بنووسە بۆ گەڕان
 Enter 4 to 11 numbers of your choice,٤ تا ١١ ژمارەی هەڵبژێریت بنووسە
-Order Summary,پوختەی داواکاریت
 Contact number,ژمارەی پەیوەندی
 Reservation,خولەکردن
 Buy,کڕین
@@ -15323,8 +15311,6 @@ Mobile Number,ژمارەی مۆبایل
 Personal Details,وردەکارییەکانی تایبەتی
 Edit Phone Number,دەستکاری کردنی ژمارەی مۆبایل
 Save,پاشکەوتکردن
-Specifications,شێوازەکان
-Product Overview,خلاصەی پەیوەندییی بە کاڵا
 Showing,پیشاندان
 of,لە
 otp is required,کۆدی دەستنیشان پێویستە
@@ -15337,40 +15323,29 @@ Home delivery,ناردن بۆ ناوخانە
 Asiamall,ئاسیامۆڵ
 Sim Purchase,کڕینی سیمکرتە
 "Elite SIM Enjoy the mobile network with the widest coverage in Iraq with various package tailored for your needs. Price starts from 3,000 IQD. Buy new vanity line and get Free balance.","سیمکرتەی نیشانی هەڵبژاردن Elite لە خزمەتی ڕایکردنی مۆبایل بە بزووترین بنەواچوونی لە عێراق بە باقاتی گونجاوی کاریزەیەک بۆ نیازەکانت. نرخ داواکراو لە ٣,٠٠٠ دیناری عیراقی دەست پێ بە ژمارەی دەنگی خۆش داگرتن و گۆڕانکارییەکی بەرامبەر بگرە."
-About Asiacell,دەربارەی ئاسیاسێڵ
-Support,پشتگیری
 English,ئینگلیزی
 Kurdish,کوردی
 Home,سەرەتا
 Business,کار
-Personal,تایبەتی
-Download the Asiacell App,داگرتنی پەیوەندی ئاسیاسێڵ
-Quick pay/Recharge,پارەدانی خێرا/ پڕکردنەوە
 Order History,داواکارییەکانی پاشکەوت
 Addresses,ناونیشانیەکان
-Shopping Cart,کارتی کرینی
 Wishlist,لیستی داواکراوەکان
 My Profile,پرۆفایلی من
-Corporate Info,زانیاری کۆمپانیا
 Delivery information,زانیاری ناردن
 Return Policy,سیاستی گەڕاندن
-Terms & Conditions,شەرتووکەکان و ڕێزەکان
 Explore,دیکەخوێندن
 Promotions,پیشەییەکان
 Recently viewed,بوونی تازەکان
 Compare products list,لیستی مواوەیی کاڵاکان
 Recently added,زیادکراوی تازەکان
-Customer Service,خزمەتگوزاری موچەی تاکە
 Sitemap,نەخشەی ماڵپەڕ
 Track your order,داواکاریت ببینە
-Help,یارمەتی
 Store Locator,پێدانی دوکان
 "Copyright © 2013-present Magento, Inc. All rights reserved","کاپی رایت © ٢٠١٣-ئێستا Magento, Inc. هەموو حقەکانی پارێزراوە"
 Connect with us on,پەیوەندیمان بکە لە
 You added to your shopping cart,زیادکراویت بە کارتی کرینیت دا
 "In the next steps, you'll need",لە گامەکانی داگرتندا، پێویستیت بێت
 Payment card,کارتی پارەدان
-Delivery Address,ناونیشانی ناردن
 Secure Payment,پارەدانی تایبەت
 "KNET, Credit cards accepted",کارتی پارەدانی کارتەکانی کریدت KNET، پارەدان دەکرێت
 Best Price in the market,گرنگترین نرخ لە بازار
@@ -15388,7 +15363,6 @@ More about store >>,زانیاری زیاتر دەربارەی دوکان >>
 Store Address,ناونیشانی دوکان
 Select Pickup Date,هەڵبژاردنی بەرواری گرتن
 Online Payment Credit/Debit Card,پارەدانی ئەلکترۆنی کارتی پارەدان/کارتی بڕوانامە
-I agree with Asiacell's Terms & Conditions.,من روزەکارییەکانی ئاسیاسێڵ پەسەندم.
 Apply Gift Card,پەیوەندی کارتی هدیە بکە
 Enter the gift card code,کۆدی کارتی هدیە بنووسە
 See Balance,بینینی بەرامبەر
@@ -15427,7 +15401,6 @@ Address Type,جۆری ناونیشان
 Street Address: Line %1,ناونیشانی چەپ: هێڵ %1
 street,شه‌قام
 You added %1 to your <a href="%2">shopping cart</a>.,تو %1 زیادکردووە بۆ <a href="%2">لیستی کڕین</a>.
-Available from %1 more seller(s),بەردەستە لە لایەن %1 فرۆشیار(ەکان) زیاتر
 OTP has been sent to,OTP پەیامێک بۆ گەیاندنەوەی
 Enter OTP to Verify,OTP داخڵ بکە بۆ پشتگیریکردنەوە
 Save Password,پاسوورد پاشکەوت بکە
@@ -15444,7 +15417,6 @@ Sign In,چوونە ژوورەوە
 Filters,ڕێبەر
 Add to Cart,زیاد بکه بۆ کارت
 View and Edit Cart,کارت بینین و دەستکاری کردن
-In stock,في المخزون
 Store Delivery,توزیع المتجر
 Please,تكايه
 click here,كليك لێرە بكە
@@ -15592,7 +15564,6 @@ Back to Top,گەڕانەوە بۆ سەرەوە
 All Devices,هەموو ئامێرەکان
 Color,ڕەنگ
 Features,تایبەتمەندیەکان
-Storage,سەیڤکردن
 Subscribe for our Newsletter,بەشداری بکە لە هەواڵنامەکەمان
 Enter your email ID,ناسنامەی ئیمەیڵەکەت داخڵ بکە
 Catalogue,کەتەلۆگ
@@ -15686,15 +15657,12 @@ Change Number,گۆڕینی ژمارە
 Resend OTP,	دووبارە کۆدی OTP بنێرەوە
 Otp has been sent again. Please Enter the Otp,	جارێکی تر کۆدی OTP نێردرایەوە. تکایە کۆدی OTP یەکە داخڵ بکە
 You have entered a wrong code. Please try again,کۆدێکی هەڵەت داخڵ کرد. تکایە دووبارە هەوڵبدەرەوە
-Delivery Options,بژاردەکانی گەیاندن
 Your Order Summary,پوختەی داواکارییەکەت
 Your Cart,عەرەبانەی بازاڕیکردنەکەت
 Your Details,ووردەکاریەکانت
 Explore More Offers,گەڕان بەدوای ئۆفەری زیاتر
 English,ئینگلیزی
 Explore More Offers,گەڕان بەدوای ئۆفەری زیاتر
-Bag Total,کۆی گشتی جانتا
-Edit,دەستکاریکردن
 Item(s),ئایتم(ەکان)
 OTP verified.,	کۆدی OTP پشتڕاستکرایەوە.
 You have entered a wrong code. Please try again.,کۆدێکی هەڵەت داخڵ کرد. تکایە دووبارە هەوڵبدەرەوە
@@ -15723,27 +15691,19 @@ Timer is up.,زمانه ڕەت بوو
 Enter 4 to 10 numbers of your choice,4 تا 10 ژمارەی هەلبژێردراوە داخل بکە
 Pay From Balance,لە نرخی ماوەدان پارە دان
 Total,کۆتایی
-Continue,بەردەوام بیت
 Back,گەڕانەوە
-Payment Method,شێوازی پارەدان
 Class Name,ناوی گرووپ
 SIM Full Price,SIM پارەی تۆماری
 Discount Code,کۆدی بەرەوپێشاندن
 Remaning Amount,ژمارەی باشوور
 Discount In Percentage,کێشەی خەریکی لە دابەشکراو
-Auto Detect Location,ئاوتۆ دێتیکت کردنی شوێن
-Pay Now,وەرگرتن نوێ
-Pay Later,پارە بەلاحقا
-Select Shop,دوکانی تر
 Number Price,ژمارەی نرخ
 Select Delivery Shop,دوکانی ئەرزی نیشان بکە
 Phone Number,ژمارەی تلفۆن
 Add New Address,ناونیشانی نوێ زیاد بکە
 Order,داواکاری
-"Recharge/Pay Bill","لێشارکردن یان پرۆسی پارەکردن"
 Reservation Fee,کرێی پێشاندن
 Ship To:,بنێردراوە بۆ:
-Shipping Method:,شێوازی ناردن:
 Select Delivery Shop,دوکانی پێشاندن هەڵبژێرە
 Select Delivery District,ناوچەی پێشاندان هەڵبژێرە
 DOCUMENTS VERIFICATION,پشووکەکانی پشکیندن
@@ -15752,13 +15712,6 @@ Upload documents to purchase this order,بەرزکردنی بەلگەکان بۆ
 Upload,بارکردن
 Confirm,پشتیوانی بکە
 Number,ژمارەی مۆبایل
-Total:,کۆتایی
-Apply Discount Code,کۆدی هەبات
-Checkout,پڕختەکردنەوە
-Update Shopping Cart,نوێکردنەوەی گۆڕانکاریی خۆرایی
-Home Care,چاوپێکه‌وتنی خانە
-Personal Care,چاوپێکه‌وتنی شخصی
-Hair Care,چاوپێکه‌وتنی مو
 Call Back Details,وانەی نەگەڕاندن
 DOB,ڕۆژی لەدایک بوون
 Civil Id,ژمارەی تایبەتی سوپاس
@@ -15854,13 +15807,9 @@ Brand,برەند
 "What’s on your mind?","چی دچوویت؟"
 "Submit","ناردن"
 "Contact Form","فۆرمی پەیوەندی"
-"Brand : ","العلامة التجارية"
+"Brand : ","براندەکان:"
 "Something went wrong. Please refresh the page and try again.","چیزێکی نادروست روا ده‌كه‌ین. تكايه‌ له‌په‌ڕه‌یه‌ك بكه‌وه‌ و هه‌وڵ بده‌ره‌وه."
-"My billing and shipping address are the same","ناونیشانی سود و ناونیشانی وه‌سیلکردن هاو شاره‌زا هه‌یه"
 "Category:","پۆل:"
-"View Details","سه‌یرکردنی وشە"
-"Online Payment Credit/Debit Card","پارەدانی ئۆنلاین کریدت/دیبت کارد"
-"Delivery Fee","خەڵاتی بەرەوپەڕ"
 "Contact Us","پەیوەندیدان بن"
 "Payment Method - ","پرداختی شێواز - "
 "card","كارت"
@@ -15889,9 +15838,6 @@ Orders,داواکاریکان
 Manage Assign Product,بەڕێوەبردنی کاڵا
 Language,زمان
 My Cart,سەبەتی من
-"In the next steps, you’ll need","له‌ ده‌ره‌وه‌، هونه‌ی بیخوازن"
-"Clear Shopping Cart","کرمه‌ که‌رێنگکرن"
-"Payment","شاندن"
 "Regular Line","هێڵی ئاسایی"
 "Silver","زیوی"
 "Gold","ئاڵتونی"
@@ -15901,25 +15847,25 @@ My Cart,سەبەتی من
 "Yakoot","یاقوتی"
 "Yakoot +","یاقوتی+"
 "Yakoot++","یاقوتی++"
-Al-Anbar,الأنبار
-Al-Basrah,البصرة
-Al-Muthanna,المثنى
+Al-Anbar,ئەنبار
+Al-Basrah,بەصره
+Al-Muthanna,موسەننا
 Al-Qadisiyah,القادسية
-An-Najaf,النجف
-As-Sulaymaniyah,السليمانية
+An-Najaf,نەجەف
+As-Sulaymaniyah,سلێمانی
 Babil,بابل
-Baghdad,بغداد
+Baghdad,بەغداد
 Dhi Qar,ذي قار
-Diyala,ديالى
-Dohuk,دهوك
-Erbil,أربيل
+Diyala,ديالە
+Dohuk,دهۆك
+Erbil,هەولێر
 Iraqi Kurdistan,كردستان العراق
-Karbala,كربلاء
-Kirkuk,كركوك
+Karbala,کەربەلا
+Kirkuk,کەرکوک
 Maysan,ميسان
 Ninawa,نينوى
-Salah ad-Din,صلاح الدين
-Wasit,واسط
+Salah ad-Din,صەلاحەدین
+Wasit,واست
 I agree to,به‌ڵێ
 "Edit Payment Information","دەسڕیت کردنی زانیاری پارەدان"
 "Privacy Policy", "پەڕوازی تایبەتی"
@@ -15957,7 +15903,6 @@ Menu,"لیستی مەخمووی"
 "Run Profile","پڕۆفایل بچه‌کان"
 "Select Profile","پڕۆفایل هه‌ڵبژێرە"
 "No","نا"
-"Category","گەنج"
 "Cancel Coupon","چاک کردنی کوپون"
 "No Payment method available.","هیچ شێوەی پارە دانی لە دەست نیە"
 "Phone","تلفون"
@@ -16029,3 +15974,64 @@ Computer,کۆمپیوتەر
 "With free delivery!","بە گونجای پێشکراو!"
 "Search entire store here...","لەم فرۆشگاهەی تۆماربکەن..."
 "Price Sorting","ڕیزکردنی نرخ"
+"Order ID","ئایدی داواکاری"
+"Date","رۆژ"
+"Value","قیمەت"
+"Quick Link","پەیوەندی چرک"
+"Category","جۆر"
+"Storage","کۆگا/میمۆری"
+"Recharge/Pay Bill","پڕکردنەوەی باڵانس/پێدانی کرێی هێڵی پۆستپەید"
+"Shopping Cart","سەبەتەی بازاڕکردن"
+"In the next steps, you’ll need","لەهەنگاوی داهاتوودا، پێویستت"
+"Payment Method","شێوازی پارەدان"
+"Delivery Address","ناونیشانی گەیاندن"
+"Update Shopping Cart","نوێکردنەوەی سەبەتەی کڕین"
+"Clear Shopping Cart","سڕینەوەی سەبەتەی کڕین"
+"Checkout","بەردەوام بەلەکڕین"
+"Bag Total","کۆی پارەی جانتاکەت"
+"Apply Discount Code","کۆدی داشکاندن بەکاربهێنە"
+"Payment","پارەدان"
+"Personal","کەسی"
+"Support","پشتگیری"
+Hair Care,گرینگیدان بەقژ
+Home Care,گرینگیدان بەماڵ
+Personal Care,گرینگیدان بەکەسێتی
+In stock,بەردەستە لەگەنجینە
+"Available from %1 more seller(s)","بەردەستە لەلایەن ١ یان زیاتر لەفرۆشیارێک"
+Product Overview,تێڕوانینێکی گشتی لەسەر بەرهەمەکە
+Specifications,تایبەت مەندییەکان
+Home Delivery,گەیاندن بۆماڵەوە
+Store Pickup,وەرگرتنی لەناوەندی فرۆشتن
+Edit,پیشاندان
+Item price,نڕخی کاڵا
+"View Details","پشاندانی زانیاری"
+"Auto Detect Location","وەرگرتنی ناونیشان بەشێوازی ئۆتۆماتیکی"
+"Quick pay/Recharge","پارۆدانی خێرا/پڕکردنەوە"
+Customer Service,خزمەتگوزاری بەشداربوو
+Help,یارمەتی
+Corporate Info,زانیاری دامەزراوەکان
+"Terms & Conditions","مەرج و ڕێنماییەکان"
+Download the Asiacell App,ئەپڵیکەیشنی ئاسیاسێڵ دامەزرێنە
+About Asiacell,لەبارەی ئاسیاسێڵەوە
+Home,ماڵ
+Work,شوێنی کار
+Other,هیتر
+color,ڕەنگ
+Delivery Options,بژاردەکانی گەیاندن
+"Delivery Fee","پارەی گەیاندن"
+Order Summary,پوختەی داواکاری
+Continue,بەردەوامبە
+"Online Payment Credit/Debit Card","پارەدانی ئۆنلاین لەڕێی کارتی بانکەوە"
+Cash On Delivery,پارەدان لەکاتی گەیاندن
+Pay Now,ئێستا پارە بدە
+Pay Later,دوای پارە بدە
+"Ship To:","گەیاندن بۆ :"
+You are eligible to use,تۆ شایستەی بۆ بەکارهێنانی
+I agree with Asiacell's Terms & Conditions.,"ڕازیم بەمەرج و ڕێنماییەکانی ئاسیاسێڵ."
+"Total:","کۆ"
+"Shipping Method:"," :شێوازی گەیاندن"
+Select Shop,ناواندی فرۆآتن هەڵبژێرە
+"My billing and shipping address are the same","شوێنی وەرگرتنی پسوڵەو گەیاندنم یەک شتە"
+"Shop By","خۆپەری"
+"Shopping Options","هەڵبژاردنەکانی خۆپەر"
+"Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"

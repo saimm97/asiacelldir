@@ -242,7 +242,7 @@ class Validateotp extends Action
 
     }
     public function checkotplimit($mobilenumber, $password)
-    {
+    { 
         $connection = $this->resourceConnection->getConnection();
         // $table is table name
         $tableName = $connection->getTableName('check_otp');
@@ -255,6 +255,23 @@ class Validateotp extends Action
             $message = __("Exceeded otp sent limit");
             return $jsonArray = ['error' => $message];
         }*/
+		
+        $query = "Select *, check_otp_id, TIMESTAMPDIFF(MINUTE, now(), updated_at ) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp = '" . $password ."'  ORDER BY `check_otp_id` DESC";
+        $result = $connection->fetchAll($query); 
+         $timeLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 0 && $timeLimit >= 1){
+             $message = __("OTP expried, Please try again.");
+            return $jsonArray = ['error' => $message];
+        }
+        
+        $timeLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
+        if(count($result) > 0 && $timeLimit >= 1){
+			
+			$sql = "update `wk_otp` set otp = '' where email like '%" . $mobilenumber ."%' and otp = '" . $password ."'";
+			$connection->query($sql);
+			$message = __("OTP expried, Please try again.");
+            return $jsonArray = ['error' => $message];
+        }
         
         $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp_type = 'verify' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
@@ -267,7 +284,7 @@ class Validateotp extends Action
         $ipaddress = $_SERVER['REMOTE_ADDR'];
         $date = $this->timezoneInterface->date()->format('Y-m-d H:i:s');
         $sql = "Insert Into " . $tableName . " (mobile_numer, otp, limit_sent, sent_sms, address_ip, created_at, updated_at, otp_type)
-        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', '". $date. "', '".$date."', 'verify')";
+        Values ($mobilenumber,$password,1,1, '". $ipaddress. "', now(), now(), 'verify')";
         $connection->query($sql);
         return $jsonArray = ['error' => ''];
 

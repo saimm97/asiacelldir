@@ -147,18 +147,24 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
             $wholedata = array();
             foreach ($requestData as $key => $requestDataValue) {
                 if (is_array($requestDataValue)) {
-                    foreach ($requestDataValue as $key1 => $value) {
+                    foreach ($requestDataValue as $key1 => $value1) {
                         if ($key1 == 'description' || $key1 == 'short_description') {
-                            $htmlen = htmlentities($value);
+                            $htmlen = htmlentities($value1);
                             $htmlen1 = str_replace("script", "", $htmlen);
                             $wholedata[strip_tags($key)][strip_tags($key1)] = html_entity_decode($htmlen1);
                         } else {
-                            if (is_array($value)) {
-                                foreach ($value as $key2 => $value1) {
-                                    $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)] = strip_tags($value1);
+                            if (is_array($value1)) {
+                                foreach ($value1 as $key2 => $value2) {
+                                    if (is_array($value2)) {
+                                        foreach ($value2 as $key3 => $value3) {
+                                            $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)][strip_tags($key3)] = strip_tags($value3);
+                                        }
+                                    } else {
+                                        $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)] = strip_tags($value2);
+                                    }
                                 }
                             } else {
-                                $wholedata[strip_tags($key)][strip_tags($key1)] = strip_tags($value);
+                                $wholedata[strip_tags($key)][strip_tags($key1)] = strip_tags($value1);
                             }
                         }
                     }

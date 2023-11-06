@@ -78,6 +78,13 @@ class Index extends \Magento\Framework\App\Action\Action
         $resultRedirect = $this->_resultRedirectFactory->create();
         $loginToken = '';
         $params = $this->getRequest()->getParams();
+        $argument = array();
+        if (isset($params['lang']) && $params['lang'] != '') {
+            $argument = array('lang' => $params['lang']);
+        }
+        if (isset($params['theme']) && $params['theme'] != '') {
+            $argument = array('theme' => $params['theme']);
+        }
         try {
             if (!empty($params)) {
                 $this->saveLog("params");
@@ -100,7 +107,12 @@ class Index extends \Magento\Framework\App\Action\Action
                         } else {
                             $customerVerified = $this->_customerRepositoryInterface->getById($tokenData->getCustomerId());
                             $this->_customerSession->setCustomerDataAsLoggedIn($customerVerified);
-                            return $resultRedirect->setPath('/');
+                            
+                            if (!empty($argument)) {
+                                return $resultRedirect->setPath('/', ['_query' => $argument]);
+                            } else {
+                                return $resultRedirect->setPath('/');
+                            }
                         }
                     }
                 } else {
@@ -120,20 +132,37 @@ class Index extends \Magento\Framework\App\Action\Action
                 $this->messageManager->addErrorMessage(
                     __("Something went wrong. Please try again.")
                 );
-                return $resultRedirect->setPath('/');
+                if (!empty($argument)) {
+                    return $resultRedirect->setPath('/', ['_query' => $argument]);
+                } else {
+                    return $resultRedirect->setPath('/');
+                }
             }
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addErrorMessage($e->getMessage());
-            return $resultRedirect->setPath('/');
+            if (!empty($argument)) {
+                return $resultRedirect->setPath('/', ['_query' => $argument]);
+            } else {
+                return $resultRedirect->setPath('/');
+            }
         } catch (\Exception $e) {
             $this->messageManager->addErrorMessage(__($e->getMessage()));
-            return $resultRedirect->setPath('/');
+            if (!empty($argument)) {
+                return $resultRedirect->setPath('/', ['_query' => $argument]);
+            } else {
+                return $resultRedirect->setPath('/');
+            }
         }
         $redirectPath = 'autologin?autoLoginToken='.$loginToken;
         $url = $this->_ssoDataHelper->getUrl($redirectPath);
         $this->saveLog("Redirect URL");
         $this->saveLog($url);
-        return $resultRedirect->setPath($url);
+        if (!empty($argument)) {
+            return $resultRedirect->setPath($url, ['_query' => $argument]);
+        } else {
+            return $resultRedirect->setPath($url);
+        }
+        //return $resultRedirect->setPath($url);
     }
 
     /**
