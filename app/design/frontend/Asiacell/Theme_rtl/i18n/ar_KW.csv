@@ -15338,12 +15338,11 @@ At your doorstep convenience,بە چاوگەی کارتی خۆت
 Due Today,پارەی تۆمارکراو لەماوەی ئەمڕۆ
 Select a Store To Pickup,دوکانێک هەڵبژێرە بۆ گرتنەوە
 StorePickup,گرتن لە دوکان
-Delivery Fee,ڕاجومەتی ناردن
 View Store on Google Map,نیشانی دوکان پیشانبدە لە نەخشەی گوگڵ
 More about store >>,زانیاری زیاتر دەربارەی دوکان >>
 Store Address,ناونیشانی دوکان
 Select Pickup Date,هەڵبژاردنی بەرواری گرتن
-Online Payment Credit/Debit Card,پارەدانی ئەلکترۆنی کارتی پارەدان/کارتی بڕوانامە
+
 Apply Gift Card,پەیوەندی کارتی هدیە بکە
 Enter the gift card code,کۆدی کارتی هدیە بنووسە
 See Balance,بینینی بەرامبەر
@@ -15670,7 +15669,6 @@ Zero not allowed in the beginning,سفر نابێت لە دەستە پێش
 Timer is up.,زمانه ڕەت بوو
 Enter 4 to 10 numbers of your choice,4 تا 10 ژمارەی هەلبژێردراوە داخل بکە
 Pay From Balance,لە نرخی ماوەدان پارە دان
-Total,کۆتایی
 Back,گەڕانەوە
 Class Name,ناوی گرووپ
 SIM Full Price,SIM پارەی تۆماری
@@ -15683,7 +15681,6 @@ Phone Number,ژمارەی تلفۆن
 Add New Address,ناونیشانی نوێ زیاد بکە
 Order,داواکاری
 Reservation Fee,کرێی پێشاندن
-Ship To:,بنێردراوە بۆ:
 Select Delivery Shop,دوکانی پێشاندن هەڵبژێرە
 Select Delivery District,ناوچەی پێشاندان هەڵبژێرە
 DOCUMENTS VERIFICATION,پشووکەکانی پشکیندن
@@ -15958,9 +15955,20 @@ Computer,کۆمپیوتەر
 "Date","رۆژ"
 "Value","قیمەت"
 "Quick Link","پەیوەندی چرک"
+Delivery Options,بژاردەکانی گەیاندن
+Cash On Delivery,پارەدان لەکاتی گەیاندن
+"Shipping Method:"," :شێوازی گەیاندن"
+"Shop By","خۆپەری"
+"Shopping Options","هەڵبژاردنەکانی خۆپەر"
+"Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"
+"No Result(s) found.","هیچ گوێیه‌ك پێناسه‌ نه‌دۆزرایه‌وه."
+"Grand Total","سه‌رجه‌مه"
+"Subtotal","سه‌رجه‌مۆر"
+"Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
+"Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
 "Category","جۆر"
-"Storage","کۆگا/میمۆری"
-"Recharge/Pay Bill","پڕکردنەوەی باڵانس/پێدانی کرێی هێڵی پۆستپەید"
+"Storage","میمۆری"
+"Recharge/Pay Bill","پڕکردنەوەی باڵانس/ پارەدانی پسووڵە"
 "Shopping Cart","سەبەتەی بازاڕکردن"
 "In the next steps, you’ll need","لەهەنگاوی داهاتوودا، پێویستت"
 "Payment Method","شێوازی پارەدان"
@@ -15973,51 +15981,42 @@ Computer,کۆمپیوتەر
 "Payment","پارەدان"
 "Personal","کەسی"
 "Support","پشتگیری"
-Hair Care,گرینگیدان بەقژ
-Home Care,گرینگیدان بەماڵ
-Personal Care,گرینگیدان بەکەسێتی
-In stock,بەردەستە لەگەنجینە
-"Available from %1 more seller(s)","بەردەستە لەلایەن ١ یان زیاتر لەفرۆشیارێک"
-Product Overview,تێڕوانینێکی گشتی لەسەر بەرهەمەکە
-Specifications,تایبەت مەندییەکان
+Hair Care,بابەتی قژ
+Home Care,بابەتی ماڵ
+Personal Care,بابەتی کەسیی
+In stock,بەردەست لەگەنجینە
+"Available from %1 more seller(s)","بەردەستە لەلایەن %1 یان زیاتر لەفرۆشیارێک"
+"Product Overview","زانیاری گشتی لەسەر بەرهەمەکە"
+Specifications,	تایبەتمەندییەکان
 Home Delivery,گەیاندن بۆماڵەوە
 Store Pickup,وەرگرتنی لەناوەندی فرۆشتن
 Edit,دەستکاریکردن/گۆڕین
 Item price,نڕخی کاڵا
 "View Details","پشاندانی زانیاری"
-"Auto Detect Location","وەرگرتنی ناونیشان بەشێوازی ئۆتۆماتیکی"
-"Quick pay/Recharge","پارۆدانی خێرا/پڕکردنەوە"
-Customer Service,خزمەتگوزاری بەشداربوو
+"Auto Detect Location","دۆزینەوەی ناونیشان بەشێوازی ئۆتۆماتیکی"
+"Quick pay/Recharge","پارەدانی خێرا/پڕکردنەوەی باڵانس"
+Customer Service,خزمەتگوزاری بەشداربووان
 Help,یارمەتی
 Corporate Info,زانیاری دامەزراوەکان
-"Terms & Conditions","مەرج و ڕێنماییەکان"
-Download the Asiacell App,ئەپڵیکەیشنی ئاسیاسێڵ دامەزرێنە
-About Asiacell,لەبارەی ئاسیاسێڵەوە
-Home,ماڵ
+"Terms & Conditions","بەند و مەرجەکان"
+Download the Asiacell App,ئەپڵیکەیشنی ئاسیاسێڵ دابەزێنە
+About Asiacell,دەربارەی ئاسیاسێڵ
+Home,ماڵەوە/لاپەڕەی سەرەکی
 Work,شوێنی کار
 Other,هیتر
 color,ڕەنگ
-Delivery Options,بژاردەکانی گەیاندن
-"Delivery Fee","پارەی گەیاندن"
+"Delivery Fee","کرێی گەیاندن"
 Order Summary,پوختەی داواکاری
 Continue,بەردەوامبە
-"Online Payment Credit/Debit Card","پارەدانی ئۆنلاین لەڕێی کارتی بانکەوە"
-Cash On Delivery,پارەدان لەکاتی گەیاندن
+Online Payment Credit/Debit Card,پارەدانی ئۆنلاین لەڕێی کارتی بانکەوە
 Pay Now,ئێستا پارە بدە
-Pay Later,دوای پارە بدە
+Pay Later,دواتر پارە بدە
 "Ship To:","گەیاندن بۆ :"
-You are eligible to use,تۆ شایستەی بۆ بەکارهێنانی
-I agree with Asiacell's Terms & Conditions.,"ڕازیم بەمەرج و ڕێنماییەکانی ئاسیاسێڵ."
-"Total:","کۆ"
-"Shipping Method:"," :شێوازی گەیاندن"
-Select Shop,ناواندی فرۆآتن هەڵبژێرە
-"My billing and shipping address are the same","شوێنی وەرگرتنی پسوڵەو گەیاندنم یەک شتە"
-"Shop By","خۆپەری"
-"Shopping Options","هەڵبژاردنەکانی خۆپەر"
-"Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"
-"No Result(s) found.","هیچ گوێیه‌ك پێناسه‌ نه‌دۆزرایه‌وه."
-"Grand Total","سه‌رجه‌مه"
-"Subtotal","سه‌رجه‌مۆر"
+Ship to,گەیاندن بۆ
+You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
+I agree with Asiacell's Terms & Conditions.,"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
+"Total:","کۆی گشتی :"
+Total,کۆی گشتی
+Select Shop,ناوەندی فرۆشتن هەڵبژێرە
+"My billing and shipping address are the same","ناونیشانی وەرگرتنی پسوڵە و گەیاندنم هەمان شوێنە"
 "Remaining","پارەی ماوە"
-"Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
-"Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
