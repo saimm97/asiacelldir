@@ -101,14 +101,14 @@ class Generateotp extends Action
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
-            $password = rand(1000, 9999);
-            $mobile_number = $countrycode.$mobilenumber;
+            $password = rand(1000, 9999); $this->saveLog('Generate Otp');
+            $mobile_number = $countrycode.$mobilenumber; $this->saveLog($password);
             $checksmslimit = $this->checkotplimit($mobilenumber, $password);
             if($checksmslimit['error'] == ''){
                 $om = \Magento\Framework\App\ObjectManager::getInstance();
                 $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
                 $results = $OtpController->sendOTPToPhone($mobile_number, $password);
-
+                if ($results['error'] != 1) {
                 if($results['error'] == ''){
                     $status_code = 200;
                     $status = 'success';
@@ -122,10 +122,13 @@ class Generateotp extends Action
                     $status_code = 0;
                     $status = 'fail';
                 }
-                $this->generateOtpLocally($mobilenumber, $resend,$mobile_number,$password);
-
-                $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code];
+                 $jsonArray = ['status' => $status,'message'=>$message, 'status_code'=>$status_code];
                 $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
+                }else{
+
+                $this->generateOtpLocally($mobilenumber, $resend,$mobile_number,$password);
+                }
+                
             }else{
                 $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $checksmslimit['error']];
                 $this->getResponse()->setBody(json_encode($result))->sendResponse();
@@ -140,7 +143,7 @@ class Generateotp extends Action
     {
         if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
-            $coll=$collection->getData();
+            $coll=$collection->getData();  $this->saveLog($password);
             if (!empty($coll) && count($coll)) {
                     $websiteId = $this->storeManager->getStore()->getWebsiteId();
                     // load customer info by email
@@ -211,6 +214,12 @@ class Generateotp extends Action
         $connection->query($sql);
         return $jsonArray = ['error' => ''];
         
+    }
+    public function saveLog($data) {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/GenerateOtp.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Otp Generate => ' . print_r($data, true));
     }
 
 }
