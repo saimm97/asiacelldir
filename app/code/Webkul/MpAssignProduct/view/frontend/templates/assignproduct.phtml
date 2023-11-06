@@ -73,7 +73,7 @@ $btnHtml = "";
               <span><?= /* @noEscape */ __('Set Descending Direction'); ?></span>
           </a>
         <?php else: ?>
-          <a id="list_dir_asc" title="<?= /* @noEscape */ __('Set Ascending Direction'); ?>" 
+          <a id="list_dir_asc" title="<?= /* @noEscape */ __('Set Ascending Direction'); ?>"
           href="#" class="action sorter-action sort-desc">
               <span><?= /* @noEscape */ __('Set Ascending Direction'); ?></span>
           </a>
@@ -151,7 +151,7 @@ $btnHtml = "";
             $productType = (isset($product['productType'])) ? $product['productType'] : '';
             if ($productType == "configurable") {
                 $btnLabel = __('Add to Cart');
-                $btnHtml = '<input type="number" class="wk-ap-qty input-text qty" 
+                $btnHtml = '<input type="number" class="wk-ap-qty input-text qty"
                 title="'.__("Qty").'" value="1" maxlength="12" id="qty" name="qty">';
                 $btnHtml .= '<button data-id=
                 "'.$assignId.'" class="wk-ap-add-to-cart action primary tocart" addtocart-url="'.$productUrl.'
@@ -212,8 +212,7 @@ $btnHtml = "";
               <td class="col wk-ap-img-col3">
                   <div class="wk-ap-seller-info">
                   <?php if ($showProfile && $sellerId): ?>
-                          <a class="wk-ap-shop-link" title="<?= /* @noEscape */ $shopTitle; ?>"
-                           target="_blank" href="<?= /* @noEscape */ $shopUrl; ?>">
+                          <a class="wk-ap-shop-link" title="<?= /* @noEscape */ $shopTitle; ?>">
                               <img src="<?= /* @noEscape */ $logo; ?>" />
                           </a>
                         <?php else: ?>
@@ -225,8 +224,7 @@ $btnHtml = "";
               <?php if ($showProfile): ?>
                       <?php if ($sellerId): ?>
                         <span class="wk-ap-shop-title">
-                            <a class="wk-ap-shop-link" title="<?= /* @noEscape */ $shopTitle; ?>"
-                             target="_blank" href="<?= /* @noEscape */ $shopUrl; ?>">
+                            <a class="wk-ap-shop-link" title="<?= /* @noEscape */ $shopTitle; ?>">
                                 <?= /* @noEscape */ $shopTitle; ?>
                             </a>
                         </span>
@@ -281,9 +279,9 @@ $btnHtml = "";
                                               </div>
                                             <?php endif; ?>
                                           <div class="wk-ap-product-showcase-gallery-viewport">
-                                              <div data-count="<?= /* @noEscape */ $galleryCount; ?>" 
-                                              class="wk-ap-product-showcase-gallery-wrap" 
-                                              style="width:<?= /* @noEscape */ $width; ?>px; 
+                                              <div data-count="<?= /* @noEscape */ $galleryCount; ?>"
+                                              class="wk-ap-product-showcase-gallery-wrap"
+                                              style="width:<?= /* @noEscape */ $width; ?>px;
                                               left:-<?= /* @noEscape */ $left; ?>px;"
                                               >
                                                   <?= /* @noEscape */ $galleryHtml; ?>
@@ -306,14 +304,14 @@ $btnHtml = "";
               </td>
               <td class="col wk-ap-action-col">
               <?php if ($displyAddToCart): ?>
-                      <input type="number" class="wk-ap-qty input-text qty" 
-                      title="<?= /* @noEscape */ __('Qty'); ?>" value="1" maxlength="12" 
+                      <input type="number" class="wk-ap-qty input-text qty"
+                      title="<?= /* @noEscape */ __('Qty'); ?>" value="1" maxlength="12"
                       id="qty" name="qty">
-                      <button data-id="<?= /* @noEscape */ $assignId ?>" 
-                      assign-product-id="<?= /* @noEscape */ $assignProductId?>" 
-                      addtocart-url="<?= /* @noEscape */ $productUrl?>" 
-                      class="wk-ap-add-to-cart action primary tocart" 
-                      title="<?= /* @noEscape */ __('Add to Cart'); ?>" 
+                      <button data-id="<?= /* @noEscape */ $assignId ?>"
+                      assign-product-id="<?= /* @noEscape */ $assignProductId?>"
+                      addtocart-url="<?= /* @noEscape */ $productUrl?>"
+                      class="wk-ap-add-to-cart action primary tocart"
+                      title="<?= /* @noEscape */ __('Add to Cart'); ?>"
                       type="button">
                           <span><?= /* @noEscape */ __('Add to Cart'); ?></span>
                       </button>
@@ -380,9 +378,9 @@ $btnHtml = "";
     $data['mainConfigChilds'] = $mainConfigChilds;
     $data['singleMinPriceConfigProduct'] = $singleMinPriceConfigProduct;
     $data['customOptionsAvail'] = $customOptionsAvail;
-   
+
     $data = json_encode($data);
-    
+
     ?>
   <script type="text/x-magento-init">
   {
