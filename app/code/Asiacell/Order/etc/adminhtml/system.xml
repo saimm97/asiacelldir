@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="asiacell" translate="label" sortOrder="400">
+            <label>Asiacell</label>
+        </tab>
+        <section id="order" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Order SMS </label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_Order::asiacell_config</resource> 
+            <group id="order_sms_settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>SMS Configurations</label>
+                <field id="order" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Sms</label>                    
+                </field>
+                <field id="ship" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Shipped </label>                    
+                </field>
+                <field id="deliver" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Order Delivered</label>                    
+                </field>
+                                                                    
+            </group> 
+        </section>
+    </system>
+</config>
