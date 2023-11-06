@@ -15968,7 +15968,7 @@ Computer,کۆمپیوتەر
 "Delivery Address","ناونیشانی گەیاندن"
 "Update Shopping Cart","نوێکردنەوەی سەبەتەی کڕین"
 "Clear Shopping Cart","سڕینەوەی سەبەتەی کڕین"
-"Checkout","بەردەوام بەلەکڕین"
+"Checkout","دوا چێککردنەوە (پارەدان و چێكکردنەوە)"
 "Bag Total","کۆی پارەی جانتاکەت"
 "Apply Discount Code","کۆدی داشکاندن بەکاربهێنە"
 "Payment","پارەدان"
@@ -15983,7 +15983,7 @@ Product Overview,تێڕوانینێکی گشتی لەسەر بەرهەمەکە
 Specifications,تایبەت مەندییەکان
 Home Delivery,گەیاندن بۆماڵەوە
 Store Pickup,وەرگرتنی لەناوەندی فرۆشتن
-Edit,پیشاندان
+Edit,دەستکاریکردن/گۆڕین
 Item price,نڕخی کاڵا
 "View Details","پشاندانی زانیاری"
 "Auto Detect Location","وەرگرتنی ناونیشان بەشێوازی ئۆتۆماتیکی"
@@ -16019,4 +16019,5 @@ Select Shop,ناواندی فرۆآتن هەڵبژێرە
 "No Result(s) found.","هیچ گوێیه‌ك پێناسه‌ نه‌دۆزرایه‌وه."
 "Grand Total","سه‌رجه‌مه"
 "Subtotal","سه‌رجه‌مۆر"
+"Remaining","پارەی ماوە"
 
