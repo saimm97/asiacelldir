@@ -2,7 +2,7 @@
 
 /** @var \Magento\Customer\Block\Address\Book $block */
 ?>
-<?php 
+<?php
 
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
@@ -21,9 +21,6 @@ if($lang == 'en'){
             <div class="block-title-main">
                 <strong><?= $block->escapeHtml(__('My Address')) ?></strong>
             </div>
-            <div class="block-title-sub">
-                <span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')) ?></span>
-            </div>
         </div>
         <div class="actions-toolbar">
             <div class="primary">
@@ -33,7 +30,7 @@ if($lang == 'en'){
     </div>
     <div class="block-content addressslidermob owl-carousel owl-theme">
     <?php $add_count = 1; ?>
-        <?php if ($_pAddsses = $block->getDefaultShipping()) : ?>           
+        <?php if ($_pAddsses = $block->getDefaultShipping()) : ?>
             <div class="box box-address-shipping address-box ">
                 <strong class="box-title">
                     <span><?= $block->escapeHtml(__('Main Address')) ?></span>
@@ -90,7 +87,7 @@ if($lang == 'en'){
             <?php endforeach; ?>
         <?php endif ?>
         <?php if ($add_count > 3) : ?>
-           
+
         <?php endif  ?>
     </div>
 <!--      <div class="box-actions address_action ">
@@ -119,7 +116,7 @@ if($lang == 'en'){
     require([
         'jquery', 'owl-carousel'
     ], function($) {
- $(document).ready(function() {        
+ $(document).ready(function() {
  var rtl = '<?php echo $rtl; ?>'; console.log(rtl);
  if (rtl) {
         $('.addressslidermob').owlCarousel({
@@ -142,7 +139,7 @@ if($lang == 'en'){
             }
         }
         });
-    }else{ 
+    }else{
 
         $('.addressslidermob').owlCarousel({
         loop:false,
