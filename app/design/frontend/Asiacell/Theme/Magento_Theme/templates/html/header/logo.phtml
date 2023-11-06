@@ -14,6 +14,7 @@ $storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAl
     class="logo"
     href="https://asiacell.com/personal"
     title="<?= $block->escapeHtmlAttr($storeName) ?>"
+    target="_blank"
     aria-label="store logo">
     <img src="<?= $block->escapeUrl($block->getLogoSrc()) ?>"
          title="<?= $block->escapeHtmlAttr($block->getLogoAlt()) ?>"
