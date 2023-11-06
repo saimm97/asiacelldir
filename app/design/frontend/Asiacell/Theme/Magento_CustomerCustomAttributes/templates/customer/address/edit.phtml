@@ -40,9 +40,6 @@ if ($block->getAddress()->getId()) {
         <div class="block-title-main">
             <strong><?= $block->escapeHtml($title) ?></strong>
         </div>
-        <div class="block-title-sub">
-            <span><?= $block->escapeHtml(__('Lorem ipsum dolor sit amet, consectetur adipiscing elit.')) ?></span>
-        </div>
     </div>
 </div>
 <div class="map-wrapper">
@@ -156,7 +153,7 @@ $regionProvider = $block->getRegionProvider();
                                        class="input-text form-control <?= /* @noEscape */ $_streetValidationClass ?>"/>
                                 <label class="label" for="street_<?= /* @noEscape */ $_i ?>">
                                 <span><?= $block->escapeHtml(__('Street Address: Line %1', $_i)) ?></span>
-                            </label>       
+                            </label>
                             </div>
                         </div>
                     <?php endfor; ?>

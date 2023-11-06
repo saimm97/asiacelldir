@@ -76,7 +76,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
             </td>
             <td class="col">
                 <span class="main-product-title">
-                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shoptitle); ?>" target="_blank" href=<?= $shop_url ?>><?= /* @noEscape */ __($shoptitle); ?></a>
+                    <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shoptitle); ?>" ><?= /* @noEscape */ __($shoptitle); ?></a>
                 </span>
             </td>
             <td class="col">
@@ -90,7 +90,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
                     ]);
                 ?>
                 </span>
-    
+
                 <?php if (!$block->isProductList() && $block->hasSpecialPrice()) : ?>
                     <span class="old-price sly-old-price no-display">
                         <?= /* @noEscape */ $block->renderAmount($priceModel->getAmount(), [
@@ -102,7 +102,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
                         ]); ?>
                     </span>
                 <?php endif; ?>
-    
+
                 <?php if ($block->showMinimalPrice()) : ?>
                     <?php if ($block->getUseLinkForAsLowAs()) :?>
                         <a href="<?= $block->escapeUrl($block->getSaleableItem()->getProductUrl()) ?>" class="minimal-price-link">
@@ -143,7 +143,7 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
                         </div>
                     </td>
                 </tr>
-            <?php endif; ?>    
+            <?php endif; ?>
         </tbody>
     </table>
     <?php
