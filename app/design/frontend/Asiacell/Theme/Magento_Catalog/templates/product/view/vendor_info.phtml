@@ -17,7 +17,7 @@ $shop_url = 'javascript:void(0);';
     <?php if (count($allProducts) > 0): ?>
         <div class="vendor-heading"><?= /* @noEscape */ __('Choose your Vendor'); ?></div>
     <?php endif; ?>
-    
+
     <?php
         $mpAssignBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Link::class);
         $_item = $_product;
@@ -30,7 +30,7 @@ $shop_url = 'javascript:void(0);';
         if ($assignData['assign_id'] == 0) {
             $marketplaceProduct = $helper->getSellerProductDataByProductId($_product->getId());
             foreach ($marketplaceProduct as $value) {
-                  
+
                 $seller_id = $value['seller_id'];
             }
         } else {
@@ -64,7 +64,7 @@ $shop_url = 'javascript:void(0);';
                 </td>
                 <td class="col">
                     <span class="main-product-title">
-                        <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shoptitle); ?>" target="_blank" href=<?= $shop_url ?>><?= /* @noEscape */ __($shoptitle); ?></a>
+                        <a class="wk-ap-shop-link" title="<?= /* @noEscape */ __($shoptitle); ?>"><?= /* @noEscape */ __($shoptitle); ?></a>
                     </span>
                 </td>
             </tr>
