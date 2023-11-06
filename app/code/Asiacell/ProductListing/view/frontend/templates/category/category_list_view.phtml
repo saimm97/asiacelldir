@@ -90,13 +90,17 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
 //}
 //
 //?>
-<?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getMobileCategoryId()) : ?>
+<?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getMobileCategoryId() || isset($_GET['brand'])): ?>
     <div class="scroll-content brandcustombox">
     <?php  foreach ($atrributesRepository as $key=>$brand):?>
         <?php if ($brand->getData()['value']  &&  $brand->getData()['label']!=$block->escapeHtml(__("Apple"))):?>
             <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
             <div class="div1 <?php echo $activeBrand ?>">
                 <?php $url = $block->getRequest()->getUriString();
+                if(strpos($url,'?brand') && !(isset($_GET['cat']))):
+                 $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'];
+
+                else:
                 if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
                     if ((strpos($url, '?brand'))):
                         $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'] . '&cat=' . $_GET['cat'];
@@ -105,7 +109,8 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
                     endif;
                 else:
                     $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
-                endif ?>
+                endif;
+                endif;?>
 
                 <?php if ($brand->getData()["label"] == $block->escapeHtml(__("All"))): ?>
                     <a href="<?php echo $block->getBaseUrl() . 'asiamall-cat.html?cat=' . $generalConfigHelper->getMobileCategoryId() ?>">

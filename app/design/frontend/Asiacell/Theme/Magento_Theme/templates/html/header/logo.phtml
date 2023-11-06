@@ -12,8 +12,9 @@ $storeName = $block->getThemeName() ? $block->getThemeName() : $block->getLogoAl
 <span data-action="toggle-nav" class="action nav-toggle"><span><?= $block->escapeHtml(__('Toggle Nav')) ?></span></span>
 <a
     class="logo"
-    href="https://asiacell.com/personal"
+    href="https://asiacell.com/"
     title="<?= $block->escapeHtmlAttr($storeName) ?>"
+    target="_blank"
     aria-label="store logo">
     <img src="<?= $block->escapeUrl($block->getLogoSrc()) ?>"
          title="<?= $block->escapeHtmlAttr($block->getLogoAlt()) ?>"

@@ -159,7 +159,6 @@ Please select a website for this product in ""Product in Websites"".",module,Mag
 "The coupon code ""%1"" is not valid.","The coupon code ""%1"" is not valid.",module,Magento_AdvancedCheckout
 "Shopping Cart Items","Shopping Cart Items",module,Magento_AdvancedCheckout
 "Qty","Qty",module,Magento_AdvancedCheckout
-"Subtotal","Subtotal",module,Magento_AdvancedCheckout
 "Discount","Discount",module,Magento_AdvancedCheckout
 "Row Subtotal","Row Subtotal",module,Magento_AdvancedCheckout
 "Action","Action",module,Magento_AdvancedCheckout
@@ -1528,7 +1527,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "To:","To:",module,Magento_Bundle
 "Message:","Message:",module,Magento_Bundle
 "Product Name","Product Name",module,Magento_Bundle
-"Subtotal","Subtotal",module,Magento_Bundle
 "Discount Amount","Discount Amount",module,Magento_Bundle
 "Row Total","Row Total",module,Magento_Bundle
 "Qty Invoiced","Qty Invoiced",module,Magento_Bundle
@@ -3029,7 +3027,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Item","Item",module,Magento_Checkout
 "Price","Price",module,Magento_Checkout
 "Qty","Qty",module,Magento_Checkout
-"Subtotal","Subtotal",module,Magento_Checkout
 "Continue Shopping","Continue Shopping",module,Magento_Checkout
 "Clear Shopping Cart","Clear Shopping Cart",module,Magento_Checkout
 "Update Shopping Cart","Update Shopping Cart",module,Magento_Checkout
@@ -5377,8 +5374,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "is one of","is one of",module,Magento_CustomerSegment
 "is not one of","is not one of",module,Magento_CustomerSegment
 "Shopping Cart Total","Shopping Cart Total",module,Magento_CustomerSegment
-"Subtotal","Subtotal",module,Magento_CustomerSegment
-"Grand Total","Grand Total",module,Magento_CustomerSegment
 "Tax","Tax",module,Magento_CustomerSegment
 "Gift Card","Gift Card",module,Magento_CustomerSegment
 "Shopping Cart %1 Amount %2 %3:","Shopping Cart %1 Amount %2 %3:",module,Magento_CustomerSegment
@@ -5764,7 +5759,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Message:","Message:",module,Magento_Downloadable
 "Product Name","Product Name",module,Magento_Downloadable
 "Qty","Qty",module,Magento_Downloadable
-"Subtotal","Subtotal",module,Magento_Downloadable
 "Discount Amount","Discount Amount",module,Magento_Downloadable
 "Row Total","Row Total",module,Magento_Downloadable
 "Qty Invoiced","Qty Invoiced",module,Magento_Downloadable
@@ -7868,7 +7862,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Item","Item",module,Magento_Multishipping
 "Edit","Edit",module,Magento_Multishipping
 "Price","Price",module,Magento_Multishipping
-"Subtotal","Subtotal",module,Magento_Multishipping
 "Items","Items",module,Magento_Multishipping
 "Grand Total:","Grand Total:",module,Magento_Multishipping
 "Submitting order information...","Submitting order information...",module,Magento_Multishipping
@@ -8165,7 +8158,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Cost","Cost",module,Magento_NegotiableQuote
 "Cart Price","Cart Price",module,Magento_NegotiableQuote
 "Qty","Qty",module,Magento_NegotiableQuote
-"Subtotal","Subtotal",module,Magento_NegotiableQuote
 "Recalculate Quote","Recalculate Quote",module,Magento_NegotiableQuote
 "Update Prices","Update Prices",module,Magento_NegotiableQuote
 "SKU","SKU",module,Magento_NegotiableQuote
@@ -9144,7 +9136,6 @@ If field is empty default value localhost will be saved.",module,Magento_PageCac
 "Item","Item",module,Magento_Paypal
 "Price","Price",module,Magento_Paypal
 "Qty","Qty",module,Magento_Paypal
-"Subtotal","Subtotal",module,Magento_Paypal
 "Please update order data to get shipping methods and rates","Please update order data to get shipping methods and rates",module,Magento_Paypal
 "or","or",module,Magento_Paypal
 "Checkout with PayPal","Checkout with PayPal",module,Magento_Paypal
@@ -9574,11 +9565,9 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 "The address total model should be extended from,module,Magento_Quote
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.","The address total model should be extended from,module,Magento_Quote
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.",module,Magento_Quote
-"Grand Total","Grand Total",module,Magento_Quote
 "Shipping & Handling (%1)","Shipping & Handling (%1)",module,Magento_Quote
 "Shipping & Handling","Shipping & Handling",module,Magento_Quote
 "Shipping","Shipping",module,Magento_Quote
-"Subtotal","Subtotal",module,Magento_Quote
 "We found an invalid item option format.","We found an invalid item option format.",module,Magento_Quote
 "An item option with code %1 already exists.","An item option with code %1 already exists.",module,Magento_Quote
 "Item qty declaration error","Item qty declaration error",module,Magento_Quote
@@ -9873,7 +9862,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Products Bestsellers Report","Products Bestsellers Report",module,Magento_Reports
 "Order Quantity","Order Quantity",module,Magento_Reports
 "Coupons Usage Report","Coupons Usage Report",module,Magento_Reports
-"Subtotal","Subtotal",module,Magento_Reports
 "Coupon Code","Coupon Code",module,Magento_Reports
 "Price Rule","Price Rule",module,Magento_Reports
 "Uses","Uses",module,Magento_Reports
@@ -10125,7 +10113,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Item","Item",module,Magento_RequisitionList
 "Price","Price",module,Magento_RequisitionList
 "Qty","Qty",module,Magento_RequisitionList
-"Subtotal","Subtotal",module,Magento_RequisitionList
 "Product","Product",module,Magento_RequisitionList
 "SKU","SKU",module,Magento_RequisitionList
 "Excl. Tax","Excl. Tax",module,Magento_RequisitionList
@@ -11060,11 +11047,9 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Show Actual Values","Show Actual Values",module,Magento_Sales
 "New Order RSS","New Order RSS",module,Magento_Sales
 "Shopping cart","Shopping cart",module,Magento_Sales
-"Subtotal","Subtotal",module,Magento_Sales
 "Discount (%1)","Discount (%1)",module,Magento_Sales
 "Discount","Discount",module,Magento_Sales
 "Shipping & Handling","Shipping & Handling",module,Magento_Sales
-"Grand Total","Grand Total",module,Magento_Sales
 "Back","Back",module,Magento_Sales
 "Fetch","Fetch",module,Magento_Sales
 "Transaction # %1 | %2","Transaction # %1 | %2",module,Magento_Sales
@@ -11764,11 +11749,9 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Customer Group","Customer Group",module,Magento_SalesArchive
 "Payment Method","Payment Method",module,Magento_SalesArchive
 "Shipping Information","Shipping Information",module,Magento_SalesArchive
-"Subtotal","Subtotal",module,Magento_SalesArchive
 "Shipping & Handling","Shipping & Handling",module,Magento_SalesArchive
 "Adjustment Refund","Adjustment Refund",module,Magento_SalesArchive
 "Adjustment Fee","Adjustment Fee",module,Magento_SalesArchive
-"Grand Total","Grand Total",module,Magento_SalesArchive
 "Return to Order Management","Return to Order Management",module,Magento_SalesArchive
 "Purchase Point","Purchase Point",module,Magento_SalesArchive
 "Cancel","Cancel",module,Magento_SalesArchive
@@ -11890,7 +11873,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Buy X get Y free (discount amount is Y)","Buy X get Y free (discount amount is Y)",module,Magento_SalesRule
 "Subtotal (Excl. Tax)","Subtotal (Excl. Tax)",module,Magento_SalesRule
 "Subtotal (Incl. Tax)","Subtotal (Incl. Tax)",module,Magento_SalesRule
-"Subtotal","Subtotal",module,Magento_SalesRule
 "Total Items Quantity","Total Items Quantity",module,Magento_SalesRule
 "Total Weight","Total Weight",module,Magento_SalesRule
 "Payment Method","Payment Method",module,Magento_SalesRule
@@ -13442,7 +13424,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Shipping (Incl. Tax)","Shipping (Incl. Tax)",module,Magento_Tax
 "Subtotal (Excl. Tax)","Subtotal (Excl. Tax)",module,Magento_Tax
 "Subtotal (Incl. Tax)","Subtotal (Incl. Tax)",module,Magento_Tax
-"Subtotal","Subtotal",module,Magento_Tax
 "Unit Price","Unit Price",module,Magento_Tax
 "Row Total","Row Total",module,Magento_Tax
 "Total","Total",module,Magento_Tax
@@ -15393,7 +15374,6 @@ Contact number and new number cannot be same,لا يمكن أن يكون رقم 
 You already have an account with us. Please Sign in to continue proceed at checkout.,لێدوان ئێوەیت هەیە له‌م کۆمپانیایه‌دا. تکایه‌ تایبه‌ت له‌چوونه‌ ژووره‌وه‌ بکه‌ بۆ پەرەی جەرگه‌ له‌سه‌رخۆشبوون.
 Edit Email Address,تحرير عنوان البريد الإلكتروني
 Marketplace Become Seller,بازرگان بوون له‌ بازار
-We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.,لە بنەڕەتی داواکراوی تواناکی تەنها ٢٤ کاتژمێر داوابکراوە، تواناکی جسدی پاش دابنراوە.
 " seconds "," چرکە "
 Cancle,لابەردن
 Enter address here,ناونیشان لێبده
@@ -15710,7 +15690,7 @@ DOCUMENTS VERIFICATION,پشووکەکانی پشکیندن
 Upload documents to purchase this order,بەرزکردنی بەلگەکان بۆ خریدنی ئەم فەرمانە
 "allowed file type (pdf,doc,xls) 2Mb","جۆری پەڕگەی پێڕستراو (pdf, doc, xls) 2Mb"
 Upload,بارکردن
-Confirm,پشتیوانی بکە
+Confirm,پشتڕاستکردنەوە
 Number,ژمارەی مۆبایل
 Call Back Details,وانەی نەگەڕاندن
 DOB,ڕۆژی لەدایک بوون
@@ -15987,7 +15967,7 @@ Computer,کۆمپیوتەر
 "Delivery Address","ناونیشانی گەیاندن"
 "Update Shopping Cart","نوێکردنەوەی سەبەتەی کڕین"
 "Clear Shopping Cart","سڕینەوەی سەبەتەی کڕین"
-"Checkout","بەردەوام بەلەکڕین"
+"Checkout","دوا چێککردنەوە (پارەدان و چێكکردنەوە)"
 "Bag Total","کۆی پارەی جانتاکەت"
 "Apply Discount Code","کۆدی داشکاندن بەکاربهێنە"
 "Payment","پارەدان"
@@ -16002,7 +15982,7 @@ Product Overview,تێڕوانینێکی گشتی لەسەر بەرهەمەکە
 Specifications,تایبەت مەندییەکان
 Home Delivery,گەیاندن بۆماڵەوە
 Store Pickup,وەرگرتنی لەناوەندی فرۆشتن
-Edit,پیشاندان
+Edit,دەستکاریکردن/گۆڕین
 Item price,نڕخی کاڵا
 "View Details","پشاندانی زانیاری"
 "Auto Detect Location","وەرگرتنی ناونیشان بەشێوازی ئۆتۆماتیکی"
@@ -16035,3 +16015,9 @@ Select Shop,ناواندی فرۆآتن هەڵبژێرە
 "Shop By","خۆپەری"
 "Shopping Options","هەڵبژاردنەکانی خۆپەر"
 "Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"
+"No Result(s) found.","هیچ گوێیه‌ك پێناسه‌ نه‌دۆزرایه‌وه."
+"Grand Total","سه‌رجه‌مه"
+"Subtotal","سه‌رجه‌مۆر"
+"Remaining","پارەی ماوە"
+"Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
+"Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"

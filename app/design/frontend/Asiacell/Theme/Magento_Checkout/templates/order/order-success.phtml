@@ -38,8 +38,8 @@
                 <div class="odernumber">
                     <p><?= __("Your Reference Number is:") ?></p>
                     <span>
-                       <?php 
-                            if($order->getIncrementId()): 
+                       <?php
+                            if($order->getIncrementId()):
                                 echo $order->getIncrementId();
                             endif;
                         ?>
@@ -144,7 +144,7 @@
                                             <span class="order-info-data"><span><?= $priceHelper->currency($subtotalOfNonTelecom, true, false); ?></span></span>
                                         </div>
                                     <?php endif; ?>
-                                    
+
                                     <?php // For Sim Product Only ?>
                                     <?php if($isSimProduct): ?>
                                         <?php // For Reservation Price ?>
@@ -172,7 +172,7 @@
                                     <div class="col col-5 row-title product-main-price">
                                         <span><?= __("Subtotal") ?></span>
                                     </div>
-                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                    <div class="col col-7 row-values text-align-right product-main-price">
                                         <span class="price"><?= $priceHelper->currency($order->getSubTotal(), true, false); ?></span>
                                     </div>
 
@@ -180,7 +180,7 @@
                                     <div class="col col-5 row-title product-main-price">
                                         <span><?= __("Delivery Fee") ?></span>
                                     </div>
-                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                    <div class="col col-7 row-values text-align-right product-main-price">
                                         <span class="price"><?= $priceHelper->currency($order->getShippingAmount(), true, false); ?></span>
                                     </div>
 
@@ -188,7 +188,7 @@
                                     <div class="col col-5 row-title product-main-price">
                                         <strong><?= __("Grand Total") ?></strong>
                                     </div>
-                                    <div class="col col-7 row-values text-align-right product-main-price"> 
+                                    <div class="col col-7 row-values text-align-right product-main-price">
                                         <strong><span class="price"><?= $priceHelper->currency($order->getGrandTotal(), true, false); ?></span></strong>
                                     </div>
                                 </div>
@@ -215,7 +215,7 @@
             <?php if($isSimProduct): ?>
                 <br>
                 <div class="simpurchasetext">
-                    <small><?= $block->escapeHtml(__("We Have Received Your Order, Your Physical Sim Will Be Delivered In The Next 24 Hour.")) ?></small>
+                    <small><?= $block->escapeHtml(__("Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.")) ?></small>
                 </div>
                 <br>
             <?php endif ?>
@@ -325,7 +325,7 @@
                 <div class="col col-5 row-title product-main-price">
                     <span><?= __("Subtotal") ?></span>
                 </div>
-                <div class="col col-7 row-values text-align-right product-main-price"> 
+                <div class="col col-7 row-values text-align-right product-main-price">
                     <span class="price"><?= $priceHelper->currency($order->getSubTotal(), true, false); ?></span>
                 </div>
 
@@ -333,7 +333,7 @@
                 <div class="col col-5 row-title product-main-price">
                     <span><?= __("Delivery Fee") ?></span>
                 </div>
-                <div class="col col-7 row-values text-align-right product-main-price"> 
+                <div class="col col-7 row-values text-align-right product-main-price">
                     <span class="price"><?= $priceHelper->currency($order->getShippingAmount(), true, false); ?></span>
                 </div>
 
@@ -341,7 +341,7 @@
                 <div class="col col-5 row-title product-main-price">
                     <strong><?= __("Grand Total") ?></strong>
                 </div>
-                <div class="col col-7 row-values text-align-right product-main-price"> 
+                <div class="col col-7 row-values text-align-right product-main-price">
                     <strong><span class="price"><?= $priceHelper->currency($order->getGrandTotal(), true, false); ?></span></strong>
                 </div>
             </div>

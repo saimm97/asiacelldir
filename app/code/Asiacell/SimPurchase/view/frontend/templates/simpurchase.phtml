@@ -955,7 +955,9 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     if(selectedOpt.toLowerCase()=='buy'){
                         selectedprice = $('.spcat_content.tab-active .product-main-price .order-number-price').val();
                     } else {
-                        selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                        //selectedprice = $('.product-reservation-price .order-number-reservation').val();
+                        selectedprice = $('.selected-number .toggle-number-select-reservation-price').attr('data-price');
+                        $('.product-reservation-price .order-number-reservation').val(selectedprice);
                     }
                     finalCalculatedPrice = parseInt(selectedprice);
                     $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-price').val(selectedprice);
@@ -1019,6 +1021,15 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 $(this).find('.payment_option_val').prop("checked", 1);
                 var selectedOpt = $('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-prepaid-payment').val(selectedOpt.toLowerCase());
+            });
+            $(document).on('click','.select_number_container .owl-item',function(){
+                setTimeout(function(){
+                        var selectedprice = $('.selected-number .toggle-number-select-reservation-price').attr('data-price');
+                        if(selectedprice){
+                            $('.product-reservation-price .order-number-reservation').val(selectedprice);
+                        }     
+                    }, 
+                2000);
             });
         });
 
