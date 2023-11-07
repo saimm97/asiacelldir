@@ -12,6 +12,7 @@ use Magento\Framework\Event\Observer as EventObserver;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\Stdlib\DateTime\DateTime;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 class DeliveryRequestObserver implements ObserverInterface
 {
@@ -31,18 +32,26 @@ class DeliveryRequestObserver implements ObserverInterface
     protected $_dateTime;
 
     /**
+     * @var TimezoneInterface
+     */
+    protected $_timezoneInterface;
+
+    /**
      * @param GeneralConfig $generalConfigHelper
      * @param SimPurchaseData $simPurchaseHelperData
      * @param DateTime $dateTime
+     * @param TimezoneInterface $timezoneInterface
      */
     public function __construct(
         GeneralConfig $generalConfigHelper,
         SimPurchaseData $simPurchaseHelperData,
-        DateTime $dateTime
+        DateTime $dateTime,
+        TimezoneInterface $timezoneInterface
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
         $this->_dateTime = $dateTime;
+        $this->_timezoneInterface = $timezoneInterface;
     }
 
     /**
@@ -178,8 +187,6 @@ class DeliveryRequestObserver implements ObserverInterface
     public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity)
     {
         $quoteItems = json_encode($quoteItemsData);
-        $date = $this->_dateTime->date('Y-m-d');
-        $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +1 day"));
         $expected_delivery = $this->expectedDeliveryDate(); 
         $this->saveLog("expected_delivery".$expected_delivery);
         $hostURL = $this->_generalConfigHelper->getHostURL();
@@ -304,7 +311,7 @@ class DeliveryRequestObserver implements ObserverInterface
      */
     public function expectedDeliveryDate()
     {
-        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        /* $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
         $dateTime = $objectManager->create('\Magento\Framework\Stdlib\DateTime\TimezoneInterface');
         $Hours = $dateTime->date()->format('H');
         $date = $dateTime->date()->format('Y-m-d');
@@ -317,7 +324,18 @@ class DeliveryRequestObserver implements ObserverInterface
            $final_date = $dateTime->date()->format('Y-m-d H:i:s');
         }  
         $expected_date = $dateTime->date(new \DateTime($final_date))->format('Y-m-d m:s');
-        return $expected_date;
+        return $expected_date; */
+
+        $currentHour = $this->_timezoneInterface->date()->format('H');
+        $currentDateAndTime = $this->_timezoneInterface->date()->format('Y-m-d H:i');
+        if ($currentHour > 22) {
+            $expectedDeliveryDateTime = $this->_dateTime->date('Y-m-d H:i', strtotime($currentDateAndTime." tomorrow 10:00"));
+        } else if ($currentHour <= 8) {
+            $expectedDeliveryDateTime = $this->_dateTime->date('Y-m-d H:i', strtotime($currentDateAndTime."today 10:00"));
+        } else {
+            $expectedDeliveryDateTime = $currentDateAndTime;
+        }
+        return $expectedDeliveryDateTime;
     }
 
     /**
