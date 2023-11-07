@@ -114,7 +114,7 @@ define([
                     clearInterval(interval12);
                 }
                 //$(".table.data.table.table-totals.custom-totals").hide();
-				var WebAddress = window.location.prop('hash').substr(1);
+				var WebAddress = window.location.hash.substr(1);
                 if (WebAddress == 'shipping') {
                     $(".table.data.table.table-totals.custom-totals").hide();
                 }
@@ -531,7 +531,7 @@ define([
             jQuery('.checkout-progress-step.shipping').on( "click", function() {
                 //$(".table.data.table.table-totals.custom-totals").hide();
 				$('.custom-totals').addClass('d-none');
-                var WebAddress = window.location.prop('hash').substr(1);
+                var WebAddress = window.location.hash.substr(1);
                 if (WebAddress == 'shipping') {
                     $(".table.data.table.table-totals.custom-totals").hide();
                 }
