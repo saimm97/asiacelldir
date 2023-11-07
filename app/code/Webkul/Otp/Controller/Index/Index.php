@@ -199,6 +199,10 @@ class Index extends Action
      */
     public function sendOTPToPhone($mobile, $password)
     {
+		if($password == ""){
+			$result = ['error_msg'=> 'Unable to send blank OTP' ,'error' => true,'success' => false,'message'=>'Unable to send blank OTP', 'response'=>'', 'step'=>'cache2'];
+            return $result;
+		}	
         try {
             $reciever = $mobile;
             $message = $this->helper->getSMSConfigMessage();
