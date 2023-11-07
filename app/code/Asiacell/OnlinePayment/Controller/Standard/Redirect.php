@@ -212,14 +212,13 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 $responseData = json_decode($response);
                 $this->saveLog($responseData);
                 $order->setOnlinePaymentCcDcTxnId($responseData->Id);
+                $order->setOnlinePaymentCcDcOrderRefNum($responseData->Result->orderId);
                 $order->save();
                 $params["fields"]["order_status"] = $order->getStatus();
                 $this->saveOnlinePaymentData($responseData, $params["fields"]);
                 if ($responseData->resultcode == 0) {
                     if ($responseData->Result->errorCode == 0) {
                         $paymentParams['url'] = $responseData->Result->formUrl;
-                        $order->setOnlinePaymentCcDcOrderRefNum($responseData->Result->orderId);
-                        $order->save();
                         $this->saveLog("OnlinePaymentCcDcOrderRefNum");
                         $this->saveLog($order->getOnlinePaymentCcDcOrderRefNum());
                     }
