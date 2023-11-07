@@ -105,7 +105,8 @@ class Resetotp extends Action
             $mobile_number = $countrycode.$mobilenumber; $this->saveLog($password);
             $om = \Magento\Framework\App\ObjectManager::getInstance();
             $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
-            $results = $OtpController->sendOTPToPhone($mobile_number, $password); 
+			$this->generateOtpLocally($mobilenumber,$mobile_number,$password);
+            /*$results = $OtpController->sendOTPToPhone($mobile_number, $password); 
             if ($results['error'] != 1) {
                 if($results['error'] == ''){ 
                     $status_code = 200;
@@ -120,7 +121,7 @@ class Resetotp extends Action
                 $this->getResponse()->setBody(json_encode($jsonArray))->sendResponse();
             }else{
                 $this->generateOtpLocally($mobilenumber,$mobile_number,$password);
-            }
+            }*/
             
         } catch (Exception $e) {
              $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
