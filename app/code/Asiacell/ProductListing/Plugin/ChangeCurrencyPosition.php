@@ -36,6 +36,7 @@ class ChangeCurrencyPosition
             $options['position'] = 16;
             $options['format']='#,##0';
             $options['symbol']=' دينار‏';
+            $options['locale']='en_US';
 
         }
 
