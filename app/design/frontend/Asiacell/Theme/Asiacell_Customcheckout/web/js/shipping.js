@@ -114,7 +114,10 @@ define([
                     clearInterval(interval12);
                 }
                 //$(".table.data.table.table-totals.custom-totals").hide();
-				$('.custom-totals').addClass('d-none');
+				var WebAddress = window.location.prop('hash').substr(1);
+                if (WebAddress == 'shipping') {
+                    $(".table.data.table.table-totals.custom-totals").hide();
+                }
                 $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
             },300);
             this.removeDeliveryParamsFromQuote();
@@ -528,6 +531,10 @@ define([
             jQuery('.checkout-progress-step.shipping').on( "click", function() {
                 //$(".table.data.table.table-totals.custom-totals").hide();
 				$('.custom-totals').addClass('d-none');
+                var WebAddress = window.location.prop('hash').substr(1);
+                if (WebAddress == 'shipping') {
+                    $(".table.data.table.table-totals.custom-totals").hide();
+                }
             });
             selectShippingMethodAction(shippingMethod);
             checkoutData.setSelectedShippingRate(shippingMethod['carrier_code'] + '_' + shippingMethod['method_code']);
