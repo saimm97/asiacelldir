@@ -117,6 +117,8 @@ define([
 				var WebAddress = window.location.hash.substr(1);
                 if (WebAddress == 'shipping') {
                     $(".table.data.table.table-totals.custom-totals").hide();
+                }else{
+                    $(".table.data.table.table-totals.custom-totals").show();
                 }
                 $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
             },300);
@@ -534,6 +536,8 @@ define([
                 var WebAddress = window.location.hash.substr(1);
                 if (WebAddress == 'shipping') {
                     $(".table.data.table.table-totals.custom-totals").hide();
+                }else{
+                    $(".table.data.table.table-totals.custom-totals").show();
                 }
             });
             selectShippingMethodAction(shippingMethod);

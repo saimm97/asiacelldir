@@ -38,17 +38,17 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
         $_item = $block->getSaleableItem();
         $helper = $mpAssignBlock->getHelperObject('marketplaceHelper');
         $seller_id = '';
-        $itemId = $_item->getId();
+       $itemId = $_item->getId();
         $assignData = $mpAssignBlock->getHelperObject()->getAssignDataByItemId($itemId);
         if ($assignData['assign_id'] == 0) {
             $marketplaceProduct = $helper->getSellerProductDataByProductId($product->getId());
             foreach ($marketplaceProduct as $value) {
-                $seller_id = $value['seller_id'];
+                $seller_id =  isset($value['seller_id'])?$value['seller_id']:"";
             }
         } else {
-            $seller_id = $assignData['seller_id'];
+            $seller_id = isset($assignData['seller_id'])?$assignData['seller_id']:"";
         }
-
+        
         if ($seller_id!="") {
             $rowsocial = $helper->getSellerDataBySellerId($seller_id);
             $shoptitle = '';
