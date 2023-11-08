@@ -48,16 +48,6 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
         margin-right: auto;
     }
 
-    @media screen and (max-width: 769px) {
-        .categorycustombox, .brandcustombox{
-            display: block !important;
-        }
-        .div1{
-            width: 45% !important;
-        }
-    }
-
-
 </style>
 <?php if ($categoryObject->get($currentCategoryId)->getId() == $generalConfigHelper->getAsiamallCategoryId()): ?>
     <div class="scroll-content categorycustombox">

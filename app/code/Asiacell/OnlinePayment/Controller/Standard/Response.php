@@ -119,8 +119,8 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         // If order payment success then proceed below
         try
         {
-            if (isset($params['status']) && $params['status'] === 'DEPOSITED') {
-                if ($order->getOnlinePaymentCcDcOrderRefNum() === $params['orderId']) {
+            if (isset($params['status']) && $params['status'] == 'DEPOSITED') {
+                if ($order->getOnlinePaymentCcDcOrderRefNum() == $params['orderId']) {
                     // Save a comment in Order for showing status and transaction ID.
                     $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/success');
                     $payment = $order->getPayment();

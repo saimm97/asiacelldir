@@ -10,6 +10,7 @@ define([
 
     window.checkoutConfig.priceFormat.precision=0;
     window.checkoutConfig.priceFormat.requiredPrecision=0;
+    window.checkoutConfig.priceFormat.groupSymbol=',';
     window.LOCALE='en-US'
 
 

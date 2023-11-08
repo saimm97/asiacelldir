@@ -17,6 +17,7 @@ use Magento\Customer\Model\Session;
 use Magento\Framework\Locale\Resolver;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Framework\Stdlib\DateTime\DateTime;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 /**
  * General Configuration Helper
@@ -77,6 +78,11 @@ class GeneralConfig extends AbstractHelper
     protected $_dateTime;
 
     /**
+     * @var TimezoneInterface
+     */
+    protected $_timezoneInterface;
+
+    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
@@ -84,6 +90,7 @@ class GeneralConfig extends AbstractHelper
      * @param Resolver $resolver
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param DateTime $dateTime
+     * @param TimezoneInterface $timezoneInterface
      */
     public function __construct(
         Context $context,
@@ -92,7 +99,8 @@ class GeneralConfig extends AbstractHelper
         Session $customerSession,
         Resolver $resolver,
         MarketplaceHelperData $marketplaceHelperData,
-        DateTime $dateTime
+        DateTime $dateTime,
+        TimezoneInterface $timezoneInterface
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
@@ -100,6 +108,7 @@ class GeneralConfig extends AbstractHelper
         $this->_resolver = $resolver;
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_dateTime = $dateTime;
+        $this->_timezoneInterface = $timezoneInterface;
         parent::__construct($context);
     }
 
@@ -638,9 +647,7 @@ class GeneralConfig extends AbstractHelper
     {
         $this->saveTalabatiLog("talabatiApiRequst");
         $quoteItems = json_encode($quoteItemsData);
-        $date = $this->_dateTime->date('Y-m-d');
-        $nextdate = $this->_dateTime->date('Y-m-d m:s', strtotime($date." +3 days"));
-        $expected_delivery = $this->expectedDeliveryDate($nextdate);
+        $expected_delivery = $this->expectedDeliveryDate();
         $this->saveTalabatiLog("expected_delivery".$expected_delivery);
         $hostURL = $this->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
@@ -753,19 +760,18 @@ class GeneralConfig extends AbstractHelper
      * talabty date format
      *
      */
-    public function expectedDeliveryDate($date)
+    public function expectedDeliveryDate()
     {
-        $formatDateFromTlbt = $date;
-        $now = new \DateTime();
-        if ($now->format('H') > 22) {
-            // Add a day at 10am
-            $now->add(new \DateInterval('P1D'));
-            $now->setTime(10, 0);
-        } elseif ($now->format('H') <= 8) {
-            $now->setTime(10, 0);
+        $currentHour = $this->_timezoneInterface->date()->format('H');
+        $currentDateAndTime = $this->_timezoneInterface->date()->format('Y-m-d H:i');
+        if ($currentHour > 22) {
+            $expectedDeliveryDateTime = $this->_dateTime->date('Y-m-d H:i', strtotime($currentDateAndTime." tomorrow 10:00"));
+        } else if ($currentHour <= 8) {
+            $expectedDeliveryDateTime = $this->_dateTime->date('Y-m-d H:i', strtotime($currentDateAndTime."today 10:00"));
+        } else {
+            $expectedDeliveryDateTime = $currentDateAndTime;
         }
-        $now->format($formatDateFromTlbt);
-        return $now->format("Y-m-d m:s");
+        return $expectedDeliveryDateTime;
     }
 
     /**

@@ -212,20 +212,15 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                 $responseData = json_decode($response);
                 $this->saveLog($responseData);
                 $order->setOnlinePaymentCcDcTxnId($responseData->Id);
+                $order->setOnlinePaymentCcDcOrderRefNum($responseData->Result->orderId);
                 $order->save();
                 $params["fields"]["order_status"] = $order->getStatus();
                 $this->saveOnlinePaymentData($responseData, $params["fields"]);
-                if ($responseData->resultcode === 0 && $responseData->resultdesc === 'Success') {
-                    if ($responseData->Result->errorCode === 0) {
+                if ($responseData->resultcode == 0) {
+                    if ($responseData->Result->errorCode == 0) {
                         $paymentParams['url'] = $responseData->Result->formUrl;
-                        $order->setOnlinePaymentCcDcOrderRefNum($responseData->Result->orderId);
-                        $order->save();
-                        if (!$order->getCustomerIsGuest()) {
-                            $orderCustomerId = $order->getCustomerId();
-                            $customerNew = $this->_customerModel->load($orderCustomerId);
-                            $customerDetails = $customerNew->getDataModel();
-                            $customerNew->updateData($customerDetails);
-                        }
+                        $this->saveLog("OnlinePaymentCcDcOrderRefNum");
+                        $this->saveLog($order->getOnlinePaymentCcDcOrderRefNum());
                     }
                     return $this->resultJsonFactory->create()->setData($paymentParams);
                 }
@@ -245,7 +240,7 @@ class Redirect extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
         $params["fields"]["resultcode_before_tr"] = $responseData->resultcode;
         $params["fields"]["resultdesc_before_tr"] = $responseData->resultdesc;
         $params["fields"]["transaction_id"] = $responseData->Id;
-        if ($responseData->resultcode === 0 && $responseData->resultdesc === 'Success') {
+        if ($responseData->resultcode == 0) {
             $params["fields"]["order_reference_number"] = $responseData->Result->orderId;
             $onlinePaymentCcDc->setdata($params["fields"]);
             $onlinePaymentCcDc->save();

@@ -87,14 +87,17 @@ class CustomTotal extends \Magento\Framework\App\Action\Action
                             }
                             $sellerId = '';
                             $ownerId = '';
+                             $checkoutQuoteItem->getProduct()->getId();
+                           // echo "<br/>";
                             $marketplaceProduct = $this->marketplaceHelperData->getSellerProductDataByProductId($checkoutQuoteItem->getProduct()->getId());
-                            foreach ($marketplaceProduct as $value) {
-                                $sellerId = $value['seller_id'];
-                                if (isset($value['owner_id'])) {
-                                    $ownerId = $value['owner_id'];
-                                }
+                           // echo "<pre>";print_r($marketplaceProduct);
+                            foreach ($marketplaceProduct as $value) {  //echo "<pre>";print_r($value);
+                                 $sellerId = $value['seller_id'];
+                                //if (isset($value['owner_id'])) {
+                                 //   $ownerId = $value['owner_id'];
+                                //}
                             }
-                            if ($sellerId != "" && $ownerId != "") {
+                            if ($sellerId != "" ) {
                                 $hasProductBySeller = true;
                             } else if (!$isSimProduct) {
                                 $asiaCellItemPrice += $checkoutQuoteItem->getRowTotal();
@@ -119,6 +122,7 @@ class CustomTotal extends \Magento\Framework\App\Action\Action
                             $paylaterAmount = $simPrice + $itemPrice + $shippingAmount;
                         }
                     }
+                    $response['asiasell_amount'] = $asiaCellItemPrice;
                     $response['paynow_amount'] = $paynowAmount;
                     $response['paylater_amount'] = $paylaterAmount;
                     $response['simPrice'] = $simPrice;
