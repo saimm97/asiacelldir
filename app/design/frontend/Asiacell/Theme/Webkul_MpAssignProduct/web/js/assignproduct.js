@@ -42,9 +42,20 @@ define([
                     var minPriceToShow = self.options.minPriceToShow;
                     var mainConfigChilds = self.options.mainConfigChilds;
                     var customOptionsAvail = self.options.customOptionsAvail;
+                    if(window.checkout.storeId!='1'){
+                        symbol=' دينار‏';
+                    }
                     if (isConfig == 1) {
                         resetData(symbol);
                     }
+                    var priceFormat = {
+                        requiredPrecision: 0,
+                        integerRequired: 1,
+                        decimalSymbol: '.',
+                        groupSymbol: ',',
+                        groupLength: 3,
+                        pattern: '%s'
+                    };
                     $(document).on('click', '.wk-ap-add-to-cart', function (event) {
                         if (isConfig == 1) {
                             var associateId = $(this).attr("data-associate-id");
@@ -114,7 +125,7 @@ define([
                         location.href = url;
                     });
                     $('#product-options-wrapper .super-attribute-select').change(function () {
-                       
+
                         resetData(symbol);
                         var flag = 1;
                         setTimeout(function () {
@@ -127,7 +138,7 @@ define([
                                 var name = $(this).attr("name");
                                 if (name == "selected_configurable_option") {
                                     var productId = $(this).val();
-                                    
+
                                     if (productId != "" && flag ==1) {
                                         if (typeof jsonResult[productId] != "undefined") {
                                             $(".wk-table-product-list tbody tr").each(function () {
@@ -135,7 +146,11 @@ define([
                                                 var productUrl = $(this).attr("product-url");
                                                 if (id) {
                                                     if (typeof jsonResult[productId][id] != "undefined") {
-                                                        $(this).find(".wk-ap-product-price").html(symbol+jsonResult[productId][id]['price']);
+                                                        if(window.checkout.storeId=='1') {
+                                                            $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
+                                                        } else{
+                                                            $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                                        }
                                                         var qty = jsonResult[productId][id]['qty'];
                                                         if (qty <= 0) {
                                                             var avl = $.mage.__("OUT OF STOCK");
@@ -273,7 +288,11 @@ define([
                                             }
                                         }
                                         if (typeof jsonResult[product_id] != "undefined") {
-                                            $(this).find(".wk-ap-product-price").html(symbol+jsonResult[product_id][id]['price']);
+                                          if(window.checkout.storeId=='1') {
+                                              $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
+                                          } else {
+                                              $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                          }
                                             var qty = jsonResult[product_id][id]['qty'];
                                             if (qty <= 0) {
                                                 var avl = $.mage.__("OUT OF STOCK");
@@ -292,7 +311,7 @@ define([
                                         }
                                     } else {
                                         var configChild = getConfigChild(mainConfigChilds, product_id, 'getRow');
-                                        $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price));
+                                        $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price,priceFormat));
                                         var qty = configChild.stock;
                                         if (qty <= 0) {
                                             var avl = $.mage.__("OUT OF STOCK");
@@ -326,7 +345,7 @@ define([
 
                         var product_id_index = jQuery('[data-role=swatch-options]').data('mage-SwatchRenderer').options.jsonConfig.index;
                         var found_ids = [];
-                        
+
                         jQuery.each(product_id_index, function (product_id, attributes) {
                             var productIsSelected = function (attributes, selected_options) {
                                 return _.isEqual(attributes, selected_options);
@@ -376,7 +395,7 @@ define([
                                         }
                                     } else {
                                         var configChild = getConfigChild(mainConfigChilds, product_id, 'getRow');
-                                        $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price));
+                                        $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price,priceFormat));
                                         var qty = configChild.stock;
                                         if (qty <= 0) {
                                             var avl = $.mage.__("OUT OF STOCK");
@@ -440,7 +459,7 @@ define([
                         } else {
                             var configChild = getConfigChild(mainConfigChilds, '', 'getMinRow');
                             $(this).find(".wk-ap-action-col").html('');
-                            $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price));
+                            $(this).find(".wk-ap-product-price").html(utils.formatPrice(configChild.price,priceFormat));
                             if (configChild.stock) {
                                 $(this).find(".wk-ap-product-avl").html($.mage.__("IN STOCK"));
                             } else {
