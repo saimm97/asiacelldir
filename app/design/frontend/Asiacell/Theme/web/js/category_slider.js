@@ -2,7 +2,6 @@ require([
     "jquery",
     "owl-carousel"
 ], function ($) {
-    debugger;
     jQuery('.scroll-content.categorycustombox').owlCarousel({
         loop:false,
         margin:10,
