@@ -19,21 +19,6 @@ $currentCategoryId = $block->getData()['current_category']->getId();
 
 ?>
 
-
-<style>
-
-    .div1 {
-        width: 100%;
-        height: 100%;
-        border: 1px solid blue;
-        display: inline-block;
-    }
-
-
-</style>
-
-
-
 <?php if (!$block->isContentMode() || $block->isMixedMode()) :?>
     <?= $block->getProductListHtml() ?>
 <?php endif; ?>
