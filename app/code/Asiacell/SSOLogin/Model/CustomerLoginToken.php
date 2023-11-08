@@ -48,7 +48,7 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
             $this->saveLog("authenticate");
             $response = [];
             $xApiKey = $this->_ssoDataHelper->getXApiKey();
-            if (isset($headersData['x-apikey']) && $headersData['x-apikey'] != '' && $headersData['x-apikey'] == $xApiKey) {
+            if (isset($headersData['X-Apikey']) && $headersData['X-Apikey'] != '' && $headersData['X-Apikey'] == $xApiKey) {
                 $this->saveLog("X-apikey validated");
                 $requestBody = $this->_request->getBodyParams();
                 $this->saveLog("requestBody");
