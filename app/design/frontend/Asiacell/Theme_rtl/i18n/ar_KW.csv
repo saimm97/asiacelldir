@@ -15247,7 +15247,7 @@ CIVIL ID,ژمارەی ڕێنماییی پارێزگا
 Civil ID Digits Length should be 7,پێویستە ژمارەی ڕێنماییی پارێزگا لە ٧ ژمارەبێت
 Pay rest from the following mode,باشتراکردنی باشتراکی دیاریکراو لە ژێر وضاعیتی خوارەوە
 Payment mode,وضاعیتی پارەدان
-Terms &amp; Conditions,شێوازەکان و شرایطەکان
+Terms &amp; Conditions,	بەند و مەرجەکان
 Pickup from Store,گرتن لە دوکان
 Home Delivery,ناردن بۆ ناوخانە
 Telephone Digits Length should be 10,پێویستە ژمارەی تەلەفۆنەکە لە ١٠ ژمارەبێت
@@ -15379,14 +15379,14 @@ Enter address here,ناونیشان لێبده
 Address Type,جۆری ناونیشان
 Street Address: Line %1,ناونیشانی چەپ: هێڵ %1
 street,شه‌قام
-You added %1 to your <a href="%2">shopping cart</a>.,تو %1 زیادکردووە بۆ <a href="%2">لیستی کڕین</a>.
+You added %1 to your <a href="%2">shopping cart</a>.,تو %1 زیادکردووە بۆ <a href="%2">سەبەتەی بازاڕکردن</a>.
 OTP has been sent to,OTP پەیامێک بۆ گەیاندنەوەی
 Enter OTP to Verify,OTP داخڵ بکە بۆ پشتگیریکردنەوە
 Save Password,پاسوورد پاشکەوت بکە
 Add to Cart,زیادکردن بۆ سەبەتە خرید
 The shipping method is missing. Select the shipping method and try again.The shipping method is missing. Select the shipping method and try again.,طريقة الشحن مفقودة. حدد طريقة الشحن وحاول مرة أخرى.
 Mobile Number you entered is already Associated with Another User!,ژمارەی مۆبایلەکەت پێشتر بە بەکارهێنانی کاریاندا هەڵەیە!
-Terms and Conditions,شێواز و شەرتەکان
+Terms and Conditions,بەند و مەرجەکان
 Do You Want To Become A Seller / Vendor?,دەتەوێت وەرزبوونەوە بەڕێوەبەر / فرۆشیار بیت؟
 No,نەخێر
 Profile Information,زانیاری پرۆفایل
@@ -15561,7 +15561,7 @@ You need to agree Asiacell's Terms and Conditions,پێویستە ڕەزامەن�
 I agree with AsiaCell,من هاوڕام لەگەڵ ئاسیاسێڵ
 Enter your mobile number or email to continue,ژمارەی مۆبایلەکەت یان ئیمەیڵەکەت داخڵ بکە بۆ بەردەوامبوون
 Enter a valid mobile number to continue,ژمارە مۆبایلێکی دروست داخڵ بکە بۆ بەردەوامبوون
-Send OTP,	ناردنی وشەی نهێنی OTP
+Send OTP,ناردنی وشەی نهێنی OTP
 Register,تۆمارکردن
 Enter the OTP received on your mobile number,	ئەو OTP ـەی لە ژمارە مۆبایلەکەتەوە وەرتگرتووە داخڵ بکە
 Verification PIN sent to,	کۆدی PIN بۆ پشتڕاستکردنەوە نێردرا بۆ
@@ -15673,7 +15673,7 @@ Back,گەڕانەوە
 Class Name,ناوی گرووپ
 SIM Full Price,SIM پارەی تۆماری
 Discount Code,کۆدی بەرەوپێشاندن
-Remaning Amount,ژمارەی باشوور
+Remaining Amount,ژمارەی باشوور
 Discount In Percentage,کێشەی خەریکی لە دابەشکراو
 Number Price,ژمارەی نرخ
 Select Delivery Shop,دوکانی ئەرزی نیشان بکە
@@ -16020,3 +16020,5 @@ Total,کۆی گشتی
 Select Shop,ناوەندی فرۆشتن هەڵبژێرە
 "My billing and shipping address are the same","ناونیشانی وەرگرتنی پسوڵە و گەیاندنم هەمان شوێنە"
 "Remaining","پارەی ماوە"
+ORDER SUMMARY,پوختەی داواکاری
+"I agree with Asiacell&#039;s Terms &amp; Conditions.",	"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
