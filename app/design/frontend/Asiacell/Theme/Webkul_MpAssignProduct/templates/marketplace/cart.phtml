@@ -38,13 +38,14 @@ if ($seller_id!="") {
             $shoptitle = $value->getShopUrl();
         }
     }
+	$shop_url = 'javascript:void(0);';
     ?>
         <div class="wk-seller-block wk-block" id="mp-wk-block">
             <div>
                 <span class="wk-block-font-bold-up"><?= /* @noEscape */ __('Sold By')?></span>
                 <span class="wk-block-title-css">
                     <a 
-                    href="<?= /* @noEscape */ $helper->getRewriteUrl('marketplace/seller/profile/shop/'.$shop_url);?>" 
+                     href="<?= /* @noEscape */ $shop_url;?>"
                     title="<?= /* @noEscape */ __('Visit Shop') ?>" id="profileconnect">
                         <?= /* @noEscape */ $shoptitle; ?>
                     </a>
