@@ -103,7 +103,10 @@ class Resetotp extends Action
             //$resend = isset($param['resend']) ? $param['resend'] : 0;
             $password = '';
             $mobile_number = $countrycode.$mobilenumber; $this->saveLog($password);
+            $om = \Magento\Framework\App\ObjectManager::getInstance();
+            $OtpController = $om->get('Webkul\Otp\Controller\Index\Index');
             $this->generateOtpLocally($mobilenumber,$mobile_number,$password);
+            
         } catch (Exception $e) {
              $result = ['status' => 'fail', 'status_code' => 0 , 'message' => $e->getMessage()];
             $this->getResponse()->setBody(json_encode($result))->sendResponse();
