@@ -348,8 +348,24 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getSellerProductDataByProductId($productId = '')
     {
+		try {
+			$collection = $this->_mpProductCollectionFactory->create();
+			$collection->addFieldToFilter('mageproduct_id', $productId);
+			//$collection->addFieldToFilter('mage_pro_row_id', $productId);
+			$collection = $this->joinCustomer($collection);
+			
+		} catch (\Exception $e) {
+             $collection = $this->getSellerProductDataByProductByRowId($productId);
+        }
+
+        return $collection;
+    }
+	
+	public function getSellerProductDataByProductByRowId($productId = '')
+    {
         $collection = $this->_mpProductCollectionFactory->create();
-        $collection->addFieldToFilter('mageproduct_id', $productId);
+        //$collection->addFieldToFilter('mageproduct_id', $productId);
+		$collection->addFieldToFilter('mage_pro_row_id', $productId);
         $collection = $this->joinCustomer($collection);
 
         return $collection;

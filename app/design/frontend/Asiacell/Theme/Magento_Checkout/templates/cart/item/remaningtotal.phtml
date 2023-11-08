@@ -1,4 +1,4 @@
-<?php 
+<?php
 $blockGrandTotal= $block->getLayout()->createBlock('Magento\Checkout\Block\Cart');
 //$grandTotal=$blockGrandTotal->getQuote()->getBaseGrandTotal();
 $grandTotal=$blockGrandTotal->getQuote()->getSubtotalWithDiscount();
@@ -8,7 +8,7 @@ if ($block->getCouponApplied()) { ?>
     <table class="data table totals">
         <tbody>
         	<tr class="totals sub">
-            <th class="mark" scope="row"><?= $block->escapeHtml(__('Remaning Amount')) ?></th>
+            <th class="mark" scope="row"><?= $block->escapeHtml(__('Remaining Amount')) ?></th>
 			    <td class="amount">
 			        <span class="price"  data-th="Bag Total"><?= $formatedGrandTotal; ?></span>
 			    </td>

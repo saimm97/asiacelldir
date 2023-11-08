@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+		<referenceBlock class="Asiacell\Breadcrumbs\Block\Breadcrumbs" name="Breadcrumbs"  template="Asiacell_Breadcrumbs::breadcrumbs.phtml" />
+    </body>
+</page>

@@ -19,6 +19,7 @@ use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\App\RequestInterface;
 use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
 use Magento\Catalog\Model\CategoryFactory;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
 class UnlockNumberOnOrderCancel implements ObserverInterface
 {
@@ -68,6 +69,11 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
     protected $_categoryFactory;
 
     /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
@@ -77,6 +83,7 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
      * @param RequestInterface $request
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
      * @param CategoryFactory $categoryFactory
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         Context $context,
@@ -87,7 +94,8 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
         SimPurchaseData $simPurchaseHelperData,
         RequestInterface $request,
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
-        CategoryFactory $categoryFactory
+        CategoryFactory $categoryFactory,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -97,6 +105,7 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
         $this->_request = $request;
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
         $this->_categoryFactory = $categoryFactory;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
     }
 
     /**
@@ -168,8 +177,9 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
                                     $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
 
                                     $vanityMsisdn = '964'.$additionalOptions['selected_number']['value'];
+                                    $msisdn = $this->getCustomerNumber($order);
                                     $requestData = '{
-                                        "msisdn": "'.$this->_generalConfigHelper->getCustomerNumber().'",
+                                        "msisdn": "'.$msisdn.'",
                                         "action": "'.$this->_simPurchaseHelperData->getNumberUnLockAction().'",
                                         "extra_data": {"VANITY_MSISDN":"'.$vanityMsisdn.'", "REASON":"The payment is declined"},
                                         "channelid": "'.$this->_simPurchaseHelperData->getNumberLockUnlockChannelId().'"
@@ -235,5 +245,51 @@ class UnlockNumberOnOrderCancel implements ObserverInterface
                 }
             }
         }
+    }
+
+    /**
+     * Get customer number based on order
+     */
+    public function getCustomerNumber($order)
+    {
+        $this->saveLog("customerId");
+        $this->saveLog($order->getCustomerId());
+        $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
+        $this->saveLog("customerData");
+        
+        $customerCountryCode = '';
+        $msisdn = '';
+        if ($customerData->getCustomAttribute('country_code')) {
+            $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+        }
+        if ($customerData->getCustomAttribute('mobile_number')) {
+            $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+        }
+        
+        if ($customerCountryCode == '' || $customerCountryCode != '964') {
+            $customerCountryCode = '964';
+        }
+
+        if (@strlen($msisdn) == 10) {
+            $msisdn = $customerCountryCode.$msisdn;
+        }
+
+        $this->saveLog("customer msisdn number");
+        $this->saveLog($msisdn);
+
+        return $msisdn;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/UnlockNumberApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
     }
 }

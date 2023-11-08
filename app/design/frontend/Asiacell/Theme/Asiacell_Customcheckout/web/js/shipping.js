@@ -106,15 +106,16 @@ define([
                 if ( $( ".opc-block-summary .grand.totals .price" ).length ) { 
                     var OrginalTotal = jQuery('.opc-block-summary .grand.totals .price').text().replace('IQD','').replace(',','').trim();        
                     jQuery('.opc-block-summary .grand.totals .price').attr('data-price',OrginalTotal.match(/\d+/g));
-                    /*var OrginalPayLater = jQuery('.pay-later.custom-total .price').text().replace('IQD','').replace(',','').trim();
-                    console.log('OrginalPayLater',jQuery('.pay-later.custom-total .price').text());
-                    if(OrginalPayLater !=''){
-                        jQuery('.pay-later.custom-total .price').attr('data-price',OrginalPayLater);
-                    } */
+                    var WebAddress = window.location.hash.substr(1);
+                    if (WebAddress == 'shipping') {
+                        $(".table.data.table.table-totals.custom-totals").hide();
+                    }else{
+                        $(".table.data.table.table-totals.custom-totals").show();
+                    }
                     clearInterval(interval12);
                 }
                 //$(".table.data.table.table-totals.custom-totals").hide();
-				$('.custom-totals').addClass('d-none');
+				
                 $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
             },300);
             this.removeDeliveryParamsFromQuote();
@@ -526,8 +527,14 @@ define([
                 }
             }
             jQuery('.checkout-progress-step.shipping').on( "click", function() {
-                //$(".table.data.table.table-totals.custom-totals").hide();
+                $(".table.data.table.table-totals.custom-totals").hide();
 				$('.custom-totals').addClass('d-none');
+                /*var WebAddress = window.location.hash.substr(1);
+                if (WebAddress == 'shipping') {
+                    $(".table.data.table.table-totals.custom-totals").hide();
+                }else{
+                    $(".table.data.table.table-totals.custom-totals").show();
+                }*/
             });
             selectShippingMethodAction(shippingMethod);
             checkoutData.setSelectedShippingRate(shippingMethod['carrier_code'] + '_' + shippingMethod['method_code']);
@@ -693,7 +700,7 @@ define([
 
         triggerFormSubmit: function () {
             $('#shipping-step-title').hide();
-            //$(".table.data.table.table-totals.custom-totals").show();
+            $(".table.data.table.table-totals.custom-totals").show();
 			$('.custom-totals').removeClass('d-none');
             $('#co-shipping-method-form').trigger('submit');
             if (quote.shippingMethod()['method_code'] == "storepickup") {

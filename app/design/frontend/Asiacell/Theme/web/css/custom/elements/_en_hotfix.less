@@ -234,8 +234,21 @@ body .nav-sections .mean-nav ul li .expand:before{
         display:block;
     }
     /* desktop menu fix*/
-    body .cart.items.data.table.addedproduct .product-item-details {
+    body .cart.items.data.table.addedproduct .product-item-details,
+    body .cart.items.data.table.simcardsection tbody.cart.item.addedproduct .product-item-details {
         max-width: 260px;
+    }
+    html:lang(en) body.checkout-cart-index .cart-total-container .cart_actions {
+        gap: 30px;
+    }
+    html:lang(en) body.checkout-cart-index .cart-total-container .cart_actions .block.discount {
+        width: 40%;
+    }
+    html:lang(en) body.checkout-cart-index .cart-total-container .cart_actions .cart_grand_total {
+        width: 30%;
+    }
+    html:lang(en) body.checkout-cart-index .cart-total-container .cart_actions .checkout.methods {
+        width: 30%;
     }
 }
 body.checkout-index-index .checkout-login #otp_wrap .mb-set.mbs-2 .otp-fields-box {
