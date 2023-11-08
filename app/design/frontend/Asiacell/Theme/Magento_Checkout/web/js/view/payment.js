@@ -66,6 +66,11 @@ define([
                         }
                     }
 
+                    if (isReservation) {
+                               console.log('reservation');
+                                $(".table.data.table.table-totals.custom-totals").show();
+                     }
+
                     // var shippingMethod = window.checkoutConfig.selectedShippingMethod;
                     // if(shippingMethod != null){
                     //     if (shippingMethod.method_code == 'storepickup'){

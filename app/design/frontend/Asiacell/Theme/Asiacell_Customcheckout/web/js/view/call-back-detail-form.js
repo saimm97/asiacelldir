@@ -141,11 +141,11 @@ define([
                     $(this).removeClass('mage-error');
                 }
             });
-            if( $("#attachment-file").val() == '' ){
+            /*if( $("#attachment-file").val() == '' ){
                 var message = $t('upload document required.');
                 $('#attachment').after('<div class="error field-error">'+message+'</div>');
                 formCheck = false;
-            }
+            }*/
             if (formCheck) {
                 var callbackFormData = $('#callbackdetail-checkout-form').serializeArray();
                 var postData = [],
