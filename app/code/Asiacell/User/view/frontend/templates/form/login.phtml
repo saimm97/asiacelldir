@@ -111,9 +111,7 @@ $baseUrl=$this->getBaseUrl();?>
             <input type="hidden" id="is_vendor" name="vendor_login" value="0"/>
         </form>
     </div>
-    <div class="new-customer" id="new-customer">
-        <?= ($block->getChildHtml('customer.new')); ?>
-    </div>
+    <?php echo $this->getLayout()->createBlock("Magento\Customer\Block\Form\Login\Info")->setTemplate("Asiacell_User::newcustomer.phtml")->toHtml(); ?>
 <!-- modal for select -->
 <style type="text/css">
 .registration-type-modal input[type="radio"] {
