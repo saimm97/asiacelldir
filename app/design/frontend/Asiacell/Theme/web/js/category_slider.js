@@ -8,6 +8,7 @@ require([
         nav:false,
         dots:false,
         autoplay:false,
+        rtl:false,
         touchDrag: false,
         mouseDrag: false,
         autoplayHoverPause:true,
