@@ -18,14 +18,17 @@ require(['jquery','mage/translate'], function($) {
     });
 
     if (screen.width <= 769) {
-        $('.filter-content').hide();
+        $('#narrow-by-list').addClass('d-none');
         $('.filter-title').click(function () {
-            if($('.filter-content').is(':hidden')) {
-                $('.filter-content').show();
+            if($('#narrow-by-list').hasClass('d-none')) {
+                $('#narrow-by-list').removeClass('d-none');
             } else {
-                $('.filter-content').hide();
+                $('#narrow-by-list').addClass('d-none');
             }
         })
+    }else
+    {
+        $('.filter-content').removeClass('d-none');
     }
 
     $(document).ready(function() {

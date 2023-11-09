@@ -26,11 +26,10 @@ class Ordersave implements \Magento\Framework\Event\ObserverInterface
 	    {
         $order = $observer->getEvent()->getOrder();
         $orderId = $order->getEntityId();
-        //echo "<pre>"; dd($order->getData()); exit;
-        try {
-            if ($order) { $this->saveLog('Order Deliver SMS '); //$this->saveLog($order->getData());
-               if ($order->getState() == 'processing') {
-                $storeId=$order->getStoreId();
+        try { 
+            if ($order) { $this->saveLog('Order Deliver SMS '); 
+               if ($order->getState() == 'complete') {
+               $storeId=$order->getStoreId();
                 $customerId = $order->getCustomerId();
                 $om = \Magento\Framework\App\ObjectManager::getInstance();
                 $customer = $om->create('Magento\Customer\Model\Customer')->load($customerId);  
@@ -43,7 +42,7 @@ class Ordersave implements \Magento\Framework\Event\ObserverInterface
                         $result=$this->helper->sendOrderMessage($reciver, $message, $language);
                         $this->saveLog($result);
                         if ($result['error'] == true) {
-                            $message = "Order Delivered Successfully And Order Message ".$result['message'];
+                            $message = "Order Delivery not Successfull due to .".$result['message'];
                            $this->messageManager->addError($message);
                         } else {
                            $message = "Order Delivered Successfully "; 
