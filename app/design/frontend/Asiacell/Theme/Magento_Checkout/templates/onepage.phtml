@@ -89,15 +89,15 @@ script;
             }
         });
           var interval12 = setInterval(function(){
-               if ( $( ".opc-block-summary .grand.totals .price" ).length ) { 
-                   if(jQuery('.confirmed-number-data').length > 0){
+               if ( $( ".opc-block-summary .confirmed-number-data" ).length ) { 
                         var WebAddress = window.location.hash.substr(1);
                         if (WebAddress == 'shipping') {
                             $(".table.data.table.table-totals.custom-totals").hide();
                         }else{
                             $(".table.data.table.table-totals.custom-totals").show();
                         }
-                   }
+                }else{
+                    $(".table.data.table.table-totals.custom-totals").hide();
                 }
             },300);
     });
