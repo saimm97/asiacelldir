@@ -106,12 +106,15 @@ define([
                 if ( $( ".opc-block-summary .grand.totals .price" ).length ) { 
                     var OrginalTotal = jQuery('.opc-block-summary .grand.totals .price').text().replace('IQD','').replace(',','').trim();        
                     jQuery('.opc-block-summary .grand.totals .price').attr('data-price',OrginalTotal.match(/\d+/g));
-                    var WebAddress = window.location.hash.substr(1);
-                    if (WebAddress == 'shipping') {
-                        $(".table.data.table.table-totals.custom-totals").hide();
-                    }else{
-                        $(".table.data.table.table-totals.custom-totals").show();
-                    }
+                   if(jQuery('.confirmed-number-data').length > 0){
+                        var WebAddress = window.location.hash.substr(1);
+                        if (WebAddress == 'shipping') {
+                            $(".table.data.table.table-totals.custom-totals").hide();
+                        }else{
+                            $(".table.data.table.table-totals.custom-totals").show();
+                        }
+                   }
+                   
                     clearInterval(interval12);
                 }
                 //$(".table.data.table.table-totals.custom-totals").hide();

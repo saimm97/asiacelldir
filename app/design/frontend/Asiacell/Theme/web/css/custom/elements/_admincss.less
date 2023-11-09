@@ -284,7 +284,7 @@
         .preorder_products button.owl-dot, .preorder_products button.owl-dot:hover {width: 14px; height: 14px; border-radius: 100%; padding: 0; background: #ddd; margin-right: 10px; border: none;}
         .preorder_products  button.owl-dot.active {width: 36px; border-radius: 4px; background: #ED1C24;}
         .preorder_products .owl-stage {display: flex;}
-        .scroll-content.brandcustombox {padding-bottom: 20px;}
+        .scroll-content.brandcustombox {padding-bottom: 0;}
         .scroll-content.categorycustombox {padding-top: 20px;}
         .number_options_buttons button.create_own_no { width: 100%; margin: 0 !important; padding: 10px 0 !important; border-radius: 4px; font-size: 12px !important;}
         .number_options_buttons .owl-nav button { padding: 0 10px !important; width: 26px; height:26px; border-radius: 50%;}
@@ -414,7 +414,7 @@
             .additional-attributes-wrapper.table-wrapper table td::before { left: 0; position: absolute;}
             .checkout-onepage-success div#order-items .product-name {width: 100%;}
             .scroll-content.brandcustombox .div1 h3 {padding: 0; padding-bottom: 0; height: 77px; line-height: 75px; margin: 0;}
-            .scroll-content.brandcustombox .div1 a {height: 77px; line-height: 75px;}
+            .scroll-content.brandcustombox .div1 a {height: auto; line-height: normal; padding: 10px 0;}
             .numbers-list-block .owl-nav {width: 90%;}
             .header.content .sections.nav-sections {left: 0;}
             .callbackdetail span.upload-doc-set input {width: 77%;}
@@ -625,7 +625,7 @@ body #onepage-checkout-shipping-method-additional-load .shipping-information-con
         .numbers-list-block .numbers-list-container .item .number-item-container {margin-right: 16px;}
         .numbers-list-block .numbers-list-container .item .number-item-container:nth-child(3n) {   margin-right: 0;}
         .sp_order_summary .innersection .sectionbox .order-info-container .row-title {font-size: 1.4rem;}
-        .scroll-content.brandcustombox .div1 {display: flex;justify-content: center; align-items: center; flex-direction: column;}
+        .scroll-content.brandcustombox .div1 {display: flex;justify-content: center; align-items: center; flex-direction: column; height: auto;}
         .scroll-content.brandcustombox .div1 .brand-logo {width: 90px;}
         body.sales-order-history .page-description-order {visibility: hidden;}
         .cart-empty {margin: auto; padding-top: 70px; font-size: 16px;}
@@ -638,6 +638,10 @@ body #onepage-checkout-shipping-method-additional-load .shipping-information-con
     .catalogsearch-result-index .page-title-wrapper h1.page-title {font-size: 20px; float: none;    padding-top: 10px; margin: 0;}
 dd.filter-options-content li.toggle-btn a {    background: #c8c8c8;}
 dd.filter-options-content li.toggle-btn._checked a {background: #309F00;}
+
+.scroll-content.brandcustombox .div1 {border-radius: 8px; margin-right: 20px; border: solid 1px #e0e0e0; padding: 0; transition: .5s all ease; height: 50px; margin-bottom: 10px;}
+.scroll-content.brandcustombox.supermarketcustombox  .div1 {height: auto;}
+.scroll-content.brandcustombox .div1 img {width: 80px;}
         
         @media only screen and (max-width: 767px) {
             .pagebuilder-overlay.pagebuilder-poster-overlay {height: 455px !important;}
@@ -658,6 +662,8 @@ dd.filter-options-content li.toggle-btn._checked a {background: #309F00;}
             .account-details .col-3.col-sm-3.col-md-3.col-xl-3.editcta.t-right { clear: both; overflow: hidden;}
             .orderhistorymain .table-data-items td span {font-size: 12px;}
             .catalogsearch-result-index .sidebar.sidebar-main .filter-current .items .item .filter-label {visibility: hidden;}
+            
+            .scroll-content.brandcustombox .div1 img {width: auto;}
         }
 
 

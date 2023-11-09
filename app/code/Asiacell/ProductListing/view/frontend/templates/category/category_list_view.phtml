@@ -17,24 +17,6 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
 ?>
 
 <style>
-    .div1 {
-        width: 200px;
-        height: 100px;
-        border: 1px solid blue;
-        display: inline-block;
-    }
-
-    .scroll-content::-webkit-scrollbar {
-        display: none;
-    }
-
-    .scroll-content{
-        overflow-x: scroll;
-        width: 100%;
-        white-space: nowrap;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
 
     .brandcustombox{
         max-width: 1170px;
@@ -42,25 +24,23 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
     }
 
     .category-icon{
-        width: 15%;
-        height: 15%;
         margin-left: auto;
         margin-right: auto;
     }
 
 </style>
 <?php if ($categoryObject->get($currentCategoryId)->getId() == $generalConfigHelper->getAsiamallCategoryId()): ?>
-    <div class="scroll-content categorycustombox">
+    <div class="scroll-content categorycustombox owl-carousel">
         <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>
             <?php $categoryUrl[$category->getId()] = $block->getData()['current_category']->getUrl() . "?cat=" . $category->getId();
             $activeCategory = ($this->getRequest()->getParam('cat') == $category->getId()) ? 'active' : ''; ?>
 
-            <div class="div1 <?php echo $activeCategory  ?>">
+            <div class="item div1  <?php echo $activeCategory  ?>">
                 <a href="<?php echo $categoryUrl[$category->getId()] ?>">
                     <?php $categoryicon = $categoryObject->get($category->getId())->getData() ?>
                     <div class="category-icon"><img src="<?php echo isset($categoryicon['category_icon']) ? $block->getBaseUrl() . $categoryicon['category_icon'] : '' ?>"></img></div><br>
                     <div class="custom-category-name">
-                    <?php echo $category->getName() ?>
+                        <?php echo $category->getName() ?>
                     </div>
                 </a>
             </div>
@@ -81,90 +61,90 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
 //
 //?>
 <?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getMobileCategoryId() || isset($_GET['brand'])): ?>
-    <div class="scroll-content brandcustombox">
-    <?php  foreach ($atrributesRepository as $key=>$brand):?>
-        <?php if ($brand->getData()['value']  &&  $brand->getData()['label']!=$block->escapeHtml(__("Apple"))):?>
-            <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
-            <div class="div1 <?php echo $activeBrand ?>">
-                <?php $url = $block->getRequest()->getUriString();
-                if(strpos($url,'?brand') && !(isset($_GET['cat']))):
-                 $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'];
+    <div class="scroll-content brandcustombox owl-carousel">
+        <?php  foreach ($atrributesRepository as $key=>$brand):?>
+            <?php if ($brand->getData()['value']  &&  $brand->getData()['label']!=$block->escapeHtml(__("Apple"))):?>
+                <?php $activeBrand = ($this->getRequest()->getParam('brand') == $brand->getData()['value']) ? 'active' : ''; ?>
+                <div class="item div1 <?php echo $activeBrand ?>">
+                    <?php $url = $block->getRequest()->getUriString();
+                    if(strpos($url,'?brand') && !(isset($_GET['cat']))):
+                        $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'];
 
-                else:
-                if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
-                    if ((strpos($url, '?brand'))):
-                        $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'] . '&cat=' . $_GET['cat'];
                     else:
-                         $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
-                    endif;
-                else:
-                    $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
-                endif;
-                endif;?>
+                        if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                            if ((strpos($url, '?brand'))):
+                                $brandUrl = strtok($url, "?") . "?brand=" . $brand->getData()['value'] . '&cat=' . $_GET['cat'];
+                            else:
+                                $brandUrl = strtok($url, "&") . "&brand=" . $brand->getData()['value'];
+                            endif;
+                        else:
+                            $brandUrl = strtok($url, "&") . "?brand=" . $brand->getData()['value'];
+                        endif;
+                    endif;?>
 
-                <?php if ($brand->getData()["label"] == $block->escapeHtml(__("All"))): ?>
-                    <a href="<?php echo $block->getBaseUrl() . 'asiamall-cat.html?cat=' . $generalConfigHelper->getMobileCategoryId() ?>">
-                        <h3><?= $block->escapeHtml(__('All Phones')) ?></h3>
-                    </a>
-                <?php else: ?>
-                    <a href="<?php echo $brandUrl ?>">
-                        <?php $brandSubCat = $categoryFactory->create()->getCollection()
-                            ->addAttributeToFilter('name', $brand->getData()["label"])
-                            ->getFirstItem(); ?>
+                    <?php if ($brand->getData()["label"] == $block->escapeHtml(__("All"))): ?>
+                        <a href="<?php echo $block->getBaseUrl() . 'asiamall-cat.html?cat=' . $generalConfigHelper->getMobileCategoryId() ?>">
+                            <h3><?= $block->escapeHtml(__('All Phones')) ?></h3>
+                        </a>
+                    <?php else: ?>
+                        <a href="<?php echo $brandUrl ?>">
+                            <?php $brandSubCat = $categoryFactory->create()->getCollection()
+                                ->addAttributeToFilter('name', $brand->getData()["label"])
+                                ->getFirstItem(); ?>
 
-                        <?php if ($brandSubCat->getId()): ?>
-                            <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
-                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
-                        <?php endif ?>
-                    </a>
-                <?php endif ?>
-            </div>
-        <?php endif ?>
-    <?php endforeach ?>
-</div>
+                            <?php if ($brandSubCat->getId()): ?>
+                                <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
+                                <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
+                            <?php endif ?>
+                        </a>
+                    <?php endif ?>
+                </div>
+            <?php endif ?>
+        <?php endforeach ?>
+    </div>
 <?php endif; ?>
 
 
 <?php if ($this->getRequest()->getParam('cat')== $generalConfigHelper->getSuperMarketCategoryId()) : ?>
-    <div class="scroll-content brandcustombox supermarketcustombox">
+    <div class="scroll-content brandcustombox supermarketcustombox owl-carousel">
         <?php  foreach ($superMarketAttributes as $key=>$SMBrand):
             ?>
             <?php if ($SMBrand->getData()['value']):?>
-                <?php $activeSMBrand = ($this->getRequest()->getParam('supermarket_brands') == $SMBrand->getData()['value']) ? 'active' : ''; ?>
-                <div class="div1 supermarketCatContainer <?php echo $activeSMBrand ?>">
-                    <?php $url = $block->getRequest()->getUriString();
-                    if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
-                        $brandUrl = strtok($url, "&") . "&supermarket_brands=" . $SMBrand->getData()['value'];
-                    else:
-                        $brandUrl = strtok($url, "&") . "?supermarket_brands=" . $SMBrand->getData()['value'];
-                    endif ?>
+            <?php $activeSMBrand = ($this->getRequest()->getParam('supermarket_brands') == $SMBrand->getData()['value']) ? 'active' : ''; ?>
+            <div class="item div1 <?php echo $activeSMBrand ?>">
+                <?php $url = $block->getRequest()->getUriString();
+                if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                    $brandUrl = strtok($url, "&") . "&supermarket_brands=" . $SMBrand->getData()['value'];
+                else:
+                    $brandUrl = strtok($url, "&") . "?supermarket_brands=" . $SMBrand->getData()['value'];
+                endif ?>
 
-                    <a href="<?php echo $brandUrl ?>">
-                        <?php $brandSubCat = $categoryFactory->create()->getCollection()
-                            ->addAttributeToFilter('name', $SMBrand->getData()["label"])
-                            ->getFirstItem(); ?>
+                <a href="<?php echo $brandUrl ?>">
+                    <?php $brandSubCat = $categoryFactory->create()->getCollection()
+                        ->addAttributeToFilter('name', $SMBrand->getData()["label"])
+                        ->getFirstItem(); ?>
 
-                        <?php if ($brandSubCat->getId()): ?>
-                            <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
-                            <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
-                            <div class="supermarket-cat-name"><?php echo $brandIcon['name'] ?></div>
-                        <?php endif ?>
-                    </a>
-                </div>
-            <?php endif ?>
+                    <?php if ($brandSubCat->getId()): ?>
+                        <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
+                        <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
+                        <div class="supermarket-cat-name"><?php echo $brandIcon['name'] ?></div>
+                    <?php endif ?>
+                </a>
+            </div>
+        <?php endif ?>
         <?php endforeach ?>
     </div>
 <?php endif; ?>
 <script>
     require(['jquery'], function($) {
         $(document).ready(function() {
-           var height=$('.sidebar.sidebar-main').outerHeight(true);
+            var height=$('.sidebar.sidebar-main').outerHeight(true);
 
-           if(height<=130)
-           {
-               $('.column.main').css('width', '100%');
-               var width=$('.column.main').css('width');
-           }
+            if(height<=130)
+            {
+                $('.column.main').css('width', '100%');
+                var width=$('.column.main').css('width');
+            }
 
         });
     });
