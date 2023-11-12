@@ -3118,11 +3118,9 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Place Order","إنشاء الطلب",module,Magento_Checkout
 "Forgot an Item?","مسح منتج؟",module,Magento_Checkout
 "Edit Your Cart","تعديل سلة التسوق",module,Magento_Checkout
-"Ship Here","اشحن هنا",module,Magento_Checkout
 "Select Method","Select Method",module,Magento_Checkout
 "Method Title","Method Title",module,Magento_Checkout
 "Carrier Title","Carrier Title",module,Magento_Checkout
-"Ship To:","شحن إلى:",module,Magento_Checkout
 "edit","تعديل",module,Magento_Checkout
 "Shipping Address","عنوان الشحن",module,Magento_Checkout
 "New Address","عنوان جديد",module,Magento_Checkout
@@ -6778,7 +6776,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "The following items have been purchased from your gift registry ""%registry_name"":","تم شراء العناصر التالية من سجل الهدايا الخاص بك ""% registry_name"":",module,Magento_GiftRegistry
 "You can sign in to your account to view more details about this gift registry.","You can sign in to your account to view more details about this gift registry.",module,Magento_GiftRegistry
 "Ship to Recipient Address","Ship to Recipient Address",module,Magento_GiftRegistry
-"Ship Here","اشحن هنا",module,Magento_GiftRegistry
 "Recipient Address","Recipient Address",module,Magento_GiftRegistry
 "Use gift registry shipping address","استخدام عنوان الشحن بقائمة الهدايا",module,Magento_GiftRegistry
 "The only place to change the number of gift registry items is on the Gift Registry Info page or directly in your cart.","The only place to change the number of gift registry items is on the Gift Registry Info page or directly in your cart.",module,Magento_GiftRegistry
@@ -7918,7 +7915,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "section below","section below",module,Magento_Multishipping
 "For successfully ordered items, you'll receive a confirmation email including order numbers, tracking information, and more details.","For successfully ordered items, you'll receive a confirmation email including order numbers, tracking information, and more details.",module,Magento_Multishipping
 "Successfully Ordered","Successfully Ordered",module,Magento_Multishipping
-"Ship to:","Ship to:",module,Magento_Multishipping
 "No shipping required.","No shipping required.",module,Magento_Multishipping
 "To purchase these items: Return to the","To purchase these items: Return to the",module,Magento_Multishipping
 "Review page in Checkout","Review page in Checkout",module,Magento_Multishipping
@@ -8317,7 +8313,6 @@ You can set a new expiration date if you wish.",module,Magento_NegotiableQuote
 "Show All Quotes","Show All Quotes",module,Magento_NegotiableQuote
 "Show My Quotes","Show My Quotes",module,Magento_NegotiableQuote
 "Edit","Edit",module,Magento_NegotiableQuote
-"Ship Here","Ship Here",module,Magento_NegotiableQuote
 "The shipping address specified on the quote was deleted from your Address Book.","The shipping address specified on the quote was deleted from your Address Book.",module,Magento_NegotiableQuote
 "To proceed with the checkout, go ","To proceed with the checkout, go ",module,Magento_NegotiableQuote
 "back to the quote","back to the quote",module,Magento_NegotiableQuote
@@ -9157,7 +9152,6 @@ If field is empty default value localhost will be saved.","دخول قائمة �
 "Payment Method:","طريقة الدفع:",module,Magento_Paypal
 "Order #","رقم الطلب",module,Magento_Paypal
 "Date","التاريخ",module,Magento_Paypal
-"Ship To","يرسل الي ",module,Magento_Paypal
 "Order Status","حالة الطلب",module,Magento_Paypal
 "View Order","تفاصيل الطلب",module,Magento_Paypal
 "Back to Billing Agreements","العودة إلى اتفاقية الدفع",module,Magento_Paypal
@@ -11336,7 +11330,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Order # ","رقم الطلب # ",module,Magento_Sales
 "Order Date: ","تاريخ الطلب: ",module,Magento_Sales
 "Sold to:","Sold to:",module,Magento_Sales
-"Ship to:","Ship to:",module,Magento_Sales
 "Payment Method:","طريقة الدفع:",module,Magento_Sales
 "Shipping Method:","طريقة الشحن:",module,Magento_Sales
 "Total Shipping Charges","إجمالي رسوم الشحن",module,Magento_Sales
@@ -11602,7 +11595,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Qty Shipped","الكمية المشحونة",module,Magento_Sales
 "Recent Orders","الطلبات الأخيرة",module,Magento_Sales
 "View All","عرض الكل",module,Magento_Sales
-"Ship To","يرسل الي ",module,Magento_Sales
 "Gift Message for This Order","Gift Message for This Order",module,Magento_Sales
 "Recently Ordered","طلبت مؤخراً",module,Magento_Sales
 "Add to Cart","أضف لسلة التسوق",module,Magento_Sales
@@ -15442,7 +15434,7 @@ Enter the gift card code,أدخل رمز بطاقة الهدية
 See Balance,ارى الرصيد
 Storepickup - StorePickup,استلام من المتجر - StorePickup
 Please change your billing address,يرجى تغيير عنوان الفاتورة الخاص بك
-Ship Here,سفينة هنا
+Ship Here,اشحن هنا
 Please check the shipping address information.,يرجى التحقق من معلومات عنوان الشحن.
 Address Type,نوع العنوان
 Home Delivery - Home Delivery,توصيل منزلي - توصيل منزلي
@@ -15768,7 +15760,8 @@ Phone Number,رقم الهاتف
 Add New Address,إضافة عنوان جديد
 Order,الإجمالي
 "Recharge/Pay Bill","إعادة الشحن أو دفع الفواتير"
-Ship To:,الشحن إلى:
+"Ship To:","الشحن إلى:"
+"Ship to:","الشحن إلى:"
 Shipping Method:,طريقة الشحن:
 Select Delivery District,اختر منطقة التسليم
 Select Delivery Shop,اختر متجر التسليم
