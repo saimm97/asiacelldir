@@ -4343,7 +4343,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Jot us a note and we’ll get back to you as quickly as possible.","راسلنا بما يدور ببالك وسنرد عليك في اسرع وقت ممكن.",module,Magento_Contact
 "Name","اسم",module,Magento_Contact
 "Email","البريد الإلكتروني",module,Magento_Contact
-"Phone Number","رقم الهاتف",module,Magento_Contact
 "What’s on your mind?","ما الذي يجول ببالك؟",module,Magento_Contact
 "Submit","إرسال",module,Magento_Contact
 "Contact Form","نموذج الاتصال",module,Magento_Contact
@@ -4858,7 +4857,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Company","الشركة",module,Magento_Customer
 "Fax","فاكس",module,Magento_Customer
 "Name","اسم",module,Magento_Customer
-"Phone Number","رقم الهاتف",module,Magento_Customer
 "Welcome to %store_name","مرحبا بك في %store_name",module,Magento_Customer
 "%name,","%name،",module,Magento_Customer
 "Welcome to %store_name.","مرحبا بك في %store_name.",module,Magento_Customer
@@ -5210,7 +5208,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "* Required Fields","* حقول مطلوبة",module,Magento_CustomerCustomAttributes
 "Contact Information","بيانات الاتصال",module,Magento_CustomerCustomAttributes
 "Company","الشركة",module,Magento_CustomerCustomAttributes
-"Phone Number","رقم الهاتف",module,Magento_CustomerCustomAttributes
 "Fax","فاكس",module,Magento_CustomerCustomAttributes
 "Address","العنوان",module,Magento_CustomerCustomAttributes
 "Street Address: Line %1","Street Address: Line %1",module,Magento_CustomerCustomAttributes
@@ -6701,7 +6698,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Please select a region, state or province.","من فضلك اختر منطقة، ولاية أو محافظة.",module,Magento_GiftRegistry
 "Zip/Postal Code","الرمز البريدي",module,Magento_GiftRegistry
 "Country","الدولة",module,Magento_GiftRegistry
-"Phone Number","رقم الهاتف",module,Magento_GiftRegistry
 "Fax","فاكس",module,Magento_GiftRegistry
 "Add All To Gift Registry","Add All To Gift Registry",module,Magento_GiftRegistry
 "Ship to registrant's address","إشحن إلى العنوان المسجل",module,Magento_GiftRegistry
@@ -11409,7 +11405,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Last Name","اسم العائلة",module,Magento_Sales
 "State/Province","ولاية/محافظة",module,Magento_Sales
 "Street Address","عنوان الشارع",module,Magento_Sales
-"Phone Number","رقم الهاتف",module,Magento_Sales
 "Zip/Postal Code","الرمز البريدي",module,Magento_Sales
 "We can't save the address:\n%1","We can't save the address:\n%1",module,Magento_Sales
 "Cannot save comment:\n%1","Cannot save comment:\n%1",module,Magento_Sales
@@ -15441,7 +15436,6 @@ View Store on Google Map,عرض المتجر على خريطة Google
 More about store >>,المزيد عن المتجر >>
 Store Address,عنوان المتجر
 Select Pickup Date,اختر تاريخ الاستلام
-Online Payment Credit/Debit Card,الدفع الإلكتروني ببطاقة الائتمان/الخصم
 I agree with Asiacell's Terms & Conditions.,أوافق على شروط وأحكام آسياسيل.
 Apply Gift Card,تطبيق بطاقة الهدية
 Enter the gift card code,أدخل رمز بطاقة الهدية
@@ -16020,3 +16014,11 @@ You already locked this vanity number,أنت بالفعل قفل هذا الرق
 "No Result(s) found.","لم يتم العثور على نتيجة (نتائج)."
 "Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
 "Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
+Store Name - ,اسم المتجر -
+<address>Home Delivery - Home Delivery</address>,توصيل المنزل - توصيل المنزل
+Config Product Id,معرف المنتج التكويني
+Sim Type,سيم تاى
+Class Id,الفئة Id
+Sim Cat Id,سيم الفئة Id
+Product Name,اسم المنتج
+Canceled,إلغاء
