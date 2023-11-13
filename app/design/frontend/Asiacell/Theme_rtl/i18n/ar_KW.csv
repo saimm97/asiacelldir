@@ -11434,7 +11434,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "No shipping information available","No shipping information available",module,Magento_Sales
 "Print All Invoices","Print All Invoices",module,Magento_Sales
 "Invoice #","Invoice #",module,Magento_Sales
-"Print Invoice","Print Invoice",module,Magento_Sales
 "Qty Invoiced","Qty Invoiced",module,Magento_Sales
 "Close","Close",module,Magento_Sales
 "About Your Order","About Your Order",module,Magento_Sales
@@ -15894,7 +15893,6 @@ Pay Now,ئێستا پارە بدە
 Pay Later,دواتر پارە بدە
 "Ship To:","گەیاندن بۆ :"
 Ship to,گەیاندن بۆ
-You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
 I agree with Asiacell's Terms & Conditions.,"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
 "Total:","کۆی گشتی :"
 Total,کۆی گشتی
@@ -15903,8 +15901,6 @@ Select Shop,ناوەندی فرۆشتن هەڵبژێرە
 "Remaining","پارەی ماوە"
 ORDER SUMMARY,پوختەی داواکاری
 "I agree with Asiacell&#039;s Terms &amp; Conditions.",	"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
-"Shipping & Handling","پارێزگ و دەستکاری"
-"Shipping Address","ناونیشانی ناردن"
 "Billing Address","ناونیشانی پسووڵە"
 "Order # %1","داواکاری # %1"
 "<span class=""label"">Order Date:</span> %1","<span class=""label""> بەرواری داواکردن:</span> %1"
@@ -15923,3 +15919,17 @@ Select payment method,شێوازی پارەدان دەستنیشان بکە
 "Tax","باج"
 upload document required.,ئەپلۆدکردنی دۆکیومێنتی داواکراو
 Store Name - ,"ناوی فرۆشگا -"
+Print Invoice,ڕاکێشانی پسووڵە
+"Shipping Address","ناونیشانی گەیاندن"
+Ordered,ئۆردەر
+ordered,ئۆردەر
+Config Product Id,ڕێکخستنی ناسنامەی کاڵا
+Sim Type,جۆری سیم کارت
+"Shipping & Handling","گەیاندن و چارەسەرکردن"
+Order Information,زانیاری ئۆردەرەکە
+Regular-Normal,‌هێڵی ئاسایی
+"Qty","دانە"
+"Class Id","هاوپۆلی ژمارە"
+Sim Cat Id,هاوپۆلی SIM ژمارە
+You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
+Online Recharge/Pay Bill,پڕکردنەوە بە ئۆنلاین/ پارەدانی پسووڵە
