@@ -101,12 +101,18 @@ endif;
                     <label for="firstname" class="label"><span><?= $escaper->escapeHtml(__('FIRST NAME')) ?></span></label>
                 </div>
 
+                <?php
+                    $customerLastName = '';
+                    if($customerLoggedIn && $customerData->getLastName()!= " "){
+                        $customerLastName = $customerData->getLastName();
+                    }
+                    ?>
                 <div class="field field-name-lastname required form-floating">
                     <input type="text"
                            name="lastname"
                            autocomplete="lastname"
                            id="lastname"
-                           value="<?= $customerLoggedIn ? $customerData->getLastName()!= " " : '' ?>"
+                           value="<?= $customerLastName ?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>"
                            class="input-text form-control"
                            data-validate="{required:true}">
