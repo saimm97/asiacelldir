@@ -15905,7 +15905,7 @@ ORDER SUMMARY,پوختەی داواکاری
 "Order # %1","داواکاری # %1"
 "<span class=""label"">Order Date:</span> %1","<span class=""label""> بەرواری داواکردن:</span> %1"
 "Shipping Method",رووداوی ناردن
-<address>Home Delivery - Home Delivery</address>,"گەیاندن بۆماڵەوە - گەیاندن بۆماڵەوە"
+"<address>Home Delivery</address>","گەیاندن بۆماڵەوە"
 Cash On Delivery,پارەدان لە کاتی گەیاندن
 Print Order,ڕاکێشانی داواکاری
 Reorder,دووبارە داواکردنەوە
@@ -15933,3 +15933,6 @@ Regular-Normal,‌هێڵی ئاسایی
 Sim Cat Id,هاوپۆلی SIM ژمارە
 You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
 Online Recharge/Pay Bill,پڕکردنەوە بە ئۆنلاین/ پارەدانی پسووڵە
+"<address>Storepickup</address>","وەرگرتنی لەناوەندی فرۆشتن"
+"canceled","داخستن"
+"No Payment Information Required","هیچ زانیاری پارێزگاکراو نیشان نەدراوە"

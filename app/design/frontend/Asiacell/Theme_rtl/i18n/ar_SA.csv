@@ -15964,7 +15964,7 @@ You already locked this vanity number,أنت بالفعل قفل هذا الرق
 "Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
 "Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
 Store Name - ,اسم المتجر -
-<address>Home Delivery - Home Delivery</address>,توصيل المنزل - توصيل المنزل
+"<address>Home Delivery</address>","توصيل المنزل"
 Class Id,الفئة Id
 Sim Cat Id,سيم الفئة Id
 Product Name,اسم المنتج
@@ -15980,3 +15980,5 @@ Order Information,معلومات الطلب
 Regular-Normal,خط عادي
 "Qty","عدد"
 Online Recharge/Pay Bill,التعبئة الإلکترونیة/دفع الفاتورة
+"<address>Storepickup</address>","الإستلام من المتجر"
+No Payment Information Required,لا توجد معلومات الدفع المطلوبة
