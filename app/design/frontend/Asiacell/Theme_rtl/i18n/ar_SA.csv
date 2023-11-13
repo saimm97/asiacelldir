@@ -157,7 +157,6 @@ Please select a website for this product in ""Product in Websites"".","يجب ت
 "Remove","ازالة",module,Magento_AdvancedCheckout
 "The coupon code ""%1"" is not valid.","رمز قسيمة الخصم""%1"" غير صحيح.",module,Magento_AdvancedCheckout
 "Shopping Cart Items","عناصر سلة التسوق",module,Magento_AdvancedCheckout
-"Qty","الكميّة",module,Magento_AdvancedCheckout
 "Subtotal","الإجمالي",module,Magento_AdvancedCheckout
 "Discount","خصم",module,Magento_AdvancedCheckout
 "Row Subtotal","إجمالي الصف",module,Magento_AdvancedCheckout
@@ -1510,7 +1509,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Position","موقع",module,Magento_Bundle
 "There are no products in this option.","لا توجد أية منتجات في هذا الخيار.",module,Magento_Bundle
 "Default","الافتراضي",module,Magento_Bundle
-"Ordered","تم الطلب",module,Magento_Bundle
 "Invoiced","فاتورة",module,Magento_Bundle
 "Shipped","تم الشحن",module,Magento_Bundle
 "Refunded","اعادة ايجاد",module,Magento_Bundle
@@ -2144,7 +2142,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Product offline","المنتج غير متصل",module,Magento_Catalog
 "Product online status","حالة المنتج على الإنترنت",module,Magento_Catalog
 "Manage Stock","إدارة المخزون",module,Magento_Catalog
-"Qty","الكميّة",module,Magento_Catalog
 "Out-of-Stock Threshold","حدود انتهاء المخزون",module,Magento_Catalog
 "Minimum Qty Allowed in Shopping Cart","الكمية الدنيا المسموح بها في سلة التسوق",module,Magento_Catalog
 "Maximum Qty Allowed in Shopping Cart","الكمية القصوى المسموح بها في سلة التسوق",module,Magento_Catalog
@@ -2601,7 +2598,6 @@ Time in seconds between the widget updates.,module,Magento_Catalog
 "Only %1 left","متوفر %1 فقط",module,Magento_CatalogInventory
 "Product availability","توافر المنتج",module,Magento_CatalogInventory
 "Product Name","اسم المنتج",module,Magento_CatalogInventory
-"Qty","الكميّة",module,Magento_CatalogInventory
 "Inventory Section","قسم المخزن",module,Magento_CatalogInventory
 "Inventory","المخزون",module,Magento_CatalogInventory
 "Stock Options","خيارات المخزون",module,Magento_CatalogInventory
@@ -3050,7 +3046,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Shopping Cart Items","عناصر سلة التسوق",module,Magento_Checkout
 "Item","سلعة",module,Magento_Checkout
 "Price","السعر",module,Magento_Checkout
-"Qty","الكميّة",module,Magento_Checkout
 "Subtotal","الإجمالي",module,Magento_Checkout
 "Continue Shopping","الاستمرار بالتسوق",module,Magento_Checkout
 "Clear Shopping Cart","إفراغ سلة التسوق",module,Magento_Checkout
@@ -3122,7 +3117,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Method Title","Method Title",module,Magento_Checkout
 "Carrier Title","Carrier Title",module,Magento_Checkout
 "edit","تعديل",module,Magento_Checkout
-"Shipping Address","عنوان الشحن",module,Magento_Checkout
 "New Address","عنوان جديد",module,Magento_Checkout
 "Shipping Methods","Shipping Methods",module,Magento_Checkout
 "Next","Next",module,Magento_Checkout
@@ -4509,7 +4503,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Purchase Point","تكلفة الشراء",module,Magento_Customer
 "Customer View","عرض العملاء",module,Magento_Customer
 "There are no items in customer's shopping cart.","لا توجد أي عناصر في عربة التسوق الخاص بالزبون.",module,Magento_Customer
-"Qty","الكميّة",module,Magento_Customer
 "Confirmed","تم التأكيد",module,Magento_Customer
 "Confirmation Required","مطلوب التاكيد",module,Magento_Customer
 "Confirmation Not Required","غير مطلوب التاكيد",module,Magento_Customer
@@ -4669,7 +4662,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Per Website","لكل موقع",module,Magento_Customer
 "We can't share customer accounts globally when the accounts share identical email addresses on more than one website.","لا نشارك حسابات العملاء على الصعيد العالمي عندما تكون الحسابات تتطابق في عناوين البريد الإلكتروني في أكثر من موقع على شبكة الإنترنت.",module,Magento_Customer
 "Billing Address","عنوان الفاتورة",module,Magento_Customer
-"Shipping Address","عنوان الشحن",module,Magento_Customer
 "-- Please Select --","--الرجاء الاختيار-",module,Magento_Customer
 "A valid password reset token is missing. Enter and try again.","A valid password reset token is missing. Enter and try again.",module,Magento_Customer
 "Admin","المدير",module,Magento_Customer
@@ -5384,7 +5376,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Product %1","Product %1",module,Magento_CustomerSegment
 "Date Ranges","Date Ranges",module,Magento_CustomerSegment
 "viewed","viewed",module,Magento_CustomerSegment
-"ordered","تم الطلب",module,Magento_CustomerSegment
 "was","كان",module,Magento_CustomerSegment
 "was not","لم يكن",module,Magento_CustomerSegment
 "If Product %1 %2 and matches %3 of these Conditions:","If Product %1 %2 and matches %3 of these Conditions:",module,Magento_CustomerSegment
@@ -5796,12 +5787,10 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "To:","إلى:",module,Magento_Downloadable
 "Message:","الرسالة:",module,Magento_Downloadable
 "Product Name","اسم المنتج",module,Magento_Downloadable
-"Qty","الكميّة",module,Magento_Downloadable
 "Subtotal","الإجمالي",module,Magento_Downloadable
 "Discount Amount","تخفيض الكمية",module,Magento_Downloadable
 "Row Total","مجموع الصف",module,Magento_Downloadable
 "Qty Invoiced","الكمية المفوترة",module,Magento_Downloadable
-"Ordered","تم الطلب",module,Magento_Downloadable
 "Shipped","تم الشحن",module,Magento_Downloadable
 "Canceled","تم الإلغاء",module,Magento_Downloadable
 "Refunded","اعادة ايجاد",module,Magento_Downloadable
@@ -6258,7 +6247,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Please specify a sender name.","Please specify a sender name.",module,Magento_GiftCard
 "Please specify a recipient email.","Please specify a recipient email.",module,Magento_GiftCard
 "Please specify a sender email.","Please specify a sender email.",module,Magento_GiftCard
-"Ordered","تم الطلب",module,Magento_GiftCard
 "Invoiced","فاتورة",module,Magento_GiftCard
 "Amount","الكمية",module,Magento_GiftCard
 "To","إلى",module,Magento_GiftCard
@@ -6676,7 +6664,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Type","النوع",module,Magento_GiftRegistry
 "Owner","المالك",module,Magento_GiftRegistry
 "Created on","Created on",module,Magento_GiftRegistry
-"Shipping Address","عنوان الشحن",module,Magento_GiftRegistry
 "Shopping Cart Items","عناصر سلة التسوق",module,Magento_GiftRegistry
 "New Attribute","سمة جديدة",module,Magento_GiftRegistry
 "Input Type","نوع الإدخال",module,Magento_GiftRegistry
@@ -6701,7 +6688,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Ship to registrant's address","إشحن إلى العنوان المسجل",module,Magento_GiftRegistry
 "Use the gift registry shipping address","Use the gift registry shipping address",module,Magento_GiftRegistry
 "Added On","اضافة على",module,Magento_GiftRegistry
-"Qty","الكميّة",module,Magento_GiftRegistry
 "Qty Fulfilled","Qty Fulfilled",module,Magento_GiftRegistry
 "Update Gift Registry","تعديل قائمة الهدايا",module,Magento_GiftRegistry
 "Back","رجوع",module,Magento_GiftRegistry
@@ -6953,7 +6939,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Availability:","متوفر:",module,Magento_GroupedProduct
 "Out of stock","غير متوفر بالمخزن",module,Magento_GroupedProduct
 "Product Name","اسم المنتج",module,Magento_GroupedProduct
-"Qty","الكميّة",module,Magento_GroupedProduct
 "No options of this product are available.","لا توجد خيارات متوفرة لهذا المنتج.",module,Magento_GroupedProduct
 "There are no grouped products.","There are no grouped products.",module,Magento_GroupedProduct
 "Default Qty","الكمية الافتراضية",module,Magento_GroupedProduct
@@ -7174,7 +7159,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Instant Purchase","شراء فوري",module,Magento_InstantPurchase
 "Instant Purchase Confirmation","Instant Purchase Confirmation",module,Magento_InstantPurchase
 "Are you sure you want to place order and pay?","Are you sure you want to place order and pay?",module,Magento_InstantPurchase
-"Shipping Address","عنوان الشحن",module,Magento_InstantPurchase
 "Billing Address","عنوان الفاتورة",module,Magento_InstantPurchase
 "Payment Method","طريقة الدفع",module,Magento_InstantPurchase
 "Shipping Method","طريقة الشحن",module,Magento_InstantPurchase
@@ -7756,7 +7740,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Refresh","التحديث",module,Magento_MultipleWishlist
 "All Wish Lists","All Wish Lists",module,Magento_MultipleWishlist
 "Item","سلعة",module,Magento_MultipleWishlist
-"Qty","الكميّة",module,Magento_MultipleWishlist
 "Price","السعر",module,Magento_MultipleWishlist
 "Remove","ازالة",module,Magento_MultipleWishlist
 "Add To Order","إضافة إلى الطلب",module,Magento_MultipleWishlist
@@ -7872,7 +7855,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Back to Billing Information","العودة إلى بيانات الدفع",module,Magento_Multishipping
 "Please select a shipping address for applicable items.","Please select a shipping address for applicable items.",module,Magento_Multishipping
 "Product","المنتج",module,Magento_Multishipping
-"Qty","الكميّة",module,Magento_Multishipping
 "Send To","أرسل إلى",module,Magento_Multishipping
 "A shipping selection is not applicable.","A shipping selection is not applicable.",module,Magento_Multishipping
 "Actions","اعمال",module,Magento_Multishipping
@@ -7976,7 +7958,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Cancel","إلغاء",module,Magento_NegotiableQuote
 "Total Cost","Total Cost",module,Magento_NegotiableQuote
 "Negotiated Price","Negotiated Price",module,Magento_NegotiableQuote
-"Shipping & Handling","الشحن و التوصيل",module,Magento_NegotiableQuote
 "Quote Subtotal (Incl. Tax)","Quote Subtotal (Incl. Tax)",module,Magento_NegotiableQuote
 "Percentage Discount","Percentage Discount",module,Magento_NegotiableQuote
 "Amount Discount","Amount Discount",module,Magento_NegotiableQuote
@@ -8091,7 +8072,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Open","فتح",module,Magento_NegotiableQuote
 "Updated","محدث",module,Magento_NegotiableQuote
 "Submitted","Submitted",module,Magento_NegotiableQuote
-"Ordered","تم الطلب",module,Magento_NegotiableQuote
 "Expired","منتهي الصلاحية",module,Magento_NegotiableQuote
 "Declined","Declined",module,Magento_NegotiableQuote
 "Closed","مغلق",module,Magento_NegotiableQuote
@@ -8200,7 +8180,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Stock","المخزون",module,Magento_NegotiableQuote
 "Cost","التكلفة",module,Magento_NegotiableQuote
 "Cart Price","Cart Price",module,Magento_NegotiableQuote
-"Qty","الكميّة",module,Magento_NegotiableQuote
 "Subtotal","الإجمالي",module,Magento_NegotiableQuote
 "Recalculate Quote","Recalculate Quote",module,Magento_NegotiableQuote
 "Update Prices","Update Prices",module,Magento_NegotiableQuote
@@ -8213,7 +8192,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Shipping Information","بيانات الشحن",module,Magento_NegotiableQuote
 "Shipping Methods & Price","Shipping Methods & Price",module,Magento_NegotiableQuote
 "Sorry, rates are not available for this quote.","Sorry, rates are not available for this quote.",module,Magento_NegotiableQuote
-"Shipping Address","عنوان الشحن",module,Magento_NegotiableQuote
 "You have no shipping address for this quote.","You have no shipping address for this quote.",module,Magento_NegotiableQuote
 "Incl. Tax","شامل الضريبة",module,Magento_NegotiableQuote
 "Proposed Shipping Price","Proposed Shipping Price",module,Magento_NegotiableQuote
@@ -9168,7 +9146,6 @@ If field is empty default value localhost will be saved.","دخول قائمة �
 "Please select a shipping method...","من فضلك اختر طريقة شحن...",module,Magento_Paypal
 "Update Shipping Method","تحديث طريقة الشحن",module,Magento_Paypal
 "Sorry, no quotes are available for this order right now.","Sorry, no quotes are available for this order right now.",module,Magento_Paypal
-"Shipping Address","عنوان الشحن",module,Magento_Paypal
 "Edit","تعديل",module,Magento_Paypal
 "Buy now with PayPal","Buy now with PayPal",module,Magento_Paypal
 "Edit Payment Information","Edit Payment Information",module,Magento_Paypal
@@ -9178,7 +9155,6 @@ If field is empty default value localhost will be saved.","دخول قائمة �
 "Submitting order information...","تقديم بيانات طلب الشراء...",module,Magento_Paypal
 "Item","سلعة",module,Magento_Paypal
 "Price","السعر",module,Magento_Paypal
-"Qty","الكميّة",module,Magento_Paypal
 "Subtotal","الإجمالي",module,Magento_Paypal
 "Please update order data to get shipping methods and rates","الرجاء تحديث بيانات الطلب للحصول على اسعار وطرق الشحن",module,Magento_Paypal
 "or","أو",module,Magento_Paypal
@@ -9581,7 +9557,6 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 "Add to List","Add to List",module,Magento_QuickOrder
 "Order by SKU","الطلب بواسطة رمز ال SKU",module,Magento_QuickOrder
 "Enter SKU or Product Name","Enter SKU or Product Name",module,Magento_QuickOrder
-"Qty","الكميّة",module,Magento_QuickOrder
 "Add to Cart","أضف لسلة التسوق",module,Magento_QuickOrder
 "Remove Row","إزالة صف",module,Magento_QuickOrder
 " product(s) require(s) your attention."," product(s) require(s) your attention.",module,Magento_QuickOrder
@@ -9611,8 +9586,7 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.","The address total model should be extended from,module,Magento_Quote
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.",module,Magento_Quote
 "Grand Total","المجموع الاجمالى",module,Magento_Quote
-"Shipping & Handling (%1)","الشحن و التوصيل (%1)",module,Magento_Quote
-"Shipping & Handling","الشحن و التوصيل",module,Magento_Quote
+"Shipping & Handling (%1)","توصيل و معالجة (%1)",module,Magento_Quote
 "Shipping","الشحن",module,Magento_Quote
 "Subtotal","الإجمالي",module,Magento_Quote
 "We found an invalid item option format.","We found an invalid item option format.",module,Magento_Quote
@@ -10047,7 +10021,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Order Total","إجمالي الطلب",module,Magento_Reports
 "Order Count","Order Count",module,Magento_Reports
 "New","جديد",module,Magento_Reports
-"Ordered","تم الطلب",module,Magento_Reports
 "Recently Viewed/Compared Products","المنتجات المشاهدة/المقارنة حديثا",module,Magento_Reports
 "Show for Current","مشاهدة للاحلالية",module,Magento_Reports
 "Default Recently Viewed Products Count","Default Recently Viewed Products Count",module,Magento_Reports
@@ -10161,7 +10134,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Product Name","اسم المنتج",module,Magento_RequisitionList
 "Item","سلعة",module,Magento_RequisitionList
 "Price","السعر",module,Magento_RequisitionList
-"Qty","الكميّة",module,Magento_RequisitionList
 "Subtotal","الإجمالي",module,Magento_RequisitionList
 "Product","المنتج",module,Magento_RequisitionList
 "SKU","رمز المنتج",module,Magento_RequisitionList
@@ -10577,7 +10549,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Action","إجراء",module,Magento_Rma
 "Return Information","معلومات الإرجاع",module,Magento_Rma
 "RMA","RMA",module,Magento_Rma
-"Ordered","تم الطلب",module,Magento_Rma
 "Customer","زبون",module,Magento_Rma
 "View","عرض",module,Magento_Rma
 "You have chosen to change status(es) of the selected RMA requests to Close. Are you sure you want to continue?","You have chosen to change status(es) of the selected RMA requests to Close. Are you sure you want to continue?",module,Magento_Rma
@@ -10701,7 +10672,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Shipping Address:","عنوان الشحن:",module,Magento_Rma
 "Return Address:","Return Address:",module,Magento_Rma
 "Condition","الشرط",module,Magento_Rma
-"Qty","الكميّة",module,Magento_Rma
 "There is an error in quantities for item %1.","There is an error in quantities for item %1.",module,Magento_Rma
 "Authorized Qty","الكمية المصرح بها",module,Magento_Rma
 "Returned Qty","الكمية المرتجعة",module,Magento_Rma
@@ -10825,7 +10795,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Are you sure you want to delete this tracking information?","Are you sure you want to delete this tracking information?",module,Magento_Rma
 "Request Information","Request Information",module,Magento_Rma
 "Date Requested","Date Requested",module,Magento_Rma
-"Shipping Address","عنوان الشحن",module,Magento_Rma
 "This won't take long . . .","هذا لن يستغرق وقتاً طويلاً . . .",module,Magento_Rma
 "Shipping and Tracking Information","الشحن ومعلومات تتبع الشحنة",module,Magento_Rma
 "Track this shipment","متابعة هذه الشحنه",module,Magento_Rma
@@ -10982,7 +10951,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Price","السعر",module,Magento_Sales
 "Select","إختيار",module,Magento_Sales
 "Quantity","الكمية",module,Magento_Sales
-"Shipping Address","عنوان الشحن",module,Magento_Sales
 "Shipping Method","طريقة الشحن",module,Magento_Sales
 "Update Changes","تحديث التغييرات",module,Magento_Sales
 "Shopping Cart","سلة التسوق",module,Magento_Sales
@@ -11085,7 +11053,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Comments History","تاريخ التعليقات",module,Magento_Sales
 "Order History","سجل الطلبات",module,Magento_Sales
 "Information","بيانات",module,Magento_Sales
-"Order Information","بيانات طلب الشراء",module,Magento_Sales
 "Order Invoices","تاريخ الفواتير",module,Magento_Sales
 "Shipments","الشحنات",module,Magento_Sales
 "Order Shipments","تاريخ الشحن",module,Magento_Sales
@@ -11103,7 +11070,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Subtotal","الإجمالي",module,Magento_Sales
 "Discount (%1)","الخصم (%1)",module,Magento_Sales
 "Discount","خصم",module,Magento_Sales
-"Shipping & Handling","الشحن و التوصيل",module,Magento_Sales
 "Grand Total","المجموع الاجمالى",module,Magento_Sales
 "Back","رجوع",module,Magento_Sales
 "Fetch","Fetch",module,Magento_Sales
@@ -11288,7 +11254,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "The quantity to invoice must not be greater than the uninvoiced quantity for product SKU ""%1"".","The quantity to invoice must not be greater than the uninvoiced quantity for product SKU ""%1"".",module,Magento_Sales
 "The invoice contains one or more items that are not part of the original order.","The invoice contains one or more items that are not part of the original order.",module,Magento_Sales
 "Unknown Status","حالة غير معروفة",module,Magento_Sales
-"Ordered","تم الطلب",module,Magento_Sales
 "Shipped","تم الشحن",module,Magento_Sales
 "Invoiced","فاتورة",module,Magento_Sales
 "Backordered","طلبات لمنتجات غير متوفرة",module,Magento_Sales
@@ -11340,7 +11305,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "We don't recognize the draw line data. Please define the ""lines"" array.","نحن لم نتعرف على رسم خط البيانات. الرجاء تعريف الـ \"lines\" للمصفوفة.",module,Magento_Sales
 "Products","المنتجات",module,Magento_Sales
 "Total (ex)","Total (ex)",module,Magento_Sales
-"Qty","الكميّة",module,Magento_Sales
 "Tax","الضريبة",module,Magento_Sales
 "Total (inc)","Total (inc)",module,Magento_Sales
 "Credit Memo # ","مذكرة الائتمان # ",module,Magento_Sales
@@ -11585,7 +11549,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Print Order","طباعة الطلب",module,Magento_Sales
 "Print All Invoices","طباعة كافة الفواتير",module,Magento_Sales
 "Invoice #","الفاتورة #",module,Magento_Sales
-"Print Invoice","طباعة الفاتورة",module,Magento_Sales
 "Qty Invoiced","الكمية المفوترة",module,Magento_Sales
 "Close","إغلاق",module,Magento_Sales
 "About Your Order","حول طلبك",module,Magento_Sales
@@ -11796,14 +11759,12 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Refunded","اعادة ايجاد",module,Magento_SalesArchive
 "Order Status","حالة الطلب",module,Magento_SalesArchive
 "Billing Address","عنوان الفاتورة",module,Magento_SalesArchive
-"Shipping Address","عنوان الشحن",module,Magento_SalesArchive
 "Customer Name","اسم العميل",module,Magento_SalesArchive
 "Email","البريد الإلكتروني",module,Magento_SalesArchive
 "Customer Group","مجموعات العملاء",module,Magento_SalesArchive
 "Payment Method","طريقة الدفع",module,Magento_SalesArchive
 "Shipping Information","بيانات الشحن",module,Magento_SalesArchive
 "Subtotal","الإجمالي",module,Magento_SalesArchive
-"Shipping & Handling","الشحن و التوصيل",module,Magento_SalesArchive
 "Adjustment Refund","اعادة التكيف",module,Magento_SalesArchive
 "Adjustment Fee","أجر الضبط",module,Magento_SalesArchive
 "Grand Total","المجموع الاجمالى",module,Magento_SalesArchive
@@ -12075,7 +12036,6 @@ Usage limit enforced for logged in customers only.,module,Magento_SalesRule
 "No","لا",module,Magento_ScalableInventory
 "Use Config Settings","استخدام اعداد الاعدادات",module,Magento_ScalableInventory
 "[GLOBAL]","[عام]",module,Magento_ScalableInventory
-"Qty","الكميّة",module,Magento_ScalableInventory
 "Out-of-Stock Threshold","حدود انتهاء المخزون",module,Magento_ScalableInventory
 "Minimum Qty Allowed in Shopping Cart","الكمية الدنيا المسموح بها في سلة التسوق",module,Magento_ScalableInventory
 "Maximum Qty Allowed in Shopping Cart","الكمية القصوى المسموح بها في سلة التسوق",module,Magento_ScalableInventory
@@ -12639,8 +12599,7 @@ configuring in shared catalogs will not be restricted to customers.",module,Mage
 "Items in the Package","Items in the Package",module,Magento_Shipping
 "Product","المنتج",module,Magento_Shipping
 "Weight","الوزن",module,Magento_Shipping
-"Qty Ordered","الكمية المطلوبة",module,Magento_Shipping
-"Qty","الكميّة",module,Magento_Shipping
+"Qty Ordered","عدد المطلوبة",module,Magento_Shipping
 "No detail for number ""%1""","No detail for number ""%1""",module,Magento_Shipping
 "Shipping labels is not available.","Shipping labels is not available.",module,Magento_Shipping
 "Response info is not exist.","Response info is not exist.",module,Magento_Shipping
@@ -13422,8 +13381,8 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Shipping Excl. Tax (%1)","الشحن غير شامل الضريبة (%1)",module,Magento_Tax
 "Subtotal (Excl.Tax)","الإجمالي (غير شامل الضريبة)",module,Magento_Tax
 "Subtotal (Incl.Tax)","الإجمالي (شامل الضريبة)",module,Magento_Tax
-"Shipping & Handling (Excl.Tax)","الشحن و التوصيل (غير شامل الضريبة)",module,Magento_Tax
-"Shipping & Handling (Incl.Tax)","الشحن و التوصيل (شامل الضريبة)",module,Magento_Tax
+"Shipping & Handling (Excl.Tax)","توصيل و معالجة (غير شامل الضريبة)",module,Magento_Tax
+"Shipping & Handling (Incl.Tax)","توصيل و معالجة (شامل الضريبة)",module,Magento_Tax
 "Grand Total (Excl.Tax)","المجموع الكلي (غير شامل الضريبة)",module,Magento_Tax
 "Grand Total (Incl.Tax)","المجموع الكلي (شامل الضريبة)",module,Magento_Tax
 "Sales","المبيعات",module,Magento_Tax
@@ -13465,7 +13424,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "You cannot delete this tax class because it is used in existing %1(s).","You cannot delete this tax class because it is used in existing %1(s).",module,Magento_Tax
 "Custom price if available","الأسعار المخصصة إذا كان متوفراً",module,Magento_Tax
 "Original price only","السعر الأصلي فقط",module,Magento_Tax
-"Shipping Address","عنوان الشحن",module,Magento_Tax
 "Billing Address","عنوان الفاتورة",module,Magento_Tax
 "Shipping Origin","Shipping Origin",module,Magento_Tax
 "No (price without tax)","لا ( سعر بدون ضريبة).",module,Magento_Tax
@@ -14634,7 +14592,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Disc","قرص",module,Magento_VersionsCms
 "Square","مربع",module,Magento_VersionsCms
 "Unordered","غير مرتبة",module,Magento_VersionsCms
-"Ordered","تم الطلب",module,Magento_VersionsCms
 "Use Parent","استخدام الأصل",module,Magento_VersionsCms
 "Yes","نعم",module,Magento_VersionsCms
 "This page cannot be assigned to node, because a node or page with the same URL Key already exists in this tree part.","This page cannot be assigned to node, because a node or page with the same URL Key already exists in this tree part.",module,Magento_VersionsCms
@@ -15006,7 +14963,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Move to Wishlist","النقل إلى قائمة الأمنيات",module,Magento_Wishlist
 "Add to Wish List","أضف لقائمة الرغبات",module,Magento_Wishlist
 "View Product","عرض المنتج",module,Magento_Wishlist
-"Qty","الكميّة",module,Magento_Wishlist
 "Add to Cart","أضف لسلة التسوق",module,Magento_Wishlist
 "Availability","التوفر",module,Magento_Wishlist
 "In stock","متوفر",module,Magento_Wishlist
@@ -16009,9 +15965,17 @@ You already locked this vanity number,أنت بالفعل قفل هذا الرق
 "Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
 Store Name - ,اسم المتجر -
 <address>Home Delivery - Home Delivery</address>,توصيل المنزل - توصيل المنزل
-Config Product Id,معرف المنتج التكويني
-Sim Type,سيم تاى
 Class Id,الفئة Id
 Sim Cat Id,سيم الفئة Id
 Product Name,اسم المنتج
 Canceled,إلغاء
+Print Invoice,طبع الوصل
+"Shipping Address","عنوان التوصيل"
+Ordered,مطلوب
+ordered,مطلوب
+Config Product Id,اعداد هوية المنتج
+Sim Type,نوع الشريحة
+Shipping & Handling,توصيل و معالجة
+Order Information,معلومات الطلب
+Regular-Normal,خط عادي
+"Qty","عدد"
