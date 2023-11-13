@@ -40,10 +40,10 @@
                     <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." />
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                 </div>
-                <div class="form-floating civil_id">
-                    <input name="civil_id" id="civil_id" title="<?= $block->escapeHtmlAttr(__('Civil ID/Passport')) ?>" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}"/>
-                    <label class="label" for="email"><span><?= $block->escapeHtml(__('Civil ID/Passport')) ?></span></label>
-                </div>
+<!--                <div class="form-floating civil_id">-->
+<!--                    <input name="civil_id" id="civil_id" title="--><?php //= $block->escapeHtmlAttr(__('Civil ID/Passport')) ?><!--" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}"/>-->
+<!--                    <label class="label" for="email"><span>--><?php //= $block->escapeHtml(__('Civil ID/Passport')) ?><!--</span></label>-->
+<!--                </div>-->
                 <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
                 <input type="hidden" name="selected_product_sku" class="selected_product_sku" value="" />
                 <input type="hidden" name="selected_options[]" id="attoneoption" class="selected_options" value="" />
