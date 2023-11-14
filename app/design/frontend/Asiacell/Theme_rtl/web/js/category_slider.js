@@ -16,12 +16,14 @@ require([
             0:{
                 items:2,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             768:{
                 items:3,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             1000:{
                 items:7,
@@ -45,12 +47,14 @@ require([
             0:{
                 items:2,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             786:{
                 items:3,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             1000:{
                 items:10,
@@ -74,12 +78,14 @@ require([
             0:{
                 items:2,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             786:{
                 items:3,
                 touchDrag: true,
-                mouseDrag: true
+                mouseDrag: true,
+                nav: true
             },
             1000:{
                 items:10,
