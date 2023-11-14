@@ -1,8 +1,20 @@
 <?php
 namespace Asiacell\Customcheckout\Plugin\Model\Checkout;
+use Magento\Customer\Model\Session;
 
 class LayoutProcessorPlugin
 {
+    private $customerSession;
+    /**
+     * LayoutProcessorPlugin constructor.
+     * @param Session $customerSession
+     */
+    public function __construct(
+        Session $customerSession
+    ) {
+        $this->customerSession = $customerSession;
+      }
+
     /**
      * @param \Magento\Checkout\Block\Checkout\LayoutProcessor $subject
      * @param array $jsLayout
@@ -38,6 +50,11 @@ class LayoutProcessorPlugin
                 ]
             ]
         ];
+        if($this->customerSession->isLoggedIn())
+        {
+            $jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']['children']
+            ['shippingAddress']['children']['shipping-address-fieldset']['children']['telephone']['value']=$this->customerSession->getCustomer()['mobile_number'];
+        }
         $jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']['children']
         ['shippingAddress']['children']['shipping-address-fieldset']['children']['telephone']['hint'] =
             __('Please enter a number like this 7xxxxxx');

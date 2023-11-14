@@ -179,7 +179,6 @@ Please select a website for this product in ""Product in Websites"".","يجب ت
 "What's this?","ما هذا؟",module,Magento_AdvancedCheckout
 "Incl. Tax","شامل الضريبة",module,Magento_AdvancedCheckout
 "Excl. Tax","غير شامل الضريبة",module,Magento_AdvancedCheckout
-"Edit item parameters","تعديل خصائص المنتج",module,Magento_AdvancedCheckout
 "Edit","تعديل",module,Magento_AdvancedCheckout
 "Remove item","أزل المنتج",module,Magento_AdvancedCheckout
 "Products Requiring Attention","المنتجات التي تحتاج إلى اهتمام",module,Magento_AdvancedCheckout
@@ -3053,7 +3052,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Update Cart","تحديث السلة",module,Magento_Checkout
 "See price before order confirmation.","انظر السعر قبل تأكيد الطلب.",module,Magento_Checkout
 "What's this?","ما هذا؟",module,Magento_Checkout
-"Edit item parameters","تعديل خصائص المنتج",module,Magento_Checkout
 "Edit","تعديل",module,Magento_Checkout
 "Remove item","أزل المنتج",module,Magento_Checkout
 "You have no items in your shopping cart.","لا يوجد لديك عناصر في سلة التسوق الخاصة بك.",module,Magento_Checkout
@@ -15982,3 +15980,4 @@ Regular-Normal,خط عادي
 Online Recharge/Pay Bill,التعبئة الإلکترونیة/دفع الفاتورة
 "<address>Storepickup</address>","الإستلام من المتجر"
 No Payment Information Required,لا توجد معلومات الدفع المطلوبة
+"Edit item parameters","تعديل العنصر"
