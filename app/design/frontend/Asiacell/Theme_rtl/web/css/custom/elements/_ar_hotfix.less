@@ -380,10 +380,10 @@ html:lang(ar) body.customer-account-create .iti--separate-dial-code input[type=t
         gap: 30px;
     }
     html:lang(ar) body.checkout-cart-index .cart-total-container .cart_actions .block.discount {
-        width: 40%;
+        width: 35%;
     }
     html:lang(ar) body.checkout-cart-index .cart-total-container .cart_actions .cart_grand_total {
-        width: 30%;
+        width: 35%;
     }
     html:lang(ar) body.checkout-cart-index .cart-total-container .cart_actions .checkout.methods {
         width: 30%;
@@ -713,4 +713,47 @@ html:lang(ar) body .iti--separate-dial-code .iti__flag-container {
 }
 html:lang(ar) body .iti.iti--separate-dial-code .iti__flag-container + input[type=tel] {
     text-align: right;
+}
+
+html:lang(ar) body fieldset.field.street.admin__control-fields.required legend.label {
+    padding-bottom: 12px !important;
+    display: block;
+    text-align: right;
+    width: 100%;
+}
+html:lang(ar) .checkout-payment-method .payment-method-content .fieldset>.choice.field {
+    display: flex;
+}
+html:lang(ar) .checkout-payment-method .payment-method-content .fieldset>.choice.field input[type="checkbox"] {
+    top:0;
+    margin-left: 12px;
+}
+html:lang(ar) body .home-delivery-location-options .auto-detect-location, .home-delivery-location-options .select-shop {
+    width: 100%;
+}
+
+html:lang(ar) body .order-actions-toolbar .action {
+    margin-right: 0;
+    margin-left: 30px;
+}
+html:lang(ar) body .order-actions-toolbar .action.print {
+    float: left;
+}
+html:lang(ar) body .block-collapsible-nav .item a, 
+html:lang(ar) body .block-collapsible-nav .item>strong {
+    border-right: 3px solid transparent;
+    border-left: inherit;
+}
+html:lang(ar) body .block-collapsible-nav .item.current a, 
+html:lang(ar) body .block-collapsible-nav .item.current>strong {
+    border-color: #ff5501; 
+}
+html:lang(ar) body.account .sidebar.sidebar-main .nav.items li.current strong {
+    border: none;
+}
+html:lang(ar) body .shipping-address-items .shipping-address-item .address button.action.edit-address-link {
+    position: relative;
+    float: inherit !important;
+    padding: 0;
+    margin-top: 15px;
 }
