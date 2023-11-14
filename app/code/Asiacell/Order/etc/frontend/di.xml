@@ -4,4 +4,8 @@
         <plugin name="custom_class"
                 type="Asiacell\Order\Plugin\Block\Items\AbstractItems"/>
     </type>
+    <type name="Magento\Sales\Model\Order">
+        <plugin name="custom_order"
+                type="Asiacell\Order\Plugin\Sales\Model\Order"/>
+    </type>
 </config>
