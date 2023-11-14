@@ -101,12 +101,18 @@ endif;
                     <label for="firstname" class="label"><span><?= $escaper->escapeHtml(__('FIRST NAME')) ?></span></label>
                 </div>
 
+                <?php
+                    $customerLastName = '';
+                    if($customerLoggedIn && $customerData->getLastName()!= " "){
+                        $customerLastName = $customerData->getLastName();
+                    }
+                    ?>
                 <div class="field field-name-lastname required form-floating">
                     <input type="text"
                            name="lastname"
                            autocomplete="lastname"
                            id="lastname"
-                           value="<?= $customerLoggedIn ? $customerData->getLastName()!= " " : '' ?>"
+                           value="<?= $customerLastName ?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>"
                            class="input-text form-control"
                            data-validate="{required:true}">
@@ -145,17 +151,17 @@ endif;
                 <br>
                 <br>
 
-                <div class="field required form-floating civil-id-container">
-                    <input type="text"
-                           name="civil-id"
-                           autocomplete="civil-id"
-                           id="civil-id"
-                           value=""
-                           title="<?= $escaper->escapeHtmlAttr(__('Civil ID/Passport')) ?>"
-                           class="input-text form-control"
-                           data-validate="{required:true}">
-                    <label for="civil-id" class="label"><span><?= $escaper->escapeHtml(__('Civil ID/Passport')) ?></span></label>
-                </div>
+<!--                <div class="field required form-floating civil-id-container">-->
+<!--                    <input type="text"-->
+<!--                           name="civil-id"-->
+<!--                           autocomplete="civil-id"-->
+<!--                           id="civil-id"-->
+<!--                           value=""-->
+<!--                           title="--><?php //= $escaper->escapeHtmlAttr(__('Civil ID/Passport')) ?><!--"-->
+<!--                           class="input-text form-control"-->
+<!--                           data-validate="{required:true}">-->
+<!--                    <label for="civil-id" class="label"><span>--><?php //= $escaper->escapeHtml(__('Civil ID/Passport')) ?><!--</span></label>-->
+<!--                </div>-->
             </fieldset>
         </div>
 
