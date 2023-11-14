@@ -179,7 +179,6 @@ Please select a website for this product in ""Product in Websites"".",module,Mag
 "What's this?","What's this?",module,Magento_AdvancedCheckout
 "Incl. Tax","Incl. Tax",module,Magento_AdvancedCheckout
 "Excl. Tax","Excl. Tax",module,Magento_AdvancedCheckout
-"Edit item parameters","Edit item parameters",module,Magento_AdvancedCheckout
 "Edit","Edit",module,Magento_AdvancedCheckout
 "Remove item","Remove item",module,Magento_AdvancedCheckout
 "Products Requiring Attention","Products Requiring Attention",module,Magento_AdvancedCheckout
@@ -3016,7 +3015,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Clear Shopping Cart","Clear Shopping Cart",module,Magento_Checkout
 "See price before order confirmation.","See price before order confirmation.",module,Magento_Checkout
 "What's this?","What's this?",module,Magento_Checkout
-"Edit item parameters","Edit item parameters",module,Magento_Checkout
 "Edit","Edit",module,Magento_Checkout
 "Remove item","Remove item",module,Magento_Checkout
 "You have no items in your shopping cart.","You have no items in your shopping cart.",module,Magento_Checkout
@@ -15936,3 +15934,4 @@ Online Recharge/Pay Bill,پڕکردنەوە بە ئۆنلاین/ پارەدان�
 "<address>Storepickup</address>","وەرگرتنی لەناوەندی فرۆشتن"
 "canceled","داخستن"
 "No Payment Information Required","هیچ زانیاری پارێزگاکراو نیشان نەدراوە"
+"Edit item parameters","دەستکاریکردن/گۆڕین"
