@@ -3076,7 +3076,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Carrier Title","Carrier Title",module,Magento_Checkout
 "Ship To:","Ship To:",module,Magento_Checkout
 "edit","edit",module,Magento_Checkout
-"New Address","New Address",module,Magento_Checkout
 "Shipping Methods","Shipping Methods",module,Magento_Checkout
 "Next","Next",module,Magento_Checkout
 "Sorry, no quotes are available for this order at this time","Sorry, no quotes are available for this order at this time",module,Magento_Checkout
@@ -6488,7 +6487,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "[WEBSITE]","[WEBSITE]",module,Magento_GiftRegistry
 "[STORE VIEW]","[STORE VIEW]",module,Magento_GiftRegistry
 "None","None",module,Magento_GiftRegistry
-"New Address","New Address",module,Magento_GiftRegistry
 "Edit Gift Registry","Edit Gift Registry",module,Magento_GiftRegistry
 "Create Gift Registry","Create Gift Registry",module,Magento_GiftRegistry
 "State/Province","State/Province",module,Magento_GiftRegistry
@@ -8210,7 +8208,6 @@ You can set a new expiration date if you wish.",module,Magento_NegotiableQuote
 " and update the shipping address."," and update the shipping address.",module,Magento_NegotiableQuote
 "The shipping address specified on the quote was deleted from your Address Book. ","The shipping address specified on the quote was deleted from your Address Book. ",module,Magento_NegotiableQuote
 "To proceed with the checkout, update the shipping address.","To proceed with the checkout, update the shipping address.",module,Magento_NegotiableQuote
-"New Address","New Address",module,Magento_NegotiableQuote
 "Your shipping address is locked. To change your shipping address, go ","Your shipping address is locked. To change your shipping address, go ",module,Magento_NegotiableQuote
 "Shipping Methods","Shipping Methods",module,Magento_NegotiableQuote
 "Next","Next",module,Magento_NegotiableQuote
@@ -15764,7 +15761,6 @@ Menu,"لیستی مەخمووی"
 "More Information","زانیاری زیاتر"
 "Item(s) Price","نرخی کاڵا/کاڵاکان"
 "Select Store","دوکان هەڵبژێرە"
-You already locked this vanity number,تۆ پێشوه‌ست کردوەم ئه‌م ژماره‌ی شێوه‌پیشاندانی
 "Prepaid Sim","سیم کارتی پریپەید"
 "Elite Postpaid Sim","هێڵی ELITE ـی پۆستپەید"
 "Sim Swap","گۆڕینی سیمکارت"
@@ -15911,7 +15907,6 @@ Please enter your email address below to receive a password reset link.,تکای
 Reset my password,دانانەوەی پاسۆرد
 "To","بۆ"
 "to","بۆ"
-Select payment method,شێوازی پارەدان دەستنیشان بکە
 "Options","بژاردەکان"
 "options","بژاردەکان"
 "Tax","باج"
@@ -15937,3 +15932,7 @@ Online Recharge/Pay Bill,پڕکردنەوە بە ئۆنلاین/ پارەدان�
 "Edit item parameters","دەستکاریکردن/گۆڕین"
 "Customer Name - ","ناوی پێشکه‌وتنه‌ر -"
 "Delivery Method - ","پێشکه‌وتن - "
+You already locked this vanity number,بەشداربووی بەڕێز، تۆ ئەم ژمارە نایابەت پێشتر حیجز کردووە
+Select payment method,تکایە شێوازی پارەدان هەڵبژێرە.
+Your Order Placed Successfully And Order Message will be sent soon,داواکارییەکەت بەسەرکەوتوویی پێشکەشکرا.بەمزووانە نامەیەکت لەسەر داواکارییەکەت پێدەگات.
+New Address,ناونیشانی نوێ زیاد بکە
