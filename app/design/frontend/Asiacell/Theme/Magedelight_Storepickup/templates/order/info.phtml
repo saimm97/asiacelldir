@@ -43,9 +43,17 @@ $enableDeliveryPin = $mdHelper->getConfig(
                 </strong>
                 <div class="box-content">
                     <?php if ($_order->getShippingDescription()): ?>
-                        <span><?= /* @noEscape */ __('Store Name - ') ?></span>
+                        <?php if ($_order->getShippingMethod() == "storepickup_storepickup"): ?>
+                            <span><?= /* @noEscape */ __('Store Name - ') ?></span>
+                        <?php else: ?>
+                            <span><?= /* @noEscape */ __('Customer Name - ') ?></span>
+                        <?php endif; ?>
+
                         <span><?= /* @noEscape */ __($_order->getShippingAddress()['firstname']) ?></span></br>
-                        <?= /* @noEscape */ __($_order->getShippingDescription())?>
+                    <div style="display: flex;" >
+                        <span><?= __('Delivery Method - ') ?></span>
+                        <span>  <?= /* @noEscape */ __(($_order->getShippingDescription()))?></span>
+                    </div>
                         <?php if ($_order->getShippingMethod() == "storepickup_storepickup"):
                             if ($enableDeliveryPin && $displayDeliveryPin=='account' || $displayDeliveryPin == 'both'):?>
                                 <?= /* @noEscape */ __("Delivery Pin: ". $_order->getDeliveryPin()); ?>
