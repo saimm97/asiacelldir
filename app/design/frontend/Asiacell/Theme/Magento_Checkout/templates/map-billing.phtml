@@ -6,12 +6,21 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 <div class="map-wrapper">
     <input id="searchTextFieldbilling" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas_billing" class="map_canvas_billing" style="width: auto; height: 400px; max-width: 600px;"></div>
-</div> 
+</div>
 <?php if (!empty($googleMapsApiKey)) { ?>
 
 <script type="text/javascript">
+    if (document.getElementById('cashondelivery').checked) {
+        document.querySelector('.billing-address-same-as-shipping-block').style.display = 'none';
+    }
+    function handleCheckboxChange() {
+        if (document.getElementById('cashondelivery').checked) {
+            document.querySelector('.billing-address-same-as-shipping-block').style.display = 'none';
+        }
+    }
+    document.getElementById('cashondelivery').addEventListener('change', handleCheckboxChange);
     require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
-        
+
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas_billing'), {
                 zoom: 13,
@@ -33,7 +42,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                 draggable: true
             });
             markers.push(vMarker);
-            google.maps.event.addListener(vMarker, 'dragend', function(evt) { 
+            google.maps.event.addListener(vMarker, 'dragend', function(evt) {
                 console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
                 $('input[name="custom_attributes[latitude]"]').val(evt.latLng.lat().toFixed(6)).keyup();
                 $('input[name="custom_attributes[longitude]"]').val(evt.latLng.lng().toFixed(6)).keyup();
@@ -46,7 +55,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                 }, function(results, status) {
                     if (status == google.maps.GeocoderStatus.OK) {
                         console.log(results);
-                        addressformated(results);  
+                        addressformated(results);
                     }
                 });
                 /*close*/
@@ -179,7 +188,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         if(components.country) {
                             country = components.country;
                         }
-                        console.log(street+''+street1); 
+                        console.log(street+''+street1);
                         $('input[name="street[0]"]').val(street).keyup();
                         $('input[name="street[1]"]').val(street1).keyup();
                         $('input[name="region"]').val(city).keyup();
@@ -191,7 +200,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         //infowindow.open(map, vMarker);
                     }
             }
-       
+
     });
 </script>
 <?php } ?>

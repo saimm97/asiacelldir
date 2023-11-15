@@ -11,16 +11,24 @@ require([
         rtl: true,
         touchDrag: false,
         mouseDrag: false,
-        autoplayHoverPause:true,
+        autoplayHoverPause:false,
         responsive:{
             0:{
-                items:3
+                items:2,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
-            786:{
-                items:4
+            768:{
+                items:3,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
             1000:{
-                items:7
+                items:7,
+                touchDrag: false,
+                mouseDrag: false
             }
         }
     });
@@ -34,16 +42,24 @@ require([
         rtl: true,
         touchDrag: false,
         mouseDrag: false,
-        autoplayHoverPause:true,
+        autoplayHoverPause:false,
         responsive:{
             0:{
-                items:3
+                items:2,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
             786:{
-                items:4
+                items:3,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
             1000:{
-                items:10
+                items:10,
+                touchDrag: false,
+                mouseDrag: false
             }
         }
     });
@@ -57,16 +73,24 @@ require([
         rtl: true,
         touchDrag: false,
         mouseDrag: false,
-        autoplayHoverPause:true,
+        autoplayHoverPause:false,
         responsive:{
             0:{
-                items:3
+                items:2,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
             786:{
-                items:4
+                items:3,
+                touchDrag: true,
+                mouseDrag: true,
+                nav: true
             },
             1000:{
-                items:10
+                items:10,
+                touchDrag: false,
+                mouseDrag: false
             }
         }
     });

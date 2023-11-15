@@ -158,7 +158,6 @@ Please select a website for this product in ""Product in Websites"".",module,Mag
 "Remove","Remove",module,Magento_AdvancedCheckout
 "The coupon code ""%1"" is not valid.","The coupon code ""%1"" is not valid.",module,Magento_AdvancedCheckout
 "Shopping Cart Items","Shopping Cart Items",module,Magento_AdvancedCheckout
-"Qty","Qty",module,Magento_AdvancedCheckout
 "Discount","Discount",module,Magento_AdvancedCheckout
 "Row Subtotal","Row Subtotal",module,Magento_AdvancedCheckout
 "Action","Action",module,Magento_AdvancedCheckout
@@ -180,7 +179,6 @@ Please select a website for this product in ""Product in Websites"".",module,Mag
 "What's this?","What's this?",module,Magento_AdvancedCheckout
 "Incl. Tax","Incl. Tax",module,Magento_AdvancedCheckout
 "Excl. Tax","Excl. Tax",module,Magento_AdvancedCheckout
-"Edit item parameters","Edit item parameters",module,Magento_AdvancedCheckout
 "Edit","Edit",module,Magento_AdvancedCheckout
 "Remove item","Remove item",module,Magento_AdvancedCheckout
 "Products Requiring Attention","Products Requiring Attention",module,Magento_AdvancedCheckout
@@ -467,7 +465,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Invalid gateway credentials.","Invalid gateway credentials.",module,Magento_AuthorizenetAcceptjs
 "Transaction has been declined. Please try again later.","Transaction has been declined. Please try again later.",module,Magento_AuthorizenetAcceptjs
 "Close","Close",module,Magento_B2b
-"options","options",module,Magento_B2b
 "Select all","Select all",module,Magento_B2b
 "Deselect all","Deselect all",module,Magento_B2b
 "Cancel","Cancel",module,Magento_B2b
@@ -504,7 +501,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Quantity","Quantity",module,Magento_Backend
 "Views","Views",module,Magento_Backend
 "Revenue","Revenue",module,Magento_Backend
-"Tax","Tax",module,Magento_Backend
 "Shipping","Shipping",module,Magento_Backend
 "Images (.gif, .jpg, .png)","Images (.gif, .jpg, .png)",module,Magento_Backend
 "Media (.avi, .flv, .swf)","Media (.avi, .flv, .swf)",module,Magento_Backend
@@ -605,7 +601,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "Any","Any",module,Magento_Backend
 "All Countries","All Countries",module,Magento_Backend
 "From","From",module,Magento_Backend
-"To","To",module,Magento_Backend
 "Date selector","Date selector",module,Magento_Backend
 "[ deleted ]","[ deleted ]",module,Magento_Backend
 "Select All","Select All",module,Magento_Backend
@@ -1357,7 +1352,6 @@ href=""https://dashboard.rjmetrics.com/v2/magento/signup/"">Magento BI Essential
 "CVV","CVV",module,Magento_Braintree
 "Card Verification Number Visual Reference","Card Verification Number Visual Reference",module,Magento_Braintree
 "Make Default","Make Default",module,Magento_Braintree
-"Billing Address","Billing Address",module,Magento_Braintree
 "First Name","First Name",module,Magento_Braintree
 "Last Name","Last Name",module,Magento_Braintree
 "Company","Company",module,Magento_Braintree
@@ -1500,7 +1494,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Position","Position",module,Magento_Bundle
 "There are no products in this option.","There are no products in this option.",module,Magento_Bundle
 "Default","Default",module,Magento_Bundle
-"Ordered","Ordered",module,Magento_Bundle
 "Invoiced","Invoiced",module,Magento_Bundle
 "Shipped","Shipped",module,Magento_Bundle
 "Refunded","Refunded",module,Magento_Bundle
@@ -1508,7 +1501,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Regular Price","Regular Price",module,Magento_Bundle
 "As low as","As low as",module,Magento_Bundle
 "From","From",module,Magento_Bundle
-"To","To",module,Magento_Bundle
 "Buy %1 with %2 discount each","Buy %1 with %2 discount each",module,Magento_Bundle
 "Go back to product details","Go back to product details",module,Magento_Bundle
 "Customize and Add to Cart","Customize and Add to Cart",module,Magento_Bundle
@@ -1526,7 +1518,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "From:","From:",module,Magento_Bundle
 "To:","To:",module,Magento_Bundle
 "Message:","Message:",module,Magento_Bundle
-"Product Name","Product Name",module,Magento_Bundle
 "Discount Amount","Discount Amount",module,Magento_Bundle
 "Row Total","Row Total",module,Magento_Bundle
 "Qty Invoiced","Qty Invoiced",module,Magento_Bundle
@@ -1598,7 +1589,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Month","Month",module,Magento_Catalog
 "Year","Year",module,Magento_Catalog
 "from","from",module,Magento_Catalog
-"to","to",module,Magento_Catalog
 "[GLOBAL]","[GLOBAL]",module,Magento_Catalog
 "[WEBSITE]","[WEBSITE]",module,Magento_Catalog
 "[STORE VIEW]","[STORE VIEW]",module,Magento_Catalog
@@ -2050,7 +2040,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Customer Group Price","Customer Group Price",module,Magento_Catalog
 "Customer Group","Customer Group",module,Magento_Catalog
 "Special Price From","Special Price From",module,Magento_Catalog
-"To","To",module,Magento_Catalog
 "Done","Done",module,Magento_Catalog
 "Product Alerts","Product Alerts",module,Magento_Catalog
 "Alert stock","Alert stock",module,Magento_Catalog
@@ -2131,7 +2120,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Product offline","Product offline",module,Magento_Catalog
 "Product online status","Product online status",module,Magento_Catalog
 "Manage Stock","Manage Stock",module,Magento_Catalog
-"Qty","Qty",module,Magento_Catalog
 "Out-of-Stock Threshold","Out-of-Stock Threshold",module,Magento_Catalog
 "Minimum Qty Allowed in Shopping Cart","Minimum Qty Allowed in Shopping Cart",module,Magento_Catalog
 "Maximum Qty Allowed in Shopping Cart","Maximum Qty Allowed in Shopping Cart",module,Magento_Catalog
@@ -2581,8 +2569,6 @@ Time in seconds between the widget updates.,module,Magento_Catalog
 "%1 is available to buy in increments of %2","%1 is available to buy in increments of %2",module,Magento_CatalogInventory
 "Only %1 left","Only %1 left",module,Magento_CatalogInventory
 "Product availability","Product availability",module,Magento_CatalogInventory
-"Product Name","Product Name",module,Magento_CatalogInventory
-"Qty","Qty",module,Magento_CatalogInventory
 "Inventory Section","Inventory Section",module,Magento_CatalogInventory
 "Inventory","Inventory",module,Magento_CatalogInventory
 "Stock Options","Stock Options",module,Magento_CatalogInventory
@@ -2725,7 +2711,6 @@ Time in seconds between the widget updates.,module,Magento_Catalog
 "Websites","Websites",module,Magento_CatalogRule
 "Customer Groups","Customer Groups",module,Magento_CatalogRule
 "From","From",module,Magento_CatalogRule
-"To","To",module,Magento_CatalogRule
 "Priority","Priority",module,Magento_CatalogRule
 "Apply","Apply",module,Magento_CatalogRule
 "Discount Amount","Discount Amount",module,Magento_CatalogRule
@@ -3026,13 +3011,10 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Shopping Cart Items","Shopping Cart Items",module,Magento_Checkout
 "Item","Item",module,Magento_Checkout
 "Price","Price",module,Magento_Checkout
-"Qty","Qty",module,Magento_Checkout
 "Continue Shopping","Continue Shopping",module,Magento_Checkout
 "Clear Shopping Cart","Clear Shopping Cart",module,Magento_Checkout
-"Update Shopping Cart","Update Shopping Cart",module,Magento_Checkout
 "See price before order confirmation.","See price before order confirmation.",module,Magento_Checkout
 "What's this?","What's this?",module,Magento_Checkout
-"Edit item parameters","Edit item parameters",module,Magento_Checkout
 "Edit","Edit",module,Magento_Checkout
 "Remove item","Remove item",module,Magento_Checkout
 "You have no items in your shopping cart.","You have no items in your shopping cart.",module,Magento_Checkout
@@ -3044,7 +3026,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Loading...","Loading...",module,Magento_Checkout
 "Order #","Order #",module,Magento_Checkout
 "Proceed to Checkout","Proceed to Checkout",module,Magento_Checkout
-"Product Name","Product Name",module,Magento_Checkout
 "Incl. Tax","Incl. Tax",module,Magento_Checkout
 "Your order number is: %1.","Your order number is: %1.",module,Magento_Checkout
 "Your order # is: <span>%1</span>.","Your order # is: <span>%1</span>.",module,Magento_Checkout
@@ -3068,7 +3049,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Update","Update",module,Magento_Checkout
 "Cancel","Cancel",module,Magento_Checkout
 "Save in address book","Save in address book",module,Magento_Checkout
-"Billing Address","Billing Address",module,Magento_Checkout
 "Estimated Total","Estimated Total",module,Magento_Checkout
 "You can create an account after checkout.","You can create an account after checkout.",module,Magento_Checkout
 "You already have an account with us. Sign in or continue as guest.","You already have an account with us. Sign in or continue as guest.",module,Magento_Checkout
@@ -3096,7 +3076,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Carrier Title","Carrier Title",module,Magento_Checkout
 "Ship To:","Ship To:",module,Magento_Checkout
 "edit","edit",module,Magento_Checkout
-"Shipping Address","Shipping Address",module,Magento_Checkout
 "New Address","New Address",module,Magento_Checkout
 "Shipping Methods","Shipping Methods",module,Magento_Checkout
 "Next","Next",module,Magento_Checkout
@@ -3114,7 +3093,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Review & Payments","Review & Payments",module,Magento_Checkout
 "Select a new payment method","Select a new payment method",module,Magento_Checkout
 "Shipping","Shipping",module,Magento_Checkout
-"Save Address","Save Address",module,Magento_Checkout
 "Please specify a regionId in shipping address.","Please specify a regionId in shipping address.",module,Magento_Checkout
 "Checkout Options","Checkout Options",module,Magento_Checkout
 "Enable Onepage Checkout","Enable Onepage Checkout",module,Magento_Checkout
@@ -3371,7 +3349,6 @@ See Magento documentation for more information,module,Magento_Cms
 ",module,Magento_Cms
 "Custom Design Update","Custom Design Update",module,Magento_Cms
 "From","From",module,Magento_Cms
-"To","To",module,Magento_Cms
 "New Theme","New Theme",module,Magento_Cms
 "-- Please Select --","-- Please Select --",module,Magento_Cms
 "New Layout","New Layout",module,Magento_Cms
@@ -3727,7 +3704,6 @@ for the following reason:",module,Magento_Company
 "Cannot Delete the Company Admin","Cannot Delete the Company Admin",module,Magento_Company
 "Done","Done",module,Magento_Company
 "No results","No results",module,Magento_Company
-"options","options",module,Magento_Company
 "Proceed","Proceed",module,Magento_Company
 "Change Company Status?","Change Company Status?",module,Magento_Company
 "Change status","Change status",module,Magento_Company
@@ -3904,7 +3880,6 @@ Customers will not be able to place orders until you update the credit currency.
 "Edit","Edit",module,Magento_CompanyCredit
 "%1 made an update. %2 can exceed the Credit Limit.","%1 made an update. %2 can exceed the Credit Limit.",module,Magento_CompanyCredit
 "%1 made an update. %2 cannot exceed the Credit Limit.","%1 made an update. %2 cannot exceed the Credit Limit.",module,Magento_CompanyCredit
-"Order # %1","Order # %1",module,Magento_CompanyCredit
 "%1 changed the credit currency from %2 to %3 at the conversion rate of %2/%3 %4.","%1 changed the credit currency from %2 to %3 at the conversion rate of %2/%3 %4.",module,Magento_CompanyCredit
 "Outstanding Balance:","Outstanding Balance:",module,Magento_CompanyCredit
 "Available Credit:","Available Credit:",module,Magento_CompanyCredit
@@ -4197,7 +4172,6 @@ Maximum 255 characters are allowed.,module,Magento_CompanyCredit
 "Step 2: Attribute Values","Step 2: Attribute Values",module,Magento_ConfigurableProduct
 "Select values from each attribute to include in this product. Each unique combination of values creates a unique product SKU.","Select values from each attribute to include in this product. Each unique combination of values creates a unique product SKU.",module,Magento_ConfigurableProduct
 "Sort Variations","Sort Variations",module,Magento_ConfigurableProduct
-"Options","Options",module,Magento_ConfigurableProduct
 "Select All","Select All",module,Magento_ConfigurableProduct
 "Deselect All","Deselect All",module,Magento_ConfigurableProduct
 "Remove Attribute","Remove Attribute",module,Magento_ConfigurableProduct
@@ -4365,7 +4339,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Failure History Lifetime","Failure History Lifetime",module,Magento_Cron
 "Use Separate Process","Use Separate Process",module,Magento_Cron
 "Save Currency Rates","Save Currency Rates",module,Magento_CurrencySymbol
-"Options","Options",module,Magento_CurrencySymbol
 "Reset","Reset",module,Magento_CurrencySymbol
 "Import","Import",module,Magento_CurrencySymbol
 "Manage Currency Rates","Manage Currency Rates",module,Magento_CurrencySymbol
@@ -4477,7 +4450,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Purchase Point","Purchase Point",module,Magento_Customer
 "Customer View","Customer View",module,Magento_Customer
 "There are no items in customer's shopping cart.","There are no items in customer's shopping cart.",module,Magento_Customer
-"Qty","Qty",module,Magento_Customer
 "Confirmed","Confirmed",module,Magento_Customer
 "Confirmation Required","Confirmation Required",module,Magento_Customer
 "Confirmation Not Required","Confirmation Not Required",module,Magento_Customer
@@ -4636,8 +4608,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Global","Global",module,Magento_Customer
 "Per Website","Per Website",module,Magento_Customer
 "We can't share customer accounts globally when the accounts share identical email addresses on more than one website.","We can't share customer accounts globally when the accounts share identical email addresses on more than one website.",module,Magento_Customer
-"Billing Address","Billing Address",module,Magento_Customer
-"Shipping Address","Shipping Address",module,Magento_Customer
 "-- Please Select --","-- Please Select --",module,Magento_Customer
 "A valid password reset token is missing. Enter and try again.","A valid password reset token is missing. Enter and try again.",module,Magento_Customer
 "Admin","Admin",module,Magento_Customer
@@ -4775,7 +4745,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Use as my default billing address","Use as my default billing address",module,Magento_Customer
 "It's a default shipping address.","It's a default shipping address.",module,Magento_Customer
 "Use as my default shipping address","Use as my default shipping address",module,Magento_Customer
-"Save Address","Save Address",module,Magento_Customer
 "Go back","Go back",module,Magento_Customer
 "Additional Address Entries","Additional Address Entries",module,Magento_Customer
 "Additional addresses","Additional addresses",module,Magento_Customer
@@ -4798,8 +4767,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Password Strength","Password Strength",module,Magento_Customer
 "No Password","No Password",module,Magento_Customer
 "Confirm New Password","Confirm New Password",module,Magento_Customer
-"Please enter your email address below to receive a password reset link.","Please enter your email address below to receive a password reset link.",module,Magento_Customer
-"Reset My Password","Reset My Password",module,Magento_Customer
 "Registered Customers","Registered Customers",module,Magento_Customer
 "If you have an account, sign in with your email address.","If you have an account, sign in with your email address.",module,Magento_Customer
 "Password","Password",module,Magento_Customer
@@ -5183,7 +5150,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Use as my default billing address","Use as my default billing address",module,Magento_CustomerCustomAttributes
 "This is your default shipping address.","This is your default shipping address.",module,Magento_CustomerCustomAttributes
 "Use as my default shipping address","Use as my default shipping address",module,Magento_CustomerCustomAttributes
-"Save Address","Save Address",module,Magento_CustomerCustomAttributes
 "Go back","Go back",module,Magento_CustomerCustomAttributes
 "Account Information","Account Information",module,Magento_CustomerCustomAttributes
 "Change Email","Change Email",module,Magento_CustomerCustomAttributes
@@ -5283,7 +5249,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Customer Segments Report","Customer Segments Report",module,Magento_CustomerSegment
 "Back","Back",module,Magento_CustomerSegment
 "From","From",module,Magento_CustomerSegment
-"To","To",module,Magento_CustomerSegment
 "Please request the correct customer segment.","Please request the correct customer segment.",module,Magento_CustomerSegment
 "You deleted the segment.","You deleted the segment.",module,Magento_CustomerSegment
 "Unable to delete the segment.","Unable to delete the segment.",module,Magento_CustomerSegment
@@ -5374,7 +5339,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "is one of","is one of",module,Magento_CustomerSegment
 "is not one of","is not one of",module,Magento_CustomerSegment
 "Shopping Cart Total","Shopping Cart Total",module,Magento_CustomerSegment
-"Tax","Tax",module,Magento_CustomerSegment
 "Gift Card","Gift Card",module,Magento_CustomerSegment
 "Shopping Cart %1 Amount %2 %3:","Shopping Cart %1 Amount %2 %3:",module,Magento_CustomerSegment
 "The quote total specified is unknown. Verify the total and try again.","The quote total specified is unknown. Verify the total and try again.",module,Magento_CustomerSegment
@@ -5757,12 +5721,10 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "From:","From:",module,Magento_Downloadable
 "To:","To:",module,Magento_Downloadable
 "Message:","Message:",module,Magento_Downloadable
-"Product Name","Product Name",module,Magento_Downloadable
-"Qty","Qty",module,Magento_Downloadable
+
 "Discount Amount","Discount Amount",module,Magento_Downloadable
 "Row Total","Row Total",module,Magento_Downloadable
 "Qty Invoiced","Qty Invoiced",module,Magento_Downloadable
-"Ordered","Ordered",module,Magento_Downloadable
 "Shipped","Shipped",module,Magento_Downloadable
 "Canceled","Canceled",module,Magento_Downloadable
 "Refunded","Refunded",module,Magento_Downloadable
@@ -6219,10 +6181,8 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Please specify a sender name.","Please specify a sender name.",module,Magento_GiftCard
 "Please specify a recipient email.","Please specify a recipient email.",module,Magento_GiftCard
 "Please specify a sender email.","Please specify a sender email.",module,Magento_GiftCard
-"Ordered","Ordered",module,Magento_GiftCard
 "Invoiced","Invoiced",module,Magento_GiftCard
 "Amount","Amount",module,Magento_GiftCard
-"To","To",module,Magento_GiftCard
 "Treat Balance as Store Credit","Treat Balance as Store Credit",module,Magento_GiftCard
 "[GLOBAL]","[GLOBAL]",module,Magento_GiftCard
 "Use Config Settings","Use Config Settings",module,Magento_GiftCard
@@ -6441,7 +6401,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Test label","Test label",module,Magento_GiftMessage
 "Use Config Settings","Use Config Settings",module,Magento_GiftMessage
 "From","From",module,Magento_GiftMessage
-"To","To",module,Magento_GiftMessage
 "Message","Message",module,Magento_GiftMessage
 "Cancel","Cancel",module,Magento_GiftMessage
 "OK","OK",module,Magento_GiftMessage
@@ -6539,7 +6498,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Share '%1' Gift Registry","Share '%1' Gift Registry",module,Magento_GiftRegistry
 "-- Please select --","-- Please select --",module,Magento_GiftRegistry
 "From","From",module,Magento_GiftRegistry
-"To","To",module,Magento_GiftRegistry
 "Gift Registry Search","Gift Registry Search",module,Magento_GiftRegistry
 "Select Search Type","Select Search Type",module,Magento_GiftRegistry
 "Registrant","Registrant",module,Magento_GiftRegistry
@@ -6636,7 +6594,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Type","Type",module,Magento_GiftRegistry
 "Owner","Owner",module,Magento_GiftRegistry
 "Created on","Created on",module,Magento_GiftRegistry
-"Shipping Address","Shipping Address",module,Magento_GiftRegistry
 "Shopping Cart Items","Shopping Cart Items",module,Magento_GiftRegistry
 "New Attribute","New Attribute",module,Magento_GiftRegistry
 "Input Type","Input Type",module,Magento_GiftRegistry
@@ -6662,7 +6619,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Ship to registrant's address","Ship to registrant's address",module,Magento_GiftRegistry
 "Use the gift registry shipping address","Use the gift registry shipping address",module,Magento_GiftRegistry
 "Added On","Added On",module,Magento_GiftRegistry
-"Qty","Qty",module,Magento_GiftRegistry
 "Qty Fulfilled","Qty Fulfilled",module,Magento_GiftRegistry
 "Update Gift Registry","Update Gift Registry",module,Magento_GiftRegistry
 "Back","Back",module,Magento_GiftRegistry
@@ -6692,7 +6648,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Privacy Settings","Privacy Settings",module,Magento_GiftRegistry
 "Status","Status",module,Magento_GiftRegistry
 "Gift Registry Items Updated","Gift Registry Items Updated",module,Magento_GiftRegistry
-"Product Name","Product Name",module,Magento_GiftRegistry
 "Requested Quantity","Requested Quantity",module,Magento_GiftRegistry
 "Fulfilled Quantity","Fulfilled Quantity",module,Magento_GiftRegistry
 "Total Fulfilled Quantity","Total Fulfilled Quantity",module,Magento_GiftRegistry
@@ -6913,8 +6868,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Associated Products","Associated Products",module,Magento_GroupedProduct
 "Availability:","Availability:",module,Magento_GroupedProduct
 "Out of stock","Out of stock",module,Magento_GroupedProduct
-"Product Name","Product Name",module,Magento_GroupedProduct
-"Qty","Qty",module,Magento_GroupedProduct
 "No options of this product are available.","No options of this product are available.",module,Magento_GroupedProduct
 "There are no grouped products.","There are no grouped products.",module,Magento_GroupedProduct
 "Default Qty","Default Qty",module,Magento_GroupedProduct
@@ -6947,7 +6900,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Export File Format","Export File Format",module,Magento_ImportExport
 "Fields Enclosure","Fields Enclosure",module,Magento_ImportExport
 "From","From",module,Magento_ImportExport
-"To","To",module,Magento_ImportExport
 "We can't filter an attribute with no attribute options.","We can't filter an attribute with no attribute options.",module,Magento_ImportExport
 "Fixed Price: From","Fixed Price: From",module,Magento_ImportExport
 "-- Not Selected --","-- Not Selected --",module,Magento_ImportExport
@@ -7135,10 +7087,7 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "Instant Purchase","Instant Purchase",module,Magento_InstantPurchase
 "Instant Purchase Confirmation","Instant Purchase Confirmation",module,Magento_InstantPurchase
 "Are you sure you want to place order and pay?","Are you sure you want to place order and pay?",module,Magento_InstantPurchase
-"Shipping Address","Shipping Address",module,Magento_InstantPurchase
-"Billing Address","Billing Address",module,Magento_InstantPurchase
 "Payment Method","Payment Method",module,Magento_InstantPurchase
-"Shipping Method","Shipping Method",module,Magento_InstantPurchase
 "Enabled","Enabled",module,Magento_InstantPurchase
 "Button Text","Button Text",module,Magento_InstantPurchase
 "Payment method with vault and instant purchase support should be enabled.","Payment method with vault and instant purchase support should be enabled.",module,Magento_InstantPurchase
@@ -7511,7 +7460,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Forgot Password","Forgot Password",module,Magento_Logging
 "Global Search","Global Search",module,Magento_Logging
 "Apply","Apply",module,Magento_Logging
-"Reorder","Reorder",module,Magento_Logging
 "Print","Print",module,Magento_Logging
 "Email","Email",module,Magento_Logging
 "Run","Run",module,Magento_Logging
@@ -7714,7 +7662,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Refresh","Refresh",module,Magento_MultipleWishlist
 "All Wish Lists","All Wish Lists",module,Magento_MultipleWishlist
 "Item","Item",module,Magento_MultipleWishlist
-"Qty","Qty",module,Magento_MultipleWishlist
 "Price","Price",module,Magento_MultipleWishlist
 "Remove","Remove",module,Magento_MultipleWishlist
 "Add To Order","Add To Order",module,Magento_MultipleWishlist
@@ -7830,7 +7777,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Back to Billing Information","Back to Billing Information",module,Magento_Multishipping
 "Please select a shipping address for applicable items.","Please select a shipping address for applicable items.",module,Magento_Multishipping
 "Product","Product",module,Magento_Multishipping
-"Qty","Qty",module,Magento_Multishipping
 "Send To","Send To",module,Magento_Multishipping
 "A shipping selection is not applicable.","A shipping selection is not applicable.",module,Magento_Multishipping
 "Remove Item","Remove Item",module,Magento_Multishipping
@@ -7840,7 +7786,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Enter a New Address","Enter a New Address",module,Magento_Multishipping
 "Back to Shopping Cart","Back to Shopping Cart",module,Magento_Multishipping
 "Loading...","Loading...",module,Magento_Multishipping
-"Billing Address","Billing Address",module,Magento_Multishipping
 "Change","Change",module,Magento_Multishipping
 "Payment Method","Payment Method",module,Magento_Multishipping
 "Go to Review Your Order","Go to Review Your Order",module,Magento_Multishipping
@@ -7848,14 +7793,12 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Other items in your order","Other items in your order",module,Magento_Multishipping
 "Edit Items","Edit Items",module,Magento_Multishipping
 "Shipping is not applicable.","Shipping is not applicable.",module,Magento_Multishipping
-"Product Name","Product Name",module,Magento_Multishipping
 "Check Out with Multiple Addresses","Check Out with Multiple Addresses",module,Magento_Multishipping
 "Please see","Please see",module,Magento_Multishipping
 "details below","details below",module,Magento_Multishipping
 "Address","Address",module,Magento_Multishipping
 "of","of",module,Magento_Multishipping
 "Shipping To","Shipping To",module,Magento_Multishipping
-"Shipping Method","Shipping Method",module,Magento_Multishipping
 "Incl. Tax","Incl. Tax",module,Magento_Multishipping
 "Excl. Tax","Excl. Tax",module,Magento_Multishipping
 "Order Review","Order Review",module,Magento_Multishipping
@@ -7888,7 +7831,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Please choose a payment method.","Please choose a payment method.",module,Magento_Multishipping
 "Multishipping Settings Section","Multishipping Settings Section",module,Magento_Multishipping
 "Multishipping Settings","Multishipping Settings",module,Magento_Multishipping
-"Options","Options",module,Magento_Multishipping
 "Allow Shipping to Multiple Addresses","Allow Shipping to Multiple Addresses",module,Magento_Multishipping
 "Maximum Qty Allowed for Shipping to Multiple Addresses","Maximum Qty Allowed for Shipping to Multiple Addresses",module,Magento_Multishipping
 "Review Order","Review Order",module,Magento_Multishipping
@@ -7933,7 +7875,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Cancel","Cancel",module,Magento_NegotiableQuote
 "Total Cost","Total Cost",module,Magento_NegotiableQuote
 "Negotiated Price","Negotiated Price",module,Magento_NegotiableQuote
-"Shipping & Handling","Shipping & Handling",module,Magento_NegotiableQuote
 "Quote Subtotal (Incl. Tax)","Quote Subtotal (Incl. Tax)",module,Magento_NegotiableQuote
 "Percentage Discount","Percentage Discount",module,Magento_NegotiableQuote
 "Amount Discount","Amount Discount",module,Magento_NegotiableQuote
@@ -8048,7 +7989,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Open","Open",module,Magento_NegotiableQuote
 "Updated","Updated",module,Magento_NegotiableQuote
 "Submitted","Submitted",module,Magento_NegotiableQuote
-"Ordered","Ordered",module,Magento_NegotiableQuote
 "Expired","Expired",module,Magento_NegotiableQuote
 "Declined","Declined",module,Magento_NegotiableQuote
 "Closed","Closed",module,Magento_NegotiableQuote
@@ -8157,7 +8097,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Stock","Stock",module,Magento_NegotiableQuote
 "Cost","Cost",module,Magento_NegotiableQuote
 "Cart Price","Cart Price",module,Magento_NegotiableQuote
-"Qty","Qty",module,Magento_NegotiableQuote
 "Recalculate Quote","Recalculate Quote",module,Magento_NegotiableQuote
 "Update Prices","Update Prices",module,Magento_NegotiableQuote
 "SKU","SKU",module,Magento_NegotiableQuote
@@ -8169,7 +8108,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Shipping Information","Shipping Information",module,Magento_NegotiableQuote
 "Shipping Methods & Price","Shipping Methods & Price",module,Magento_NegotiableQuote
 "Sorry, rates are not available for this quote.","Sorry, rates are not available for this quote.",module,Magento_NegotiableQuote
-"Shipping Address","Shipping Address",module,Magento_NegotiableQuote
 "You have no shipping address for this quote.","You have no shipping address for this quote.",module,Magento_NegotiableQuote
 "Incl. Tax","Incl. Tax",module,Magento_NegotiableQuote
 "Proposed Shipping Price","Proposed Shipping Price",module,Magento_NegotiableQuote
@@ -8187,9 +8125,7 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Never","Never",module,Magento_NegotiableQuote
 "(Updated)","(Updated)",module,Magento_NegotiableQuote
 "(Added)","(Added)",module,Magento_NegotiableQuote
-"Shipping address","Shipping address",module,Magento_NegotiableQuote
 "Proposed shipping price","Proposed shipping price",module,Magento_NegotiableQuote
-"Shipping method","Shipping method",module,Magento_NegotiableQuote
 "removed","removed",module,Magento_NegotiableQuote
 "Comment","Comment",module,Magento_NegotiableQuote
 " - removed"," - removed",module,Magento_NegotiableQuote
@@ -8208,7 +8144,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Sales Rep.:","Sales Rep.:",module,Magento_NegotiableQuote
 "Select Existing Address","Select Existing Address",module,Magento_NegotiableQuote
 "Add New Address","Add New Address",module,Magento_NegotiableQuote
-"Shipping Method","Shipping Method",module,Magento_NegotiableQuote
 "No shipping information available","No shipping information available",module,Magento_NegotiableQuote
 "Select a shipping address from your address book.","Select a shipping address from your address book.",module,Magento_NegotiableQuote
 "Send for Review","Send for Review",module,Magento_NegotiableQuote
@@ -8218,7 +8153,6 @@ it will make no affect on Price filter.",module,Magento_LayeredNavigation
 "Order Number:","Order Number:",module,Magento_NegotiableQuote
 "View Order","View Order",module,Magento_NegotiableQuote
 "Remove item","Remove item",module,Magento_NegotiableQuote
-"Product Name","Product Name",module,Magento_NegotiableQuote
 "Price","Price",module,Magento_NegotiableQuote
 "Quote Items","Quote Items",module,Magento_NegotiableQuote
 "Update","Update",module,Magento_NegotiableQuote
@@ -9121,11 +9055,9 @@ If field is empty default value localhost will be saved.",module,Magento_PageCac
 "Create...","Create...",module,Magento_Paypal
 "Your credit card will be charged for","Your credit card will be charged for",module,Magento_Paypal
 "Your billing agreement # is: ","Your billing agreement # is: ",module,Magento_Paypal
-"Shipping Method","Shipping Method",module,Magento_Paypal
 "Please select a shipping method...","Please select a shipping method...",module,Magento_Paypal
 "Update Shipping Method","Update Shipping Method",module,Magento_Paypal
 "Sorry, no quotes are available for this order right now.","Sorry, no quotes are available for this order right now.",module,Magento_Paypal
-"Shipping Address","Shipping Address",module,Magento_Paypal
 "Edit","Edit",module,Magento_Paypal
 "Buy now with PayPal","Buy now with PayPal",module,Magento_Paypal
 "Edit Payment Information","Edit Payment Information",module,Magento_Paypal
@@ -9135,7 +9067,6 @@ If field is empty default value localhost will be saved.",module,Magento_PageCac
 "Submitting order information...","Submitting order information...",module,Magento_Paypal
 "Item","Item",module,Magento_Paypal
 "Price","Price",module,Magento_Paypal
-"Qty","Qty",module,Magento_Paypal
 "Please update order data to get shipping methods and rates","Please update order data to get shipping methods and rates",module,Magento_Paypal
 "or","or",module,Magento_Paypal
 "Checkout with PayPal","Checkout with PayPal",module,Magento_Paypal
@@ -9536,7 +9467,6 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 "Add to List","Add to List",module,Magento_QuickOrder
 "Order by SKU","Order by SKU",module,Magento_QuickOrder
 "Enter SKU or Product Name","Enter SKU or Product Name",module,Magento_QuickOrder
-"Qty","Qty",module,Magento_QuickOrder
 "Add to Cart","Add to Cart",module,Magento_QuickOrder
 "Remove Row","Remove Row",module,Magento_QuickOrder
 " product(s) require(s) your attention."," product(s) require(s) your attention.",module,Magento_QuickOrder
@@ -9566,7 +9496,6 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.","The address total model should be extended from,module,Magento_Quote
 \Magento\Quote\Model\Quote\Address\Total\AbstractTotal.",module,Magento_Quote
 "Shipping & Handling (%1)","Shipping & Handling (%1)",module,Magento_Quote
-"Shipping & Handling","Shipping & Handling",module,Magento_Quote
 "Shipping","Shipping",module,Magento_Quote
 "We found an invalid item option format.","We found an invalid item option format.",module,Magento_Quote
 "An item option with code %1 already exists.","An item option with code %1 already exists.",module,Magento_Quote
@@ -9596,7 +9525,6 @@ or more. <a href=""https://financing.paypal.com/ppfinportal/content/forrester"" 
 "Something went wrong. Please try to place the order again.","Something went wrong. Please try to place the order again.",module,Magento_Quote
 "Store Credit","Store Credit",module,Magento_Quote
 "Discount","Discount",module,Magento_Quote
-"Tax","Tax",module,Magento_Quote
 "The Cart includes virtual product(s) only, so a shipping address is not used.","The Cart includes virtual product(s) only, so a shipping address is not used.",module,Magento_Quote
 "The shipping method can't be set. %1","The shipping method can't be set. %1",module,Magento_Quote
 "The shipping method can't be set for an empty cart. Add an item to cart and try again.","The shipping method can't be set for an empty cart. Add an item to cart and try again.",module,Magento_Quote
@@ -9703,7 +9631,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Active","Active",module,Magento_Reminder
 "Inactive","Inactive",module,Magento_Reminder
 "From","From",module,Magento_Reminder
-"To","To",module,Magento_Reminder
 "Repeat Schedule","Repeat Schedule",module,Magento_Reminder
 "Enter the number of days until the email reminder rule is retriggered if conditions still match (Ex: Enter ""7, 14"" to trigger emails in 7 days, and then 14 days after that).","Enter the number of days until the email reminder rule is retriggered if conditions still match (Ex: Enter ""7, 14"" to trigger emails in 7 days, and then 14 days after that).",module,Magento_Reminder
 "Select Rule...","Select Rule...",module,Magento_Reminder
@@ -9744,8 +9671,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Shopping cart is not empty and abandoned %1 %2 days and %3 of these conditions match:","Shopping cart is not empty and abandoned %1 %2 days and %3 of these conditions match:",module,Magento_Reminder
 "The root shopping cart condition should have a days value of 0 or greater.","The root shopping cart condition should have a days value of 0 or greater.",module,Magento_Reminder
 "Total Amount","Total Amount",module,Magento_Reminder
-"subtotal","subtotal",module,Magento_Reminder
-"grand total","grand total",module,Magento_Reminder
 "Shopping cart %1 amount %2 %3:","Shopping cart %1 amount %2 %3:",module,Magento_Reminder
 "The quote total specified is unknown. Verify the total and try again.","The quote total specified is unknown. Verify the total and try again.",module,Magento_Reminder
 "Numeric Attribute","Numeric Attribute",module,Magento_Reminder
@@ -9826,7 +9751,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Year","Year",module,Magento_Reports
 "Period","Period",module,Magento_Reports
 "From","From",module,Magento_Reports
-"To","To",module,Magento_Reports
 "Yes","Yes",module,Magento_Reports
 "No","No",module,Magento_Reports
 "Empty Rows","Empty Rows",module,Magento_Reports
@@ -9889,7 +9813,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Paid","Paid",module,Magento_Reports
 "Refunded","Refunded",module,Magento_Reports
 "Sales Tax","Sales Tax",module,Magento_Reports
-"Tax","Tax",module,Magento_Reports
 "Sales Shipping","Sales Shipping",module,Magento_Reports
 "Shipping","Shipping",module,Magento_Reports
 "Canceled","Canceled",module,Magento_Reports
@@ -9998,7 +9921,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Order Total","Order Total",module,Magento_Reports
 "Order Count","Order Count",module,Magento_Reports
 "New","New",module,Magento_Reports
-"Ordered","Ordered",module,Magento_Reports
 "Recently Viewed/Compared Products","Recently Viewed/Compared Products",module,Magento_Reports
 "Show for Current","Show for Current",module,Magento_Reports
 "Default Recently Viewed Products Count","Default Recently Viewed Products Count",module,Magento_Reports
@@ -10109,10 +10031,8 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Update List","Update List",module,Magento_RequisitionList
 "Delete Requisition List","Delete Requisition List",module,Magento_RequisitionList
 "You have no items in this requisition list.","You have no items in this requisition list.",module,Magento_RequisitionList
-"Product Name","Product Name",module,Magento_RequisitionList
 "Item","Item",module,Magento_RequisitionList
 "Price","Price",module,Magento_RequisitionList
-"Qty","Qty",module,Magento_RequisitionList
 "Product","Product",module,Magento_RequisitionList
 "SKU","SKU",module,Magento_RequisitionList
 "Excl. Tax","Excl. Tax",module,Magento_RequisitionList
@@ -10258,7 +10178,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Please specify a rating title for a store, or we'll just use the default value.","Please specify a rating title for a store, or we'll just use the default value.",module,Magento_Review
 "Assigned Options","Assigned Options",module,Magento_Review
 "Option Title:","Option Title:",module,Magento_Review
-"Product Name","Product Name",module,Magento_Review
 "Rating","Rating",module,Magento_Review
 "See Details","See Details",module,Magento_Review
 "You have submitted no reviews.","You have submitted no reviews.",module,Magento_Review
@@ -10525,7 +10444,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Action","Action",module,Magento_Rma
 "Return Information","Return Information",module,Magento_Rma
 "RMA","RMA",module,Magento_Rma
-"Ordered","Ordered",module,Magento_Rma
 "Customer","Customer",module,Magento_Rma
 "View","View",module,Magento_Rma
 "You have chosen to change status(es) of the selected RMA requests to Close. Are you sure you want to continue?","You have chosen to change status(es) of the selected RMA requests to Close. Are you sure you want to continue?",module,Magento_Rma
@@ -10560,7 +10478,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Submit Returns","Submit Returns",module,Magento_Rma
 "Add Products","Add Products",module,Magento_Rma
 "Add Selected Product(s) to returns","Add Selected Product(s) to returns",module,Magento_Rma
-"Product Name","Product Name",module,Magento_Rma
 "Remaining Qty","Remaining Qty",module,Magento_Rma
 "Requested Qty","Requested Qty",module,Magento_Rma
 "Reason to Return","Reason to Return",module,Magento_Rma
@@ -10649,7 +10566,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Shipping Address:","Shipping Address:",module,Magento_Rma
 "Return Address:","Return Address:",module,Magento_Rma
 "Condition","Condition",module,Magento_Rma
-"Qty","Qty",module,Magento_Rma
 "There is an error in quantities for item %1.","There is an error in quantities for item %1.",module,Magento_Rma
 "Authorized Qty","Authorized Qty",module,Magento_Rma
 "Returned Qty","Returned Qty",module,Magento_Rma
@@ -10731,7 +10647,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Title","Title",module,Magento_Rma
 "Number","Number",module,Magento_Rma
 "Are you sure?","Are you sure?",module,Magento_Rma
-"Shipping Method","Shipping Method",module,Magento_Rma
 "Create Shipping Label","Create Shipping Label",module,Magento_Rma
 "Enabled when authorized items require a new shipment.","Enabled when authorized items require a new shipment.",module,Magento_Rma
 "Order &amp; Account Information","Order &amp; Account Information",module,Magento_Rma
@@ -10772,7 +10687,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Are you sure you want to delete this tracking information?","Are you sure you want to delete this tracking information?",module,Magento_Rma
 "Request Information","Request Information",module,Magento_Rma
 "Date Requested","Date Requested",module,Magento_Rma
-"Shipping Address","Shipping Address",module,Magento_Rma
 "This won't take long . . .","This won't take long . . .",module,Magento_Rma
 "Shipping and Tracking Information","Shipping and Tracking Information",module,Magento_Rma
 "Track this shipment","Track this shipment",module,Magento_Rma
@@ -10849,7 +10763,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "End Date must follow Start Date.","End Date must follow Start Date.",module,Magento_Rule
 "Please specify a website.","Please specify a website.",module,Magento_Rule
 "Please specify Customer Groups.","Please specify Customer Groups.",module,Magento_Rule
-"to","to",module,Magento_Rule
 "by","by",module,Magento_Rule
 "Please choose an action to add.","Please choose an action to add.",module,Magento_Rule
 "Perform following actions","Perform following actions",module,Magento_Rule
@@ -10895,7 +10808,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Submit Order","Submit Order",module,Magento_Sales
 "Are you sure you want to cancel this order?","Are you sure you want to cancel this order?",module,Magento_Sales
 "Cancel","Cancel",module,Magento_Sales
-"Billing Address","Billing Address",module,Magento_Sales
 "Payment Method","Payment Method",module,Magento_Sales
 "Order Comment","Order Comment",module,Magento_Sales
 "Coupons","Coupons",module,Magento_Sales
@@ -10903,7 +10815,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Create New Customer","Create New Customer",module,Magento_Sales
 "Account Information","Account Information",module,Magento_Sales
 "From","From",module,Magento_Sales
-"To","To",module,Magento_Sales
 "Message","Message",module,Magento_Sales
 "Edit Order #%1","Edit Order #%1",module,Magento_Sales
 "Create New Order for %1 in %2","Create New Order for %1 in %2",module,Magento_Sales
@@ -10929,8 +10840,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Price","Price",module,Magento_Sales
 "Select","Select",module,Magento_Sales
 "Quantity","Quantity",module,Magento_Sales
-"Shipping Address","Shipping Address",module,Magento_Sales
-"Shipping Method","Shipping Method",module,Magento_Sales
 "Update Changes","Update Changes",module,Magento_Sales
 "Shopping Cart","Shopping Cart",module,Magento_Sales
 "Are you sure you want to delete all items from shopping cart?","Are you sure you want to delete all items from shopping cart?",module,Magento_Sales
@@ -11015,7 +10924,7 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Invoice and Ship","Invoice and Ship",module,Magento_Sales
 "Invoice","Invoice",module,Magento_Sales
 "Ship","Ship",module,Magento_Sales
-"Reorder","Reorder",module,Magento_Sales
+
 "Order # %1 %2 | %3","Order # %1 %2 | %3",module,Magento_Sales
 "This order contains (%1) items and therefore cannot be edited through the admin interface. If you wish to continue editing, the (%2) items will be removed,  the order will be canceled and a new order will be placed.","This order contains (%1) items and therefore cannot be edited through the admin interface. If you wish to continue editing, the (%2) items will be removed,  the order will be canceled and a new order will be placed.",module,Magento_Sales
 "Are you sure? This order will be canceled and a new one will be created instead.","Are you sure? This order will be canceled and a new one will be created instead.",module,Magento_Sales
@@ -11032,7 +10941,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Comments History","Comments History",module,Magento_Sales
 "Order History","Order History",module,Magento_Sales
 "Information","Information",module,Magento_Sales
-"Order Information","Order Information",module,Magento_Sales
 "Order Invoices","Order Invoices",module,Magento_Sales
 "Shipments","Shipments",module,Magento_Sales
 "Order Shipments","Order Shipments",module,Magento_Sales
@@ -11049,7 +10957,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Shopping cart","Shopping cart",module,Magento_Sales
 "Discount (%1)","Discount (%1)",module,Magento_Sales
 "Discount","Discount",module,Magento_Sales
-"Shipping & Handling","Shipping & Handling",module,Magento_Sales
 "Back","Back",module,Magento_Sales
 "Fetch","Fetch",module,Magento_Sales
 "Transaction # %1 | %2","Transaction # %1 | %2",module,Magento_Sales
@@ -11057,7 +10964,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Key","Key",module,Magento_Sales
 "Value","Value",module,Magento_Sales
 "We found an invalid entity model.","We found an invalid entity model.",module,Magento_Sales
-"Order # %1","Order # %1",module,Magento_Sales
 "Back to My Orders","Back to My Orders",module,Magento_Sales
 "View Another Order","View Another Order",module,Magento_Sales
 "About Your Refund","About Your Refund",module,Magento_Sales
@@ -11233,7 +11139,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "The quantity to invoice must not be greater than the uninvoiced quantity for product SKU ""%1"".","The quantity to invoice must not be greater than the uninvoiced quantity for product SKU ""%1"".",module,Magento_Sales
 "The invoice contains one or more items that are not part of the original order.","The invoice contains one or more items that are not part of the original order.",module,Magento_Sales
 "Unknown Status","Unknown Status",module,Magento_Sales
-"Ordered","Ordered",module,Magento_Sales
 "Shipped","Shipped",module,Magento_Sales
 "Invoiced","Invoiced",module,Magento_Sales
 "Backordered","Backordered",module,Magento_Sales
@@ -11273,7 +11178,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Please enter a Transaction ID.","Please enter a Transaction ID.",module,Magento_Sales
 "You can't do this without a transaction object.","You can't do this without a transaction object.",module,Magento_Sales
 "Order # ","Order # ",module,Magento_Sales
-"Order Date: ","Order Date: ",module,Magento_Sales
 "Sold to:","Sold to:",module,Magento_Sales
 "Ship to:","Ship to:",module,Magento_Sales
 "Payment Method:","Payment Method:",module,Magento_Sales
@@ -11286,8 +11190,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "We don't recognize the draw line data. Please define the ""lines"" array.","We don't recognize the draw line data. Please define the ""lines"" array.",module,Magento_Sales
 "Products","Products",module,Magento_Sales
 "Total (ex)","Total (ex)",module,Magento_Sales
-"Qty","Qty",module,Magento_Sales
-"Tax","Tax",module,Magento_Sales
 "Total (inc)","Total (inc)",module,Magento_Sales
 "Credit Memo # ","Credit Memo # ",module,Magento_Sales
 "Invoice # ","Invoice # ",module,Magento_Sales
@@ -11523,16 +11425,13 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Print All Refunds","Print All Refunds",module,Magento_Sales
 "Refund #","Refund #",module,Magento_Sales
 "Print Refund","Print Refund",module,Magento_Sales
-"Product Name","Product Name",module,Magento_Sales
 "Order #","Order #",module,Magento_Sales
 "Date","Date",module,Magento_Sales
 "Actions","Actions",module,Magento_Sales
 "View Order","View Order",module,Magento_Sales
 "No shipping information available","No shipping information available",module,Magento_Sales
-"Print Order","Print Order",module,Magento_Sales
 "Print All Invoices","Print All Invoices",module,Magento_Sales
 "Invoice #","Invoice #",module,Magento_Sales
-"Print Invoice","Print Invoice",module,Magento_Sales
 "Qty Invoiced","Qty Invoiced",module,Magento_Sales
 "Close","Close",module,Magento_Sales
 "About Your Order","About Your Order",module,Magento_Sales
@@ -11742,14 +11641,11 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Status","Status",module,Magento_SalesArchive
 "Refunded","Refunded",module,Magento_SalesArchive
 "Order Status","Order Status",module,Magento_SalesArchive
-"Billing Address","Billing Address",module,Magento_SalesArchive
-"Shipping Address","Shipping Address",module,Magento_SalesArchive
 "Customer Name","Customer Name",module,Magento_SalesArchive
 "Email","Email",module,Magento_SalesArchive
 "Customer Group","Customer Group",module,Magento_SalesArchive
 "Payment Method","Payment Method",module,Magento_SalesArchive
 "Shipping Information","Shipping Information",module,Magento_SalesArchive
-"Shipping & Handling","Shipping & Handling",module,Magento_SalesArchive
 "Adjustment Refund","Adjustment Refund",module,Magento_SalesArchive
 "Adjustment Fee","Adjustment Fee",module,Magento_SalesArchive
 "Return to Order Management","Return to Order Management",module,Magento_SalesArchive
@@ -11876,7 +11772,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Total Items Quantity","Total Items Quantity",module,Magento_SalesRule
 "Total Weight","Total Weight",module,Magento_SalesRule
 "Payment Method","Payment Method",module,Magento_SalesRule
-"Shipping Method","Shipping Method",module,Magento_SalesRule
 "Shipping Postcode","Shipping Postcode",module,Magento_SalesRule
 "Shipping Region","Shipping Region",module,Magento_SalesRule
 "Shipping State/Province","Shipping State/Province",module,Magento_SalesRule
@@ -11951,7 +11846,6 @@ Usage limit enforced for logged in customers only.,module,Magento_SalesRule
 ",module,Magento_SalesRule
 "Uses per Customer","Uses per Customer",module,Magento_SalesRule
 "From","From",module,Magento_SalesRule
-"To","To",module,Magento_SalesRule
 "Public In RSS Feed","Public In RSS Feed",module,Magento_SalesRule
 "Apply","Apply",module,Magento_SalesRule
 "Discount Amount","Discount Amount",module,Magento_SalesRule
@@ -12019,7 +11913,6 @@ Usage limit enforced for logged in customers only.,module,Magento_SalesRule
 "No","No",module,Magento_ScalableInventory
 "Use Config Settings","Use Config Settings",module,Magento_ScalableInventory
 "[GLOBAL]","[GLOBAL]",module,Magento_ScalableInventory
-"Qty","Qty",module,Magento_ScalableInventory
 "Out-of-Stock Threshold","Out-of-Stock Threshold",module,Magento_ScalableInventory
 "Minimum Qty Allowed in Shopping Cart","Minimum Qty Allowed in Shopping Cart",module,Magento_ScalableInventory
 "Maximum Qty Allowed in Shopping Cart","Maximum Qty Allowed in Shopping Cart",module,Magento_ScalableInventory
@@ -12427,7 +12320,6 @@ configuring in shared catalogs will not be restricted to customers.",module,Mage
 "Store:","Store:",module,Magento_SharedCatalog
 "Step 2: Set Custom Prices","Step 2: Set Custom Prices",module,Magento_SharedCatalog
 "Step 1: Select Products for Catalog","Step 1: Select Products for Catalog",module,Magento_SharedCatalog
-"Options","Options",module,Magento_SharedCatalog
 "Website:","Website:",module,Magento_SharedCatalog
 "Proceed","Proceed",module,Magento_SharedCatalog
 "Select All","Select All",module,Magento_SharedCatalog
@@ -12523,7 +12415,6 @@ configuring in shared catalogs will not be restricted to customers.",module,Mage
 "Show Packages","Show Packages",module,Magento_Shipping
 "Delivered on:","Delivered on:",module,Magento_Shipping
 "About Your Shipment","About Your Shipment",module,Magento_Shipping
-"Order # %1","Order # %1",module,Magento_Shipping
 "Back to My Orders","Back to My Orders",module,Magento_Shipping
 "View Another Order","View Another Order",module,Magento_Shipping
 "The comment is missing. Enter and try again.","The comment is missing. Enter and try again.",module,Magento_Shipping
@@ -12582,7 +12473,6 @@ configuring in shared catalogs will not be restricted to customers.",module,Mage
 "Product","Product",module,Magento_Shipping
 "Weight","Weight",module,Magento_Shipping
 "Qty Ordered","Qty Ordered",module,Magento_Shipping
-"Qty","Qty",module,Magento_Shipping
 "No detail for number ""%1""","No detail for number ""%1""",module,Magento_Shipping
 "Shipping labels is not available.","Shipping labels is not available.",module,Magento_Shipping
 "Response info is not exist.","Response info is not exist.",module,Magento_Shipping
@@ -12613,7 +12503,6 @@ configuring in shared catalogs will not be restricted to customers.",module,Mage
 "Email Copy of Shipment","Email Copy of Shipment",module,Magento_Shipping
 "Invalid value(s) for Qty to Ship","Invalid value(s) for Qty to Ship",module,Magento_Shipping
 "Select All","Select All",module,Magento_Shipping
-"Product Name","Product Name",module,Magento_Shipping
 "Delete","Delete",module,Magento_Shipping
 "Create Packages","Create Packages",module,Magento_Shipping
 "Cancel","Cancel",module,Magento_Shipping
@@ -13216,7 +13105,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Step 2: Attribute Values","Step 2: Attribute Values",module,Magento_Swatches
 "Select from the following attribute values for this product. Each unique combination of values creates a unique product SKU.","Select from the following attribute values for this product. Each unique combination of values creates a unique product SKU.",module,Magento_Swatches
 "Sort Variations","Sort Variations",module,Magento_Swatches
-"Options","Options",module,Magento_Swatches
 "Select All","Select All",module,Magento_Swatches
 "Deselect All","Deselect All",module,Magento_Swatches
 "Remove Attribute","Remove Attribute",module,Magento_Swatches
@@ -13248,7 +13136,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Inactive","Inactive",module,Magento_TargetRule
 "Apply To","Apply To",module,Magento_TargetRule
 "From","From",module,Magento_TargetRule
-"To","To",module,Magento_TargetRule
 "Result Limit","Result Limit",module,Magento_TargetRule
 "Maximum number of products this rule can apply to (up to 20).","Maximum number of products this rule can apply to (up to 20).",module,Magento_TargetRule
 "Product Rule Information","Product Rule Information",module,Magento_TargetRule
@@ -13369,7 +13256,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Grand Total (Excl.Tax)","Grand Total (Excl.Tax)",module,Magento_Tax
 "Grand Total (Incl.Tax)","Grand Total (Incl.Tax)",module,Magento_Tax
 "Sales","Sales",module,Magento_Tax
-"Tax","Tax",module,Magento_Tax
 "Manage Tax Rates","Manage Tax Rates",module,Magento_Tax
 "New Tax Rate","New Tax Rate",module,Magento_Tax
 "Tax Zones and Rates","Tax Zones and Rates",module,Magento_Tax
@@ -13407,8 +13293,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "You cannot delete this tax class because it is used in existing %1(s).","You cannot delete this tax class because it is used in existing %1(s).",module,Magento_Tax
 "Custom price if available","Custom price if available",module,Magento_Tax
 "Original price only","Original price only",module,Magento_Tax
-"Shipping Address","Shipping Address",module,Magento_Tax
-"Billing Address","Billing Address",module,Magento_Tax
 "Shipping Origin","Shipping Origin",module,Magento_Tax
 "No (price without tax)","No (price without tax)",module,Magento_Tax
 "Yes (only price with tax)","Yes (only price with tax)",module,Magento_Tax
@@ -13774,7 +13658,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Show more","Show more",module,Magento_Ui
 "Previous","Previous",module,Magento_Ui
 "Close","Close",module,Magento_Ui
-"Options","Options",module,Magento_Ui
 "Assign","Assign",module,Magento_Ui
 "Save View As...","Save View As...",module,Magento_Ui
 "Submit","Submit",module,Magento_Ui
@@ -13809,7 +13692,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "Yes","Yes",module,Magento_Ui
 "No","No",module,Magento_Ui
 "Done","Done",module,Magento_Ui
-"options","options",module,Magento_Ui
 "Select...","Select...",module,Magento_Ui
 "Selected","Selected",module,Magento_Ui
 "Entity with ID: %s doesn't exist","Entity with ID: %s doesn't exist",module,Magento_Ui
@@ -13826,7 +13708,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "You have successfully saved your edits.","You have successfully saved your edits.",module,Magento_Ui
 "There are {placeholder} messages requires your attention.","There are {placeholder} messages requires your attention.",module,Magento_Ui
 "from","from",module,Magento_Ui
-"to","to",module,Magento_Ui
 "You haven't selected any items!","You haven't selected any items!",module,Magento_Ui
 "Search by keyword","Search by keyword",module,Magento_Ui
 "Keyword","Keyword",module,Magento_Ui
@@ -14572,7 +14453,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Disc","Disc",module,Magento_VersionsCms
 "Square","Square",module,Magento_VersionsCms
 "Unordered","Unordered",module,Magento_VersionsCms
-"Ordered","Ordered",module,Magento_VersionsCms
 "Use Parent","Use Parent",module,Magento_VersionsCms
 "Yes","Yes",module,Magento_VersionsCms
 "This page cannot be assigned to node, because a node or page with the same URL Key already exists in this tree part.","This page cannot be assigned to node, because a node or page with the same URL Key already exists in this tree part.",module,Magento_VersionsCms
@@ -14768,7 +14648,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "frontend_label","frontend_label",module,Magento_Weee
 "Fixed Product Tax","Fixed Product Tax",module,Magento_Weee
 "Country/State","Country/State",module,Magento_Weee
-"Tax","Tax",module,Magento_Weee
 "Website","Website",module,Magento_Weee
 "Action","Action",module,Magento_Weee
 "Excl. Tax","Excl. Tax",module,Magento_Weee
@@ -14942,7 +14821,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Move to Wishlist","Move to Wishlist",module,Magento_Wishlist
 "Add to Wish List","Add to Wish List",module,Magento_Wishlist
 "View Product","View Product",module,Magento_Wishlist
-"Qty","Qty",module,Magento_Wishlist
 "Add to Cart","Add to Cart",module,Magento_Wishlist
 "Availability","Availability",module,Magento_Wishlist
 "In stock","In stock",module,Magento_Wishlist
@@ -14988,7 +14866,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Display Wish List Summary","Display Wish List Summary",module,Magento_Wishlist
 "Enable RSS","Enable RSS",module,Magento_Wishlist
 "No Items Found","No Items Found",module,Magento_Wishlist
-"Product Name","Product Name",module,Magento_Wishlist
 "User Description","User Description",module,Magento_Wishlist
 "Quantity","Quantity",module,Magento_Wishlist
 "Add Locale","Add Locale",module,Magento_Wishlist
@@ -15371,7 +15248,7 @@ Main Address,ناونیشانی سه‌ره‌كی
 You have no main shipping address in your address book.,تو ناونیشانی ناونیشانی ناونیشانی سەرەکیت نییە لە دەقەی ناونیشانەکانت هەیە.
 Contact number and new number cannot be same,لا يمكن أن يكون رقم الاتصال والرقم الجديد متشابهين
 You already have an account with us. Please Sign in to continue proceed at checkout.,لێدوان ئێوەیت هەیە له‌م کۆمپانیایه‌دا. تکایه‌ تایبه‌ت له‌چوونه‌ ژووره‌وه‌ بکه‌ بۆ پەرەی جەرگه‌ له‌سه‌رخۆشبوون.
-Edit Email Address,تحرير عنوان البريد الإلكتروني
+Edit Email Address,دەستکاریکردنی ئیمەیڵ
 Marketplace Become Seller,بازرگان بوون له‌ بازار
 " seconds "," چرکە "
 Cancle,لابەردن
@@ -15386,7 +15263,7 @@ Save Password,پاسوورد پاشکەوت بکە
 Add to Cart,زیادکردن بۆ سەبەتە خرید
 The shipping method is missing. Select the shipping method and try again.The shipping method is missing. Select the shipping method and try again.,طريقة الشحن مفقودة. حدد طريقة الشحن وحاول مرة أخرى.
 Mobile Number you entered is already Associated with Another User!,ژمارەی مۆبایلەکەت پێشتر بە بەکارهێنانی کاریاندا هەڵەیە!
-Terms and Conditions,بەند و مەرجەکان
+Terms and Conditions,بەند و مەرجەکانی
 Do You Want To Become A Seller / Vendor?,دەتەوێت وەرزبوونەوە بەڕێوەبەر / فرۆشیار بیت؟
 No,نەخێر
 Profile Information,زانیاری پرۆفایل
@@ -15557,8 +15434,8 @@ Enter Mobile Number or Email,ژمارەی مۆبایل یان ئیمەیڵ دا�
 Vendor Profile Registration,تۆمارکردنی پرۆفایلی فرۆشیار
 Public Profile Registration,تۆمارکردنی پرۆفایلی گشتی
 Please Select a Profile Type Registration,تکایە جۆری تۆمارکردنی پرۆفایل دیاریبکە
-You need to agree Asiacell's Terms and Conditions,پێویستە ڕەزامەندی بۆ بەند و مەرجەکانی ئاسیاسێڵ نیشانبدەیت
-I agree with AsiaCell,من هاوڕام لەگەڵ ئاسیاسێڵ
+You need to agree Asiacell's Terms and Conditions,پێویستە ڕازی بیت بە بەند و مەرجەکانی ئاسیاسێڵەوە
+I agree with AsiaCell,ڕازیم ئاسیاسێڵ
 Enter your mobile number or email to continue,ژمارەی مۆبایلەکەت یان ئیمەیڵەکەت داخڵ بکە بۆ بەردەوامبوون
 Enter a valid mobile number to continue,ژمارە مۆبایلێکی دروست داخڵ بکە بۆ بەردەوامبوون
 Send OTP,ناردنی وشەی نهێنی OTP
@@ -15673,7 +15550,7 @@ Back,گەڕانەوە
 Class Name,ناوی گرووپ
 SIM Full Price,SIM پارەی تۆماری
 Discount Code,کۆدی بەرەوپێشاندن
-Remaining Amount,ژمارەی باشوور
+Remaining Amount,بڕە پارەی ماوە
 Discount In Percentage,کێشەی خەریکی لە دابەشکراو
 Number Price,ژمارەی نرخ
 Select Delivery Shop,دوکانی ئەرزی نیشان بکە
@@ -15750,7 +15627,7 @@ Street Address,ناونیشانی کۆچ
 State/Province,پارێزگا / ھەرێمە
 region,ناوچە / هەرێمە
 Zip/Postal Code,کۆدی پۆستی
-Save Address,حفظ العنوان
+Save Address,سەیڤکردنی ناونیشان
 Edit Address,چاکسازی ناونیشان
 Sim Number Digits Length should be 10,ژمارەی سیم بۆ ژمارەی ڕق بە 10 ئاریشە.
 This is a required field,ئەمە خشتەیەکی پێویستییە.
@@ -15773,7 +15650,6 @@ Brand,برەند
 "Jot us a note and we’ll get back to you as quickly as possible."
 "Name","اسم"
 "Email","البريد الإلكتروني"
-"Phone Number","رقم الهاتف"
 "What’s on your mind?","ما الذي يجول ببالك؟"
 "Submit","إرسال"
 "Write Us","پیام بنووس"
@@ -15792,7 +15668,7 @@ Brand,برەند
 "card","كارت"
 "Address Information","زانیاری ناونیشان"
 "Please select a region, state or province.","تكايه‌ هه‌ره‌مونه‌ت ، پارێزگا یان ولایەت هه‌ڵبژێره"
-"You have no items in your shopping cart.","توانی خرید کردنی تەنیا نییە لە سەوزی خریدار."
+"You have no items in your shopping cart.","هیچ کاڵایەکەت نییە لە سەبەتەی بازاڕکردندا"
 "Click <a href=""%1"">here</a> to continue shopping.","<a href=""%1"">کلیک لێرە</a> بۆ پشتیوانی کڕین جۆر ببە."
 "Something went wrong. Please try again later.","چیچیشتیک هه‌یه‌. تکایه‌ دووباره‌ هه‌وڵ ده‌به‌شیت."
 "Your selected number (%1) already locked. Please select other numbers.","ژمارەی هەڵبژراوت (%1) پێشتر قفل کراوە. تکایە ژمارەکانی تر هەڵبژێرە."
@@ -15939,7 +15815,7 @@ Computer,کۆمپیوتەر
 "Format","شێوە"
 "Purpose","مەبەست"
 "brands","براندەکان"
-"Civil ID/Passport","سڤيل / گه‌ڤاره‌ سه‌ير"
+"Civil ID/Passport","ناسنامەی باری شارستانیی/پاسپۆرت"
 "LAUNCHED !!! PRE ORDER","ئاراستەی !!! پێشخستنی پێشخراو"
 "Share your details","زانیاریەکانی خۆت بڕوانە"
 "Select the Product","کاچێک هەڵبژێرە"
@@ -15962,8 +15838,10 @@ Cash On Delivery,پارەدان لەکاتی گەیاندن
 "Shopping Options","هەڵبژاردنەکانی خۆپەر"
 "Search results for: '%1'","ئەنجامەکانی گەڕان بۆ: '%1'"
 "No Result(s) found.","هیچ گوێیه‌ك پێناسه‌ نه‌دۆزرایه‌وه."
-"Grand Total","سه‌رجه‌مه"
-"Subtotal","سه‌رجه‌مۆر"
+"Grand Total","کۆی گشتی"
+"grand total","کۆی گشتی"
+"Subtotal","کۆی گشتی"
+"subtotal","کۆی گشتی"
 "Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
 "Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
 "Category","جۆر"
@@ -16013,7 +15891,6 @@ Pay Now,ئێستا پارە بدە
 Pay Later,دواتر پارە بدە
 "Ship To:","گەیاندن بۆ :"
 Ship to,گەیاندن بۆ
-You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
 I agree with Asiacell's Terms & Conditions.,"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
 "Total:","کۆی گشتی :"
 Total,کۆی گشتی
@@ -16022,3 +15899,41 @@ Select Shop,ناوەندی فرۆشتن هەڵبژێرە
 "Remaining","پارەی ماوە"
 ORDER SUMMARY,پوختەی داواکاری
 "I agree with Asiacell&#039;s Terms &amp; Conditions.",	"ڕازیم بەند و مەرجەکانی ئاسیاسێڵ"
+"Billing Address","ناونیشانی پسووڵە"
+"Order # %1","داواکاری # %1"
+"<span class=""label"">Order Date:</span> %1","<span class=""label""> بەرواری داواکردن:</span> %1"
+"Shipping Method",رووداوی ناردن
+"<address>Home Delivery</address>","گەیاندن بۆماڵەوە"
+Cash On Delivery,پارەدان لە کاتی گەیاندن
+Print Order,ڕاکێشانی داواکاری
+Reorder,دووبارە داواکردنەوە
+Please enter your email address below to receive a password reset link.,تکایە ئیمەیڵەکەت لە خوارەوە داخڵ بکە بۆ ئەوەی لینیکی دانانەوەی پاسوۆردت پێ بگات.
+Reset my password,دانانەوەی پاسۆرد
+"To","بۆ"
+"to","بۆ"
+Select payment method,شێوازی پارەدان دەستنیشان بکە
+"Options","بژاردەکان"
+"options","بژاردەکان"
+"Tax","باج"
+upload document required.,ئەپلۆدکردنی دۆکیومێنتی داواکراو
+Store Name - ,"ناوی فرۆشگا -"
+Print Invoice,ڕاکێشانی پسووڵە
+"Shipping Address","ناونیشانی گەیاندن"
+Ordered,ئۆردەر
+ordered,ئۆردەر
+Config Product Id,ڕێکخستنی ناسنامەی کاڵا
+Sim Type,جۆری سیم کارت
+"Shipping & Handling","گەیاندن و چارەسەرکردن"
+Order Information,زانیاری ئۆردەرەکە
+Regular-Normal,‌هێڵی ئاسایی
+"Qty","دانە"
+"Class Id","هاوپۆلی ژمارە"
+Sim Cat Id,هاوپۆلی SIM ژمارە
+You are eligible to use,تۆ مافی بەکارهێنانی ... هەیە
+Online Recharge/Pay Bill,پڕکردنەوە بە ئۆنلاین/ پارەدانی پسووڵە
+"<address>Storepickup</address>","وەرگرتنی لەناوەندی فرۆشتن"
+"canceled","داخستن"
+"No Payment Information Required","هیچ زانیاری پارێزگاکراو نیشان نەدراوە"
+"Edit item parameters","دەستکاریکردن/گۆڕین"
+"Customer Name - ","ناوی پێشکه‌وتنه‌ر -"
+"Delivery Method - ","پێشکه‌وتن - "
