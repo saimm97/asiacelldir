@@ -97,7 +97,7 @@ class Validateotp extends Action
     {
          $otp = $this->getRequest()->getPost('user_otp'); 
          $mobile_number = $this->getRequest()->getPost('mobile_number');
-         $country_code = $this->getRequest()->getPost('country_code'); 
+         $country_code = $this->getRequest()->getPost('country_code');  
          $is_vendor= $this->getRequest()->getPost('vendor'); 
          $cmobile_number =  $mobile_number;
          $websiteId = (int)$this->storeManager->getWebsite()->getId();
