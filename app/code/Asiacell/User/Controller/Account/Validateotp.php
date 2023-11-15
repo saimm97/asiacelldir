@@ -120,6 +120,7 @@ class Validateotp extends Action
                                 }
                                $customer->loadByEmail($coll['email']);
                                $this->otpExpire($customer); 
+							   $this->UnBlockCustomerLogin($cmobile_number);
                             }
                                 $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
                             } catch (\Exception $e) {
@@ -241,6 +242,17 @@ class Validateotp extends Action
             $updatedCustomer->save();
 
     }
+	
+	public function UnBlockCustomerLogin($mobilenumber){
+		$connection = $this->resourceConnection->getConnection();
+        // $table is table name
+		if($mobilenumber == ''){
+				$tableName = $connection->getTableName('check_otp');
+				$sql = "delete from " . $tableName . " where mobile_numer like '%".$mobilenumber."%' ";
+				$connection->query($sql);
+		}
+	}
+	
     public function checkotplimit($mobilenumber, $password)
     { 
         $connection = $this->resourceConnection->getConnection();
@@ -276,7 +288,7 @@ class Validateotp extends Action
         $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at, now()) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp_type = 'verify' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
         $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
-        if(count($result) > 4 && $firstLimit < 60){
+        if(count($result) > 10 && $firstLimit < 60){
             $message = __("Exceeded otp sent limit");
             return $jsonArray = ['error' => $message];
         }
