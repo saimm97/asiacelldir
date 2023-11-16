@@ -118,13 +118,22 @@ endif;
                            data-validate="{required:true}">
                     <label for="lastname" class="label"><span><?= $escaper->escapeHtml(__('LAST NAME')) ?></span></label>
                 </div>
-
+                <?php
+                if ($customerLoggedIn) {
+                    $email = $customerData->getEmail();
+                    if (strpos($email, 'asiacell.com')) {
+                        $email ='';
+                    }
+                } else {
+                    $email ='';
+                }
+                ?>
                 <div class="field required form-floating email-container">
                     <input type="email"
                            name="email"
                            autocomplete="email"
                            id="email_address"
-                           value="<?= $customerLoggedIn ? $customerData->getEmail() : '' ?>"
+                           value="<?= $email?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
                            class="input-text form-control"
                            data-mage-init='{"mage/trim-input":{}}'
