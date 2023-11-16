@@ -60,7 +60,8 @@ if ($checkForLabel == 'number') {
                                 $checkForLabel != 'verification level' &&
                                 $checkForLabel != 'additional sim numbers' &&
                                 $checkForLabel != 'sim cat id' &&
-                                $checkForLabel != 'class id'
+                                $checkForLabel != 'class id' &&
+                                $checkForLabel != 'number price'
                             ) {
 								if($checkForLabel != 'number' || ($checkForLabel == 'number')){
                             ?>
@@ -71,7 +72,7 @@ if ($checkForLabel == 'number') {
                                         <!-- $block->escapeHtml($_formatedOptionValue['full_view']) -->
                                         <?= html_entity_decode($block->escapeHtml($_formatedOptionValue['full_view'])) ?>
                                     <?php else : ?>
-                                        <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price') { ?>
+                                        <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee') { ?>
                                             <?= $priceHelper->currency($_formatedOptionValue['value'], true, false); ?>
                                        <?php }else{ ?>
                                         <?= $block->escapeHtml(__($_formatedOptionValue['value'], ['span', 'a'])); ?>
