@@ -110,6 +110,7 @@ endif;
                 <div class="field field-name-lastname required form-floating">
                     <input type="text"
                            name="lastname"
+                           required="true"
                            autocomplete="lastname"
                            id="lastname"
                            value="<?= $customerLastName ?>"
@@ -132,6 +133,7 @@ endif;
                     <input type="email"
                            name="email"
                            autocomplete="email"
+                           required="true"
                            id="email_address"
                            value="<?= $email?>"
                            title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
