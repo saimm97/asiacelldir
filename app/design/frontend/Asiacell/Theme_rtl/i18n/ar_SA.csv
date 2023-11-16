@@ -3115,7 +3115,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "Method Title","Method Title",module,Magento_Checkout
 "Carrier Title","Carrier Title",module,Magento_Checkout
 "edit","تعديل",module,Magento_Checkout
-"New Address","عنوان جديد",module,Magento_Checkout
 "Shipping Methods","Shipping Methods",module,Magento_Checkout
 "Next","Next",module,Magento_Checkout
 "Sorry, no quotes are available for this order at this time","Sorry, no quotes are available for this order at this time",module,Magento_Checkout
@@ -6555,7 +6554,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "[WEBSITE]","[الموقع]",module,Magento_GiftRegistry
 "[STORE VIEW]","[عرض المتجر]",module,Magento_GiftRegistry
 "None","لا شئ",module,Magento_GiftRegistry
-"New Address","عنوان جديد",module,Magento_GiftRegistry
 "Edit Gift Registry","تعديل قائمة الهدايا",module,Magento_GiftRegistry
 "Create Gift Registry","انشاء قائمة هدايا",module,Magento_GiftRegistry
 "State/Province","ولاية/محافظة",module,Magento_GiftRegistry
@@ -8295,7 +8293,6 @@ You can set a new expiration date if you wish.",module,Magento_NegotiableQuote
 " and update the shipping address."," and update the shipping address.",module,Magento_NegotiableQuote
 "The shipping address specified on the quote was deleted from your Address Book. ","The shipping address specified on the quote was deleted from your Address Book. ",module,Magento_NegotiableQuote
 "To proceed with the checkout, update the shipping address.","To proceed with the checkout, update the shipping address.",module,Magento_NegotiableQuote
-"New Address","New Address",module,Magento_NegotiableQuote
 "Your shipping address is locked. To change your shipping address, go ","Your shipping address is locked. To change your shipping address, go ",module,Magento_NegotiableQuote
 "Shipping Methods","Shipping Methods",module,Magento_NegotiableQuote
 "Next","Next",module,Magento_NegotiableQuote
@@ -15895,7 +15892,6 @@ Select Profile,اختر الملف الشخصي
 "Your selected number (%1) has been unlocked and removed from the cart.","تم إلغاء قفل رقمك المختار (%1) وإزالته من العربة."
 "Item(s) Price","سعر العنصر/العناصر"
 "Select Store","تحديد المتجر"
-You already locked this vanity number,أنت بالفعل قفل هذا الرقم الغرور
 "Prepaid Sim","خط الدفع المسبق"
 "Elite Postpaid Sim","خط ELITE للدفع الآجل"
 "Sim Swap","تبديل الشريحة"
@@ -15983,3 +15979,7 @@ No Payment Information Required,لا توجد معلومات الدفع المط
 "Edit item parameters","تعديل العنصر"
 "Customer Name - ","اسم العميل -"
 "Delivery Method - ","طريقة التسليم -"
+You already locked this vanity number,عزيز المشترك لقد قمت مسبقاً بحجز هذا الرقم المميز
+Select payment method,يرجى إختيار طريقة الدفع
+Your Order Placed Successfully And Order Message will be sent soon,تم تقديم طلبك بنجاح. وسيتم إرسال رسالة خاصة بالطلب قريبًا.
+"New Address","عنوان جديد"
