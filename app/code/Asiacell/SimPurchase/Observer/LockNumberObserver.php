@@ -87,6 +87,7 @@ class LockNumberObserver implements ObserverInterface
             && (isset($data['number']) &&  trim($data['number']) !== '')
             && (
                 (isset($data['number_price']) && trim($data['number_price']) !== '')
+                || (isset($data['sim_type']) && trim($data['sim_type']['value']) != '')
                 || (isset($data['reservation_price']) && trim($data['reservation_price']) !== '')
             )
         ) {

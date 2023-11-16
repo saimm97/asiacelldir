@@ -110,6 +110,7 @@ class UnlockNumberObserver implements ObserverInterface
             && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
             && (
                 (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) != '')
+                || (isset($data['sim_type']) && trim($data['sim_type']['value']) != '')
                 || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
             )
         ) {
