@@ -38,5 +38,6 @@
                 </arguments>
             </block>
         </referenceContainer>
+        <referenceBlock name="sidebar.main" remove="true"/>
     </body>
 </page>
