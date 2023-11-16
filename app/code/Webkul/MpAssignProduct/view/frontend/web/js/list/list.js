@@ -30,7 +30,8 @@ define([
                         var productLink = $(this).parents('.product-item').find(".product-item-link").attr("href");
                         var formData = $(this).parents('form[data-role="tocart-form"]').serializeArray();
                         var ajaxUrl = $(this).parents('form[data-role="tocart-form"]').attr('action');
-                        if (typeof (assignInfo[productLink]['stock']) !== undefined) {
+						console.log(assignInfo[productLink]);
+                        if (assignInfo[productLink]['stock']) {
                             $(currentObj).addClass('disabled');
                             $(currentObj).children('span').html($.mage.__('Adding...'));
                             var jsonData = {};
@@ -63,7 +64,7 @@ define([
                     });
                     $(".products ol.product-items > li.product-item").each(function () {
 						
-						var OrgProdHref = $(this).find(".product-item-link").attr("href").split('?csrt');
+						var OrgProdHref = $(this).find(".product-item-link").attr("href").split('?');
 						if(OrgProdHref.length > 0){
 							$(this).find(".product-item-link").attr("href", OrgProdHref[0]);
 							var productLink = OrgProdHref[0];
