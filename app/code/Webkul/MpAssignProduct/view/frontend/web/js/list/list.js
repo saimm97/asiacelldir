@@ -30,7 +30,7 @@ define([
                         var productLink = $(this).parents('.product-item').find(".product-item-link").attr("href");
                         var formData = $(this).parents('form[data-role="tocart-form"]').serializeArray();
                         var ajaxUrl = $(this).parents('form[data-role="tocart-form"]').attr('action');
-                        if (assignInfo[productLink]['stock']) {
+                        if (typeof (assignInfo[productLink]['stock']) !== undefined) {
                             $(currentObj).addClass('disabled');
                             $(currentObj).children('span').html($.mage.__('Adding...'));
                             var jsonData = {};
@@ -62,7 +62,15 @@ define([
                         }
                     });
                     $(".products ol.product-items > li.product-item").each(function () {
-                        var productLink = $(this).find(".product-item-link").attr("href");
+						
+						var OrgProdHref = $(this).find(".product-item-link").attr("href").split('?csrt');
+						if(OrgProdHref.length > 0){
+							$(this).find(".product-item-link").attr("href", OrgProdHref[0]);
+							var productLink = OrgProdHref[0];
+						}else{
+							var productLink = $(this).find(".product-item-link").attr("href");
+						}
+						
                         if (assignInfo[productLink]["minPrice"] != 0) {
                             $(this).find(".price-container .price").html(assignInfo[productLink]["minPrice"]);
                         }
