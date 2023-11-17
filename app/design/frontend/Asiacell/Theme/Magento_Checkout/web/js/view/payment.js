@@ -52,8 +52,8 @@ define([
                             if (m == 'selected_number_reserve') {
                                 isReservation = true;
                             }
-                            if (m == 'sim_payment_type') {
-                                if (n.value == 'pay from balance') {
+                            if (m == 'sim_payment_option_type') {
+                                if (n.value == '2') {
                                     isCash = true;
                                 }
                             }
@@ -61,7 +61,7 @@ define([
                     });
 
                     if (isReservation && isCash) {
-                        if (paymentMethod.method === 'cashondelivery') {
+                        if (paymentMethod.method == 'cashondelivery') {
                             paymentMethod.title = $.mage.__('Pay From Balance');
                         }
                     }

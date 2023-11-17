@@ -279,6 +279,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                     <input type="hidden" class="user-prepaid-option-full-price" name="user-prepaid-option-full-price" value='' />
                                     <input type="hidden" class="user-prepaid-option-secreate-price" name="user-prepaid-option-secreate-price" value='' />
                                     <input type="hidden" class="user-prepaid-payment" name="user-prepaid-payment" value='' />
+                                    <input type="hidden" class="user-prepaid-payment-type" name="user-prepaid-payment-type" value='' />
 
                                     <div class="number-search-container row mb-5 justify-content-center">
                                         <div class="search_number_title"><?= $block->escapeHtml(__('Search numbers')) ?></div>
@@ -329,12 +330,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                             <div class="payment_method_title buy_option_title"><?= $block->escapeHtml(__('Payment Method')) ?></div>
                                             <div class="radio_options">
                                                 <div class="poption ccard">
-                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Card')) ?>" />
+                                                    <input type="radio" id="card_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Card')) ?>" payment-option="1" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Credit Card')) ?></label>
                                                 </div>
                                                 <div class="poption cash">
-                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Pay From Balance')) ?>" />
+                                                    <input type="radio" id="cash_opt" name="payment_option_val" class="payment_option_val" value="<?= $block->escapeHtml(__('Pay From Balance')) ?>" payment-option="2" />
                                                     <span class="checkmark"></span>
                                                     <label><?= $block->escapeHtml(__('Pay From Balance')) ?></label>
                                                 </div>
@@ -631,7 +632,11 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     }else{
                         rechargeUrl = 'https://www.asiacell.com/en/e-voucher';
                     }
-                    window.open(rechargeUrl, '_blank');
+					 if ($(window).width() > 767) {
+						 window.open(rechargeUrl, '_blank');
+					 }else{
+						 window.location.href = rechargeUrl;
+					 }
                 }else{
                     var productUrl = '<?php echo $block->getBaseUrl() ?>' + sku + '.html';
                     window.location.href = productUrl;
@@ -1021,6 +1026,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 $(this).find('.payment_option_val').prop("checked", 1);
                 var selectedOpt = $('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-prepaid-payment').val(selectedOpt.toLowerCase());
+                var selectedOptType = $('.spcat_content.tab-active').find(".payment_method input[name='payment_option_val']:checked").attr('payment-option');
+                $(this).closest('.spcat_content.tab-active').find('.create_own_number_container').find('.user-prepaid-payment-type').val(selectedOptType);
             });
             $(document).on('click','.select_number_container .owl-item',function(){
                 setTimeout(function(){
@@ -1167,6 +1174,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
             var paytype = $('.spcat_content.tab-active').find('.user-prepaid-payment').val();
+            var payoptiontype = $('.spcat_content.tab-active').find('.user-prepaid-payment-type').val();
             var simClassId = $('.spcat_content.tab-active').find(".user-sim-classid").val();
             var simClassName = $('.spcat_content.tab-active').find(".user-sim-classname").val();
             postData.push(
@@ -1181,6 +1189,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 { name: 'sim_class_id', value: simClassId },
                 { name: 'sim_class_name', value: simClassName },
                 { name: 'pay_type', value: paytype },
+                { name: 'pay_option_type', value: payoptiontype },
                 { name: 'full_price', value: selNumberFullPrice },
                 { name: 'product_session_id', value: selNumberSecreatePrice }
             );
