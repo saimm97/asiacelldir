@@ -270,12 +270,13 @@
                                 $checkForLabel != 'verification level' &&
                                 $checkForLabel != 'additional sim numbers' &&
                                 $checkForLabel != 'sim cat id' &&
-                                $checkForLabel != 'class id'): ?>
+                                $checkForLabel != 'class id' &&
+                                $checkForLabel != 'number price'): ?>
                                     <strong class="option-label">
                                         <?= $block->escapeHtml(__($option['label'])) ?>
                                     </strong>
                                     <span class="option-value">
-                                        <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee' || $checkForLabel == 'number price'): ?>
+                                        <?php if ($checkForLabel == 'sim full price' || $checkForLabel == 'reservation fee'): ?>
                                             <?= $priceHelper->currency($option['value'], true, false); ?>
                                         <?php else: ?>
                                             <?= $block->escapeHtml(__($option['value'])); ?>

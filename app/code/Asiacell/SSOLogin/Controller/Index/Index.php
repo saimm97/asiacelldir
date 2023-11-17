@@ -80,10 +80,10 @@ class Index extends \Magento\Framework\App\Action\Action
         $params = $this->getRequest()->getParams();
         $argument = array();
         if (isset($params['lang']) && $params['lang'] != '') {
-            $argument = array('lang' => $params['lang']);
+            $argument['lang'] = $params['lang'];
         }
         if (isset($params['theme']) && $params['theme'] != '') {
-            $argument = array('theme' => $params['theme']);
+            $argument['theme'] = $params['theme'];
         }
         try {
             if (!empty($params)) {
