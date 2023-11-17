@@ -77,8 +77,10 @@ class SetPlanOptions implements ObserverInterface
             $selectedNumberClassName = isset($reqeustPost['sim_class_name']) ? $reqeustPost['sim_class_name'] : '';
             if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
                 $paymentType = isset($reqeustPost['pay_type']) ? $reqeustPost['pay_type'] : '';
+                $paymentOptionType = isset($reqeustPost['pay_option_type']) ? $reqeustPost['pay_option_type'] : '';
             } else {
                 $paymentType = '';
+                $paymentOptionType = '';
             }
             
             $quote = $observer->getQuote();
@@ -163,6 +165,12 @@ class SetPlanOptions implements ObserverInterface
                             $additionalOptions['sim_payment_type'] = [
                                 'label' => 'Payment Method',
                                 'value' => $paymentType
+                            ];
+                        }
+                        if ($paymentOptionType != '') {
+                            $additionalOptions['sim_payment_option_type'] = [
+                                'label' => 'Payment Method Type',
+                                'value' => $paymentOptionType
                             ];
                         }
                         if (count($additionalOptions) > 0) {

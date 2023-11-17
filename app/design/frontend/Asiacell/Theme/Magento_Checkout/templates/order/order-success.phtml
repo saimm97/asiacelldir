@@ -271,7 +271,8 @@
                                 $checkForLabel != 'additional sim numbers' &&
                                 $checkForLabel != 'sim cat id' &&
                                 $checkForLabel != 'class id' &&
-                                $checkForLabel != 'number price'): ?>
+                                $checkForLabel != 'number price' && 
+                                $checkForLabel != 'payment method type'): ?>
                                     <strong class="option-label">
                                         <?= $block->escapeHtml(__($option['label'])) ?>
                                     </strong>
