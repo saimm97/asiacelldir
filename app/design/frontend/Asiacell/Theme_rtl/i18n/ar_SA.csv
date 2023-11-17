@@ -10731,7 +10731,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Comment Text","نص التعليق",module,Magento_Rma
 "Notify Customer by Email","إبلغ العميل بالبريد الإلكتروني",module,Magento_Rma
 "Visible on Storefront","Visible on Storefront",module,Magento_Rma
-"Customer Service","خدمة العملاء",module,Magento_Rma
 "Notified","اشعار",module,Magento_Rma
 "Not Notified","Not Notified",module,Magento_Rma
 "Return Address","Return Address",module,Magento_Rma
@@ -15352,7 +15351,6 @@ Promotions,عروض ترويجية
 Recently viewed,تمت مشاهدته مؤخرًا
 Compare products list,قائمة مقارنة المنتجات
 Recently added,تمت الإضافة مؤخرًا
-Customer Service,خدمة العملاء
 Sitemap,خريطة الموقع
 Track your order,تتبع طلبك
 Help,مساعدة
@@ -15985,3 +15983,4 @@ Your Order Placed Successfully And Order Message will be sent soon,تم تقدي
 "New Address","عنوان جديد"
 OTP has been sent again. Please Enter the OTP.,	تم إرسال رمز الـ OTP مرة أخرى. یرجی إدخال رمز الـ OTP
 Prepaid sim,خط الدفع المسبق
+Customer Service,خدمة المشتركين

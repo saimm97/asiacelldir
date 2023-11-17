@@ -10690,7 +10690,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Items Return Requested For","Items Return Requested For",module,Magento_Rma
 "Request Qty","Request Qty",module,Magento_Rma
 "Hide Details","Hide Details",module,Magento_Rma
-"Show Details","Show Details",module,Magento_Rma
 "Questions and Answers","Questions and Answers",module,Magento_Rma
 "Questions","Questions",module,Magento_Rma
 "Answers","Answers",module,Magento_Rma
@@ -15278,7 +15277,6 @@ We can't find products matching the selection.,.مەتوانین كاڵا يەك
 All Products,هەموو بەرهەمەکان
 Zero is not allowed at the beginning.,مصرف کردنی سفرۆک لە پێشووند ناچار
 Please enter a number like this 7xxxxxx,7xxxxxx تکایە ژمارەیەک بنووسەوە وەرەنامەکە بکەوە
-Swap Amount,لەبەرزکردنی بڕۆ
 Details,وردەکاری
 Alert: No message defined for %s,	ئاگاداری: هیچ پەیامێک پێناسە نەکراوە بۆ ٪s
 Backup options,بژاردەکانی کۆپی یەدەک
@@ -15531,7 +15529,6 @@ Wrong Details,ووردەکاری هەڵە
 Per Month,مانگانە
 Select number,ژمارەکە دیاریبکە
 Add to bag,بیخەرە ناو جانتاکە
-Show Details,پیشاندانی دیتاڵەکان
 Login,چوونەژوورەوە
 Verification PIN sent to :,کۆدی دڵنیابوونەوە بۆ :
 Enter the PIN:,کۆد بنووسە:
@@ -15937,3 +15934,6 @@ Select payment method,تکایە شێوازی پارەدان هەڵبژێرە.
 Your Order Placed Successfully And Order Message will be sent soon,داواکارییەکەت بەسەرکەوتوویی پێشکەشکرا.بەمزووانە نامەیەکت لەسەر داواکارییەکەت پێدەگات.
 New Address,ناونیشانی نوێ زیاد بکە
 OTP has been sent again. Please Enter the OTP.,جارێکی تر کۆدی OTP نێردرایەوە. تکایە کۆدی OTP یەکە داخڵ بکە
+GB,گێگابایت
+Swap Amount,نرخی گۆڕین
+Show Details,زانیاری زیاتر
