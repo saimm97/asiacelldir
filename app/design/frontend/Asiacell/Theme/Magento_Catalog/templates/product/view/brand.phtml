@@ -22,3 +22,21 @@ $brand = $_product->getData('brand');
 <script>
     LOCALE='en-US';
 </script>
+<?php
+$productListBlock = $block->getLayout()->createBlock(\Webkul\MpAssignProduct\Block\Product\Products::class);
+$BreadcrumbsStr = $productListBlock->getBreadcrumbs();
+?>
+<script>
+var BreadHtmlStr = '<?php echo $BreadcrumbsStr;?>';
+require(['jquery', 'jquery/ui'], function($){
+  jQuery(document).ready( function() {
+   var BreadHtmlStr = '<?php echo $BreadcrumbsStr;?>';
+   jQuery('.page-wrapper .breadcrumbs').html(BreadHtmlStr);
+   setTimeout(function() {
+      jQuery('.page-wrapper .breadcrumbs').html(BreadHtmlStr);
+      clearInterval(BreadcumInterval);
+   }, 8000);
+  });
+  var BreadcumInterval = setInterval(function () { jQuery('.page-wrapper .breadcrumbs').html(BreadHtmlStr); }, 500);
+});
+</script> 
