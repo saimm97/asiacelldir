@@ -27,7 +27,13 @@ define([
                     $(".products ol.product-items > li.product-item").on('click', '.action.tocart', function (e) {
                         var currentObj = this;
                         e.preventDefault();
-                        var productLink = $(this).parents('.product-item').find(".product-item-link").attr("href");
+                        var OrgProdHref = $(this).parents('.product-item').find(".product-item-link").attr("href").split('?');
+						if(OrgProdHref.length > 0){
+							$(this).parents('.product-item').find(".product-item-link").attr("href", OrgProdHref[0]);
+							var productLink = OrgProdHref[0];
+						}else{
+							var productLink = $(this).find(".product-item-link").attr("href");
+						}
                         var formData = $(this).parents('form[data-role="tocart-form"]').serializeArray();
                         var ajaxUrl = $(this).parents('form[data-role="tocart-form"]').attr('action');
 						console.log(assignInfo[productLink]);
