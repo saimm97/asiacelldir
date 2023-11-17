@@ -91,6 +91,60 @@ class Products extends \Magento\Framework\View\Element\Template
         return $collection;
     }
 
+    private function getRootCategoryId(): int
+    {
+        $objectManager =  \Magento\Framework\App\ObjectManager::getInstance();        
+        $storeManager = $objectManager->get('\Magento\Store\Model\StoreManagerInterface');
+        return (int) $storeManager->getStore()->getRootCategoryId();
+    }
+
+    public function getBreadcrumbs()
+    {
+        
+        $objectManager =  \Magento\Framework\App\ObjectManager::getInstance();        
+        $storeManager = $objectManager->get('\Magento\Store\Model\StoreManagerInterface');
+        $breadcrumbs = [];
+        $bread_html = "";
+        $home = __('Home');
+        $go_to_home = __('Go to Home Page');
+        $breadcrumbs[] = [
+            'label' => 'Home',
+            'title' => 'Go to Home Page',
+            'link' => $storeManager->getStore()->getBaseUrl()
+        ];
+        $bread_html .= '<ul class="items"><li class="item home"><a href="'.$storeManager->getStore()->getBaseUrl().'" title="'.$go_to_home.'">'.$home.'</a></li>';
+        $product = $this->_coreRegistry->registry('current_product');
+        $categoryCollection = clone $product->getCategoryCollection();
+        $categoryCollection->clear()
+            ->addAttributeToSort('level', $categoryCollection::SORT_ORDER_DESC)
+            ->addAttributeToFilter('path', ['like' => "1/" . $this->getRootCategoryId() . "/%"])
+            ->setPageSize(1);
+
+        $breadcrumbCategories = $categoryCollection->getFirstItem()->getParentCategories();
+        usort($breadcrumbCategories, function ($a, $b) {
+            return strcmp($a->getLevel(), $b->getLevel());
+        });
+        foreach ($breadcrumbCategories as $category) {
+            $breadcrumbs[] = [
+                'label' => $category->getName(),
+                'title' => $category->getName(),
+                'link'  => $category->getUrl()
+            ];
+            $cat_name = $category->getName();
+            $cat_url = $category->getUrl();
+            $bread_html .= '<li class="item home"><a href="'.$cat_url.'" title="'.$cat_name.'">'.$cat_name.'</a></li>';
+        }
+
+        $breadcrumbs[] = [
+            'label' => $product->getName(),
+            'title' => $product->getName(),
+            'link' => ''
+        ];
+        $bread_html .= '<li class="item category11"><strong>'.$product->getName().'</strong></li></ul>';
+      
+        return $bread_html;
+    }
+
     /**
      * @return array $productsArray
      */

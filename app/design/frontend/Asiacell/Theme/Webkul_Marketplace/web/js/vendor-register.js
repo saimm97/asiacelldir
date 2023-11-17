@@ -222,7 +222,13 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
             }
 
         });
-        $(".myinputs").keyup(function () {
+        $(".myinputs").keyup(function (e) {
+            if (e.which === 8) {
+                var currentIndex = $('.myinputs').index(this);
+                if (currentIndex > 0) {
+                    $('.myinputs').eq(currentIndex - 1).focus();
+                }
+            }
             if (this.value.length == this.maxLength) {
                 $(this).next('.myinputs').focus();
             }
