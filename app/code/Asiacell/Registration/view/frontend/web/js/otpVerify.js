@@ -16,7 +16,13 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
         return false;
     });
 
-    $(".otp_verify").keyup(function () {
+    $(".otp_verify").keyup(function (e) {
+        if (e.which === 8) {
+            var currentIndex = $('.otp_verify').index(this);
+            if (currentIndex > 0) {
+                $('.otp_verify').eq(currentIndex - 1).focus();
+            }
+        }
         if(isNumber(this.value)) {
             if (this.value.length == this.maxLength) {
                 $(this).next('.otp_verify').focus();

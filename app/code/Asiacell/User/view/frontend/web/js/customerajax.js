@@ -28,7 +28,7 @@ define([
         $(document).on("keyup", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
-            
+
             if (inputValue.indexOf('@') != -1 || !$.isNumeric(inputValue)) {
                 if(inputValue!='') {
                     $(".number-hint").addClass('d-none')
@@ -207,7 +207,13 @@ define([
             $(".otp-send").hide();
 
         });
-        $(".myinputs").keyup(function () {
+        $(".myinputs").keyup(function (e) {
+            if (e.which === 8) {
+                var currentIndex = $('.myinputs').index(this);
+                if (currentIndex > 0) {
+                    $('.myinputs').eq(currentIndex - 1).focus();
+                }
+            }
             if (this.value.length == this.maxLength) {
                 $(this).next('.myinputs').focus();
             }
@@ -225,7 +231,7 @@ define([
                 data:{emailId:inputValue, pass: pass, loginpopup:loginpopup},
                 success: function(data){
                     console.log(data);
-                    
+
                     if (data.customer== true) {
                         $("#pass-error").html("");
                         $('label#pass-label').css('color', '#999999');
@@ -270,7 +276,7 @@ define([
                 data:{emailId:inputValue},
                 success: function(data){
                     console.log(data);
-                    $('body').trigger('processStop'); 
+                    $('body').trigger('processStop');
                     if (data.customer != true) {
                         $(".display").hide(); $('.error').empty().show().html(data.message).delay(3000).fadeOut(300);
                         if (data.newcustomer == 'true') {
@@ -474,6 +480,8 @@ define([
                 }
             });
          }
+
+
         function validatesOtp(otps) {
             if (ajaxValidate && ajaxValidate.readyState != 4) {
                 ajaxValidate.abort();
