@@ -10,7 +10,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 <?php if (!empty($googleMapsApiKey)) { ?>
 
 <script type="text/javascript">
-    if (document.getElementById('cashondelivery').checked) {
+/*    if (document.getElementById('cashondelivery').checked) {
         document.querySelector('.billing-address-same-as-shipping-block').style.display = 'none';
     }
     function handleCheckboxChange() {
@@ -18,7 +18,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
             document.querySelector('.billing-address-same-as-shipping-block').style.display = 'none';
         }
     }
-    document.getElementById('cashondelivery').addEventListener('change', handleCheckboxChange);
+    document.getElementById('cashondelivery').addEventListener('change', handleCheckboxChange);*/
     require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
 
             // Creating map object

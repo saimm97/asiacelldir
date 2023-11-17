@@ -19,6 +19,13 @@ define([
             var self = this;
             quote.paymentMethod.subscribe(function(paymentMethod) {
                 console.log(paymentMethod);
+            if (paymentMethod.method) {
+                if (paymentMethod.method == 'cashondelivery') {
+                    $('.billing-address-same-as-shipping-block').css('display', 'none');
+                }else{
+                    $('.billing-address-same-as-shipping-block').css('display', 'block');
+                }
+            }
                 self.selectedPaymentMethod(paymentMethod.method);
                 $('#update-custom-total').trigger('click');
             }, null, 'change');
