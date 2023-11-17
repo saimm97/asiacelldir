@@ -631,7 +631,11 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                     }else{
                         rechargeUrl = 'https://www.asiacell.com/en/e-voucher';
                     }
-                    window.open(rechargeUrl, '_blank');
+					 if ($(window).width() > 767) {
+						 window.open(rechargeUrl, '_blank');
+					 }else{
+						 window.location.href = rechargeUrl;
+					 }
                 }else{
                     var productUrl = '<?php echo $block->getBaseUrl() ?>' + sku + '.html';
                     window.location.href = productUrl;
