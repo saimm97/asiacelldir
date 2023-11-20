@@ -221,9 +221,9 @@ class UnlockNumberObserver implements ObserverInterface
                                         $logger->info($responseDataDecoded);
                                         if (isset($responseDataDecoded['resultcode'])) {
                                             if ($responseDataDecoded['resultcode'] == '0') {
-                                                $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
+                                                //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
                                             } else if ($responseDataDecoded['resultcode'] == '2821') {
-                                                $this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
+                                                //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
                                             }
                                         }
                                     }
