@@ -400,7 +400,7 @@ endif;
                                 <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
                             </div><br>
 
-                            <div class="field company required form-floating">
+                            <div class="field company form-floating">
                                 <input type="text"
                                        name="company"
                                        value="<?= $escaper->escapeHtmlAttr($formData->getCompany()) ?>"
@@ -410,7 +410,6 @@ endif;
                                 <label for="company" class="label">
                                     <span><?= __("Company") ?></span>
                                 </label>
-                                <small class='companyEmptyError custom-form-validation'><?=__("This is a required field.") ?></small>
                             </div>
 
                             <div class="field telephone required form-floating">
