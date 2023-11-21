@@ -22,10 +22,10 @@ define([
             if (paymentMethod.method) {
                 if (paymentMethod.method == 'cashondelivery') {
                     $('.billing-address-same-as-shipping-block').css('display', 'none');
-                    $('.action-edit-address').css('display', 'none');
+                    $('.checkout-billing-address').css('display', 'none');
                 }else{
                     $('.billing-address-same-as-shipping-block').css('display', 'block');
-                    $('.action-edit-address').css('display', 'block');
+                    $('.checkout-billing-address').css('display', 'block');
                 }
             }
                 self.selectedPaymentMethod(paymentMethod.method);
