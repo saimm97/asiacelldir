@@ -32,6 +32,5 @@
 	        <!-- Asiacell JS -->
 	        <script src="js/browser_selector.js" />
 	        <script src="js/asiacell.js" />
-            <script src="js/category_slider.js"/>
     </head>
 </page>
