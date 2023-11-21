@@ -6,7 +6,6 @@ define([
     return function () {
         $(".zero-starting-error").addClass('d-none');
         $("#email").on("input", function () {
-            console.log("login js");
             $(".zero-starting-error").addClass('d-none');
             let inputValue = $(this).val();
             if (inputValue.startsWith('0')) {

@@ -6,7 +6,6 @@ define([
     return function () {
         $(document).ready(function($){
             if (window.matchMedia("(max-width: 767px)").matches) {
-                console.log("Adadadadadadadadadadadad");
                 $("#footer-tabs").accordion({
                     "openedState": "active",
                     "collapsible": true,
