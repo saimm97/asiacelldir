@@ -195,3 +195,13 @@ if (!empty($this->getRequest()->getParam('update')) && $this->getRequest()->getP
         <?php endif?>
     <?php endif; ?>
 <?php endif; ?>
+
+<script type="text/x-magento-init">
+    {
+        "#product_addtocart_form": {
+            "catalogAddToCart": {
+                "bindSubmit": true
+            }
+        }
+    }
+</script>
