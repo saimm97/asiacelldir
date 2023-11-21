@@ -97,7 +97,7 @@ class Validateotp extends Action
     {
          $otp = $this->getRequest()->getPost('user_otp'); 
          $mobile_number = $this->getRequest()->getPost('mobile_number');
-         $country_code = $this->getRequest()->getPost('country_code');  
+         $country_code = $this->getRequest()->getPost('country_code'); 
          $is_vendor= $this->getRequest()->getPost('vendor'); 
          $cmobile_number =  $mobile_number;
          $websiteId = (int)$this->storeManager->getWebsite()->getId();
@@ -114,14 +114,14 @@ class Validateotp extends Action
                         if (strtotime($newTime) >= strtotime($today)) {
                             try {
                             if ($coll) {
-                            $customer = $this->customer; 
-                                if ($websiteId) {
-                                    $customer->setWebsiteId($websiteId);
+                                $customer = $this->customer; 
+                                    if ($websiteId) {
+                                        $customer->setWebsiteId($websiteId);
+                                    }
+                                    $customer->loadByEmail($coll['email']);
+                                    $this->otpExpire($customer); 
+                                    $Unblock = $this->UnBlockCustomerLogin($mobile_number);
                                 }
-                               $customer->loadByEmail($coll['email']);
-                               $this->otpExpire($customer); 
-							   $this->UnBlockCustomerLogin($cmobile_number);
-                            }
                                 $result = ['error' => false, 'success' => true, 'message' => __('OTP verified.')];
                             } catch (\Exception $e) {
                                 $result = ['error' => true, 'success' => false, 'message' => $e->getMessage()];
@@ -245,12 +245,12 @@ class Validateotp extends Action
 	
 	public function UnBlockCustomerLogin($mobilenumber){
 		$connection = $this->resourceConnection->getConnection();
-        // $table is table name
-		if($mobilenumber == ''){
+       if($mobilenumber != ''){
 				$tableName = $connection->getTableName('check_otp');
 				$sql = "delete from " . $tableName . " where mobile_numer like '%".$mobilenumber."%' ";
 				$connection->query($sql);
 		}
+        return 1;
 	}
 	
     public function checkotplimit($mobilenumber, $password)

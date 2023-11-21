@@ -757,3 +757,33 @@ html:lang(ar) body .shipping-address-items .shipping-address-item .address butto
     padding: 0;
     margin-top: 15px;
 }
+
+body.catalog-product-view td span.main-product-title a.wk-ap-shop-link {cursor: default;}
+body.catalog-product-view td span.main-product-title a.wk-ap-shop-link:hover {text-decoration: none;}
+
+html:lang(ar) .navigation.mean-nav.navigation-mobile ul.nav-mobile li.switcher-option a {font-weight: 500;}
+
+
+.billing-address-form .field.street .control .field .control label.label {display: none;}
+.billing-address-form form fieldset.fieldset.address {margin-top: 40px;}
+.checkout-index-index .fieldset.address .choice.field {display: flex;gap: 15px}
+.checkout-index-index .fieldset.address .choice.field label.label {color: #ed1c24;}
+.checkout-index-index .fieldset.address .choice.field input[type="checkbox"] {margin-top: 0;top: 0;}
+.checkout-index-index .checkout-billing-address .actions-toolbar .action.action-cancel span {color: #EA212D;}
+@media (min-width: 769px), print {
+    .billing-address-form form fieldset.fieldset.address .field-tooltip {left: 0;right: inherit;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content {left: inherit;right: 38px;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:before, 
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:after {left: inherit;right: -21px;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:after {border-left-color: #f4f4f4;border-right-color: transparent;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:before {border-left-color: #999;border-right-color: transparent;right: -23px;}
+}
+@media (min-width: 769px), print {
+    .billing-address-form form fieldset.fieldset>.field:not(.choice)>.control {float: right;}
+}
+@media (max-width: 768px), print {
+    .billing-address-form form fieldset.fieldset.address .field-tooltip {left: 0;right: inherit;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content {right: -240px;}
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:before, 
+    .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:after {left: 8px !important;right: auto;}
+}

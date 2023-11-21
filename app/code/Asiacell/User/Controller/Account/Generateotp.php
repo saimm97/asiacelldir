@@ -202,7 +202,7 @@ class Generateotp extends Action
         $query = "Select check_otp_id, TIMESTAMPDIFF(MINUTE, updated_at,now() ) AS difference FROM `" . $tableName . "` WHERE mobile_numer like '%" . $mobilenumber ."%' and otp_type = 'new' ORDER BY `check_otp_id` DESC";
         $result = $connection->fetchAll($query);
         $firstLimit = isset($result[0]['difference']) ? $result[0]['difference'] : 0;
-        if(count($result) > 15 && $firstLimit <=600){
+        if(count($result) > 5 && $firstLimit <=600){
             $message = __("Exceeded otp sent limit");
             return $jsonArray = ['error' => $message];
         }
