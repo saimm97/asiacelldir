@@ -15953,7 +15953,7 @@ Select Profile,اختر الملف الشخصي
 "Price Sorting","ترتيب حسب السعر"
 "Quick Link","رابط سريع"
 "No Result(s) found.","لم يتم العثور على نتيجة (نتائج)."
-"Dear Customer, we have received your order. You physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
+"Dear Customer, we have received your order. Your physical SIM card will be delivered to you wherever you want within 24 hours.","عزیزي المشترك، تم استلام طلبك، سيتم توصيل الشريحة إلی المکان الذي تریدە خلال 24 ساعة."
 "Get the latest mobile devices from AsiaMall with free delivery!","أحصل على أحدث موديلات الموبايل من آسیامول مع توصيل مجاني!"
 Store Name - ,اسم المتجر -
 "<address>Home Delivery</address>","توصيل المنزل"
@@ -15984,3 +15984,4 @@ Your Order Placed Successfully And Order Message will be sent soon,تم تقدي
 OTP has been sent again. Please Enter the OTP.,	تم إرسال رمز الـ OTP مرة أخرى. یرجی إدخال رمز الـ OTP
 Prepaid sim,خط الدفع المسبق
 Customer Service,خدمة المشتركين
+"Exceeded otp sent limit","تجاوزت otp أرسلت الحد"
