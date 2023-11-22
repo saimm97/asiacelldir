@@ -193,7 +193,11 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
                         $('input[name="street[1]"]').val(street1).keyup();
                         $('input[name="region"]').val(city).keyup();
                         $('input[name="city"]').val(city).keyup();
-                        if (postal_code) {$('input[name="postcode"]').val(postal_code).keyup();}
+                        if (postal_code) {
+                            $('input[name="postcode"]').val(postal_code).keyup();
+                        } else {
+                            $('input[name="postcode"]').val('10001');
+                        }
                         $('input[name="region_id"]').val(state).keyup();
 
                         //infowindow.setContent(results[0].formatted_address);
