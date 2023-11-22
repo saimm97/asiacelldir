@@ -148,29 +148,19 @@ $baseUrl=$this->getBaseUrl();?>
     </script>
 </div>
 <script type="text/x-magento-init">
-    {
-        "*": {
-            "Asiacell_User/js/customerajax": {
-                "label": "Mobile Number or Email",
-                "baseurl":"<?php echo $baseUrl; ?>"
+        {
+            "*": {
+                "Asiacell_User/js/customerajax": {
+                    "label": "Mobile Number or Email",
+                    "baseurl":"<?php echo $baseUrl; ?>"
+                }
             }
         }
-    }
 </script>
-<script type="text/x-magento-init">
-    {
-        "*": {
-            "Asiacell_User/js/form/login": {}
-        }
-    }
-</script>
-
-<?php /*
-<script>
+    <script>
     require(['jquery'], function($) {
         $(".zero-starting-error").addClass('d-none')
         $("#email").on("input", function () {
-            console.log("dadadasdadad");
             $(".zero-starting-error").addClass('d-none')
             let inputValue = $(this).val();
             if (inputValue.startsWith('0')) {
@@ -179,7 +169,10 @@ $baseUrl=$this->getBaseUrl();?>
                 inputValue = inputValue.substring(1);
                 $(this).val(inputValue);
             }
+
+
         });
     });
 </script>
-*/ ?>
+
+

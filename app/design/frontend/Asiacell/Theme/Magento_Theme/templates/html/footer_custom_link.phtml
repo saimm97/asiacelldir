@@ -14,14 +14,6 @@
     <?= $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('footer_custom_links_kurdish')->toHtml(); ?>
 <?php endif; ?>
 
-<script type="text/x-magento-init">
-    {
-        "*": {
-            "Magento_Theme/js/html/footer_custom_link": {}
-        }
-    }
-</script>
-
 <?php if (isset($_COOKIE['asiacell_theme']) && $_COOKIE['asiacell_theme'] == 'mobile'): ?>
     <style type="text/css">
         .page-header .panel.wrapper,
