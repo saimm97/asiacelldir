@@ -216,6 +216,7 @@ $regionProvider = $block->getRegionProvider();
                 </label>
             </div>
         </div>
+        <?php $zipcode = $block->escapeHtml($block->getAddress()->getPostcode()); ?>
         <div class=" zip required">
 
             <div class="control field form-floating">
@@ -223,7 +224,7 @@ $regionProvider = $block->getRegionProvider();
                 <input type="text"
                        name="postcode"
                        placeholder="postcode"
-                       value="<?= $block->escapeHtml($block->getAddress()->getPostcode()) ?>"
+                       value="<?= $zipcode ? $zipcode : '10001' ?>"
                        title="<?= /* @noEscape */ $block->getAttributeData()->getFrontendLabel('postcode') ?>"
                        id="zip"
                        class="input-text form-control validate-zip-international <?= /* @noEscape */ $postCodeValidationClass ?>"/>

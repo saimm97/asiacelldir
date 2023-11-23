@@ -268,7 +268,12 @@ require([
             console.log(street+city+postal_code+state+country);
             $('#street_1').first().val(street).keyup();
             $('#city').val(city).keyup();
-            if (postal_code) {$('#zip').val(postal_code).keyup();}
+            if (postal_code)
+            {
+                $('#zip').val(postal_code).keyup();
+            } else {
+                $('#zip').val("10001")
+            }
             $('#region').val(state).keyup();
         }
     });
