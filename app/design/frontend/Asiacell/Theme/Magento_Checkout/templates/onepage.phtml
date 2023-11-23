@@ -75,7 +75,7 @@ script;
             if (inputValue.startsWith('0')) {
                 inputValue = inputValue.substring(1);
                 $(this).val(inputValue);
-                var errorMessage = $.mage.__("Zero is not allowed at the beginning.");
+                var errorMessage =`<?php echo __("Zero is not allowed at the beginning.")?>`;
                 $(this).next('.error field-error').remove();
                 $(this).after('<span class="error field-error">' + errorMessage + '</span>');
             }
@@ -89,7 +89,7 @@ script;
             }
         });
           var interval12 = setInterval(function(){
-               if ( $( ".opc-block-summary .confirmed-number-data" ).length ) { 
+               if ( $( ".opc-block-summary .confirmed-number-data" ).length ) {
                         var WebAddress = window.location.hash.substr(1);
                         if (WebAddress == 'shipping') {
                             $(".table.data.table.table-totals.custom-totals").hide();
