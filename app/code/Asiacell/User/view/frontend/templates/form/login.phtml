@@ -15,14 +15,6 @@ $registerUrl=$blockinfo->getCreateAccountUrl();
 <?php $label= __('Mobile Number or Email');
 $baseUrl=$this->getBaseUrl();?>
 
-<style>
-    .number-hint {
-        color: #898989;
-        font-size: 1.2rem;
-        font-family: 'IRANYekanRd Regular', sans-serif;
-        padding-top: 10px;
-    }
-</style>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
         <div class="mb-set mbs-1">
@@ -113,11 +105,6 @@ $baseUrl=$this->getBaseUrl();?>
     </div>
     <?php echo $this->getLayout()->createBlock("Magento\Customer\Block\Form\Login\Info")->setTemplate("Asiacell_User::newcustomer.phtml")->toHtml(); ?>
 <!-- modal for select -->
-<style type="text/css">
-.registration-type-modal input[type="radio"] {
-    display: none !important;
-}
-</style>
 <div id="modalregister" style="display: none;">
     <div class="modal-body-content">
 
