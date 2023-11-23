@@ -5,7 +5,6 @@
  * @author     Asiacell Team
  * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
-
 namespace Asiacell\Acvendor\Controller\Rewrite\Product;
 
 use Magento\Customer\Model\Session;
@@ -141,7 +140,7 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
         if ($isPartner == 1) {
             $productId = $this->getRequest()->getParam('id');
             if ($productId != '') {
-                $productId = strip_tags($productId);
+                $productId = @strip_tags($productId);
             }
             $requestData = $this->getRequest()->getParams();            
             $wholedata = array();
@@ -151,25 +150,25 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
                         if ($key1 == 'description' || $key1 == 'short_description') {
                             $htmlen = htmlentities($value1);
                             $htmlen1 = str_replace("script", "", $htmlen);
-                            $wholedata[strip_tags($key)][strip_tags($key1)] = html_entity_decode($htmlen1);
+                            $wholedata[$key][$key1] = html_entity_decode($htmlen1);
                         } else {
                             if (is_array($value1)) {
                                 foreach ($value1 as $key2 => $value2) {
                                     if (is_array($value2)) {
                                         foreach ($value2 as $key3 => $value3) {
-                                            $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)][strip_tags($key3)] = strip_tags($value3);
+                                            $wholedata[$key][$key1][$key2][$key3] = $value3;
                                         }
                                     } else {
-                                        $wholedata[strip_tags($key)][strip_tags($key1)][strip_tags($key2)] = strip_tags($value2);
+                                        $wholedata[$key][$key1][$key2] = $value2;
                                     }
                                 }
                             } else {
-                                $wholedata[strip_tags($key)][strip_tags($key1)] = strip_tags($value1);
+                                $wholedata[$key][$key1] = $value1;
                             }
                         }
                     }
                 } else {
-                    $wholedata[strip_tags($key)] = strip_tags($requestDataValue);
+                    $wholedata[$key] = $requestDataValue;
                 }
             }
 
@@ -495,7 +494,7 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
         if (trim($value) == '') {
             $error = true;
         } else {
-            $data[$code] = strip_tags($value);
+            $data[$code] = @strip_tags($value);
         }
         return ['error' => $error, 'data' => $data];
     }
@@ -631,7 +630,7 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
         if (trim($value) == '') {
             $error = true;
         } else {
-            $data[$code] = strip_tags($value);
+            $data[$code] = @strip_tags($value);
         }
         return ['error' => $error, 'data' => $data];
     }
@@ -708,7 +707,7 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
             $error = true;
             $data[$code] = '';
         } else {
-            $data[$code] = strip_tags($value);
+            $data[$code] = @strip_tags($value);
         }
         return ['error' => $error, 'data' => $data];
     }
@@ -783,7 +782,7 @@ class Save extends \Webkul\Marketplace\Controller\Product\Save implements CsrfAw
             $error = true;
             $data[$code] = '';
         } else {
-            $data[$code] = strip_tags($value);
+            $data[$code] = @strip_tags($value);
         }
         return ['error' => $error, 'data' => $data];
     }
