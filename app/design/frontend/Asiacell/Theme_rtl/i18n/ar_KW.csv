@@ -4513,7 +4513,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Please make sure your passwords match.","Please make sure your passwords match.",module,Magento_Customer
 "If you are a registered VAT customer, please <a href=""%1"">click here</a> to enter your shipping address for proper VAT calculation.","If you are a registered VAT customer, please <a href=""%1"">click here</a> to enter your shipping address for proper VAT calculation.",module,Magento_Customer
 "If you are a registered VAT customer, please <a href=""%1"">click here</a> to enter your billing address for proper VAT calculation.","If you are a registered VAT customer, please <a href=""%1"">click here</a> to enter your billing address for proper VAT calculation.",module,Magento_Customer
-"You saved the account information.","You saved the account information.",module,Magento_Customer
 "The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.","The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.",module,Magento_Customer
 "Password confirmation doesn't match entered password.","Password confirmation doesn't match entered password.",module,Magento_Customer
 "The password doesn't match this account. Verify the password and try again.","The password doesn't match this account. Verify the password and try again.",module,Magento_Customer
@@ -4527,11 +4526,9 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Please enter a new password.","Please enter a new password.",module,Magento_Customer
 "You updated your password.","You updated your password.",module,Magento_Customer
 "Something went wrong while saving the new password.","Something went wrong while saving the new password.",module,Magento_Customer
-"You deleted the address.","You deleted the address.",module,Magento_Customer
 "We can't delete the address right now.","We can't delete the address right now.",module,Magento_Customer
 "No files for upload.","No files for upload.",module,Magento_Customer
 "Address not found.","Address not found.",module,Magento_Customer
-"You saved the address.","You saved the address.",module,Magento_Customer
 "We can't save the address.","We can't save the address.",module,Magento_Customer
 "There is no address id in setting default billing address.","There is no address id in setting default billing address.",module,Magento_Customer
 "Default billing address has been changed.","Default billing address has been changed.",module,Magento_Customer
@@ -4826,7 +4823,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Are you sure you want to do this?","Are you sure you want to do this?",module,Magento_Customer
 "Sorry, there has been an error processing your request. Please try again later.","Sorry, there has been an error processing your request. Please try again later.",module,Magento_Customer
 "Could not authenticate. Please try again later","Could not authenticate. Please try again later",module,Magento_Customer
-"Are you sure you want to delete this address?","Are you sure you want to delete this address?",module,Magento_Customer
 "Provided Zip/Postal Code seems to be invalid.","Provided Zip/Postal Code seems to be invalid.",module,Magento_Customer
 " Example: "," Example: ",module,Magento_Customer
 "If you believe it is the right one you can ignore this notice.","If you believe it is the right one you can ignore this notice.",module,Magento_Customer
@@ -15272,12 +15268,13 @@ Backup options,بژاردەکانی کۆپی یەدەک
 Alert,ئاگاداری
 Cancel,هەڵوەشاندنەوە
 Ok,باشه
+OK,باشه
 Insert Variable,داخڵکردنی گۆڕاو
 Insert Widget,داخڵکردنی ویجێت
 The widget %1 is no longer available. Select a different widget.,ویجیتی ٪1 چیتر بەردەست نیە. ویجیتێکی جیاواز هەڵبژێرە
 No records found.,	هیچ تۆمارێک نەدۆزرایەوە.
 Recent items,بابەتەکانی ئەم دواییە
-Show all...,	پیشاندانی هەمووی...
+Show all...,پیشاندانی هەمووی...
 Please enter a number greater 0 in this field.,تکایە لە ژمارە 0 گەورەتر داخڵ بکە لەم خانەیەدا
 Please select one of each ratings above.,	تکایە یەکێک لە هەڵسەنگاندنەکانی سەرەوە هەڵبژێرە.
 Please specify URL.,	تکایە URL دیاری بکە.
@@ -15928,3 +15925,6 @@ Swap Amount,نرخی گۆڕین
 Show Details,زانیاری زیاتر
 "Save in address book","لە بەشی ناونیشانەکان حفظ بکە"
 "Loading Payment Methods","چاکی کردنی شێوازە پارەدان"
+"Are you sure you want to delete this address?","دژیت یان کەسی بەکارهێنە؟"
+"You deleted the address.","پەیام تازەی تایبەت بەسەرکەوتووە."
+"You saved the address.","پەیام تازەی تایبەت گرت."
