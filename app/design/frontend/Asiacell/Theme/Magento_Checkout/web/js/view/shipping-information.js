@@ -38,7 +38,8 @@ define([
             shippingMethodTitle = shippingMethod['carrier_title'];
 
             if (typeof shippingMethod['method_title'] !== 'undefined') {
-                shippingMethodTitle += ' - ' + shippingMethod['method_title'];
+                //shippingMethodTitle += ' - ' + shippingMethod['method_title'];
+				shippingMethodTitle = shippingMethod['method_title'];
             }
 
             return shippingMethodTitle;

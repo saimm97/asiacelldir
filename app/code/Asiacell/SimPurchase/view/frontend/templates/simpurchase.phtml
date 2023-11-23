@@ -952,7 +952,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                 var selectedOpt = $(this).closest('.spcat_content.tab-active').find(".number_purchase_options input[name='purchase_option_val']:checked").val();
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-full-price').val(selNumberPrice);
                 $(this).closest('.spcat_content.tab-active').find('.create_own_number_container .user-prepaid-option-secreate-price').val(selNumberSecreatePrice);
-                
+
 
                 if(selectedOpt != undefined){
                     var selectedprice = '';
@@ -1034,8 +1034,8 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                         var selectedprice = $('.selected-number .toggle-number-select-reservation-price').attr('data-price');
                         if(selectedprice){
                             $('.product-reservation-price .order-number-reservation').val(selectedprice);
-                        }     
-                    }, 
+                        }
+                    },
                 2000);
             });
         });
@@ -1267,7 +1267,6 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
          $('#swap-submit').click(function() {
              $('.swapNumberFormatError').hide();
              $('.swapNumberLengthError').hide();
-             $('.companyEmptyError').hide();
              $('.telephoneFormatError').hide();
              $('.telephoneLengthError').hide();
              $('.telephoneEmptyError').hide();
@@ -1317,10 +1316,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                      simswapValidationError = 1;
                  }
 
-                 if(companyName == ""){
-                     $('.companyEmptyError').show();
-                     simswapValidationError = 1;
-                 }
+
 
                  if(postcode != ""){
                      if(/\D/.test(postcode)) {

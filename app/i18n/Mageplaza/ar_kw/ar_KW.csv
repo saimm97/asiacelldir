@@ -3085,7 +3085,6 @@ Time in seconds between the widget updates.,module,Magento_CatalogWidget
 "My billing and shipping address are the same","My billing and shipping address are the same",module,Magento_Checkout
 "Update","Update",module,Magento_Checkout
 "Cancel","Cancel",module,Magento_Checkout
-"Save in address book","Save in address book",module,Magento_Checkout
 "Billing Address","Billing Address",module,Magento_Checkout
 "Estimated Total","Estimated Total",module,Magento_Checkout
 "You can create an account after checkout.","You can create an account after checkout.",module,Magento_Checkout

@@ -23,7 +23,7 @@ define([
         var serviceUrl = urlBuilder.createUrl(url, urlParams),
             payload = {};
 
-        return storage.get(
+        return storage.post(
             serviceUrl,
             JSON.stringify(payload),
             false

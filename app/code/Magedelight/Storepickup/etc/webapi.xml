@@ -30,7 +30,7 @@
     </route>
 
     <!-- Get store locator view by id -->
-    <route method="GET" url="/V1/magedelight-storelocator/storelocator/:storelocatorId">
+    <route method="POST" url="/V1/magedelight-storelocator/storelocator/:storelocatorId">
         <service class="Magedelight\Storepickup\Api\StorelocatorRepositoryInterface" method="getById"/>
         <resources>
             <resource ref="Magedelight_Storelocator::Storelocator_view"/>
@@ -54,7 +54,7 @@
     </route>
 
     <!-- Get all store information -->
-    <route url="/V1/magedelight_storepickup/guest-carts/get-store-information" method="GET">
+    <route url="/V1/magedelight_storepickup/guest-carts/get-store-information" method="POST">
         <service class="Magedelight\Storepickup\Api\StoreInformationManagementInterface" method="getStoreInformation"/>
         <resources>
             <resource ref="anonymous" />
