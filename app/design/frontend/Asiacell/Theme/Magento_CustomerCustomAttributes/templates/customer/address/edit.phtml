@@ -497,7 +497,11 @@ $regionProvider = $block->getRegionProvider();
                         $('#street_1').first().val(street).keyup();
                         $('#street_2').first().val(street2).keyup();
                         $('#city').val(city).keyup();
-                        if (postal_code) {$('#zip').val(postal_code).keyup();}
+                        if (postal_code) {
+                            $('#zip').val(postal_code).keyup();
+                        }else{
+                            $('#zip').val('10001')
+                        }
                         $('#region').val(state).keyup();
                         //infowindow.setContent(results[0].formatted_address);
                         //infowindow.open(map, vMarker);

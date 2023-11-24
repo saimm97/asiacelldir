@@ -3,7 +3,7 @@ require([
     "owl-carousel",
     "accordion"
 ], function ($) {
-
+    LOCALE='en-US';
     /*Equalize Heights of Divs Start Here*/
     $.fn.equalizeHeights = function() {
         return this.height(Math.max.apply(this, $(this).map(function(i,e){ return $(e).height() }).get()))
