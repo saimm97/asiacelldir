@@ -16,19 +16,6 @@ $categoryFactory = $objectManager->get('\Magento\Catalog\Model\CategoryFactory')
 $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GeneralConfig::class);
 ?>
 
-<style>
-
-    .brandcustombox{
-        max-width: 1170px;
-        margin: auto;
-    }
-
-    .category-icon{
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-</style>
 <?php if ($categoryObject->get($currentCategoryId)->getId() == $generalConfigHelper->getAsiamallCategoryId()): ?>
     <div class="scroll-content categorycustombox owl-carousel">
         <?php  foreach ($block->getData()['current_category']->getCategories($currentCategoryId) as $category): ?>

@@ -2231,7 +2231,6 @@ and the product descriptor can be up to 18, 14, or 9 characters respectively (wi
 "Warning message","Warning message",module,Magento_Catalog
 "We don't recognize or support this file extension type.","We don't recognize or support this file extension type.",module,Magento_Catalog
 "Configure Product","Configure Product",module,Magento_Catalog
-"OK","OK",module,Magento_Catalog
 "This value does not follow the specified format (for example, 200X300).","This value does not follow the specified format (for example, 200X300).",module,Magento_Catalog
 "Select type of option.","Select type of option.",module,Magento_Catalog
 "Please add rows to option.","Please add rows to option.",module,Magento_Catalog
@@ -4576,11 +4575,9 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Please enter a new password.","Please enter a new password.",module,Magento_Customer
 "You updated your password.","You updated your password.",module,Magento_Customer
 "Something went wrong while saving the new password.","Something went wrong while saving the new password.",module,Magento_Customer
-"You deleted the address.","You deleted the address.",module,Magento_Customer
 "We can't delete the address right now.","We can't delete the address right now.",module,Magento_Customer
 "No files for upload.","No files for upload.",module,Magento_Customer
 "Address not found.","Address not found.",module,Magento_Customer
-"You saved the address.","You saved the address.",module,Magento_Customer
 "We can't save the address.","We can't save the address.",module,Magento_Customer
 "There is no address id in setting default billing address.","There is no address id in setting default billing address.",module,Magento_Customer
 "Default billing address has been changed.","Default billing address has been changed.",module,Magento_Customer
@@ -4880,7 +4877,6 @@ You need to create a simple product for each configuration (Ex: a product for ea
 "Are you sure you want to do this?","Are you sure you want to do this?",module,Magento_Customer
 "Sorry, there has been an error processing your request. Please try again later.","Sorry, there has been an error processing your request. Please try again later.",module,Magento_Customer
 "Could not authenticate. Please try again later","Could not authenticate. Please try again later",module,Magento_Customer
-"Are you sure you want to delete this address?","Are you sure you want to delete this address?",module,Magento_Customer
 "Provided Zip/Postal Code seems to be invalid.","Provided Zip/Postal Code seems to be invalid.",module,Magento_Customer
 " Example: "," Example: ",module,Magento_Customer
 "If you believe it is the right one you can ignore this notice.","If you believe it is the right one you can ignore this notice.",module,Magento_Customer
@@ -6465,7 +6461,6 @@ Email template chosen based on theme fallback when ""Default"" option is selecte
 "To","To",module,Magento_GiftMessage
 "Message","Message",module,Magento_GiftMessage
 "Cancel","Cancel",module,Magento_GiftMessage
-"OK","OK",module,Magento_GiftMessage
 "Gift Options","Gift Options",module,Magento_GiftMessage
 "Gift Message","Gift Message",module,Magento_GiftMessage
 "Do you have any gift items in your order?","Do you have any gift items in your order?",module,Magento_GiftMessage
@@ -8309,7 +8304,6 @@ You can set a new expiration date if you wish.",module,Magento_NegotiableQuote
 "Cannot Decline the Selected Quotes","Cannot Decline the Selected Quotes",module,Magento_NegotiableQuote
 "Only the quotes that are currently in status 'Open' can be declined","Only the quotes that are currently in status 'Open' can be declined",module,Magento_NegotiableQuote
 "Confirm","Confirm",module,Magento_NegotiableQuote
-"OK","OK",module,Magento_NegotiableQuote
 "If you decline this quote, all custom pricing from this quote will be removed. The buyer will be able to place an order using their standard catalog prices and discounts.","If you decline this quote, all custom pricing from this quote will be removed. The buyer will be able to place an order using their standard catalog prices and discounts.",module,Magento_NegotiableQuote
 "Proceed","Proceed",module,Magento_NegotiableQuote
 "Your file could not be uploaded. Please try again.","Your file could not be uploaded. Please try again.",module,Magento_NegotiableQuote
@@ -10160,7 +10154,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Add items to requisition list","Add items to requisition list",module,Magento_RequisitionList
 "Some items in your Shopping Cart are already in the %1 requisition list.","Some items in your Shopping Cart are already in the %1 requisition list.",module,Magento_RequisitionList
 "Add items","Add items",module,Magento_RequisitionList
-"Ok","Ok",module,Magento_RequisitionList
 "Cannot Perform the Requested Action","Cannot Perform the Requested Action",module,Magento_RequisitionList
 "This action cannot be performed because the selected product(s) require attention. You must resolve these issues before you can continue.","This action cannot be performed because the selected product(s) require attention. You must resolve these issues before you can continue.",module,Magento_RequisitionList
 "Please Select Product","Please Select Product",module,Magento_RequisitionList
@@ -10511,7 +10504,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Print","Print",module,Magento_Rma
 "Return #%1 - %2","Return #%1 - %2",module,Magento_Rma
 "RMA Item Details","RMA Item Details",module,Magento_Rma
-"OK","OK",module,Magento_Rma
 "Cancel","Cancel",module,Magento_Rma
 "No","No",module,Magento_Rma
 "Yes","Yes",module,Magento_Rma
@@ -10814,7 +10806,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "We received your return request. You will be notified when your request is reviewed.","We received your return request. You will be notified when your request is reviewed.",module,Magento_Rma
 "Placed on %created_at","Placed on %created_at",module,Magento_Rma
 "Click Details for more required fields.","Click Details for more required fields.",module,Magento_Rma
-"Ok","Ok",module,Magento_Rma
 "Create Packages","Create Packages",module,Magento_Rma
 "Add Package","Add Package",module,Magento_Rma
 "RMA Settings","RMA Settings",module,Magento_Rma
@@ -11583,7 +11574,6 @@ target=""_blank"">DevDocs' Release Information</a>.,module,Magento_ReleaseNotifi
 "Get available payment methods","Get available payment methods",module,Magento_Sales
 "Add Products","Add Products",module,Magento_Sales
 "You have item changes","You have item changes",module,Magento_Sales
-"Ok","Ok",module,Magento_Sales
 "Operations","Operations",module,Magento_Sales
 "Create","Create",module,Magento_Sales
 "Send Order Email","Send Order Email",module,Magento_Sales
@@ -13924,8 +13914,6 @@ We back our approvals with 100% chargeback protection, reimbursing you the full 
 "This link is not allowed.","This link is not allowed.",module,Magento_Ui
 "The Date of Birth should not be greater than today.","The Date of Birth should not be greater than today.",module,Magento_Ui
 "Attention","Attention",module,Magento_Ui
-"OK","OK",module,Magento_Ui
-"Ok","Ok",module,Magento_Ui
 "Label Button 2","Label Button 2",module,Magento_Ui
 "Label Actions One","Label Actions One",module,Magento_Ui
 "Label Actions Two","Label Actions Two",module,Magento_Ui
@@ -15128,7 +15116,6 @@ formElements/*[name(.)=../../@formElement]/settings/title,module,Magento_Ui
 "Backup options","Backup options",lib,web
 "Warning","Warning",lib,web
 "Cancel","Cancel",lib,web
-"Ok","Ok",lib,web
 "Insert Variable","Insert Variable",lib,web
 "Insert Widget","Insert Widget",lib,web
 "The widget %1 is no longer available. Select a different widget.","The widget %1 is no longer available. Select a different widget.",lib,web

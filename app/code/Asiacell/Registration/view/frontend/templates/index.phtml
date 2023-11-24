@@ -30,12 +30,6 @@ $currentCustomer = $customerModel->loadByEmail($customerEmail);
 $otpAction = $block->getUrl('otp');
 $otpValidateAction = $block->getUrl('otp/index/validate'); ?>
 
-<style>
-    .verify_otp {
-        margin-top: 132px;
-    }
-</style>
-
 <form type="post" name="verify_otp" class="verify_otp">
 
     <div class="otp-header-section">

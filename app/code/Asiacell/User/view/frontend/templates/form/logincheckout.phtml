@@ -15,14 +15,6 @@ $registerUrl=$blockinfo->getCreateAccountUrl();
 <?php $label= __('Mobile Number or Email');
 $baseUrl=$this->getUrl('checkout', ['_secure' => true]);?>
 
-<style>
-    .number-hint {
-        color: #898989;
-        font-size: 1.2rem;
-        font-family: 'IRANYekanRd Regular', sans-serif;
-        padding-top: 10px;
-    }
-</style>
 <!-- OTP form starts -->
 <div class="login-modal-box complete-signup-box" id="otp_wrap" style="display: none;">
         <div class="mb-set mbs-1">
@@ -112,21 +104,7 @@ $baseUrl=$this->getUrl('checkout', ['_secure' => true]);?>
         </form>
     </div>
 <!-- modal for select -->
-<style type="text/css">
-    .checkout-login {
-    max-width: 500px;
-    margin: auto;
-    background: #fff;
-    box-shadow: 0 2px 6px #aaa;
-    border-radius: 4px;
-    margin-top: 70px;
-    padding: 50px;
-    margin-bottom: 40px;
-}
-.registration-type-modal input[type="radio"] {
-    display: none !important;
-}
-</style>
+
 <div id="modalregister" style="display: none;">
     <div class="modal-body-content">
 

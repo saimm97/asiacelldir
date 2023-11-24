@@ -20,18 +20,16 @@ class LayoutProcessorPlugin
         \Magento\Checkout\Block\Checkout\LayoutProcessor $subject,
         array  $jsLayout
     ) {
-        $configuration = $jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']['payment']['children']['payments-list']['children'];
-        foreach ($configuration as $paymentGroup => $groupConfig) {
-            if (isset($groupConfig['component']) and $groupConfig['component'] === 'Magento_Checkout/js/view/billing-address') {
-                if($this->customerSession->isLoggedIn()) {
-                    $jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']
-                    ['payment']['children']['payments-list']['children'][$paymentGroup]['children']['form-fields']['children']['telephone']['value'] = $this->customerSession->getCustomer()['mobile_number'];
 
-                }
-                unset($jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']
-                    ['payment']['children']['payments-list']['children'][$paymentGroup]['children']['form-fields']['children']['street']['children'][1]);
-            }
+       unset($jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']['payment']['children']['afterMethods']['children']['billing-address-form']['children']['form-fields']
+       ['children']['street']['children'][1]);
+        if($this->customerSession->isLoggedIn()) {
+            $jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']['payment']['children']['afterMethods']['children']['billing-address-form']['children']['form-fields']
+            ['children']['telephone']['value'] = $this->customerSession->getCustomer()['mobile_number'];
         }
+        $jsLayout['components']['checkout']['children']['steps']['children']['billing-step']['children']['payment']['children']['afterMethods']['children']['billing-address-form']['children']['form-fields']
+        ['children']['telephone']['hint']= __('Please enter a number like this 7xxxxxx');
+
         return $jsLayout;
 
     }
