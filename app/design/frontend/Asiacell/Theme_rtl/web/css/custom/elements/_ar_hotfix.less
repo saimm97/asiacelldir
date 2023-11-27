@@ -787,3 +787,26 @@ html:lang(ar) .navigation.mean-nav.navigation-mobile ul.nav-mobile li.switcher-o
     .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:before, 
     .billing-address-form form fieldset.fieldset.address .field-tooltip .field-tooltip-content:after {left: 8px !important;right: auto;}
 }
+
+body.checkout-index-index form fieldset.fieldset .field-tooltip.toggle {display: none;}
+
+@media only screen and (max-width: 767px) {
+    body.checkout-cart-index table.cart.items.data.table.addedproduct tbody.cart.item.addedproduct tr.item-info {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    body.checkout-cart-index table.cart.items.data.table.addedproduct tbody.cart.item.addedproduct .item-info td.col.item {
+        flex: 0 0 auto;
+    }
+    body.checkout-cart-index table.cart.items.data.table.addedproduct tbody.cart.item.addedproduct .product-item-name a {
+            margin-top: 0;
+    }
+}
+
+
+@media only screen and (min-width: 993px){
+    body.cms-asiamall .pagebuilder-slider .pagebuilder-slide-wrapper {
+        background-position: center bottom !important;
+        background-size: contain !important;
+    }
+}
