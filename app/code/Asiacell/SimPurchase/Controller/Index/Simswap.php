@@ -15,7 +15,7 @@ use Magento\Quote\Model\Quote\AddressFactory;
 use Magento\Quote\Model\QuoteFactory;
 use Magento\Store\Model\StoreManagerInterface;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
-use Psr\Log\LoggerInterface as PsrLoggerInterface;
+//use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
@@ -51,15 +51,8 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
     private $checkoutSessionFactory;
 
 
-    /**
-     * @var PsrLoggerInterface
-     */
-    private $_logger;
+//    private $_logger;
 
-
-    /**
-     * @param PsrLoggerInterface $logger
-     */
 
 
     /**
@@ -97,7 +90,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         AddressRepositoryInterface $addressRepository,
         CategoryCollectionFactory $categoryCollectionFactory,
         GeneralConfig $generalConfigHelper,
-        PsrLoggerInterface $logger,
+//        PsrLoggerInterface $logger,
         \Magento\Framework\Escaper $escaper,
         \Magento\Checkout\Model\Session $checkoutSession,
         \Magento\Checkout\Model\SessionFactory $checkoutSessionFactory,
@@ -117,7 +110,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $this->addressRepository = $addressRepository;
         $this->categoryCollectionFactory = $categoryCollectionFactory;
         $this->generalConfigHelper = $generalConfigHelper;
-        $this->_logger = $logger;
+//        $this->_logger = $logger;
         $this->_escaper = $escaper;
         $this->checkoutSession = $checkoutSession;
         $this->checkoutSessionFactory = $checkoutSessionFactory;
@@ -150,8 +143,8 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 
         try {
             $categoryId = $this->generalConfigHelper->getSimSwapCategoryId();
-            $this->saveLog('Fetched category ID');
-            $this->saveLog($categoryId);
+//            $this->saveLog('Fetched category ID');
+//            $this->saveLog($categoryId);
 
             $productCollection = $this->productCollectionFactory->create();
             $productCollection->addCategoriesFilter(['eq' => $categoryId]);
@@ -159,7 +152,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             $productCollection->setPageSize(1);
 
             $product = $productCollection->getFirstItem();
-            $this->saveLog('Fetched Product');
+//            $this->saveLog('Fetched Product');
             $customer = $this->customerSession->getCustomer();
             $store = $this->storeManager->getStore();
 
@@ -174,14 +167,14 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 $customerId = $customer->getId();
                 $customer = $this->customerRepository->getById($customerId);
                 $quote->assignCustomer($customer);
-                $this->saveLog('Logged in customer ID');
-                $this->saveLog($customerId);
+//                $this->saveLog('Logged in customer ID');
+//                $this->saveLog($customerId);
             }{
                 $guestEmail = $simswapDetails['email'];
                 $quote->setCustomerEmail($guestEmail);
                 $quote->setCustomerIsGuest(1);
-                $this->saveLog('Guest Customer');
-                $this->saveLog($guestEmail);
+//                $this->saveLog('Guest Customer');
+//                $this->saveLog($guestEmail);
             }
 
             $quote->addProduct($product);
@@ -197,11 +190,11 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 'region_id' => $simswapDetails['custom_region']
             ];
 
-            $this->saveLog('Address Data');
-            $this->saveLog($addressData);
+//            $this->saveLog('Address Data');
+//            $this->saveLog($addressData);
 
             $address = $this->addressInterfaceFactory->create(['data' => $addressData]);
-            $this->saveLog('Successful address factory');
+//            $this->saveLog('Successful address factory');
 
             $quote->getShippingAddress()->importCustomerAddressData($address);
             $quote->getBillingAddress()->importCustomerAddressData($address);
@@ -209,16 +202,16 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
             if ($this->customerSession->isLoggedIn() && isset($simswapDetails['save_to_address_book_flag']) && $simswapDetails['save_to_address_book_flag'] == "true") {
                 $address->setCustomerId($customerId);
                 $this->addressRepository->save($address);
-                $this->saveLog('Logged in customer save to address book');
+//                $this->saveLog('Logged in customer save to address book');
             }
 
             $shippingMethod = 'delivery_fee_delivery_fee';
-            $this->saveLog('Shipping method');
-            $this->saveLog($shippingMethod);
+//            $this->saveLog('Shipping method');
+//            $this->saveLog($shippingMethod);
 
             $paymentMethod = 'cashondelivery';
-            $this->saveLog('Payment method');
-            $this->saveLog($paymentMethod);
+//            $this->saveLog('Payment method');
+//            $this->saveLog($paymentMethod);
 
             $quote->getShippingAddress()->setShippingMethod($shippingMethod)->setCollectShippingRates(true);
             $quote->getPayment()->setMethod($paymentMethod);
@@ -234,7 +227,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 //                $quote->collectTotals()->save();
 //            }
 
-            $this->saveLog('Successful saved quote');
+//            $this->saveLog('Successful saved quote');
             $this->checkoutSession->replaceQuote($quote);
             $order = $this->orderManagement->placeOrder($quote->getId());
 
@@ -247,7 +240,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
                 ]
             );
         } catch (\Exception $e) {
-            $this->saveLog('Sim Swap Exception!');
+//            $this->saveLog('Sim Swap Exception!');
             $this->messageManager->addErrorMessage($e->getMessage());
             $resultJson->setData(
                 [
@@ -267,10 +260,10 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SimSwapLogs.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('SimSwap => ' . print_r($data, true));
+//        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SimSwapLogs.txt');
+//        $logger = new \Zend_Log();
+//        $logger->addWriter($writer);
+//        $logger->info('SimSwap => ' . print_r($data, true));
     }
 
     /**
