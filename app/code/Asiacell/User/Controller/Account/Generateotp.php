@@ -101,8 +101,8 @@ class Generateotp extends Action
             $mobilenumber = $this->getRequest()->getPost('cmobilenumber');
             $param = $this->getRequest()->getPost();
             $resend = isset($param['resend']) ? $param['resend'] : 0;
-            $password = rand(1000, 9999); $this->saveLog('Generate Otp');
-            $mobile_number = $countrycode.$mobilenumber; $this->saveLog($password);
+            $password = rand(1000, 9999); //$this->saveLog('Generate Otp');
+            $mobile_number = $countrycode.$mobilenumber; //$this->saveLog($password);
             $checksmslimit = $this->checkotplimit($mobilenumber, $password);
             if($checksmslimit['error'] == ''){
                 $om = \Magento\Framework\App\ObjectManager::getInstance();
@@ -143,7 +143,7 @@ class Generateotp extends Action
     {
         if (!empty($mobilenumber)) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobilenumber)->load()->getFirstItem();
-            $coll=$collection->getData();  $this->saveLog($password);
+            $coll=$collection->getData();  //$this->saveLog($password);
             if (!empty($coll) && count($coll)) {
                     $websiteId = $this->storeManager->getStore()->getWebsiteId();
                     // load customer info by email
@@ -216,10 +216,10 @@ class Generateotp extends Action
         
     }
     public function saveLog($data) {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/GenerateOtp.txt');
+       /* $writer = new \Zend_Log_Writer_Stream(BP . '/pub/GenerateOtp.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info('Otp Generate => ' . print_r($data, true));
+        $logger->info('Otp Generate => ' . print_r($data, true));*/
     }
 
 }

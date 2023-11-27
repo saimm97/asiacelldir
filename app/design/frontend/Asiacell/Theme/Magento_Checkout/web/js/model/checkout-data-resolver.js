@@ -164,7 +164,16 @@ define([
         resolvePaymentMethod: function () {
             var availablePaymentMethods = paymentService.getAvailablePaymentMethods(),
                 selectedPaymentMethod = checkoutData.getSelectedPaymentMethod();
-
+            
+            if (availablePaymentMethods.length > 0) {
+                //console.log(availablePaymentMethods);
+                availablePaymentMethods.some(function (payment) {
+                    //consle.log(payment);
+                    if (payment.method ) {
+                        selectPaymentMethodAction(availablePaymentMethods[0]);
+                    }
+                });
+            }
             if (selectedPaymentMethod) {
                 availablePaymentMethods.some(function (payment) {
                     if (payment.method == selectedPaymentMethod) { //eslint-disable-line eqeqeq

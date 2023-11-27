@@ -8,7 +8,7 @@
 ?>
 <?php if ($block->isProductVisibleInSiteVisibility()) :?>
     <a class="action action-edit"
-       href="<?= $block->escapeUrl($block->getConfigureUrl()).'/update/true/' ?>"
+       href="<?= $block->escapeUrl($block->getConfigureUrl()).'update/true/' ?>"
        title="<?= $block->escapeHtmlAttr(__('Edit item parameters')) ?>">
         <span><?= $block->escapeHtml(__('Edit')) ?></span>
     </a>

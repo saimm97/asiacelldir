@@ -56,7 +56,7 @@ class CustomProductDataConfigProvider implements ConfigProviderInterface
             }
             
             
-        }$this->saveLog($customProductData);
+        }//$this->saveLog($customProductData);
          return ['customProductData' => $customProductData];
 
 
@@ -68,10 +68,10 @@ class CustomProductDataConfigProvider implements ConfigProviderInterface
      */
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/checkouturl.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('checkouturl=> ' . print_r($data, true));
+        //$writer = new \Zend_Log_Writer_Stream(BP . '/pub/checkouturl.txt');
+        //$logger = new \Zend_Log();
+        //$logger->addWriter($writer);
+        //$logger->info('checkouturl=> ' . print_r($data, true));
     }
 
 }
