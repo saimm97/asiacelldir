@@ -390,7 +390,7 @@ endif;
                                 <input type="text"
                                        name="company"
                                        value="<?= $escaper->escapeHtmlAttr($formData->getCompany()) ?>"
-                                       title="company"
+                                       title="<?= $escaper->escapeHtmlAttr(__('Company')) ?>"
                                        id="company"
                                        class="input-text validate-zip-international form-control" >
                                 <label for="company" class="label">
@@ -401,8 +401,8 @@ endif;
                             <div class="field telephone required form-floating">
                                 <input type="text"
                                        name="telephone"
-                                       value="<?= $escaper->escapeHtmlAttr($formData->getTelephone()) ?>"
-                                       title="telephone"
+                                       value="<?= $escaper->escapeHtmlAttr($formData->getTelephone())?>"
+                                       title="<?= $escaper->escapeHtmlAttr(__('Telephone')) ?>"
                                        id="telephone"
                                        maxlength="10"
                                        class="input-text validate-zip-international form-control" >
@@ -424,7 +424,7 @@ endif;
                                 <input type="text"
                                        name="street"
                                        value=""
-                                       title="Street"
+                                       title="<?= $escaper->escapeHtmlAttr(__('Street')) ?>"
                                        id="street_1"
                                        class="input-text form-control <?= $escaper->escapeHtmlAttr($_streetValidationClass) ?>">
 
@@ -465,7 +465,7 @@ endif;
                             <div class="field region required form-floating">
                                 <select id="region_id"
                                         name="region_id"
-                                        title="Region"
+                                        title="<?= __("Region") ?>"
                                         class="validate-select region_id form-control">
                                     <option value="" id="placeholder-option">
                                         <?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?>
@@ -476,7 +476,7 @@ endif;
                                        id="region"
                                        name="region"
                                        value="<?= $escaper->escapeHtml($simswapblock->getRegion()) ?>"
-                                       title="Region"
+                                       title="<?= __("Region") ?>"
                                        class="input-text form-control <?= $escaper->escapeHtmlAttr($regionValidationClass) ?> ">
                                 <?= /* @noEscape */ $secureRenderer->renderStyleAsTag("display: none;", 'input#region') ?>
                                 <label for="region_id" class="label">
@@ -488,7 +488,7 @@ endif;
                                 <input type="text"
                                        name="city"
                                        value="<?= $escaper->escapeHtmlAttr($formData->getCity()) ?>"
-                                       title="City"
+                                       title="<?= $escaper->escapeHtmlAttr(__('City')) ?>"
                                        class="input-text form-control <?= $escaper->escapeHtmlAttr($cityValidationClass) ?>"
                                        id="city">
                                 <label for="city" class="label">
@@ -500,7 +500,7 @@ endif;
                                 <input type="text"
                                        name="postcode"
                                        value=""
-                                       title="Postcode"
+                                       title="<?= $escaper->escapeHtmlAttr(__('Postcode')) ?>"
                                        id="zip"
                                        maxlength="6"
                                        class="input-text validate-zip-international form-control
