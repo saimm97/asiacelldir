@@ -130,22 +130,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     }
 
     /**
-     * Validate the add to cart request
-     */
-    protected function validatePostData($data)
-    {
-        $validate = false;
-        if (!empty($data)
-            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) != '')
-            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) != '')
-            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) != '')
-        ) {
-            $validate = true;
-        }
-        return $validate;
-    }
-
-    /**
      * Checked the vendor whether it is asiacell or not
      * 
      * @return bool

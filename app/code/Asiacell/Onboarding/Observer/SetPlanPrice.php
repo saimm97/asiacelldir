@@ -27,19 +27,28 @@ class SetPlanPrice implements ObserverInterface
         try {
             $requestPost = $this->request->getPost();
             $planProductId = $requestPost['product_id'];
+            $simOptionType = isset($requestPost['sim_option_type']) ? $requestPost['sim_option_type'] : '';
 
             $upfrontPrice = '';
             if (isset($requestPost['pay_type']) && $requestPost['pay_type'] == 'pay from balance') {
-                $upfrontPrice = isset($requestPost['full_price']) ? $requestPost['full_price'] : '';
-                
+                //$upfrontPrice = isset($requestPost['full_price']) ? $requestPost['full_price'] : '';
+                if (isset($requestPost['full_price']) && $requestPost['full_price'] !== '') {
+                    $upfrontPrice = (float)$requestPost['full_price'];
+                }
             } else {
-                $upfrontPrice = isset($requestPost['upfront_price']) ? $requestPost['upfront_price'] : '';
+                //$upfrontPrice = isset($requestPost['upfront_price']) ? $requestPost['upfront_price'] : '';
+                if (isset($requestPost['upfront_price']) && $requestPost['upfront_price'] !== '') {
+                    $upfrontPrice = (float)$requestPost['upfront_price'];
+                }
             }
 
             if (isset($requestPost['pay_type']) && $requestPost['pay_type'] != '') {
-                if (isset($requestPost['reservation_price']) && $requestPost['reservation_price'] != '') {
+                if ($simOptionType == 'reservation') {
                     $upfrontPrice = $requestPost['full_price'] + $requestPost['reservation_price'];
                 }
+                /*if (isset($requestPost['reservation_price']) && $requestPost['reservation_price'] !== '') {
+                    $upfrontPrice = $requestPost['full_price'] + $requestPost['reservation_price'];
+                }*/
             }
 
             if ($upfrontPrice != '') {
