@@ -538,7 +538,7 @@ define([
 					
 					 if(CurrentShipPrice == 0){
                             NewTotal = parseFloat(CurrentTotal);
-                            jQuery('.opc-block-summary .grand.totals .price').html(PriceSign+''IQD&nbsp;'+dollarIndianLocale.format(NewTotal));
+                            jQuery('.opc-block-summary .grand.totals .price').html(PriceSign+'&nbsp;'+dollarIndianLocale.format(NewTotal));
                             jQuery('.opc-block-summary .shipping.totals .price').html(PriceSign+'&nbsp;'+dollarIndianLocale.format(0));
                             /* paylaterNewTotal = parseFloat(paylatertotal);
                             jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal)); */
@@ -546,7 +546,7 @@ define([
                 }else{
                         if(CurrentShipPrice == 0){
                             NewTotal = parseFloat(CurrentTotal);
-                            jQuery('.opc-block-summary .grand.totals .price').html(PriceSign+''IQD&nbsp;'+dollarIndianLocale.format(NewTotal));
+                            jQuery('.opc-block-summary .grand.totals .price').html(PriceSign+'&nbsp;'+dollarIndianLocale.format(NewTotal));
                             jQuery('.opc-block-summary .shipping.totals .price').html(PriceSign+'&nbsp;'+dollarIndianLocale.format(3000));
                             /* paylaterNewTotal = parseFloat(paylatertotal);
                             jQuery('.opc-block-summary .pay-later.custom-total .price').html('IQD&nbsp;'+dollarIndianLocale.format(paylaterNewTotal)); */
