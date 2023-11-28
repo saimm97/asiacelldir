@@ -72,7 +72,7 @@ script;
 <script>
     require(['jquery', 'mage/translate'], function($) {
 		var StoreID = '<?php echo $storeId;?>';
-		if(StoreID != '1' && StoreID != '2'){
+		if(StoreID == '3'){
 			jQuery('html').attr('lang', 'ku');
 		}
 		console.log('Store ID '+StoreID);
