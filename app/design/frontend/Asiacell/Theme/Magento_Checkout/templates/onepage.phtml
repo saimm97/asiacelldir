@@ -100,6 +100,13 @@ script;
                     $(".table.data.table.table-totals.custom-totals").hide();
                 }
             },300);
+			
+			var interval_shipping = setInterval(function(){
+                if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
+                   jQuery('#checkout-shipping-method-load .col-method').click();
+                    clearInterval(interval_shipping);
+                }
+            },300);
     });
 
 </script>
