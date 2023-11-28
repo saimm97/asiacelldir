@@ -61,13 +61,13 @@ class SetPlanOptions implements ObserverInterface
         Observer $observer
     ) {
         try {
-            $reqeustPost = $this->request->getPost();   
+            $reqeustPost = $this->request->getPost();
             $productId = isset($reqeustPost['product_id']) ? $reqeustPost['product_id'] : '';
             $configProductId = isset($reqeustPost['config_product_id']) ? $reqeustPost['config_product_id'] : '';
             $selectedNumber = isset($reqeustPost['number']) ? $reqeustPost['number'] : '';
-            $selectedNumberPrice = isset($reqeustPost['number_price']) ? (float) $reqeustPost['number_price'] : '';
-            $selectedNumberFullPrice = isset($reqeustPost['full_price']) ? (float) $reqeustPost['full_price'] : '';
-            $selectedNumberReserve = isset($reqeustPost['reservation_price']) ? (float) $reqeustPost['reservation_price'] : '';
+            // $selectedNumberPrice = isset($reqeustPost['number_price']) ? (float) $reqeustPost['number_price'] : '';
+            // $selectedNumberFullPrice = isset($reqeustPost['full_price']) ? (float) $reqeustPost['full_price'] : '';
+            // $selectedNumberReserve = isset($reqeustPost['reservation_price']) ? (float) $reqeustPost['reservation_price'] : '';
             $simType = isset($reqeustPost['sim_type']) ? $reqeustPost['sim_type'] : '';
             $portinNumber = isset($reqeustPost['portin_number']) ? $reqeustPost['portin_number'] : '';
             $simId = isset($reqeustPost['sim_id']) ? $reqeustPost['sim_id'] : '';
@@ -75,13 +75,36 @@ class SetPlanOptions implements ObserverInterface
             $simCatId = $this->_simPurchaseHelperData->getSPCatId();
             $selectedNumberClassId = isset($reqeustPost['sim_class_id']) ? $reqeustPost['sim_class_id'] : '';
             $selectedNumberClassName = isset($reqeustPost['sim_class_name']) ? $reqeustPost['sim_class_name'] : '';
-            if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
+            $simOptionType = isset($reqeustPost['sim_option_type']) ? $reqeustPost['sim_option_type'] : '';
+
+
+            if ($simOptionType == 'reservation') {
+                $paymentType = isset($reqeustPost['pay_type']) ? $reqeustPost['pay_type'] : '';
+                $paymentOptionType = isset($reqeustPost['pay_option_type']) ? $reqeustPost['pay_option_type'] : '';
+                if (isset($reqeustPost['reservation_price']) && (float) $reqeustPost['reservation_price'] !== '') {
+                    $selectedNumberReserve = (float) $reqeustPost['reservation_price'];
+                }
+            }
+
+            if ($simOptionType == 'buy') {        
+                $paymentType = '';
+                $paymentOptionType = '';      
+                if (isset($reqeustPost['number_price']) && (float) $reqeustPost['number_price'] !== '') {
+                    $selectedNumberPrice = (float) $reqeustPost['number_price'];
+                }
+            }
+            
+            if (isset($reqeustPost['full_price']) && (float) $reqeustPost['full_price'] !== '') {
+                $selectedNumberFullPrice = (float) $reqeustPost['full_price'];
+            }
+
+            /*if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
                 $paymentType = isset($reqeustPost['pay_type']) ? $reqeustPost['pay_type'] : '';
                 $paymentOptionType = isset($reqeustPost['pay_option_type']) ? $reqeustPost['pay_option_type'] : '';
             } else {
                 $paymentType = '';
                 $paymentOptionType = '';
-            }
+            }*/
             
             $quote = $observer->getQuote();
             if ($productId != ''  && ($selectedNumber != '')
@@ -101,23 +124,27 @@ class SetPlanOptions implements ObserverInterface
                                 'value' => $selectedNumber
                             ];
                         }
-                        if ($selectedNumberPrice != '' && $selectedNumberPrice > 0) {
-                            $additionalOptions['selected_number_price'] = [
-                                'label' => 'Number Price',
-                                'value' => $selectedNumberPrice
-                            ];
+                        if ($simOptionType == 'buy') {
+                            //if ($selectedNumberPrice !== '' && $selectedNumberPrice > 0) {
+                                $additionalOptions['selected_number_price'] = [
+                                    'label' => 'Number Price',
+                                    'value' => $selectedNumberPrice
+                                ];
+                            //}
                         }
-                        if ($selectedNumberFullPrice != '' && $selectedNumberFullPrice > 0) {
+                        if ($selectedNumberFullPrice !== '') {
                             $additionalOptions['selected_number_full_price'] = [
                                 'label' => 'SIM Full Price',
                                 'value' => $selectedNumberFullPrice
                             ];
                         }
-                        if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
-                            $additionalOptions['selected_number_reserve'] = [
-                                'label' => 'Reservation Fee',
-                                'value' => $selectedNumberReserve
-                            ];
+                        if ($simOptionType == 'reservation') {
+                            //if ($selectedNumberReserve != '' && $selectedNumberReserve > 0) {
+                                $additionalOptions['selected_number_reserve'] = [
+                                    'label' => 'Reservation Fee',
+                                    'value' => $selectedNumberReserve
+                                ];
+                            //}
                         }
                         if ($simType != '') {
                             $additionalOptions['sim_type'] = [

@@ -303,6 +303,14 @@ define([
         showCallbackform: function () {
             if (quote.shippingMethod()) {
                 this.source.set('params.methodCode', quote.shippingMethod()['method_code']);
+                if (quote.shippingMethod()['method_code'] === "storepickup") {
+                    if ($(".storepickup-selector").val() === '') {
+                        $(".storepickup-selector-error").removeClass("d-none");
+                        return false;
+                    } else {
+                        $(".storepickup-selector-error").addClass("d-none");
+                    }
+                }
             }
             //this.isFormPopUpVisible(true);
             $("#callbackdetail").removeClass('d-none');
