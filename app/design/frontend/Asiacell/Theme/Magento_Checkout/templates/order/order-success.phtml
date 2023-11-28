@@ -97,17 +97,17 @@
                                     $checkSimProduct = false;
                                     $additionalOptions = $item->getProductOptionByCode('additional_options');
                                     if ($additionalOptions) {
-                                        if (isset($additionalOptions['selected_number']) && $additionalOptions['selected_number']['value'] != '') {
+                                        if (isset($additionalOptions['selected_number']) && $additionalOptions['selected_number']['value'] !== '') {
                                             $checkSimProduct = true;
                                             $simProductName = $item->getName();
                                         } else {
                                             $isNonTelecomProduct = true;
                                         }
-                                        if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['value'] != '') {
+                                        if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['value'] !== '') {
                                             $isSetReservation = true;
                                             $simReservationFee = $additionalOptions['selected_number_reserve']['value'];
                                         }
-                                        if (isset($additionalOptions['selected_number_full_price']) && $additionalOptions['selected_number_full_price']['value'] != '') {
+                                        if (isset($additionalOptions['selected_number_full_price']) && $additionalOptions['selected_number_full_price']['value'] !== '') {
                                             $isSetFullPrice = true;
                                             $simFullPrice = $additionalOptions['selected_number_full_price']['value'];
                                         }
