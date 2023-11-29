@@ -78,18 +78,22 @@
     ], function($, url) {
         'use strict';
         $(document).ready(function() {
-            $('.increment_qty, .decrement_qty').on("click", function () {
-            let inputElem = $(this).parents('td').find('input');
-            let currentQty = inputElem.val();
-            if ($(this).hasClass('increment_qty')) {
-                inputElem.val(parseInt(currentQty) + parseInt(1));
-            } else {
-                if (currentQty > 1) {
-                    inputElem.val(parseInt(currentQty) - parseInt(1));
+            $(document).on('click', ".decrement_qty", function(e) {
+                var oldVal = jQuery(this).parent().find("input").val();
+                if (parseFloat(oldVal) >= 2) {
+                    var newVal = parseFloat(oldVal) - 1;
+                    jQuery(this).parent().find("input").val(newVal);
                 }
-            }
-            $("#form-validate").submit();
-        });
+            });
+
+            $(document).on('click', ".increment_qty", function(e) {
+                var oldVal = jQuery(this).parent().find("input").val();
+                if (parseFloat(oldVal) >= 1) {
+                    var newVal = parseFloat(oldVal) + 1;
+                    jQuery(this).parent().find("input").val(newVal);
+                }
+            });
+            
             if(typeof dataLayer !== 'undefined') {
                 $(document).on('click',".action-delete",function(e)
                 {
@@ -136,4 +140,3 @@
         });
     });
 </script>
-
