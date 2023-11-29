@@ -14,6 +14,10 @@
                 <page>1</page>
                 <limit>10</limit>
                 <channel_id>ASIAMALL</channel_id>
+                <charging_fee_api_url>/v1/apigee/services/ocservices</charging_fee_api_url>
+                <operation_name>getChargingFee</operation_name>
+                <product_id>8</product_id>
+                <ch_channel_id>19</ch_channel_id>
             </search_available_numbers_settings>
             <lock_unlock_number_settings>
                 <api_url>/v1/apigee/vanity/isceservices</api_url>
