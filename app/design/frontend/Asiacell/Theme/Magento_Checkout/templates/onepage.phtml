@@ -10,6 +10,8 @@
 <?php
 $mapshipping = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-shipping.phtml")->toHtml();
 $mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-billing.phtml")->toHtml();
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$storeId = $objectManager->get(\Magento\Store\Model\StoreManagerInterface::class)->getStore()->getId();;
 ?>
 <script type="text/javascript">
     var map_shipping = <?php echo json_encode($mapshipping); ?>;
@@ -69,6 +71,11 @@ script;
 </div>
 <script>
     require(['jquery', 'mage/translate'], function($) {
+		var StoreID = '<?php echo $storeId;?>';
+		if(StoreID == '3'){
+			jQuery('html').attr('lang', 'ku');
+		}
+		console.log('Store ID '+StoreID);
         $(document).on("input", 'input[name="telephone"]', function () {
             $(".error.field-error").css("display", "none");
             let inputValue = $(this).val();
@@ -98,6 +105,13 @@ script;
                         }
                 }else{
                     $(".table.data.table.table-totals.custom-totals").hide();
+                }
+            },300);
+			
+			var interval_shipping = setInterval(function(){
+                if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
+                   jQuery('#checkout-shipping-method-load .col-method').click();
+                    clearInterval(interval_shipping);
                 }
             },300);
     });

@@ -270,6 +270,7 @@ define([
                 var simtype = $(this).closest('.spcat_content.tab-active').find('.user-sim-type').val();
 
                 //alert(selectedOpt +'===='+ pid + '==='+selNumber+'=='+selNumberPrice);
+                console.log(selectedOpt);
                 if(selectedOpt){
                     var validationErr = 0;
                     if(selectedOpt=='reservation'){
@@ -306,7 +307,8 @@ define([
                                         displayLockNumberModal(msg);
                                         return false;
                                     } else {
-                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice, selNumberFullPrice,simtype,simPurchaseOpt);
+                                        console.log("selectedOpt", selectedOpt);
+                                        addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice, selNumberFullPrice,simtype,simPurchaseOpt, selectedOpt);
                                     }
                                 }
                             });
@@ -611,7 +613,7 @@ define([
             }
         }
 
-        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice,selNumberFullPrice,simtype,simPurchaseOpt) {
+        function addSelectedPlanToCart(pid,selNumber,selNumberPrice,selNumberSecreatePrice,selNumberFullPrice,simtype,simPurchaseOpt,selectedOpt) {
             $('.number-selection-confirm').attr('disabled', true);
             var postData = [];
             var formKey = $.mage.cookies.get('form_key');
@@ -633,7 +635,8 @@ define([
                 { name: 'pay_type', value: paytype },
                 { name: 'pay_option_type', value: payoptiontype },
                 { name: 'full_price', value: selNumberFullPrice },
-                { name: 'product_session_id', value: selNumberSecreatePrice }
+                { name: 'product_session_id', value: selNumberSecreatePrice },
+                { name: 'sim_option_type', value: selectedOpt }
             );
             if ($('.is-postpaid-user').val() == 1) {
                 postData.push({
