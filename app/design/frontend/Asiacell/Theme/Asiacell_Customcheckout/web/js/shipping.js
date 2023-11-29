@@ -119,7 +119,12 @@ define([
                     clearInterval(interval12);
                 }
                 //$(".table.data.table.table-totals.custom-totals").hide();
-				
+				setTimeout(function(){ 
+                    jQuery(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
+                }, 1000);
+                setTimeout(function(){ 
+                    jQuery(".table-checkout-shipping-method .col-method input:radio:first").click();
+                }, 1500);
                 $(".table-checkout-shipping-method .col-method input:radio:first").attr("checked", true).trigger("click");
             },300);
             this.removeDeliveryParamsFromQuote();
@@ -504,7 +509,7 @@ define([
                 }
             }
 
-            if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
+            if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 0){
 				var NewTotal = 0;
                 var paylaterNewTotal = 0;
                 var dollarIndianLocale = Intl.NumberFormat('en-IN');
