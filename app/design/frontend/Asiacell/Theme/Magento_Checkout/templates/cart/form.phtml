@@ -78,41 +78,6 @@
     ], function($, urlBuilder) {
         'use strict';
         $(document).ready(function() {
-             $(document).on('click', ".decrement_qty", function(e) {
-                var oldVal = jQuery(this).parent().find("input").val();
-                var mainVal=$(this).closest('div').find('.itemvalue').val();
-                console.log(mainVal); 
-                if (parseFloat(oldVal) >= 2) {
-                    var newVal = parseFloat(oldVal) - 1;
-                    jQuery(this).parent().find("input").val(newVal);
-                    var changeVal= jQuery(this).parent().find("input").val();
-                    //console.log(changeVal);
-                    if (mainVal === changeVal) {
-                        $(this).closest('div').find('.change_qty').css("display", "none");
-                    } else {
-                        $(this).closest('div').find('.change_qty').css("display", "block");
-                    }
-                }
-            });
-
-            $(document).on('click', ".increment_qty", function(e) {
-                var oldVal = jQuery(this).parent().find("input").val();
-                var mainVal=$(this).closest('div').find('.itemvalue').val();
-                console.log(mainVal); 
-                if (parseFloat(oldVal) >= 1) {
-                    var newVal = parseFloat(oldVal) + 1;
-                    jQuery(this).parent().find("input").val(newVal);
-                    var changeVal= jQuery(this).parent().find("input").val();
-                    //console.log(changeVal);
-                    if (mainVal === changeVal) {
-                        $(this).closest('div').find('.change_qty').css("display", "none");
-                    } else {
-                        $(this).closest('div').find('.change_qty').css("display", "block");
-                    }
-                    
-                }
-            });
-
             if(typeof dataLayer !== 'undefined') {
                 $(document).on('click',".action-delete",function(e)
                 {
@@ -158,6 +123,7 @@
             }
         });
     });
+
 </script>
 
  <script type="text/x-magento-init">
@@ -166,4 +132,7 @@
         "Asiacell_User/js/updatecart": {}
     }
 }
-</script>
+
+</script> 
+
+
