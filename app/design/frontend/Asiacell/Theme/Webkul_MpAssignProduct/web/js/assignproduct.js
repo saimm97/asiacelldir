@@ -289,9 +289,9 @@ define([
                                         }
                                         if (typeof jsonResult[product_id] != "undefined") {
                                           if(window.checkout.storeId=='1') {
-                                              $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
+                                              $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat));
                                           } else {
-                                              $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                              $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat)+symbol);
                                           }
                                             var qty = jsonResult[product_id][id]['qty'];
                                             if (qty <= 0) {
