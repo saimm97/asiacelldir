@@ -240,11 +240,20 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                                     <div class="choose_number_title"><?= $block->escapeHtml(__('Choose number type')) ?></div>
                                     <div class="number_options_buttons owl-carousel">
                                         <?php $simClassIds = [];
-                                        if (preg_match("/\bPrepaid\b/i", $sCategory['name'])){
+                                        /* if (preg_match("/\bPrepaid\b/i", $sCategory['name'])){
                                             $simClassIds = json_decode($prepaidClassId);
                                         }else if (preg_match("/\bpostpaid\b/i", $sCategory['name'])){
                                             $simClassIds = json_decode($elitePostpaidClassId);
                                         }else if (preg_match("/\byooz\b/i", $sCategory['name'])){
+                                            $simClassIds = json_decode($yoozSimClassId);
+                                        }else{
+                                            $simClassIds = json_decode($prepaidClassId);
+                                        } */
+                                        if ($sCategory['id'] == '43'){
+                                            $simClassIds = json_decode($prepaidClassId);
+                                        }else if ($sCategory['id'] == '44'){
+                                            $simClassIds = json_decode($elitePostpaidClassId);
+                                        }else if ($sCategory['id'] == '46'){
                                             $simClassIds = json_decode($yoozSimClassId);
                                         }else{
                                             $simClassIds = json_decode($prepaidClassId);
