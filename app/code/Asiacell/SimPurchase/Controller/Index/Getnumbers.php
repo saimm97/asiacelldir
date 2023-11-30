@@ -242,10 +242,11 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "origin_node_type": "'.$chargingFeeOriginNodeType.'",
                         "extra_data": { "sub_product_name": "'.$params['classname'].'"}
                     }';
+					$this->saveLog($charginFeeApiRequest);
                     $charginFeeResponse = $this->_generalConfigHelper->callAPIRequest($chargingFeeApiUrl, $charginFeeApiRequest);
                     $chFeeDataDecoded = json_decode($charginFeeResponse);
-                    //$this->saveLog("Charging Fee Response");
-                    //$this->saveLog($chFeeDataDecoded);
+                    $this->saveLog("Charging Fee Response");
+                    $this->saveLog($chFeeDataDecoded);
                     $chTemp1 = (array)$chFeeDataDecoded->Result->extra_data;
                     $chSimFullPrice = ($chTemp1[0]->purchase->fee)/1000;
                     $chSimReservationPrice = ($chTemp1[0]->reservation->fee)/1000;

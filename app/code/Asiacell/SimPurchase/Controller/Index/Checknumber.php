@@ -104,9 +104,9 @@ class Checknumber extends \Magento\Framework\App\Action\Action
         /** @var \Magento\Framework\Controller\Result\Json $result */
         $resultJson = $this->_resultJsonFactory->create();
        
-        if(strstr($_SERVER['HTTP_HOST'],'10.75.164.162') == true){
+        //if(strstr($_SERVER['HTTP_HOST'],'10.75.164.162') == true){
             //return $resultJson->setData(['is_error' => false,'message' => '' ]);
-        }
+       // }
         // To unlock Number
         if ($validatePostData) {
             $this->saveLog("Check Request Data");
