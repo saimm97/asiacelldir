@@ -64,6 +64,8 @@ class Shipping
         $quote = $this->_checkoutSession->getQuote();
         if ($quote->getItemsCount() > 0) {
             $quoteItems = $quote->getAllVisibleItems();
+			$pid = $quoteItem->getProduct()->getId();
+			if($pid == '2481'){ return $isSeller = false; }
             foreach ($quoteItems as $quoteItem) {
                 if (!$isSeller) {
                     $sellerId = '';
