@@ -20,6 +20,8 @@ use Magento\Quote\Model\Quote\Address\RateResult\MethodFactory;
 use Magento\Checkout\Model\Cart as CheckoutCart;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Checkout\Model\Session as CheckoutSession;
+use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
+use Magento\Framework\Serialize\Serializer\Json;
 
 /**
  * Class DeliveryFee
@@ -67,6 +69,16 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_checkoutSession;
 
     /**
+     * @var ItemOptionCollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+
+    /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
@@ -75,6 +87,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
      * @param CheckoutCart $checkoutCart
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param CheckoutSession $checkoutSession
+     * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
+     * @param Json $json
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -85,6 +99,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         CheckoutCart $checkoutCart,
         MarketplaceHelperData $marketplaceHelperData,
         CheckoutSession $checkoutSession,
+        ItemOptionCollectionFactory $itemOptionCollectionFactory,
+        Json $json,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
@@ -93,6 +109,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $this->_checkoutCart = $checkoutCart;
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_checkoutSession = $checkoutSession;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_json = $json;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -116,6 +134,8 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         
         if ($this->isOtherVendor()) {
             $shippingCost = (float)$this->getConfigData('fee');
+        } else if ($this->isSpecificSimClassProductOnly()) {
+            $shippingCost  = 0;
         } else {
             $shippingCost  = $request->getFreeShipping() ? 0 : (float) $this->getConfigData('fee');
         }
@@ -127,6 +147,63 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         $result->append($method);
 
         return $result;
+    }
+
+    /**
+     * Validate the add to cart request
+     */
+    public function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (
+                (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
+                || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== ''))
+            && (isset($data['selected_number_class_id']) && trim($data['selected_number_class_id']['value']) == '8')
+        ) {
+            $validate = true;
+        }
+        return $validate;
+    }
+
+    /**
+     * Check specific sim class product
+     * 
+     * @return bool
+     */
+    protected function isSpecificSimClassProductOnly()
+    {
+        $isSpecificProduct = false;
+        $quote = $this->_checkoutSession->getQuote();
+        if ($quote->getItemsCount() == 1) {
+            $quoteItems = $quote->getAllItems();
+            foreach ($quoteItems as $quoteItem) {
+                //$this->saveLog('Checkout options passed');
+                $checkoutOptionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                if($checkoutOptionCollection->getSize() > 0){
+                    $checkoutOptions = $checkoutOptionCollection->getOptionsByItem($quoteItem);
+                    if ($checkoutOptions) {
+                        //$this->saveLog('Checkout options passed');
+                        $checkoutAdditionalOptions = [];
+                        foreach ($checkoutOptions as $checkoutOption) {
+                            if ($checkoutOption->getCode() == 'additional_options') {
+                                $checkoutAdditionalOptions = $this->_json->unserialize($checkoutOption->getValue());
+                            }
+                        }
+                        //$this->saveLog('Checkout option foreach passed');
+                        if (count($checkoutAdditionalOptions) > 0) {
+                            $validatePostData = $this->validatePostData($checkoutAdditionalOptions);
+                            if ($validatePostData) {
+                                $isSpecificProduct = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return $isSpecificProduct;
     }
 
     /**
