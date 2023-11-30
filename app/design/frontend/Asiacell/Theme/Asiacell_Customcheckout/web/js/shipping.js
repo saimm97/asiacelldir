@@ -512,7 +512,7 @@ define([
             if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 0){
 				var NewTotal = 0;
                 var paylaterNewTotal = 0;
-                var dollarIndianLocale = Intl.NumberFormat('en-IN');
+                var dollarIndianLocale = Intl.NumberFormat('ar-KU'); //en-IN
                 /*if ($(".pay-later.custom-total .price").attr('data-price') !== undefined) {
                     var paylatertotal = jQuery('.pay-later.custom-total .price').attr('data-price').trim();
                 }else{
@@ -522,8 +522,10 @@ define([
 				var PriceSign = 'IQD';
 				if(language == 'ar'){
 					PriceSign = 'دينار';
+					var dollarIndianLocale = Intl.NumberFormat('ar-KU');
 				}else if(language == 'ku'){
 					PriceSign = 'دينار‏';
+					var dollarIndianLocale = Intl.NumberFormat('ar-KU');
 				}
                 var CurrentTotal = jQuery('.opc-block-summary .grand.totals .price').attr('data-price').trim();
                 var CurrentShipPrice = jQuery('.opc-block-summary .shipping.totals .price').text().replace(PriceSign,'').replace(',','').trim();

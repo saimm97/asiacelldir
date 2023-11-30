@@ -101,7 +101,7 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
      */
     public function execute()
     {
-        $data = $this->getRequest()->getPost();
+        $data = $this->getRequest()->getPost();                    
         $validatePostData = $this->_validatePostData($data);
         $resultJson = $this->resultFactory->create(ResultFactory::TYPE_JSON);
 
@@ -218,20 +218,60 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
                     }';
                     $numberResponse = $this->_generalConfigHelper->callAPIRequest($searchNumberAPI, $api_request);
+                    //$this->saveLog("Number Response");
+                    //$this->saveLog($numberResponse);
                     $responseDataDecoded = (array)json_decode($numberResponse);
                     $result = (array)$responseDataDecoded['Result'];
                     $temp = (array)$result['s:Envelope'];
                     $temp2 = (array)$temp['s:Body']->BwfRQResponse->BwfRQResult;
                     $numData = (array)$temp2['a:RESPONSE_RESULT'];
                     $totalnumber = (array)json_decode($numData[0]);
-                    
+
+                    // Get chargin fee api
+                    $chargingFeeApi = $this->_simPurchaseHelperData->getSearchNumberChargingFeeApiUrl();
+                    $chargingFeeApiUrl = $hostURL.$chargingFeeApi;
+                    $chargingFeeOperationName = $this->_simPurchaseHelperData->getSearchNumberChargingFeeOperationName();
+                    $chargingFeeProductId = $this->_simPurchaseHelperData->getSearchNumberChargingFeeProductId();
+                    $chargingFeeChannelId = $this->_simPurchaseHelperData->getSearchNumberChargingFeeChannelId();
+                    $chargingFeeOriginNodeType = $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId();
+                    $charginFeeApiRequest = '{
+                        "msisdn": "'.$msisdn.'",
+                        "operation_name": "'. $chargingFeeOperationName .'",
+                        "product_id": "'.$chargingFeeProductId.'",
+                        "channelid": "'.$chargingFeeChannelId.'",
+                        "origin_node_type": "'.$chargingFeeOriginNodeType.'",
+                        "extra_data": { "sub_product_name": "'.$params['classname'].'"}
+                    }';
+					$this->saveLog($charginFeeApiRequest);
+                    $charginFeeResponse = $this->_generalConfigHelper->callAPIRequest($chargingFeeApiUrl, $charginFeeApiRequest);
+                    $chFeeDataDecoded = json_decode($charginFeeResponse);
+                    $this->saveLog("Charging Fee Response");
+                    $this->saveLog($chFeeDataDecoded);
+                    $chTemp1 = (array)$chFeeDataDecoded->Result->extra_data;
+                    $chSimFullPrice = ($chTemp1[0]->purchase->fee)/1000;
+                    $chSimReservationPrice = ($chTemp1[0]->reservation->fee)/1000;
+
                     foreach($totalnumber['Data'] as $key => $number){
                         $responseData[$key]['msisdn'] = $number->MSISDN;
                         $responseData[$key]['class_id'] = $number->CLASS_ID;
-                        $responseData[$key]['price'] = $number->PRICE;
-                        $responseData[$key]['reservation_price'] = $number->RESERVATION_FEE;
+                        $SimFullPrice = '';
+                        if ($chSimFullPrice !== '') {
+                            $responseData[$key]['price'] = $chSimFullPrice;
+                            $SimFullPrice = $chSimFullPrice;
+                        } else {
+                            $responseData[$key]['price'] = $number->PRICE;
+                            $SimFullPrice = $number->PRICE;
+                        }
+                        $reservation_price = '';   
+                        if ($chSimReservationPrice !== '') {
+                            $responseData[$key]['reservation_price'] = $chSimReservationPrice;
+                            $reservation_price = $chSimReservationPrice;
+                        } else {
+                            $responseData[$key]['reservation_price'] = $number->RESERVATION_FEE;
+                            $reservation_price = $number->RESERVATION_FEE;
+                        }
                         //echo "$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE#";exit;
-                        $responseData[$key]['product_session_id'] = $this->_generalConfigHelper->encodePrice("$number->MSISDN||$number->PRICE||$number->RESERVATION_FEE#");
+                        $responseData[$key]['product_session_id'] = $this->_generalConfigHelper->encodePrice("$number->MSISDN||$SimFullPrice||$reservation_price#");
                     }
                 }
             }    
@@ -255,5 +295,18 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
             }
         }
         return $responseData;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SearchNumbersApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('NumberReservation: => ' . print_r($data, true));
     }
 }

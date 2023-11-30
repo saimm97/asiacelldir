@@ -32,6 +32,12 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const SEARCH_AVAILABLE_NUMBER_LIMIT = 'discovery_api/search_available_numbers_settings/limit';
     const SEARCH_AVAILABLE_NUMBER_CHANNEL_ID = 'discovery_api/search_available_numbers_settings/channel_id';
 
+    // Chargin Fee Configuration
+    const SEARCH_NUMBER_CHARGING_FEE_API_URL = 'discovery_api/search_available_numbers_settings/charging_fee_api_url';
+    const SEARCH_NUMBER_CHARGING_FEE_OPERATION_NAME = 'discovery_api/search_available_numbers_settings/operation_name';
+    const SEARCH_NUMBER_CHARGING_FEE_PRODUCT_ID = 'discovery_api/search_available_numbers_settings/product_id';
+    const SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID = 'discovery_api/search_available_numbers_settings/ch_channel_id';
+
     // Lock-UnLock Configuration
     const NUMBER_LOCK_UNLOCK_API_URL = 'discovery_api/lock_unlock_number_settings/api_url';
     const NUMBER_LOCK_ACTION = 'discovery_api/lock_unlock_number_settings/lock_action';
@@ -199,6 +205,62 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->scopeConfig->getValue(
             self::SEARCH_AVAILABLE_NUMBER_CHANNEL_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return chargin fee api url
+     * 
+     * @return string
+     */
+    public function getSearchNumberChargingFeeApiUrl()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_API_URL,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return chargin fee api operation name
+     * 
+     * @return string
+     */
+    public function getSearchNumberChargingFeeOperationName()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_OPERATION_NAME,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return chargin fee api product id
+     * 
+     * @return number
+     */
+    public function getSearchNumberChargingFeeProductId()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_PRODUCT_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return chargin fee api channel id
+     * 
+     * @return number
+     */
+    public function getSearchNumberChargingFeeChannelId()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );

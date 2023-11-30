@@ -188,7 +188,7 @@ define([
                 $(".user-sim-classname").val(classname);
                 var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
                 var classname = $(this).closest('.spcat_content.tab-active').find('.user-sim-classname').val();
-                getNumbers(ele,'free',pid,search_val,classid);
+                getNumbers(ele,'free',pid,search_val,classid,classname);
                 $('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                 $('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                 $('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -328,7 +328,8 @@ define([
                     var pid = $(this).closest('.spcat_content.tab-active').find('.spproduct_id').val();
                     var ele = $(this);
                     var classid = $(this).closest('.spcat_content.tab-active').find('.user-sim-classid').val();
-                    getNumbers(ele,'free',pid,search_val,classid);
+                    var classname = $(this).closest('.spcat_content.tab-active').find('.user-sim-classname').val();
+                    getNumbers(ele,'free',pid,search_val,classid,classname);
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').removeClass('col-xl-12');
                     $(this).closest('.spcat_content.tab-active').find('.select_number_container').addClass('col-xl-7');
                     $(this).closest('.spcat_content.tab-active').find('.sp_order_summary').addClass('col-xl-5');
@@ -500,7 +501,7 @@ define([
         var mediaQuery = '(max-width: 360px)';
         var numberCarouselDotTodisplay = 5;
 
-        function getNumbers(ele, number_type = 'free', productId, number_search = '', classid='') {
+        function getNumbers(ele, number_type = 'free', productId, number_search = '', classid='', classname='') {
             var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
             $('.create_own_number_container').find('.number-selected').val(0);
             $('.create_own_number_container').find('.numbers-list-container').html('');
@@ -509,7 +510,8 @@ define([
                 { name: 'number_type', value: number_type },
                 { name: 'number_search', value: number_search },
                 { name: 'product_id', value: productId },
-                { name: 'classid', value: classid }
+                { name: 'classid', value: classid },
+                { name: 'classname', value: classname }
             );
 
             $.ajax({
