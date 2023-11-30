@@ -64,14 +64,15 @@ class Shipping
         $quote = $this->_checkoutSession->getQuote();
         if ($quote->getItemsCount() > 0) {
             $quoteItems = $quote->getAllVisibleItems();
-			$pid = $quoteItem->getProduct()->getId();
-			if($pid == '2481'){ return $isSeller = false; }
+			
             foreach ($quoteItems as $quoteItem) {
                 if (!$isSeller) {
                     $sellerId = '';
                     $ownerId = '';
                     //$marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
                     $sellerId = $this->_marketplaceHelperData->getSellerIdByProductId($quoteItem->getProduct()->getId());
+					$pid = $quoteItem->getProduct()->getId();
+					if($pid == '2481'){ $isSeller = true; break; }
                     /* $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
                         $sellerId = $value['seller_id'];
