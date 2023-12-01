@@ -17,7 +17,7 @@ define([
         var interval  = null;
         var customerCheckUrl =url.build('user/index/check/');
 
-        $('#email').on('keyup', function(e) {
+        $('#email').on('input', function(e) {
             if($(this).val().length === 0 || e.keyCode == 8 || e.keyCode == 46) {
                 $(".otp-send").hide();
                 $(".display").hide();
@@ -25,7 +25,7 @@ define([
                 $(".reg-link").html('');  $(".new-customer").show();
             }
         });
-        $(document).on("keyup", "#email", function(event) {
+        $(document).on("input", "#email", function(event) {
             event.preventDefault();
             var inputValue = $(this).val();
 
