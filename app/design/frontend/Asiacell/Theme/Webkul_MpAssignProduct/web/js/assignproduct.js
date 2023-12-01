@@ -42,6 +42,7 @@ define([
                     var minPriceToShow = self.options.minPriceToShow;
                     var mainConfigChilds = self.options.mainConfigChilds;
                     var customOptionsAvail = self.options.customOptionsAvail;
+                    var dollarIndianLocale = Intl.NumberFormat('ar-KU');
                     if(window.checkout.storeId!='1'){
                         symbol=' دينار‏';
                     }
@@ -146,11 +147,24 @@ define([
                                                 var productUrl = $(this).attr("product-url");
                                                 if (id) {
                                                     if (typeof jsonResult[productId][id] != "undefined") {
+
+                                                            var dollarIndianLocale = Intl.NumberFormat('ar-KU');
+                                                            var VendorPrice = jsonResult[productId][id]['price'];
+                                                            var VendorIntPrice = parseInt(VendorPrice.replace('.00','').replace(',',''))
+                                                        
                                                         if(window.checkout.storeId=='1') {
-                                                            $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
-                                                        } else{
-                                                            $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                                                $(this).find(".wk-ap-product-price").html(symbol +'&nbsp;'+ dollarIndianLocale.format(VendorIntPrice));
+                                                                //$(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat));
+                                                        } else {
+                                                            $(this).find(".wk-ap-product-price").html(dollarIndianLocale.format(VendorIntPrice)+'&nbsp;'+symbol); 
+                                                            // $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat)+symbol);
                                                         }
+                                                        
+                                                        /*if(window.checkout.storeId=='1') {
+                                                            $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
+                                                         } else{
+                                                            $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                                        }*/
                                                         var qty = jsonResult[productId][id]['qty'];
                                                         if (qty <= 0) {
                                                             var avl = $.mage.__("OUT OF STOCK");
@@ -288,10 +302,16 @@ define([
                                             }
                                         }
                                         if (typeof jsonResult[product_id] != "undefined") {
+                                            var dollarIndianLocale = Intl.NumberFormat('ar-KU');
+                                            var VendorPrice = jsonResult[product_id][id]['price'];
+                                            var VendorIntPrice = parseInt(VendorPrice.replace('.00','').replace(',',''))
+                                           
                                           if(window.checkout.storeId=='1') {
-                                              $(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[productId][id]['price'],priceFormat));
+                                                 $(this).find(".wk-ap-product-price").html(symbol +'&nbsp;'+ dollarIndianLocale.format(VendorIntPrice));
+                                                //$(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat));
                                           } else {
-                                              $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[productId][id]['price'],priceFormat)+symbol);
+                                            $(this).find(".wk-ap-product-price").html(dollarIndianLocale.format(VendorIntPrice)+'&nbsp;'+symbol); 
+                                            // $(this).find(".wk-ap-product-price").html(utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat)+symbol);
                                           }
                                             var qty = jsonResult[product_id][id]['qty'];
                                             if (qty <= 0) {
