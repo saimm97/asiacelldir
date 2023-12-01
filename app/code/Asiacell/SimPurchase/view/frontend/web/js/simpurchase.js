@@ -1,6 +1,7 @@
 define([
     'jquery',
     'mage/url',
+    'mage/translate',
     'mage/mage',
     'owl-carousel',
     'mage/validation'
