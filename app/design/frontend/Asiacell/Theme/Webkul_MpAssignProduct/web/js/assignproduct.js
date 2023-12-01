@@ -150,8 +150,7 @@ define([
 
                                                             var dollarIndianLocale = Intl.NumberFormat('ar-KU');
                                                             var VendorPrice = jsonResult[productId][id]['price'];
-                                                            var VendorIntPrice = parseInt(VendorPrice.replace('.00','').replace(',',''))
-                                                        
+                                                            var VendorIntPrice = parseInt(VendorPrice.replace('.','').replace(',',''))+ '000';
                                                         if(window.checkout.storeId=='1') {
                                                                 $(this).find(".wk-ap-product-price").html(symbol +'&nbsp;'+ dollarIndianLocale.format(VendorIntPrice));
                                                                 //$(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat));
@@ -297,15 +296,12 @@ define([
                                                 return;
                                             } else {
                                                 $(this).show();
-                                                console.log(productId);
-                                                console.log(id);
                                             }
                                         }
                                         if (typeof jsonResult[product_id] != "undefined") {
                                             var dollarIndianLocale = Intl.NumberFormat('ar-KU');
                                             var VendorPrice = jsonResult[product_id][id]['price'];
-                                            var VendorIntPrice = parseInt(VendorPrice.replace('.00','').replace(',',''))
-                                           
+                                            var VendorIntPrice = parseInt(VendorPrice.replace('.','').replace(',',''))+ '000';
                                           if(window.checkout.storeId=='1') {
                                                  $(this).find(".wk-ap-product-price").html(symbol +'&nbsp;'+ dollarIndianLocale.format(VendorIntPrice));
                                                 //$(this).find(".wk-ap-product-price").html(symbol + utils.formatPrice(jsonResult[product_id][id]['price'],priceFormat));
