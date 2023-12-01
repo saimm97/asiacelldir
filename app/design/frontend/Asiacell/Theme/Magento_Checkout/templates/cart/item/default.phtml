@@ -208,6 +208,9 @@ if ($checkForLabel == 'number') {
                                data-role="cart-item-qty"/>
                         <a class="increment_qty" href="javascript:void(0)">+</a>
                     </label>
+                    <input type="hidden" class="itemvalue" name="itemqty" value="<?= $block->escapeHtmlAttr($block->getQty()) ?>">
+                    <input type="hidden" class="itemid" name="itemid" value="<?= $block->escapeHtmlAttr($_item->getId()) ?>">
+                    <button class="change_qty" style="display:none;" ><?= $block->escapeHtmlAttr(__('Update')) ?></button>
                 </div>
             </div>
         </td>

@@ -75,25 +75,9 @@
     require([
         'jquery',
         'mage/url'
-    ], function($, url) {
+    ], function($, urlBuilder) {
         'use strict';
         $(document).ready(function() {
-            $(document).on('click', ".decrement_qty", function(e) {
-                var oldVal = jQuery(this).parent().find("input").val();
-                if (parseFloat(oldVal) >= 2) {
-                    var newVal = parseFloat(oldVal) - 1;
-                    jQuery(this).parent().find("input").val(newVal);
-                }
-            });
-
-            $(document).on('click', ".increment_qty", function(e) {
-                var oldVal = jQuery(this).parent().find("input").val();
-                if (parseFloat(oldVal) >= 1) {
-                    var newVal = parseFloat(oldVal) + 1;
-                    jQuery(this).parent().find("input").val(newVal);
-                }
-            });
-            
             if(typeof dataLayer !== 'undefined') {
                 $(document).on('click',".action-delete",function(e)
                 {
@@ -139,4 +123,16 @@
             }
         });
     });
+
 </script>
+
+ <script type="text/x-magento-init">
+{
+    "*": {
+        "Asiacell_User/js/updatecart": {}
+    }
+}
+
+</script> 
+
+
