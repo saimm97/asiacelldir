@@ -368,14 +368,14 @@ class GeneralConfig extends AbstractHelper
     public function getCustomerName()
     {
         $customer = $this->_customerSession->getCustomer();
-        $firstName = $customer->getFirstname();
-        $lastName = $customer->getLastname();
+        $firstname = $customer->getFirstname();
+        $lastname = $customer->getLastname();
 
-        $fullName = $firstName;
-        if ($lastName != '') {
-            $fullName = $fullName.' '.$lastName;
+        $customerFullName = $firstname;
+        if ($lastname != '') {
+            $customerFullName = $customerFullName.' '.$lastname;
         }
-        return $fullName;
+        return $customerFullName;
     }
 
     /**
