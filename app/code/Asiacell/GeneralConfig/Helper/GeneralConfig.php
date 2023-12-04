@@ -327,14 +327,40 @@ class GeneralConfig extends AbstractHelper
     }
 
     /**
+     * Get customer name based on order
+     *
+     * @return string
+     */
+    public function getCustomerNameBasedOnOrder($customerId)
+    {
+        $customerData = $this->_customerRepositoryInterface->getById($customerId);
+        $firstname = '';
+        if ($customerData->getCustomAttribute('firstname')) {
+            $firstname = $customerData->getCustomAttribute('firstname')->getValue();
+        }
+
+        $lastname = '';
+        if ($customerData->getCustomAttribute('lastname')) {
+            $lastname = $customerData->getCustomAttribute('lastname')->getValue();
+        }
+
+        $customerFullName = $firstname;
+        if ($lastname != '') {
+            $customerFullName = $customerFullName.' '.$lastname;
+        }
+        return $customerFullName;
+    }
+
+    /**
      * Get customer name
      *
      * @return string
      */
     public function getCustomerName()
     {
-        $firstName = $this->_customerSession->getFirstname();
-        $lastName = $this->_customerSession->getLastname();
+        $customer = $this->_customerSession->getCustomer();
+        $firstName = $customer->getFirstname();
+        $lastName = $customer->getLastname();
 
         $fullName = $firstName;
         if ($lastName != '') {
@@ -665,6 +691,15 @@ class GeneralConfig extends AbstractHelper
             $longitude = '44.365250';
         }
 
+        $customerName = $this->getCustomerNameBasedOnOrder($order->getCustomerId());
+        if ($customerName == '') {
+            $shippingAddress = $order->getShippingAddress();
+            if (!$shippingAddress) {
+                $shippingAddress = $order->getBillingAddress();
+            }
+            $customerName = $shippingAddress->getFirstname().' '.$shippingAddress->getLastname();
+        }
+
         $requestDataJson = '{
             "msisdn": "'.$msisdn.'",
             "orderdetail": {
@@ -675,7 +710,7 @@ class GeneralConfig extends AbstractHelper
             "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
             "expected_delivery_datetime":"'.$expected_delivery.'",
             "reference_point":"",
-            "customer_name":"'.$this->getCustomerName().'",
+            "customer_name":"'.$customerName.'",
             "customer_msisdn":"'.$msisdn.'",
             "operator_id":"077",
             "operator_name":"ASIACELL",

@@ -471,8 +471,9 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
      */
     public function getCustomerName()
     {
-        $firstName = $this->_customerSession->getFirstname();
-        $lastName = $this->_customerSession->getLastname();
+        $customer = $this->_customerSession->getCustomer();
+        $firstName = $customer->getFirstname();
+        $lastName = $customer->getLastname();
 
         $fullName = $firstName;
         if ($lastName != '') {
