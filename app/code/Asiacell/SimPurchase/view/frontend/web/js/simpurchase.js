@@ -1,6 +1,7 @@
 define([
     'jquery',
     'mage/url',
+    'mage/translate',
     'mage/mage',
     'owl-carousel',
     'mage/validation'
@@ -483,6 +484,11 @@ define([
                     },
                 2000);
             });
+			$(".subcats_tab_contents .spselect_number").click(function() {
+				 setTimeout(function() { 
+				   $('.spcat_content.tab-active').find(".select_number_container").find('.number_options_buttons .owl-item.active').first().find('.create_own_no').click();
+				}, 500);
+			});
         });
 
         function addCommas(price) {
