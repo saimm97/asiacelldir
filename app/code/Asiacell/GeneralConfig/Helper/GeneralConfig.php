@@ -18,6 +18,7 @@ use Magento\Framework\Locale\Resolver;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
 /**
  * General Configuration Helper
@@ -83,6 +84,11 @@ class GeneralConfig extends AbstractHelper
     protected $_timezoneInterface;
 
     /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
      * @param Context $context,
      * @param WriterInterface $configWriter
      * @param TypeListInterface $cacheTypeList
@@ -91,6 +97,7 @@ class GeneralConfig extends AbstractHelper
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param DateTime $dateTime
      * @param TimezoneInterface $timezoneInterface
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         Context $context,
@@ -100,7 +107,8 @@ class GeneralConfig extends AbstractHelper
         Resolver $resolver,
         MarketplaceHelperData $marketplaceHelperData,
         DateTime $dateTime,
-        TimezoneInterface $timezoneInterface
+        TimezoneInterface $timezoneInterface,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
@@ -109,6 +117,7 @@ class GeneralConfig extends AbstractHelper
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_dateTime = $dateTime;
         $this->_timezoneInterface = $timezoneInterface;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
         parent::__construct($context);
     }
 
