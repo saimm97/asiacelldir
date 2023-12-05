@@ -3054,6 +3054,10 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
                 \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
             ) . 'marketplace/logo/' . $storeLogoPath;
         }
+		
+		 $url = $this->_storeManager->getStore()->getBaseUrl(
+                \Magento\Framework\UrlInterface::URL_TYPE_MEDIA
+            ). 'logo/logo.png';
         return $url;
     }
 

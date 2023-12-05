@@ -14,7 +14,7 @@
     <body>
         <referenceBlock name="seller.page.main.title">
             <action method="setPageTitle">
-                <argument translate="true" name="title" xsi:type="string">Marketplace Dashboard</argument>
+                <argument translate="true" name="title" xsi:type="string">Asiamall Dashboard</argument>
             </action>
         </referenceBlock>
         <referenceContainer name="seller.content">
