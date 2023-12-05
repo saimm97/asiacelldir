@@ -22,7 +22,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
 
 <script type="text/javascript">
     require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url) {
-
+        $('input[name="postcode"]').val("10001")
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas'), {
                 zoom: 13,

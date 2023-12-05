@@ -18,6 +18,16 @@ if (isset($_GET['lang']) && $_GET['lang'] != '') {
 }/*  else {
     $languageCode = 'ar';
 } */
+$languageSwitchHelper = $this->helper('Asiacell\LanguageSwitch\Helper\Data');
+if (isset($_COOKIE['asiacell_to_store']) && $_COOKIE['asiacell_to_store'] != '') {
+    $targetStore = $languageSwitchHelper->getTargetStore($_COOKIE['asiacell_to_store']);
+    if (!isset($_COOKIE['section_data_clean']) || $_COOKIE['section_data_clean'] == '') {
+        $languageSwitchHelper->setAsiacellCustomCookieForStore($targetStore, 'section_data_clean', $_COOKIE['asiacell_to_store']);
+    }
+    if (!isset($_COOKIE['store']) || $_COOKIE['store'] == '') {
+        $languageSwitchHelper->setAsiacellCustomCookieForStore($targetStore, 'store', $_COOKIE['asiacell_to_store']);
+    }
+}
 ?>
 <?php if (count($block->getStores())>1) : ?>
     <?php $id = $block->getIdModifier() ? '-' . $block->getIdModifier() : '' ?>

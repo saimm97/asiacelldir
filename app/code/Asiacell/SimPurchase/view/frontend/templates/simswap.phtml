@@ -499,14 +499,14 @@ endif;
                             <div class="field zip required form-floating">
                                 <input type="text"
                                        name="postcode"
-                                       value=""
-                                       title="<?= $escaper->escapeHtmlAttr(__('Postcode')) ?>"
+                                       value="10001"
+                                       title="<?= $escaper->escapeHtmlAttr(__('Zip/Postal Code')) ?>"
                                        id="zip"
                                        maxlength="6"
                                        class="input-text validate-zip-international form-control
                                 <?= $escaper->escapeHtmlAttr($postcodeValidationClass) ?>">
                                 <label for="zip" class="label">
-                                    <span><?= __("Postcode") ?></span>
+                                    <span><?= __("Zip/Postal Code") ?></span>
                                 </label>
                                 <small class='postcodeFormatError custom-form-validation'><?=__("Digits Allowed Only") ?></small>
                             </div>

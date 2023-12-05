@@ -45,13 +45,13 @@ if (!$helper->getIsSeparatePanel()) {
                             strpos($magentoCurrentUrl, 'marketplace/account/dashboard')? "current":"";?>">
                                 <?php
                                 if (strpos($magentoCurrentUrl, 'marketplace/account/dashboard') !== false) { ?>
-                                    <strong><?= /* @noEscape */ __('Marketplace Dashboard') ?></strong>
+                                    <strong><?= /* @noEscape */ __('Asiamall Dashboard') ?></strong>
                                     <?php
                                 } else { ?>
                                     <a href="<?= $escaper->escapeUrl($block
                                     ->getUrl('marketplace/account/dashboard', ['_secure' => $block
                                     ->getRequest()->isSecure()])); ?>">
-                                        <?=/* @noEscape */__('Marketplace Dashboard') ?>
+                                        <?=/* @noEscape */__('Asiamall Dashboard') ?>
                                     </a>
                                     <?php
                                 } ?>

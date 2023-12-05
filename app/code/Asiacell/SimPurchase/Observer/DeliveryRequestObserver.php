@@ -206,6 +206,15 @@ class DeliveryRequestObserver implements ObserverInterface
             $longitude = '44.365250';
         }
 
+        $customerName = $this->_generalConfigHelper->getCustomerName();
+        if ($customerName == '') {
+            $shippingAddress = $order->getShippingAddress();
+            if (!$shippingAddress) {
+                $shippingAddress = $order->getBillingAddress();
+            }
+            $customerName = $shippingAddress->getFirstname().' '.$shippingAddress->getLastname();
+        }
+
         $requestDataJson = '{
             "msisdn": "'.$msisdn.'",
             "orderdetail": {
@@ -216,7 +225,7 @@ class DeliveryRequestObserver implements ObserverInterface
             "customer_location":{"latitude":'.$latitude.',"longitude":'.$longitude.'},
             "expected_delivery_datetime":"'.$expected_delivery.'",
             "reference_point":"",
-            "customer_name":"'.$this->_simPurchaseHelperData->getCustomerName().'",
+            "customer_name":"'.$customerName.'",
             "customer_msisdn":"'.$msisdn.'",
             "operator_id":"077",
             "operator_name":"ASIACELL",
@@ -311,21 +320,6 @@ class DeliveryRequestObserver implements ObserverInterface
      */
     public function expectedDeliveryDate()
     {
-        /* $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-        $dateTime = $objectManager->create('\Magento\Framework\Stdlib\DateTime\TimezoneInterface');
-        $Hours = $dateTime->date()->format('H');
-        $date = $dateTime->date()->format('Y-m-d');
-        if ($Hours >= 22) {
-            $next_date = $dateTime->date('Y-m-d', strtotime($date." +1 day"));
-            $final_date = $next_date.' 10:00:00';
-        } elseif ($Hours <= 8) { 
-            $final_date = $date.' 10:00:00';
-        }else{
-           $final_date = $dateTime->date()->format('Y-m-d H:i:s');
-        }  
-        $expected_date = $dateTime->date(new \DateTime($final_date))->format('Y-m-d m:s');
-        return $expected_date; */
-
         $currentHour = $this->_timezoneInterface->date()->format('H');
         $currentDateAndTime = $this->_timezoneInterface->date()->format('Y-m-d H:i');
         if ($currentHour > 22) {
