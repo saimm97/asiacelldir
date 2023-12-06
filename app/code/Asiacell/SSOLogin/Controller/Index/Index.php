@@ -107,11 +107,16 @@ class Index extends \Magento\Framework\App\Action\Action
                         } else {
                             $customerVerified = $this->_customerRepositoryInterface->getById($tokenData->getCustomerId());
                             $this->_customerSession->setCustomerDataAsLoggedIn($customerVerified);
-                            
-                            if (!empty($argument)) {
-                                return $resultRedirect->setPath('/', ['_query' => $argument]);
+                            $customerFirstname = trim($customerVerified->getFirstname());
+                            $customerLastname = trim($customerVerified->getLastname());
+                            if ($customerFirstname == '' || $customerLastname == '' || $customerFirstname == 'Asiacell Firstname' || $customerLastname == 'Asiacell Lastname') {
+                                return $resultRedirect->setPath('autologin/index/popup', ['_query' => $argument]);
                             } else {
-                                return $resultRedirect->setPath('/');
+                                if (!empty($argument)) {
+                                    return $resultRedirect->setPath('/', ['_query' => $argument]);
+                                } else {
+                                    return $resultRedirect->setPath('/');
+                                }
                             }
                         }
                     }
