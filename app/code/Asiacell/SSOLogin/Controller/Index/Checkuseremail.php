@@ -1,74 +1,55 @@
 <?php
-
+/**
+ * @category   Asiacell
+ * @package    Asiacell_SSOLogin
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ */
 namespace Asiacell\SSOLogin\Controller\Index;
 
 use Magento\Framework\App\Action\Action;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\Controller\Result\JsonFactory;
-use Magento\Framework\View\Result\PageFactory;
-use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use Magento\Customer\Model\Customer;
 
+/**
+ * Validate the sso customer email
+ */
 class Checkuseremail extends Action
-{   
-    /**
-     * @var AccountManagementInterface
-     */
-    private $customerAccountManagement;
+{
     /**
      * @var StoreManagerInterface
      */
-    private $storeManager;
-    /**
-     * Data constructor.
-     *
-     * @param AccountManagementInterface $customerAccountManagement
-     * @param StoreManagerInterface $storeManager
-     */
-    /**
-     * @var PageFactory
-     */
-    protected $_resultPageFactory;
+    protected $_storeManager;
  
     /**
      * @var JsonFactory
      */
     protected $_resultJsonFactory;
  
-     /**
-     * @var \Magento\Customer\Model\Customer
-     */
-    private $customer;
     /**
-     * @var \Webkul\Marketplace\Helper\Data
+     * @var Customer
      */
-    protected $helperData;
+    protected $_customer;
+
     /**
      * View constructor.
      * @param Context $context
-     * @param PageFactory $resultPageFactory
      * @param JsonFactory $resultJsonFactory
+     * @param StoreManagerInterface $storeManager
+     * @param Customer $customer
      */
     public function __construct(Context $context, 
-        PageFactory $resultPageFactory, 
         JsonFactory $resultJsonFactory,  
-        AccountManagementInterface $customerAccountManagement,
         StoreManagerInterface $storeManager,
-        \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
-        \Webkul\Marketplace\Helper\Data $helperData,
-       \Magento\Customer\Model\Customer $customer)
-    {
- 
-        $this->_resultPageFactory = $resultPageFactory;
+        Customer $customer
+    ) {
         $this->_resultJsonFactory = $resultJsonFactory;
-        $this->customerAccountManagement = $customerAccountManagement;
-        $this->storeManager = $storeManager;
-        $this->customer = $customer;
-        $this->helperData = $helperData;
-        $this->customerFactory = $customerFactory; 
+        $this->_storeManager = $storeManager;
+        $this->_customer = $customer;
         parent::__construct($context);
     }
- 
  
     /**
      * @return \Magento\Framework\Controller\Result\Json
@@ -77,11 +58,11 @@ class Checkuseremail extends Action
     {
         /** @var \Magento\Framework\Controller\Result\Json $result */
         $resultJson = $this->_resultJsonFactory->create();
-        $newEmail=$this->getRequest()->getParam('newemail');
+        $newEmail = $this->getRequest()->getParam('newemail');
         
         if (filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
-            $websiteId = (int)$this->storeManager->getWebsite()->getId();
-            $customer = $this->customer;
+            $websiteId = (int)$this->_storeManager->getWebsite()->getId();
+            $customer = $this->_customer;
             if ($websiteId) {
                 $customer->setWebsiteId($websiteId);
             }
@@ -96,11 +77,7 @@ class Checkuseremail extends Action
                 $newCustomer="true";
             }
             $resultJson->setData(['customer' => $result,'message' => $message ,'newcustomer' => $newCustomer]);
-        }     
-
+        }
         return $resultJson;
-        
     }
-    
-
 }
