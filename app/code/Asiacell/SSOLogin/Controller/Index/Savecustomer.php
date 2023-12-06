@@ -101,20 +101,23 @@ class Savecustomer extends Action
         $customerEmail=$this->getRequest()->getParam('customeremail');
         $websiteId = (int)$this->storeManager->getWebsite()->getId();
          if (!empty($customerEmail)) {
-            $isCustomerEmailNotExists = $this->customerAccountManagement->isEmailAvailable($customerEmail, $websiteId);
-              if ($isCustomerEmailNotExists) { 
-                    $result=false;         
-                }else{
-                    $result=true;
+            $customer = $this->customer;
+            if ($websiteId) {
+                $customer->setWebsiteId($websiteId);
+            }
+            $customer->loadByEmail($customerEmail);
+            if ($customer->getId()) {
+                $result=true;
                 $resultJson->setData(['customer' => $result,'customerdetails' => 'unsaved','message'=>'customer details not saved']);
-                return $resultJson;    
-                } 
+                return $resultJson;
+            }else{
+                $result=false;
+            }
             }
         if (!empty($customerMobile) ) {
             $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $customerMobile)->load()->getFirstItem(); 
             $coll=$collection->getData();
             if (!empty($coll) && count($coll)) {
-               //echo "<pre>"; print_r($coll); exit();
                     $updatedCustomer = $this->customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($coll['email']);
                     $firstname=$updatedCustomer->getFirstname();
                     $updatedCustomer->setFirstname($customerFirstName); 
@@ -132,7 +135,7 @@ class Savecustomer extends Action
       } catch (Exception $e) {
           $resultJson->setData(['customer' => true,'customerdetails' => 'unsaved','message'=>$e->getMessage()]);  
       }
-      //return $resultJson;
+      return $resultJson;
     }
 }
 
