@@ -1,18 +1,27 @@
 <?php
 /**
- * Copyright ©  All rights reserved.
+ *
+ * Copyright © Magento, Inc. All rights reserved.
  * See COPYING.txt for license details.
  */
-declare(strict_types=1);
-
 namespace Asiacell\SSOLogin\Controller\Index;
 
 use Magento\Framework\App\Action\HttpGetActionInterface;
-use Magento\Framework\Controller\ResultInterface;
+use Magento\Customer\Model\Session;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\View\Result\PageFactory;
+use Magento\Customer\Controller\AbstractAccount;
 
-class Popup implements HttpGetActionInterface
+/**
+ * Login form page. Accepts POST for backward compatibility reasons.
+ */
+class Popup extends AbstractAccount implements HttpGetActionInterface, HttpPostActionInterface
 {
+    /**
+     * @var Session
+     */
+    protected $session;
 
     /**
      * @var PageFactory
@@ -20,23 +29,29 @@ class Popup implements HttpGetActionInterface
     protected $resultPageFactory;
 
     /**
-     * Constructor
-     *
+     * @param Context $context
+     * @param Session $customerSession
      * @param PageFactory $resultPageFactory
      */
-    public function __construct(PageFactory $resultPageFactory)
-    {
+    public function __construct(
+        Context $context,
+        Session $customerSession,
+        PageFactory $resultPageFactory
+    ) {
+        $this->session = $customerSession;
         $this->resultPageFactory = $resultPageFactory;
+        parent::__construct($context);
     }
 
     /**
-     * Execute view action
+     * Customer login form page
      *
-     * @return ResultInterface
+     * @return \Magento\Framework\Controller\Result\Redirect|\Magento\Framework\View\Result\Page
      */
     public function execute()
     {
-        return $this->resultPageFactory->create();
+        /** @var \Magento\Framework\View\Result\Page $resultPage */
+        $resultPage = $this->resultPageFactory->create();
+        return $resultPage;
     }
 }
-

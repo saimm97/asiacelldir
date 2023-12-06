@@ -1,89 +1,93 @@
 <?php
 /**
- * Copyright ©  All rights reserved.
- * See COPYING.txt for license details.
+ * @category   Asiacell
+ * @package    Asiacell_SSOLogin
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
  */
 declare(strict_types=1);
 
 namespace Asiacell\SSOLogin\Controller\Index;
+
 use Magento\Framework\App\Action\Action;
 use Magento\Framework\App\Action\Context;
 use Magento\Framework\Controller\Result\JsonFactory;
-use Magento\Framework\View\Result\PageFactory;
-use Magento\Customer\Api\AccountManagementInterface;
 use Magento\Store\Model\StoreManagerInterface;
+use Magento\Customer\Model\Customer;
+use Magento\Customer\Model\ResourceModel\Customer\CollectionFactory;
 use Magento\Customer\Model\CustomerFactory;
-use Magento\Framework\App\ResourceConnection;
-use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Magento\Customer\Model\Session;
+use Magento\Framework\Controller\Result\RedirectFactory;
 
+/**
+ * Save sso customer details
+ */
 class Savecustomer extends Action
 {
-
-    /**
-     * @var AccountManagementInterface
-     */
-    private $customerAccountManagement;
-    /**
-     * @var StoreManagerInterface
-     */
-    private $storeManager;
-    /**
-     * Data constructor.
-     *
-     * @param AccountManagementInterface $customerAccountManagement
-     * @param StoreManagerInterface $storeManager
-     */
-    /**
-     * @var PageFactory
-     */
-    protected $_resultPageFactory;
-
     /**
      * @var JsonFactory
      */
     protected $_resultJsonFactory;
 
-     /**
-     * @var \Magento\Customer\Model\Customer
+    /**
+     * @var StoreManagerInterface
      */
-    private $customer;
+    protected $_storeManager;
+
+    /**
+     * @var Customer
+     */
+    protected $_customer;
+
+    /**
+     * @var CollectionFactory
+     */
+    protected $_customerFactory;
+
+    /**
+     * @var CustomerFactory
+     */
+    protected $_customerModelFactory;
+
+    /**
+     * @var Session
+     */
     protected $_customerSession;
-    protected $_customerRepositoryInterface;
-    protected $resourceConnection;
-    protected $timezoneInterface;
+
+    /**
+     * @var RedirectFactory
+     */
+    protected $_resultRedirectFactory;
+
     /**
      * View constructor.
      * @param Context $context
      * @param PageFactory $resultPageFactory
      * @param JsonFactory $resultJsonFactory
+     * @param StoreManagerInterface $storeManager
+     * @param Customer $customer
+     * @param CollectionFactory $customerFactory
+     * @param CustomerFactory $customerModelFactory
+     * @param Session $customerSession
+     * @param RedirectFactory $resultRedirectFactory
      */
-    public function __construct(Context $context,
-        PageFactory $resultPageFactory,
+    public function __construct(
+        Context $context,
         JsonFactory $resultJsonFactory,
-        AccountManagementInterface $customerAccountManagement,
         StoreManagerInterface $storeManager,
-        \Magento\Customer\Model\ResourceModel\Customer\CollectionFactory $customerFactory,
-        \Magento\Framework\Controller\Result\RedirectFactory $resultRedirectFactory,
-        \Magento\Customer\Api\CustomerRepositoryInterface $customerRepositoryInterface,
-        \Magento\Customer\Model\Customer $customer,
-        \Magento\Customer\Model\Session $customerSession,
+        Customer $customer,
+        CollectionFactory $customerFactory,
         CustomerFactory $customerModelFactory,
-        ResourceConnection $resourceConnection,
-        TimezoneInterface $timezoneInterface)
-    {
-
-        $this->_resultPageFactory = $resultPageFactory;
+        Session $customerSession,
+        RedirectFactory $resultRedirectFactory,
+    ) {
         $this->_resultJsonFactory = $resultJsonFactory;
-        $this->customerAccountManagement = $customerAccountManagement;
-        $this->storeManager = $storeManager;
-        $this->customer = $customer;
+        $this->_storeManager = $storeManager;
+        $this->_customer = $customer;
+        $this->_customerFactory = $customerFactory;
+        $this->_customerModelFactory = $customerModelFactory;
         $this->_customerSession = $customerSession;
-        $this->customerModelFactory = $customerModelFactory;
-        $this->resultRedirectFactory = $resultRedirectFactory;
-        $this->customerFactory = $customerFactory;
-        $this->_customerRepositoryInterface = $customerRepositoryInterface;
-        $this->resourceConnection = $resourceConnection;
-        $this->timezoneInterface = $timezoneInterface;
+        $this->_resultRedirectFactory = $resultRedirectFactory;
         parent::__construct($context);
     }
 
@@ -94,48 +98,61 @@ class Savecustomer extends Action
     {
         /** @var \Magento\Framework\Controller\Result\Json $result */
         $resultJson = $this->_resultJsonFactory->create();
-      try {
-        $customerMobile=$this->getRequest()->getParam('mobile');
-        $customerFirstName=$this->getRequest()->getParam('customerfirstname');
-        $customerLastName=$this->getRequest()->getParam('customerlastname');
-        $customerEmail=$this->getRequest()->getParam('customeremail');
-        $websiteId = (int)$this->storeManager->getWebsite()->getId();
-         if (!empty($customerEmail)) {
-            $customer = $this->customer;
-            if ($websiteId) {
-                $customer->setWebsiteId($websiteId);
+        $resultRedirect = $this->_resultRedirectFactory->create();
+        $params = $this->getRequest()->getParams();
+        try {
+            $customerFirstName = $params['firstname'];
+            $customerLastName = $params['lastname'];
+            $customerEmail = $params['autologinemail'];
+            if (isset($params['lang']) && $params['lang'] != '') {
+                $argument['lang'] = $params['lang'];
             }
-            $customer->loadByEmail($customerEmail);
-            if ($customer->getId()) {
-                $result=true;
-                $resultJson->setData(['customer' => $result,'customerdetails' => 'unsaved','message'=>'customer details not saved']);
-                return $resultJson;
-            }else{
-                $result=false;
+            if (isset($params['theme']) && $params['theme'] != '') {
+                $argument['theme'] = $params['theme'];
             }
+            $customerData = $this->_customerSession->getCustomer();
+            $customerMobile = '';
+            if ($customerData->getCustomAttribute('mobile_number')) {
+                $customerMobile = $customerData->getCustomAttribute('mobile_number')->getValue();
             }
-        if (!empty($customerMobile) ) {
-            $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $customerMobile)->load()->getFirstItem(); 
-            $coll=$collection->getData();
-            if (!empty($coll) && count($coll)) {
-                    $updatedCustomer = $this->customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($coll['email']);
-                    $firstname=$updatedCustomer->getFirstname();
-                    $updatedCustomer->setFirstname($customerFirstName); 
+            $websiteId = (int)$this->_storeManager->getWebsite()->getId();
+
+            $isCustomerAvailable = false;
+            if (!empty($customerEmail)) {
+                $customer = $this->_customer;
+                if ($websiteId) {
+                    $customer->setWebsiteId($websiteId);
+                }
+
+                $customer->loadByEmail($customerEmail);
+                if ($customer->getId()) {
+                    $isCustomerAvailable = true;
+                } else {
+                    $isCustomerAvailable = false;
+                }
+            }
+
+            if (!empty($customerMobile) ) {
+                $collection = $this->_customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $customerMobile)->load()->getFirstItem(); 
+                $coll = $collection->getData();
+                if (!empty($coll) && count($coll)) {
+                    $updatedCustomer = $this->_customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($coll['email']);
+                    $updatedCustomer->setFirstname($customerFirstName);
                     $updatedCustomer->setLastname($customerLastName);
-                    if (!empty($customerEmail) && $coll['email'] == $customerEmail) {
-                        $updatedCustomer->setEmail($customerEmail);
+                    if (!$isCustomerAvailable) {
+                        if ($customerEmail != '' && $coll['email'] != $customerEmail) {
+                            $updatedCustomer->setEmail($customerEmail);
+                        }
                     }
                     $customerDataModel = $updatedCustomer->getDataModel();
                     $updatedCustomer->updateData($customerDataModel);
                     $updatedCustomer->save();
-            $resultJson->setData(['customer' => false,'customerdetails' => 'saved','message'=>'customer details saved']);        
+                }
             }
+            return $resultRedirect->setPath('/', ['_query' => $argument]);
+        } catch (Exception $e) {
+            return $resultRedirect->setPath('/', ['_query' => $argument]);
         }
-          
-      } catch (Exception $e) {
-          $resultJson->setData(['customer' => true,'customerdetails' => 'unsaved','message'=>$e->getMessage()]);  
-      }
-      return $resultJson;
+        return $resultJson;
     }
 }
-

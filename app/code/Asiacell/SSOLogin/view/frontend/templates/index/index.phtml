@@ -1,36 +1,52 @@
 <?php
-
-if ($this->getRequest()->getParam('mobile_number')) {
-    $mobile=$this->getRequest()->getParam('mobile_number');
-}else{
-    $mobile='11111111111';
-}
-
- $baseUrl=$this->getBaseUrl();
+    $baseUrl = $this->getBaseUrl();
+    $params = $this->getRequest()->getParams();
 ?>
-<div id="popup-mpdal" style="display: none;">
-    <form id="autologin-validate" class="autologin-form" action="" method="post" data-mage-init='{"validation":{}}'>
-      <label for="fname"><?= $block->escapeHtml(__('First name')) ?></label><br>
-      <input type="text" class="input-text required" id="fname" name="customerfname"><br>
-      <label for="lname"><?= $block->escapeHtml(__('Last name')) ?></label><br>
-      <input type="text" class="input-text required" id="lname" name="customerlname">
-      <label for="email"><?= $block->escapeHtml(__('Email (Optional)')) ?></label><br>
-      <input type="email" class="input-text " id="autologinemail" name="customeremail">
-      <span id="emailmsg"></span>
-      <input type="hidden" id="mobile_numer" name="mobile_number" value="<?php echo $mobile; ?>">
-      <button id="autologin-submit">Submit</button>
+<div id="sso-popup-modal" style="display: none;">
+    <form id="sso-autologin-validate" class="sso-autologin-form" action="<?= $block->escapeUrl($baseUrl."autologin/index/savecustomer") ?>" method="post" data-mage-init='{"validation":{}}'>
+        <fieldset class="fieldset sso-login">
+            <div class="title-txt"><?php echo $block->escapeHtml(__('Account Information Update')) ?></div>
+            <div class="field firstname required">
+                <label class="labels d-block" for="firstname">
+                    <span id="login-label"><?php echo $block->escapeHtml(__('Firstname')) ?></span>
+                </label>
+                <div class="controls d-block">
+                    <input type="text" name="firstname" id="firstname" placeholder="Enter Firstname" value="" class="input-text required" title="Enter Firstname" data-validate="{required:true}" data-msg-required="Enter your firstname to continue" data-msg-minlength="Enter a valid firstname to continue"/>
+                </div>
+            </div>
+            <div class="field lastname required">
+                <label class="labels d-block" for="lastname">
+                    <span id="login-label"><?php echo $block->escapeHtml(__('Lastname')) ?></span>
+                </label>
+                <div class="controls d-block">
+                    <input type="text" name="lastname" id="lastname" placeholder="Enter Lastname" value="" class="input-text required" title="Enter Lastname" data-validate="{required:true}" data-msg-required="Enter your lastname to continue" data-msg-minlength="Enter a valid lastname to continue"/>
+                </div>
+            </div>
+            <div class="field autologinemail required">
+                <label class="labels d-block" for="autologinemail">
+                    <span id="login-label"><?php echo $block->escapeHtml(__('Email (optional)')) ?></span>
+                </label>
+                <div class="controls d-block">
+                    <input type="email" name="autologinemail" id="autologinemail" placeholder="Enter Email" value="" class="input-text" title="Enter Email" />
+                </div>
+                <span id="emailmsg"></span>
+            </div>
+            <?php if (isset($params['lang']) && $params['lang'] != ''): ?>
+                <input type="hidden" name="lang" value=<?php echo $params['lang']; ?> />
+            <?php endif; ?>
+            <?php if (isset($params['theme']) && $params['theme'] != ''): ?>
+                <input type="hidden" name="theme" value=<?php echo $params['theme']; ?> />
+            <?php endif; ?>
+        </fieldset>
+        <button id="autologin-submit"><?= $block->escapeHtml(__('Submit')) ?></button>
     </form>
 </div>
-
- <script type="text/x-magento-init">
+<script type="text/x-magento-init">
     {
         "*": {
             "Asiacell_SSOLogin/js/autologin": {
                 "baseurl":"<?php echo $baseUrl; ?>"
-               
             }
         }
     }
-</script> 
-
-
+</script>
