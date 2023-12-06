@@ -18,19 +18,19 @@ class SearchResult extends \Asiacell\SearchApi\Controller\AbstractAction impleme
             if ($lang == 'ar') {
                 $store = $storeManager->get('ar');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode=' دينار‏';$currency->getCurrencyCode();
+                $currencyCode='دينار';//$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             if ($lang == 'en') {
                 $store = $storeManager->get('default');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode='IQD';$currency->getCurrencyCode();
+                $currencyCode='IQD';//$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             if ($lang == 'ku') {
                 $store = $storeManager->get('ku');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode=' دينار‏';$currency->getCurrencyCode();
+                $currencyCode='دينار';//$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             
