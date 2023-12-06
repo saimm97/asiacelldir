@@ -1,0 +1,36 @@
+<?php
+
+if ($this->getRequest()->getParam('mobile_number')) {
+    $mobile=$this->getRequest()->getParam('mobile_number');
+}else{
+    $mobile='11111111111';
+}
+
+ $baseUrl=$this->getBaseUrl();
+?>
+<div id="popup-mpdal" style="display: none;">
+    <form id="autologin-validate" class="autologin-form" action="" method="post" data-mage-init='{"validation":{}}'>
+      <label for="fname"><?= $block->escapeHtml(__('First name')) ?></label><br>
+      <input type="text" class="input-text required" id="fname" name="customerfname"><br>
+      <label for="lname"><?= $block->escapeHtml(__('Last name')) ?></label><br>
+      <input type="text" class="input-text required" id="lname" name="customerlname">
+      <label for="email"><?= $block->escapeHtml(__('Email (Optional)')) ?></label><br>
+      <input type="email" class="input-text " id="autologinemail" name="customeremail">
+      <span id="emailmsg"></span>
+      <input type="hidden" id="mobile_numer" name="mobile_number" value="<?php echo $mobile; ?>">
+      <button id="autologin-submit">Submit</button>
+    </form>
+</div>
+
+ <script type="text/x-magento-init">
+    {
+        "*": {
+            "Asiacell_SSOLogin/js/autologin": {
+                "baseurl":"<?php echo $baseUrl; ?>"
+               
+            }
+        }
+    }
+</script> 
+
+
