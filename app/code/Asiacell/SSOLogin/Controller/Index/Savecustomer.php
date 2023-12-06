@@ -96,6 +96,7 @@ class Savecustomer extends Action
      */
     public function execute()
     {
+        $argument = array();
         /** @var \Magento\Framework\Controller\Result\Json $result */
         $resultJson = $this->_resultJsonFactory->create();
         $resultRedirect = $this->_resultRedirectFactory->create();
@@ -111,10 +112,7 @@ class Savecustomer extends Action
                 $argument['theme'] = $params['theme'];
             }
             $customerData = $this->_customerSession->getCustomer();
-            $customerMobile = '';
-            if ($customerData->getCustomAttribute('mobile_number')) {
-                $customerMobile = $customerData->getCustomAttribute('mobile_number')->getValue();
-            }
+            $customerMobile = $customerData->getData('mobile_number');
             $websiteId = (int)$this->_storeManager->getWebsite()->getId();
 
             $isCustomerAvailable = false;
@@ -135,7 +133,7 @@ class Savecustomer extends Action
             if (!empty($customerMobile) ) {
                 $collection = $this->_customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $customerMobile)->load()->getFirstItem(); 
                 $coll = $collection->getData();
-                if (!empty($coll) && count($coll)) {
+                if (!empty($coll) && count($coll) > 0) {
                     $updatedCustomer = $this->_customerModelFactory->create()->setWebsiteId($websiteId)->loadByEmail($coll['email']);
                     $updatedCustomer->setFirstname($customerFirstName);
                     $updatedCustomer->setLastname($customerLastName);
@@ -153,6 +151,5 @@ class Savecustomer extends Action
         } catch (Exception $e) {
             return $resultRedirect->setPath('/', ['_query' => $argument]);
         }
-        return $resultJson;
     }
 }
