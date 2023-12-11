@@ -133,6 +133,7 @@ class SwitchAction extends \Magento\Store\Controller\Store\SwitchAction
             $this->messageManager->addErrorMessage($error);
         } else {
             $redirectUrl = $this->storeSwitcher->switch($fromStore, $targetStore, $requestedUrlToRedirect);
+            $redirectUrl = strtok($redirectUrl, '?');
             $this->cookieManager->setCookieForStore($targetStore);
             $this->_languageSwitchHelper->setAsiacellCustomCookieForStore($targetStore , "asiacell_to_store", $targetStoreCode);
             $this->_languageSwitchHelper->setAsiacellCustomCookieForStore($targetStore , "asiacell_from_store", $fromStoreCode);
