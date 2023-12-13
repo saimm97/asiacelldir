@@ -18,28 +18,28 @@ class SearchResult extends \Asiacell\SearchApi\Controller\AbstractAction impleme
             if ($lang == 'ar') {
                 $store = $storeManager->get('ar');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode=$currency->getCurrencyCode();
+                $currencyCode=' دينار‏';//$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             if ($lang == 'en') {
                 $store = $storeManager->get('default');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode=$currency->getCurrencyCode();
+                $currencyCode= 'IQD';//$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             if ($lang == 'ku') {
                 $store = $storeManager->get('ku');
                 $currency = $store->getCurrentCurrency();
-                $currencyCode=$currency->getCurrencyCode();
+                $currencyCode=' دينار‏'; //$currency->getCurrencyCode();
                 $store_id = $store->getId();
             }
             
             $this->_storeManager->setCurrentStore($store_id);
 
-            if (!isset($param['q']) || empty($param['q'])) {
+            if (!isset($param['query']) || empty($param['query'])) {
                 throw new \Exception(__('Please pass search term'));
             }
-            $query_param = strip_tags($param['q']);
+            $query_param = strip_tags($param['query']);
             /* $query_param = explode(' ', $query_param); */
 
             $baseurl = $this->_storeManager->getStore()->getBaseUrl();
@@ -97,6 +97,7 @@ class SearchResult extends \Asiacell\SearchApi\Controller\AbstractAction impleme
                     $pro_data['products'][$i]['final_price'] = $product->getFinalPrice();
                     $pro_data['products'][$i]['discount_price'] = $product->getSpecialPrice();
                     $pro_data['products'][$i]['price'] = $product->getPrice();
+                    $pro_data['products'][$i]['currency'] = $currencyCode;
                     $imgUrl = $thumbimgUrl = '';
 
                     if ($product->getImage() && (($product->getImage()) != 'no_selection')) {

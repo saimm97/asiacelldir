@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- SSOLogin Service -->
+    <route url="/V1/searchapi" method="POST">
+        <service class="Asiacell\SearchApi\Api\SearchResultManagementInterface" method="getSearchResult"/>
+        <resources>
+            <resource ref="anonymous" />
+        </resources>
+    </route>
+</routes>

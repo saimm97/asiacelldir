@@ -508,6 +508,7 @@ define([
         var numberCarouselDotTodisplay = 5;
 
         function getNumbers(ele, number_type = 'free', productId, number_search = '', classid='', classname='') {
+            $('.spproduct_id').val(productId);
             var numberCarousel = $('.create_own_number_container').find('.numbers-list-container');
             $('.create_own_number_container').find('.number-selected').val(0);
             $('.create_own_number_container').find('.numbers-list-container').html('');

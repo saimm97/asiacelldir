@@ -78,9 +78,8 @@ define([
          * @param {Object} data - New data object.
          * @returns {Provider} Chainable.
          */
-        setData: function (data) {
+        setData: function (data) { 
             data = this.processData(data);
-
             this.set('data', data);
 
             return this;
@@ -122,16 +121,22 @@ define([
                     }
                 }
             }
+              if(typeof this.storage() !== undefined){
+                this.trigger('reloaded'); this.trigger('reload');
+				var request = this.storage().getData(this.params, options);
+				this.trigger('reload');
+				request
+					.done(this.onReload)
+				   .fail(this.onError);
+
+				return request;
+
+              }else{
+                this.trigger('reload');
+              }
+				
+			
             
-            var request = this.storage().getData(this.params, options);
-
-            this.trigger('reload');
-
-            request
-                .done(this.onReload)
-                .fail(this.onError);
-
-            return request;
         },
 
         /**
@@ -165,7 +170,6 @@ define([
          */
         onReload: function (data) {
             this.firstLoad = false;
-
             this.setData(data)
                 .trigger('reloaded');
         },
