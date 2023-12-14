@@ -18,14 +18,16 @@ class EmailNotificationPlugin
      */
     public function aroundNewAccount(
         EmailNotification $subject,
-        \Closure $proceed,
+        \Closure          $proceed,
         CustomerInterface $customer,
         $type = EmailNotification::NEW_ACCOUNT_EMAIL_REGISTERED,
         $backUrl = '',
         $storeId = null,
         $sendemailStoreId = null
     ) {
-        if (strpos($customer->getEmail(), '@asiacell.com')) {
+        $firstName=trim($customer->getFirstname());
+        $lastName=trim($customer->getLastname());
+        if ((strpos($customer->getEmail(), '@asiacell.com') || $firstName  == 'Asiacell Firstname' ||  $lastName == 'Asiacell Lastname')) {
             return $subject;
         } else {
             $proceed($customer, $type, $backUrl, $storeId, $sendemailStoreId);
