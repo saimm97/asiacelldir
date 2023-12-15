@@ -42,7 +42,7 @@ class Ordershipment implements \Magento\Framework\Event\ObserverInterface
             if ($customer) {
                 $reciver=$customer->getCountryCode().$customer->getMobileNumber();
                 if ($reciver) {
-                    $message= $this->helper->getOrderShipStore($storeId); 
+                    $message= $this->helper->getOrderDeliveryStore($storeId); 
                     $language= $this->helper->getLanguageNumber($storeId);
                     $this->saveLog('Order Shipment Result');
                     $result=$this->helper->sendOrderMessage($reciver, $message, $language);
