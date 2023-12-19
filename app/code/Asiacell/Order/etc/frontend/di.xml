@@ -8,4 +8,5 @@
         <plugin name="custom_order"
                 type="Asiacell\Order\Plugin\Sales\Model\Order"/>
     </type>
+    <preference for="Webkul\Marketplace\Controller\Order\Shipment" type="Asiacell\Order\Controller\Rewrite\Order\Shipment" />
 </config>
