@@ -1,9 +1,26 @@
 <?php
 namespace Asiacell\Order\Controller\Rewrite\Order;
+use Magento\Framework\App\CsrfAwareActionInterface;
+use Magento\Framework\App\Request\InvalidRequestException;
+use Magento\Framework\App\RequestInterface;
 
-class Shipment extends \Webkul\Marketplace\Controller\Order\Shipment
+class Shipment extends \Webkul\Marketplace\Controller\Order\Shipment implements CsrfAwareActionInterface
 {   
+    /**
+     * @inheritDoc
+     */
 
+    public function createCsrfValidationException(RequestInterface $request): ?InvalidRequestException 
+    {
+        return null;
+    }
+    /**
+     * @inheritDoc
+     */
+    public function validateForCsrf(RequestInterface $request): ?bool
+    {
+        return true;
+    }
     /**
      * Prepare shipment.
      *
