@@ -15,8 +15,7 @@ namespace Webkul\Marketplace\Controller\Order;
  * Webkul Marketplace Order Shipment Controller.
  */
 class Shipment extends \Webkul\Marketplace\Controller\Order
-{   
-
+{
     /**
      * Prepare shipment.
      *
@@ -47,7 +46,7 @@ class Shipment extends \Webkul\Marketplace\Controller\Order
      * @return \Magento\Framework\View\Result\Page
      */
     public function execute()
-    {   
+    {
         $helper = $this->helper;
         $isPartner = $helper->isSeller();
         if ($isPartner == 1) {
@@ -305,29 +304,7 @@ class Shipment extends \Webkul\Marketplace\Controller\Order
                 }
 
                 $this->_shipmentSender->send($shipment);
-                /* Order Ship SMS */
-                $storeId=$order->getStoreId();
-                $customerId = $order->getCustomerId();
-                $customer = $this->_objectManager->create('Magento\Customer\Model\Customer')->load($customerId);  
-                if ($customer) {
-                   $reciver=$customer->getCountryCode().$customer->getMobileNumber(); 
-                    if ($reciver) {
-                        $message= $this->_objectManager->create('Asiacell\Order\Helper\Data')->getOrderShipStore($storeId); 
-                        $language= $this->_objectManager->create('Asiacell\Order\Helper\Data')->getLanguageNumber($storeId);
-                        $this->saveLog($reciver.$message.$language);
-                        $result=$this->_objectManager->create('Asiacell\Order\Helper\Data')->sendOrderMessage($reciver, $message, $language);
-                        $this->saveLog($result);
-                        if ($result['error'] == true) {
-                            $message = "Order Delivery not Successfull due to .".$result['message'];
-                           $this->messageManager->addError($message);
-                        } else {
-                           $message = "Order Delivered Successfully "; 
-                           $this->messageManager->addSuccess(__($message)); 
-                        }
-                        
-                    }
-                }
-                /* Ends */
+
                 $shipmentCreatedMessage = __('The shipment has been created.');
                 $labelMessage = __('The shipping label has been created.');
                 $this->messageManager->addSuccess(
@@ -336,17 +313,5 @@ class Shipment extends \Webkul\Marketplace\Controller\Order
                 );
             }
         }
-    }
-            /**
-     * Print log
-     * 
-     * @return void
-     */
-    public function saveLog($data)
-    {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/orderstatuschangesms.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('order Delivery shipment SMS=> ' . print_r($data, true));
     }
 }
