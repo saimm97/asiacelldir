@@ -36,7 +36,7 @@ class Ordersave implements \Magento\Framework\Event\ObserverInterface
                 if ($customer) {
                    $reciver=$customer->getCountryCode().$customer->getMobileNumber(); 
                     if ($reciver) {
-                        $message= $this->helper->getOrderDeliveryStore($storeId); 
+                        $message= $this->helper->getOrderShipStore($storeId); 
                         $language= $this->helper->getLanguageNumber($storeId);
                         $this->saveLog($reciver.$message.$language);
                         $result=$this->helper->sendOrderMessage($reciver, $message, $language);

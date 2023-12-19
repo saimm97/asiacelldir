@@ -35,7 +35,7 @@ $viewModel = $block->getViewModel();
                        data-validate="{required:true}"/>
             </div>
         </div>
-        <div class="field email ">
+        <div class="field email required">
             <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
             <div class="control">
                 <input name="email"
@@ -47,6 +47,9 @@ $viewModel = $block->getViewModel();
                        data-validate="{'validate-email':true}"
                        data-mage-init='{"mage/trim-input":{}}'
                 />
+            </div>
+            <div class="emailError custom-form-validation" style="display: none;">
+                <?= __("Enter a Valid Email") ?>
             </div>
         </div>
         <div class="field telephone required">
@@ -103,6 +106,24 @@ $viewModel = $block->getViewModel();
                 inputValue = inputValue.substring(1);
                 $(this).val(inputValue);
             }
+        });
+
+        function validateEmail() {
+            var emailInput = $("#email");
+            var errorDiv = $(".emailError");
+            var submitButton = $("button[type='submit']");
+
+            if (emailInput.val().trim() !== "" && emailInput.val().indexOf('@asiacell.com') !== -1) {
+                errorDiv.css('display', 'block');
+                submitButton.prop('disabled', true);
+            } else {
+                errorDiv.css('display', 'none');
+                submitButton.prop('disabled', false);
+            }
+        }
+        $("#email").on("input", validateEmail);
+        $(document).ready(function() {
+            validateEmail();
         });
     });
 
