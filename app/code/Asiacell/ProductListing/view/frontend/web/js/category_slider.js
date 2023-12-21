@@ -89,4 +89,10 @@ require(["jquery", "owl-carousel"], function ($) {
             }
         }
     });
+	
+	jQuery(document).ready(function() {
+		setTimeout(function() {
+			jQuery('.catalog-category-view .owl-carousel').trigger('refresh.owl.carousel');
+		}, 200);
+	});
 });
