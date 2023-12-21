@@ -18,6 +18,7 @@
                 <showmethod>0</showmethod>
                 <specificerrmsg>This shipping method is not available. To use this shipping method, please contact us.</specificerrmsg>
                 <handling_type>F</handling_type>
+                <sim_class_ids>8</sim_class_ids>
             </delivery_fee>
         </carriers>
     </default>
