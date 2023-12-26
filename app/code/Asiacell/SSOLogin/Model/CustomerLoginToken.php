@@ -45,11 +45,11 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
         $this->saveLog($headersData);
         $authenticate = $this->authenticateSourceIp($headersData);
         if ($authenticate) {
-            $this->saveLog("authenticate");
+            //$this->saveLog("authenticate");
             $response = [];
             $xApiKey = $this->_ssoDataHelper->getXApiKey();
             if (isset($headersData['X-Apikey']) && $headersData['X-Apikey'] != '' && $headersData['X-Apikey'] == $xApiKey) {
-                $this->saveLog("X-apikey validated");
+                //$this->saveLog("X-apikey validated");
                 $requestBody = $this->_request->getBodyParams();
                 $this->saveLog("requestBody");
                 $this->saveLog($requestBody);
@@ -83,8 +83,8 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 $this->saveLog("All authentication condition has been passed");
                 $generatedToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
                 if ($generatedToken == '') {
-                    $this->saveLog("Generated token is null");
-                    $this->saveLog($generatedToken);
+                    //$this->saveLog("Generated token is null");
+                    //$this->saveLog($generatedToken);
                     throw new \Magento\Framework\Webapi\Exception(
                         __('Specified request cannot be processed. Authentication Failed.'),
                         0,
@@ -95,12 +95,12 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                     $response['message'] = "Customer login token generated successfully.";
                     $response['autoLoginToken'] = $generatedToken;
                 }
-                $this->saveLog("Response");
-                $this->saveLog($response);
+                //$this->saveLog("Response");
+                //$this->saveLog($response);
                 $jsonResponse = json_encode($response);
                 return $jsonResponse;
             } else {
-                $this->saveLog("X-apikey not validated");
+                //$this->saveLog("X-apikey not validated");
                 throw new \Magento\Framework\Webapi\Exception(
                     __('Specified request cannot be processed. Authentication Failed.'),
                     0,
@@ -108,7 +108,7 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                 );
             }
         } else {
-            $this->saveLog("Not authenticate");
+            //$this->saveLog("Not authenticate");
             throw new \Magento\Framework\Webapi\Exception(
                 __('Specified request cannot be processed. Authentication Failed.'),
                 0,
@@ -125,8 +125,8 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
         $authenticate = false;
         if (isset($headersData['X-Forwarded-For']) && $headersData['X-Forwarded-For'] != '') {
             $sourceIp = $this->_ssoDataHelper->getWhitelistedIPs();
-            $this->saveLog("sourceIp");
-            $this->saveLog($sourceIp);
+            //$this->saveLog("sourceIp");
+            //$this->saveLog($sourceIp);
             $ipList = str_replace(' ', '', $headersData['X-Forwarded-For']);
             $xForwardedForIps = (explode(",", $ipList));
             foreach ($xForwardedForIps as $key => $value) {
@@ -134,14 +134,11 @@ class CustomerLoginToken implements CustomerLoginTokenInterface
                     unset($xForwardedForIps[$key]);
                 }
             }
-            $this->saveLog($xForwardedForIps);
+            //$this->saveLog($xForwardedForIps);
             foreach($sourceIp as $key => $ip) {
                 if (in_array($ip, $xForwardedForIps)) {
                     $authenticate = true;
                 }
-                /* if ($headersData['x-forwarded-ip'] == $ip) {
-                    $authenticate = true;
-                } */
             }
         } else {
             return $authenticate;

@@ -150,11 +150,11 @@ class Data extends AbstractHelper
             if (!empty($collectionData)) {
                 $customerId = $collectionData['entity_id'];
                 $token = $this->generateAutoLoginToken($customerId, $websiteId);
-                $this->saveLog("Origin Token");
-                $this->saveLog($token);
+                //$this->saveLog("Origin Token");
+                //$this->saveLog($token);
                 $encryptToken = $this->encryptCustomerLoginToken($token);
-                $this->saveLog("After Encrypt Token");
-                $this->saveLog($encryptToken);
+                //$this->saveLog("After Encrypt Token");
+                //$this->saveLog($encryptToken);
                 return $encryptToken;
             } else {
                 $customer = $this->_customerInterfaceFactory->create();
@@ -171,11 +171,11 @@ class Data extends AbstractHelper
                 $customer->setWebsiteId($websiteId)->loadByEmail($email);
                 $customerId = $customer->getId();
                 $token = $this->generateAutoLoginToken($customer->getId(), $websiteId);
-                $this->saveLog("Origin Token");
-                $this->saveLog($token);
+                //$this->saveLog("Origin Token");
+                //$this->saveLog($token);
                 $encryptToken = $this->encryptCustomerLoginToken($token);
-                $this->saveLog("After Encrypt Token");
-                $this->saveLog($encryptToken);
+                //$this->saveLog("After Encrypt Token");
+                //$this->saveLog($encryptToken);
                 return $encryptToken;
             }
         } catch (\Exception $e) {
