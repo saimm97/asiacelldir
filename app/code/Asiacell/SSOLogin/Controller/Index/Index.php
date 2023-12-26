@@ -92,11 +92,11 @@ class Index extends \Magento\Framework\App\Action\Action
                 if (isset($params['autoLoginToken']) && $params['autoLoginToken'] != '') {
                     $customerToken = rtrim($params['autoLoginToken']);
                     $customerAccessToken = str_replace(" ", "+", $customerToken);
-                    $this->saveLog("Before Dedecrypt");
-                    $this->saveLog($customerAccessToken);
+                    //$this->saveLog("Before Dedecrypt");
+                    //$this->saveLog($customerAccessToken);
                     $tokenDecrypt = $this->_ssoDataHelper->decryptCustomerLoginToken($customerAccessToken);
-                    $this->saveLog("After Dedecrypt");
-                    $this->saveLog($tokenDecrypt);
+                    //$this->saveLog("After Dedecrypt");
+                    //$this->saveLog($tokenDecrypt);
                     $customerTokenFactory = $this->_tokenFactory->create();
                     $tokenData = $customerTokenFactory->loadByToken($tokenDecrypt);
                     if (!$tokenData->getId()) {
@@ -126,13 +126,13 @@ class Index extends \Magento\Framework\App\Action\Action
             }
 
             $headersData = getallheaders();
-            $this->saveLog("Header Enrichment Web Data");
-            $this->saveLog($headersData);
+            $this->saveHeaderEnrichmentLog("Header Enrichment Web Data");
+            $this->saveHeaderEnrichmentLog($headersData);
             if (isset($headersData['msisdn']) && $headersData['msisdn'] != '') {
                 $mobile = @mb_substr($headersData['msisdn'], -10);
                 $loginToken = $this->_ssoDataHelper->generateTokenAndMakeAutoLogin($mobile);
-                $this->saveLog("loginToken");
-                $this->saveLog($loginToken);
+                $this->saveHeaderEnrichmentLog("loginToken");
+                $this->saveHeaderEnrichmentLog($loginToken);
             } else {
                 $this->messageManager->addErrorMessage(
                     __("Something went wrong. Please try again.")
@@ -160,8 +160,8 @@ class Index extends \Magento\Framework\App\Action\Action
         }
         $redirectPath = 'autologin?autoLoginToken='.$loginToken;
         $url = $this->_ssoDataHelper->getUrl($redirectPath);
-        $this->saveLog("Redirect URL");
-        $this->saveLog($url);
+        $this->saveHeaderEnrichmentLog("Redirect URL");
+        $this->saveHeaderEnrichmentLog($url);
         if (!empty($argument)) {
             return $resultRedirect->setPath($url, ['_query' => $argument]);
         } else {
@@ -177,6 +177,18 @@ class Index extends \Magento\Framework\App\Action\Action
      */
     public function saveLog($data) {
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SSOLogin.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
+    }
+
+    /**
+     * Print Log
+     * 
+     * @return void|null
+     */
+    public function saveHeaderEnrichmentLog($data) {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/SSOHeaderEnrichmentLogin.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));
