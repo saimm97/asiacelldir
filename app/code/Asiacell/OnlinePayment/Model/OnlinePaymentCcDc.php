@@ -336,9 +336,11 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
     {
         $isCustomerSelected = false;
         $isThereOtherVendor = false;
+        $shippingMethod = '';
         $isAvailable = $this->helper->getConfigValue(\Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc::ONLINE_PAYMENT_ACTIVE);
         if ($isAvailable) {
             if ($quote) {
+                $shippingMethod = $quote->getShippingAddress()->getShippingMethod();
                 if ($quote->getItemsCount() > 0) {
                     $quoteItems = $quote->getAllItems();
                     foreach ($quoteItems as $quoteItem) {
@@ -379,6 +381,10 @@ class OnlinePaymentCcDc extends \Magento\Payment\Model\Method\AbstractMethod
         if ($isCustomerSelected && $isThereOtherVendor) {
             $isAvailable = true;
         } elseif ($isThereOtherVendor) {
+            $isAvailable = false;
+        }
+
+        if ($shippingMethod == 'storepickup_storepickup') {
             $isAvailable = false;
         }
 
