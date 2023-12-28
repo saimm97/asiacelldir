@@ -139,10 +139,11 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
                 $sname = $subcat->getName();
                 $simageurl = $subcat->getImageUrl();
                 $sdesc = $this->catalogHelper->categoryAttribute($subcat, $subcat->getDescription(), 'description');;
-                $subcats[$c]["id"] = $sid;
+                $subcats[$c]["id"] = $sid;           
                 $subcats[$c]["name"] = $sname;
                 $subcats[$c]["imageurl"] = $simageurl ? $simageurl : '';
                 $subcats[$c]["description"] = $sdesc;
+                 $subcats[$c]["url"] = $this->createUrlKey($sname);
                 $productCol = $subcat->getProductCollection()->addAttributeToSelect('*');
                 $pId = '';
                 foreach($productCol as $pro)
@@ -211,4 +212,10 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
             return null;
         }
     }
+    public function createUrlKey($title) 
+        {
+            $url = preg_replace('#[^0-9a-z]+#i', '-', $title);
+            $urlKey = strtolower($url);
+            return $urlKey;
+        }
 }
