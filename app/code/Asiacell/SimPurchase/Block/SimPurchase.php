@@ -175,7 +175,9 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
                 {
                     $asiacellProducts[$c] = $this->getSimPurchaseProductdetails($pId);
                     $apProductImageUrl = $this->getProductImageUrl($pId);
+                    $pname=$pro->getName();
                     $asiacellProducts[$c]['imageurl'] = $apProductImageUrl ? $apProductImageUrl : '';
+                    $asiacellProducts[$c]['url'] = $this->createUrlKey($pname);;
                 }
                 $c++;
             }

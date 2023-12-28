@@ -51,8 +51,8 @@
 
     $customerSession = $objectManager->get(\Magento\Customer\Model\Session::class);
 
-    $subcats = $block->getSimPurchaseSubCats();
-    $asiacellProducts = $block->getAsiacellProducts($generalConfigHelper->getAsiacellProductCatId());
+    $subcats = $block->getSimPurchaseSubCats(); 
+    $asiacellProducts = $block->getAsiacellProducts($generalConfigHelper->getAsiacellProductCatId());  
    $currencyCode = $block->getCurrencyCode();
 $configPath = 'carriers';
 $carrierConfig = $scopeConfig->getValue($configPath, \Magento\Store\Model\ScopeInterface::SCOPE_STORE);
@@ -106,7 +106,7 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
                   <?php $j=0; foreach($asiacellProducts as $asiacellProduct){
                       ?>
                       <li class="spcat_title">
-                          <a href="JavaScript:void(0)"  id="tab<?= $asiacellProduct['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $asiacellProduct['name'] ?></a>
+                          <a href="<?= "#".$asiacellProduct['url'] ?>"  id="tab<?= $asiacellProduct['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $asiacellProduct['name'] ?></a>
                       </li>
                       <?php $j++; } ?>
               </ul>
