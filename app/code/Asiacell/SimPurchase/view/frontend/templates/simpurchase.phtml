@@ -622,50 +622,23 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
 <script>
     require(['jquery', 'jquery/ui'], function($){
   jQuery(document).ready( function() {
-    
 
-//console.log(hash); 
-
-$(window).on('hashchange', function(e){
-  //alert("change on url");
-  if (window.location.href.indexOf("#") > -1) {
-    //alert("found it");
-    var url = document.URL; //console.log(url);
-    var hash = url.substring(url.indexOf("#"));
-    if (hash) { console.log(hash);
-    $(".tab-menu").find("a").each(function (key, val) { 
-       if (hash === $(val).attr("href")) {
-        $(val).trigger('click');
-       }
-    });   
-
-}
-}
-});
-
-
-/*$(document).on('click','.spcat_title a',function(){
-if ($(this).attr("href") === hash) {
-    $(this).addClass('active-a-1');
-}else{
-    $(this).removeClass('active-a-2');
-}
-});
-$(".tab-menu")
-  .find("a")
-  .each(function (key, val) { 
-    $(val).click(function (ky, vl) { 
-     
-      var hash = $(this).attr("href");
-
-    });
-
-    if (hash === $(val).attr("href")) { 
-       $(val).trigger('click');
+    $(window).on('hashchange', function(e){
+      //alert("change on url");
+      if (window.location.href.indexOf("#") > -1) {
+        //alert("found it");
+        var url = document.URL; //console.log(url);
+        var hash = url.substring(url.indexOf("#"));
+        if (hash) { console.log(hash);
+        $(".tab-menu").find("a").each(function (key, val) { 
+           if (hash === $(val).attr("href")) {
+            $(val).trigger('click');
+           }
+        });   
 
     }
-
-  }); */
+    }
+    });
 
   });
 }); 
