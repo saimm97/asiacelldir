@@ -129,7 +129,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         {
             $category = $this->categoryFactory->create()->load($catId);
             $subCategories = $category->getChildrenCategories();
-            $c = 0; //echo "<pre>"; dd($subCategories); exit();
+            $c = 0; 
             foreach($subCategories as $subc)
             {
                 $sid = $subc->getId();
@@ -213,10 +213,5 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
             return null;
         }
     }
-    public function createUrlKey($title) 
-        {
-            $url = preg_replace('#[^0-9a-z]+#i', '-', $title);
-            $urlKey = strtolower($url);
-            return $urlKey;
-        }
+
 }
