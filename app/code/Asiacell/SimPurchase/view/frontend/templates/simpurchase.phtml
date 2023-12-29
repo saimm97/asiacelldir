@@ -95,18 +95,18 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
     <?php if(count($subcats)){ ?>
         <div class="tabouter">
             <div class="tab-menu container">
-              <ul><?php // echo "<pre>"; print_r($subcats); ?>
+              <ul><?php  //echo "<pre>"; dd($subcats); ?>
                 <?php $j=0; foreach($subcats as $sCategory){
                     $activeCls = $j==0 ? ' active-a' : '';
                 ?>
                     <li class="spcat_title">
-                        <a href="<?= "#".$sCategory['url'] ?>"  id="tab<?= $sCategory['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $sCategory['name'] ?></a>
+                        <a href="<?= "#".$sCategory['url'] ?>" translate="no" id="tab<?= $sCategory['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $sCategory['name'] ?></a>
                     </li>
                 <?php $j++; } ?>
                   <?php $j=0; foreach($asiacellProducts as $asiacellProduct){
                       ?>
                       <li class="spcat_title">
-                          <a href="<?= "#".$asiacellProduct['url'] ?>"  id="tab<?= $asiacellProduct['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $asiacellProduct['name'] ?></a>
+                          <a href="<?= "#".$asiacellProduct['url'] ?>" translate="no" id="tab<?= $asiacellProduct['id'] ?>" class="tab-a<?= $activeCls; ?>"><?= $asiacellProduct['name'] ?></a>
                       </li>
                       <?php $j++; } ?>
               </ul>
@@ -620,14 +620,30 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
     }
 </script>
 <script>
-    require(['jquery', 'jquery/ui'], function($){
+ require(['jquery','jquery/ui','domReady!'], function($){
   jQuery(document).ready( function() {
-
+    var url = document.URL; console.log(url);
+    var hash = url.substring(url.indexOf("#"));
+  if (window.location.href.indexOf("#") > -1) {
+        if (hash) { console.log(hash);
+        $(".tabouter .tab-menu").find("a").each(function (key, val) { console.log(val);
+            if ($(val).hasClass('active-a')) {
+              $(val).removeClass('active-a');
+            }
+           if (hash === $(val).attr("href")) {
+            $(val).addClass("active-a");
+            var curId = $(this).attr('id');
+                $('.spcat_content').removeClass('tab-active');
+                $(".spcat_content[data-id='"+curId+"']").addClass("tab-active");
+                $(".spcat_content[data-id='"+curId+"'].tab-active .cat_pro_details").show();
+                $(".spcat_content[data-id='"+curId+"'].tab-active .number_order_details").hide();    
+           }
+        });   
+        }
+  }  
     $(window).on('hashchange', function(e){
-      //alert("change on url");
       if (window.location.href.indexOf("#") > -1) {
-        //alert("found it");
-        var url = document.URL; //console.log(url);
+        var url = document.URL; 
         var hash = url.substring(url.indexOf("#"));
         if (hash) { console.log(hash);
         $(".tab-menu").find("a").each(function (key, val) { 
@@ -635,12 +651,12 @@ $simSwapreservationFee=$carrierConfig['delivery_fee']['fee'];
             $(val).trigger('click');
            }
         });   
-
-    }
+        }
     }
     });
 
   });
 }); 
+
 
 </script>

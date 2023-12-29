@@ -129,7 +129,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
         {
             $category = $this->categoryFactory->create()->load($catId);
             $subCategories = $category->getChildrenCategories();
-            $c = 0;
+            $c = 0; //echo "<pre>"; dd($subCategories); exit();
             foreach($subCategories as $subc)
             {
                 $sid = $subc->getId();
@@ -143,7 +143,7 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
                 $subcats[$c]["name"] = $sname;
                 $subcats[$c]["imageurl"] = $simageurl ? $simageurl : '';
                 $subcats[$c]["description"] = $sdesc;
-                 $subcats[$c]["url"] = $this->createUrlKey($sname);
+                 $subcats[$c]["url"] = $subcat->getUrlKey();
                 $productCol = $subcat->getProductCollection()->addAttributeToSelect('*');
                 $pId = '';
                 foreach($productCol as $pro)
@@ -175,9 +175,8 @@ class SimPurchase extends \Magento\Framework\View\Element\Template
                 {
                     $asiacellProducts[$c] = $this->getSimPurchaseProductdetails($pId);
                     $apProductImageUrl = $this->getProductImageUrl($pId);
-                    $pname=$pro->getName();
                     $asiacellProducts[$c]['imageurl'] = $apProductImageUrl ? $apProductImageUrl : '';
-                    $asiacellProducts[$c]['url'] = $this->createUrlKey($pname);;
+                    $asiacellProducts[$c]['url'] = $pro->getUrlKey(); 
                 }
                 $c++;
             }
