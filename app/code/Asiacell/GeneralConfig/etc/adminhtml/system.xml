@@ -119,5 +119,34 @@
                 </field>
             </group>
         </section>
+        <section id="asiacell_voucher_configuration" translate="label" sortOrder="171" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Voucher Configuration</label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_GeneralConfig::voucher_configuration_tab</resource>
+            <group id="voucher_settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Voucher Settings</label>
+                <field id="voucher_validate_api" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Voucher Validate API</label>
+                    <validate>required-entry</validate>
+                    <comment>API to validate the valid voucher</comment>
+                </field>
+                <field id="voucher_burn_api" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Voucher Burn API</label>
+                    <validate>required-entry</validate>
+                    <comment>API to redeem and burn the validated voucher.</comment>
+                </field>
+                <field id="voucher_merchant_reference" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Merchant Reference Number</label>
+                    <validate>required-entry</validate>
+                    <comment>Merchant reference number for the voucher</comment>
+                </field>
+                <field id="voucher_reference" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Reference Number</label>
+                    <validate>required-entry</validate>
+                    <comment>Reference number for the voucher</comment>
+                </field>
+            </group>
+        </section>
     </system>
 </config>
