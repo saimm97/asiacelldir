@@ -125,7 +125,7 @@
             <tab>asiacell</tab>
             <resource>Asiacell_GeneralConfig::voucher_configuration_tab</resource>
             <group id="voucher_settings" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
-                <label>Voucher Settings</label>
+                <label>Voucher Configuration</label>
                 <field id="voucher_validate_api" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Voucher Validate API</label>
                     <validate>required-entry</validate>
