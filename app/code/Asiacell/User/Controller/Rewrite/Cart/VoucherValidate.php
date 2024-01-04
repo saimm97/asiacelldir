@@ -90,7 +90,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                     $cartQuote->save();
                     $this->messageManager->addSuccessMessage(
                         __(
-                            'You used coupon code "%1".',
+                            'You have used voucher code "%1".',
                             $this->escaper->escapeHtml($voucherCode)
                         )
                     );
