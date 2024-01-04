@@ -161,7 +161,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
 //                "Status" => "success",
 //                "Message" => "Voucher Redeemed Successfully"
 //            ];
-        $response=json_encode($response);
+        //$response=json_encode($response);
         $this->saveLog('Response Data Json');
         $this->saveLog($response);
         $error = curl_error($curl);
