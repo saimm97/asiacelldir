@@ -45,6 +45,10 @@
                 <field id="sort_order" showInDefault="1" showInWebsite="1" showInStore="0" sortOrder="90" translate="label" type="text">
                     <label>Sort Order</label>
                 </field>
+                <field id="sim_class_ids" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="0">
+                    <label>Sim Class Ids</label>
+                    <comment>Add Sim Class Id by comma separated to make Delivery Fee zero.</comment>
+                </field>
             </group>
         </section>
     </system>

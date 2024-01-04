@@ -7,6 +7,9 @@
  */
 namespace Asiacell\ShippingMethodRestriction\Plugin\Model;
 
+use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
+use Magento\Framework\Serialize\Serializer\Json;
+
 /**
  * Shipping method restriction
  */
@@ -23,16 +26,32 @@ class Shipping
     protected $_checkoutSession;
 
     /**
+     * @var ItemOptionCollectionFactory
+     */
+    protected $_itemOptionCollectionFactory;
+
+    /**
+     * @var Json
+     */
+    protected $_json;
+
+    /**
      * Storepickup constructor.
      * @param \Webkul\Marketplace\Helper\Data $marketplaceHelperData
      * @param \Magento\Checkout\Model\Session $checkoutSession
+     * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
+     * @param Json $json
      */
     public function __construct(
         \Webkul\Marketplace\Helper\Data $marketplaceHelperData,
         \Magento\Checkout\Model\Session $checkoutSession,
+        ItemOptionCollectionFactory $itemOptionCollectionFactory,
+        Json $json
     ) {
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_checkoutSession = $checkoutSession;
+        $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
+        $this->_json = $json;
     }
 
     /**
@@ -72,7 +91,15 @@ class Shipping
                     //$marketplaceProduct = $this->_marketplaceHelperData->getSellerProductDataByProductId($quoteItem->getProduct()->getId());
                     $sellerId = $this->_marketplaceHelperData->getSellerIdByProductId($quoteItem->getProduct()->getId());
 					$pid = $quoteItem->getProduct()->getId();
-					if($pid == '2481'){ $isSeller = true; break; }
+					if ($pid == '2481') {
+                        $isSeller = true;
+                        break;
+                    }
+                    $isOnlinePaymentSelected = $this->checkOnlinePayment($quoteItem);
+                    if ($isOnlinePaymentSelected) {
+                        $isSeller = true;
+                        break;
+                    }
                     /* $this->saveLog($marketplaceProduct->getData());
                     foreach ($marketplaceProduct as $value) {
                         $sellerId = $value['seller_id'];
@@ -92,6 +119,51 @@ class Shipping
             }
         }
         return $isSeller;
+    }
+
+    /**
+     * Validate the params
+     */
+    public function validatePostData($data)
+    {
+        $validate = false;
+        if (!empty($data)
+            && (isset($data['config_product_id']) && trim($data['config_product_id']['value']) !== '')
+            && (isset($data['selected_number']) &&  trim($data['selected_number']['value']) !== '')
+            && (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== '')
+            && (isset($data['sim_payment_option_type']) && trim($data['sim_payment_option_type']['value']) == '1')
+        ) {
+            $validate = true;
+        }
+        return $validate;
+    }
+
+    /**
+     * Checked the online payment selected at sim purchase journey
+     * 
+     * @return boolean
+     */
+    public function checkOnlinePayment($quoteItem)
+    {
+        $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+        if ($optionCollection->getSize() > 0) {
+            $options = $optionCollection->getOptionsByItem($quoteItem);
+            if ($options) {
+                $additionalOptions = [];
+                foreach ($options as $option) {
+                    if ($option->getCode() === 'additional_options') {
+                        $additionalOptions = $this->_json->unserialize($option->getValue());
+                    }
+                }
+                if (count($additionalOptions) > 0) {
+                    $validatePostData = $this->validatePostData($additionalOptions);
+                    if ($validatePostData) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /**

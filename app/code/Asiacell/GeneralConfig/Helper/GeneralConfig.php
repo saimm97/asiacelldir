@@ -46,6 +46,15 @@ class GeneralConfig extends AbstractHelper
     const ASIACELL_PRODUCTS_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiacell_products_category_id';
 
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
+
+    const VOUCHER_VALIDATE_API  = 'asiacell_voucher_configuration/voucher_settings/voucher_validate_api';
+
+    const VOUCHER_BURN_API  = 'asiacell_voucher_configuration/voucher_settings/voucher_burn_api';
+
+    const VOUCHER_MERCHANT_REFERENCE  = 'asiacell_voucher_configuration/voucher_settings/voucher_merchant_reference';
+
+    const VOUCHER_REFERENCE  = 'asiacell_voucher_configuration/voucher_settings/voucher_reference';
+
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
 
     /**
@@ -156,7 +165,7 @@ class GeneralConfig extends AbstractHelper
         $this->saveLog('Error');
         $this->saveLog($curlAuthTokenErr);
         curl_close($curlAuthToken);
-        
+
         $generatedRandomString = '';
         if ($curlAuthTokenErr) {
             $this->saveLog($curlAuthTokenErr);
@@ -325,6 +334,38 @@ class GeneralConfig extends AbstractHelper
     public function getSuperMarketCategoryId()
     {
         return $this->scopeConfig->getValue(self::SUPER_MARKET_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher validate API
+     */
+    public function getVoucherValidateApi()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_VALIDATE_API, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher burn API
+     */
+    public function getVoucherBurnApi()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_BURN_API, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher merchant reference
+     */
+    public function getVoucherMerchantReference()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_MERCHANT_REFERENCE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher Reference
+     */
+    public function getVoucherReference()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_REFERENCE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
@@ -861,7 +902,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLog($data)

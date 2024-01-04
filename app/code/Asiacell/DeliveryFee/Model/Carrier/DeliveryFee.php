@@ -17,11 +17,11 @@ use Magento\Quote\Model\Quote\Address\RateResult\ErrorFactory;
 use Psr\Log\LoggerInterface;
 use Magento\Shipping\Model\Rate\ResultFactory;
 use Magento\Quote\Model\Quote\Address\RateResult\MethodFactory;
-use Magento\Checkout\Model\Cart as CheckoutCart;
 use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
 use Magento\Framework\Serialize\Serializer\Json;
+use Asiacell\DeliveryFee\Helper\DeliveryFeeHelper;
 
 /**
  * Class DeliveryFee
@@ -54,11 +54,6 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_rateErrorFactory;
 
     /**
-     * @var CheckoutCart
-     */
-    protected $_checkoutCart;
-
-    /**
      * @var MarketplaceHelperData
      */
     private $_marketplaceHelperData;
@@ -79,16 +74,21 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
     protected $_json;
 
     /**
+     * @var DeliveryFeeHelper
+     */
+    protected $_deliveryFeeHelper;
+
+    /**
      * @param ScopeConfigInterface $scopeConfig,
      * @param ErrorFactory $rateErrorFactory
      * @param LoggerInterface $logger
      * @param ResultFactory $rateResultFactory
      * @param MethodFactory $rateMethodFactory
-     * @param CheckoutCart $checkoutCart
      * @param MarketplaceHelperData $marketplaceHelperData
      * @param CheckoutSession $checkoutSession
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
      * @param Json $json
+     * @param DeliveryFeeHelper $deliveryFeeHelper
      */
     public function __construct(
         ScopeConfigInterface $scopeConfig,
@@ -96,21 +96,21 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
         LoggerInterface $logger,
         ResultFactory $rateResultFactory,
         MethodFactory $rateMethodFactory,
-        CheckoutCart $checkoutCart,
         MarketplaceHelperData $marketplaceHelperData,
         CheckoutSession $checkoutSession,
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
         Json $json,
+        DeliveryFeeHelper $deliveryFeeHelper,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
         $this->_rateMethodFactory = $rateMethodFactory;
         $this->_rateErrorFactory = $rateErrorFactory;
-        $this->_checkoutCart = $checkoutCart;
         $this->_marketplaceHelperData = $marketplaceHelperData;
         $this->_checkoutSession = $checkoutSession;
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
         $this->_json = $json;
+        $this->_deliveryFeeHelper = $deliveryFeeHelper;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -161,9 +161,15 @@ class DeliveryFee extends AbstractCarrier implements CarrierInterface
             && (
                 (isset($data['selected_number_price']) && trim($data['selected_number_price']['value']) !== '')
                 || (isset($data['selected_number_reserve']) && trim($data['selected_number_reserve']['value']) !== ''))
-            && (isset($data['selected_number_class_id']) && trim($data['selected_number_class_id']['value']) == '8')
+            && (isset($data['selected_number_class_id']) && trim($data['selected_number_class_id']['value']) !== '')
         ) {
-            $validate = true;
+            $simClassId = trim($data['selected_number_class_id']['value']);
+            $simClassIdsTemp1 = $this->_deliveryFeeHelper->getSimCalssIds();
+            $simClassIdsTemp2 = str_replace(' ', '', $simClassIdsTemp1);
+            $simClassIds = (explode(",", $simClassIdsTemp2));
+            if (in_array($simClassId, $simClassIds)) {
+                $validate = true;
+            }
         }
         return $validate;
     }
