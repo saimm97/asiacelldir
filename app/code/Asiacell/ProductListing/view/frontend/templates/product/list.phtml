@@ -17,7 +17,6 @@ $categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\Categ
  * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  */
 ?>
-
 <?php
 
 $_productCollection = $block->getLoadedProductCollection();
@@ -155,7 +154,17 @@ $_helper = $block->getData('outputHelper');
                                                     disabled>
                                                 <span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
                                             </button>
+                                            <?php else:?>
+                                                <button
+                                                    title="<?= $escaper->escapeHtmlAttr(__('Show Details')) ?>"
+                                                    class="action tocart primary"
+                                                    onclick="window.open('<?=$targetUrl;?>', '_blank');"
+                                                    <span><?= $escaper->escapeHtml(__('Show Details')) ?></span>
+                                                </button>
+
+
                                             <?php endif; ?>
+
                                         </form>
                                     <?php else:?>
                                         <?php if ($_product->isAvailable()):?>
