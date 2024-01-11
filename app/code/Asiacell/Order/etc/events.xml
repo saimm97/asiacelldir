@@ -6,4 +6,7 @@
     <event name="sales_order_save_after">
         <observer name="order_save_sms_delivered" instance="Asiacell\Order\Observer\Ordersave" />
     </event>
+    <event name="sales_order_place_before">
+        <observer name="customer_name_check" instance="Asiacell\Order\Observer\OrderPlaceBefore" />
+    </event>
 </config>

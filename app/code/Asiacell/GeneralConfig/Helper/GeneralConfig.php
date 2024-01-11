@@ -742,12 +742,19 @@ class GeneralConfig extends AbstractHelper
         }
 
         $customerName = $this->getCustomerNameBasedOnOrder($order->getCustomerId());
-        if ($customerName == '') {
+        if ($customerName != '') {
             $shippingAddress = $order->getShippingAddress();
-            if (!$shippingAddress) {
-                $shippingAddress = $order->getBillingAddress();
+            $firstName = $shippingAddress->getFirstname();
+            $lastName = $shippingAddress->getLastname();
+
+            if ($firstName == '' || $firstName == 'Asiacell Firstname') {
+                $firstName = $order->getBillingAddress()->getFirstName();
             }
-            $customerName = $shippingAddress->getFirstname().' '.$shippingAddress->getLastname();
+            if ($lastName == '' || $lastName == 'Asiacell Lastname') {
+                $lastName = $order->getBillingAddress()->getLastName();
+            }
+
+            $customerName = $firstName . ' ' . $lastName;
         }
 
         $requestDataJson = '{
