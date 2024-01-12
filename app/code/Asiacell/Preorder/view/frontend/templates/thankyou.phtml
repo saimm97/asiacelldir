@@ -7,7 +7,9 @@ $request = $om->get('Magento\Framework\App\Request\Http');
   	 $status='Pro Order Received';
   }
   $preorderModal=$block->getPreOrderData($preorderId);
-  $preOrderId= sprintf("%09d", $preorderId);
+  $preOrderId= sprintf("%09d", $preorderId); 
+  //$productDetails = explode (",", $preorderModal->getSelectedOptions());  
+  //echo "<pre>";  print_r($productDetails); exit();
   $productDetails= json_decode($preorderModal->getSelectedOptions()); 
  ?>
  <?php if ($preorderModal->getData()) { ?>
@@ -40,9 +42,9 @@ $request = $om->get('Magento\Framework\App\Request\Http');
 				                        <div class="order-info-container col col-12">
 				                            <div class="row row-cols-1 row-cols-lg-2">
                                       <?php  foreach ($productDetails as $key => $value) { ?>
-				                                <div class="col col-5 row-title">
+				                                 <div class="col col-5 row-title">
 				                                    <div class="order-info-title"><?= $key ?></div>
-				                                </div>
+				                                </div> 
 				                                <div class="col col-7 row-values text-align-right">
 				                                    <span class="order-info-data order-selected-number"><?= $value ?></span>
 				                                </div>
@@ -62,7 +64,7 @@ $request = $om->get('Magento\Framework\App\Request\Http');
                 <img src='<?php echo $this->getViewFileUrl('images/orderpage-placeholder.jpg'); ?>'>
             </div>
         </div>
-        <div class="prepaidsim sp_order_summary col-xl-5">
+        <div class="prepaidsim sp_order_summary col-xl-5" style="display:none">
             <div class="canceltheorder">
                 <div class="icon">
                     <img src='<?php echo $this->getViewFileUrl('images/canceltheorder-icon.png'); ?>'>
