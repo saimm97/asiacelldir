@@ -21,6 +21,7 @@ use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\ResultFactory;
 use Asiacell\GeneralConfig\Helper\GeneralConfig;
+use Magento\Framework\Serialize\Serializer\Json;
 
 class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareActionInterface
 {
@@ -66,6 +67,11 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
     protected $currencyFactory;
 
     /**
+     * @var Json
+     */
+    protected $_serializer;
+
+    /**
      * Construct
      *
      * @param \Magento\Framework\Escaper $escaper
@@ -94,7 +100,8 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         \Magento\Framework\Escaper $escaper,
         \Magento\Checkout\Model\Session $checkoutSession,
         \Magento\Checkout\Model\SessionFactory $checkoutSessionFactory,
-        \Magento\Directory\Model\CurrencyFactory $currencyFactory
+        \Magento\Directory\Model\CurrencyFactory $currencyFactory,
+        Json $serializer
     ) {
         $this->response = $response;
         $this->objectManager = $objectManager;
@@ -115,6 +122,7 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
         $this->checkoutSession = $checkoutSession;
         $this->checkoutSessionFactory = $checkoutSessionFactory;
         $this->currencyFactory = $currencyFactory;
+        $this->_serializer = $serializer;
         parent::__construct($context);
 
     }
@@ -228,14 +236,38 @@ class Simswap extends \Magento\Framework\App\Action\Action implements CsrfAwareA
 //            }
 
 //            $this->saveLog('Successful saved quote');
+
+            
+
             $this->checkoutSession->replaceQuote($quote);
+
+            $quote = $this->checkoutSession->getQuote();
+            // Add additional option for sim swap number
+            $additionalOptions = [];
+            foreach ($quote->getAllVisibleItems() as $quoteItem) {
+                if (isset($simswapDetails['swap-number']) && $simswapDetails['swap-number'] != '') {
+                    $additionalOptions['asiacell_swap_number'] = [
+                        'label' => 'Asiacell Swap Number',
+                        'value' => $simswapDetails['swap-number']
+                    ];
+                }
+                if (count($additionalOptions) > 0) {
+                    $quoteItem->addOption([
+                        'product_id' => $quoteItem->getProductId(),
+                        'code' => 'additional_options',
+                        'value' => $this->_serializer->serialize($additionalOptions)
+                    ]);
+                }
+            }
+            $quote->save();
+
             $order = $this->orderManagement->placeOrder($quote->getId());
 
             $resultJson->setData(
                 [
                     "success" => true,
                     "message" => 'successful quote',
-                    "result" => $quote->getid(),
+                    "result" => $quote->getId(),
                     "order_details" => $order
                 ]
             );

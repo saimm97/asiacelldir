@@ -88,6 +88,11 @@
                     <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
                     <comment>To find category id, go to Catalog > Category > Sim Purchase > Sim Swap.</comment>
                 </field>
+                <field id="sim_swap_product_id" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Sim Swap Product Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find product id, go to Catalog > Products > Search Sim Swap Product > You will find ID as first column.</comment>
+                </field>
             </group>
         </section>
         <section id="asiacell_menu_configuration" translate="label" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
