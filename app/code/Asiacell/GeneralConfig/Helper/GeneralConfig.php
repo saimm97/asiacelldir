@@ -38,6 +38,7 @@ class GeneralConfig extends AbstractHelper
     const YOOZ_SIM_CATEGORY_ID = 'asiacell_simpurchase/yooz_sim/yooz_sim_category_id';
 
     const SIM_SWAP_CATEGORY_ID = 'asiacell_simpurchase/sim_swap/sim_swap_category_id';
+    const SIM_SWAP_PRODUCT_ID = 'asiacell_simpurchase/sim_swap/sim_swap_product_id';
 
     const ASIAMALL_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiamall_category_id';
 
@@ -302,6 +303,14 @@ class GeneralConfig extends AbstractHelper
     public function getSimSwapCategoryId()
     {
         return $this->scopeConfig->getValue(self::SIM_SWAP_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Simswap Product Id
+     */
+    public function getSimSwapProductId()
+    {
+        return $this->scopeConfig->getValue(self::SIM_SWAP_PRODUCT_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
