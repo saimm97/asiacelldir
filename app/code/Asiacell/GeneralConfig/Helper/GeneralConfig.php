@@ -117,7 +117,7 @@ class GeneralConfig extends AbstractHelper
         MarketplaceHelperData $marketplaceHelperData,
         DateTime $dateTime,
         TimezoneInterface $timezoneInterface,
-        CustomerRepositoryInterface $customerRepositoryInterface,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
@@ -543,12 +543,8 @@ class GeneralConfig extends AbstractHelper
         $currentLocaleCode = $this->_resolver->getLocale();
         if ($currentLocaleCode == 'en_US') {
             return "1";
-        } elseif ($currentLocaleCode == 'ar_SA') {
-            return "2";
-        } elseif ($currentLocaleCode == 'ar_KW') {
-            return "3";
         } else {
-            return '1';
+            return "2";
         }
     }
 
