@@ -42,7 +42,7 @@
         <filters name="listing_filters" />
         <!-- <filterSearch name="fulltext"/>  -->
         <paging name="listing_paging"/>
-<!--                 <massaction name="listing_massaction">
+                <massaction name="listing_massaction">
             <argument name="data" xsi:type="array">
                 <item name="data" xsi:type="array">
                 <item name="selectProvider" xsi:type="string">article_grid.article_grid.sonal_article_columns.ids</item>
@@ -55,7 +55,7 @@
                 <item name="config" xsi:type="array">
                     <item name="type" xsi:type="string">delete</item>
                     <item name="label" xsi:type="string" translate="true">Delete</item>
-                    <item name="url" xsi:type="url" path="routeid/controllername/massDelete"/>
+                    <item name="url" xsi:type="url" path="preorderdata/actions/massDelete"/>
                     <item name="confirm" xsi:type="array">
                         <item name="title" xsi:type="string" translate="true">Delete Blogs?</item>
                         <item name="message" xsi:type="string" translate="true">Are you sure you want to delete the selected items?</item>
@@ -63,7 +63,7 @@
                 </item>
                 </argument>
             </action>
-        </massaction> -->
+        </massaction>
     </container>
     <columns name="preorderdata_dbtable_columns">
         <selectionsColumn name="ids">
