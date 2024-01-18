@@ -7,18 +7,18 @@
  */
 namespace Asiacell\GeneralConfig\Helper;
 
-use Magento\Framework\App\Helper\Context;
-use Magento\Framework\App\Helper\AbstractHelper;
-use Magento\Store\Model\ScopeInterface;
-use Magento\Framework\App\Config\Storage\WriterInterface;
-use Magento\Framework\App\Config\ScopeConfigInterface;
-use Magento\Framework\App\Cache\TypeListInterface;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 use Magento\Customer\Model\Session;
+use Magento\Framework\App\Cache\TypeListInterface;
+use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\App\Config\Storage\WriterInterface;
+use Magento\Framework\App\Helper\AbstractHelper;
+use Magento\Framework\App\Helper\Context;
 use Magento\Framework\Locale\Resolver;
-use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
-use Magento\Customer\Api\CustomerRepositoryInterface;
+use Magento\Store\Model\ScopeInterface;
+use Webkul\Marketplace\Helper\Data as MarketplaceHelperData;
 
 /**
  * General Configuration Helper
@@ -38,6 +38,7 @@ class GeneralConfig extends AbstractHelper
     const YOOZ_SIM_CATEGORY_ID = 'asiacell_simpurchase/yooz_sim/yooz_sim_category_id';
 
     const SIM_SWAP_CATEGORY_ID = 'asiacell_simpurchase/sim_swap/sim_swap_category_id';
+    const SIM_SWAP_PRODUCT_ID = 'asiacell_simpurchase/sim_swap/sim_swap_product_id';
 
     const ASIAMALL_CATEGORY_ID = 'asiacell_menu_configuration/menu_settings/asiamall_category_id';
 
@@ -182,6 +183,56 @@ class GeneralConfig extends AbstractHelper
         }
         return $generatedRandomString;
     }
+    /**
+     * Return generated token for voucher
+     *
+     * @return string
+     */
+    public function getGeneratedVoucherToken()
+    {
+        $hostURL = $this->getVoucherValidateApi();
+        $generateTokenUrl = $hostURL . "/api/External/Authentication?langId=" . $this->getLanguageNumber();
+        $data = [
+            'User' => 'Voucher_User',
+            'Password' => 'P@ssw0rd123'
+        ];
+        $jsonData = json_encode($data);
+        $curl = curl_init();
+        curl_setopt_array($curl, [
+            CURLOPT_URL => $generateTokenUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "POST",
+            CURLOPT_POSTFIELDS => $jsonData,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json; charset=utf-8',
+                'User-Agent: AsiaCellAPI/1.0'
+            ],
+        ]);
+        $response = curl_exec($curl);
+        $curlAuthTokenErr = curl_error($curl);
+        if ($response == null) {
+            return ['error' => $curlAuthTokenErr, 'response' => null];
+        }
+        $response = json_decode($response, true);
+        $this->saveLogVoucherToken('Success');
+        $this->saveLogVoucherToken($response);
+        $this->saveLogVoucherToken('Error');
+        $this->saveLogVoucherToken($curlAuthTokenErr);
+        curl_close($curl);
+
+        if ($response['Status'] == 'error') {
+            return ['error' => $response, 'response' => null];
+        } elseif ($response['Status'] == 'success' && $response['Data']['access_token']!=null) {
+            return ['error'=>null ,'response'=>$response['Data']['access_token']];
+        } else {
+            return ['error'=> $curlAuthTokenErr ,'response'=>null];
+        }
+    }
 
     /**
      * Return merchant api key
@@ -302,6 +353,14 @@ class GeneralConfig extends AbstractHelper
     public function getSimSwapCategoryId()
     {
         return $this->scopeConfig->getValue(self::SIM_SWAP_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Simswap Product Id
+     */
+    public function getSimSwapProductId()
+    {
+        return $this->scopeConfig->getValue(self::SIM_SWAP_PRODUCT_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
@@ -489,6 +548,15 @@ class GeneralConfig extends AbstractHelper
             return "ku";
         } else {
             return 'en';
+        }
+    }
+    public function getLanguageNumber()
+    {
+        $currentLocaleCode = $this->_resolver->getLocale();
+        if ($currentLocaleCode == 'en_US') {
+            return "1";
+        } else {
+            return "2";
         }
     }
 
@@ -867,6 +935,18 @@ class GeneralConfig extends AbstractHelper
     public function saveLogDelivery($data)
     {
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VanityOrderDetailsRequest.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info(print_r($data, true));
+    }
+    /**
+     * Print log
+     *
+     * @return void
+     */
+    public function saveLogVoucherToken($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/ValidateVoucherToken.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));

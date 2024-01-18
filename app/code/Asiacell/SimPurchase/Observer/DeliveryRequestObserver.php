@@ -83,6 +83,10 @@ class DeliveryRequestObserver implements ObserverInterface
                     $this->saveLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+                    $simSwapProductNumber = '';
+                    if (!empty($additionalOptions) && isset($additionalOptions['asiacell_swap_number']) && $additionalOptions['asiacell_swap_number']['value'] != '') {
+                        $simSwapProductNumber = $additionalOptions['asiacell_swap_number']['value'];
+                    }
                     if ($validatePostData) {
                         $this->saveLog("validate post data");
                         $isTelecomProduct = true;
@@ -160,6 +164,7 @@ class DeliveryRequestObserver implements ObserverInterface
                             $this->saveLog($quoteItemsData);
                         }
                     }
+
                 }
             }
 
@@ -171,10 +176,10 @@ class DeliveryRequestObserver implements ObserverInterface
                         $this->saveLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
                             $this->saveLog("getIsFailedReservation");
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
                     }
                 }
             }
@@ -184,15 +189,23 @@ class DeliveryRequestObserver implements ObserverInterface
     /**
      * Talabati API Request
      */
-    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity)
+    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber)
     {
+        $simSwapProductId = '';
+        if (isset($quoteItemsData[0]['id'])) {
+            $simSwapProductId = $quoteItemsData[0]['id'];
+        }
         $quoteItems = json_encode($quoteItemsData);
         $expected_delivery = $this->expectedDeliveryDate(); 
         $this->saveLog("expected_delivery".$expected_delivery);
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
         $deliveryRequestAPI = $hostURL.$reservationAPI;
-        $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        if ($simSwapProductId != '' && $simSwapProductId == $this->_generalConfigHelper->getSimSwapProductId()) {
+            $msisdn = '964'.$simSwapProductNumber;
+        } else {
+            $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        }
         $latitude = ($order->getShippingAddress()->getData('latitude')) ? $order->getShippingAddress()->getData('latitude') : "";
         $longitude = ($order->getShippingAddress()->getData('longitude')) ? $order->getShippingAddress()->getData('longitude') : "";
         $shopId = ($order->getDeliveryShopId()) ? $order->getDeliveryShopId() : 10817;

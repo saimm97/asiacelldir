@@ -15,5 +15,10 @@
                 <sandbox_url>https://sandbox.asiacell.com</sandbox_url>
             </general_configuration>
         </asiacell_general_configuration>
+        <asiacell_simpurchase>
+            <sim_swap>
+                <sim_swap_product_id>2046</sim_swap_product_id>
+            </sim_swap>
+        </asiacell_simpurchase>
     </default>
 </config>
