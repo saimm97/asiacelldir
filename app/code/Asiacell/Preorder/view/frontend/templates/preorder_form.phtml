@@ -6,16 +6,13 @@
      $customerEmail=$blockCustomer->getcustomerEmail();
      $customerMobile=$_customer->getCustomAttribute('mobile_number')->getValue();
  }else{ $customerFirstName=''; $customerLastName=''; $customerEmail=''; $customerMobile='';} ?>
+<?php if($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())) { ?>
 <div class="extra-text">
     <h3><?= $block->escapeHtmlAttr(__('LAUNCHED !!! PRE ORDER')) ?></h3>
 </div>
-
-
-
-<div class="preorder_form_products page-products" id="m-navigation-product-list-wrapper">
+<div class="preorder_form_products page-products" id="m-navigation-product-list-wrapper" >
       <h3><?= $block->escapeHtmlAttr(__('Share your details')) ?></h3>
-      <p><?= $block->escapeHtmlAttr(__('Lorem Ipsum is simply dummy text of the printing and typesetting industry.')) ?></p>
-    <form id="preorder_form" class="form preorder_form" action=<?= $block->escapeUrl($block->getUrl('preorderinterest/index/save')) ?> method="post" enctype="multipart/form-data" data-mage-init='{"validation":{}}'>
+    <form id="preorder_form" class="form preorder_form" autocomplete="off" action=<?= $block->escapeUrl($block->getUrl('preorderinterest/index/save')) ?> method="post" enctype="multipart/form-data" data-mage-init='{"validation":{}}'>
         <input name="form_key" type="hidden" value="<?= $block->getFormKey() ?>">
 
         <div class="preorder_form_main">
@@ -23,38 +20,38 @@
 
             </div>-->
             <fieldset class="fieldset">
-                <div class="form-floating first_name">
-                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" />
+                <div class="form-floating first_name ">
+                    <input name="first_name" id="first_name" title="<?= $block->escapeHtmlAttr(__('First Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerFirstName; ?>"  data-validate="{required:true}" required/>
                     <label class="label" for="first_name"><span><?= $block->escapeHtml(__('First Name')) ?></span></label>
                 </div>
                 <div class="form-floating last_name">
-                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" />
+                    <input name="last_name" id="last_name" title="<?= $block->escapeHtmlAttr(__('Last Name')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerLastName; ?>" data-validate="{required:true}" required/>
                     <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last Name')) ?></span></label>
                 </div>
                 <div class="form-floating email">
-                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true}" />
+                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true, 'validate-email':true}" required/>
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
                 </div>
                 <div class="form-floating phone_number">
                     <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
-                    <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." />
+                    <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." required/>
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
+                    <span  class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')) ?></span> 
                 </div>
-<!--                <div class="form-floating civil_id">-->
-<!--                    <input name="civil_id" id="civil_id" title="--><?php //= $block->escapeHtmlAttr(__('Civil ID/Passport')) ?><!--" id="validate-civil-id" class="input-text intel_input validate-civil-id form-control" type="text"   data-validate="{required:true}"/>-->
-<!--                    <label class="label" for="email"><span>--><?php //= $block->escapeHtml(__('Civil ID/Passport')) ?><!--</span></label>-->
-<!--                </div>-->
                 <input type="hidden" name="selected_product_name" class="selected_product_name" value="" />
                 <input type="hidden" name="selected_product_sku" class="selected_product_sku" value="" />
-                <input type="hidden" name="selected_options[]" id="attoneoption" class="selected_options" value="" />
-                <input type="hidden" name="selected_options[]" id="atttwooption" class="selected_options" value="" />
-                <input type="submit" class="preorder_submit" value="Submit" style="display: none;" />
-                <!-- <button id="preorder"><span><?php //$escaper->escapeHtml(__('Submit')) ?></span></button> -->
+                <input type="hidden" name="selected_options" class="selected_options" value="" />
+                <input type="hidden" name="selected_options_label" class="selected_options_label" value="" />
+                <input type="submit" class="preorder_submit" value="Submit" style="display:none;" />
+                <button id="preorder"><span><?= $block->escapeHtml(__('Submit')) ?></span></button> 
             </fieldset>
             <span class="error" style="color: red;"></span>
         </div>
     </form>
 </div>
+<?php }else{ ?>
+<p><?= $block->escapeHtmlAttr(__('No Products Added ')) ?></p>
+<?php } ?>    
         <?php if($exist = ($block->getProductCollection() && $block->getProductCollection()->getSize())) { ?>
             <?php $productsCollection = $block->getProductCollection()->getItems();
                   $productOptions = '';
@@ -62,7 +59,6 @@
             <div class="preorder_products products wrapper grid products-grid device-products-wrapper">
                 <div class="topheading">
                     <h4><?= $block->escapeHtmlAttr(__('Select the Product')) ?></h4>
-                   <p><?= $block->escapeHtmlAttr(__('Lorem Ipsum is simply dummy text of the printing and typesetting industry.')) ?></p>
                 </div>
                 <ul class="products_list products list items product-items device-products-items">
                     <?php foreach($productsCollection as $product) {
@@ -100,17 +96,25 @@
                 </ul>
             </div>
         <?php } ?>
-<script type="text/javascript">
+<script type="text/x-magento-init">
+{
+    "#preorder_form": {
+        "validation": {}
+    }
+}
+</script>
+<script >
     require([
         'jquery',
         'mage/mage',
+        'mage/validation',
         'Sparsh_MobileNumberLogin/js/intl-tel-input',
         'Sparsh_MobileNumberLogin/js/utils',
          'owl-carousel'
     ], function($) {
         'use strict';
 
-        var dataForm = $('#preorder_form');
+/*             var dataForm = $('#preorder_form');
         dataForm.mage('validation', {
             errorPlacement: function(error, element) {
                 if (element.hasClass('radio')) {
@@ -122,16 +126,17 @@
                     scrollTop: $(".select_pre_product").offset().top
                 }, 500);
             }
-        });
-        function preordersubmit(){
-            if ($('input:hidden[name=selected_product_sku]').val() == '') {
+        });*/
+        $("#preorder").click(function(e) {  
+            if ($('input:hidden[name=selected_product_sku]').val() == '' || $('input:hidden[name=selected_options]').val() == '' ) {
                 $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
-                $('.preorder_submit').click();
                 return false;
             }else{
-                $('.preorder_submit').click();
+                $('.preorder_submit').click(); 
             }
-        }
+            
+        });
+
         $(document).ready(function() {
             var xxx = setInterval(function(){
                 if(jQuery(".product_item .product_options .swatch-attribute").length){
@@ -140,58 +145,53 @@
                         if($(this).find(".product_options .swatch-attribute").length)
                         {
                             $(this).find(".product_options .swatch-attribute").each(function(e){
-                               $(this).find(".swatch-option").first().trigger("click");
+                               $(this).find(".swatch-option").first().trigger("click"); 
                             });
                         }
                     });
                 }
             }, 15);
-        });
-            $(document).on('click','.select_pre_product', function() {
+
+$(document).on('click','.select_pre_product', function() {
                 $(".select_pre_product").removeClass("selected");
                 $(this).addClass("selected");
                 var optionsCount = $(this).closest(".product_item").find(".product_options .swatch-attribute").length;
                 var optionsSelected = [];
+                var optionsLabel=[];
                 var product_name = $(this).attr("data-product-name");
                 var product_sku = $(this).attr("data-product-sku");
                 if(optionsCount > 0){
-                    var selected_options = {};
-                    var data=[];
-                    var newdata;
-                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(i, value) {
+                    $(this).closest(".product_item").find(".product_options .swatch-attribute").each(function(e) {
                         var checkAttr = $(this).attr("data-option-selected");
                         if (typeof checkAttr !== 'undefined' && checkAttr !== false) {
                             var option_code = $(this).attr("data-attribute-code");
                             console.log("option_code"+option_code);
-
-                            $(this).find(".swatch-attribute-options .swatch-option").each(function(i, value){
+                            $(this).find(".swatch-attribute-options .swatch-option").each(function(e){
                                 if($(this).attr("data-option-id") == checkAttr)
                                 {
                                     optionsSelected.push($(this).attr("data-option-label"));
                                     console.log("select"+$(this).attr("data-option-label"));
-                                    //data[option_code]=$(this).attr("data-option-label");
-                                     data.push(option_code+","+$(this).attr("data-option-label"));
-
+                                    optionsLabel.push(option_code);
                                 }
-                            });
+                            });                            
                         }
                     });
                 } else {
                     optionsSelected = '';
                 }
-                console.log(data);
-                //console.log("optionsCount:"+optionsCount);
-                //console.log("radio:"+$(this).closest(".product_item").find(".radio").length);
+                console.log("optionsCount:"+optionsCount);                
+                console.log("radio:"+$(this).closest(".product_item").find(".radio").length);                
                 $(".selected_product_name").val(product_name);
                 $(".selected_product_sku").val(product_sku);
-                $("#attoneoption").val(data[0]);
-                $("#atttwooption").val(data[1]);
+                $(".selected_options").val(optionsSelected);
+                $(".selected_options_label").val(optionsLabel);
                 $(this).closest(".product_item").find(".radio").prop("checked", true);
                 $('html, body').animate({
                     scrollTop: $(".preorder_form_main").offset().top - 70
                 }, 1000);
-                preordersubmit();
             });
+        });
+
         $('.product-items.device-products-items').owlCarousel({
                         loop:false,
                         margin:0,
