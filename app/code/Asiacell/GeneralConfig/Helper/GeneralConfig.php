@@ -214,10 +214,13 @@ class GeneralConfig extends AbstractHelper
             ],
         ]);
         $response = curl_exec($curl);
+        $curlAuthTokenErr = curl_error($curl);
+        if ($response == null) {
+            return ['error' => $curlAuthTokenErr, 'response' => null];
+        }
         $response = json_decode($response, true);
         $this->saveLogVoucherToken('Success');
         $this->saveLogVoucherToken($response);
-        $curlAuthTokenErr = curl_error($curl);
         $this->saveLogVoucherToken('Error');
         $this->saveLogVoucherToken($curlAuthTokenErr);
         curl_close($curl);

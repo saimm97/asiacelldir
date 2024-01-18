@@ -86,7 +86,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
             } else {
                 $response = $this->validateApiCall($voucherCode);
                 if ($response['error']) {
-                    $this->messageManager->addErrorMessage(__('Something went wrong while applying the voucher code.'));
+                    $this->messageManager->addNotice(__('Something went wrong while applying the voucher code.'));
                     $this->saveLog('API returned an error.');
                 } else {
                     $response = $response['response'];
@@ -111,12 +111,12 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                                 )
                             );
                         } else {
-                            $this->messageManager->addErrorMessage(__(
+                            $this->messageManager->addNotice(__(
                                 $response['Reason']
                             ));
                         }
                     } else {
-                        $this->messageManager->addErrorMessage(
+                        $this->messageManager->addNotice(
                             __(
                                 'The voucher code "%1" is not valid.',
                                 $this->escaper->escapeHtml($voucherCode)
