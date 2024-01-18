@@ -184,15 +184,23 @@ class DeliveryRequestObserver implements ObserverInterface
     /**
      * Talabati API Request
      */
-    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity)
+    public function talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber)
     {
+        $simSwapProductId = '';
+        if (isset($quoteItemsData[0]['id'])) {
+            $simSwapProductId = $quoteItemsData[0]['id'];
+        }
         $quoteItems = json_encode($quoteItemsData);
         $expected_delivery = $this->expectedDeliveryDate();
         $this->saveLog("expected_delivery".$expected_delivery);
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
         $deliveryRequestAPI = $hostURL.$reservationAPI;
-        $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        if ($simSwapProductId != '' && $simSwapProductId == $this->_generalConfigHelper->getSimSwapProductId()) {
+            $msisdn = '964'.$simSwapProductNumber;
+        } else {
+            $msisdn = $this->_generalConfigHelper->getCustomerNumber();
+        }
         $latitude = ($order->getShippingAddress()->getData('latitude')) ? $order->getShippingAddress()->getData('latitude') : "";
         $longitude = ($order->getShippingAddress()->getData('longitude')) ? $order->getShippingAddress()->getData('longitude') : "";
         $shopId = ($order->getDeliveryShopId()) ? $order->getDeliveryShopId() : 10817;
