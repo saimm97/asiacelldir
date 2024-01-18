@@ -1,5 +1,5 @@
 <?php
-namespace Asiacell\Preorder\Controller\Adminhtml\Controllername;
+namespace Asiacell\Preorder\Controller\Adminhtml\Actions;
 
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
@@ -9,38 +9,49 @@ use Asiacell\Preorder\Model\ResourceModel\Preorder\CollectionFactory;
 
 class MassDelete extends Action
 {
-    public $collectionFactory;
+    /**
+     * @var Filter
+     */
+    protected $filter;
 
-    public $filter;
+    /**
+     * @var CollectionFactory
+     */
+    protected $collectionFactory;
 
-    public function __construct(
-        Context $context,
-        Filter $filter,
-        CollectionFactory $collectionFactory,
-        \Asiacell\Preorder\Model\PreorderFactory $preorderFactory
-    ) {
+    /**
+     * @param Context $context
+     * @param Filter $filter
+     * @param CollectionFactory $collectionFactory
+     */
+    public function __construct(Context $context, Filter $filter, CollectionFactory $collectionFactory)
+    {
         $this->filter = $filter;
         $this->collectionFactory = $collectionFactory;
-        $this->preorderFactory = $preorderFactory;
         parent::__construct($context);
     }
 
+    /**
+     * Execute action
+     *
+     * @return \Magento\Backend\Model\View\Result\Redirect
+     * @throws \Magento\Framework\Exception\LocalizedException|\Exception
+     */
     public function execute()
-    {
+    {   
         try {
             $collection = $this->filter->getCollection($this->collectionFactory->create());
 
-            $count = 0;
-            foreach ($collection as $model) {
-                $model = $this->preorderFactory->create()->load($model->getArticleId());
-                $model->delete();
-                $count++;
-            }
-            $this->messageManager->addSuccess(__('A total of %1 blog(s) have been deleted.', $count));
+            $collectionSize = $collection->getSize();
+
+        foreach ($collection as $record) {
+            $record->delete();
+        }
+            $this->messageManager->addSuccess(__('A total of %1 record(s) have been deleted.', $collectionSize));
         } catch (\Exception $e) {
             $this->messageManager->addError(__($e->getMessage()));
         }
-        return $this->resultFactory->create(ResultFactory::TYPE_REDIRECT)->setPath('*/*/index');
+        return $this->resultFactory->create(ResultFactory::TYPE_REDIRECT)->setPath('preorderdata/dbtable/index');
     }
 
     public function _isAllowed()
