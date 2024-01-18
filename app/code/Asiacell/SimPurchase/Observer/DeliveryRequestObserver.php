@@ -83,10 +83,6 @@ class DeliveryRequestObserver implements ObserverInterface
                     $this->saveLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
-                    $simSwapProductNumber = '';
-                    if (!empty($additionalOptions) && isset($additionalOptions['asiacell_swap_number']) && $additionalOptions['asiacell_swap_number']['value'] != '') {
-                        $simSwapProductNumber = $additionalOptions['asiacell_swap_number']['value'];
-                    }
                     if ($validatePostData) {
                         $this->saveLog("validate post data");
                         $isTelecomProduct = true;
@@ -113,7 +109,7 @@ class DeliveryRequestObserver implements ObserverInterface
                         if ($payment->getMethod() == 'online_payment_cc_dc') {
                             // unit price set 0 if online payment gateway with buy flow
                             $unit_price = 0;
-                            // unit price set sim purchase full price if online payment gateway with reservation flow 
+                            // unit price set sim purchase full price if online payment gateway with reservation flow
                             if (str_contains($selectedNumberLabel, 'reserv')){
                                 $unit_price = $additionalOptions['selected_number_full_price']['value'];
                             }
@@ -122,8 +118,8 @@ class DeliveryRequestObserver implements ObserverInterface
                             $unit_price = $quoteItem->getPrice();
                         }*/
                         if ($quoteItem){
-                            $qty = 1;  
-                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
+                            $qty = 1;
+                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){
                                 $qty = $quoteItem->getQtyOrdered();
                             }
                             $quoteItemsData[]=array(
@@ -141,8 +137,8 @@ class DeliveryRequestObserver implements ObserverInterface
                         }
                     } else {
                         if ($quoteItem){
-                            $qty = 1;  
-                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){ 
+                            $qty = 1;
+                            if($quoteItem->getQtyOrdered() != "" && $quoteItem->getQtyOrdered() >= 0){
                                 $qty = $quoteItem->getQtyOrdered();
                             }
 
@@ -164,7 +160,6 @@ class DeliveryRequestObserver implements ObserverInterface
                             $this->saveLog($quoteItemsData);
                         }
                     }
-
                 }
             }
 
@@ -176,10 +171,10 @@ class DeliveryRequestObserver implements ObserverInterface
                         $this->saveLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
                             $this->saveLog("getIsFailedReservation");
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
                     }
                 }
             }
@@ -196,7 +191,7 @@ class DeliveryRequestObserver implements ObserverInterface
             $simSwapProductId = $quoteItemsData[0]['id'];
         }
         $quoteItems = json_encode($quoteItemsData);
-        $expected_delivery = $this->expectedDeliveryDate(); 
+        $expected_delivery = $this->expectedDeliveryDate();
         $this->saveLog("expected_delivery".$expected_delivery);
         $hostURL = $this->_generalConfigHelper->getHostURL();
         $reservationAPI = '/v1/apigee/tbldelivery/deliveryrequest';
@@ -220,12 +215,18 @@ class DeliveryRequestObserver implements ObserverInterface
         }
 
         $customerName = $this->_generalConfigHelper->getCustomerName();
-        if ($customerName == '') {
+        if ($customerName != '') {
             $shippingAddress = $order->getShippingAddress();
-            if (!$shippingAddress) {
-                $shippingAddress = $order->getBillingAddress();
+            $firstName = $shippingAddress->getFirstname();
+            $lastName = $shippingAddress->getLastname();
+            if ($firstName == '' || $firstName == 'Asiacell Firstname') {
+                $firstName = $order->getBillingAddress()->getFirstName();
             }
-            $customerName = $shippingAddress->getFirstname().' '.$shippingAddress->getLastname();
+            if ($lastName == '' || $lastName == 'Asiacell Lastname') {
+                $lastName = $order->getBillingAddress()->getLastName();
+            }
+
+            $customerName = $firstName . ' ' . $lastName;
         }
 
         $requestDataJson = '{
@@ -256,7 +257,7 @@ class DeliveryRequestObserver implements ObserverInterface
         $this->saveLog($requestDataJson);
         $this->saveLog("Request API");
         $this->saveLog($deliveryRequestAPI);
-        
+
         $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);
         $this->saveLog("Response Data Json");
         $this->saveLog($deliverResponse);
@@ -286,7 +287,7 @@ class DeliveryRequestObserver implements ObserverInterface
 
             $this->saveLogDelivery("additionalOptions");
             $this->saveLogDelivery($additionalOptions);
-            
+
             if ($validatePostData) {
                 $this->saveLogDelivery("validatePostData");
                 $msisdn = $this->_generalConfigHelper->getCustomerNumber();
@@ -311,7 +312,7 @@ class DeliveryRequestObserver implements ObserverInterface
                 if ($payment->getMethod() == 'online_payment_cc_dc') {
                     // unit price set 0 if online payment gateway with buy flow
                     $selectedNumberPrice = 0;
-                    // unit price set sim purchase full price if online payment gateway with reservation flow 
+                    // unit price set sim purchase full price if online payment gateway with reservation flow
                     if (str_contains($selectedNumberLabel, 'reserv')){
                         $selectedNumberPrice = $additionalOptions['selected_number_full_price']['value'];
                     }
@@ -329,7 +330,7 @@ class DeliveryRequestObserver implements ObserverInterface
 
     /**
      * talabty date format
-     * 
+     *
      */
     public function expectedDeliveryDate()
     {
@@ -347,7 +348,7 @@ class DeliveryRequestObserver implements ObserverInterface
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLog($data)
@@ -360,7 +361,7 @@ class DeliveryRequestObserver implements ObserverInterface
 
     /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLogDelivery($data)
