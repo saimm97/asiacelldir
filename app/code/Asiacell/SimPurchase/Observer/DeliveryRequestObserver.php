@@ -69,6 +69,7 @@ class DeliveryRequestObserver implements ObserverInterface
         $orderSubTotalForVanity = 0;
         $isTelecomProduct = false;
         $isOtherVendorSuper = true;
+        $simSwapProductNumber = '';
         $this->saveLog("prepareTalabatiApiRequest");
         $this->saveLog("Order Id");
         $this->saveLog($order->getIncrementId());
@@ -83,6 +84,9 @@ class DeliveryRequestObserver implements ObserverInterface
                     $this->saveLog("Pass the vendor");
                     $additionalOptions = $quoteItem->getProductOptionByCode('additional_options');
                     $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+                    if (!empty($additionalOptions) && isset($additionalOptions['asiacell_swap_number']) && $additionalOptions['asiacell_swap_number']['value'] != '') {
+                        $simSwapProductNumber = $additionalOptions['asiacell_swap_number']['value'];
+                    }
                     if ($validatePostData) {
                         $this->saveLog("validate post data");
                         $isTelecomProduct = true;
@@ -171,10 +175,10 @@ class DeliveryRequestObserver implements ObserverInterface
                         $this->saveLog("isTelecomProduct");
                         if (!$order->getIsFailedReservation()) {
                             $this->saveLog("getIsFailedReservation");
-                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
+                            $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
                         }
                     } else {
-                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity);
+                        $this->talabatiApiRequst($quoteItemsData, $order, $orderSubTotal, $orderSubTotalForVanity, $simSwapProductNumber);
                     }
                 }
             }
