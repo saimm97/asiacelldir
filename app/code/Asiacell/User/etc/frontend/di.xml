@@ -22,5 +22,4 @@
     <type name="Magento\Checkout\Block\Checkout\AttributeMerger">
         <plugin name="asiacell_checkout_phone_number" type="Asiacell\User\Plugin\Block\Checkout\PhonePlugin" sortOrder="10"/>
     </type>
-    
 </config>

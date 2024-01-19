@@ -7,7 +7,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
     <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
     <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
 </div>
-
+<div id="location-modal" style="display:none;"><?= $block->escapeHtml(__('Please allow location access for Delivery Process.')) ?></div>
 <?php if (trim($googleMapsApiKey) != '') {
     $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
     $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
@@ -21,8 +21,53 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
     ?>
 
 <script type="text/javascript">
-    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url) {
+    require(['jquery', 'mage/url','Magento_Ui/js/modal/modal','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url, modal) {
         $('input[name="postcode"]').val("10001")
+
+        var geocoder = new google.maps.Geocoder();   
+        if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var myLatlng = new google.maps.LatLng(position.coords.latitude, position.coords.longitude);
+            var mapOptions = {
+                zoom: 14,
+                center: myLatlng,
+                mapTypeId: google.maps.MapTypeId.ROADMAP
+            };
+            var map = new google.maps.Map(document.getElementById('map_canvas'), mapOptions);
+            var marker = new google.maps.Marker();
+            marker.setPosition(myLatlng);
+            marker.setDraggable(true);
+            marker.setMap(map);
+
+            geocoder.geocode({'latLng': myLatlng}, function(results, status) { 
+                if(status == google.maps.GeocoderStatus.OK) { 
+                    if(results) {
+                        //console.log(results);
+                        $('input[name="custom_attributes[latitude]"]').val(position.coords.latitude).keyup();
+                        $('input[name="custom_attributes[longitude]"]').val(position.coords.longitude).keyup();
+                        addressformated(results);
+                        //$('#address_current').text(results[0].formatted_address); 
+                    }else { 
+                        alert('No results found'); 
+                    } 
+                }else{ 
+                var error = { 'ZERO_RESULTS': 'We Could Not Find Your Address' }  
+                $('#address_new').html('' + error[status] + ''); 
+                    } 
+            }); 
+        }, function() {
+            //alert("Your browser does not support Geolocation. Update to Google Chrome or Firefox");
+            var options = {
+                type: 'popup',
+                responsive: true,
+                innerScroll: false,
+                clickableOverlay: false,
+                buttons: []
+            };
+            var popup = modal(options, $('#location-modal'));
+            $("#location-modal").modal("openModal");
+        });
+        }
             // Creating map object
             var map = new google.maps.Map(document.getElementById('map_canvas'), {
                 zoom: 13,
