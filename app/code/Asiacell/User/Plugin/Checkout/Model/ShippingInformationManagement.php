@@ -32,7 +32,7 @@ class ShippingInformationManagement
         $shippingAddressMain=$shippingAddress->getData();
         $this->saveLog($shippingAddress->getData()); //echo "<pre>"; print_r($shippingAddressMain['latitude']); exit();
         if (empty($shippingAddressMain['latitude'] && $shippingAddressMain['longitude']) || empty($shippingAddressMain['latitude']) || empty($shippingAddressMain['longitude'])) {
-            throw new InputException(
+            throw new StateException(
                 __('The shipping information was unable to be saved. Verify the latitude and longitude input data and try again.')
             );
         }
