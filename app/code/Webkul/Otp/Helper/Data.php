@@ -235,18 +235,18 @@ class Data extends AbstractHelper
                 $message = $this->scopeConfig->getValue(self::SMS_MESSAGE, $this->storeScope);
             }
             $step = 3;
-            $api_request = '{ 
+            $api_request = '{
                 "msisdn": "'.str_replace("+", "", $reciver).'",
-                "senderid": "'.$sender_name.'", 
+                "senderid": "'.$sender_name.'",
                 "languageid": "3",
                 "comment": "Asiacell SMS",
                 "messagerequest": "'.$message.'",
                 "channel": "'.$sender_name.'",
-                "messageid": -1 
+                "messageid": -1
               }';
               $response = $this->_generalConfigHelper->callAPIRequest($sms_api_url, $api_request);
-              
-              $this->saveLog("SMS API Request Data"); 
+
+              $this->saveLog("SMS API Request Data");
               $this->saveLog($api_request);
               $this->saveLog("SMS API Response Data");
               $this->saveLog($response);
@@ -258,6 +258,7 @@ class Data extends AbstractHelper
                     $respond = (array)$result['respond'];
                     $result = ['error_msg' => false,'error' => false, 'success' => true, 'response' => $respond, 'step' => $step];
                 } else {
+                    $respond = (array)$result['respond'];
                     $result = ['error_msg' => 'SMS Api Error','error' => true, 'success' => false, 'response' => $respond, 'step' => $step];
                 }
             } else {
