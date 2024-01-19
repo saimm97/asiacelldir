@@ -17,4 +17,7 @@
     <preference for="Magento\Checkout\Controller\Cart\UpdateItemQty" type="Asiacell\User\Controller\Rewrite\Cart\UpdateItemQty"/>
     <preference for="Magento\Checkout\Controller\Cart\Add" type="Asiacell\User\Controller\Rewrite\Checkout\Cart\Add"/>
     <preference for="Magento\Checkout\Controller\Cart\Delete" type="Asiacell\User\Controller\Rewrite\Checkout\Cart\Delete"/>
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="shipping_address_check" type="Asiacell\User\Plugin\Checkout\Model\ShippingInformationManagement" sortOrder="1"/>
+    </type>
 </config>
