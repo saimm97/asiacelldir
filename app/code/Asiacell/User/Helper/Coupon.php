@@ -82,12 +82,13 @@ class Coupon extends \Magento\Framework\App\Helper\AbstractHelper
         $coupon = $this->couponFactory->create();
         $coupon->load($voucherCode, 'code');
         $ruleDelete = false;
-        try {
-            $ruleDelete = $this->ruleRepository->deleteById($coupon->getRuleId());
-        } catch (Exception $e) {
-            $this->_objectManager->get(\Psr\Log\LoggerInterface::class)->critical($e);
+        if($coupon->getData() != null) {
+            try {
+                $ruleDelete = $this->ruleRepository->deleteById($coupon->getRuleId());
+            } catch (Exception $e) {
+                $this->_objectManager->get(\Psr\Log\LoggerInterface::class)->critical($e);
+            }
         }
-
         return $ruleDelete;
     }
 }

@@ -219,10 +219,10 @@ class GeneralConfig extends AbstractHelper
             return ['error' => $curlAuthTokenErr, 'response' => null];
         }
         $response = json_decode($response, true);
-        $this->saveLogVoucherToken('Success');
-        $this->saveLogVoucherToken($response);
-        $this->saveLogVoucherToken('Error');
-        $this->saveLogVoucherToken($curlAuthTokenErr);
+        $this->saveVoucherLog('Success');
+        $this->saveVoucherLog($response);
+        $this->saveVoucherLog('Error');
+        $this->saveVoucherLog($curlAuthTokenErr);
         curl_close($curl);
 
         if ($response['Status'] == 'error') {
@@ -243,6 +243,56 @@ class GeneralConfig extends AbstractHelper
     {
         $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $merchantApiKey;
+    }
+    public function voucherApiCall($requestData,$apiUrl)
+    {
+        $voucherApi = $this->getVoucherValidateApi();
+        $languageParams = $this->getLanguageNumber();
+        $tokenResponse = $this->getGeneratedVoucherToken();
+        if ($tokenResponse['response'] !== null) {
+            $authToken = "Bearer " . $tokenResponse['response'];
+        } else {
+            return ['error' => $tokenResponse['error'], 'response' => null];
+        }
+        $validateApiUrl =  $voucherApi . $apiUrl . '?langId=' . $languageParams;
+        $this->saveLog("This is request data");
+        $this->saveLog($requestData);
+        $curl = curl_init();
+        curl_setopt_array($curl, [
+            CURLOPT_URL => $validateApiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "POST",
+            CURLOPT_POSTFIELDS => $requestData,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json; charset=utf-8',
+                'Authorization: ' . $authToken
+            ],
+        ]);
+        $response = curl_exec($curl);
+        $error = curl_error($curl);
+        if($response == null)
+        {   $this->saveVoucherLog("Response Data Json");
+            $this->saveVoucherLog($response);
+            $this->saveVoucherLog("This is error message");
+            $this->saveVoucherLog($error);
+            return ['error' => $error ,'response' => null];
+        }
+        else {
+            $this->saveLog('Response Data Json');
+            $this->saveLog($response);
+            curl_close($curl);
+            if ($error) {
+                $this->saveLog('Response Data Error');
+                $this->saveLog($error);
+                return ['error' => $error, 'response' => null];
+            }
+            return ['error' => null, 'response' => $response];
+        }
     }
 
     /**
@@ -951,9 +1001,9 @@ class GeneralConfig extends AbstractHelper
      *
      * @return void
      */
-    public function saveLogVoucherToken($data)
+    public function saveVoucherLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/ValidateVoucherToken.txt');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherLog.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));

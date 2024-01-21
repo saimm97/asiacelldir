@@ -78,13 +78,16 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
             $this->saveLog('Admin configurations are not set ');
         } else {
             if ($this->getRequest()->getParam('remove')) {
-                $cartQuote->setvoucher_code(null);
-                $cartQuote->setvoucher_discount(0.00);
                 $this->couponConfiguration->removeCoupon($cartQuote);
                 $cartQuote->collectTotals()->save();
                 $this->messageManager->addSuccessMessage(__('Voucher removed successfully.'));
             } else {
-                $response = $this->validateApiCall($voucherCode);
+                $requestData = [
+                    'Code' => $voucherCode,
+                    "MerchantRef"=> $this->generalConfigHelper->getVoucherMerchantReference()
+                ];
+                $requestData = json_encode($requestData);
+                $response = $this->generalConfigHelper->voucherApiCall($requestData,'/api/External/ValidateVoucher');
                 if ($response['error']) {
                     $this->messageManager->addNotice(__('Something went wrong while applying the voucher code.'));
                     $this->saveLog('API returned an error.');
@@ -94,8 +97,6 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                     if ($response['Status'] === "success") {
                         $response = $response['Data'];
                         if ($response['Valid']) {
-                            $cartQuote->setvoucher_code($response['VoucherCode']);
-                            $cartQuote->setvoucher_discount($response['VoucherValue']);
                             $coupon = $this->couponFactory->create();
                             $coupon->load($response['VoucherCode'], 'code');
                             if ($coupon->getData() == []) {
@@ -130,59 +131,6 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         return $this->_goBack('/checkout/cart');
     }
 
-    public function validateApiCall($voucherCode)
-    {
-        $voucherValidateApi = $this->generalConfigHelper->getVoucherValidateApi();
-        $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
-        $languageParams = $this->generalConfigHelper->getLanguageNumber();
-        $requestData = [
-            'Code' => $voucherCode,
-            'MerchantRef' => $voucherMerchantReference
-        ];
-        $tokenResponse = $this->generalConfigHelper->getGeneratedVoucherToken();
-
-        if ($tokenResponse['response'] !== null) {
-            $authToken = "Bearer " . $tokenResponse['response'];
-        } else {
-            return ['error' => $tokenResponse['error'], 'response' => null];
-        }
-        $validateApiUrl =  $voucherValidateApi . '/api/External/ValidateVoucher' . '?langId=' . $languageParams;
-        $requestData['Code'] = $voucherCode;
-        $requestData['MerchantRef'] = $voucherMerchantReference;
-        $requestDataJson = $this->jsonSerializer->serialize($requestData);
-        $this->saveLog("This is request data");
-        $this->saveLog($requestDataJson);
-        $curl = curl_init();
-        curl_setopt_array($curl, [
-            CURLOPT_URL => $validateApiUrl,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $requestDataJson,
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json; charset=utf-8',
-                'Authorization: ' . $authToken
-            ],
-        ]);
-
-        $response = curl_exec($curl);
-        $this->saveLog('Response Data Json');
-        $this->saveLog($response);
-        $error = curl_error($curl);
-        curl_close($curl);
-        if ($error) {
-            $this->saveLog('Response Data Error');
-            $this->saveLog($error);
-        }
-        if ($error) {
-            return ['error' => $error, 'response' => null];
-        }
-        return ['error' => null, 'response' => $response];
-    }
 
     public function saveLog($data)
     {
