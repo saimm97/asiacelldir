@@ -287,10 +287,10 @@ class GeneralConfig extends AbstractHelper
         $this->saveVoucherLog($response);
         $this->saveVoucherLog("This is error message");
         $this->saveVoucherLog($error);
+        curl_close($curl);
         if ($response == null) {
             return ['error' => $error ,'response' => null];
         } else {
-            curl_close($curl);
             if ($error) {
                 return ['error' => $error, 'response' => null];
             }
