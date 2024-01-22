@@ -90,6 +90,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                 $response = $this->generalConfigHelper->voucherApiCall($requestData,'/api/External/ValidateVoucher');
                 if ($response['error']) {
                     $this->messageManager->addNotice(__('Something went wrong while applying the voucher code.'));
+                    $this->saveLog($response['error']);
                     $this->saveLog('API returned an error.');
                 } else {
                     $response = $response['response'];
