@@ -21,7 +21,7 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
     ?>
 
 <script type="text/javascript">
-    require(['jquery', 'mage/url','Magento_Ui/js/modal/modal','https://maps.googleapis.com/maps/api/js?v=quarterly&key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url, modal) {
+    require(['jquery', 'mage/url','Magento_Ui/js/modal/modal','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places&language=<?= $mapLanguage ?>'], function($, url, modal) {
         $('input[name="postcode"]').val("10001")
 
         var geocoder = new google.maps.Geocoder();   
