@@ -103,9 +103,9 @@ class Cashondelivery extends \Magento\OfflinePayments\Model\Cashondelivery
             if ($quote->getItemsCount() > 0) {
                 $quoteItems = $quote->getAllItems();
                 foreach ($quoteItems as $quoteItem) {
-                    /* if ($quoteItem->getIsVirtual()) {
+                    if ($quoteItem->getIsVirtual()) {
                         return false;
-                    } */
+                    }
                     $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
                     if ($optionCollection->getSize() > 0) {
                         $options = $optionCollection->getOptionsByItem($quoteItem);
