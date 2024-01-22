@@ -187,7 +187,7 @@
                                     </div>
                                     <?php if($order->getDiscountAmount()!=0): ?>
                                         <div class="col col-5 row-title product-main-price" style="white-space: nowrap;">
-                                            <span><?= __("Discounted Amount") ?></span>
+                                            <span><?= __("Discount") ?></span>
                                         </div>
                                         <div class="col col-7 row-values text-align-right product-main-price">
                                             <span class="price"><?= $priceHelper->currency($order->getDiscountAmount(), true, false); ?></span>
