@@ -196,6 +196,10 @@ class GeneralConfig extends AbstractHelper
             'User' => 'Voucher_User',
             'Password' => 'P@ssw0rd123'
         ];
+        $this->saveLog("In token api call");
+        $this->saveLog('This is request data');
+        $this->saveLog($data);
+
         $jsonData = json_encode($data);
         $curl = curl_init();
         curl_setopt_array($curl, [
@@ -214,7 +218,11 @@ class GeneralConfig extends AbstractHelper
             ],
         ]);
         $response = curl_exec($curl);
+        $this->saveLog("This is response");
+        $this->saveLog($response);
+        $this->saveLog("This is error");
         $curlAuthTokenErr = curl_error($curl);
+        $this->saveLog($curlAuthTokenErr);
         if ($response == null) {
             return ['error' => $curlAuthTokenErr, 'response' => null];
         }
@@ -275,20 +283,15 @@ class GeneralConfig extends AbstractHelper
         ]);
         $response = curl_exec($curl);
         $error = curl_error($curl);
-        if($response == null)
-        {   $this->saveVoucherLog("Response Data Json");
-            $this->saveVoucherLog($response);
-            $this->saveVoucherLog("This is error message");
-            $this->saveVoucherLog($error);
+        $this->saveVoucherLog("Response Data Json");
+        $this->saveVoucherLog($response);
+        $this->saveVoucherLog("This is error message");
+        $this->saveVoucherLog($error);
+        if ($response == null) {
             return ['error' => $error ,'response' => null];
-        }
-        else {
-            $this->saveLog('Response Data Json');
-            $this->saveLog($response);
+        } else {
             curl_close($curl);
             if ($error) {
-                $this->saveLog('Response Data Error');
-                $this->saveLog($error);
                 return ['error' => $error, 'response' => null];
             }
             return ['error' => null, 'response' => $response];
@@ -328,9 +331,10 @@ class GeneralConfig extends AbstractHelper
      *
      * @param $value = '1'
      */
-    public function setDataToSystemConfiguration($value) {
+    public function setDataToSystemConfiguration($value)
+    {
         $this->_configWriter->save(self::GENERATED_TOKEN, $value, $scope = ScopeConfigInterface::SCOPE_TYPE_DEFAULT, $scopeId = 0);
-        $types = array('config');
+        $types = ['config'];
         foreach ($types as $type) {
             $this->_cacheTypeList->cleanType($type);
         }
@@ -1003,7 +1007,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function saveVoucherLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherLog.txt');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherValidateAPI.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info(print_r($data, true));
@@ -1024,7 +1028,7 @@ class GeneralConfig extends AbstractHelper
 
     public function encodePrice($PriceStr)
     {
-        $PriceStr = $PriceStr.self::SECREATE_PRICEKEY;
+        $PriceStr = $PriceStr . self::SECREATE_PRICEKEY;
         $PriceStrEncode = base64_encode($PriceStr);
         $FinalPriceEncoding = str_rot13($PriceStrEncode);
         return $FinalPriceEncoding;

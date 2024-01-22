@@ -72,6 +72,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         $cartQuote = $this->cart->getQuote();
         $voucherValidateApi = $this->generalConfigHelper->getVoucherValidateApi();
         $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
+        $this->saveLog('In voucher validate');
 
         if ($voucherValidateApi === null || $voucherMerchantReference === null) {
             $this->messageManager->addErrorMessage(__('Something went wrong while applying the voucher code.'));
@@ -80,6 +81,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
             if ($this->getRequest()->getParam('remove')) {
                 $this->couponConfiguration->removeCoupon($cartQuote);
                 $cartQuote->collectTotals()->save();
+                $this->saveLog("Voucher removed from the quote");
                 $this->messageManager->addSuccessMessage(__('Voucher removed successfully.'));
             } else {
                 $requestData = [
@@ -87,7 +89,12 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                     "MerchantRef"=> $this->generalConfigHelper->getVoucherMerchantReference()
                 ];
                 $requestData = json_encode($requestData);
+                $this->saveLog("This is request data");
+                $this->saveLog($requestData);
+
                 $response = $this->generalConfigHelper->voucherApiCall($requestData,'/api/External/ValidateVoucher');
+                $this->saveLog("This is response from validate api");
+                $this->saveLog($response);
                 if ($response['error']) {
                     $this->messageManager->addNotice(__('Something went wrong while applying the voucher code.'));
                     $this->saveLog($response['error']);

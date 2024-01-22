@@ -45,9 +45,9 @@ class VoucherRedemption
         PaymentInterface $paymentMethod,
         AddressInterface $billingAddress = null
     ) {
-
         $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
         $cart = $objectManager->get('\Magento\Checkout\Model\Cart');
+        $this->saveLog("In Voucher Redemption File");
         if ($cart->getQuote()->getCouponCode() != '') {
             $coupon = $this->_couponFactory->create();
             $VoucherCode = $cart->getQuote()->getCouponCode();
@@ -58,12 +58,18 @@ class VoucherRedemption
             "AuthorizedBy"=> "Ahmad",
             "Note"=>"Testing"
             ];
+            $this->saveLog("This is the request data for voucher redemption");
+            $this->saveLog($requestData);
             $requestData = json_encode($requestData);
-            $response =$this->generalConfigHelper->voucherApiCall($requestData,'/api/External/RedeemVoucher');
+            $response =$this->generalConfigHelper->voucherApiCall($requestData, '/api/External/RedeemVoucher');
+            $this->saveLog("This is response after burn api call");
+            $this->saveLog($response);
             if ($response['error']) {
                 $this->couponConfiguration->removeCoupon($cart->getQuote());
                 $cart->getQuote()->collectTotals()->save();
                 $this->couponConfiguration->deleteCoupon($VoucherCode);
+                $this->saveLog("Burn api returned an error");
+                $this->saveLog($response['error']);
                 throw new LocalizedException(__("Something went wrong while redeeming the voucher."));
             } else {
                 $response = $response['response'];
@@ -78,17 +84,22 @@ class VoucherRedemption
 //                ];
 
                 if ($response['Status'] == 'error') {
+                    $this->saveLog("Voucher is not valid now");
+                    $this->saveLog($response);
                     $this->couponConfiguration->removeCoupon($cart->getQuote());
                     $cart->getQuote()->collectTotals()->save();
                     $this->couponConfiguration->deleteCoupon($VoucherCode);
+                    $this->saveLog("Coupon deleted from admin panel");
                     throw new LocalizedException(__($response['Message']));
+                } else {
+                    $this->saveLog("Voucher redeemed successfully");
                 }
             }
         }
     }
     public function saveLog($data)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherRedeem.txt');
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherValidateAPI.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
         $logger->info('Validate Api => ' . print_r($data, true));
