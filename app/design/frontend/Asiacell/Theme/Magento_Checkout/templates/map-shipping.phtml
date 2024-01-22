@@ -38,6 +38,13 @@ $googleMapsApiKey = $asiacellHelper->getConfigValue();
             marker.setPosition(myLatlng);
             marker.setDraggable(true);
             marker.setMap(map);
+            
+            google.maps.event.addListener(marker, 'dragend', function(evt) {
+                console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6)); 
+                $('input[name="custom_attributes[latitude]"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                $('input[name="custom_attributes[longitude]"]').val(evt.latLng.lng().toFixed(6)).keyup();
+               
+              });
 
             geocoder.geocode({'latLng': myLatlng}, function(results, status) { 
                 if(status == google.maps.GeocoderStatus.OK) { 
