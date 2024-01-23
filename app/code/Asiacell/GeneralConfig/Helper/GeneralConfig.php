@@ -56,6 +56,10 @@ class GeneralConfig extends AbstractHelper
 
     const VOUCHER_REFERENCE  = 'asiacell_voucher_configuration/voucher_settings/voucher_reference';
 
+    const VOUCHER_AUTH_USER  = 'asiacell_voucher_configuration/voucher_settings/voucher_auth_user';
+
+    const VOUCHER_AUTH_PASSWORD  = 'asiacell_voucher_configuration/voucher_settings/voucher_auth_password';
+
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
 
     /**
@@ -193,12 +197,15 @@ class GeneralConfig extends AbstractHelper
         $hostURL = $this->getVoucherValidateApi();
         $generateTokenUrl = $hostURL . "/api/External/Authentication?langId=" . $this->getLanguageNumber();
         $data = [
-            'User' => 'Voucher_User',
-            'Password' => 'P@ssw0rd123'
+            'User' => $this->getVoucherAuthUser(),
+            'Password' => $this->getVoucherAuthPassword()
         ];
-        $this->saveLog("In token api call");
-        $this->saveLog('This is request data');
-        $this->saveLog($data);
+        $this->saveVoucherLog("In token api call");
+        $this->saveVoucherLog('This is request data');
+        $this->saveVoucherLog($data);
+        $this->saveVoucherLog('Logs for auth credentials');
+        $this->saveVoucherLog($this->getVoucherAuthUser());
+        $this->saveVoucherLog($this->getVoucherAuthPassword());
 
         $jsonData = json_encode($data);
         $curl = curl_init();
@@ -218,11 +225,12 @@ class GeneralConfig extends AbstractHelper
             ],
         ]);
         $response = curl_exec($curl);
-        $this->saveLog("This is response");
-        $this->saveLog($response);
-        $this->saveLog("This is error");
+        $this->saveVoucherLog("This is response");
+        $this->saveVoucherLog($response);
+        $this->saveVoucherLog("This is error");
         $curlAuthTokenErr = curl_error($curl);
-        $this->saveLog($curlAuthTokenErr);
+        $this->saveVoucherLog($curlAuthTokenErr);
+        curl_close($curl);
         if ($response == null) {
             return ['error' => $curlAuthTokenErr, 'response' => null];
         }
@@ -231,7 +239,6 @@ class GeneralConfig extends AbstractHelper
         $this->saveVoucherLog($response);
         $this->saveVoucherLog('Error');
         $this->saveVoucherLog($curlAuthTokenErr);
-        curl_close($curl);
 
         if ($response['Status'] == 'error') {
             return ['error' => $response, 'response' => null];
@@ -287,10 +294,10 @@ class GeneralConfig extends AbstractHelper
         $this->saveVoucherLog($response);
         $this->saveVoucherLog("This is error message");
         $this->saveVoucherLog($error);
+        curl_close($curl);
         if ($response == null) {
             return ['error' => $error ,'response' => null];
         } else {
-            curl_close($curl);
             if ($error) {
                 return ['error' => $error, 'response' => null];
             }
@@ -479,6 +486,22 @@ class GeneralConfig extends AbstractHelper
     public function getVoucherReference()
     {
         return $this->scopeConfig->getValue(self::VOUCHER_REFERENCE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher Auth User
+     */
+    public function getVoucherAuthUser()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_AUTH_USER, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
+    /**
+     * Return the Voucher Auth Password
+     */
+    public function getVoucherAuthPassword()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_AUTH_PASSWORD, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
