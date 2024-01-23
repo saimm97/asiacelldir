@@ -200,12 +200,9 @@ class GeneralConfig extends AbstractHelper
             'User' => $this->getVoucherAuthUser(),
             'Password' => $this->getVoucherAuthPassword()
         ];
-        $this->saveVoucherLog("In token api call");
-        $this->saveVoucherLog('This is request data');
-        $this->saveVoucherLog($data);
-        $this->saveVoucherLog('Logs for auth credentials');
-        $this->saveVoucherLog($this->getVoucherAuthUser());
-        $this->saveVoucherLog($this->getVoucherAuthPassword());
+        $this->saveVoucherLog('This is request data', "Voucher Token");
+        $this->saveVoucherLog($data, "Voucher Token");
+        $this->saveVoucherLog('Logs for auth credentials',"Voucher Token");
 
         $jsonData = json_encode($data);
         $curl = curl_init();
@@ -226,19 +223,18 @@ class GeneralConfig extends AbstractHelper
         ]);
         $response = curl_exec($curl);
         $this->saveVoucherLog("This is response");
-        $this->saveVoucherLog($response);
+        $this->saveVoucherLog($response, "Voucher Token");
         $this->saveVoucherLog("This is error");
         $curlAuthTokenErr = curl_error($curl);
-        $this->saveVoucherLog($curlAuthTokenErr);
+        $this->saveVoucherLog($curlAuthTokenErr, "Voucher Token");
         curl_close($curl);
+        $this->saveVoucherLog($response, "Voucher Token");
+        $this->saveVoucherLog('Error', "Voucher Token");
+        $this->saveVoucherLog($curlAuthTokenErr, "Voucher Token");
         if ($response == null) {
             return ['error' => $curlAuthTokenErr, 'response' => null];
         }
         $response = json_decode($response, true);
-        $this->saveVoucherLog('Success');
-        $this->saveVoucherLog($response);
-        $this->saveVoucherLog('Error');
-        $this->saveVoucherLog($curlAuthTokenErr);
 
         if ($response['Status'] == 'error') {
             return ['error' => $response, 'response' => null];
@@ -270,8 +266,8 @@ class GeneralConfig extends AbstractHelper
             return ['error' => $tokenResponse['error'], 'response' => null];
         }
         $validateApiUrl =  $voucherApi . $apiUrl . '?langId=' . $languageParams;
-        $this->saveLog("This is request data");
-        $this->saveLog($requestData);
+        $this->saveVoucherLog("This is request data", 'VoucherAPICall');
+        $this->saveVoucherLog($requestData, 'VoucherAPICall');
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => $validateApiUrl,
@@ -290,9 +286,9 @@ class GeneralConfig extends AbstractHelper
         ]);
         $response = curl_exec($curl);
         $error = curl_error($curl);
-        $this->saveVoucherLog("Response Data Json");
-        $this->saveVoucherLog($response);
-        $this->saveVoucherLog("This is error message");
+        $this->saveVoucherLog("Response Data Json", 'VoucherAPICall');
+        $this->saveVoucherLog($response, 'VoucherAPICall');
+        $this->saveVoucherLog("This is error message", 'VoucherAPICall');
         $this->saveVoucherLog($error);
         curl_close($curl);
         if ($response == null) {
@@ -1028,12 +1024,12 @@ class GeneralConfig extends AbstractHelper
      *
      * @return void
      */
-    public function saveVoucherLog($data)
+    public function saveVoucherLog($data,$functionName='')
     {
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherValidateAPI.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info(print_r($data, true));
+        $logger->info($functionName . '=>' . print_r($data, true));
     }
 
     /**
