@@ -102,6 +102,6 @@ class VoucherRedemption
         $writer = new \Zend_Log_Writer_Stream(BP . '/pub/VoucherValidateAPI.txt');
         $logger = new \Zend_Log();
         $logger->addWriter($writer);
-        $logger->info('Validate Api => ' . print_r($data, true));
+        $logger->info('Voucher Repemption Api => ' . print_r($data, true));
     }
 }
