@@ -69,7 +69,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
             try{
             
             $productSku=$requestData['selected_product_sku'];
-            $_product = $this->productRepository->get($productSku); 
+            $_product = $this->productRepository->get($productSku); //echo "<pre>"; dd($_product->getData()); exit();
             if (!$_product->getId()) {
                 throw new NoSuchEntityException(
                     __("The product that was requested doesn't exist. Verify the product and try again.")
@@ -87,7 +87,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
                $attrLabel = $_product->getResource()->getAttribute($value)->getFrontend()->getLabel($_product);
                $productsLabel[]=$attrLabel;
             }
-            $ProductDetails=array_combine($productsLabel, $productsOptions);
+            $ProductDetails=array_combine($productsLabel, $productsOptions); 
             //$serializedProductDetails = $this->serializer->serialize($ProductDetails);
                 $model = $this->preorderFactory->create();
                 if ($model->setData($requestData)->save()) {
@@ -96,7 +96,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
                 $model->save();
                 }
                 $this->messageManager->addSuccessMessage(__("Thank you for showing interest."));
-                $this->helperEmail->sendEmail($requestData);
+                $this->helperEmail->sendEmail($requestData,$ProductDetails);
                 $resultRedirect->setPath('preorderinterest/index/view', $argument);
                     
                 } catch (\Exception $e) {

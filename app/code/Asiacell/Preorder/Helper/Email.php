@@ -11,6 +11,7 @@ use Psr\Log\LoggerInterface;
 class Email extends \Magento\Framework\App\Helper\AbstractHelper
 {
     const EMAIL_TEMPLATE = 'asiacell_preorder_settings/asiacell_preorder_config/email_template';
+
     const EMAIL_SENDER = 'trans_email/ident_support/email';
     const EMAIL_SENDER_NAME = 'trans_email/ident_support/name';
 
@@ -19,6 +20,7 @@ class Email extends \Magento\Framework\App\Helper\AbstractHelper
     protected $_scopeConfig;
     private $storeManager;
     private $logger;
+    protected $productRepository;
 
     public function __construct(
         Context $context,
@@ -26,18 +28,24 @@ class Email extends \Magento\Framework\App\Helper\AbstractHelper
         TransportBuilder $transportBuilder,
         \Magento\Framework\App\Config\ScopeConfigInterface $scopeConfig,
         StoreManagerInterface $storeManager,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        \Magento\Catalog\Api\ProductRepositoryInterface $productRepository,
+        \Webkul\MpAssignProduct\Helper\Data $mpHelper
     ) {
         $this->inlineTranslation = $inlineTranslation;
         $this->transportBuilder = $transportBuilder;
         $this->_scopeConfig = $scopeConfig;
         $this->storeManager = $storeManager;
         $this->logger = $logger;
+        $this->productRepository = $productRepository;
+        $this->mpHelper=$mpHelper;
     }
 
-    public function sendEmail($params)
+    public function sendEmail($params,$ProductDetails)
     {
         $this->logger->debug('preorder sendEmail start');
+        $_productsku=$params['selected_product_sku'];
+        $this->sendSellerEmail($_productsku,$ProductDetails);
         $storeId = $this->getStoreId();
         $toEmail = $params['email'];
         $customerName = $params['first_name'].' '.$params['last_name'];
@@ -90,6 +98,52 @@ class Email extends \Magento\Framework\App\Helper\AbstractHelper
     public function getStoreId()
     {
         return $this->storeManager->getStore()->getId();
+    }
+    public function sendSellerEmail($_productsku,$ProductDetails)
+    {  
+        $this->logger->debug('preorder seller sendEmail start');
+        $_product = $this->productRepository->get($_productsku);
+        if ($_product) { 
+        $productId=$_product->getData('entity_id');
+        $productName=$_product->getData('name');
+        $sellerId=$this->mpHelper->getSellerIdByProductId($productId);
+        $sellerDetails=$this->mpHelper->getSellerInfo($sellerId);
+        $this->logger->debug('preorder sellerDetails sendEmail start');
+        try {
+        $sellerEmail=$sellerDetails->getEmail();
+        $sellerName=$sellerDetails->getFirstname().$sellerDetails->getLastname();
+        $ProDetails=implode(', ', $ProductDetails);  
+        //echo "<pre>"; print_r($sellerDetails->getData()); exit();
+        $storeId = $this->getStoreId();
+        $templateVars = array(
+                    'store' => $this->storeManager->getStore(),
+                    'customer_name' => $sellerName,
+                    'message'    => 'Preorder Request is shown for the product '.$productName." ".$ProDetails
+                );
+
+        $senderemail = $this->_scopeConfig->getValue(self::EMAIL_SENDER,ScopeInterface::SCOPE_STORE,$storeId);
+        $from = array('email' => $senderemail, 'name' => 'Sales');
+        $to = array($sellerEmail); 
+        $senderemail = $this->_scopeConfig->getValue(self::EMAIL_SENDER,ScopeInterface::SCOPE_STORE,$storeId);
+        $this->inlineTranslation->suspend(); 
+        $transport = $this->transportBuilder->setTemplateIdentifier('asiacell_preorder_settings_asiacell_preorder_seller_email_template')->setTemplateOptions([
+                'area' => \Magento\Framework\App\Area::AREA_FRONTEND,
+                'store' => $storeId
+            ])->setTemplateVars($templateVars)->setFrom($from)->addTo($to)->getTransport();
+        try {
+            $transport->sendMessage();
+        } catch (\Exception $e) {
+            $this->logger->critical($e->getMessage());
+        }
+        $this->inlineTranslation->resume();    
+        $this->logger->debug('preorder sellerDetails sendEmail ends');
+        } catch (Exception $e) {
+           $this->_logger->info($e->getMessage());
+        }
+        return true; 
+        }
+        
+        
     }
 
 }
