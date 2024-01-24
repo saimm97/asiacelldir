@@ -19,12 +19,18 @@ class Productdetails extends Column
     {   
         if (isset($dataSource['data']['items'])) {
             foreach ($dataSource['data']['items'] as & $item) {
+                if (!empty($item['selected_options'])) {
                  $productDetails=json_decode($item['selected_options']);
                  $proData=[];
                  foreach ($productDetails as $key => $value) {
                     $proData[] =  $key.' '.$value;
                  }
                  $item['selected_options']=  $proData;
+                } else {
+                   $proData='';
+                }
+                
+
             }
         }
         return  $dataSource;

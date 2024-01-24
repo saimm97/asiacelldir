@@ -69,7 +69,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
             try{
             
             $productSku=$requestData['selected_product_sku'];
-            $_product = $this->productRepository->get($productSku); //echo "<pre>"; dd($_product->getData()); exit();
+            $_product = $this->productRepository->get($productSku); 
             if (!$_product->getId()) {
                 throw new NoSuchEntityException(
                     __("The product that was requested doesn't exist. Verify the product and try again.")
@@ -79,7 +79,7 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
             $resultRedirect->setPath('preorderinterest/*/*');
             return $resultRedirect;    
             }
-
+            if ($_product->getTypeId() == 'configurable') {
             $productsOptions=explode (",", $requestData['selected_options']);  
             $productsCode=explode (",", $requestData['selected_options_label']);
             $productsLabel=[];
@@ -87,14 +87,16 @@ class Save extends \Magento\Framework\App\Action\Action implements CsrfAwareActi
                $attrLabel = $_product->getResource()->getAttribute($value)->getFrontend()->getLabel($_product);
                $productsLabel[]=$attrLabel;
             }
-            $ProductDetails=array_combine($productsLabel, $productsOptions); 
+            $ProductDetails=array_combine($productsLabel, $productsOptions);
+            $ProductDetails=json_encode($ProductDetails);
             //$serializedProductDetails = $this->serializer->serialize($ProductDetails);
-                $model = $this->preorderFactory->create();
-                if ($model->setData($requestData)->save()) {
-                $model->setSelectedOptions(json_encode($ProductDetails) );    
-                $argument = ['id'=>$model->getId(),'mobile' => $requestData['phone_number'],'status' => 'Sucess' ];
+            }else{ $ProductDetails= ''; }
+            $model = $this->preorderFactory->create();
+            if ($model->setData($requestData)) {
+                $model->setSelectedOptions($ProductDetails);    
                 $model->save();
-                }
+                $argument = ['id'=>$model->getId(),'mobile' => $requestData['phone_number'],'status' => 'Sucess' ];
+            }
                 $this->messageManager->addSuccessMessage(__("Thank you for showing interest."));
                 $this->helperEmail->sendEmail($requestData,$ProductDetails);
                 $resultRedirect->setPath('preorderinterest/index/view', $argument);

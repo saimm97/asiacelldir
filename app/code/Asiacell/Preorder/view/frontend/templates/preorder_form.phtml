@@ -128,7 +128,7 @@
             }
         });*/
         $("#preorder").click(function(e) {  
-            if ($('input:hidden[name=selected_product_sku]').val() == '' || $('input:hidden[name=selected_options]').val() == '' ) {
+            if ($('input:hidden[name=selected_product_sku]').val() == '') {
                 $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
                 return false;
             }else{

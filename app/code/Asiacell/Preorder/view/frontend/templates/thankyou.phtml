@@ -8,9 +8,14 @@ $request = $om->get('Magento\Framework\App\Request\Http');
   }
   $preorderModal=$block->getPreOrderData($preorderId);
   $preOrderId= sprintf("%09d", $preorderId); 
+    //echo "<pre>";  print_r($preorderModal->getData()); exit();
+  if ($preorderModal->getSelectedOptions()) {
+     $productDetails= json_decode($preorderModal->getSelectedOptions()); 
+  } else {
+     $productDetails= '';
+  }
   //$productDetails = explode (",", $preorderModal->getSelectedOptions());  
-  //echo "<pre>";  print_r($productDetails); exit();
-  $productDetails= json_decode($preorderModal->getSelectedOptions()); 
+  
  ?>
  <?php if ($preorderModal->getData()) { ?>
 
@@ -39,6 +44,7 @@ $request = $om->get('Magento\Framework\App\Request\Http');
 				                        <div class="order-name-container col col-12">
 				                            <span class="order-name"><label><h3><?php echo $preorderModal->getSelectedProductName(); ?></h3></label></span>
 				                        </div>
+                                         <?php  if (!empty($productDetails)){ ?>
 				                        <div class="order-info-container col col-12">
 				                            <div class="row row-cols-1 row-cols-lg-2">
                                       <?php  foreach ($productDetails as $key => $value) { ?>
@@ -52,6 +58,7 @@ $request = $om->get('Magento\Framework\App\Request\Http');
 
 				                              </div>
 				                        </div>
+                                        <?php  }  ?>
 				                    </div>
 			                    </div>
 			                </div>
