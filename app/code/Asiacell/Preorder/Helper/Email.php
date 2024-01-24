@@ -112,7 +112,10 @@ class Email extends \Magento\Framework\App\Helper\AbstractHelper
         try {
         $sellerEmail=$sellerDetails->getEmail();
         $sellerName=$sellerDetails->getFirstname().$sellerDetails->getLastname();
-        $ProDetails=implode(', ', $ProductDetails);  
+        $ProDetails=''; //print_r(json_decode($ProductDetails,true)); exit();
+        if ($_product->getTypeId() == 'configurable') {
+        $ProDetails=implode(', ', json_decode($ProductDetails,true));  
+        }
         //echo "<pre>"; print_r($sellerDetails->getData()); exit();
         $storeId = $this->getStoreId();
         $templateVars = array(
