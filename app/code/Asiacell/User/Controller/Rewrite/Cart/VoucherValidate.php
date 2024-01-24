@@ -79,6 +79,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
             $this->saveLog('Admin configurations are not set ');
         } else {
             if ($this->getRequest()->getParam('remove')) {
+                $this->saveLog("Recieved a cancel request");
                 $this->couponConfiguration->removeCoupon($cartQuote);
                 $cartQuote->collectTotals()->save();
                 $this->saveLog("Voucher removed from the quote");
