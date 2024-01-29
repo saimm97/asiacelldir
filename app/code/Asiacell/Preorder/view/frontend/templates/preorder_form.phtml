@@ -29,12 +29,12 @@
                     <label class="label" for="last_name"><span><?= $block->escapeHtml(__('Last Name')) ?></span></label>
                 </div>
                 <div class="form-floating email">
-                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true, 'validate-email':true}" required/>
+                    <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>" class="input-text intel_input form-control" pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{3,4}|[0-9]{1,3})(\]?)$" type="email" value="<?php echo $customerEmail; ?>"  data-validate="{required:true, 'validate-email':true}" required/>
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Email')) ?></span></label>
                 </div>
                 <div class="form-floating phone_number">
                     <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
-                    <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" maxlength="10" data-msg-minlength="Please enter at least 10 digits." required/>
+                    <input name="phone_number" id="mobile_number"  title="<?= $block->escapeHtmlAttr(__('Phone number')) ?>" class="input-text intel_input form-control" type="text" value="<?php echo $customerMobile; ?>" data-validate="{required:true,'minlength':10}" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1');" minlength="10" maxlength="10" data-msg-minlength="Please enter at least 10 digits." required/>
                     <label class="label" for="email"><span><?= $block->escapeHtml(__('Phone number')) ?></span></label>
                     <span  class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')) ?></span> 
                 </div>
@@ -114,25 +114,13 @@
     ], function($) {
         'use strict';
 
-/*             var dataForm = $('#preorder_form');
-        dataForm.mage('validation', {
-            errorPlacement: function(error, element) {
-                if (element.hasClass('radio')) {
-                    error.appendTo('.products_list');
-                } else {
-                    error.appendTo(element.closest('.form-floating'));
-                }
-                $('html, body').animate({
-                    scrollTop: $(".select_pre_product").offset().top
-                }, 500);
-            }
-        });*/
         $("#preorder").click(function(e) {  
             if ($('input:hidden[name=selected_product_sku]').val() == '') {
                 $('.error').empty().show().html( $.mage.__('Please select the Product')).delay(3000).fadeOut(300);
                 return false;
             }else{
                 $('.preorder_submit').click(); 
+
             }
             
         });
