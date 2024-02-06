@@ -188,18 +188,18 @@ $countryflag = $block->getViewFileUrl('Webkul_Marketplace::images/country/countr
                         <div class="userdata userdatamobile"><?php echo $block->escapeHtmlAttr($customerData->getMobileNumber()) ?></div>
                         <div class="control countryflage">
                             <input type="hidden" id="country_code" style="display: none; " name="country_code" value="964">
-                            <input type="text" name="mobile_number" style="display: none; " oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
+                            <input type="text" name="mobile_number" style="display: none; " oninput="this.value = this.value.replace(/[^0-9]/, '')" id="mobile_number" value="<?php echo $block->escapeHtmlAttr($customerData->getMobileNumber()) ?>" maxlength="10" title="<?=$block->escapeHtmlAttr(__('Mobile Number'))?>" class="input-text input-text editfieldmobile form-control" data-validate="{required:true, 'validate-digits':true}">
                             <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
                             <p class='mobileBeginningError custom-form-validation'><?= __("Zero not allowed in the beginning") ?></p>
                             <div id="mobilenotvalid"></div>
                         </div>
 
                         <input type="hidden" name="is_mobile" id="is_mobile" value="<?php echo $is_mobile; ?>">
-                        <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($block->getMobileNumber()) ?>">
-                        <input type="hidden"  id="old_country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
-                        <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+                        <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($customerData->getMobileNumber()) ?>">
+                        <input type="hidden"  id="old_country_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
+                        <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
 
-                        <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($block->getCountryCode()) ?>">
+                        <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
                         <span id="mobileerror"></span>
                     </div>
 
