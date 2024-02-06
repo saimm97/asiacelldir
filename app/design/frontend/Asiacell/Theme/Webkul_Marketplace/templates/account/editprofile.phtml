@@ -198,7 +198,7 @@ $countryflag = $block->getViewFileUrl('Webkul_Marketplace::images/country/countr
                         <input type="hidden"  id="old_mobile" value="<?php echo $block->escapeHtmlAttr($customerData->getMobileNumber()) ?>">
                         <input type="hidden"  id="old_country_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
                         <input type="hidden" name="country_code" class="editfieldmobilecode" id="country_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
-
+                        <input type="hidden" name="email" id="old_email"value="<?php echo $block->escapeHtmlAttr($customerData->getEmail()) ?>" >
                         <input type="hidden" name="mobile_code" class="editfieldmobilecode" id="mobile_code" value="<?php echo $block->escapeHtmlAttr($customerData->getCountryCode()) ?>">
                         <span id="mobileerror"></span>
                     </div>
