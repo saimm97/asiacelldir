@@ -151,6 +151,12 @@ if ($userpasscount->getValue() == 0) {
                     <span><?= $block->escapeHtml(__('Edit')) ?></span>
                 </a>
             </strong>
+            <div class="box-profile">
+            <label><?= $block->escapeHtml(__('Profile Picture')) ?></label>    
+            <?php $avatarFile = !empty($block->getCustomer()->getCustomAttribute('avatar')) ? $block->getLayout()->createBlock('\Asiacell\Avatar\Block\Attributes\Avatar')->checkImageFile(base64_encode($block->getCustomer()->getCustomAttribute('avatar')->getValue())) : false; ?>
+            <?php $avatar = ($avatarFile) ? $block->getUrl('viewfile/avatar/view/', ['image' => base64_encode($block->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $block->getViewFileUrl('Asiacell_Avatar::images/no-profile-photo.jpg');?>
+                <div class="cus-avatr"><img src="<?= $avatar ?>"></div>
+            </div>
             <div class="box-content">
             <p>
                 <span><?= $block->escapeHtml(__('First Name')) ?></span>
