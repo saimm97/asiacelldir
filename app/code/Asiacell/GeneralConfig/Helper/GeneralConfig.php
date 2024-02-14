@@ -255,42 +255,70 @@ class GeneralConfig extends AbstractHelper
         $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $merchantApiKey;
     }
-    public function voucherApiCall($requestData,$apiUrl)
+    public function voucherApiCall($apiUrl,$requestData=null)
     {
-        $voucherApi = $this->getVoucherValidateApi();
-        $languageParams = $this->getLanguageNumber();
-        $tokenResponse = $this->getGeneratedVoucherToken();
-        if ($tokenResponse['response'] !== null) {
-            $authToken = "Bearer " . $tokenResponse['response'];
-        } else {
-            return ['error' => $tokenResponse['error'], 'response' => null];
-        }
-        $validateApiUrl =  $voucherApi . $apiUrl . '?langId=' . $languageParams;
-        $this->saveVoucherLog("This is request data", 'VoucherAPICall');
-        $this->saveVoucherLog($requestData, 'VoucherAPICall');
+        $tokenResponse = $this->getGeneratedToken();
+        $this->saveVoucherLog('In voucher api', 'voucherApiCall');
+        $this->saveVoucherLog('The url is ' . $apiUrl, 'voucherApiCall');
         $curl = curl_init();
+        $apiUrl = $this->getVoucherValidateApi() . $apiUrl;
         curl_setopt_array($curl, [
-            CURLOPT_URL => $validateApiUrl,
+            CURLOPT_URL =>  $apiUrl,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
             CURLOPT_TIMEOUT => 30,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $requestData,
+            CURLOPT_CUSTOMREQUEST =>  $requestData ? "GET" : "POST",
+            CURLOPT_POSTFIELDS => $requestData ? $requestData : null,
+
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json; charset=utf-8',
-                'Authorization: ' . $authToken
+                'Host: api.asiacell.com',
+                'Authorization: ' . $tokenResponse,
+                'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
             ],
         ]);
+
         $response = curl_exec($curl);
+        $this->saveVoucherLog("This is the response from voucher validate api", 'voucherApiCall');
         $error = curl_error($curl);
-        $this->saveVoucherLog("Response Data Json", 'VoucherAPICall');
-        $this->saveVoucherLog($response, 'VoucherAPICall');
-        $this->saveVoucherLog("This is error message", 'VoucherAPICall');
-        $this->saveVoucherLog($error);
+        $this->saveVoucherLog('this is the error message from api' . $error, 'voucherApiCall');
         curl_close($curl);
+        //positive response
+//        $response = [
+//            "resultcode" => 0,
+//            "resultdesc" => "success",
+//            "Id" => "7601a55849b546458a63cbd8d37b63f2",
+//            "Result" => [
+//                "Status" => "success",
+//                "Message" => null,
+//                "Data" => [
+//                    "VoucherCode" => "SSU411914",
+//                    "VoucherName" => "Up to 3000 dinar discount from Alsaree3.com",
+//                    "StatusName" => "Not Used",
+//                    "Valid" => true,
+//                    "Reason" => "",
+//                    "VoucherValue" => "20",
+//                    "ValidFrom" => "17-01-2024",
+//                    "ValidTo" => "17-07-2024",
+//                ]
+//            ]
+//        ];
+        //failure response
+//        $response = [
+//            "resultcode" => -2001,
+//            "resultdesc" => "failure",
+//            "Id" => "7601a55849b546458a63cbd8d37b63f2",
+//            "Result" => [
+//                "resultcode" => 100,
+//                "resultdesc" => "failure",
+//                "Status" => null,
+//                "Message" => null,
+//                "Data" => null
+//            ]
+//        ];
         if ($response == null) {
             return ['error' => $error ,'response' => null];
         } else {
@@ -628,8 +656,10 @@ class GeneralConfig extends AbstractHelper
         $currentLocaleCode = $this->_resolver->getLocale();
         if ($currentLocaleCode == 'en_US') {
             return "1";
-        } else {
+        } elseif ($currentLocaleCode == 'ar_SA') {
             return "2";
+        } else {
+            return "4";
         }
     }
 

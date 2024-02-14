@@ -72,6 +72,8 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         $cartQuote = $this->cart->getQuote();
         $voucherValidateApi = $this->generalConfigHelper->getVoucherValidateApi();
         $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
+        $languageId = $this->generalConfigHelper->getLanguageNumber();
+        $url = '/v1/apigee/services/eshretomor/validatecode' . '?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
         $this->saveLog('In voucher validate');
 
         if ($voucherValidateApi === null || $voucherMerchantReference === null) {
@@ -85,35 +87,27 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                 $this->saveLog("Voucher removed from the quote");
                 $this->messageManager->addSuccessMessage(__('Voucher removed successfully.'));
             } else {
-                $requestData = [
-                    'Code' => $voucherCode,
-                    "MerchantRef"=> $this->generalConfigHelper->getVoucherMerchantReference()
-                ];
-                $requestData = json_encode($requestData);
-                $this->saveLog("This is request data");
-                $this->saveLog($requestData);
-
-                $response = $this->generalConfigHelper->voucherApiCall($requestData,'/api/External/ValidateVoucher');
+                $response = $this->generalConfigHelper->voucherApiCall($url);
                 $this->saveLog("This is response from validate api");
                 $this->saveLog($response);
                 if ($response['error']) {
-                    $this->messageManager->addNotice(__('Something went wrong while applying the voucher code.'));
+                    $this->messageManager->addSuccessMessage(__('Something went wrong while applying the voucher code.'));
                     $this->saveLog($response['error']);
                     $this->saveLog('API returned an error.');
                 } else {
                     $response = $response['response'];
                     $response = json_decode($response, true);
-                    if ($response['Status'] === "success") {
-                        $response = $response['Data'];
-                        if ($response['Valid']) {
+                    if ($response['resultcode'] == 0) {
+                        if ($response['Result']['Data']['StatusName'] == 'Not Used' && $response['Result']['Status'] == 'success') {
                             $coupon = $this->couponFactory->create();
-                            $coupon->load($response['VoucherCode'], 'code');
+                            $data = $response['Result']['Data'];
+                            $coupon->load($data['VoucherCode'], 'code');
                             if ($coupon->getData() == []) {
-                                $this->couponConfiguration->createCoupon($response["VoucherName"], $response["VoucherName"], $response['ValidFrom'], $response['ValidTo'], $response['VoucherValue'], $response['VoucherCode']);
+                                $this->couponConfiguration->createCoupon($data["VoucherName"], $data["VoucherName"], $data['ValidFrom'], $data['ValidTo'], $data['VoucherValue'], $data['VoucherCode']);
                             }
-                            $cartQuote->setCouponCode($response['VoucherCode'])->collectTotals();
+                            $cartQuote->setCouponCode($data['VoucherCode'])->collectTotals();
                             $this->quoteRepository->save($cartQuote);
-                            $this->_checkoutSession->getQuote()->setCouponCode($response['VoucherCode'])->save();
+                            $this->_checkoutSession->getQuote()->setCouponCode($data['VoucherCode'])->save();
                             $this->messageManager->addSuccessMessage(
                                 __(
                                     'You have used voucher code "%1".',
@@ -121,25 +115,58 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                                 )
                             );
                         } else {
-                            $this->messageManager->addNotice(__(
-                                $response['Reason']
-                            ));
+                            $this->messageManager->addSuccessMessage(
+                                __(
+                                    'This "%1" is already used.',
+                                    $this->escaper->escapeHtml($voucherCode)
+                                )
+                            );
                         }
                     } else {
-                        $this->messageManager->addNotice(
+                        $this->messageManager->addSuccessMessage(
                             __(
-                                'The voucher code "%1" is not valid.',
+                                'Voucher cannot be used "%1".',
                                 $this->escaper->escapeHtml($voucherCode)
                             )
                         );
                     }
+
+//                    if ($response['Status'] === "success") {
+//                        $response = $response['Data'];
+//                        if ($response['Valid']) {
+//                            $coupon = $this->couponFactory->create();
+//                            $coupon->load($response['VoucherCode'], 'code');
+//                            if ($coupon->getData() == []) {
+//                                $this->couponConfiguration->createCoupon($response["VoucherName"], $response["VoucherName"], $response['ValidFrom'], $response['ValidTo'], $response['VoucherValue'], $response['VoucherCode']);
+//                            }
+//                            $cartQuote->setCouponCode($response['VoucherCode'])->collectTotals();
+//                            $this->quoteRepository->save($cartQuote);
+//                            $this->_checkoutSession->getQuote()->setCouponCode($response['VoucherCode'])->save();
+//                            $this->messageManager->addSuccessMessage(
+//                                __(
+//                                    'You have used voucher code "%1".',
+//                                    $this->escaper->escapeHtml($voucherCode)
+//                                )
+//                            );
+//                        } else {
+//                            $this->messageManager->addNotice(__(
+//                                $response['Reason']
+//                            ));
+//                        }
+//                    } else {
+//                        $this->messageManager->addNotice(
+//                            __(
+//                                'The voucher code "%1" is not valid.',
+//                                $this->escaper->escapeHtml($voucherCode)
+//                            )
+//                        );
+//                    }
                 }
             }
         }
 
         return $this->_goBack('/checkout/cart');
     }
-
 
     public function saveLog($data)
     {
