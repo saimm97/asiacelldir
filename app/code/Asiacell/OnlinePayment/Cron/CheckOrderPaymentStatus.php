@@ -149,8 +149,10 @@ class CheckOrderPaymentStatus
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes
         $this->saveLog("From Date Time");
         $this->saveLog($fromDateTime);
-        $toFormatedTimeAllocation = " -75 minutes";
-        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$toFormatedTimeAllocation)); //before -75 minutes;
+
+        $timeAllocationLimit = $this->_checkoutHelper->getLimitForPaymentStatusCheckCron();
+        $toFormatedTimeAllocation = " -".$timeAllocationLimit." minutes";
+        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($fromDateTime.$toFormatedTimeAllocation)); //before -75 minutes;
         $this->saveLog("To Date Time");
         $this->saveLog($toDateTime);
 

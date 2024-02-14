@@ -125,10 +125,15 @@
                     <label>Reservation Cron Frequency</label>
                     <comment>Set cron frequency for failed reservation in case of online payment.</comment>
                 </field>
-                <field id="time_allocation" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="1">
+                <field id="time_allocation" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Time to check failed reservation</label>
                     <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
                     <comment>Please enter valid number in minutes.</comment>
+                </field>
+                <field id="limit_for_failed_reservation_cron" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Limit for Failed Reservation</label>
+                    <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
+                    <comment>Please enter valid number in minutes to stop cron execution after allocated minutes for failed reservation.</comment>
                 </field>
             </group>
             <group id="getbilldetails_settings" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
