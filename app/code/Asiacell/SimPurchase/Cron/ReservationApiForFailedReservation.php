@@ -139,8 +139,10 @@ class ReservationApiForFailedReservation
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes
         $this->saveLog("From Date Time");
         $this->saveLog($fromDateTime);
-        $toFormatedTimeAllocation = " -90 minutes";
-        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$toFormatedTimeAllocation)); //before -75sss minutes;
+        
+        $timeAllocationLimit = $this->_simPurchaseData->getLimitForFailedReservationCron();
+        $toFormatedTimeAllocation = " -".$timeAllocationLimit." minutes";
+        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($fromDateTime.$toFormatedTimeAllocation)); //before -75sss minutes;
         $this->saveLog("To Date Time");
         $this->saveLog($toDateTime);
 

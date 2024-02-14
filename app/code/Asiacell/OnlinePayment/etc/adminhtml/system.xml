@@ -46,6 +46,11 @@
                     <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
                     <comment>Please enter valid number in minutes.</comment>
                 </field>
+                <field id="limit_for_payment_status_check_cron" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Limit for Payment Status Check Cron</label>
+                    <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
+                    <comment>Please enter valid number in minutes to stop cron execution after allocated minutes for online payment status.</comment>
+                </field>
                 <field id="is_domain_available" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="0">
                     <label>Is domain available</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>

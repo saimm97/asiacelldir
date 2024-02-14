@@ -33,6 +33,7 @@
                 <channel_id>19</channel_id>
                 <origin_node_type>ASIAMALL</origin_node_type>
                 <time_allocation>30</time_allocation>
+                <limit_of_failed_reservation_cron>60</limit_of_failed_reservation_cron>
             </reserve_number_settings>
         </discovery_api>
     </default>

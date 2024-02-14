@@ -26,6 +26,7 @@ class OnlinePaymentCcDc extends AbstractHelper
 {
     const ONLINE_PAYMENT_ACTIVE = 'payment/online_payment_cc_dc/active';
     const ONLINE_PAYMENT_STATUS_CHECK_TIME = 'payment/online_payment_cc_dc/time_allocation';
+    const LIMIT_FOR_PAYMENT_STATUS_CHECK_CRON = 'payment/online_payment_cc_dc/limit_for_payment_status_check_cron';
     const IS_DOMAIN_AVAILABLE = "payment/online_payment_cc_dc/is_domain_available";
 
     /**
@@ -164,8 +165,25 @@ class OnlinePaymentCcDc extends AbstractHelper
      */
     public function getTimeAllocationForPaymentStatusCheck()
     {
-        $timeAllocation = $this->scopeConfig->getValue(self::ONLINE_PAYMENT_STATUS_CHECK_TIME, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-        return $timeAllocation;
+        return $this->scopeConfig->getValue(
+            self::ONLINE_PAYMENT_STATUS_CHECK_TIME,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return time in minutes
+     * 
+     * @return number|int
+     */
+    public function getLimitForPaymentStatusCheckCron()
+    {
+        return $this->scopeConfig->getValue(
+            self::LIMIT_FOR_PAYMENT_STATUS_CHECK_CRON,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
     }
 
     /**
@@ -175,8 +193,11 @@ class OnlinePaymentCcDc extends AbstractHelper
      */
     public function IsDomainAvailableForCallBackURL()
     {
-        $isDomainAvailable = $this->scopeConfig->getValue(self::IS_DOMAIN_AVAILABLE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-        return $isDomainAvailable;
+        return $this->scopeConfig->getValue(
+            self::IS_DOMAIN_AVAILABLE,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
     }
 
     public function callReservationAPI($order, $isPaymetStatusCron, $msisdn)
