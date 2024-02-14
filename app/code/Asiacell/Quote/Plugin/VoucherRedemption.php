@@ -37,7 +37,6 @@ class VoucherRedemption
         $this->generalConfigHelper = $generalConfigHelper;
         $this->couponConfiguration = $couponConfiguration;
         $this->_couponFactory = $couponFactory;
-
     }
     public function beforeSavePaymentInformationAndPlaceOrder(
         PaymentInformationManagementInterface $subject,
@@ -53,10 +52,12 @@ class VoucherRedemption
             $VoucherCode = $cart->getQuote()->getCouponCode();
             $coupon->load($VoucherCode, 'code');
             $requestData = [
-            "Code"=> $VoucherCode,
-            "MerchantRef"=> $this->generalConfigHelper->getVoucherMerchantReference(),
-            "AuthorizedBy"=> "Ahmad",
-            "Note"=>"Testing"
+            "code"=> $VoucherCode,
+            "merchatId"=> $this->generalConfigHelper->getVoucherMerchantReference(),
+            "authorizedBy"=> "NULL",
+            "noted"=>"NULL",
+            "langId"=>$this->generalConfigHelper->getLanguageNumber(),
+            "Channel"=>"ASIAMALL"
             ];
             $this->saveLog("This is the request data for voucher redemption");
             $this->saveLog($requestData);
@@ -74,23 +75,32 @@ class VoucherRedemption
             } else {
                 $response = $response['response'];
                 $response = json_decode($response, true);
-                //for positive scenario testing
-//                $response = [
-//                    "Status"=>"Success",
-//                    "Message"=> "voucherRedeemed",
-//                    "Data"=> null,
-//                    "LogId"=> null,
-//                    "StatusCode"=> null,
+                //Failure response
+//                $failure_response = [
+//                    "resultcode" => -2001,
+//                    "resultdesc" => "failure",
+//                    "Id" => "7601a55849b546458a63cbd8d37b63f2",
+//                    "Result" => [
+//                        "resultcode" => 100,
+//                        "resultdesc" => "failure",
+//                        "Status" => null,
+//                        "Message" => null,
+//                        "Data" => null,
+//                        "AuthorizedBy" => "NULL",
+//                        "Note" => null,
+//                        "LogId" => null,
+//                        "StatusCode" => null,
+//                        "Channel" => "ASIAMALL"
+//                    ]
 //                ];
-
-                if ($response['Status'] == 'error') {
+                if ($response['resultcode'] != 0) {
                     $this->saveLog("Voucher is not valid now");
                     $this->saveLog($response);
                     $this->couponConfiguration->removeCoupon($cart->getQuote());
                     $cart->getQuote()->collectTotals()->save();
                     $this->couponConfiguration->deleteCoupon($VoucherCode);
                     $this->saveLog("Coupon deleted from admin panel");
-                    throw new LocalizedException(__($response['Message']));
+                    throw new LocalizedException(__($response['Voucher is not valid now']));
                 } else {
                     $this->saveLog("Voucher redeemed successfully");
                 }
