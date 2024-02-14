@@ -168,7 +168,7 @@ class OnlinePaymentCcDc extends AbstractHelper
         return $this->scopeConfig->getValue(
             self::ONLINE_PAYMENT_STATUS_CHECK_TIME,
             ScopeInterface::SCOPE_STORE,
-            $this->storeManager->getStore()->getId()
+            $this->_storeManager->getStore()->getId()
         );
     }
 
@@ -182,7 +182,7 @@ class OnlinePaymentCcDc extends AbstractHelper
         return $this->scopeConfig->getValue(
             self::LIMIT_FOR_PAYMENT_STATUS_CHECK_CRON,
             ScopeInterface::SCOPE_STORE,
-            $this->storeManager->getStore()->getId()
+            $this->_storeManager->getStore()->getId()
         );
     }
 
@@ -196,7 +196,7 @@ class OnlinePaymentCcDc extends AbstractHelper
         return $this->scopeConfig->getValue(
             self::IS_DOMAIN_AVAILABLE,
             ScopeInterface::SCOPE_STORE,
-            $this->storeManager->getStore()->getId()
+            $this->_storeManager->getStore()->getId()
         );
     }
 
