@@ -255,7 +255,7 @@ class GeneralConfig extends AbstractHelper
         $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
         return $merchantApiKey;
     }
-    public function voucherApiCall($requestData=null, $apiUrl)
+    public function voucherApiCall($apiUrl,$requestData=null)
     {
         $tokenResponse = $this->getGeneratedToken();
         $this->saveVoucherLog('In voucher api', 'voucherApiCall');

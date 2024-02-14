@@ -62,7 +62,7 @@ class VoucherRedemption
             $this->saveLog("This is the request data for voucher redemption");
             $this->saveLog($requestData);
             $requestData = json_encode($requestData);
-            $response =$this->generalConfigHelper->voucherApiCall($requestData, '/api/External/RedeemVoucher');
+            $response =$this->generalConfigHelper->voucherApiCall($requestData, '/v1/apigee/services/eshretomor/redeemcode');
             $this->saveLog("This is response after burn api call");
             $this->saveLog($response);
             if ($response['error']) {

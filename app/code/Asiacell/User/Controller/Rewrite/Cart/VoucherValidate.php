@@ -73,7 +73,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         $voucherValidateApi = $this->generalConfigHelper->getVoucherValidateApi();
         $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
         $languageId = $this->generalConfigHelper->getLanguageNumber();
-        $url = 'v1/apigee/services/eshretomor/validatecode' . '?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
+        $url = '/v1/apigee/services/eshretomor/validatecode' . '?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
         $this->saveLog('In voucher validate');
 
         if ($voucherValidateApi === null || $voucherMerchantReference === null) {
