@@ -122,8 +122,7 @@ class GeneralConfig extends AbstractHelper
         MarketplaceHelperData $marketplaceHelperData,
         DateTime $dateTime,
         TimezoneInterface $timezoneInterface,
-        CustomerRepositoryInterface $customerRepositoryInterface,
-        \Magento\Framework\Math\Random $mathRandom,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
