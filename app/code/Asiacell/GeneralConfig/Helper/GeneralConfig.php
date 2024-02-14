@@ -147,6 +147,7 @@ class GeneralConfig extends AbstractHelper
         $hostURL = $this->getHostURL();
         $merchantApiKey = $this->getMerchantApiKey();
         $generateTokenUrl = $hostURL."/v1/apigee/generatetoken";
+        $this->saveVoucherLog("This is the url for generated token".$generateTokenUrl,'getGeneratedToken');
         $curlAuthToken = curl_init();
         $baseKey = 'Basic '.$this->getBase64Key();
         curl_setopt_array($curlAuthToken, array(
@@ -165,10 +166,12 @@ class GeneralConfig extends AbstractHelper
         ));
         $curlAuthTokenresponse = curl_exec($curlAuthToken);
         $this->saveLog('Success');
+        $this->saveVoucherLog('Success','generateTokenUrl');
         $this->saveLog($curlAuthTokenresponse);
         $curlAuthTokenErr = curl_error($curlAuthToken);
         $this->saveLog('Error');
         $this->saveLog($curlAuthTokenErr);
+        $this->saveVoucherLog('Error'. $curlAuthTokenErr,'generateTokenUrl');
         curl_close($curlAuthToken);
 
         $generatedRandomString = '';
@@ -257,7 +260,9 @@ class GeneralConfig extends AbstractHelper
     }
     public function voucherApiCall($apiUrl,$requestData=null)
     {
+        $this->saveVoucherLog("In voucher API call");
         $tokenResponse = $this->getGeneratedToken();
+        $this->saveVoucherLog("This is token response".$tokenResponse,'voucherApiCall');
         $this->saveVoucherLog('In voucher api', 'voucherApiCall');
         $this->saveVoucherLog('The url is ' . $apiUrl, 'voucherApiCall');
         $curl = curl_init();

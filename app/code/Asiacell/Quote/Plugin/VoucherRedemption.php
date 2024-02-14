@@ -49,6 +49,7 @@ class VoucherRedemption
         $this->saveLog("In Voucher Redemption File");
         if ($cart->getQuote()->getCouponCode() != '') {
             $coupon = $this->_couponFactory->create();
+            $this->saveLog("Voucher code is applied in the quote");
             $VoucherCode = $cart->getQuote()->getCouponCode();
             $coupon->load($VoucherCode, 'code');
             $requestData = [
@@ -73,6 +74,7 @@ class VoucherRedemption
                 $this->saveLog($response['error']);
                 throw new LocalizedException(__("Something went wrong while redeeming the voucher."));
             } else {
+                $this->saveLog("Error not recieved in response");
                 $response = $response['response'];
                 $response = json_decode($response, true);
                 //Failure response
@@ -105,6 +107,9 @@ class VoucherRedemption
                     $this->saveLog("Voucher redeemed successfully");
                 }
             }
+        }
+        else{
+            $this->saveLog("Coupon is not applied");
         }
     }
     public function saveLog($data)

@@ -74,12 +74,14 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
         $languageId = $this->generalConfigHelper->getLanguageNumber();
         $url = '/v1/apigee/services/eshretomor/validatecode' . '?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
+        $this->saveLog("This is the url".$url);
         $this->saveLog('In voucher validate');
 
         if ($voucherValidateApi === null || $voucherMerchantReference === null) {
-            $this->messageManager->addErrorMessage(__('Something went wrong while applying the voucher code.'));
+            $this->messageManager->addSuccessMessage(__('Something went wrong while applying the voucher code.'));
             $this->saveLog('Admin configurations are not set ');
         } else {
+            $this->saveLog("Admin configuration are set");
             if ($this->getRequest()->getParam('remove')) {
                 $this->saveLog("Recieved a cancel request");
                 $this->couponConfiguration->removeCoupon($cartQuote);
@@ -87,6 +89,7 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
                 $this->saveLog("Voucher removed from the quote");
                 $this->messageManager->addSuccessMessage(__('Voucher removed successfully.'));
             } else {
+                $this->saveLog("Calling Voucher API");
                 $response = $this->generalConfigHelper->voucherApiCall($url);
                 $this->saveLog("This is response from validate api");
                 $this->saveLog($response);
