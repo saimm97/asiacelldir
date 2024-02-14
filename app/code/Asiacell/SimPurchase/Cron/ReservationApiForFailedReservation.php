@@ -16,6 +16,9 @@ use Magento\Framework\DB\Transaction;
 use Magento\Sales\Model\Order\Email\Sender\InvoiceSender;
 use Asiacell\OnlinePayment\Helper\OnlinePaymentCcDc;
 use Magento\Customer\Api\CustomerRepositoryInterface;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Magento\Framework\Stdlib\DateTime\DateTime;
+use Asiacell\OnlinePayment\Model\Comment;
 
 class ReservationApiForFailedReservation
 {
@@ -65,6 +68,21 @@ class ReservationApiForFailedReservation
     protected $_customerRepositoryInterface;
 
     /**
+     * @var TimezoneInterface
+     */
+    protected $_timezoneInterface;
+
+    /**
+     * @var DateTime
+     */
+    protected $_date;
+
+    /**
+     * @var Comment
+     */
+    protected $_comment;
+
+    /**
      * @param SimPurchaseData $simPurchaseData
      * @param GeneralConfig $generalConfigHelper
      * @param CollectionFactory $orderCollectionFactory
@@ -74,6 +92,9 @@ class ReservationApiForFailedReservation
      * @param InvoiceSender $invoiceSender
      * @param OnlinePaymentCcDc $checkoutHelper
      * @param CustomerRepositoryInterface $customerRepositoryInterface
+     * @param TimezoneInterface $timezoneInterface
+     * @param DateTime $date
+     * @param Comment $comment
      */
     public function __construct(
         SimPurchaseData $simPurchaseData,
@@ -84,7 +105,10 @@ class ReservationApiForFailedReservation
         Transaction $transaction,
         InvoiceSender $invoiceSender,
         OnlinePaymentCcDc $checkoutHelper,
-        CustomerRepositoryInterface $customerRepositoryInterface
+        CustomerRepositoryInterface $customerRepositoryInterface,
+        TimezoneInterface $timezoneInterface,
+        DateTime $date,
+        Comment $comment
     ) {
         $this->_simPurchaseData = $simPurchaseData;
         $this->_generalConfigHelper = $generalConfigHelper;
@@ -95,6 +119,9 @@ class ReservationApiForFailedReservation
         $this->_invoiceSender = $invoiceSender;
         $this->_checkoutHelper = $checkoutHelper;
         $this->_customerRepositoryInterface = $customerRepositoryInterface;
+        $this->_timezoneInterface = $timezoneInterface;
+        $this->_date = $date;
+        $this->_comment = $comment;
     }
 
     /**
@@ -106,9 +133,32 @@ class ReservationApiForFailedReservation
     {
         $msisdn = '';
         $customerCountryCode = '';
+        $timeAllocation = $this->_simPurchaseData->getTimeAllocationForFailedReservation();
+        $formatedTimeAllocation = " -".$timeAllocation." minutes";
+        $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
+        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes
+        $this->saveLog("From Date Time");
+        $this->saveLog($fromDateTime);
+        $toFormatedTimeAllocation = " -90 minutes";
+        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$toFormatedTimeAllocation)); //before -75sss minutes;
+        $this->saveLog("To Date Time");
+        $this->saveLog($toDateTime);
+
         $collection = $this->_orderCollectionFactory->create()
             ->addFieldToSelect('*')
-            ->addFieldToFilter('is_failed_reservation', true);
+            ->addFieldToFilter('is_failed_reservation', true)
+            ->addFieldToFilter('status', ['in' => ['processing']])
+            ->addFieldToFilter('created_at', ['lteq' => $fromDateTime])
+            ->addFieldToFilter('created_at', ['gt' => $toDateTime]);
+
+        $collection->getSelect()
+            ->join(
+                ["sop" => "sales_order_payment"],
+                'main_table.entity_id = sop.parent_id',
+                array('method')
+            )
+            ->where('sop.method = ?', 'online_payment_cc_dc');
+
         if (count($collection) > 0) {
             foreach($collection as $order) {
                 if ($order->getCustomerId()) {
@@ -180,6 +230,11 @@ class ReservationApiForFailedReservation
                             $order->setCountAttemptedReservation($currentCount+1);
                             $order->setReservationJsonResponse($response);
                             $order->save();
+
+                            $_comment = $this->_comment;
+                            $commentMessage = "Retry-reservation for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                            $this->_generalConfigHelper->addCommentToOrder($order, 'DEPOSITED', $_comment, $commentMessage);
+
                             
                             if ($error) {
                                 $this->saveLog($error);

@@ -147,9 +147,11 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     }
 
                     $_comment = $this->comment;
-                    $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment);
-                    
-                    $this->_checkoutHelper->callReservationAPI($order, false, $msisdn);
+                    if ($order->getStatus() == 'processing') {
+                        $commentMessage = "Payment has been paid successfully.";
+                        $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
+                        $this->_checkoutHelper->callReservationAPI($order, false, $msisdn);
+                    }
                     $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {
                     $this->getOrder()->cancel()->save();
