@@ -52,6 +52,7 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const NUMBER_RESERVATION_CHANNEL_ID = 'discovery_api/reserve_number_settings/channel_id';
     const NUMBER_RESERVATION_ORIGIN_NODE_TYPE = 'discovery_api/reserve_number_settings/origin_node_type';
     const SIM_PURCHASE_RESERVATION_FEE = 'discovery_api/reserve_number_settings/sim_reservation_fee';
+    const FAILED_RESERVATION_CHECK_TIME = 'discovery_api/reserve_number_settings/time_allocation';
   
     /**
      * @var StoreManagerInterface
@@ -415,6 +416,20 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->scopeConfig->getValue(
             self::SIM_PURCHASE_RESERVATION_FEE,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return time in minutes
+     * 
+     * @return number|int
+     */
+    public function getTimeAllocationForFailedReservation()
+    {
+        return $this->scopeConfig->getValue(
+            self::FAILED_RESERVATION_CHECK_TIME,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );

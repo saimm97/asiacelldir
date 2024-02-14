@@ -724,13 +724,13 @@ class GeneralConfig extends AbstractHelper
      /**
      * It will add comment to order
      */
-    public function addCommentToOrder($orderData, $paymentStatus, $commentObject)
+    public function addCommentToOrder($orderData, $paymentStatus, $commentObject, $commentMessage)
     {
         $orderReferenceId = 'Not Available';
         if ($orderData->getOnlinePaymentCcDcOrderRefNum() != '') {
             $orderReferenceId = $orderData->getOnlinePaymentCcDcOrderRefNum();
         }
-        $comment = 'Online Payment Order Reference Id: '.$orderReferenceId.' & Payment Status: '.$paymentStatus;
+        $comment = 'Online Payment Order Reference Id: '.$orderReferenceId.' & Payment Status: '.$paymentStatus.' & Comment: '.$commentMessage;
         $_data = array(
             'parent_id' => $orderData->getId(),
             'is_customer_notified' => 0,

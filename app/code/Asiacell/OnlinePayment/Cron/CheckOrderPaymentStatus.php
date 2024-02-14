@@ -146,12 +146,19 @@ class CheckOrderPaymentStatus
         $timeAllocation = $this->_checkoutHelper->getTimeAllocationForPaymentStatusCheck();
         $formatedTimeAllocation = " -".$timeAllocation." minutes";
         $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
-        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes        $this->saveLog('fromDateTime');
+        $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 15 minutes
+        $this->saveLog("From Date Time");
         $this->saveLog($fromDateTime);
+        $toFormatedTimeAllocation = " -75 minutes";
+        $toDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$toFormatedTimeAllocation)); //before -75 minutes;
+        $this->saveLog("To Date Time");
+        $this->saveLog($toDateTime);
+
         $collection = $this->_orderCollectionFactory->create()
             ->addFieldToSelect('*')
             ->addFieldToFilter('status', ['in' => ['pending']])
-            ->addFieldToFilter('created_at', ['lteq' => $fromDateTime]);
+            ->addFieldToFilter('created_at', ['lteq' => $fromDateTime])
+            ->addFieldToFilter('created_at', ['gt' => $toDateTime]);
 
         $collection->getSelect()
             ->join(
@@ -274,11 +281,16 @@ class CheckOrderPaymentStatus
                                             ->setIsCustomerNotified(true)
                                             ->save();
                                         }
-                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DEPOSITED', $_comment);
-                                        $this->_checkoutHelper->callReservationAPI($orderData, true, $msisdn);
+                                        
+                                        if ($orderData->getStatus() == 'processing') {
+                                            $commentMessage = $responseDataDecoded->Result->ErrorMessage;
+                                            $this->_generalConfigHelper->addCommentToOrder($orderData, 'DEPOSITED', $_comment, $commentMessage);
+                                            $this->_checkoutHelper->callReservationAPI($orderData, true, $msisdn);
+                                        }
                                     } else {
                                         $orderData->cancel()->save();
-                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
+                                        $commentMessage = $responseDataDecoded->Result->ErrorMessage;
+                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment, $commentMessage);
                                     }
                                 }
                             }
@@ -290,12 +302,14 @@ class CheckOrderPaymentStatus
                     } else {
                         $this->saveLog("Order Reference id is not available");
                         $orderData->cancel()->save();
-                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
+                        $commentMessage = "Order Reference id is not available";
+                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment, $commentMessage);
                     }
                 } else {
                     $this->saveLog("Customer id is not available");
                     $orderData->cancel()->save();
-                    $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment);
+                    $commentMessage = "Customer id is not available";
+                    $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment, $commentMessage);
                 }
             }
         }

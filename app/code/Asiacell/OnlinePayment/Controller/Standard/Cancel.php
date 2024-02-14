@@ -57,7 +57,8 @@ class Cancel extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstrac
                     $this->messageManager->addErrorMessage(__('Your order has been cancelled'));
                 }
             }
-            $this->_generalConfigHelper->addCommentToOrder($this->getOrder(), $params['status'], $_comment);
+            $commentMessage = "Payment has not been paid successfully.";
+            $this->_generalConfigHelper->addCommentToOrder($this->getOrder(), $params['status'], $_comment, $commentMessage);
         } catch (\Magento\Framework\Exception\LocalizedException $e) {
             $this->messageManager->addExceptionMessage($e, $e->getMessage());
         }
