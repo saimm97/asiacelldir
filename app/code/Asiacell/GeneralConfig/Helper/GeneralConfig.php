@@ -166,12 +166,12 @@ class GeneralConfig extends AbstractHelper
         ));
         $curlAuthTokenresponse = curl_exec($curlAuthToken);
         $this->saveLog('Success');
-        $this->saveVoucherLog('Success','generateTokenUrl');
+        $this->saveVoucherLog('This is the responce from token api :' . $curlAuthTokenresponse, 'getGeneratedToken');
         $this->saveLog($curlAuthTokenresponse);
         $curlAuthTokenErr = curl_error($curlAuthToken);
         $this->saveLog('Error');
         $this->saveLog($curlAuthTokenErr);
-        $this->saveVoucherLog('Error'. $curlAuthTokenErr,'generateTokenUrl');
+        $this->saveVoucherLog('This is the error message from token api' . $curlAuthTokenErr, 'getGeneratedToken');
         curl_close($curlAuthToken);
 
         $generatedRandomString = '';
@@ -205,7 +205,7 @@ class GeneralConfig extends AbstractHelper
         ];
         $this->saveVoucherLog('This is request data', "Voucher Token");
         $this->saveVoucherLog($data, "Voucher Token");
-        $this->saveVoucherLog('Logs for auth credentials',"Voucher Token");
+        $this->saveVoucherLog('Logs for auth credentials', "Voucher Token");
 
         $jsonData = json_encode($data);
         $curl = curl_init();
@@ -262,11 +262,19 @@ class GeneralConfig extends AbstractHelper
     {
         $this->saveVoucherLog("In voucher API call");
         $tokenResponse = $this->getGeneratedToken();
-        $this->saveVoucherLog("This is token response".$tokenResponse,'voucherApiCall');
-        $this->saveVoucherLog('In voucher api', 'voucherApiCall');
-        $this->saveVoucherLog('The url is ' . $apiUrl, 'voucherApiCall');
+        $this->saveVoucherLog("This is token response" . $tokenResponse, 'voucherApiCall');
         $curl = curl_init();
         $apiUrl = $this->getVoucherValidateApi() . $apiUrl;
+        $this->saveVoucherLog('The GET url for voucher validate is :' . $apiUrl, 'voucherApiCall');
+        $headers = [
+                'Content-Type: application/json; charset=utf-8',
+                'Host: api.asiacell.com',
+                'Authorization: ' . $tokenResponse,
+                'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
+        ];
+        $this->saveVoucherLog('These are the header passed to the api ', 'voucherApiCall');
+        $this->saveVoucherLog($headers,'voucherApiCall');
+
         curl_setopt_array($curl, [
             CURLOPT_URL =>  $apiUrl,
             CURLOPT_RETURNTRANSFER => true,
@@ -287,9 +295,9 @@ class GeneralConfig extends AbstractHelper
         ]);
 
         $response = curl_exec($curl);
-        $this->saveVoucherLog("This is the response from voucher validate api", 'voucherApiCall');
+        $this->saveVoucherLog("This is the response from voucher validate api :" . $response, 'voucherApiCall');
         $error = curl_error($curl);
-        $this->saveVoucherLog('this is the error message from api' . $error, 'voucherApiCall');
+        $this->saveVoucherLog('this is the error message from api :' . $error, 'voucherApiCall');
         curl_close($curl);
         //positive response
 //        $response = [
@@ -394,7 +402,7 @@ class GeneralConfig extends AbstractHelper
 
         if ($isIOS) {
             return 'iOS';
-        } elseif($isAndroid) {
+        } elseif ($isAndroid) {
             return 'ANDROID';
         } elseif ($isWin) {
             return  'WINDOWS';
@@ -561,7 +569,7 @@ class GeneralConfig extends AbstractHelper
 
         $customerFullName = $firstname;
         if ($lastname != '') {
-            $customerFullName = $customerFullName.' '.$lastname;
+            $customerFullName = $customerFullName . ' ' . $lastname;
         }
         return $customerFullName;
     }
@@ -579,7 +587,7 @@ class GeneralConfig extends AbstractHelper
 
         $customerFullName = $firstname;
         if ($lastname != '') {
-            $customerFullName = $customerFullName.' '.$lastname;
+            $customerFullName = $customerFullName . ' ' . $lastname;
         }
         return $customerFullName;
     }
@@ -590,7 +598,7 @@ class GeneralConfig extends AbstractHelper
      */
     public function getCustomerNumber()
     {
-         $msisdn = '';
+        $msisdn = '';
         if ($this->_customerSession->isLoggedIn()) {
             $customer = $this->_customerSession->getCustomer();
             $msisdn = $customer->getMobileNumber();
@@ -603,7 +611,7 @@ class GeneralConfig extends AbstractHelper
             }
 
             if (@strlen($msisdn) <= 10) {
-                $msisdn = $customerCountryCode.$msisdn;
+                $msisdn = $customerCountryCode . $msisdn;
             }
         } else {
             $msisdn = '9647701180504'; //7738927193
@@ -617,10 +625,10 @@ class GeneralConfig extends AbstractHelper
     {
         $token = $this->getGeneratedToken();
         $merchantApiKey = $this->getMerchantApiKey();
-        $authToken = "Bearer ".$token;
+        $authToken = "Bearer " . $token;
 
         $curl = curl_init();
-        curl_setopt_array($curl, array(
+        curl_setopt_array($curl, [
         CURLOPT_URL => $apiurl,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_ENCODING => '',
@@ -630,12 +638,12 @@ class GeneralConfig extends AbstractHelper
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_CUSTOMREQUEST => 'POST',
         CURLOPT_POSTFIELDS => $api_request,
-        CURLOPT_HTTPHEADER => array(
+        CURLOPT_HTTPHEADER => [
             'Content-Type: application/json; charset=utf-8',
-            'x-apikey: '.$merchantApiKey,
-            'Authorization: '.$authToken
-          ),
-        ));
+            'x-apikey: ' . $merchantApiKey,
+            'Authorization: ' . $authToken
+          ],
+        ]);
 
         return $response = curl_exec($curl);
     }
@@ -648,9 +656,9 @@ class GeneralConfig extends AbstractHelper
         $currentLocaleCode = $this->_resolver->getLocale();
         if ($currentLocaleCode == 'en_US') {
             return "en";
-        } else if ($currentLocaleCode == 'ar_SA') {
+        } elseif ($currentLocaleCode == 'ar_SA') {
             return "ar";
-        } else if ($currentLocaleCode == 'ar_KW') {
+        } elseif ($currentLocaleCode == 'ar_KW') {
             return "ku";
         } else {
             return 'en';
@@ -674,21 +682,21 @@ class GeneralConfig extends AbstractHelper
     public function sendOrderDetailRequestAfterSuccessfullReservation($order, $msisdn, $vanityNumber, $selectedNumberPrice, $vanityClassName, $vanityClassId, $orderTotal)
     {
         $hostURL = $this->getHostURL();
-        $orderDetailsRequestAPI = $hostURL."/v1/apigee/vanity/orderdetail";
+        $orderDetailsRequestAPI = $hostURL . "/v1/apigee/vanity/orderdetail";
         $this->saveLogDelivery("Order Detail Request API After Successful Reservation");
         $requestDataJson = '{
-            "requested_by": "'.$msisdn.'",
-            "vanity_number": "'.$vanityNumber.'",
-            "vanity_item_price": '.$selectedNumberPrice.',
-            "vanity_class_name": "'.$vanityClassName.'",
-            "vanity_classid": '.$vanityClassId.',
-            "order_id": "'.$order->getIncrementId().'",
-            "order_total_amount": '.$orderTotal.',
-            "delivery_fee_amount": '.$order->getShippingAmount().',
+            "requested_by": "' . $msisdn . '",
+            "vanity_number": "' . $vanityNumber . '",
+            "vanity_item_price": ' . $selectedNumberPrice . ',
+            "vanity_class_name": "' . $vanityClassName . '",
+            "vanity_classid": ' . $vanityClassId . ',
+            "order_id": "' . $order->getIncrementId() . '",
+            "order_total_amount": ' . $orderTotal . ',
+            "delivery_fee_amount": ' . $order->getShippingAmount() . ',
             "delivery_fee_flag": 1,
             "use_reservation_code_flag": 1,
             "delivery_method": 1,
-            "channel": "'.$this->getChannelId().'"
+            "channel": "' . $this->getChannelId() . '"
         }';
         $this->saveLogDelivery("Request Data Json");
         $this->saveLogDelivery($requestDataJson);
@@ -726,9 +734,9 @@ class GeneralConfig extends AbstractHelper
         return $validate;
     }
 
-     /**
-     * It will add comment to order
-     */
+    /**
+    * It will add comment to order
+    */
     public function addCommentToOrder($orderData, $paymentStatus, $commentObject, $commentMessage)
     {
         $orderReferenceId = 'Not Available';
