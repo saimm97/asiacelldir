@@ -101,6 +101,7 @@ class GeneralConfig extends AbstractHelper
      * @var CustomerRepositoryInterface
      */
     protected $_customerRepositoryInterface;
+    protected $_mathRandom;
 
     /**
      * @param Context $context,
@@ -122,7 +123,8 @@ class GeneralConfig extends AbstractHelper
         MarketplaceHelperData $marketplaceHelperData,
         DateTime $dateTime,
         TimezoneInterface $timezoneInterface,
-        CustomerRepositoryInterface $customerRepositoryInterface
+        CustomerRepositoryInterface $customerRepositoryInterface,
+        \Magento\Framework\Math\Random $mathRandom,
     ) {
         $this->_configWriter = $configWriter;
         $this->_cacheTypeList = $cacheTypeList;
@@ -210,7 +212,7 @@ class GeneralConfig extends AbstractHelper
         $headers = [
                 'Content-Type: application/json; charset=utf-8',
                 'Host: api.asiacell.com',
-                'Authorization: ' . $tokenResponse,
+                'Authorization: Bearer ' . $tokenResponse,
                 'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
         ];
         $this->saveVoucherLog('These are the header passed to the api ', 'voucherApiCall');
