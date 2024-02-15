@@ -195,64 +195,6 @@ class GeneralConfig extends AbstractHelper
      *
      * @return string
      */
-    public function getGeneratedVoucherToken()
-    {
-        $hostURL = $this->getVoucherValidateApi();
-        $generateTokenUrl = $hostURL . "/api/External/Authentication?langId=" . $this->getLanguageNumber();
-        $data = [
-            'User' => $this->getVoucherAuthUser(),
-            'Password' => $this->getVoucherAuthPassword()
-        ];
-        $this->saveVoucherLog('This is request data', "Voucher Token");
-        $this->saveVoucherLog($data, "Voucher Token");
-        $this->saveVoucherLog('Logs for auth credentials', "Voucher Token");
-
-        $jsonData = json_encode($data);
-        $curl = curl_init();
-        curl_setopt_array($curl, [
-            CURLOPT_URL => $generateTokenUrl,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => "POST",
-            CURLOPT_POSTFIELDS => $jsonData,
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json; charset=utf-8',
-                'User-Agent: AsiaCellAPI/1.0'
-            ],
-        ]);
-        $response = curl_exec($curl);
-        $this->saveVoucherLog("This is response");
-        $this->saveVoucherLog($response, "Voucher Token");
-        $this->saveVoucherLog("This is error");
-        $curlAuthTokenErr = curl_error($curl);
-        $this->saveVoucherLog($curlAuthTokenErr, "Voucher Token");
-        curl_close($curl);
-        $this->saveVoucherLog($response, "Voucher Token");
-        $this->saveVoucherLog('Error', "Voucher Token");
-        $this->saveVoucherLog($curlAuthTokenErr, "Voucher Token");
-        if ($response == null) {
-            return ['error' => $curlAuthTokenErr, 'response' => null];
-        }
-        $response = json_decode($response, true);
-
-        if ($response['Status'] == 'error') {
-            return ['error' => $response, 'response' => null];
-        } elseif ($response['Status'] == 'success' && $response['Data']['access_token']!=null) {
-            return ['error'=>null ,'response'=>$response['Data']['access_token']];
-        } else {
-            return ['error'=> $curlAuthTokenErr ,'response'=>null];
-        }
-    }
-
-    /**
-     * Return merchant api key
-     *
-     * @return string
-     */
     public function getMerchantApiKey()
     {
         $merchantApiKey = $this->scopeConfig->getValue(self::MERCHANT_API_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
@@ -264,7 +206,6 @@ class GeneralConfig extends AbstractHelper
         $tokenResponse = $this->getGeneratedToken();
         $this->saveVoucherLog("This is token response" . $tokenResponse, 'voucherApiCall');
         $curl = curl_init();
-        $apiUrl = $this->getVoucherValidateApi() . $apiUrl;
         $this->saveVoucherLog('The GET url for voucher validate is :' . $apiUrl, 'voucherApiCall');
         $headers = [
                 'Content-Type: application/json; charset=utf-8',

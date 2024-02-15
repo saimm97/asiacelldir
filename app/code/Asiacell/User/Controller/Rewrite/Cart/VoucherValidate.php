@@ -73,8 +73,8 @@ class VoucherValidate extends \Magento\Checkout\Controller\Cart\CouponPost imple
         $voucherValidateApi = $this->generalConfigHelper->getVoucherValidateApi();
         $voucherMerchantReference = $this->generalConfigHelper->getVoucherMerchantReference();
         $languageId = $this->generalConfigHelper->getLanguageNumber();
-        $url = '/v1/apigee/services/eshretomor/validatecode' . '?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
-        $this->saveLog("The url is :".$url);
+        $url = $this->generalConfigHelper->getVoucherValidateApi().'?serviceName=WAFA&code=' . $voucherCode . '&merchatId=' . $voucherMerchantReference . '&langId=' . $languageId . '&channel=ASIAMALL';
+        $this->saveLog("The url is for validate api :".$url);
 
         if ($voucherValidateApi === null || $voucherMerchantReference === null) {
             $this->messageManager->addSuccessMessage(__('Something went wrong while applying the voucher code.'));
