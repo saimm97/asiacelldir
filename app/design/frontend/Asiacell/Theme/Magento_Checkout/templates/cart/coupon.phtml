@@ -53,9 +53,11 @@ foreach ($items as $item) {
                                 <?php if ($hasCouponCode): ?>
                                     disabled="disabled"
                                 <?php endif; ?>
-                            />
+                            required/>
                         </div>
+
                     </div>
+                    <div id="message" class="mage-error" style="color: red;"></div>
                     <div class="actions-toolbar">
                         <?php if (!$hasCouponCode): ?>
                             <div class="primary">
@@ -81,3 +83,22 @@ foreach ($items as $item) {
         </div>
     </div>
 <?php endif; ?>
+<script>
+    require(['jquery','mage/translate'],
+        function ($,$t) {
+            $(document).ready(function() {
+                $('#coupon_code').keypress(function(event) {
+                    var inputValue = event.key;
+                    var regex = /[!@#$%^&*(),.?":{}|<>]/;
+                    if (regex.test(inputValue)) {
+                        event.preventDefault();
+                        var currentValue = $(this).val();
+                        $(this).val(currentValue.replace(inputValue, ''));
+                        $('#message').text($t('Special Characters are not allowed'));
+                    } else {
+                        $('#message').text('');
+                    }
+                });
+            });
+        })
+</script>
