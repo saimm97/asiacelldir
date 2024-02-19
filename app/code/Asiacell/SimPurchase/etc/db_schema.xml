@@ -10,6 +10,7 @@
         <column xsi:type="boolean" name="is_unlock" nullable="false" default="false" comment="To detect Unlock Number After Some Time"/>
         <column xsi:type="int" name="count_attempted_reservation" default="0" nullable="false" unsigned="false" comment="Number of time reservation api call for single order"/>
         <column xsi:type="text" name="reservation_json_response" comment="Reservation Json Response"/>
+        <column xsi:type="boolean" name="is_success_reservation" nullable="false" default="false" comment="To detect succeed reservation"/>
     </table>
     <table name="sales_order" resource="default" engine="innodb" comment="Add failed reservation detail to order table">
         <column xsi:type="boolean" name="is_failed_reservation" nullable="false" default="false" comment="To detect failed reservation"/>
@@ -18,5 +19,6 @@
         <column xsi:type="text" name="reservation_json_response" comment="Reservation Json Response"/>
         <column xsi:type="text" name="delivery_request_id_for_talabati" comment="Delivery request id for talabati shipment"/>
         <column xsi:type="text" name="order_details_request_api_id" comment="Order Request Id"/>
+        <column xsi:type="boolean" name="is_success_reservation" nullable="false" default="false" comment="To detect succeed reservation"/>
     </table>
 </schema>

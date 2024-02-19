@@ -9,9 +9,11 @@
     <extension_attributes for="Magento\Quote\Api\Data\CartInterface">
         <attribute code="count_attempted_reservation" type="integer" />
         <attribute code="reservation_json_response" type="string" />
+        <attribute code="is_success_reservation" type="boolean" />
     </extension_attributes>
     <extension_attributes for="Magento\Sales\Api\Data\OrderInterface">
         <attribute code="count_attempted_reservation" type="integer" />
         <attribute code="reservation_json_response" type="string" />
+        <attribute code="is_success_reservation" type="boolean" />
     </extension_attributes>
 </config>

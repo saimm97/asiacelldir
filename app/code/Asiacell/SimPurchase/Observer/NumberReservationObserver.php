@@ -127,7 +127,7 @@ class NumberReservationObserver implements ObserverInterface
         $quoteIntemsCnt = count($quote->getAllVisibleItems());
 
         $payment = $quote->getPayment(); 
-        if ($payment->getMethod() != 'online_payment_cc_dc') {
+        if ($payment->getMethod() != 'online_payment_cc_dc' && !$quote->getIsSuccessReservation()) {
             try {
                 foreach ($quoteItems as $quoteItem) {
                     $categoryIds = $quoteItem->getProduct()->getCategoryIds();
@@ -230,6 +230,8 @@ class NumberReservationObserver implements ObserverInterface
                                             $this->saveLog("Response Data Decoded ".$quoteIntemsCnt);
                                             $this->saveLog($responseDataDecoded);
                                             if ($responseDataDecoded['resultcode'] == '0') {
+                                                $quote->setIsSuccessReservation(true);
+                                                $quote->save();
                                                 $this->_messageManager->addSuccessMessage(
                                                     __("Your number has been reserved suceessfully. Asiacell Team will contact you soon.")
                                                 );

@@ -150,6 +150,7 @@ class ReservationApiForFailedReservation
          $collection = $this->_orderCollectionFactory->create()
             ->addFieldToSelect('*')
             ->addFieldToFilter('is_failed_reservation', true)
+            ->addFieldToFilter('is_success_reservation', false)
             ->addFieldToFilter('status', ['in' => ['processing']])
             ->addFieldToFilter('created_at', ['lteq' => $toDateTime])
             ->addFieldToFilter('created_at', ['gteq' => $fromDateTime]); 
@@ -247,6 +248,7 @@ class ReservationApiForFailedReservation
                                     $this->saveLog($responseDataDecoded);
                                     if ($responseDataDecoded->resultcode == '0') {
                                         $order->setIsFailedReservation(false);
+                                        $order->setIsSuccessReservation(true);
                                         $order->save();
                                         $this->saveLog("Calling Talabati");
                                         $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
