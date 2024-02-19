@@ -14,6 +14,9 @@
             <field name="reservation_json_response">
                 <aspect name="to_order" />
             </field>
+            <field name="is_success_reservation">
+                <aspect name="to_order" />
+            </field>
         </fieldset>
     </scope>
 </config>

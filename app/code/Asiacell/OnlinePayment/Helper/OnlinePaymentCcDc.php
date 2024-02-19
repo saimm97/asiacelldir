@@ -203,131 +203,135 @@ class OnlinePaymentCcDc extends AbstractHelper
     public function callReservationAPI($order, $isPaymetStatusCron, $msisdn)
     {
         $requestDataJson = '';
-        try {
-            foreach ($order->getAllVisibleItems() as $orderItem) {
-                $this->saveLog('AdditionalOptions');
-                $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
-                $this->saveLog($additionalOptions);
-                $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
-                if ($validatePostData) {
-                    $requestData = [];
-                    $responseData = [];
-                    $token = $this->_generalConfigHelper->getGeneratedToken();
-                    $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
-                    $authToken = "Bearer ".$token;
-                    $hostURL = $this->_generalConfigHelper->getHostURL();
-                    $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
-                    $numberReservationAPI = $hostURL.$reservationAPI;
+        if (!$order->getIsSuccessReservation()) {
+            try {
+                foreach ($order->getAllVisibleItems() as $orderItem) {
+                    $this->saveLog('AdditionalOptions');
+                    $additionalOptions = $orderItem->getProductOptionByCode('additional_options');
+                    $this->saveLog($additionalOptions);
+                    $validatePostData = $this->_generalConfigHelper->validatePostData($additionalOptions);
+                    if ($validatePostData) {
+                        $requestData = [];
+                        $responseData = [];
+                        $token = $this->_generalConfigHelper->getGeneratedToken();
+                        $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                        $authToken = "Bearer ".$token;
+                        $hostURL = $this->_generalConfigHelper->getHostURL();
+                        $reservationAPI = $this->_simPurchaseHelperData->getNumberReservationApiUrl();
+                        $numberReservationAPI = $hostURL.$reservationAPI;
 
-                    $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
+                        $vanityNumber = '964'.$additionalOptions['selected_number']['value'];
 
-                    if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
-                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
-                    } else {
-                        $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
-                    }
+                        if (isset($additionalOptions['selected_number_reserve']) && $additionalOptions['selected_number_reserve']['label'] != '') {
+                            $selectedNumberLabel = strtolower($additionalOptions['selected_number_reserve']['label']);
+                        } else {
+                            $selectedNumberLabel = strtolower($additionalOptions['selected_number_price']['label']);
+                        }
 
-                    $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
-                    $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
-                    
-                    $full_paid = 1;
-                    if (str_contains($selectedNumberLabel, 'reserv')){
-                        $full_paid = 0;
-                    }
+                        $vanityClassName = $additionalOptions['selected_number_class_name']['value'];
+                        $vanityClassId = $additionalOptions['selected_number_class_id']['value'];
+                        
+                        $full_paid = 1;
+                        if (str_contains($selectedNumberLabel, 'reserv')){
+                            $full_paid = 0;
+                        }
 
-                    // Online Payment Gateway prices update
-                    // unit price set 0 if online payment gateway with buy flow
-                    $selectedNumberPrice = 0;
+                        // Online Payment Gateway prices update
+                        // unit price set 0 if online payment gateway with buy flow
+                        $selectedNumberPrice = 0;
 
-                    // unit price set sim purchase full price if online payment gateway with reservation flow 
-                    if (str_contains($selectedNumberLabel, 'reserv')){
-                        $selectedNumberPrice = $orderItem->getPrice();
-                    }
-                    
-                    $requestDataJson = '{
-                        "msisdn": "'.$msisdn.'",
-                        "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
-                        "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
-                        "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
-                        "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
-                        "extra_data": { "sub_product_name": "'.$vanityClassName.'","vanity_number": "'.$vanityNumber.'","full_paid": "'.$full_paid.'", "payment_method": 9}
-                    }';
+                        // unit price set sim purchase full price if online payment gateway with reservation flow 
+                        if (str_contains($selectedNumberLabel, 'reserv')){
+                            $selectedNumberPrice = $orderItem->getPrice();
+                        }
+                        
+                        $requestDataJson = '{
+                            "msisdn": "'.$msisdn.'",
+                            "operation_name": "'.$this->_simPurchaseHelperData->getNumberReservationOperationName().'",
+                            "product_id": "'.$this->_simPurchaseHelperData->getNumberReservationProductId().'",
+                            "channelid": "'.$this->_simPurchaseHelperData->getNumberReservationChannelId().'",
+                            "origin_node_type": "'.$this->_simPurchaseHelperData->getNumberReservationOriginNodeType().'",
+                            "extra_data": { "sub_product_name": "'.$vanityClassName.'","vanity_number": "'.$vanityNumber.'","full_paid": "'.$full_paid.'", "payment_method": 9}
+                        }';
 
-                    $this->saveLog("Request Data Json");
-                    $this->saveLog($requestDataJson);
-    
-                    $headers = [
-                        'Authorization: '.$authToken,
-                        'x-apikey: '.$merchantApiKey,
-                        'Content-Type: application/json; charset=utf-8',
-                        'Content-Length: '.strlen($requestDataJson)
-                    ];
+                        $this->saveLog("Request Data Json");
+                        $this->saveLog($requestDataJson);
+        
+                        $headers = [
+                            'Authorization: '.$authToken,
+                            'x-apikey: '.$merchantApiKey,
+                            'Content-Type: application/json; charset=utf-8',
+                            'Content-Length: '.strlen($requestDataJson)
+                        ];
 
-                    $curl = curl_init();
-                    curl_setopt_array($curl, array(
-                        CURLOPT_URL => $numberReservationAPI,
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => "",
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 30,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => "POST",
-                        CURLOPT_POSTFIELDS => $requestDataJson,
-                        CURLOPT_HTTPHEADER => $headers
-                    ));
-                    $response = curl_exec($curl);
-                    $this->saveLog("Response Data Json");
-                    $this->saveLog($response);
-                    $error = curl_error($curl);
-                    $this->saveLog('Response Data Error');
-                    $this->saveLog($error);
+                        $curl = curl_init();
+                        curl_setopt_array($curl, array(
+                            CURLOPT_URL => $numberReservationAPI,
+                            CURLOPT_RETURNTRANSFER => true,
+                            CURLOPT_ENCODING => "",
+                            CURLOPT_MAXREDIRS => 10,
+                            CURLOPT_TIMEOUT => 30,
+                            CURLOPT_FOLLOWLOCATION => true,
+                            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                            CURLOPT_CUSTOMREQUEST => "POST",
+                            CURLOPT_POSTFIELDS => $requestDataJson,
+                            CURLOPT_HTTPHEADER => $headers
+                        ));
+                        $response = curl_exec($curl);
+                        $this->saveLog("Response Data Json");
+                        $this->saveLog($response);
+                        $error = curl_error($curl);
+                        $this->saveLog('Response Data Error');
+                        $this->saveLog($error);
 
-                    $currentCount = $order->getCountAttemptedReservation();
-                    $order->setCountAttemptedReservation($currentCount+1);
-                    $order->setReservationJsonResponse($response);
-                    $order->save();
+                        $currentCount = $order->getCountAttemptedReservation();
+                        $order->setCountAttemptedReservation($currentCount+1);
+                        $order->setReservationJsonResponse($response);
+                        $order->save();
 
-                    $isFailed = false;
-                    if ($error) {
-                        $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                        $isFailed = true;
-                    } else {
-                        if ($response) {
-                            $responseDataDecoded = $this->_json->unserialize($response);
-                            $this->saveLog("Response Data Decoded");
-                            $this->saveLog($responseDataDecoded);
-                            if ($responseDataDecoded['resultcode'] == '0') {
-                                $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
-                                if ($isPaymetStatusCron) {
-                                    $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
+                        $isFailed = false;
+                        if ($error) {
+                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+                            $isFailed = true;
+                        } else {
+                            if ($response) {
+                                $responseDataDecoded = $this->_json->unserialize($response);
+                                $this->saveLog("Response Data Decoded");
+                                $this->saveLog($responseDataDecoded);
+                                if ($responseDataDecoded['resultcode'] == '0') {
+                                    $order->setIsSuccessReservation(true);
+                                    $order->save();
+                                    $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
+                                    if ($isPaymetStatusCron) {
+                                        $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
+                                    }
+                                    return $this;
+                                } else {
+                                    $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
+                                    $isFailed = true;
                                 }
-                                return $this;
                             } else {
                                 $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                                 $isFailed = true;
                             }
-                        } else {
-                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
-                            $isFailed = true;
+                        }
+
+                        if ($isFailed) {
+                            $order->setFailedReservationJsonRequest($requestDataJson);
+                            $order->setIsFailedReservation(true);
+                            $order->save();
+                            return $this;
                         }
                     }
-
-                    if ($isFailed) {
-                        $order->setFailedReservationJsonRequest($requestDataJson);
-                        $order->setIsFailedReservation(true);
-                        $order->save();
-                        return $this;
-                    }
                 }
+            } catch (\Exception $e) {
+                $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
+                $this->_logger->critical('Number Reservation error!');
+                $this->_logger->critical($e);
+                $this->saveLog("Number Reservation Exception");
+                $this->saveLog($e);
+                return $this;
             }
-        } catch (\Exception $e) {
-            $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
-            $this->_logger->critical('Number Reservation error!');
-            $this->_logger->critical($e);
-            $this->saveLog("Number Reservation Exception");
-            $this->saveLog($e);
-            return $this;
         }
     }
 

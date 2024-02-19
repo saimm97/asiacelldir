@@ -9,6 +9,7 @@ namespace Asiacell\SimPurchase\Observer;
  
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Message\ManagerInterface;
+use Magento\Framework\DataObject\Copy as ObjectCopyService;
  
 class QuoteToOrderItemAdditionalOptions implements ObserverInterface
 {
@@ -18,12 +19,20 @@ class QuoteToOrderItemAdditionalOptions implements ObserverInterface
     private $messageManager;
 
     /**
-     * @param ManagerInterface $messageManager,
+     * @var ObjectCopyService
+     */
+    protected $_objectCopyService;
+
+    /**
+     * @param ManagerInterface $messageManager
+     * @param ObjectCopyService $objectCopyService
      */
     public function __construct(
         ManagerInterface $messageManager,
+        ObjectCopyService $objectCopyService
     ) {
         $this->messageManager = $messageManager;
+        $this->_objectCopyService = $objectCopyService;
     }
 
     /**
@@ -34,6 +43,11 @@ class QuoteToOrderItemAdditionalOptions implements ObserverInterface
         try {
             $quote = $observer->getQuote();
             $order = $observer->getOrder();
+            $order->setData('count_attempted_reservation', $quote->getData('count_attempted_reservation'));
+            $order->setData('reservation_json_response', $quote->getData('reservation_json_response'));
+            $order->setData('is_success_reservation', $quote->getData('is_success_reservation'));
+            $this->_objectCopyService->copyFieldsetToTarget('sales_convert_quote', 'to_order', $quote, $order);
+
             $quoteItems = [];
             // Map Quote Item with Quote Item Id
             foreach ($quote->getAllVisibleItems() as $quoteItem) {
