@@ -104,14 +104,9 @@ class ClearSimItemFromCartToUnlockNumber
      */
     public function execute()
     {
-        /* $fromTime = new \DateTime('now', new \DateTimezone('Asia/Kolkata'));
-        $fromTime->sub(\DateInterval::createFromDateString('5 minutes'));
-        $fromDateTime = $fromTime->format('Y-m-d H:i:s');
-        $this->saveLog('fromDate');
-        $this->saveLog($fromDateTime);
-        exit; */
         $timeAllocation = $this->_simPurchaseData->getNumberUnlockTimeAllocation();
         $formatedTimeAllocation = " -".$timeAllocation." minutes";
+        $formatedTimeAllocation += 180;
         $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 2 hours
         $this->saveLog('fromDateTime');
