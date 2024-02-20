@@ -19,6 +19,8 @@ use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\App\RequestInterface;
 use Magento\Quote\Model\ResourceModel\Quote\Item\Option\CollectionFactory as ItemOptionCollectionFactory;
 use Magento\Catalog\Model\CategoryFactory;
+use Magento\Quote\Model\QuoteFactory;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
 class UnlockNumberObserver implements ObserverInterface
 {
@@ -68,6 +70,16 @@ class UnlockNumberObserver implements ObserverInterface
     protected $_categoryFactory;
 
     /**
+     * @var QuoteFactory
+     */
+    protected $_quoteFactory;
+
+    /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
+
+    /**
      * @param Context $context
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
@@ -77,6 +89,8 @@ class UnlockNumberObserver implements ObserverInterface
      * @param RequestInterface $request
      * @param ItemOptionCollectionFactory $itemOptionCollectionFactory
      * @param CategoryFactory $categoryFactory
+     * @param QuoteFactory $quoteFactory
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         Context $context,
@@ -87,7 +101,9 @@ class UnlockNumberObserver implements ObserverInterface
         SimPurchaseData $simPurchaseHelperData,
         RequestInterface $request,
         ItemOptionCollectionFactory $itemOptionCollectionFactory,
-        CategoryFactory $categoryFactory
+        CategoryFactory $categoryFactory,
+        QuoteFactory $quoteFactory,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
@@ -97,6 +113,8 @@ class UnlockNumberObserver implements ObserverInterface
         $this->_request = $request;
         $this->_itemOptionCollectionFactory = $itemOptionCollectionFactory;
         $this->_categoryFactory = $categoryFactory;
+        $this->_quoteFactory = $quoteFactory;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
     }
 
     /**
@@ -127,12 +145,6 @@ class UnlockNumberObserver implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/UnlockNumberApi.txt');
-        $logger = new \Zend_Log();
-        $logger->addWriter($writer);
-        $logger->info('UnLock Number');
-        $this->_logger->debug('UnLock Number');
-
         $quoteItem = $observer->getQuoteItem();
         if ($quoteItem){
             $categoryIds = $quoteItem->getProduct()->getCategoryIds();
@@ -146,8 +158,8 @@ class UnlockNumberObserver implements ObserverInterface
                     $subCategorieIds[] = $subCategorie->getId();
                 }
                 $matchValue = array_intersect($subCategorieIds, $categoryIds);
-                $logger->info('Match Category Ids');
-                $logger->info(print_r($matchValue, true));
+                $this->saveLog('Match Category Ids');
+                $this->saveLog($matchValue);
 
                 if (!empty($matchValue)) {
                     $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
@@ -158,14 +170,15 @@ class UnlockNumberObserver implements ObserverInterface
                             $additionalOptions = $this->_json->unserialize($option->getValue());
                         }
                     }
-                    $logger->info('additionalOptions');
-                    $logger->info(print_r($additionalOptions, true));
+                    $this->saveLog('additionalOptions');
+                    $this->saveLog($additionalOptions);
                     if (!empty($additionalOptions)) {
                         $validatePostData = $this->validatePostData($additionalOptions);
                         if ($validatePostData) {
                             try {
                                 $requestData = [];
                                 $responseData = [];
+                                $quoteId = $quoteItem->getQuoteId();
                                 
                                 $token = $this->_generalConfigHelper->getGeneratedToken();
                                 $authToken = "Bearer ".$token;
@@ -176,14 +189,14 @@ class UnlockNumberObserver implements ObserverInterface
 
                                 $vanityMsisdn = '964'.$additionalOptions['selected_number']['value'];
                                 $requestData = '{
-                                    "msisdn": "'.$this->_generalConfigHelper->getCustomerNumber().'",
+                                    "msisdn": "'.$this->getCustomerNumber($quoteId).'",
                                     "action": "'.$this->_simPurchaseHelperData->getNumberUnLockAction().'",
-                                    "extra_data": {"VANITY_MSISDN":"'.$vanityMsisdn.'", "REASON":"The payment is declined"},
+                                    "extra_data": {"VANITY_MSISDN":"'.$vanityMsisdn.'", "REASON":"Number has been removed from the cart either by customer or cron"},
                                     "channelid": "'.$this->_simPurchaseHelperData->getNumberLockUnlockChannelId().'"
                                 }';
                                 $requestDataJson = trim($requestData);
-                                $logger->info('Request Data Json');
-                                $logger->info(print_r($requestDataJson, true));
+                                $this->saveLog('Request Data Json');
+                                $this->saveLog($requestDataJson);
             
                                 $headers = [
                                     'Authorization: '.$authToken,
@@ -206,11 +219,11 @@ class UnlockNumberObserver implements ObserverInterface
                                     CURLOPT_HTTPHEADER => $headers
                                 ));
                                 $response = curl_exec($curl);
-                                $logger->info('Response Data Json');
-                                $logger->info(print_r($response, true));
+                                $this->saveLog('Response Data Json');
+                                $this->saveLog($response);
                                 $error = curl_error($curl);
-                                $logger->info('Response Data Error');
-                                $logger->info(print_r($error, true));
+                                $this->saveLog('Response Data Error');
+                                $this->saveLog($error);
     
                                 if ($error) {
                                     $this->_messageManager->addErrorMessage(__($error));
@@ -218,7 +231,8 @@ class UnlockNumberObserver implements ObserverInterface
                                 } else {
                                     if ($response) {
                                         $responseDataDecoded = $this->_json->unserialize($response);
-                                        $logger->info($responseDataDecoded);
+                                        $this->saveLog("Response Data Decoded");
+                                        $this->saveLog($responseDataDecoded);
                                         if (isset($responseDataDecoded['resultcode'])) {
                                             if ($responseDataDecoded['resultcode'] == '0') {
                                                 //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
@@ -233,7 +247,8 @@ class UnlockNumberObserver implements ObserverInterface
                                 $this->_messageManager->addErrorMessage(__("%1. Something Went Wrong!. Please try again later.", $e->getMessage()));
                                 $this->_logger->critical('UnLock Number error!');
                                 $this->_logger->critical($e);
-                                $logger->info('UnLock Number error!', ['exception' => $e]);
+                                $this->saveLog('UnLock Number Exception');
+                                $this->saveLog($e);
                                 return $this;
                             }
                         }
@@ -241,5 +256,59 @@ class UnlockNumberObserver implements ObserverInterface
                 }
             }
         }
+    }
+
+    /**
+     * Get customer number based on quote
+     */
+    public function getCustomerNumber($quoteId)
+    {
+        $quoteCollection = $this->_quoteFactory->create()->getCollection()
+            ->addFieldToFilter('entity_id', ["in" => [$quoteId]])
+            ->addFieldToSelect('customer_id');
+         
+        $msisdn = '9647701180504';
+        if (count($quoteCollection) > 0) {
+            $customerId = '';
+            foreach ($quoteCollection as $quote) {
+                $customerId = $quote->getCustomerId();
+            }
+
+            if ($customerId != '') {
+                $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
+                $this->saveLog("customerData");
+                $customerCountryCode = '';
+                if ($customerData->getCustomAttribute('country_code')) {
+                    $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+                }
+                if ($customerData->getCustomAttribute('mobile_number')) {
+                    $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+                }
+                if ($customerCountryCode == '' || $customerCountryCode != '964') {
+                    $customerCountryCode = '964';
+                }
+                if (@strlen($msisdn) == 10) {
+                    $msisdn = $customerCountryCode.$msisdn;
+                }
+            }
+        }
+
+        $this->saveLog("customer msisdn number");
+        $this->saveLog($msisdn);
+
+        return $msisdn;
+    }
+
+    /**
+     * Print log
+     * 
+     * @return void
+     */
+    public function saveLog($data)
+    {
+        $writer = new \Zend_Log_Writer_Stream(BP . '/pub/UnlockNumberApi.txt');
+        $logger = new \Zend_Log();
+        $logger->addWriter($writer);
+        $logger->info('Unlock Number => ' . print_r($data, true));
     }
 }

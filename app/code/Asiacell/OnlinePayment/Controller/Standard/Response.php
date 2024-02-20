@@ -37,13 +37,15 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
      */
     public function execute()
     {
+        $_comment = $this->comment;
         $params = $this->getRequest()->getParams();
         $this->saveLog("Response Params:");
         $this->saveLog($params);
         $returnUrl = $this->_checkoutHelper->getUrl('checkout');
         $order = $this->getOrder();
+        $isOnlinePaymentSuccess = false;
 
-		// Check order payment status
+        // Check order payment status
         $msisdn = $this->_generalConfigHelper->getCustomerNumber();
         try {
             $remarks = "msisdn:".$msisdn."|eCommerce:website|product:vanitynumber";
@@ -97,29 +99,35 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     $responseDataDecoded = json_decode($response);
                     $this->saveLog($responseDataDecoded);
                     if ($responseDataDecoded->Result->ErrorCode != '0' && $responseDataDecoded->Result->OrderStatus != '2') {
-						$this->getOrder()->addCommentToStatusHistory(
-							__('Notified customer about payment failed #%1.', $order->getId())
-						)
-						->setIsCustomerNotified(true)
-						->save();
+                        $commentMessage = "Payment failed";
+                        $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
                         $this->getOrder()->cancel()->save();
-						$this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
-						$returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
-                        $this->getResponse()->setRedirect($returnUrl);
+                        $this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+                        $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
+                        return $this->getResponse()->setRedirect($returnUrl);
+                    } else {
+                        $isOnlinePaymentSuccess = true;
                     }
                 }
             }        
         } catch (\Exception $e) {
-			$this->messageManager->addExceptionMessage($e, __('We can\'t place the order.'));
-			$this->saveLog($e);
+            $commentMessage = "Payment verification failed due to blockage";
+            $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
+            //$this->getOrder()->cancel()->save();
+            $this->messageManager->addErrorMessage(__('Thank you for shopping with us. If your money has been deducted then it will be either refunded or get order update soon. Your money is safe with us.'));
+            $this->saveLog($e);
             $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
-            $this->getResponse()->setRedirect($returnUrl);
-		}
-		
+            return $this->getResponse()->setRedirect($returnUrl);
+        }
+        
         // If order payment success then proceed below
         try
         {
-            if (isset($params['status']) && $params['status'] == 'DEPOSITED') {
+            //if (isset($params['status']) && $params['status'] == 'DEPOSITED') {
+            if ($isOnlinePaymentSuccess) {
+                $commentMessage = "Payment verification succeed";
+                $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
+
                 if ($order->getOnlinePaymentCcDcOrderRefNum() == $params['orderId']) {
                     // Save a comment in Order for showing status and transaction ID.
                     $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/success');
@@ -146,7 +154,6 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                         ->save();
                     }
 
-                    $_comment = $this->comment;
                     if ($order->getStatus() == 'processing') {
                         $commentMessage = "Payment has been paid successfully.";
                         $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
@@ -154,20 +161,24 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     }
                     $this->messageManager->addSuccessMessage(__('Your order has been Placed, We will send you a confirmation mail when the order will be processed!'));
                 } else {
-                    $this->getOrder()->cancel()->save();
-                    $this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+                    $commentMessage = "We have not founded order id for online payment.";
+                    $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
+                    //$this->getOrder()->cancel()->save();
+                    $this->messageManager->addErrorMessage(__('Thank you for shopping with us. If your money has been deducted then it will be either refunded or get order update soon. Your money is safe with us.'));
                     $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
                 }
             } else {
-                $this->getOrder()->cancel()->save();
-                $this->messageManager->addErrorMessage(__('Thank you for shopping with us.However,the transaction has been declined. If your money has been deducted then it will be refunded soon. Your money is safe with us.'));
+                $commentMessage = "Online Payment is failed.";
+                $this->_generalConfigHelper->addCommentToOrder($order, $params['status'], $_comment, $commentMessage);
+                //$this->getOrder()->cancel()->save();
+                $this->messageManager->addErrorMessage(__('Thank you for shopping with us. If your money has been deducted then it will be either refunded or get order update soon. Your money is safe with us.'));
                 $returnUrl = $this->_checkoutHelper->getUrl('checkout/onepage/failure');
             }
         } catch (\Exception $e) {
             $this->messageManager->addExceptionMessage($e, __('We can\'t place the order.'));
             $this->saveLog($e);
         }
-        $this->getResponse()->setRedirect($returnUrl);
+        return $this->getResponse()->setRedirect($returnUrl);
     }
 
     /**

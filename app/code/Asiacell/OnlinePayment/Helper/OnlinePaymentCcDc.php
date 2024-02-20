@@ -325,6 +325,9 @@ class OnlinePaymentCcDc extends AbstractHelper
                     }
                 }
             } catch (\Exception $e) {
+                $order->setFailedReservationJsonRequest($requestDataJson);
+                $order->setIsFailedReservation(true);
+                $order->save();
                 $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
                 $this->_logger->critical('Number Reservation error!');
                 $this->_logger->critical($e);
