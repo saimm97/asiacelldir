@@ -38,7 +38,7 @@ define([
         });
 
         var loaderImage = config.loaderImage;
-        $('body').append('<div id="page_loading" class="loading-mask" data-role="loader" ><div class="loader"><img width="75" alt="Loading..." src="'+loaderImage+'"><p>Please wait...</p></div></div>');
+        //$('body').append('<div id="page_loading" class="loading-mask" data-role="loader" ><div class="loader"><img width="75" alt="Loading..." src="'+loaderImage+'"><p>Please wait...</p></div></div>');
         $(document).ready(function() {
             if (window.matchMedia("(max-width: 767px)").matches) {
                 if($(".panel.header").find("#aren").length){
@@ -63,7 +63,7 @@ define([
                     }
                 }
             }
-            setTimeout(function() {$('#page_loading').remove() }, 3000);
+            //setTimeout(function() {$('#page_loading').remove() }, 3000);
         });
         
         $.QueryString = (function(a) {
