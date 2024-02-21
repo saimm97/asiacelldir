@@ -311,7 +311,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                                 if ($responseDataDecoded['resultcode'] == '0') {
                                     $order->setIsSuccessReservation(true);
                                     $order->save();
-                                    $commentMessage = "Reservation has been completed successfully for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                                    $commentMessage = "Reservation has been completed successfully for order #".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
                                     $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                                     $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
                                     if ($isPaymetStatusCron) {
@@ -330,7 +330,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $order->setFailedReservationJsonRequest($requestDataJson);
                             $order->setIsFailedReservation(true);
                             $order->save();
-                            $commentMessage = "Reservation has been failed for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                            $commentMessage = "Reservation has been failed for order #".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
                             $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                             $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                             return $this;
@@ -341,7 +341,7 @@ class OnlinePaymentCcDc extends AbstractHelper
                 $order->setFailedReservationJsonRequest($requestDataJson);
                 $order->setIsFailedReservation(true);
                 $order->save();
-                $commentMessage = "Reservation has been failed due to unexcepted response for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                $commentMessage = "Reservation has been failed due to unexcepted response for order #".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
                 $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                 $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
                 $this->_logger->critical('Number Reservation error!');
