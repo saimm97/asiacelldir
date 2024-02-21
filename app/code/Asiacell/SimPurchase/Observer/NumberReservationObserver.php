@@ -125,6 +125,7 @@ class NumberReservationObserver implements ObserverInterface
         $quote = $observer->getQuote();
         $quoteItems = $quote->getAllItems();
         $quoteIntemsCnt = count($quote->getAllVisibleItems());
+        $requestDataJson = '';
 
         $payment = $quote->getPayment(); 
         if ($payment->getMethod() != 'online_payment_cc_dc' && !$quote->getIsSuccessReservation()) {
@@ -242,6 +243,9 @@ class NumberReservationObserver implements ObserverInterface
                                                 $this->_messageManager->addErrorMessage(
                                                     __($error)
                                                 );
+                                                $quote->setFailedReservationJsonRequest($requestDataJson);
+                                                $quote->setIsFailedReservation(true);
+                                                $quote->save();
                                                 $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $this->ClearCart($quoteIntemsCnt, $quote);
                                                 //header('Location: '.$url.'?errorMessage='.$error);
@@ -252,6 +256,9 @@ class NumberReservationObserver implements ObserverInterface
                                                 $this->_messageManager->addErrorMessage(
                                                     __($responseDataDecoded['resultdesc'])
                                                 );
+                                                $quote->setFailedReservationJsonRequest($requestDataJson);
+                                                $quote->setIsFailedReservation(true);
+                                                $quote->save();
                                                 $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                                 $this->ClearCart($quoteIntemsCnt, $quote);
                                                 //header('Location: '.$url.'?errorMessage='.$responseDataDecoded['resultdesc']);
@@ -263,6 +270,9 @@ class NumberReservationObserver implements ObserverInterface
                                             $this->_messageManager->addErrorMessage(
                                                 __("Something Went Wrong.")
                                             );
+                                            $quote->setFailedReservationJsonRequest($requestDataJson);
+                                            $quote->setIsFailedReservation(true);
+                                            $quote->save();
                                             $this->_cartItemRepository->deleteById($quote->getId(), $quoteItem->getItemId());
                                             $this->ClearCart($quoteIntemsCnt, $quote);
                                             //header('Location: '.$url.'?errorMessage=Something Went Wrong');
@@ -283,6 +293,9 @@ class NumberReservationObserver implements ObserverInterface
                 $this->_logger->critical($e);
                 $this->saveLog("Number Reservation Exception");
                 $this->saveLog($e);
+                $quote->setFailedReservationJsonRequest($requestDataJson);
+                $quote->setIsFailedReservation(true);
+                $quote->save();
                 $this->ClearWholeCart($quote);
                 //header('Location: '.$url.'?errorMessage=Something Went Wrong');
                 $this->_httpRedirect->setRedirect($url.'?errorMessage=Something Went Wrong.');
