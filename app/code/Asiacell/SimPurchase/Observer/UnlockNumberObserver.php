@@ -275,7 +275,7 @@ class UnlockNumberObserver implements ObserverInterface
             }
 
             if ($customerId != '') {
-                $customerData = $this->_customerRepositoryInterface->getById($order->getCustomerId());
+                $customerData = $this->_customerRepositoryInterface->getById($customerId);
                 $this->saveLog("customerData");
                 $customerCountryCode = '';
                 if ($customerData->getCustomAttribute('country_code')) {
