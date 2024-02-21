@@ -237,7 +237,7 @@ class ReservationApiForFailedReservation
 
                             $_comment = $this->_comment;
                             $commentMessage = "Retry-reservation for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
-                            $this->_generalConfigHelper->addCommentToOrder($order, 'DEPOSITED', $_comment, $commentMessage);
+                            $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
 
                             
                             if ($error) {

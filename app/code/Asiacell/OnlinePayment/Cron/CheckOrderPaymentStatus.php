@@ -290,13 +290,13 @@ class CheckOrderPaymentStatus
                                         
                                         if ($orderData->getStatus() == 'processing') {
                                             $commentMessage = $responseDataDecoded->Result->ErrorMessage;
-                                            $this->_generalConfigHelper->addCommentToOrder($orderData, 'DEPOSITED', $_comment, $commentMessage);
+                                            $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                                             $this->_checkoutHelper->callReservationAPI($orderData, true, $msisdn);
                                         }
                                     } else {
                                         //$orderData->cancel()->save();
                                         $commentMessage = $responseDataDecoded->Result->ErrorMessage;
-                                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'DECLINED', $_comment, $commentMessage);
+                                        $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                                     }
                                 }
                             }
@@ -305,20 +305,20 @@ class CheckOrderPaymentStatus
                             //$this->saveLog($e->getMessage());
                             $this->saveLog("Unexcepted response from the Payement Status Check API");
                             $commentMessage = "Unexcepted response from the Payement Status Check API";
-                            $this->_generalConfigHelper->addCommentToOrder($orderData, 'Unexcepted', $_comment, $commentMessage);
+                            $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                             continue;
                         }
                     } else {
                         $this->saveLog("Order Reference id is not available");
                         //$orderData->cancel()->save();
                         $commentMessage = "Order Reference id is not available";
-                        $this->_generalConfigHelper->addCommentToOrder($orderData, 'Unexcepted', $_comment, $commentMessage);
+                        $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                     }
                 } else {
                     $this->saveLog("Customer id is not available");
                     //$orderData->cancel()->save();
                     $commentMessage = "Customer id is not available";
-                    $this->_generalConfigHelper->addCommentToOrder($orderData, 'Unexcepted', $_comment, $commentMessage);
+                    $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                 }
             }
         }
