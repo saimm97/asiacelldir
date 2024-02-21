@@ -177,7 +177,7 @@ class GeneralConfig extends AbstractHelper
         $generatedRandomString = '';
         if ($curlAuthTokenErr) {
             $this->saveLog($curlAuthTokenErr);
-            $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
+            $generatedRandomString = rand(30, 40);
         } else {
             $authTokenResponse = json_decode($curlAuthTokenresponse);
             $this->saveLog($authTokenResponse);
@@ -185,7 +185,7 @@ class GeneralConfig extends AbstractHelper
                 $generatedRandomString = $authTokenResponse->accessToken;
             } else {
                 $this->saveLog(array('else error'));
-                $generatedRandomString = $this->_mathRandom->getRandomString(40, null);
+                $generatedRandomString = rand(30, 40);
             }
         }
         return $generatedRandomString;
@@ -641,18 +641,40 @@ class GeneralConfig extends AbstractHelper
         }';
         $this->saveLogDelivery("Request Data Json");
         $this->saveLogDelivery($requestDataJson);
-        $deliverResponse = $this->callAPIRequest($orderDetailsRequestAPI, $requestDataJson);
-        $this->saveLogDelivery("Response Data Json");
-        $this->saveLogDelivery($deliverResponse);
 
-        if ($deliverResponse) {
-            $responseDataDecoded = json_decode($deliverResponse);
-            if ($responseDataDecoded->resultcode == '0') {
-                $order->setOrderDetailsRequestApiId($responseDataDecoded->Id);
+        try {
+            $deliverResponse = $this->callAPIRequest($orderDetailsRequestAPI, $requestDataJson);
+            $this->saveLogDelivery("Response Data Json");
+            $this->saveLogDelivery($deliverResponse);
+
+            if ($deliverResponse) {
+                $responseDataDecoded = json_decode($deliverResponse);
+                if ($responseDataDecoded->resultcode == '0') {
+                    $order->addCommentToStatusHistory(
+                        __('Vanity Order Request Successfull(id: %1) for order #%2.', $responseDataDecoded->Id, $order->getIncrementId())
+                    );
+                    $order->setOrderDetailsRequestApiId($responseDataDecoded->Id);
+                    $order->save();
+                } else {
+                    $order->addCommentToStatusHistory(
+                        __('Vanity Order Request Failed for order #%1.', $order->getIncrementId())
+                    );
+                    $order->save();
+                }
+            } else {
+                $order->addCommentToStatusHistory(
+                    __('Vanity Order Request Failed due to empty response for order #%1.', $order->getIncrementId())
+                );
                 $order->save();
             }
+        } catch (\Exception $e) {
+            $order->addCommentToStatusHistory(
+                __('Vanity Order Request Failed due to unexcepted response for order #%1.', $order->getIncrementId())
+            );
+            $order->save();
+            $this->saveLogDelivery("Exception");
+            $this->saveLogDelivery("Vanity Order Request Failed due to unexcepted response from vanity order api");
         }
-
         return $this;
     }
 
@@ -678,13 +700,13 @@ class GeneralConfig extends AbstractHelper
     /**
     * It will add comment to order
     */
-    public function addCommentToOrder($orderData, $paymentStatus, $commentObject, $commentMessage)
+    public function addCommentToOrder($orderData, $commentObject, $commentMessage)
     {
         $orderReferenceId = 'Not Available';
         if ($orderData->getOnlinePaymentCcDcOrderRefNum() != '') {
             $orderReferenceId = $orderData->getOnlinePaymentCcDcOrderRefNum();
         }
-        $comment = 'Online Payment Order Reference Id: '.$orderReferenceId.' & Payment Status: '.$paymentStatus.' & Comment: '.$commentMessage;
+        $comment = 'Online Payment Order Reference Id: '.$orderReferenceId.' & Comment: '.$commentMessage;
         $_data = array(
             'parent_id' => $orderData->getId(),
             'is_customer_notified' => 0,
@@ -911,17 +933,39 @@ class GeneralConfig extends AbstractHelper
         $this->saveTalabatiLog("Request API");
         $this->saveTalabatiLog($deliveryRequestAPI);
 
-        $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
-        $this->saveTalabatiLog("Response Data Json");
-        $this->saveTalabatiLog($deliverResponse);
-
-        if ($deliverResponse) {
-            $responseDataDecoded = json_decode($deliverResponse);
-            if ($responseDataDecoded->resultcode == '0') {
-                $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
+        try {
+            $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
+            $this->saveTalabatiLog("Response Data Json");
+            $this->saveTalabatiLog($deliverResponse);
+    
+            if ($deliverResponse) {
+                $responseDataDecoded = json_decode($deliverResponse);
+                if ($responseDataDecoded->resultcode == '0') {
+                    $order->addCommentToStatusHistory(
+                        __('Talabati Request Successfull(id: %1) for order #%2.', $responseDataDecoded->Result->id, $order->getIncrementId())
+                    );
+                    $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
+                    $order->save();
+                    $this->sendOrderDetails($order, $msisdn, $orderSubTotalForVanity);
+                } else {
+                    $order->addCommentToStatusHistory(
+                        __('Talabati Request Failed for order #%1.', $order->getIncrementId())
+                    );
+                    $order->save();
+                }
+            } else {
+                $order->addCommentToStatusHistory(
+                    __('Talabati Request Failed due to empty response for order #%1.', $order->getIncrementId())
+                );
                 $order->save();
-                $this->sendOrderDetails($order, $msisdn, $orderSubTotalForVanity);
             }
+        } catch (\Exception $e) {
+            $order->addCommentToStatusHistory(
+                __('Talabati Request Failed due to unexcepted response for order #%1.', $order->getIncrementId())
+            );
+            $order->save();
+            $this->saveTalabatiLog("Exception");
+            $this->saveTalabatiLog("Talabati Failed due to unexcepted response from talabati api");
         }
     }
 

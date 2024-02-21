@@ -18,6 +18,7 @@ use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Message\ManagerInterface;
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Asiacell\OnlinePayment\Model\Comment;
 
 /**
  * OnlinePaymentCcDc Helper
@@ -75,6 +76,11 @@ class OnlinePaymentCcDc extends AbstractHelper
     protected $_logger;
 
     /**
+     * @var Comment
+     */
+    protected $_comment;
+
+    /**
      * @param Context $context
      * @param \Magento\Checkout\Model\Session $session
      * @param \Magento\Quote\Model\Quote $quote
@@ -85,6 +91,7 @@ class OnlinePaymentCcDc extends AbstractHelper
      * @param Json $json
      * @param PsrLoggerInterface $logger
      * @param ManagerInterface $messageManager
+     * @param Comment $comment
      */
     public function __construct(
         Context $context,
@@ -96,7 +103,8 @@ class OnlinePaymentCcDc extends AbstractHelper
         SimPurchaseData $simPurchaseHelperData,
         PsrLoggerInterface $logger,
         ManagerInterface $messageManager,
-        Json $json
+        Json $json,
+        Comment $comment
     ) {
         $this->session = $session;
         $this->quote = $quote;
@@ -107,6 +115,7 @@ class OnlinePaymentCcDc extends AbstractHelper
         $this->_logger = $logger;
         $this->_messageManager = $messageManager;
         $this->_json = $json;
+        $this->_comment = $comment;
         parent::__construct($context);
     }
 
@@ -202,6 +211,7 @@ class OnlinePaymentCcDc extends AbstractHelper
 
     public function callReservationAPI($order, $isPaymetStatusCron, $msisdn)
     {
+        $_comment = $this->_comment;
         $requestDataJson = '';
         if (!$order->getIsSuccessReservation()) {
             try {
@@ -301,17 +311,17 @@ class OnlinePaymentCcDc extends AbstractHelper
                                 if ($responseDataDecoded['resultcode'] == '0') {
                                     $order->setIsSuccessReservation(true);
                                     $order->save();
+                                    $commentMessage = "Reservation has been completed successfully for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                                    $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                                     $this->_messageManager->addSuccessMessage(__("Your number has been reserved suceessfully. Asiacell Team will contact you soon."));
                                     if ($isPaymetStatusCron) {
                                         $this->_generalConfigHelper->prepareTalabatiApiRequest($order, $msisdn);
                                     }
                                     return $this;
                                 } else {
-                                    $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                                     $isFailed = true;
                                 }
                             } else {
-                                $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                                 $isFailed = true;
                             }
                         }
@@ -320,6 +330,9 @@ class OnlinePaymentCcDc extends AbstractHelper
                             $order->setFailedReservationJsonRequest($requestDataJson);
                             $order->setIsFailedReservation(true);
                             $order->save();
+                            $commentMessage = "Reservation has been failed for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                            $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
+                            $this->_messageManager->addErrorMessage(__("Something Went Wrong. Your number has not been reserved. Please try after some time."));
                             return $this;
                         }
                     }
@@ -328,6 +341,8 @@ class OnlinePaymentCcDc extends AbstractHelper
                 $order->setFailedReservationJsonRequest($requestDataJson);
                 $order->setIsFailedReservation(true);
                 $order->save();
+                $commentMessage = "Reservation has been failed due to unexcepted response for order increment id - ".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+                $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                 $this->_messageManager->addErrorMessage(__("%1. Asiacell Team will contact you soon", $e->getMessage()));
                 $this->_logger->critical('Number Reservation error!');
                 $this->_logger->critical($e);

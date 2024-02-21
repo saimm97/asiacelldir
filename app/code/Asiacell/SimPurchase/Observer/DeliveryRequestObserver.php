@@ -262,17 +262,39 @@ class DeliveryRequestObserver implements ObserverInterface
         $this->saveLog("Request API");
         $this->saveLog($deliveryRequestAPI);
 
-        $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);
-        $this->saveLog("Response Data Json");
-        $this->saveLog($deliverResponse);
-
-        if ($deliverResponse) {
-            $responseDataDecoded = json_decode($deliverResponse);
-            if ($responseDataDecoded->resultcode == '0') {
-                $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
+        try {
+            $deliverResponse = $this->_generalConfigHelper->callAPIRequest($deliveryRequestAPI, $requestDataJson);
+            $this->saveLog("Response Data Json");
+            $this->saveLog($deliverResponse);
+    
+            if ($deliverResponse) {
+                $responseDataDecoded = json_decode($deliverResponse);
+                if ($responseDataDecoded->resultcode == '0') {
+                    $order->addCommentToStatusHistory(
+                        __('Talabati Request Successfull(id: %1) for order #%2.', $responseDataDecoded->Result->id, $order->getIncrementId())
+                    );
+                    $order->setDeliveryRequestIdForTalabati($responseDataDecoded->Result->id);
+                    $order->save();
+                    $this->sendOrderDetails($order, $orderSubTotalForVanity);
+                } else {
+                    $order->addCommentToStatusHistory(
+                        __('Talabati Request Failed for order #%1.', $order->getIncrementId())
+                    );
+                    $order->save();
+                }
+            } else {
+                $order->addCommentToStatusHistory(
+                    __('Talabati Request Failed due to empty response for order #%1.', $order->getIncrementId())
+                );
                 $order->save();
-                $this->sendOrderDetails($order, $orderSubTotalForVanity);
             }
+        } catch (\Exception $e) {
+            $order->addCommentToStatusHistory(
+                __('Talabati Request Failed due to unexcepted response for order #%1.', $order->getIncrementId())
+            );
+            $order->save();
+            $this->saveLog("Exception");
+            $this->saveLog("Talabati Failed due to unexcepted response from talabati api");
         }
     }
 
