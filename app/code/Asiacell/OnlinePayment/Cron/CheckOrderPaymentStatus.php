@@ -294,16 +294,20 @@ class CheckOrderPaymentStatus
                                             $this->_checkoutHelper->callReservationAPI($orderData, true, $msisdn);
                                         }
                                     } else {
-                                        //$orderData->cancel()->save();
+                                        $orderData->cancel()->save();
                                         $commentMessage = $responseDataDecoded->Result->ErrorMessage;
                                         $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                                     }
+                                } else {
+                                    $commentMessage = "Empty response from the Payement Status Check API";
+                                    $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                                 }
                             }
                         } catch (\Exception $e) {
                             $this->saveLog("Exception");
                             //$this->saveLog($e->getMessage());
                             $this->saveLog("Unexcepted response from the Payement Status Check API");
+                            //$orderData->cancel()->save();
                             $commentMessage = "Unexcepted response from the Payement Status Check API";
                             $this->_generalConfigHelper->addCommentToOrder($orderData, $_comment, $commentMessage);
                             continue;
