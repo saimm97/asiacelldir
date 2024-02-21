@@ -110,7 +110,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
                     }
                 } else {
                     $commentMessage = "Payment verification failed due to empty response";
-                    $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);        
+                    $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
                 }
             }        
         } catch (\Exception $e) {
@@ -151,7 +151,7 @@ class Response extends \Asiacell\OnlinePayment\Controller\OnlinePaymentCcDcAbstr
 
                         //send notification code
                         $order->addCommentToStatusHistory(
-                            __('Notified customer about invoice #%1.', $invoice->getId())
+                            __('Notified customer about invoice #%1 and order id #%2 .', $invoice->getId(), $order->getIncrementId())
                         )
                         ->setIsCustomerNotified(true)
                         ->save();
