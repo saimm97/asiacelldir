@@ -46,6 +46,8 @@ class QuoteToOrderItemAdditionalOptions implements ObserverInterface
             $order->setData('count_attempted_reservation', $quote->getData('count_attempted_reservation'));
             $order->setData('reservation_json_response', $quote->getData('reservation_json_response'));
             $order->setData('is_success_reservation', $quote->getData('is_success_reservation'));
+            $order->setData('is_failed_reservation', $quote->getData('is_failed_reservation'));
+            $order->setData('failed_reservation_json_request', $quote->getData('failed_reservation_json_request'));
             $this->_objectCopyService->copyFieldsetToTarget('sales_convert_quote', 'to_order', $quote, $order);
 
             $quoteItems = [];

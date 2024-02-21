@@ -7,6 +7,8 @@
  * -->
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
     <table name="quote" resource="default" engine="innodb" comment="Add is unlock column to quote table">
+        <column xsi:type="boolean" name="is_failed_reservation" nullable="false" default="false" comment="To detect failed reservation"/>
+        <column xsi:type="text" name="failed_reservation_json_request" comment="Reservation Json Request"/>
         <column xsi:type="boolean" name="is_unlock" nullable="false" default="false" comment="To detect Unlock Number After Some Time"/>
         <column xsi:type="int" name="count_attempted_reservation" default="0" nullable="false" unsigned="false" comment="Number of time reservation api call for single order"/>
         <column xsi:type="text" name="reservation_json_response" comment="Reservation Json Response"/>
