@@ -105,8 +105,8 @@ class ClearSimItemFromCartToUnlockNumber
     public function execute()
     {
         $timeAllocation = $this->_simPurchaseData->getNumberUnlockTimeAllocation();
-        $formatedTimeAllocation = " -".$timeAllocation." minutes";
-        $formatedTimeAllocation += 180;
+        $timeAllocation += 180;
+        $formatedTimeAllocation = " -".$timeAllocation." minutes";        
         $date = $this->_timezoneInterface->date()->format('Y-m-d H:i:s'); // current date
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 2 hours
         $this->saveLog('fromDateTime');
