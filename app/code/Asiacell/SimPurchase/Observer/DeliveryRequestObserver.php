@@ -84,7 +84,7 @@ class DeliveryRequestObserver implements ObserverInterface
         $this->saveLog($order->getIncrementId());
         $this->saveLog("shipping method");
         $this->saveLog($shippingMethod);
-        if($shippingMethod=='delivery_fee_delivery_fee'){
+        if($shippingMethod=='delivery_fee_delivery_fee' && $order->getIsSuccessReservation()){
             $_comment = $this->_comment;
             $commentMessage = "Reservation has been completed successfully for order #".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
             $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
