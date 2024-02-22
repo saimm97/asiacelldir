@@ -13,6 +13,7 @@ use Asiacell\GeneralConfig\Helper\GeneralConfig;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
+use Asiacell\OnlinePayment\Model\Comment;
 
 class DeliveryRequestObserver implements ObserverInterface
 {
@@ -37,21 +38,29 @@ class DeliveryRequestObserver implements ObserverInterface
     protected $_timezoneInterface;
 
     /**
+     * @var Comment
+     */
+    protected $_comment;
+
+    /**
      * @param GeneralConfig $generalConfigHelper
      * @param SimPurchaseData $simPurchaseHelperData
      * @param DateTime $dateTime
      * @param TimezoneInterface $timezoneInterface
+     * @param Comment $comment
      */
     public function __construct(
         GeneralConfig $generalConfigHelper,
         SimPurchaseData $simPurchaseHelperData,
         DateTime $dateTime,
-        TimezoneInterface $timezoneInterface
+        TimezoneInterface $timezoneInterface,
+        Comment $comment
     ) {
         $this->_generalConfigHelper = $generalConfigHelper;
         $this->_simPurchaseHelperData = $simPurchaseHelperData;
         $this->_dateTime = $dateTime;
         $this->_timezoneInterface = $timezoneInterface;
+        $this->_comment = $comment;
     }
 
     /**
@@ -76,6 +85,9 @@ class DeliveryRequestObserver implements ObserverInterface
         $this->saveLog("shipping method");
         $this->saveLog($shippingMethod);
         if($shippingMethod=='delivery_fee_delivery_fee'){
+            $_comment = $this->_comment;
+            $commentMessage = "Reservation has been completed successfully for order #".$order->getIncrementId()."and attempted count - ".$order->getCountAttemptedReservation();
+            $this->_generalConfigHelper->addCommentToOrder($order, $_comment, $commentMessage);
             foreach ($order->getAllVisibleItems() as $quoteItem) {
                 $this->saveLog("quote item");
                 $isOtherVendor = $this->_generalConfigHelper->isOtherVendor($quoteItem);
