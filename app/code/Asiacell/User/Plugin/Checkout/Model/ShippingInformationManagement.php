@@ -31,7 +31,13 @@ class ShippingInformationManagement
     {   $shippingAddress = $addressInformation->getShippingAddress();
         $shippingAddressMain=$shippingAddress->getData();
         $this->saveLog($shippingAddress->getData()); //echo "<pre>"; print_r($shippingAddressMain['latitude']); exit();
-        if (empty($shippingAddressMain['latitude'] && $shippingAddressMain['longitude']) || empty($shippingAddressMain['latitude']) || empty($shippingAddressMain['longitude'])) {
+        if (isset($shippingAddressMain['latitude']) && $shippingAddressMain['longitude']){
+            if (empty($shippingAddressMain['latitude'] && $shippingAddressMain['longitude']) || empty($shippingAddressMain['latitude']) || empty($shippingAddressMain['longitude'])) {
+                throw new StateException(
+                    __('The shipping information was unable to be saved. Verify the latitude and longitude input data and try again.')
+                );
+            }
+        } else {
             throw new StateException(
                 __('The shipping information was unable to be saved. Verify the latitude and longitude input data and try again.')
             );
@@ -44,7 +50,6 @@ class ShippingInformationManagement
                 throw new StateException(__('Please provide correct location details for delivery.'));
             }
         }
-        
     }
     /**
      * Print log
