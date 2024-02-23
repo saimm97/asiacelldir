@@ -34,7 +34,7 @@ if ($block->isLoggedIn()) {
                     <?php if ($customerModelBlock->getCustomer()->getCustomAttribute('avatar')): ?>
                         <span>
                                 <?php $avatarFile = !empty($customerModelBlock->getCustomer()->getCustomAttribute('avatar')) ? $customerModelBlock->getLayout()->createBlock('\Asiacell\Avatar\Block\Attributes\Avatar')->checkImageFile(base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())) : false; ?>
-                            <?php $avatar = ($avatarFile) ? $customerModelBlock->getUrl('avatar/avatar/view/', ['image' => base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $customerModelBlock->getCustomer()->getViewFileUrl('Asiacell_Avatar::images/no-profile-photo.jpg'); ?>
+                            <?php $avatar = ($avatarFile) ? $customerModelBlock->getUrl('avatar/avatar/view/', ['image' => base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $customerModelBlock->getCustomer()->getViewFileUrl('Asiacell_Avatar::images/no-photo.png'); ?>
                                     <label class="label profile-image" for="profile_picture" >
                                         <img src="<?php echo $avatar; ?>" alt="profile-picture" class="profile-image"/>
                                     </label>
