@@ -34,6 +34,7 @@ class ImageProcessor
     ) {
         $this->imageUploader = $imageUploader;
         $this->imageFactory = $imageFactory;
+
     }
 
     /**

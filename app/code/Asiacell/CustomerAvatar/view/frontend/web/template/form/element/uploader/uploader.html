@@ -4,10 +4,13 @@
             <div class="file-uploader-area">
                 <div class="file-uploader-preview">
                     <a class="preview-link preview-image" click="triggerBrowse.bind($data)">
-                        <img tabindex="0"
+                        <div class="img-container">
+                        <img class="profile-img" tabindex="0"
                             attr="
                         id: $data.imagePreviewId,
-                        src: $data.originalAvatarUrl">
+                        src: $data.originalAvatarUrl"
+                        style="object-fit: cover;width: 100%;height: 100%; overflow: hidden">
+                        </div>
                     </a>
 
                     <each args="data: value, as: '$file'" render="$parent.getPreviewTmpl($file)"/>
@@ -19,10 +22,11 @@
                     <span data-bind="text: $data.btn"></span>
                 </label>
 
+
                 <span class="file-uploader-spinner"/>
                 <render args="fallbackResetTpl" if="$data.showFallbackReset && $data.isDifferedFromDefault"/>
             </div>
-
+            <span class="text-nowrap number-hint" data-bind="i18n: 'Allowed file type (jpg,jpeg,gif,png) 3Mb'"></span>
             <render args="tooltipTpl" if="$data.tooltip"/>
 
             <div class="admin__field-note" if="$data.notice" attr="id: noticeId">

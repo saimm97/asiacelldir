@@ -52,6 +52,11 @@ class Edit extends CustomerFormEdit
 
         return $this->customerAvatarHelper;
     }
+    public function defaultUrl()
+    {
+        $cutomerAvatarHelper = $this->getAvatarHelper();
+        return $cutomerAvatarHelper->getPlaceHolderAvatar();
+    }
 
     /**
      * Get avatar value from customer
@@ -65,5 +70,9 @@ class Edit extends CustomerFormEdit
         return $customer->getCustomAttribute('avatar')
             ? $customer->getCustomAttribute('avatar')->getValue()
             : '';
+    }
+    public function defaultImage()
+    {
+
     }
 }

@@ -6,6 +6,7 @@
         <action method="setTemplate">
             <argument name="template" xsi:type="string">Asiacell_Registration::form/register.phtml</argument>
         </action>
+
     </referenceBlock>
     </body>
 </page>

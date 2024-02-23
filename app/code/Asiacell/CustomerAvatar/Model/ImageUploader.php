@@ -20,15 +20,18 @@ class ImageUploader extends CatalogImageUploader
     /**
      * @inheritdoc
      */
-    public function moveFileFromTmp($imageName, $returnRelativePath = false): string
+    public function moveFileFromTmp($imageName, $returnRelativePath = true): string
     {
+
         $baseTmpPath = $this->getBaseTmpPath();
 
         $baseImagePath = $this->getBaseImagePath(
             $imageName
         );
 
+
         $baseTmpImagePath = $this->getFilePath($baseTmpPath, $imageName);
+
 
         try {
             $this->coreFileStorageDatabase->copyFile(
@@ -39,6 +42,7 @@ class ImageUploader extends CatalogImageUploader
                 $baseTmpImagePath,
                 $baseImagePath
             );
+
         } catch (\Exception $e) {
             throw new LocalizedException(
                 __('Something went wrong while saving the file(s).')
@@ -50,8 +54,7 @@ class ImageUploader extends CatalogImageUploader
             $baseImagePath = DIRECTORY_SEPARATOR
                 . str_replace(self::CUSTOMER_MEDIA_PATH . DIRECTORY_SEPARATOR, '', $baseImagePath);
         }
-
-        return $returnRelativePath ? $baseImagePath : $imageName;
+        return $baseImagePath;
     }
 
     /**

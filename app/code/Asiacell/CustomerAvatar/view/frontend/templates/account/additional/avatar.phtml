@@ -8,7 +8,6 @@
     <div class="field field-name-avatar">
         <label class="label" for="avatar">
             <span class="avatar-title"><?php echo __('Profile Picture');?></span>
-
         </label>
 
         <div class="control">
@@ -20,6 +19,7 @@
             <div class="cancle" id="remove-image" style="display: none">
                 <a class="remove-image"> <span>Remove Image</span></a>
             </div>
+
 
         </div>
     </div>
@@ -46,6 +46,7 @@
                         "uploaderConfig": {
                             "url": "<?php echo $block->getUrl('avatar/file/upload'); ?>"
                         }
+
                     }
                }
            }
@@ -78,5 +79,4 @@
             });
         });
     </script>
-
 </fieldset>

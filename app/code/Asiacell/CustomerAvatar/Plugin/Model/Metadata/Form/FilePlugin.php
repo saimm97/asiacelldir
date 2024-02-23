@@ -61,7 +61,7 @@ class FilePlugin
         ) {
             return $value;
         }
-
+      dd("here");
         return $result;
     }
 

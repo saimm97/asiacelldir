@@ -1,6 +1,9 @@
 define([
-    'Magento_Ui/js/form/element/file-uploader'
-], function (Element) {
+    'Magento_Ui/js/form/element/file-uploader',
+    'Magento_Ui/js/lib/validation/validator',
+    'mage/translate',
+    'jquery'
+], function (Element,validator,$t,$) {
     'use strict';
 
     return Element.extend({
@@ -8,10 +11,12 @@ define([
             fileInputName: '',
             fileInputId: '',
             imagePreviewId: '',
+            maxFileSize: 3145728,
             originalAvatarUrl: '',
             originalAttributeValue: '',
             previewTmpl: 'Asiacell_CustomerAvatar/form/element/uploader/preview.html',
             fileUploadButtonName: 'file-uploader-button'
+
         },
 
         /**
@@ -22,7 +27,6 @@ define([
          */
         onFileUploaded: function (e, data) {
             this._super(e, data);
-
             if (this.fileInputId !== '') {
                 document.getElementById(this.fileInputId).value = data.result.file;
                 document.getElementById(this.imagePreviewId).src = data.result.url;
@@ -43,6 +47,11 @@ define([
 
             return this._super(file);
         },
+        isSizeExceeded: function (file) {
+            $('#size-error').show();
+            return validator('validate-max-size', file.size, this.maxFileSize);
+        },
+
 
         /**
          * Trigger browse file

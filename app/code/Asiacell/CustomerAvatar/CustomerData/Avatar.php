@@ -52,6 +52,7 @@ class Avatar implements SectionSourceInterface
         $this->imageHelper = $imageHelper;
         $this->config = $config;
         $this->layout = $layoutFactory->create();
+
     }
 
     /**
@@ -81,5 +82,6 @@ class Avatar implements SectionSourceInterface
         return [
             'available' => false
         ];
+
     }
 }
