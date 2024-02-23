@@ -16,6 +16,10 @@
                 <container name="form.additional.info" as="form_additional_info"/>
             </block>
         </referenceContainer>
-
+        <referenceContainer name="form.additional.info">
+            <block class="Asiacell\Avatar\Block\Form\Edit"
+                   name="form_additional_info_customer_avatar"
+                   template="Asiacell_Avatar::account/additional/avatar.phtml"/>
+        </referenceContainer>
     </body>
 </page>

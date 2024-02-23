@@ -152,9 +152,9 @@ if ($userpasscount->getValue() == 0) {
                 </a>
             </strong>
             <div class="box-profile">
-            <label><?= $block->escapeHtml(__('Profile Picture')) ?></label>    
+            <label><?= $block->escapeHtml(__('Profile Picture')) ?></label>
             <?php $avatarFile = !empty($block->getCustomer()->getCustomAttribute('avatar')) ? $block->getLayout()->createBlock('\Asiacell\Avatar\Block\Attributes\Avatar')->checkImageFile(base64_encode($block->getCustomer()->getCustomAttribute('avatar')->getValue())) : false; ?>
-            <?php $avatar = ($avatarFile) ? $block->getUrl('viewfile/avatar/view/', ['image' => base64_encode($block->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $block->getViewFileUrl('Asiacell_Avatar::images/no-profile-photo.jpg');?>
+            <?php $avatar = ($avatarFile) ? $block->getUrl('avatar/avatar/view/', ['image' => base64_encode($block->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $block->getViewFileUrl('Asiacell_Avatar::images/no-profile-photo.jpg');?>
                 <div class="cus-avatr"><img src="<?= $avatar ?>"></div>
             </div>
             <div class="box-content">
@@ -313,6 +313,11 @@ require([
         position: absolute;
         left: 0;
         z-index: 3;
+    }
+    .cus-avatar{
+        object-fit: cover;
+        width: 100%;
+        height: 100%;overflow: hidden;
     }
     .pass-eye-box input.peb-input-text {
         border: 1px solid rgba(0, 0, 0, 0.12);
