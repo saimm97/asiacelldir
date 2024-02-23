@@ -189,31 +189,31 @@ endif;
 
                     <script type="text/x-magento-init">
                         {
-                            ".upload-wrapper": {
-                                "Magento_Ui/js/core/app": {
-                                    "components": {
-                                        "avatar-uploader": {
-                                            "label": "<?php echo __(''); ?>",
-                        "brown":"<?php echo __('Choose file'); ?>",
-                        "component": "Asiacell_Avatar/js/form/element/avatar-uploader",
-                        "template": "Asiacell_Avatar/form/element/uploader/uploader",
-                        "allowedExtensions": "jpg jpeg gif png",
-                        "required": true,
-                        "dataScope": "customer.avatar",
-                        "fileInputId" : "avatar",
-                        "attributeName": "avatar",
-                        "originalAttributeValue": "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
-                        "originalAvatarUrl" : "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
-                        "imagePreviewId" : "avatar_preview",
-                        "formElement" : "imageUploader",
-                        "uploaderConfig": {
-                            "url": "<?php echo $block->getUrl('avatar/file/upload'); ?>"
-                        }
-                    }
-               }
+                           ".upload-wrapper": {
+                             "Magento_Ui/js/core/app": {
+                             "components": {
+                              "avatar-uploader": {
+                             "label": "<?php echo __(''); ?>",
+                              "brown":"<?php echo __('Choose file'); ?>",
+                               "component": "Asiacell_Avatar/js/form/element/avatar-uploader",
+                               "template": "Asiacell_Avatar/form/element/uploader/uploader",
+                               "allowedExtensions": "jpg jpeg gif png",
+                               "required": true,
+                                "dataScope": "customer.avatar",
+                                "fileInputId" : "avatar",
+                                "attributeName": "avatar",
+                                "originalAttributeValue": "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
+                                "originalAvatarUrl" : "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
+                                "imagePreviewId" : "avatar_preview",
+                                "formElement" : "imageUploader",
+                                "uploaderConfig": {
+                                    "url": "<?php echo $block->getUrl('avatar/file/upload'); ?>"
+                                }
+                }
            }
        }
-    }
+   }
+}
 
                     </script>
                     <script>
@@ -241,17 +241,19 @@ endif;
                             });
                         });
                     </script>
-
                 </fieldset>
                 <div class="form-check justify-content-center mb-5 ps-0">
                     <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="<?= $escaper->escapeUrl($termAndConditionUrl) ?>" alt="<?= __('Terms and Conditions') ?>" class="text-body"><?= __('Terms and Conditions') ?></a>
                         <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
                         <span class="tickmark"></span>
-                        <p id="privacyError" class="custom-form-validation"><?= __("You need to agree Asiacell's Terms and Conditions") ?></p>
-                <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />
-                <div class="d-flex justify-content-center">
-                    <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Next') ?></button>
+                    </label>
+                    <p id="privacyError" class="custom-form-validation"><?= __("You need to agree Asiacell's Terms and Conditions") ?></p>
                 </div>
+            </div>
+            <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />
+            <div class="d-flex justify-content-center">
+                <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Next') ?></button>
+            </div>
         </form>
     </div>
 </section>
