@@ -20,7 +20,7 @@ HTML;
 
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $objectManager = $bootstrap->getObjectManager();
-$failedReservation = $objectManager->get('\Asiacell\OnlinePayment\Cron\CheckOrderPaymentStatus');
-$failedReservation->execute();
-echo "CheckOrderPaymentStatus cron has been Executed!";
+$onlinePaymentStatus = $objectManager->get('\Asiacell\OnlinePayment\Cron\CheckOrderPaymentStatus');
+$onlinePaymentStatus->execute();
+echo "OnlinePaymentStatusCheck cron has been Executed!";
 exit();
