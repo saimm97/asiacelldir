@@ -21,9 +21,7 @@ HTML;
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $objectManager = $bootstrap->getObjectManager();
 $areaCode = $objectManager->get('\Magento\Framework\App\State');
-if (!$areaCode->validateAreaCode()) {
-    $areaCode->setAreaCode(\Magento\Framework\App\Area::AREA_GLOBAL);
-}
+$areaCode->setAreaCode(\Magento\Framework\App\Area::AREA_GLOBAL);
 $failedReservation = $objectManager->get('\Asiacell\SimPurchase\Cron\ReservationApiForFailedReservation');
 $failedReservation->execute();
 echo "FailedReservationInCaseOfOnlinePayment cron has been Executed!";
