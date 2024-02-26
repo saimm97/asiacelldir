@@ -20,6 +20,10 @@ HTML;
 
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $objectManager = $bootstrap->getObjectManager();
+$areaCode = $objectManager->get('\Magento\Framework\App\State');
+if (!$areaCode->validateAreaCode()) {
+    $areaCode->setAreaCode(\Magento\Framework\App\Area::AREA_GLOBAL);
+}
 $onlinePaymentStatus = $objectManager->get('\Asiacell\OnlinePayment\Cron\CheckOrderPaymentStatus');
 $onlinePaymentStatus->execute();
 echo "OnlinePaymentStatusCheck cron has been Executed!";

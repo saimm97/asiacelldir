@@ -20,6 +20,10 @@ HTML;
 
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $objectManager = $bootstrap->getObjectManager();
+$areaCode = $objectManager->get('\Magento\Framework\App\State');
+if (!$areaCode->validateAreaCode()) {
+    $areaCode->setAreaCode(\Magento\Framework\App\Area::AREA_GLOBAL);
+}
 $clearCart = $objectManager->get('\Asiacell\SimPurchase\Cron\ClearSimItemFromCartToUnlockNumber');
 $clearCart->execute();
 echo "ClearSimItemFromCartToUnlockNumber cron has been Executed!";
