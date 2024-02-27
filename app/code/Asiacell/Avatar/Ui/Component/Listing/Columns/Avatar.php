@@ -51,9 +51,9 @@ class Avatar extends \Magento\Ui\Component\Listing\Columns\Column
                 $customer = new \Magento\Framework\DataObject($item);
                 $this->saveLog($customer["avatar"]);
                 $picture_url = !empty($customer["avatar"]) ? $this->urlBuilder->getUrl(
-                    'customer/index/viewfile/image/'.base64_encode($customer["avatar"])
+                    'customer/index/avatar/image/'.base64_encode($customer["avatar"])
                 ) : $this->viewFileUrl->getUrl('Asiacell_Avatar::images/no-profile-photo.jpg');
-                
+
                 $item[$fieldName . '_src'] = $picture_url;
                 $item[$fieldName . '_orig_src'] = $picture_url;
                 $item[$fieldName . '_alt'] = 'The profile picture';
@@ -64,7 +64,7 @@ class Avatar extends \Magento\Ui\Component\Listing\Columns\Column
     }
         /**
      * Print log
-     * 
+     *
      * @return void
      */
     public function saveLog($data)
