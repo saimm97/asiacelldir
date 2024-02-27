@@ -4,24 +4,4 @@
     <type name="Magento\Customer\Model\EmailNotification">
         <plugin name="asiacell_registration_disable_welcome_email" type="Asiacell\Registration\Plugin\EmailNotificationPlugin"/>
     </type>
-
-    <type name="Magento\Customer\CustomerData\SectionPoolInterface">
-        <arguments>
-            <argument name="sectionSourceMap" xsi:type="array">
-                <item name="avatar" xsi:type="string">Asiacell\CustomerAvatar\CustomerData\Avatar</item>
-            </argument>
-        </arguments>
-    </type>
-
-    <type name="Magento\Customer\Model\Metadata\Form\File">
-        <plugin name="Asiacell_CustomerAvatar::fix_extract_data"
-                type="Asiacell\CustomerAvatar\Plugin\Model\Metadata\Form\FilePlugin"/>
-    </type>
-
-    <type name="Asiacell\CustomerAvatar\Plugin\Model\Metadata\Form\FilePlugin">
-        <arguments>
-            <argument name="attributeCode" xsi:type="string">avatar</argument>
-        </arguments>
-    </type>
-
 </config>

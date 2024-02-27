@@ -14,76 +14,42 @@ if ($block->isLoggedIn()) {
 }
 ?>
 <?php
-$customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
-$sellerHelper = $this->helper('Webkul\Marketplace\Helper\Data');
-
-$sellerStatus='';
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
-$customerModelBlock = $objectManager->create('\Sparsh\MobileNumberLogin\Block\Form\UpdateMobileNumber');
+ $customerBlock= $block->getLayout()->createBlock('Asiacell\User\Block\Customer');
+ $sellerHelper = $this->helper('Webkul\Marketplace\Helper\Data');
+ $sellerStatus='';
 if ($customerBlock->getCusId()) {
-    $sellerStatus =$sellerHelper->getSellerStatus($customerBlock->getCusId());
+   $sellerStatus =$sellerHelper->getSellerStatus($customerBlock->getCusId());
+
 }
 
-if ($block->isLoggedIn()) {
-    $customerFirstName=$customerBlock->getcustomerFirstName(); ?>
-    <div class="login-customer">
-        <span class="customer-show"><?php echo __("Hi,"); ?> <?php echo ucfirst($customerFirstName); ?></span>
-        <ul class="navigation">
-            <li>
-                <a href="#" class="avatar-link">
-                    <?php if ($customerModelBlock->getCustomer()->getCustomAttribute('avatar')): ?>
-                        <span>
-                                <?php $avatarFile = !empty($customerModelBlock->getCustomer()->getCustomAttribute('avatar')) ? $customerModelBlock->getLayout()->createBlock('\Asiacell\Avatar\Block\Attributes\Avatar')->checkImageFile(base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())) : false; ?>
-                                <?php $avatar = ($avatarFile) ? $customerModelBlock->getUrl('viewfile/avatar/view/', ['image' => base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $customerModelBlock->getCustomer()->getViewFileUrl('Asiacell_Avatar::images/no-profile-photo.jpg'); ?>
-                                    <label class="label profile-image" for="profile_picture" >
-                                        <img src="<?php echo $avatar; ?>" alt="profile-picture" title="<?php echo __('Upload new avatar'); ?>" class="profile-image"/>
-                                    </label>
-                        </span>
-                    <?php else: ?>
-                        <span class="avatar"></span>
-                    <?php endif; ?>
-                </a>
-                <ul class="dropdown">
-                    <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/"); ?>"><?php echo __('My Account'); ?></a></li>
-                    <li><a class= "header_account_link" href="<?php echo $this->getUrl("sales/order/history/"); ?>"><?php echo __('My Orders'); ?></a></li>
-                    <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/logout"); ?>"><?php echo __('Signout'); ?></a></li>
-                </ul>
-            </li>
-        </ul>
-
-    </div>
-<?php
-} else {?>
-    <li class="link authorization-link" data-label="<?= $escaper->escapeHtml(__('or')) ?>">
-        <a <?= /* @noEscape */ $block->getLinkAttributes() ?>
-            <?= /* @noEscape */ $dataPostParam ?>><?= $escaper->escapeHtml($block->getLabel()) ?></a>
+if($block->isLoggedIn() ) {
+ $customerFirstName=$customerBlock->getcustomerFirstName(); ?>
+ <div class="login-customer">
+     <span class="customer-show"><?php echo __("Hi,");?> <?php echo ucfirst($customerFirstName); ?></span>
+     <ul class="navigation">
+     <li><a href="#"><span class="avatar"></span></a>
+            <ul class="dropdown">
+                <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/");?>"><?php echo __('My Account'); ?></a></li>
+                <li><a class= "header_account_link" href="<?php echo $this->getUrl("sales/order/history/");?>"><?php echo __('My Orders'); ?></a></li>
+                <li><a class= "header_account_link" href="<?php echo $this->getUrl("customer/account/logout");?>"><?php echo __('Signout'); ?></a></li>
+            </ul>
     </li>
+    </ul>
+
+ </div>
+<?php }else{?>
+<li class="link authorization-link" data-label="<?= $escaper->escapeHtml(__('or')) ?>">
+    <a <?= /* @noEscape */ $block->getLinkAttributes() ?>
+        <?= /* @noEscape */ $dataPostParam ?>><?= $escaper->escapeHtml($block->getLabel()) ?></a>
+</li>
 <?php } ?>
 
 <script type="text/x-magento-init">
-    {
-        "*": {
-            "Magento_Customer/js/account/link/authorization": {
-                "loaderImage" : "<?= $block->escapeJs($block->getViewFileUrl('images/loader-2.gif')); ?>"
+{
+    "*": {
+        "Magento_Customer/js/account/link/authorization": {
+            "loaderImage" : "<?= $block->escapeJs($block->getViewFileUrl('images/loader-2.gif')); ?>"
         }
     }
 }
 </script>
-<style>
-    .avatar-link {
-        display: block;
-        width: 100%;
-        height: auto;
-        overflow: hidden;
-        border-radius: 50%;
-    }
-
-    .profile-image {
-        width: 100%;
-        height: 100%;
-        background-size: cover; /* Ensures the image covers the entire area */
-        background-position: center;
-        overflow: hidden;
-    }
-
-</style>

@@ -38,7 +38,6 @@ use Magento\Store\Model\StoreManagerInterface;
 use Magento\Framework\App\CsrfAwareActionInterface;
 use Magento\Framework\App\Request\InvalidRequestException;
 use Magento\Framework\App\RequestInterface;
-use Asiacell\CustomerAvatar\Model\ImageUploader;
 
 /**
  * Post create customer action
@@ -153,7 +152,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
      */
     protected $scopeConfig;
     private CollectionFactory $customerFactory;
-    protected $ImageUploader;
 
     /**
      * @param Context $context
@@ -201,13 +199,10 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
         AccountRedirect $accountRedirect,
         CustomerRepository $customerRepository,
         CollectionFactory $customerFactory,
-        ImageUploader $imageUploader,
         Validator $formKeyValidator = null
-
     ) {
         $this->accountRedirect = $accountRedirect;
         $this->customerFactory = $customerFactory;
-        $this->ImageUploader =  $imageUploader;
         $this->formKeyValidator = $formKeyValidator ?: ObjectManager::getInstance()->get(Validator::class);
 
         parent::__construct($context,$customerSession,$scopeConfig,$storeManager,$accountManagement,$addressHelper,$urlFactory,$formFactory,
@@ -283,13 +278,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
         }
 
         $mobile = $this->getRequest()->getParam('mobile_number');
-        $path = null;
-         if($this->getRequest()->getParam('avatar'))
-         {
-             $path=$this->ImageUploader->moveFileFromTmp($this->getRequest()->getParam('avatar'));
-
-
-         }
         $collection=$this->customerFactory->create()->addAttributeToSelect("*")->addAttributeToFilter("mobile_number", $mobile)->load();
 
         $this->session->regenerateId();
@@ -301,11 +289,6 @@ class CreatePost extends \Magento\Customer\Controller\Account\CreatePost impleme
             $baseUrl = $this->storeManager->getStore()->getBaseUrl();
             $countryCode = $this->getRequest()->getParam('country_code_selected');
             $registerType = $this->getRequest()->getParam('type_reg');
-            if($path)
-            {
-
-                $customer->setCustomAttribute('avatar',$path);
-            }
 
             if (($registerType =='mobile' || $registerType =='default')) {
                 $password = $password ? $password : $mobile.'T/';

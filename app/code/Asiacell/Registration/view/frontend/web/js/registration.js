@@ -2,7 +2,6 @@ define(['jquery','jquery/ui','countryCode', 'intlTelInput', 'intlTelInputUtils',
     "use strict";
 
     $(document).ready(function(){
-        $('.img-container').hide();
         $('.iti__selected-dial-code').text('+964');
         $(".zeroBeginningError").css('display','none')
         $("#mobile_number").on("input", function() {
