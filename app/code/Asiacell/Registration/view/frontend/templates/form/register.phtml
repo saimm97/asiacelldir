@@ -14,6 +14,7 @@ use Magento\Customer\ViewModel\Address\RegionProvider;
 use Magento\Customer\ViewModel\CreateAccountButton;
 
 $addressHelper = $block->getData('addressHelper');
+
 /** @var \Magento\Directory\Helper\Data $directoryHelper */
 $directoryHelper = $block->getData('directoryHelper');
 /** @var RegionProvider $regionProvider */
@@ -28,6 +29,8 @@ $otpAction = $block->getUrl('otp');
 $otpValidateAction = $block->getUrl('otp/index/validate');
 $otpEnterPath = $this->getUrl() . "otp_form";
 $otpExpiry = $otpBlock->helper(\Webkul\Otp\Helper\Data::class)->otpExpiry();
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$imageBlock = $objectManager->create('\Asiacell\CustomerAvatar\Block\Form\Edit');
 
 if ($otpExpiry <= 60 || $otpExpiry >300) {
     $otpExpiry = '00.60';
@@ -38,7 +41,6 @@ if ($otpExpiry <= 60 || $otpExpiry >300) {
     $seconds = $init % 60;
     $otpExpiry = "$minutes.$seconds";
 }
-$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $cookieManager = $objectManager->get('Magento\Framework\Stdlib\CookieManagerInterface');
 $country_code='';
 $email='';
@@ -166,15 +168,81 @@ endif;
                     <input type="hidden" id="type_reg" name="type_reg" value="<?php echo $type; ?>" />
                     <input type="hidden" id="country_code_selected" name="country_code_selected" />
                 </div>
+                <fieldset id="avatar-fieldset" class="fieldset avatar-field">
+                    <div class="field field-name-avatar">
+                        <label class="labels d-block" for="avatar">
+                            <span class="avatar-title"><?php echo __('Profile Picture');?></span>
+                        </label>
 
-                <div class="form-check justify-content-center mb-5 ps-0">
-                    <label for="privacyStatement" class="checkbox form-check-label"><?= __("I agree with AsiaCell") ?> <a href="<?= $escaper->escapeUrl($termAndConditionUrl) ?>" alt="<?= __('Terms and Conditions') ?>" class="text-body"><?= __('Terms and Conditions') ?></a>
-                        <input class="form-check-input" type="checkbox" value="" id="privacyStatement">
-                        <span class="tickmark"></span>
-                    </label>
-                    <p id="privacyError" class="custom-form-validation"><?= __("You need to agree Asiacell's Terms and Conditions") ?></p>
-                </div>
-            </div>
+                        <div class="control">
+                            <div class="fields upload-wrapper">
+                                <div class="upload-wrapper input-container" data-bind="scope: 'avatar-uploader'">
+                                    <!-- ko template: getTemplate() --><!-- /ko -->
+                                </div>
+                            </div>
+                            <div class="cancle" id="remove-image" style="display: none">
+                                <a class="remove-image"> <span>Remove Image</span></a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <script type="text/x-magento-init">
+                        {
+                            ".upload-wrapper": {
+                                "Magento_Ui/js/core/app": {
+                                    "components": {
+                                        "avatar-uploader": {
+                                            "label": "<?php echo __(''); ?>",
+                        "brown":"<?php echo __('Choose file'); ?>",
+                        "component": "Asiacell_CustomerAvatar/js/form/element/avatar-uploader",
+                        "template": "Asiacell_CustomerAvatar/form/element/uploader/uploader",
+                        "allowedExtensions": "jpg jpeg gif png",
+                        "required": true,
+                        "dataScope": "customer.avatar",
+                        "fileInputId" : "avatar",
+                        "attributeName": "avatar",
+                        "originalAttributeValue": "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
+                        "originalAvatarUrl" : "<?= $block->escapeUrl($imageBlock->defaultUrl()); ?>",
+                        "imagePreviewId" : "avatar_preview",
+                        "formElement" : "imageUploader",
+                        "uploaderConfig": {
+                            "url": "<?php echo $block->getUrl('avatar/file/upload'); ?>"
+                        }
+                    }
+               }
+           }
+       }
+    }
+
+                    </script>
+                    <script>
+                        require(['jquery'], function($) {
+                            $(document).ready(function() {
+                                $('.remove-image').click(function(event) {
+                                    event.preventDefault(); // Prevent default link behavior
+                                    $.ajax({
+                                        url: '<?php echo $block->getUrl('avatar/Index/RemoveImage'); ?>',
+                                        type: 'POST',
+                                        dataType: 'json',
+                                        success: function(response) {
+                                            if (response.success) {
+                                                url: '<?php echo $block->getUrl('customer/account/'); ?>',
+                                                    location.reload();
+                                            } else {
+                                                alert('Error: ' + response.message);
+                                            }
+                                        },
+                                        error: function(xhr, status, error) {
+                                            console.error(error);
+                                        }
+                                    });
+                                });
+                            });
+                        });
+                    </script>
+
+                </fieldset>
             <input type="hidden" id="name" name="lastname" value=" "  class="input-text mb-0" />
             <div class="d-flex justify-content-center">
                 <button type="submit" id="registerBtnTest" class="action register-btn primary d-block"><?= __('Next') ?></button>
@@ -192,4 +260,17 @@ endif;
         }
 
  }
+</script>
+<script>
+    require(['jquery','mage/translate'],
+        function ($,$t) {
+            $(document).ready(function () {
+                debugger;
+                alert();
+
+                $('input[name="avatar"]').on('click', function() {
+                    $('#img-container').show();
+                });
+            })
+        }
 </script>
