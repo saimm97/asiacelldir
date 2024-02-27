@@ -146,6 +146,11 @@
                     <validate>required-entry</validate>
                     <comment>Merchant reference number for the voucher</comment>
                 </field>
+                <field id="voucher_host" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Voucher Host</label>
+                    <validate>required-entry</validate>
+                    <comment>Host for API header</comment>
+                </field>
                 <field id="voucher_reference" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Reference Number</label>
                     <validate>required-entry</validate>

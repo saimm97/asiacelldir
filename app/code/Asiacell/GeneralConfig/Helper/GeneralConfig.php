@@ -62,6 +62,8 @@ class GeneralConfig extends AbstractHelper
 
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
 
+    const VOUCHER_HOST  = 'asiacell_voucher_configuration/voucher_settings/voucher_host';
+
     /**
      * @var WriterInterface
      */
@@ -147,7 +149,7 @@ class GeneralConfig extends AbstractHelper
         $hostURL = $this->getHostURL();
         $merchantApiKey = $this->getMerchantApiKey();
         $generateTokenUrl = $hostURL."/v1/apigee/generatetoken";
-        $this->saveVoucherLog("This is the url for generated token".$generateTokenUrl,'getGeneratedToken');
+        $this->saveVoucherLog("This is the url for generated token :".$generateTokenUrl,'getGeneratedToken');
         $curlAuthToken = curl_init();
         $baseKey = 'Basic '.$this->getBase64Key();
         curl_setopt_array($curlAuthToken, array(
@@ -207,9 +209,10 @@ class GeneralConfig extends AbstractHelper
         $this->saveVoucherLog("This is token response" . $tokenResponse, 'voucherApiCall');
         $curl = curl_init();
         $this->saveVoucherLog('The GET url for voucher validate is :' . $apiUrl, 'voucherApiCall');
+        $host = $this->getVoucherHost();
         $headers = [
                 'Content-Type: application/json; charset=utf-8',
-                'Host: api.asiacell.com',
+                'Host: '.$host,
                 'Authorization: Bearer ' . $tokenResponse,
                 'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
         ];
@@ -226,13 +229,7 @@ class GeneralConfig extends AbstractHelper
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST =>  $requestData ? "GET" : "POST",
             CURLOPT_POSTFIELDS => $requestData ? $requestData : null,
-
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json; charset=utf-8',
-                'Host: api.asiacell.com',
-                'Authorization: ' . $tokenResponse,
-                'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
-            ],
+            CURLOPT_HTTPHEADER => $headers
         ]);
 
         $response = curl_exec($curl);
@@ -481,6 +478,15 @@ class GeneralConfig extends AbstractHelper
     {
         return $this->scopeConfig->getValue(self::VOUCHER_AUTH_PASSWORD, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
+
+    /**
+     * Return the Voucher host
+     */
+    public function getVoucherHost()
+    {
+        return $this->scopeConfig->getValue(self::VOUCHER_HOST, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
 
     /**
      * Return the base64 key
