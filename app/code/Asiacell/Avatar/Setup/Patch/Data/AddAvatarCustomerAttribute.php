@@ -1,27 +1,24 @@
 <?php
 declare(strict_types=1);
 
-namespace Asiacell\CustomerAvatar\Setup\Patch\Data;
+namespace Asiacell\Avatar\Setup\Patch\Data;
 
 use Magento\Customer\Model\Customer;
 use Magento\Customer\Setup\CustomerSetup;
 use Magento\Customer\Setup\CustomerSetupFactory;
+use Magento\Eav\Model\Entity\Attribute\Set;
 use Magento\Eav\Model\Entity\Attribute\SetFactory;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 use Magento\Framework\Setup\Patch\PatchRevertableInterface;
 
-/**
- * @codeCoverageIgnore
- * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
- */
 class AddAvatarCustomerAttribute implements DataPatchInterface, PatchRevertableInterface
 {
+
     /**
      * @var ModuleDataSetupInterface
      */
     private $moduleDataSetup;
-
     /**
      * @var CustomerSetup
      */
@@ -49,7 +46,7 @@ class AddAvatarCustomerAttribute implements DataPatchInterface, PatchRevertableI
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function apply()
     {
@@ -58,62 +55,62 @@ class AddAvatarCustomerAttribute implements DataPatchInterface, PatchRevertableI
         $customerSetup = $this->customerSetupFactory->create(['setup' => $this->moduleDataSetup]);
         $customerEntity = $customerSetup->getEavConfig()->getEntityType(Customer::ENTITY);
         $attributeSetId = $customerEntity->getDefaultAttributeSetId();
-
+        
+        /** @var $attributeSet Set */
         $attributeSet = $this->attributeSetFactory->create();
         $attributeGroupId = $attributeSet->getDefaultGroupId($attributeSetId);
-
+        
         $customerSetup->addAttribute(
             Customer::ENTITY,
             'avatar',
             [
                 'label' => 'Avatar',
-                'input' => 'file',
-                'type' => 'text',
+                'input' => 'image',
+                'type' => 'varchar',
+                'source' => '',
+                'required' => false,
                 'position' => 333,
                 'visible' => true,
                 'system' => false,
-                'required' => false,
-                'user_defined' => true,
-                'is_used_in_grid' => false,
+                'is_used_in_grid' => true,
                 'is_visible_in_grid' => true,
-                'is_filterable_in_grid' => false,
-                'is_searchable_in_grid' => false
+                'is_filterable_in_grid' => true,
+                'is_searchable_in_grid' => false,
+                'backend' => ''
             ]
+            
         );
-
+        
         $attribute = $customerSetup->getEavConfig()->getAttribute(Customer::ENTITY, 'avatar');
         $attribute->addData([
             'used_in_forms' => [
                 'adminhtml_customer',
-                'customer_account_edit',
-                'customer_account_create'
+                'customer_account_create',
+                'customer_account_edit'
             ]
         ]);
         $attribute->addData([
             'attribute_set_id' => $attributeSetId,
             'attribute_group_id' => $attributeGroupId
-
+        
         ]);
         $attribute->save();
 
         $this->moduleDataSetup->getConnection()->endSetup();
     }
 
-    /**
-     * @inheritdoc
-     */
     public function revert()
     {
         $this->moduleDataSetup->getConnection()->startSetup();
         /** @var CustomerSetup $customerSetup */
         $customerSetup = $this->customerSetupFactory->create(['setup' => $this->moduleDataSetup]);
-        $customerSetup->removeAttribute(Customer::ENTITY, 'avatar');
+        $customerSetup->removeAttribute(\Magento\Customer\Model\Customer::ENTITY, 'avatar');
 
         $this->moduleDataSetup->getConnection()->endSetup();
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function getAliases()
     {
@@ -121,12 +118,13 @@ class AddAvatarCustomerAttribute implements DataPatchInterface, PatchRevertableI
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public static function getDependencies()
     {
         return [
-
+        
         ];
     }
 }
+
