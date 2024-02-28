@@ -73,9 +73,9 @@ class Avatar extends \Magento\Framework\View\Element\Template
     public function getAvatarCurrentCustomer($file)
     {
         if ($this->checkImageFile(base64_encode($file)) === true) {
-            return $this->getUrl('viewfile/avatar/view/', ['image' => base64_encode($file)]);
+            return $this->getUrl('avatar/avatar/view/', ['image' => base64_encode($file)]);
         }
-        return $this->viewFileUrl->getUrl('Asiacell_Avatar::images/no-profile-photo.jpg');
+        return $this->viewFileUrl->getUrl('Asiacell_Avatar::images/no-photo.png');
     }
 
     /**
@@ -89,12 +89,12 @@ class Avatar extends \Magento\Framework\View\Element\Template
             if ($customerDetail && !empty($customerDetail->getProfilePicture())) {
                 if ($this->checkImageFile(base64_encode($customerDetail->getProfilePicture())) === true) {
                     return $this->getUrl(
-                        'viewfile/avatar/view/',
+                        'avatar/avatar/view/',
                         ['image' => base64_encode($customerDetail->getProfilePicture())]
                     );
                 }
             }
         }
-        return $this->viewFileUrl->getUrl('Asiacell_Avatar::images/no-profile-photo.jpg');
+        return $this->viewFileUrl->getUrl('Asiacell_Avatar::images/no-photo.png');
     }
 }

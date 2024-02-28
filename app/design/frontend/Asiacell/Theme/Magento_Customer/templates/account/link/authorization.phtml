@@ -19,11 +19,12 @@ $sellerHelper = $this->helper('Webkul\Marketplace\Helper\Data');
 $sellerStatus='';
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $customerModelBlock = $objectManager->create('\Sparsh\MobileNumberLogin\Block\Form\UpdateMobileNumber');
+$noProfilepicture =   $objectManager->create('\Asiacell\Avatar\Helper\Data');
+
 if ($customerBlock->getCusId()) {
    $sellerStatus =$sellerHelper->getSellerStatus($customerBlock->getCusId());
 
 }
-
 if ($block->isLoggedIn()) {
     $customerFirstName=$customerBlock->getcustomerFirstName(); ?>
     <div class="login-customer">
@@ -34,13 +35,17 @@ if ($block->isLoggedIn()) {
                     <?php if ($customerModelBlock->getCustomer()->getCustomAttribute('avatar')): ?>
                         <span>
                                 <?php $avatarFile = !empty($customerModelBlock->getCustomer()->getCustomAttribute('avatar')) ? $customerModelBlock->getLayout()->createBlock('\Asiacell\Avatar\Block\Attributes\Avatar')->checkImageFile(base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())) : false; ?>
-                            <?php $avatar = ($avatarFile) ? $customerModelBlock->getUrl('avatar/avatar/view/', ['image' => base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $customerModelBlock->getCustomer()->getViewFileUrl('Asiacell_Avatar::images/no-photo.png'); ?>
+                            <?php $avatar = ($avatarFile) ? $customerModelBlock->getUrl('avatar/avatar/view/', ['image' => base64_encode($customerModelBlock->getCustomer()->getCustomAttribute('avatar')->getValue())]) : $noProfilepicture->getPlaceHolderAvatar(); ?>
                                     <label class="label profile-image" for="profile_picture" >
                                         <img src="<?php echo $avatar; ?>" alt="profile-picture" class="profile-image"/>
                                     </label>
                         </span>
                     <?php else: ?>
-                        <span class="avatar"></span>
+                        <span class="avatar">
+                             <?php $avatar = $noProfilepicture->getPlaceHolderAvatar(); ?>
+                             <label class="label profile-image" for="profile_picture" ><img src="<?php echo $avatar; ?>" alt="profile-picture" class="profile-image"/>
+                           </label>
+                        </span>
                     <?php endif; ?>
                 </a>
                 <ul class="dropdown">
