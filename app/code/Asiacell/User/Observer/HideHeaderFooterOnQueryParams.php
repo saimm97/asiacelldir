@@ -21,7 +21,7 @@ class HideHeaderFooterOnQueryParams implements ObserverInterface
      */
     public function execute(EventObserver $observer)
     {
-        if (isset($_GET['theme']) && $_GET['theme'] != '' && $_GET['theme'] == 'mobile') {
+        if ((isset($_GET['theme']) && $_GET['theme'] != '' && $_GET['theme'] == 'mobile') || (str_contains($_SERVER['HTTP_USER_AGENT'], 'wv')) || (str_contains($_SERVER['HTTP_USER_AGENT'], '; wv')) || (str_contains($_SERVER['HTTP_USER_AGENT'], 'WKWebView'))) {
             setcookie('asiacell_theme', 'mobile');
         }
     }

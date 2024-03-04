@@ -25,7 +25,7 @@
     </style>
 <?php endif; ?>
 
-<?php if (isset($_GET['theme']) && $_GET['theme'] == 'mobile'): ?>
+<?php if ((isset($_GET['theme']) && $_GET['theme'] == 'mobile') || (str_contains($_SERVER['HTTP_USER_AGENT'], 'wv')) || (str_contains($_SERVER['HTTP_USER_AGENT'], '; wv')) || (str_contains($_SERVER['HTTP_USER_AGENT'], 'WKWebView'))): ?>
     <style type="text/css">
         .page-header .panel.wrapper,
         .header.content a.logo,
