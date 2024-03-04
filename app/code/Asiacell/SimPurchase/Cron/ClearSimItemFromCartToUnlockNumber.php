@@ -14,9 +14,14 @@ use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Quote\Api\CartItemRepositoryInterface;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
-use Magento\Quote\Model\QuoteIdMaskFactory;
 use Asiacell\SimPurchase\Helper\SimPurchaseData;
+use Magento\Framework\App\ResourceConnection;
+use Asiacell\GeneralConfig\Helper\GeneralConfig;
+use Magento\Customer\Api\CustomerRepositoryInterface;
 
+/**
+ * Clear Sim Item Class
+ */
 class ClearSimItemFromCartToUnlockNumber
 {
     /**
@@ -55,14 +60,24 @@ class ClearSimItemFromCartToUnlockNumber
     protected $_timezoneInterface;
 
     /**
-     * @var QuoteIdMaskFactory
-     */
-    protected $_quoteIdMaskFactory;
-
-    /**
      * @var SimPurchaseData
      */
     protected $_simPurchaseData;
+
+    /**
+     * @var ResourceConnection
+     */
+    protected $_resourceConnection;
+
+    /**
+     * @var GeneralConfig
+     */
+    protected $_generalConfigHelper;
+
+    /**
+     * @var CustomerRepositoryInterface
+     */
+    protected $_customerRepositoryInterface;
 
     /**
      * @param QuoteRepository $quoteRepository
@@ -72,8 +87,10 @@ class ClearSimItemFromCartToUnlockNumber
      * @param CartItemRepositoryInterface $cartItemRepository
      * @param DateTime $date
      * @param TimezoneInterface $timezoneInterface
-     * @param QuoteIdMaskFactory $quoteIdMaskFactory
      * @param SimPurchaseData $simPurchaseData
+     * @param ResourceConnection $resourceConnection
+     * @param GeneralConfig $generalConfigHelper
+     * @param CustomerRepositoryInterface $customerRepositoryInterface
      */
     public function __construct(
         QuoteRepository $quoteRepository,
@@ -83,8 +100,10 @@ class ClearSimItemFromCartToUnlockNumber
         CartItemRepositoryInterface $cartItemRepository,
         DateTime $date,
         TimezoneInterface $timezoneInterface,
-        QuoteIdMaskFactory $quoteIdMaskFactory,
-        SimPurchaseData $simPurchaseData
+        SimPurchaseData $simPurchaseData,
+        ResourceConnection $resourceConnection,
+        GeneralConfig $generalConfigHelper,
+        CustomerRepositoryInterface $customerRepositoryInterface
     ) {
         $this->_quoteRepository = $quoteRepository;
         $this->_quoteCollectionFactory = $quoteCollectionFactory;
@@ -93,8 +112,10 @@ class ClearSimItemFromCartToUnlockNumber
         $this->_cartItemRepository = $cartItemRepository;
         $this->_date = $date;
         $this->_timezoneInterface = $timezoneInterface;
-        $this->_quoteIdMaskFactory = $quoteIdMaskFactory;
         $this->_simPurchaseData = $simPurchaseData;
+        $this->_resourceConnection = $resourceConnection;
+        $this->_generalConfigHelper = $generalConfigHelper;
+        $this->_customerRepositoryInterface = $customerRepositoryInterface;
     }
 
     /**
@@ -111,7 +132,139 @@ class ClearSimItemFromCartToUnlockNumber
         $fromDateTime = $this->_date->date('Y-m-d H:i:s', strtotime($date.$formatedTimeAllocation)); //before 2 hours
         $this->saveLog('fromDateTime');
         $this->saveLog($fromDateTime);
-        $quoteCollection = $this->_quoteCollectionFactory->create();
+
+        try {
+            $connection = $this->_resourceConnection->getConnection();
+            $quoteTable = $connection->getTableName('quote');
+            $quoteItemTable = $connection->getTableName('quote_item');
+            $simProductIds = $this->_simPurchaseData->getSimProductIds();
+            $selectQuery = "SELECT quote.entity_id, quote.items_count, quote.items_qty, quote.customer_id, quote_item.item_id, quote_item.qty FROM ".$quoteTable." AS quote LEFT JOIN ".$quoteItemTable." AS quote_item ON quote.entity_id = quote_item.quote_id WHERE quote.is_active=1 AND quote.updated_at<='".$fromDateTime."' AND quote_item.product_id IN(".$simProductIds.")";
+            //$this->saveLog($selectQuery);
+            $itemCollection = $connection->fetchAll($selectQuery);
+            $this->saveLog("Quote Collection Count");
+            //$this->saveLog($itemCollection);
+            $this->saveLog(count($itemCollection));
+    
+            if (count($itemCollection) > 0) {
+                foreach ($itemCollection as $item) {
+                    $quoteItems = $this->_cartItemRepository->getList($item['entity_id']);
+                    foreach ($quoteItems as $quoteItem) {
+                        $optionCollection = $this->_itemOptionCollectionFactory->create()->addItemFilter($quoteItem);
+                        if ($optionCollection->getSize() > 0){
+                            $this->saveLog('optionCollection passed');
+                            $options = $optionCollection->getOptionsByItem($quoteItem);
+                            if ($options) {
+                                $additionalOptions = [];
+                                foreach ($options as $option) {
+                                    if ($option->getCode() === 'additional_options') {
+                                        $additionalOptions = $this->_json->unserialize($option->getValue());
+                                    }
+                                }
+                                $this->saveLog('option foreach passed');
+                                if (count($additionalOptions) > 0) {
+                                    if (isset($additionalOptions['selected_number']['value'])) {
+                                            
+                                        $requestData = [];
+                                        $responseData = [];
+
+                                        $token = $this->_generalConfigHelper->getGeneratedToken();
+                                        $authToken = "Bearer ".$token;
+                                        $merchantApiKey = $this->_generalConfigHelper->getMerchantApiKey();
+                                        $hostURL = $this->_generalConfigHelper->getHostURL();
+                                        $lockUnlockAPI = $this->_simPurchaseData->getNumberLockUnlockApiUrl();
+                                        $numberLockUnlockAPI = $hostURL.$lockUnlockAPI;
+
+                                        $vanityMsisdn = '964'.$additionalOptions['selected_number']['value'];
+                                        $requestData = '{
+                                            "msisdn": "'.$this->getCustomerNumber($item['customer_id']).'",
+                                            "action": "'.$this->_simPurchaseData->getNumberUnLockAction().'",
+                                            "extra_data": {"VANITY_MSISDN":"'.$vanityMsisdn.'", "REASON":"Number has been removed from the cart either by customer or cron"},
+                                            "channelid": "'.$this->_simPurchaseData->getNumberLockUnlockChannelId().'"
+                                        }';
+
+                                        $requestDataJson = trim($requestData);
+                                        $this->saveLog('Request Data Json');
+                                        $this->saveLog($requestDataJson);
+                    
+                                        $headers = [
+                                            'Authorization: '.$authToken,
+                                            'x-apikey: '.$merchantApiKey,
+                                            'Content-Type: application/json; charset=utf-8',
+                                            'Content-Length: '.strlen($requestDataJson)
+                                        ];
+
+                                        $curl = curl_init();
+                                        curl_setopt_array($curl, array(
+                                            CURLOPT_URL => $numberLockUnlockAPI,
+                                            CURLOPT_RETURNTRANSFER => true,
+                                            CURLOPT_ENCODING => "",
+                                            CURLOPT_MAXREDIRS => 10,
+                                            CURLOPT_TIMEOUT => 30,
+                                            CURLOPT_FOLLOWLOCATION => true,
+                                            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                                            CURLOPT_CUSTOMREQUEST => "POST",
+                                            CURLOPT_POSTFIELDS => $requestDataJson,
+                                            CURLOPT_HTTPHEADER => $headers
+                                        ));
+                                        $response = curl_exec($curl);
+                                        $this->saveLog('Response Data Json');
+                                        $this->saveLog($response);
+                                        $error = curl_error($curl);
+                                        $this->saveLog('Response Data Error');
+                                        $this->saveLog($error);
+                                        
+                                        if ($error) {
+                                            //$this->_messageManager->addErrorMessage(__($error));
+                                            return $this;
+                                        } else {
+                                            if ($response) {
+                                                $responseDataDecoded = $this->_json->unserialize($response);
+                                                //$this->saveLog("Response Data Decoded");
+                                                //$this->saveLog($responseDataDecoded);
+                                                if (isset($responseDataDecoded['resultcode'])) {
+                                                    if ($responseDataDecoded['resultcode'] == '0') {
+                                                        $deleteQuery = "DELETE FROM quote_item WHERE item_id=".$quoteItem->getItemId()." AND quote_id=".$item['entity_id'];
+                                                        $connection->query($deleteQuery);
+                                                        if ($item['items_count'] == '1') {
+                                                            $deleteQuery = "DELETE FROM quote WHERE entity_id=".$item['entity_id'];
+                                                            $connection->query($deleteQuery);
+                                                        } else {
+                                                            $itemsCount = $item['items_count'] - 1;
+                                                            //$this->saveLog("itemsCount");
+                                                            //$this->saveLog($itemsCount);
+                                                            $itemsQty = $item['items_qty'];
+                                                            //$this->saveLog("itemQty");
+                                                            //$this->saveLog($itemsQty);
+                                                            $itemsQty = ((int)$itemsQty)-1;
+                                                            //$this->saveLog($itemsQty);
+                                                            $updateQuery = "UPDATE quote SET items_count=".$itemsCount.", items_qty=".$itemsQty." WHERE entity_id=".$item['entity_id'];
+                                                            //$this->saveLog($updateQuery);
+                                                            $connection->query($updateQuery);
+                                                        }
+                                                        //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
+                                                    } else if ($responseDataDecoded['resultcode'] == '2821') {
+                                                        //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
+                                                    }
+                                                }
+                                            }
+                                            return $this;
+                                        }
+
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (\Exceptio $e) {
+            $this->saveLog("Exception");
+            $this->saveLog($e);
+            return $this;
+        }       
+
+
+        /*$quoteCollection = $this->_quoteCollectionFactory->create();
         $quoteCollection->addFieldToFilter('is_active', true);
         //$quoteCollection->addFieldToFilter('is_unlock', false);
         $quoteCollection->addFieldToFilter('updated_at', ['lteq' => $fromDateTime]);
@@ -160,7 +313,36 @@ class ClearSimItemFromCartToUnlockNumber
                     $quoteFullObject->save($quote);
                 }
             }
+        }*/
+    }
+
+    /**
+     * Get customer number based on quote
+     */
+    public function getCustomerNumber($customerId)
+    {      
+        $msisdn = '9647701180504';
+        if ($customerId != '') {
+            $customerData = $this->_customerRepositoryInterface->getById($customerId);
+            $this->saveLog("customerData");
+            $customerCountryCode = '';
+            if ($customerData->getCustomAttribute('country_code')) {
+                $customerCountryCode = $customerData->getCustomAttribute('country_code')->getValue();
+            }
+            if ($customerData->getCustomAttribute('mobile_number')) {
+                $msisdn = $customerData->getCustomAttribute('mobile_number')->getValue();
+            }
+            if ($customerCountryCode == '' || $customerCountryCode != '964') {
+                $customerCountryCode = '964';
+            }
+            if (@strlen($msisdn) == 10) {
+                $msisdn = $customerCountryCode.$msisdn;
+            }
         }
+        $this->saveLog("customer msisdn number");
+        $this->saveLog($msisdn);
+
+        return $msisdn;
     }
 
     /**
