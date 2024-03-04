@@ -25,6 +25,7 @@
                 <unlock_action>UNLOCK</unlock_action>
                 <channel_id>ASIAMALL</channel_id>
                 <time_allocation>120</time_allocation>
+                <sim_product_ids>2044,2045,2047</sim_product_ids>
             </lock_unlock_number_settings>
             <reserve_number_settings>
                 <api_url>/v1/apigee/services/ocservices</api_url>

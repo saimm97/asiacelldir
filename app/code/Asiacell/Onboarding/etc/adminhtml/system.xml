@@ -1,4 +1,10 @@
 <?xml version="1.0"?>
+<!-- **
+ * @category   Asiacell
+ * @package    Asiacell_Onboarding
+ * @author     Asiacell Team
+ * @license    http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ * -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
     <system>
         <tab id="asiacell" translate="label" sortOrder="400">
@@ -96,6 +102,10 @@
                     <label>Time to unlock number</label>
                     <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
                     <comment>Please enter valid number in minutes.</comment>
+                </field>
+                <field id="sim_product_ids" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="0">
+                    <label>Sim Product Ids</label>
+                    <comment>Add Sim Product Id by comma separated.</comment>
                 </field>
             </group>
             <group id="reserve_number_settings" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
@@ -204,5 +214,27 @@
                 </field>                                                         
             </group> 
         </section>
+        <!--<section id="asiacell_email_reports" translate="label" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Email Reports</label>
+            <tab>asiacell</tab>
+            <resource>Asiacell_Onboarding::email_reports</resource>
+            <group id="email_configuration" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Email Configuration</label>
+                <field id="failed_reservation_email_frequency" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Failed Reservation Email Frequency</label>
+                    <comment>Set cron frequency for failed reservation email in case of online payment.</comment>
+                </field>
+                <field id="limit_for_failed_reservation_email_cron" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Limit for Failed Reservation Email</label>
+                    <validate>validate-number required-entry validate-greater-than-zero validate-not-negative-number</validate>
+                    <comment>Please enter valid number in minutes to stop cron execution after allocated minutes for failed reservation.</comment>
+                </field>
+                <field id="email_template_for_failed_reservation" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Failed Reservation Confirmation Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+        </section>-->
     </system>
 </config>

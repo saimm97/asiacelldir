@@ -44,6 +44,7 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const NUMBER_UNLOCK_ACTION = 'discovery_api/lock_unlock_number_settings/unlock_action';
     const NUMBER_LOCK_UNLOCK_CHANNEL_ID = 'discovery_api/lock_unlock_number_settings/channel_id';
     const NUMBER_UNLOCK_TIME_ALLOCATION = 'discovery_api/lock_unlock_number_settings/time_allocation';
+    const SIM_NUMBER_PRODUCT_IDS = 'discovery_api/lock_unlock_number_settings/sim_product_ids';
 
     // Number Reservation Configuration
     const NUMBER_RESERVATION_API_URL = 'discovery_api/reserve_number_settings/api_url';
@@ -54,6 +55,9 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const SIM_PURCHASE_RESERVATION_FEE = 'discovery_api/reserve_number_settings/sim_reservation_fee';
     const FAILED_RESERVATION_CHECK_TIME = 'discovery_api/reserve_number_settings/time_allocation';
     const LIMIT_FOR_FAILED_RESERVATION_CRON = 'discovery_api/reserve_number_settings/limit_for_failed_reservation_cron';
+
+    // Failed Reservation Email Template
+    const LIMIT_FOR_FAILED_RESERVATION_EMAIL_CRON = 'asiacell_email_reports/email_configuration/limit_for_failed_reservation_email_cron';
   
     /**
      * @var StoreManagerInterface
@@ -339,6 +343,20 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     }
 
     /**
+     * Return comma separated sim product ids
+     * 
+     * @return string
+     */
+    public function getSimProductIds()
+    {
+        return $this->scopeConfig->getValue(
+            self::SIM_NUMBER_PRODUCT_IDS,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
      * Return number reservation api url
      * 
      * @return string
@@ -445,6 +463,20 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->scopeConfig->getValue(
             self::LIMIT_FOR_FAILED_RESERVATION_CRON,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return time in minutes
+     * 
+     * @return number|int
+     */
+    public function getLimitForFailedReservationEmailCron()
+    {
+        return $this->scopeConfig->getValue(
+            self::LIMIT_FOR_FAILED_RESERVATION_EMAIL_CRON,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );
