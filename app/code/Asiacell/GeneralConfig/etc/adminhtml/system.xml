@@ -146,25 +146,15 @@
                     <validate>required-entry</validate>
                     <comment>Merchant reference number for the voucher</comment>
                 </field>
+                <field id="voucher_xapi_key" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>X-API-Key</label>
+                    <validate>required-entry</validate>
+                    <comment>X-API-Key for the voucher</comment>
+                </field>
                 <field id="voucher_host" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Voucher Host</label>
                     <validate>required-entry</validate>
-                    <comment>Host for API header</comment>
-                </field>
-                <field id="voucher_reference" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>Reference Number</label>
-                    <validate>required-entry</validate>
-                    <comment>Reference number for the voucher</comment>
-                </field>
-                <field id="voucher_auth_user" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>Voucher Authentication User</label>
-                    <validate>required-entry</validate>
-                    <comment>User for the voucher authentication</comment>
-                </field>
-                <field id="voucher_auth_password" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
-                    <label>Voucher Authentication Password</label>
-                    <validate>required-entry</validate>
-                    <comment>Password for the voucher authentication</comment>
+                    <comment>Host for voucher</comment>
                 </field>
             </group>
         </section>
