@@ -208,7 +208,7 @@ class GeneralConfig extends AbstractHelper
         $tokenResponse = $this->getGeneratedToken();
         $this->saveVoucherLog("This is token response" . $tokenResponse, 'voucherApiCall');
         $curl = curl_init();
-        $this->saveVoucherLog('The GET url for voucher validate is :' . $apiUrl, 'voucherApiCall');
+        $this->saveVoucherLog('The url for voucher validate is :' . $apiUrl, 'voucherApiCall');
         $host = $this->getVoucherHost();
         $headers = [
                 'Content-Type: application/json; charset=utf-8',
@@ -227,7 +227,7 @@ class GeneralConfig extends AbstractHelper
             CURLOPT_TIMEOUT => 30,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST =>  $requestData ? "GET" : "POST",
+            CURLOPT_CUSTOMREQUEST =>  $requestData ? "POST" : "GET",
             CURLOPT_POSTFIELDS => $requestData ? $requestData : null,
             CURLOPT_HTTPHEADER => $headers
         ]);
@@ -943,7 +943,7 @@ class GeneralConfig extends AbstractHelper
             $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
             $this->saveTalabatiLog("Response Data Json");
             $this->saveTalabatiLog($deliverResponse);
-    
+
             if ($deliverResponse) {
                 $responseDataDecoded = json_decode($deliverResponse);
                 if ($responseDataDecoded->resultcode == '0') {
