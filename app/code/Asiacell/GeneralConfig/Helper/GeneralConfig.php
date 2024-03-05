@@ -54,15 +54,13 @@ class GeneralConfig extends AbstractHelper
 
     const VOUCHER_MERCHANT_REFERENCE  = 'asiacell_voucher_configuration/voucher_settings/voucher_merchant_reference';
 
-    const VOUCHER_REFERENCE  = 'asiacell_voucher_configuration/voucher_settings/voucher_reference';
+    const VOUCHER_XAPI_KEY  = 'asiacell_voucher_configuration/voucher_settings/voucher_xapi_key';
 
-    const VOUCHER_AUTH_USER  = 'asiacell_voucher_configuration/voucher_settings/voucher_auth_user';
-
-    const VOUCHER_AUTH_PASSWORD  = 'asiacell_voucher_configuration/voucher_settings/voucher_auth_password';
+    const VOUCHER_HOST  = 'asiacell_voucher_configuration/voucher_settings/voucher_host';
 
     const SECREATE_PRICEKEY  = '690a4fea15d64168';
 
-    const VOUCHER_HOST  = 'asiacell_voucher_configuration/voucher_settings/voucher_host';
+
 
     /**
      * @var WriterInterface
@@ -205,6 +203,7 @@ class GeneralConfig extends AbstractHelper
     public function voucherApiCall($apiUrl,$requestData=null)
     {
         $this->saveVoucherLog("In voucher API call");
+        $apikey=$this->getVoucherxpikey();
         $tokenResponse = $this->getGeneratedToken();
         $this->saveVoucherLog("This is token response" . $tokenResponse, 'voucherApiCall');
         $curl = curl_init();
@@ -214,7 +213,7 @@ class GeneralConfig extends AbstractHelper
                 'Content-Type: application/json; charset=utf-8',
                 'Host: '.$host,
                 'Authorization: Bearer ' . $tokenResponse,
-                'x-apikey: 7eS45rf678kjhgDFG5678A1ZnE0utYPoy9zxC'
+                'x-apikey: '.$apikey
         ];
         $this->saveVoucherLog('These are the header passed to the api ', 'voucherApiCall');
         $this->saveVoucherLog($headers,'voucherApiCall');
@@ -225,6 +224,7 @@ class GeneralConfig extends AbstractHelper
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
             CURLOPT_TIMEOUT => 30,
+            CURLOPT_FRESH_CONNECT=>true,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST =>  $requestData ? "GET" : "POST",
@@ -233,6 +233,7 @@ class GeneralConfig extends AbstractHelper
         ]);
 
         $response = curl_exec($curl);
+        $this->saveVoucherLog("Curl info",json_encode(curl_getinfo($curl)));
         $this->saveVoucherLog("This is the response from voucher validate api :" . $response, 'voucherApiCall');
         $error = curl_error($curl);
         $this->saveVoucherLog('this is the error message from api :' . $error, 'voucherApiCall');
@@ -458,36 +459,14 @@ class GeneralConfig extends AbstractHelper
     /**
      * Return the Voucher Reference
      */
-    public function getVoucherReference()
+    public function getVoucherxpikey()
     {
-        return $this->scopeConfig->getValue(self::VOUCHER_REFERENCE, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+        return $this->scopeConfig->getValue(self::VOUCHER_XAPI_KEY, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
-
-    /**
-     * Return the Voucher Auth User
-     */
-    public function getVoucherAuthUser()
-    {
-        return $this->scopeConfig->getValue(self::VOUCHER_AUTH_USER, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-    }
-
-    /**
-     * Return the Voucher Auth Password
-     */
-    public function getVoucherAuthPassword()
-    {
-        return $this->scopeConfig->getValue(self::VOUCHER_AUTH_PASSWORD, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
-    }
-
-    /**
-     * Return the Voucher host
-     */
     public function getVoucherHost()
     {
         return $this->scopeConfig->getValue(self::VOUCHER_HOST, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
-
-
     /**
      * Return the base64 key
      */
@@ -943,7 +922,7 @@ class GeneralConfig extends AbstractHelper
             $deliverResponse = $this->callAPIRequest($deliveryRequestAPI, $requestDataJson);
             $this->saveTalabatiLog("Response Data Json");
             $this->saveTalabatiLog($deliverResponse);
-    
+
             if ($deliverResponse) {
                 $responseDataDecoded = json_decode($deliverResponse);
                 if ($responseDataDecoded->resultcode == '0') {
