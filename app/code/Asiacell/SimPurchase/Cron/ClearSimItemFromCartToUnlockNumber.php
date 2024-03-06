@@ -193,6 +193,28 @@ class ClearSimItemFromCartToUnlockNumber
                                             'Content-Length: '.strlen($requestDataJson)
                                         ];
 
+                                        // Delete data from quote and quote_item table before unlock number api
+                                        $deleteQuery = "DELETE FROM quote_item WHERE item_id=".$quoteItem->getItemId()." AND quote_id=".$item['entity_id'];
+                                        $connection->query($deleteQuery);
+                                        if ($item['items_count'] == '1') {
+                                            $deleteQuery = "DELETE FROM quote WHERE entity_id=".$item['entity_id'];
+                                            $connection->query($deleteQuery);
+                                            $this->saveLog('Delete Quote');
+                                        } else {
+                                            $itemsCount = $item['items_count'] - 1;
+                                            //$this->saveLog("itemsCount");
+                                            //$this->saveLog($itemsCount);
+                                            $itemsQty = $item['items_qty'];
+                                            //$this->saveLog("itemQty");
+                                            //$this->saveLog($itemsQty);
+                                            $itemsQty = ((int)$itemsQty)-1;
+                                            //$this->saveLog($itemsQty);
+                                            $updateQuery = "UPDATE quote SET items_count=".$itemsCount.", items_qty=".$itemsQty." WHERE entity_id=".$item['entity_id'];
+                                            //$this->saveLog($updateQuery);
+                                            $connection->query($updateQuery);
+                                            $this->saveLog('Update Quote');
+                                        }
+
                                         $curl = curl_init();
                                         curl_setopt_array($curl, array(
                                             CURLOPT_URL => $numberLockUnlockAPI,
@@ -223,24 +245,6 @@ class ClearSimItemFromCartToUnlockNumber
                                                 //$this->saveLog($responseDataDecoded);
                                                 if (isset($responseDataDecoded['resultcode'])) {
                                                     if ($responseDataDecoded['resultcode'] == '0') {
-                                                        $deleteQuery = "DELETE FROM quote_item WHERE item_id=".$quoteItem->getItemId()." AND quote_id=".$item['entity_id'];
-                                                        $connection->query($deleteQuery);
-                                                        if ($item['items_count'] == '1') {
-                                                            $deleteQuery = "DELETE FROM quote WHERE entity_id=".$item['entity_id'];
-                                                            $connection->query($deleteQuery);
-                                                        } else {
-                                                            $itemsCount = $item['items_count'] - 1;
-                                                            //$this->saveLog("itemsCount");
-                                                            //$this->saveLog($itemsCount);
-                                                            $itemsQty = $item['items_qty'];
-                                                            //$this->saveLog("itemQty");
-                                                            //$this->saveLog($itemsQty);
-                                                            $itemsQty = ((int)$itemsQty)-1;
-                                                            //$this->saveLog($itemsQty);
-                                                            $updateQuery = "UPDATE quote SET items_count=".$itemsCount.", items_qty=".$itemsQty." WHERE entity_id=".$item['entity_id'];
-                                                            //$this->saveLog($updateQuery);
-                                                            $connection->query($updateQuery);
-                                                        }
                                                         //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
                                                     } else if ($responseDataDecoded['resultcode'] == '2821') {
                                                         //$this->_messageManager->addErrorMessage(__("Your selected number (%1) has been unlocked and removed from the cart.", $additionalOptions['selected_number']['value']));
@@ -249,7 +253,6 @@ class ClearSimItemFromCartToUnlockNumber
                                             }
                                             return $this;
                                         }
-
                                     }
                                 }
                             }
