@@ -105,7 +105,7 @@ class VoucherRedemption
                     $cart->getQuote()->collectTotals()->save();
                     $this->couponConfiguration->deleteCoupon($VoucherCode);
                     $this->saveLog("Coupon deleted from admin panel");
-                    throw new LocalizedException(__($response['Voucher is not valid now']));
+                    throw new LocalizedException(__('Voucher is not valid now'));
                 } else {
                     $this->saveLog("Voucher redeemed successfully");
                 }
