@@ -53,12 +53,13 @@ class VoucherRedemption
             $VoucherCode = $cart->getQuote()->getCouponCode();
             $coupon->load($VoucherCode, 'code');
             $requestData = [
+            "serviceName"=>"WAFA",
             "code"=> $VoucherCode,
             "merchatId"=> $this->generalConfigHelper->getVoucherMerchantReference(),
             "authorizedBy"=> "NULL",
             "noted"=>"NULL",
             "langId"=>$this->generalConfigHelper->getLanguageNumber(),
-            "Channel"=>"ASIAMALL"
+            "channel"=>"ASIAMALL"
             ];
             $this->saveLog("This is the request data for voucher redemption");
             $this->saveLog($requestData);
