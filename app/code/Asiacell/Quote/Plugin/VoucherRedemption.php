@@ -46,7 +46,8 @@ class VoucherRedemption
     ) {
         $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
         $cart = $objectManager->get('\Magento\Checkout\Model\Cart');
-        $this->saveLog("In Voucher Redemption File");
+        $this->saveLog("In Voucher Redemption File"); 
+		$this->saveLog("Coupon Code ".$cart->getQuote()->getCouponCode());
         if ($cart->getQuote()->getCouponCode() != '') {
             $coupon = $this->_couponFactory->create();
             $this->saveLog("Voucher code is applied in the quote");
@@ -105,7 +106,7 @@ class VoucherRedemption
                     $cart->getQuote()->collectTotals()->save();
                     $this->couponConfiguration->deleteCoupon($VoucherCode);
                     $this->saveLog("Coupon deleted from admin panel");
-                    throw new LocalizedException(__('Voucher is not valid now'));
+                    throw new LocalizedException(__('Voucher is alredy burned/used earlier. It will get remove from cart.'));
                 } else {
                     $this->saveLog("Voucher redeemed successfully");
                 }

@@ -21,6 +21,7 @@ foreach ($items as $item) {
         $checkNormalProduct = true;
     }
 }
+
 ?>
 <?php if ($checkNormalProduct): ?>
     <div class="block discount"
@@ -48,11 +49,14 @@ foreach ($items as $item) {
                                    class="input-text"
                                    id="coupon_code"
                                    name="coupon_code"
-                                   value="<?= $block->escapeHtmlAttr($block->getQuote()['voucher_code']) ?>"
+                                  
                                    placeholder="<?= $block->escapeHtmlAttr(__('Enter discount code')) ?>"
-                                <?php if ($hasCouponCode): ?>
+                                <?php if ($hasCouponCode){ ?>
+								 value="<?= $block->getCouponCode() ?>"
                                     disabled="disabled"
-                                <?php endif; ?>
+								<?php }else{ ?>	
+								 value=""
+                                <?php } ?>
                             required/>
                         </div>
 
