@@ -1,0 +1,6 @@
+<!-- app/code/Vendor/Custom/etc/events.xml -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_quote_item_delete_after">
+        <observer name="custom_sales_quote_save_after" instance="Asiacell\Quote\Observer\CheckCartSaveBefore" />
+    </event>
+</config>
