@@ -11,7 +11,6 @@ define([
     'Magento_SalesRule/js/view/summary/discount'
 ], function ($, _, Component, quote, discountView) {
     'use strict';
-
     return Component.extend({
         defaults: {
             template: 'Magento_Checkout/summary/shipping'
@@ -55,6 +54,12 @@ define([
          * @return {*}
          */
         getValue: function () {
+            if(!this.totals()['coupon_code']) {
+                 $('.discount').hide();
+            }
+            // $('.discount').show();
+
+
             var price;
 
             if (!this.isCalculated()) {
