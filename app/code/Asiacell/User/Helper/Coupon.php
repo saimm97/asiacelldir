@@ -40,7 +40,7 @@ class Coupon extends \Magento\Framework\App\Helper\AbstractHelper
         $coupon['start'] = $validFrom;
         $coupon['end'] = $validTo;
         $coupon['max_redemptions'] = 1;
-        $coupon['discount_type'] ='cart_fixed';
+        $coupon['discount_type'] ='by_percent';
         $coupon['discount_amount'] = $discount_amount;
         $coupon['redemptions'] = 1;
         $coupon['code'] = $voucher_code;
