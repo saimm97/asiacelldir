@@ -48,10 +48,9 @@ class CheckCartSaveBefore implements ObserverInterface
                 }
             }
             if (!$checkNormalProduct) {
-                $quote = $this->checkoutSession->getQuote();
-                $this->couponConfiguration->removeCoupon($this->checkoutSession->getQuote());
-                $this->checkoutSession->getQuote()->collectTotals()->save();
-                $this->messageManager->addSuccessMessage(__('Voucher is removed.'));
+                  $quote->setTotalsCollectedFlag(false);
+                  $this->couponConfiguration->removeCoupon($quote);
+                  $quote->collectTotals()->save();
 //                $CustomRedirectionUrl = $this->_url->getUrl('/checkout/cart');
 //                $this->_redirect->setRedirect($CustomRedirectionUrl);
 
