@@ -2,11 +2,11 @@
 
 namespace Asiacell\GeneralConfig\Helper;
 
-use Magento\Framework\App\Helper\AbstractHelper;
-use Magento\Framework\App\Helper\Context;
+use Magento\Catalog\Model\CategoryFactory;
 use Magento\Catalog\Model\ProductRepository;
 use Magento\Checkout\Model\Session as CheckoutSession;
-use Magento\Catalog\Model\CategoryFactory;
+use Magento\Framework\App\Helper\AbstractHelper;
+use Magento\Framework\App\Helper\Context;
 
 class GoogleAnalyticHelper extends AbstractHelper
 {
@@ -33,51 +33,59 @@ class GoogleAnalyticHelper extends AbstractHelper
         ProductRepository $productRepository,
         CheckoutSession $checkoutSession,
         CategoryFactory   $categoryFactory
-    )
-    {
+    ) {
         parent::__construct($context);
         $this->productRepository = $productRepository;
         $this->quote = $checkoutSession->getQuote();
         $this->categoryFactory = $categoryFactory;
     }
 
-    public function getCurrency(){
-        return 'USD helper';
+    public function getCurrency()
+    {
+        return 'IQD';
     }
 
-    public function getTotals(){
-        return $this->quote->getData('grand_totals');
+    public function getTotals()
+    {
+        return $this->quote->getData('grand_total');
     }
 
-    public function getItemsCount(){
+    public function getItemsCount()
+    {
         return $this->quote->getVisibleItems();
     }
 
-    public function getItemName($item){
+    public function getItemName($item)
+    {
         return $item->getName();
     }
 
-    public function getItemId($item){
+    public function getItemId($item)
+    {
         return $item->getId();
     }
 
-    public function getItemPrice($item){
+    public function getItemPrice($item)
+    {
         return $item->getPrice();
     }
 
-    public function getItemBrand($item){
+    public function getItemBrand($item)
+    {
         $product = $item->getProduct();
         $product = $this->productRepository->get($product->getSku());
-        $optionText = ''; $attr = $product->getResource()->getAttribute('brand');
+        $optionText = '';
+        $attr = $product->getResource()->getAttribute('brand');
         if ($attr) {
             $optionText = $attr->getSource()->getOptionText($product->getBrand());
             return $optionText;
-        }else{
+        } else {
             return 'undefined';
         }
     }
 
-    public function getItemCategories($item){
+    public function getItemCategories($item)
+    {
         $categoryNames = [];
         $product = $item->getProduct();
         $categoryIds = $product->getCategoryIds();
@@ -90,28 +98,69 @@ class GoogleAnalyticHelper extends AbstractHelper
         return $categoryNames;
     }
 
-    public function isConfigurable($item){
+    public function isConfigurable($item)
+    {
         $product = $item->getProduct();
-        if($product->getData('type_id')=='configurable') {
+        if ($product->getData('type_id')=='configurable') {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
 
-    public function getItemVariant($item){
-        if($this->isConfigurable($item)){
+    public function getItemVariant($item)
+    {
+        if ($this->isConfigurable($item)) {
             return $item->getSku();
-        }else{
+        } else {
             return 'undefined';
         }
     }
 
-    public function getItemQuantity($item){
+    public function getItemQuantity($item)
+    {
         return $item->getQty();
     }
+    public function getAnalyticsData()
+    {
+        $items = [];
 
-    public function getItemListName($item){
+        foreach ($this->quote->getAllVisibleItems() as $count => $item) {
+            $itemData = [
+                'item_name' => $this->getItemName($item),
+                'item_id' => $this->getItemId($item),
+                'price' => $this->getItemPrice($item),
+                'item_brand' => $this->getItemBrand($item) ?: "undefined",
+                'item_category' => 'undefined',
+                'item_category2' => 'undefined',
+                'item_category3' => 'undefined',
+                'item_category4' => 'undefined',
+                'item_category5' => 'undefined',
+                'item_variant' => $this->getItemVariant($item),
+                'quantity' => $this->getItemQuantity($item),
+                'item_list_name' => $this->getItemListName($item),
+                'item_list_id' => $this->getItemListId($item),
+                'index' => $count // Assuming $count starts from 0
+            ];
+            $categoryNames = $this->getItemCategories($item);
+            foreach ($categoryNames as $index => $categoryName) {
+                if ($index == 0) {
+                    $itemData["item_category"] = $categoryName;
+                } else {
+                    $itemData["item_category" . ($index + 1)] = $categoryName;
+                }
+            }
+
+
+            $items[] = $itemData;
+        }
+
+        return $items; // Return the encoded items array
+    }
+
+
+    public function getItemListName($item)
+    {
         $product = $item->getProduct();
         $categoryCollection = $product->getCategoryCollection();
         $categoryCollection->addAttributeToSelect('name');
@@ -119,7 +168,8 @@ class GoogleAnalyticHelper extends AbstractHelper
         return $parentCategory->getName();
     }
 
-    public function getItemListId($item){
+    public function getItemListId($item)
+    {
         $product = $item->getProduct();
         $categoryCollection = $product->getCategoryCollection();
         $categoryCollection->addAttributeToSelect('name');
@@ -127,5 +177,4 @@ class GoogleAnalyticHelper extends AbstractHelper
         $parentCategoryId = $parentCategory->getId();
         return $parentCategoryId;
     }
-
 }
