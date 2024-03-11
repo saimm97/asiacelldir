@@ -33,8 +33,12 @@ class Coupon extends \Magento\Framework\App\Helper\AbstractHelper
      * @param float $discount_amount
      * @param string $voucher_code
      */
-    public function createCoupon($name, $desc, $validFrom, $validTo,$discount_amount,$voucher_code)
+    public function createCoupon($name, $desc, $validFrom, $validTo, $discount_amount, $voucher_code)
     {
+        $validTo = date_create($validTo);
+        $validTo = date_format($validTo, 'Y-m-d');
+        $validFrom = date_create($validFrom);
+        $validFrom = date_format($validFrom, 'Y-m-d');
         $coupon['name'] = $name;
         $coupon['desc'] = $desc;
         $coupon['start'] = $validFrom;
@@ -58,7 +62,7 @@ class Coupon extends \Magento\Framework\App\Helper\AbstractHelper
             ->setWebsiteIds(['1'])
             ->setCouponType(2)
             ->setCouponCode($coupon['code'])
-            ->setUsesPerCoupon(null);
+            ->setUsesPerCoupon(1);
         $this->shoppingCartPriceRule->save();
     }
     /**
@@ -82,7 +86,7 @@ class Coupon extends \Magento\Framework\App\Helper\AbstractHelper
         $coupon = $this->couponFactory->create();
         $coupon->load($voucherCode, 'code');
         $ruleDelete = false;
-        if($coupon->getData() != null) {
+        if ($coupon->getData() != null) {
             try {
                 $ruleDelete = $this->ruleRepository->deleteById($coupon->getRuleId());
             } catch (Exception $e) {
