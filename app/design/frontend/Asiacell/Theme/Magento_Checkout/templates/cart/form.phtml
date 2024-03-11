@@ -8,8 +8,11 @@
 
 /**  @var $block \Magento\Checkout\Block\Cart\Grid */
 ?>
-<?php $mergedCells = ($this->helper(Magento\Tax\Helper\Data::class)->displayCartBothPrices() ? 2 : 1); ?>
-<?= $block->getChildHtml('form_before') ?>
+<?php $mergedCells = ($this->helper(Magento\Tax\Helper\Data::class)->displayCartBothPrices() ? 2 : 1);
+      $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+      $googleAnalyticHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
+?>
+<?= $block->getChildHtml('form_before'); ?>
 <form action="<?= $block->escapeUrl($block->getUrl('checkout/cart/updatePost')) ?>"
           method="post"
           id="form-validate"
@@ -121,6 +124,31 @@
                     }
                 });
             }
+
+            window.dataLayer = window.dataLayer || [];
+            dataLayer.push({
+                'event': 'begin_checkout',
+                'ecommerce': {
+                    'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
+                    'value': '<<transaction revenue>>',
+                    'items': [{
+                        'item_name': '<<item name>>',
+                        'item_id': '<<item id>>',
+                        'price': '<<item price>>',
+                        'item_brand': '<<item brand>>',
+                        'item_category': '<<item category>>',
+                        'item_category2': '<<item category 2>>',
+                        'item_category3': '<<item category 3>>',
+                        'item_category4': '<<item category 4>>',
+                        'item_category5': '<<item category 5>>',
+                        'item_variant': '<<item variant>>',
+                        'quantity': '<<item quantity>>',
+                        'item_list_name': '<<item list name>>',
+                        'item_list_id': '<<item list id>>',
+                        'index': '<<item position>>'
+                    }]
+                }
+            });
         });
     });
 
@@ -133,6 +161,6 @@
     }
 }
 
-</script> 
+</script>
 
 
