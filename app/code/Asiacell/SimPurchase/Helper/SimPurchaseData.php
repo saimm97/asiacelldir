@@ -36,6 +36,8 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     const SEARCH_NUMBER_CHARGING_FEE_API_URL = 'discovery_api/search_available_numbers_settings/charging_fee_api_url';
     const SEARCH_NUMBER_CHARGING_FEE_OPERATION_NAME = 'discovery_api/search_available_numbers_settings/operation_name';
     const SEARCH_NUMBER_CHARGING_FEE_PRODUCT_ID = 'discovery_api/search_available_numbers_settings/product_id';
+    const SEARCH_NUMBER_CHARGING_FEE_REGULAR_CLASS_IDS = 'discovery_api/search_available_numbers_settings/sim_class_ids_of_regular_class';
+    const SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID_FOR_REGULAR_CLASS = 'discovery_api/search_available_numbers_settings/ch_channel_id_of_regular_class';
     const SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID = 'discovery_api/search_available_numbers_settings/ch_channel_id';
 
     // Lock-UnLock Configuration
@@ -267,6 +269,34 @@ class SimPurchaseData extends \Magento\Framework\App\Helper\AbstractHelper
     {
         return $this->scopeConfig->getValue(
             self::SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+    
+    /**
+     * Return comma separated sim class ids of regular class
+     * 
+     * @return string
+     */
+    public function getChargingFeeRegularClassSimIds()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_REGULAR_CLASS_IDS,
+            ScopeInterface::SCOPE_STORE,
+            $this->storeManager->getStore()->getId()
+        );
+    }
+
+    /**
+     * Return chargin fee api channel id for regular class
+     * 
+     * @return number
+     */
+    public function getChargingFeeChannelIdForRegularClass()
+    {
+        return $this->scopeConfig->getValue(
+            self::SEARCH_NUMBER_CHARGING_FEE_CHANNEL_ID_FOR_REGULAR_CLASS,
             ScopeInterface::SCOPE_STORE,
             $this->storeManager->getStore()->getId()
         );

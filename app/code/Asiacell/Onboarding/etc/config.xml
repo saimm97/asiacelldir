@@ -17,6 +17,8 @@
                 <charging_fee_api_url>/v1/apigee/services/ocservices</charging_fee_api_url>
                 <operation_name>getChargingFee</operation_name>
                 <product_id>8</product_id>
+                <sim_class_ids_of_regular_class>6,8</sim_class_ids_of_regular_class>
+                <ch_channel_id_of_regular_class>8</ch_channel_id_of_regular_class>
                 <ch_channel_id>19</ch_channel_id>
             </search_available_numbers_settings>
             <lock_unlock_number_settings>
