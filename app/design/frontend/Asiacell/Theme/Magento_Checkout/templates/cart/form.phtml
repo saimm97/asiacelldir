@@ -82,6 +82,15 @@
         'use strict';
         $(document).ready(function() {
             if(typeof dataLayer !== 'undefined') {
+                window.dataLayer = window.dataLayer || [];
+                dataLayer.push({
+                    'event': 'begin_checkout',
+                    'ecommerce': {
+                        'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
+                        'value': <?= $googleAnalyticHelper->getTotals() ?>,
+                        "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+                    }
+                });
                 $(document).on('click',".action-delete",function(e)
                 {
                     if($(".hidden_product_details_cart").length){
@@ -136,18 +145,6 @@
         "Asiacell_User/js/updatecart": {}
     }
 }
-
-</script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    dataLayer.push({
-        'event': 'begin_checkout',
-        'ecommerce': {
-            'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
-            'value': '<?= $googleAnalyticHelper->getTotals(); ?>',
-            "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
-        }
-    });
 
 </script>
 
