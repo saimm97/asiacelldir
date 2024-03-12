@@ -75,8 +75,16 @@
                     <label>Charging Fee Product Id</label>
                     <validate>validate-number</validate>
                 </field>
-                <field id="ch_channel_id" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
-                    <label>Charging Fee Channel Id</label>
+                <field id="sim_class_ids_of_regular_class" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Sim Class Ids of Regular Class Vanity Number</label>
+                    <comment>Add Sim Class Ids by comma separated for regular class channel Id.</comment>
+                </field>
+                <field id="ch_channel_id_of_regular_class" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Charging Fee Channel Id of Regular Class Vanity Number</label>
+                    <validate>validate-number</validate>
+                </field>
+                <field id="ch_channel_id" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Charging Fee Channel Id for Other Class</label>
                     <validate>validate-number</validate>
                 </field>
             </group>

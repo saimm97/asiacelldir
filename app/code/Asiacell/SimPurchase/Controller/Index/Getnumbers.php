@@ -218,9 +218,10 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
                     }';
                     $numberResponse = $this->_generalConfigHelper->callAPIRequest($searchNumberAPI, $api_request);
-                    //$this->saveLog("Number Response");
-                    //$this->saveLog($numberResponse);
+                    $this->saveLog("Number Response");
+                    $this->saveLog($numberResponse);
                     $responseDataDecoded = (array)json_decode($numberResponse);
+                    $this->saveLog($responseDataDecoded);
                     $result = (array)$responseDataDecoded['Result'];
                     $temp = (array)$result['s:Envelope'];
                     $temp2 = (array)$temp['s:Body']->BwfRQResponse->BwfRQResult;
@@ -233,6 +234,12 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                     $chargingFeeOperationName = $this->_simPurchaseHelperData->getSearchNumberChargingFeeOperationName();
                     $chargingFeeProductId = $this->_simPurchaseHelperData->getSearchNumberChargingFeeProductId();
                     $chargingFeeChannelId = $this->_simPurchaseHelperData->getSearchNumberChargingFeeChannelId();
+
+                    $regularSimClassIdsTemp = $this->_simPurchaseHelperData->getChargingFeeRegularClassSimIds();
+                    $regularSimClassIds = (explode(",", $regularSimClassIdsTemp));
+                    if (in_array($params['classid'], $regularSimClassIds)) {
+                        $chargingFeeChannelId = $this->_simPurchaseHelperData->getChargingFeeChannelIdForRegularClass();
+                    }
                     $chargingFeeOriginNodeType = $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId();
                     $charginFeeApiRequest = '{
                         "msisdn": "'.$msisdn.'",
