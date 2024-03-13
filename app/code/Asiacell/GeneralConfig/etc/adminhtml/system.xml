@@ -58,7 +58,18 @@
             <label>Simpurchase</label>
             <tab>asiacell</tab>
             <resource>Asiacell_GeneralConfig::simpurchase_tab</resource>
-            <group id="elite_sim" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <group id="prepaid_sim" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <label>Prepaid Sim Tab</label>
+                <field id="prepaid_sim_text" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Text for Prepaid Sim Tab</label>
+                </field>
+                <field id="prepaid_sim_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Prepaid Sim Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Sim Purchase > Prepaid Sim.</comment>
+                </field>
+            </group>
+            <group id="elite_sim" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                 <label>Elite Sim Tab</label>
                 <field id="elite_sim_text" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Text for Elite Sim Tab</label>
@@ -69,7 +80,7 @@
                     <comment>To find category id, go to Catalog > Category > Sim Purchase > Elite Postpaid Sim.</comment>
                 </field>
             </group>
-            <group id="yooz_sim" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <group id="yooz_sim" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                 <label>Yooz Sim Tab</label>
                 <field id="yooz_sim_text" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Text for Yooz Sim Tab</label>
@@ -81,7 +92,7 @@
                     <comment>To find category id, go to Catalog > Category > Sim Purchase > Yooz Sim.</comment>
                 </field>
             </group>
-            <group id="sim_swap" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <group id="sim_swap" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                 <label>Sim Swap Tab</label>
                 <field id="sim_swap_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Sim Swap Category Id</label>

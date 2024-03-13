@@ -218,8 +218,8 @@ class Getnumbers extends \Magento\Framework\App\Action\Action
                         "channelid": "'. $this->_simPurchaseHelperData->getSearchAvailableNumberChannelId() .'"
                     }';
                     $numberResponse = $this->_generalConfigHelper->callAPIRequest($searchNumberAPI, $api_request);
-                    $this->saveLog("Number Response");
-                    $this->saveLog($numberResponse);
+                    //$this->saveLog("Number Response");
+                    //$this->saveLog($numberResponse);
                     $responseDataDecoded = (array)json_decode($numberResponse);
                     $this->saveLog($responseDataDecoded);
                     $result = (array)$responseDataDecoded['Result'];
