@@ -32,6 +32,8 @@ class GeneralConfig extends AbstractHelper
     const ENVIRONMENT_MODE = 'asiacell_general_configuration/general_configuration/environment';
     const PRODUCTION_URL = 'asiacell_general_configuration/general_configuration/production_url';
     const SANDBOX_URL = 'asiacell_general_configuration/general_configuration/sandbox_url';
+    const PREPAID_SIM_TEXT = 'asiacell_simpurchase/prepaid_sim/prepaid_sim_text';
+    const PREPAID_SIM_CATEGORY_ID = 'asiacell_simpurchase/prepaid_sim/prepaid_sim_category_id';
     const ELITE_SIM_TEXT = 'asiacell_simpurchase/elite_sim/elite_sim_text';
     const ELITE_SIM_CATEGORY_ID = 'asiacell_simpurchase/elite_sim/elite_sim_category_id';
     const YOOZ_SIM_TEXT = 'asiacell_simpurchase/yooz_sim/yooz_sim_text';
@@ -350,6 +352,24 @@ class GeneralConfig extends AbstractHelper
         } else {
             return 'OTHER DEVICE';
         }
+    }
+
+    /**
+     * Return the text for Prepaid Sim Tab
+     * 
+     * @return string
+     */
+    public function getPrepaidSimText()
+    {
+        return $this->scopeConfig->getValue(self::PREPAID_SIM_TEXT, ScopeInterface::SCOPE_STORE);
+    }
+
+    /**
+     * Return the Elite Prepaid Sim Category Id
+     */
+    public function getPrepaidSimCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::PREPAID_SIM_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
 
     /**
