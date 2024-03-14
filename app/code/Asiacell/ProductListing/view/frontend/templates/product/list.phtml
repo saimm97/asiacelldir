@@ -227,5 +227,69 @@ $_helper = $block->getData('outputHelper');
         }
     }
     </script>
+    <script type="text/javascript">
+        require([
+            'jquery',
+            'mage/url'
+        ], function($, url) {
+            'use strict';
+
+            $(document).ready(function() {
+                function sendAjaxRequest(productId) {
+                    $.ajax({
+                        url: url.build('general/index/productclick'),
+                        type: 'POST',
+                        data: {
+                            id: productId
+                        },
+                        success: function(response) {
+                            response = JSON.parse(response);
+                            console.log(response['item_name']);
+                            if (typeof dataLayer !== 'undefined') {
+                                window.dataLayer = window.dataLayer || [];
+                                dataLayer.push({
+                                    'event': 'select_item',
+                                    'ecommerce': {
+                                        'currency': 'USD',
+                                        'items': [{
+                                            'item_name': response['item_name'],
+                                            'item_id': response['item_id'],
+                                            'price': response['price'],
+                                            'item_brand': response['item_brand'],
+                                            'item_category': response['item_category'],
+                                            'item_category2': response['item_category2'],
+                                            'item_category3': response['item_category3'],
+                                            'item_category4': response['item_category4'],
+                                            'item_category5': response['item_category5'],
+                                            'item_variant': response['item_variant'],
+                                            'quantity': response['quantity'],
+                                            'item_list_name': response['item_list_name'],
+                                            'item_list_id': response['item_list_id'],
+                                            'index': response['index']
+                                        }]
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error("Error:", error);
+                        }
+                    });
+                }
+
+                $(".product-item-link").click(function(event) {
+                    var productId = $(this).closest('.product-item-info').attr('id').split('_').pop();
+                    console.log('Product ID:', productId);
+                    sendAjaxRequest(productId);
+                });
+
+                $('.product-item-photo').click(function(event) {
+                    var productId = $(this).closest('.product-item-info').attr('id').split('_').pop();
+                    console.log('Product ID:', productId);
+                    sendAjaxRequest(productId);
+                });
+            });
+        });
+    </script>
 
 <?php endif; ?>

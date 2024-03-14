@@ -8,8 +8,10 @@
 
 /**  @var $block \Magento\Checkout\Block\Cart\Grid */
 ?>
-<?php $mergedCells = ($this->helper(Magento\Tax\Helper\Data::class)->displayCartBothPrices() ? 2 : 1); ?>
-<?= $block->getChildHtml('form_before') ?>
+<?php $mergedCells = ($this->helper(Magento\Tax\Helper\Data::class)->displayCartBothPrices() ? 2 : 1);
+$googleAnalyticHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
+?>
+<?= $block->getChildHtml('form_before'); ?>
 <form action="<?= $block->escapeUrl($block->getUrl('checkout/cart/updatePost')) ?>"
           method="post"
           id="form-validate"
@@ -74,11 +76,27 @@
 <script type="text/javascript">
     require([
         'jquery',
-        'mage/url'
-    ], function($, urlBuilder) {
+    ], function($) {
         'use strict';
         $(document).ready(function() {
             if(typeof dataLayer !== 'undefined') {
+                window.dataLayer = window.dataLayer || [];
+                dataLayer.push({
+                    'event': 'begin_checkout',
+                    'ecommerce': {
+                        'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
+                        'value': <?= $googleAnalyticHelper->getTotals() ?>,
+                        "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+                    }
+                });
+                dataLayer.push({
+                    'event': 'view_cart',
+                    'ecommerce': {
+                        'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
+                        'value': <?= $googleAnalyticHelper->getTotals() ?>,
+                        "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+                    }
+                });
                 $(document).on('click',".action-delete",function(e)
                 {
                     if($(".hidden_product_details_cart").length){
@@ -121,11 +139,11 @@
                     }
                 });
             }
+
         });
     });
 
 </script>
-
  <script type="text/x-magento-init">
 {
     "*": {
@@ -133,6 +151,7 @@
     }
 }
 
-</script> 
+</script>
+
 
 

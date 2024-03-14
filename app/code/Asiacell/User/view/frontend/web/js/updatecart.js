@@ -1,26 +1,26 @@
+var quantity = 0;
 define(['jquery','mage/url','mage/validation','mage/translate'], function ($, urlBuilder) {
     'use strict';
-
     return function () {
-            
             $(document).ready(function() {
-            $(".qty").on("change paste keyup", function(event) {    
+            $(".qty").on("change paste keyup", function(event) {
             event.preventDefault();
             var mainVal=$(this).closest('div').find('.itemvalue').val();
             var inputValue = $(this).val();
             if (inputValue != 0) {
-               //console.log(inputValue); 
+               //console.log(inputValue);
                     if (inputValue === mainVal) {
                         $(this).closest('div').find('.change_qty').css("display", "none");
                     } else {
                         $(this).closest('div').find('.change_qty').css("display", "block");
                     }
-            }      
+            }
             });
              $(document).on('click', ".decrement_qty", function(e) {
+                 quantity=0;
                 var oldVal = jQuery(this).parent().find("input").val();
                 var mainVal=$(this).closest('div').find('.itemvalue').val();
-                console.log(mainVal); 
+                console.log(mainVal);
                 if (parseFloat(oldVal) >= 2) {
                     var newVal = parseFloat(oldVal) - 1;
                     jQuery(this).parent().find("input").val(newVal);
@@ -35,9 +35,10 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
             });
 
             $(document).on('click', ".increment_qty", function(e) {
+                quantity =1;
                 var oldVal = jQuery(this).parent().find("input").val();
                 var mainVal=$(this).closest('div').find('.itemvalue').val();
-                console.log(mainVal); 
+                console.log(mainVal);
                 if (parseFloat(oldVal) >= 1) {
                     var newVal = parseFloat(oldVal) + 1;
                     jQuery(this).parent().find("input").val(newVal);
@@ -48,14 +49,14 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     } else {
                         $(this).closest('div').find('.change_qty').css("display", "block");
                     }
-                    
+
                 }
             });
             });
             var multi = $('#shopping-cart-table');
             $.each(multi,function () {
                 $('.change_qty').on('click', function(e) {
-                e.preventDefault(); 
+                e.preventDefault();
                 var qty = $(this).closest('div').find('.qty').val();
                 var itemid = $(this).closest('div').find('.itemid').val();
                 updateMinicart(qty,itemid);
@@ -64,10 +65,13 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
             });
             function updateMinicart(qty,itemid) {
                 ajax('user/ajax/cartUpdate', {
-                    item_id: itemid, 
-                    item_qty: qty 
+                    item_id: itemid,
+                    item_qty: qty
                 });
+
+
             }
+
             function ajax(url, data) {
                 $.extend(data, {
                     'form_key': $.mage.cookies.get('form_key')
@@ -80,14 +84,69 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     dataType: 'json',
                     context: this,
                 }).done(function (response) {
-                    //alert("cart items updated");
-                    $('body').trigger('processStop');   
-                    location.reload(true);
+                    if(quantity == 1) {
+
+                        updateDataLayer(data['item_id'],'add_to_cart')
+                    }
+                    else{
+                        updateDataLayer(data['item_id'],'remove_from_cart')
+                    }
                     })
                     .fail(function (error) {
                         console.log(JSON.stringify(error));
                     });
             }
+            function updateDataLayer(id,event)
+            {
+                $.ajax({
+                    url: urlBuilder.build('general/index/product'),
+                    type: 'POST',
+                    data: {
+                        id:id,
+                        quantity:1
+                    },
+                    success: function(response) {
+                        response = JSON.parse(response);
+                        console.log(response['item_name']);
+                        if(typeof dataLayer !== 'undefined') {
+                            window.dataLayer = window.dataLayer || [];
+                            dataLayer.push({
+                                'event': event,
+                                'ecommerce': {
+                                    'currency': 'USD',
+                                    'items': [{
+                                        'item_name': response['item_name'],
+                                        'item_id': response['item_id'],
+                                        'price': response['price'],
+                                        'item_brand': response['item_brand'],
+                                        'item_category': response['item_category'],
+                                        'item_category2': response['item_category2'],
+                                        'item_category3': response['item_category3'],
+                                        'item_category4': response['item_category4'],
+                                        'item_category5': response['item_category5'],
+                                        'item_variant': response['item_variant'],
+                                        'quantity': response['quantity'],
+                                        'item_list_name': response['item_list_name'],
+                                        'item_list_id': response['item_list_id'],
+                                        'index': response['index']
+                                    }]
+                                }
 
+                            });
+
+                        }
+                        $('body').trigger('processStop');
+                        location.reload(true);
+                    },
+                    error: function(xhr, status, error) {
+                        $('body').trigger('processStop');
+                        location.reload(true);
+
+                    }
+                });
+            }
+        $(document).on('click','.action-delete', function(event) {
+
+        });
     }
 })

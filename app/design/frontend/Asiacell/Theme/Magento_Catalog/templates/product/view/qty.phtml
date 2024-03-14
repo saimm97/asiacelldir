@@ -5,9 +5,31 @@
  */
 
 /** @var $block \Magento\Catalog\Block\Product\View */
+$googleAnalyticHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
 ?>
 <?php $_product = $block->getProduct(); ?>
 <?php if ($_product->isSaleable()) :?>
+    <script type="text/javascript">
+        require([
+            'jquery',
+        ], function($) {
+            'use strict';
+            $(document).ready(function() {
+                if(typeof dataLayer !== 'undefined') {
+                    window.dataLayer = window.dataLayer || [];
+                    dataLayer.push({
+                        'event': 'view_item',
+                        'ecommerce': {
+                            'currency': "<?= $googleAnalyticHelper->getCurrency(); ?>",
+                            "items": <?= json_encode($googleAnalyticHelper->getDetailPagePayload($_product), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+                        }
+                    });
+                }
+
+            });
+        });
+
+    </script>
 <div class="box-tocart">
     <div class="fieldset">
         <?php if ($block->shouldRenderQuantity()): ?>
