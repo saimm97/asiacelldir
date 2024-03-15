@@ -97,6 +97,16 @@ class GoogleAnalyticHelper extends AbstractHelper
 
         return $categoryNames;
     }
+    public function getProductCategories($product)
+    {
+        $categoryIds = $product->getCategoryIds();
+        foreach ($categoryIds as $categoryId) {
+            $category = $this->categoryFactory->create()->load($categoryId);
+            $categoryNames[] = $category->getName();
+        }
+
+        return $categoryNames;
+    }
 
     public function isConfigurable($item)
     {
@@ -140,7 +150,7 @@ class GoogleAnalyticHelper extends AbstractHelper
                 'quantity' => $this->getItemQuantity($item),
                 'item_list_name' => $this->getItemListName($item),
                 'item_list_id' => $this->getItemListId($item),
-                'index' => $count // Assuming $count starts from 0
+                'index' => $count
             ];
             $categoryNames = $this->getItemCategories($item);
             foreach ($categoryNames as $index => $categoryName) {
@@ -154,7 +164,7 @@ class GoogleAnalyticHelper extends AbstractHelper
             $items[] = $itemData;
         }
 
-        return $items; // Return the encoded items array
+        return $items;
     }
     public function getProuctFromQuote($id)
     {
@@ -183,8 +193,7 @@ class GoogleAnalyticHelper extends AbstractHelper
     {
         if ($quantity!=1) {
             $item= $this->getProuctFromQuote($id);
-        }
-        else{
+        } else {
             $item = $this->getItemFromQuote($id);
         }
         $itemData = [
@@ -224,24 +233,18 @@ class GoogleAnalyticHelper extends AbstractHelper
         $categoryCollection = $product->getCategoryCollection();
         $categoryCollection->addAttributeToSelect('name');
         $parentCategory = $categoryCollection->getLastItem();
-        $categoryIds = $product->getCategoryIds();
-        foreach ($categoryIds as $categoryId) {
-            $category = $this->categoryFactory->create()->load($categoryId);
-            $categoryNames[] = $category->getName();
-        }
-        $productTypeInstance = $product->getTypeInstance();
-        $childProducts = $productTypeInstance->getUsedProducts($product);
+        $categoryNames = $this->getProductCategories();
         $items = [
             'item_name' =>$product->getName(),
             'item_id' => $product->getId(),
-            'price' => floatval($childProducts[0]->getPrice()),
+            'price' => floatval($product->getPrice()),
             'item_brand' => $optionText ?: 'undefined',
             'item_category' => 'undefined',
             'item_category2' => 'undefined',
             'item_category3' => 'undefined',
             'item_category4' => 'undefined',
             'item_category5' => 'undefined',
-            'item_variant' => $childProducts[0]->getSku(),
+            'item_variant' =>'undefined',
             'item_list_name' =>  $parentCategory->getName(),
             'item_list_id' => $parentCategory->getID(),
             'index' => 'undefined',
@@ -275,39 +278,39 @@ class GoogleAnalyticHelper extends AbstractHelper
         $parentCategoryId = $parentCategory->getId();
         return $parentCategoryId;
     }
-    public function getDetailPagePayload($product)
+    public function getProductBrand($product)
     {
-        $product = $this->productRepository->get($product->getSku());
-        $optionText = '';
         $attr = $product->getResource()->getAttribute('brand');
         if ($attr) {
             $optionText = $attr->getSource()->getOptionText($product->getBrand());
+            return $optionText;
         }
+        return 'undefined';
+    }
+    public function getDetailPagePayload($product)
+    {
+        $product = $this->productRepository->get($product->getSku());
+        $optionText = $this->getProductBrand($product);
         $categoryCollection = $product->getCategoryCollection();
         $categoryCollection->addAttributeToSelect('name');
         $parentCategory = $categoryCollection->getLastItem();
-        $categoryIds = $product->getCategoryIds();
-        foreach ($categoryIds as $categoryId) {
-            $category = $this->categoryFactory->create()->load($categoryId);
-            $categoryNames[] = $category->getName();
-        }
-        $productTypeInstance = $product->getTypeInstance();
-        $childProducts = $productTypeInstance->getUsedProducts($product);
+        $categoryNames = $this->getProductCategories($product);
+
         $items = [
-                'item_name' =>$product->getName(),
-                'item_id' => $product->getId(),
-                'price' => floatval($childProducts[0]->getPrice()),
-                'item_brand' => $optionText ?: 'undefined',
-                'item_category' => 'undefined',
-                'item_category2' => 'undefined',
-                'item_category3' => 'undefined',
-                'item_category4' => 'undefined',
-                'item_category5' => 'undefined',
-                'item_variant' => $childProducts[0]->getSku(),
-                'item_list_name' =>  $parentCategory->getName(),
-                'item_list_id' => $parentCategory->getID(),
-                'index' => 'undefined',
-    ];
+            'item_name' =>$product->getName(),
+            'item_id' => $product->getId(),
+            'price' => $product->getPrice(),
+            'item_brand' => $optionText ?: 'undefined',
+            'item_category' => 'undefined',
+            'item_category2' => 'undefined',
+            'item_category3' => 'undefined',
+            'item_category4' => 'undefined',
+            'item_category5' => 'undefined',
+            'item_variant' => 'undefined',
+            'item_list_name' =>  $parentCategory->getName(),
+            'item_list_id' => $parentCategory->getID(),
+            'index' => 'undefined',
+        ];
         foreach ($categoryNames as $index => $categoryName) {
             if ($index == 0) {
                 $items["item_category"] = $categoryName;
@@ -317,5 +320,87 @@ class GoogleAnalyticHelper extends AbstractHelper
         }
 
         return $items;
+    }
+    public function getOrderData($id)
+    {
+        $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+        $order = $objectManager->create('\Magento\Sales\Model\OrderRepository')->get($id);
+        $count = 0;
+        $processedNames = [];
+        $items = [];
+        foreach ($order->getAllItems() as $item) {
+            if ($item->getPrice() != 0) {
+                $name = $item->getName();
+                if (!in_array($name, $processedNames)) {
+                    $processedNames[] = $name;
+                    $itemData = [
+                        'item_name' => $item->getName(),
+                        'item_id' => $item->getID(),
+                        'price' => $item->getPrice(),
+                        'item_brand' => $this->getItemBrand($item) ? $this->getItemBrand($item) : 'undefined',
+                        'item_category' => 'undefined',
+                        'item_category2' => 'undefined',
+                        'item_category3' => 'undefined',
+                        'item_category4' => 'undefined',
+                        'item_category5' => 'undefined',
+                        'item_variant'=>'undefined',
+                        'quantity' => $item->getQtyOrdered(),
+                        'item_list_name' => $this->getItemListName($item),
+                        'item_list_id' => $this->getItemListId($item),
+                        'index' => $count
+                    ];
+                    $count = $count + 1;
+                    if ($item->getProductType() === 'configurable') {
+                        $itemData["item_variant"] = $item->getSku();
+                    }
+                    $categoryNames = $this->getItemCategories($item);
+                    foreach ($categoryNames as $index => $categoryName) {
+                        if ($index == 0) {
+                            $itemData["item_category"] = $categoryName;
+                        } else {
+                            $itemData["item_category" . ($index + 1)] = $categoryName;
+                        }
+                    }
+
+                    $items[] = $itemData;
+                }
+            }
+        }
+
+        return $items;
+    }
+    public function getProductData($productIds)
+    {
+        $productsData = [];
+        foreach ($productIds as $productId) {
+            $product = $this->productRepository->getById($productId);
+            if ($product->getTypeId() == 'configurable') {
+                $price = $product->getPriceInfo()->getPrice('final_price')->getValue();
+            } else {
+                $price = $product->getPrice();
+            }
+            $categoryNames = $this->getProductCategories($product);
+            $productData = [
+                'item_name' => $product->getName(),
+                'item_id' => $product->getId(),
+                'price' => floatval($price),
+                'item_brand' => $this->getProductBrand($product) ? $this->getProductBrand($product) : 'undefined',
+                'item_category' => 'undefined',
+                'item_category2' => 'undefined',
+                'item_category3' => 'undefined',
+                'item_category4' => 'undefined',
+                'item_category5' => 'undefined',
+                'index' => count($productsData) + 1
+            ];
+            foreach ($categoryNames as $index => $categoryName) {
+                if ($index == 0) {
+                    $productData["item_category"] = $categoryName;
+                } else {
+                    $productData["item_category" . ($index + 1)] = $categoryName;
+                }
+            }
+            $productsData[] = $productData;
+        }
+        return $productsData;
     }
 }
