@@ -85,11 +85,15 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     context: this,
                 }).done(function (response) {
                     if(quantity == 1) {
-
                         updateDataLayer(data['item_id'],'add_to_cart')
+                        $('body').trigger('processStop');
+                        location.reload(true);
+
                     }
                     else{
                         updateDataLayer(data['item_id'],'remove_from_cart')
+                        $('body').trigger('processStop');
+                        location.reload(true);
                     }
                     })
                     .fail(function (error) {
@@ -97,8 +101,7 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     });
             }
             function updateDataLayer(id,event)
-            {
-                $.ajax({
+            {$.ajax({
                     url: urlBuilder.build('general/index/product'),
                     type: 'POST',
                     data: {
@@ -107,7 +110,6 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     },
                     success: function(response) {
                         response = JSON.parse(response);
-                        console.log(response['item_name']);
                         if(typeof dataLayer !== 'undefined') {
                             window.dataLayer = window.dataLayer || [];
                             dataLayer.push({
@@ -133,19 +135,15 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                                 }
 
                             });
-
                         }
-                        $('body').trigger('processStop');
-                        location.reload(true);
                     },
                     error: function(xhr, status, error) {
-                        $('body').trigger('processStop');
-                        location.reload(true);
-
                     }
                 });
             }
-        $(document).on('click','.action-delete', function(event) {
+        $(document).on('click','a.action-delete', function(event) {
+             var postData = $(this).data('post');
+             updateDataLayer(postData['data']['id'],'remove_from_cart')
 
         });
     }

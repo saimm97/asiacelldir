@@ -23,7 +23,7 @@ $_productCollection = $block->getLoadedProductCollection();
 $storeManager = $objectManager->get(\Magento\Store\Model\StoreManagerInterface::class);
 $mediaUrl = $storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
 $sticerUrl= $mediaUrl."catalog/sticker.jpg";
-
+$googleAnalyticHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
 /** @var \Magento\Catalog\Helper\Output $_helper */
 $_helper = $block->getData('outputHelper');
 ?>
@@ -68,7 +68,9 @@ $_helper = $block->getData('outputHelper');
             <?php /** @var $_product \Magento\Catalog\Model\Product */ ?>
  <?php foreach ($_productCollection as $_product):
          ?>
-
+     <?php  $productId = $_product->getID();
+     $productIds[] = $productId;
+     ?>
             <li class="item product product-item">
                 <?php
                 if ($_product->getData()['sku'] == 'online-payment-recharge') {
@@ -233,7 +235,6 @@ $_helper = $block->getData('outputHelper');
             'mage/url'
         ], function($, url) {
             'use strict';
-
             $(document).ready(function() {
                 function sendAjaxRequest(productId) {
                     $.ajax({
@@ -276,8 +277,16 @@ $_helper = $block->getData('outputHelper');
                         }
                     });
                 }
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event' : 'view_item_list',
+                    'ecommerce': {
+                    'currency': 'USD',
+                    'items': <?= json_encode($googleAnalyticHelper->getProductData($productIds), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+                }
+                });
 
-                $(".product-item-link").click(function(event) {
+    $(".product-item-link").click(function(event) {
                     var productId = $(this).closest('.product-item-info').attr('id').split('_').pop();
                     console.log('Product ID:', productId);
                     sendAjaxRequest(productId);
@@ -288,6 +297,7 @@ $_helper = $block->getData('outputHelper');
                     console.log('Product ID:', productId);
                     sendAjaxRequest(productId);
                 });
+
             });
         });
     </script>

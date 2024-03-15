@@ -14,6 +14,7 @@
     $simFullPrice = 0;
     $isNonTelecomProduct = false;
     $simProductName = '';
+    $googleAnalyticHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
 ?>
 <div class="orderrecived">
     <div class="row d-flex flex-wrap mx-auto col-12 col-md-8 col-xl-8 justify-content-between">
@@ -387,4 +388,22 @@
             });
         }
     );
+</script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({
+        'event': 'purchase',
+        'ecommerce': {
+            'currency': 'USD',
+            'transaction_id': '<?=$order->getIncrementId();?>',
+            'affiliation': 'undefined',
+            'value': <?=$order->getGrandTotal()?>,
+            'tax': '<?=$order->getData('base_tax_amount');?>',
+            'shipping': '<?=$order->getData()['shipping_amount'];?>',
+            'coupon': '<?= $order->getCouponCode() ? $order->getCouponCode() : 'undefined'; ?>',
+            'shipping_method': '<?=$order->getData()['shipping_description'];?>',
+            'payment_method': '<?= $order->getPayment()->getAdditionalInformation('method_title'); ?>',
+            'items': <?= json_encode($googleAnalyticHelper->getOrderData($order->getIncrementId()), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+        }
+    });
 </script>

@@ -233,7 +233,7 @@ class GoogleAnalyticHelper extends AbstractHelper
         $categoryCollection = $product->getCategoryCollection();
         $categoryCollection->addAttributeToSelect('name');
         $parentCategory = $categoryCollection->getLastItem();
-        $categoryNames = $this->getProductCategories();
+        $categoryNames = $this->getProductCategories($product);
         $items = [
             'item_name' =>$product->getName(),
             'item_id' => $product->getId(),
@@ -336,7 +336,7 @@ class GoogleAnalyticHelper extends AbstractHelper
                     $itemData = [
                         'item_name' => $item->getName(),
                         'item_id' => $item->getID(),
-                        'price' => $item->getPrice(),
+                        'price' => floatval($item->getPrice()),
                         'item_brand' => $this->getItemBrand($item) ? $this->getItemBrand($item) : 'undefined',
                         'item_category' => 'undefined',
                         'item_category2' => 'undefined',
