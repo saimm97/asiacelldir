@@ -47,7 +47,6 @@ require([
             sendDataLayer(dataProductId,productName,productSku,productPriceAmount,categoryName);
             })
         $("form[data-role='tocart-form']").submit(function(e) {
-            debugger;
             var productName = $(this).closest('.product-item-info').find('.product-item-link').text().trim();
             var productSku = $(this).data('product-sku');
             var dataProductId = $(this).closest('.product-item-info').find('.price-box').attr('data-product-id');
