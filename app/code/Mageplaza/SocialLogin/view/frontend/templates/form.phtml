@@ -1,0 +1,67 @@
+<?php
+    $baseUrl = $this->getBaseUrl();
+    $customerEmail = $block->getLayout()->createBlock('Mageplaza\SocialLogin\Block\Form')->getCustomerEmail();
+?>
+<div id="social-media-popup-modal" style="display: none;">
+    <form id="social-media-form-validate" class="social-media-form" data-mage-init='{"validation":{}}'>
+        <fieldset class="fieldset social-media-login">
+            <div class="title-txt"><?php echo $block->escapeHtml(__('Account Information Update')) ?></div>
+            <div class="field mobile_number required">
+                <label class="labels d-block" for="mobile_number">
+                    <span id="login-label"><?php echo $block->escapeHtml(__('Mobile Number')) ?></span>
+                </label>
+                <div class="controls d-block">
+                    <input type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" name="mobile_number" id="mobile_number" maxlength="10" placeholder='<?php echo $block->escapeHtml(__('Enter Mobile Number')) ?>' value="" class="input-text required no-whitespace" title='<?php echo $block->escapeHtml(__('Enter Mobile Number')) ?>' data-validate="{required:true}" />
+                </div>
+                <label class="text-nowrap number-hint"><?= $block->escapeHtmlAttr(__('Please enter a number like this 7xxxxxx')); ?></label>
+                <p class='mobile-format-error error message'><?= __("Digits Allowed Only") ?></p>
+                <p class='mobile-length-error error message'><?= __("Mobile Number Digits Length should be 10") ?></p>
+                <p class='zero-beginning-error error message'><?= __("Zero not allowed in the beginning") ?></p>
+                <p class='existing-customer-error'></p>
+            </div>
+        </fieldset>
+        <div class="actions-toolbar otp-send">
+        </div>
+    </form>
+
+    <!-- OTP form starts -->
+    <div class="social-media-login-mobile-verification" id="otp_wrap">
+        <div class="mb-set mbs-1">
+            <h2 class="modal-title"><?php echo $block->escapeHtml(__('Verification PIN sent to :')) ?></h2>
+            <p id="optsendnumber">
+                <span class="user_number"></span>
+                <a class="change_number" href="#"><?php echo $block->escapeHtml(__('Change Number')); ?></a>
+            </p>
+        </div>
+        <div class="mb-set mbs-2">
+            <div class="field-set otp-fields-box">
+                <h3 class="enter-pin-title text-nowrap"><?php echo $block->escapeHtml(__('Enter the PIN:')) ?></h3>
+                <input type="tel"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs1">
+                <input type="tel"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs2">
+                <input type="tel"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs3">
+                <input type="tel"  maxlength="1" oninput="this.value=this.value.replace(/[^0-9]/g,'');" class="myinputs" id="myinputs4">
+                <input type="hidden" value="0" id="is_otp_expired" />
+            </div>
+            <div id="otpmessages" style="float: left;"></div>
+            <div class="field-set otp-resend-box">
+                <p class="help-tip">
+                    <a href="javascript:void(0);" class="resend_otps"><?php echo $block->escapeHtml(__('Resend PIN')) ?></a>
+                    <span class="otp-time" id="otp_timers">00:60</span>
+                </p>
+            </div>
+            <button type="button" class="verify_otp"><?php echo $block->escapeHtml(__('VERIFY')) ?></button>
+        </div>
+    </div>
+    <!-- OTP form Ends -->
+</div>
+
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Mageplaza_SocialLogin/js/formdata": {
+                "baseurl":"<?php echo $baseUrl; ?>",
+                "customerEmail":"<?php echo $customerEmail; ?>"
+            }
+        }
+    }
+</script>
