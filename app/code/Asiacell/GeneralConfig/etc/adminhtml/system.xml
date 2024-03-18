@@ -133,6 +133,11 @@
                     <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
                     <comment>To find category id, go to Catalog > Category > Asiamall > Super Market.</comment>
                 </field>
+                <field id="home_appliances_category_id" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Home Appliances Category Id</label>
+                    <validate>required-entry validate-number validate-digits validate-not-negative-number</validate>
+                    <comment>To find category id, go to Catalog > Category > Asiamall > Home Appliances.</comment>
+                </field>
             </group>
         </section>
         <section id="asiacell_voucher_configuration" translate="label" sortOrder="171" showInDefault="1" showInWebsite="1" showInStore="1">

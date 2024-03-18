@@ -50,6 +50,8 @@ class GeneralConfig extends AbstractHelper
 
     const SUPER_MARKET_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/super_market_category_id';
 
+    const HOME_APPLIANCES_CATEGORY_ID  = 'asiacell_menu_configuration/menu_settings/home_appliances_category_id';
+
     const VOUCHER_VALIDATE_API  = 'asiacell_voucher_configuration/voucher_settings/voucher_validate_api';
 
     const VOUCHER_BURN_API  = 'asiacell_voucher_configuration/voucher_settings/voucher_burn_api';
@@ -356,7 +358,7 @@ class GeneralConfig extends AbstractHelper
 
     /**
      * Return the text for Prepaid Sim Tab
-     * 
+     *
      * @return string
      */
     public function getPrepaidSimText()
@@ -451,6 +453,15 @@ class GeneralConfig extends AbstractHelper
     {
         return $this->scopeConfig->getValue(self::SUPER_MARKET_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
     }
+
+    /**
+     * Return the Home Appliances Category Id
+     */
+    public function getHomeAppliancesCategoryId()
+    {
+        return $this->scopeConfig->getValue(self::HOME_APPLIANCES_CATEGORY_ID, ScopeConfigInterface::SCOPE_TYPE_DEFAULT);
+    }
+
 
     /**
      * Return the Voucher validate API
