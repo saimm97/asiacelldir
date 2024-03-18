@@ -21,7 +21,7 @@
         <!--<move element="product.info.price" destination="product.info.options.wrapper.bottom" before="product.info.addtocart"/>-->
         <!-- <move element="product.price.final" destination="product.info.addtocart" after="-" /> -->
         <referenceBlock name="product.info.review" remove="true" />
-        <referenceBlock name="product.info.addto" remove="true" />
+        <referenceBlock name="product.info.addto" remove="false" />
         <referenceBlock name="reviews.tab" remove="true" />
         <referenceBlock name="view.addto.compare" remove="true" />
         <referenceBlock name="product.info.sku" remove="true" />
