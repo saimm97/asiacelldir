@@ -12,6 +12,7 @@ $mapshipping = $block->getLayout()->createBlock("Magento\Framework\View\Element\
 $mapbilling = $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")->setTemplate("Magento_Checkout::map-billing.phtml")->toHtml();
 $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $storeId = $objectManager->get(\Magento\Store\Model\StoreManagerInterface::class)->getStore()->getId();;
+$googleAnalyticHelper = $this->helper(\Asiacell\GeneralConfig\Helper\GoogleAnalyticHelper::class);
 ?>
 <script type="text/javascript">
     var map_shipping = <?php echo json_encode($mapshipping); ?>;
@@ -76,6 +77,37 @@ script;
 			jQuery('html').attr('lang', 'ku');
 		}
 		console.log('Store ID '+StoreID);
+        window.addEventListener('hashchange', function() {
+            var currentUrl = window.location.href;
+            if (currentUrl.indexOf("payment") !== -1) {
+                if (typeof dataLayer !== 'undefined') {
+                    window.dataLayer = window.dataLayer || [];
+                    dataLayer.push({
+                        'event': 'add_payment_info',
+                        'ecommerce': {
+                            'currency': '<?= $googleAnalyticHelper->getCurrency(); ?>',
+                            'value': <?= $googleAnalyticHelper->getTotals() ?>,
+                            'shipping_method': window.checkoutConfig.selectedShippingMethod['method_title'],
+                            "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>
+                        }
+                    });
+                }
+            }
+            if(currentUrl.indexOf("shipping") !== -1) {
+                if (typeof dataLayer !== 'undefined') {
+                    window.dataLayer = window.dataLayer || [];
+                    dataLayer.push({
+                        'event': 'add_shipping_info',
+                        'ecommerce': {
+                            'currency': '<?= $googleAnalyticHelper->getCurrency(); ?>',
+                            'value': <?= $googleAnalyticHelper->getTotals() ?>,
+                            "items": <?= json_encode($googleAnalyticHelper->getAnalyticsData(), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)?>
+                        }
+                    });
+                }
+
+            }
+        });
         $(document).on("input", 'input[name="telephone"]', function () {
             $(".error.field-error").css("display", "none");
             let inputValue = $(this).val();
@@ -107,7 +139,7 @@ script;
                     $(".table.data.table.table-totals.custom-totals").hide();
                 }
             },300);
-			
+
 			var interval_shipping = setInterval(function(){
                 if(jQuery('.table-checkout-shipping-method .col-method .radio').length > 1){
                    jQuery('#checkout-shipping-method-load .col-method').click();
