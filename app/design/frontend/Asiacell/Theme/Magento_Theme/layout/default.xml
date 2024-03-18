@@ -54,7 +54,6 @@
             <block class="Magento\Customer\Block\Account\Customer" name="customer" template="Magento_Customer::account/customer.phtml" before="-"/>
         </referenceBlock>
         <referenceBlock name="register-link" remove="true" />
-        <referenceBlock name="catalog.compare.link" remove="false" />
         <referenceBlock name="invitation_link_top" remove="true" />
         <referenceBlock name="advanced-search-link" remove="true" />
         <referenceBlock name="skip_to_content" remove="true" />
