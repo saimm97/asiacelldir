@@ -1,0 +1,109 @@
+<?php 
+$asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
+$googleMapsApiKey = $asiacellHelper->getConfigValue();
+
+?>
+
+<?php if (trim($googleMapsApiKey) != '') {
+    $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+    $getLocale = $objectManager->get('Magento\Framework\Locale\Resolver');
+    $haystack  = $getLocale->getLocale();
+    $lang = strstr($haystack, '_', true);
+    if($lang == 'en'){
+        $mapLanguage = 'en';
+    }else{
+        $mapLanguage = 'ar';
+    }
+    ?>
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $googleMapsApiKey; ?>&libraries=places&language=<?= $mapLanguage ?>"></script>
+<?php } ?>
+<!-- Display Google Map -->
+<?php
+// Fetch latest coordinates from database or any other source
+$originLat = 39.833851;
+$originLng = -74.871826;
+
+$destinationLat = 40.7128;
+$destinationLng = -74.0060;
+?>
+<div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
+<script type="text/javascript">
+    
+        var map;
+        var directionsService;
+        var directionsRenderer;
+        var origin = new google.maps.LatLng(41.8781, -87.6298); // Chicago, IL
+        var destination = new google.maps.LatLng(40.7128, -74.0060); // New York, NY
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map_canvas'), {
+                zoom: 7,
+                center: new google.maps.LatLng(41.85, -87.65),
+                mapTypeId: google.maps.MapTypeId.ROADMAP
+            });
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer({
+                map: map
+            });
+            var request = {
+                origin: origin,
+                destination: destination,
+                travelMode: 'DRIVING'
+            };
+
+            directionsService.route(request, function(result, status) {
+                if (status == 'OK') {
+                    directionsRenderer.setDirections(result);
+                }
+            });
+            setInterval(updateRoute, 5000);
+        }
+
+        function updateRoute() {
+            // Fetch latest coordinates from your data source (e.g., database or API)
+            // Example coordinates (Chicago, IL to New York, NY)
+            var origin = new google.maps.LatLng(<?php echo $originLat+1; ?>, <?php echo $originLng-1; ?>);
+        var destination = new google.maps.LatLng(<?php echo $destinationLat; ?>, <?php echo $destinationLng; ?>);
+
+            var request = {
+                origin: origin,
+                destination: destination,
+                travelMode: 'DRIVING'
+            };
+
+            directionsService.route(request, function(result, status) {
+                if (status == 'OK') {
+                    directionsRenderer.setDirections(result);
+                }
+            });
+        }
+
+
+            
+    
+</script>
+<script>
+        initMap();
+    </script>
+
+<script>
+    // Set interval to call updateRoute function every 10 seconds
+    setInterval(updateRoute, 5000);
+
+    // Function to update route based on new coordinates
+    function updateRoute() {
+        var origin = new google.maps.LatLng(<?php echo $originLat+1; ?>, <?php echo $originLng-1; ?>);
+        var destination = new google.maps.LatLng(<?php echo $destinationLat; ?>, <?php echo $destinationLng; ?>);
+
+        var request = {
+            origin: origin,
+            destination: destination,
+            travelMode: 'DRIVING'
+        };
+
+        directionsService.route(request, function(result, status) {
+            if (status == 'OK') {
+                directionsRenderer.setDirections(result);
+            }
+        });
+    }
+</script>
