@@ -89,7 +89,37 @@ require(["jquery", "owl-carousel"], function ($) {
                     nav: true
                 },
                 1000:{
-                    items:brandCount,
+                    items:10,
+                    touchDrag: false,
+                    mouseDrag: false
+                }
+            }
+        });
+
+        jQuery('.homeappliancescustombox').owlCarousel({
+            loop:false,
+            margin:10,
+            nav:false,
+            dots:false,
+            autoplay:false,
+            touchDrag: false,
+            mouseDrag: false,
+            autoplayHoverPause:false,
+            responsive:{
+                0:{
+                    items:2,
+                    touchDrag: true,
+                    mouseDrag: true,
+                    nav: true
+                },
+                786:{
+                    items:3,
+                    touchDrag: true,
+                    mouseDrag: true,
+                    nav: true
+                },
+                1000:{
+                    items:10,
                     touchDrag: false,
                     mouseDrag: false
                 }

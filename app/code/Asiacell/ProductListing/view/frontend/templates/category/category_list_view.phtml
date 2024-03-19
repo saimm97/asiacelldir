@@ -9,6 +9,7 @@ $objectManager = \Magento\Framework\App\ObjectManager::getInstance();
 $atrributesRepositoryObject  = $objectManager->create('\Magento\Catalog\Model\Product\Attribute\Repository');
 $atrributesRepository  = $atrributesRepositoryObject->get('brand')->getOptions();
 $superMarketAttributes  = $atrributesRepositoryObject->get('supermarket_brands')->getOptions();
+$homeAppliancesAttributes  = $atrributesRepositoryObject->get('home_appliances_brands')->getOptions();
 $categoryUrl = [];
 $categoryId=$objectManager->create('Asiacell\ProductListing\Block\Category\CategoryId');
 $categoryObject = $objectManager->create('\Magento\Catalog\Model\CategoryRepository');
@@ -92,7 +93,7 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
 <?php endif; ?>
 
 
-<?php if ($this->getRequest()->getParam('cat')== $generalConfigHelper->getSuperMarketCategoryId()) : ?>
+<?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getSuperMarketCategoryId()) : ?>
     <div class="scroll-content brandcustombox supermarketcustombox owl-carousel">
         <?php  foreach ($superMarketAttributes as $key=>$SMBrand):
             ?>
@@ -122,6 +123,38 @@ $generalConfigHelper = $objectManager->get(\Asiacell\GeneralConfig\Helper\Genera
         <?php endforeach ?>
     </div>
 <?php endif; ?>
+
+<?php if ($this->getRequest()->getParam('cat') == $generalConfigHelper->getHomeAppliancesCategoryId()) : ?>
+    <div class="scroll-content brandcustombox homeappliancescustombox owl-carousel">
+        <?php  foreach ($homeAppliancesAttributes as $key=>$HABrand):
+            ?>
+            <?php if ($HABrand->getData()['value']):?>
+            <?php $activeHABrand = ($this->getRequest()->getParam('home_appliances_brands') == $HABrand->getData()['value']) ? 'active' : ''; ?>
+            <div class="item div1 <?php echo $activeHABrand ?>">
+                <?php $url = $block->getRequest()->getUriString();
+                if ((strpos($url, '&cat') || (strpos($url, '?cat')) || strpos($url, 'product_list_order')) === true):
+                    $brandUrl = strtok($url, "&") . "&home_appliances_brands=" . $HABrand->getData()['value'];
+                else:
+                    $brandUrl = strtok($url, "&") . "?home_appliances_brands=" . $HABrand->getData()['value'];
+                endif ?>
+
+                <a href="<?php echo $brandUrl ?>">
+                    <?php $brandSubCat = $categoryFactory->create()->getCollection()
+                        ->addAttributeToFilter('name', $HABrand->getData()["label"])
+                        ->getFirstItem(); ?>
+
+                    <?php if ($brandSubCat->getId()): ?>
+                        <?php $brandIcon = $categoryObject->get($brandSubCat->getId())->getData() ?>
+                        <div class="brand-logo"><img src="<?php echo isset($brandIcon['category_icon']) ? $block->getBaseUrl() . $brandIcon['category_icon'] : '' ?>" alt="logo"/></div>
+                        <div class="supermarket-cat-name"><?php echo $brandIcon['name'] ?></div>
+                    <?php endif ?>
+                </a>
+            </div>
+        <?php endif ?>
+        <?php endforeach ?>
+    </div>
+<?php endif; ?>
+
 <script>
     require(['jquery'], function($) {
         $(document).ready(function() {
