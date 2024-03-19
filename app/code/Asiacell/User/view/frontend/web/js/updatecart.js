@@ -85,22 +85,17 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
                     context: this,
                 }).done(function (response) {
                     if(quantity == 1) {
-                        updateDataLayer(data['item_id'],'add_to_cart')
-                        $('body').trigger('processStop');
-                        location.reload(true);
-
+                        updateDataLayer(data['item_id'],'add_to_cart',1)
                     }
                     else{
-                        updateDataLayer(data['item_id'],'remove_from_cart')
-                        $('body').trigger('processStop');
-                        location.reload(true);
+                        updateDataLayer(data['item_id'],'remove_from_cart',1)
                     }
                     })
                     .fail(function (error) {
                         console.log(JSON.stringify(error));
                     });
             }
-            function updateDataLayer(id,event)
+            function updateDataLayer(id,event,reload)
             {$.ajax({
                     url: urlBuilder.build('general/index/product'),
                     type: 'POST',
@@ -136,14 +131,24 @@ define(['jquery','mage/url','mage/validation','mage/translate'], function ($, ur
 
                             });
                         }
+                        if(reload==1)
+                        {
+                            $('body').trigger('processStop');
+                            location.reload(true);
+                        }
                     },
                     error: function(xhr, status, error) {
+                        if(reload==1)
+                        {
+                            $('body').trigger('processStop');
+                            location.reload(true);
+                        }
                     }
                 });
             }
         $(document).on('click','a.action-delete', function(event) {
              var postData = $(this).data('post');
-             updateDataLayer(postData['data']['id'],'remove_from_cart')
+             updateDataLayer(postData['data']['id'],'remove_from_cart',0)
 
         });
     }
