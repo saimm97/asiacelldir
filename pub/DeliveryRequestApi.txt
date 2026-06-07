@@ -1,0 +1,232 @@
+2023-09-04T22:59:56+00:00 INFO (6): Request Data Json
+2023-09-04T22:59:56+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-04T22:59:56+00:00 INFO (6): Response Data Json
+2023-09-04T22:59:56+00:00 INFO (6): NumberReservation: => 
+2023-09-04T23:01:51+00:00 INFO (6): Request Data Json
+2023-09-04T23:01:51+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-04T23:01:51+00:00 INFO (6): Response Data Json
+2023-09-04T23:01:51+00:00 INFO (6): NumberReservation: => 
+2023-09-04T23:07:07+00:00 INFO (6): Request Data Json
+2023-09-04T23:07:07+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-04T23:07:07+00:00 INFO (6): Response Data Json
+2023-09-04T23:07:07+00:00 INFO (6): NumberReservation: => 
+2023-09-04T23:12:15+00:00 INFO (6): Request Data Json
+2023-09-04T23:12:15+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-04T23:12:15+00:00 INFO (6): Response Data Json
+2023-09-04T23:12:15+00:00 INFO (6): NumberReservation: => 
+2023-09-04T23:17:45+00:00 INFO (6): Request Data Json
+2023-09-04T23:17:45+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-04T23:17:45+00:00 INFO (6): Response Data Json
+2023-09-04T23:17:45+00:00 INFO (6): NumberReservation: => 
+2023-09-05T00:04:14+00:00 INFO (6): Request Data Json
+2023-09-05T00:04:14+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-05T00:04:14+00:00 INFO (6): Response Data Json
+2023-09-05T00:04:14+00:00 INFO (6): NumberReservation: => 
+2023-09-05T06:57:19+00:00 INFO (6): Request Data Json
+2023-09-05T06:57:19+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-05T06:57:20+00:00 INFO (6): Response Data Json
+2023-09-05T06:57:20+00:00 INFO (6): NumberReservation: => 
+2023-09-05T06:58:05+00:00 INFO (6): Request Data Json
+2023-09-05T06:58:05+00:00 INFO (6): NumberReservation: => {
+            "msisdn": "9642343245233",
+            "orderdetail": {
+               "shop_id":10817,
+               "receipt_id":"000000298",
+               "city_id":1,
+               "district_id":5002,
+               "customer_location":{"latitude":33.373385,"longitude":44.365249},
+               "expected_delivery_datetime":"2023-09-01 09:18",
+               "reference_point":"",
+               "customer_name":"Kumar",
+               "customer_msisdn":"9642343245233",
+               "operator_id":"077",
+               "operator_name":"ASIACELL",
+               "lang":"en",
+               "items":[{
+                   "id":15,
+                   "name":"Prepaid sim",
+                   "details":"now! Asiacell subscribers can exchange the SIM if they need it, easily through the online store for only 3,000 dinars by providing delivery service from Asiacell with limited fees.",
+                   "unit_price":5000,
+                   "quantity":1,
+                   "total_price":5000}],
+               "delivery_fee":0.0,
+               "total_price":5000.0},
+            "channelid": "ASIAMALL"
+           }
+2023-09-05T06:58:05+00:00 INFO (6): Response Data Json
+2023-09-05T06:58:05+00:00 INFO (6): NumberReservation: => 

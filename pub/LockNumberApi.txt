@@ -1,0 +1,50 @@
+2023-08-28T15:46:50+00:00 INFO (6): Lock Number => Number Lock Request Data
+2023-08-28T15:46:50+00:00 INFO (6): Lock Number => Array
+(
+    [form_key] => MANzb5Ip4uVsuZpW
+    [product_id] => 2
+    [config_product_id] => 2
+    [number] => 60021392
+    [number_type] => free
+    [reservation_price] => NaN
+    [upfront_price] => NaN
+    [sim_type] => prepaid
+    [pay_type] => cash
+)
+
+2023-08-28T15:46:50+00:00 INFO (6): Lock Number => Request Data Json
+2023-08-28T15:46:50+00:00 INFO (6): Lock Number => {
+                    "msisdn": "9647702119995",
+                    "action": "LOCK",
+                    "extra_data": {"VANITY_MSISDN": "96460021392"},
+                    "channelid": "ASIAMALL"
+                }
+2023-08-28T15:46:51+00:00 INFO (6): Lock Number => Response Data Json
+2023-08-28T15:46:51+00:00 INFO (6): Lock Number => 
+2023-08-28T15:46:51+00:00 INFO (6): Lock Number => Response Data Error
+2023-08-28T15:46:51+00:00 INFO (6): Lock Number => Connection timed out after 1001 milliseconds
+2023-08-28T15:47:45+00:00 INFO (6): Lock Number => Number Lock Request Data
+2023-08-28T15:47:45+00:00 INFO (6): Lock Number => Array
+(
+    [form_key] => MANzb5Ip4uVsuZpW
+    [product_id] => 2
+    [config_product_id] => 2
+    [number] => 60021392
+    [number_type] => free
+    [reservation_price] => NaN
+    [upfront_price] => NaN
+    [sim_type] => prepaid
+    [pay_type] => card
+)
+
+2023-08-28T15:47:45+00:00 INFO (6): Lock Number => Request Data Json
+2023-08-28T15:47:45+00:00 INFO (6): Lock Number => {
+                    "msisdn": "9647702119995",
+                    "action": "LOCK",
+                    "extra_data": {"VANITY_MSISDN": "96460021392"},
+                    "channelid": "ASIAMALL"
+                }
+2023-08-28T15:47:46+00:00 INFO (6): Lock Number => Response Data Json
+2023-08-28T15:47:46+00:00 INFO (6): Lock Number => 
+2023-08-28T15:47:46+00:00 INFO (6): Lock Number => Response Data Error
+2023-08-28T15:47:46+00:00 INFO (6): Lock Number => Connection timed out after 1001 milliseconds

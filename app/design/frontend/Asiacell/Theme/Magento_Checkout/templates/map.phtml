@@ -1,0 +1,194 @@
+<?php
+$asiacellHelper = $this->helper(\Asiacell\User\Helper\Data::class);
+$googleMapsApiKey = $asiacellHelper->getConfigValue();
+?>
+
+<div class="map-wrapper">
+    <input id="searchTextField" type="text" placeholder="<?= $block->escapeHtml(__('Enter address here')) ?>">
+    <div id="map_canvas" class="map_canvas" style="width: auto; height: 400px; max-width: 600px;"></div>
+</div> 
+<?php if (!empty($googleMapsApiKey)) { ?>
+
+<script type="text/javascript">
+    require(['jquery', 'mage/url','https://maps.googleapis.com/maps/api/js?key=<?= /** @noEscape */ $googleMapsApiKey ?>&libraries=places'], function($, url) {
+        
+            // Creating map object
+            var map = new google.maps.Map(document.getElementById('map_canvas'), {
+                zoom: 13,
+                center: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+                mapTypeId: google.maps.MapTypeId.ROADMAP
+            });
+            /*search map marker*/
+            var input = document.getElementById('searchTextField');
+            const searchBox = new google.maps.places.SearchBox(input);
+            map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+            // Bias the SearchBox results towards current map's viewport.
+            map.addListener("bounds_changed", () => {
+                searchBox.setBounds(map.getBounds());
+            });
+            let markers = [];
+            // creates a draggable marker to the given coords
+            var vMarker = new google.maps.Marker({
+                position: new google.maps.LatLng(33.331296013978815, 44.40344854404548),
+                draggable: true
+            });
+            markers.push(vMarker);
+            google.maps.event.addListener(vMarker, 'dragend', function(evt) { 
+                console.log(evt.latLng.lat().toFixed(6)); console.log(evt.latLng.lng().toFixed(6));
+                $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                /*location drage*/
+                var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+                var geocoder = geocoder = new google.maps.Geocoder();
+                var  infowindow = new google.maps.InfoWindow();
+                geocoder.geocode({
+                    'latLng': latlng
+                }, function(results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        console.log(results);
+                   if (results[0]) {
+                        var address_components = results[0].address_components;
+                        var components={};
+                        jQuery.each(address_components, function(k,v1) {jQuery.each(v1.types, function(k2, v2){components[v2]=v1.long_name});});
+                        var street;
+                        var city;
+                        var postal_code;
+                        var state;
+                        var country;
+                        if(components.plus_code) {
+                            street = components.plus_code;
+                        }
+                        if(components.locality) {
+                            city = components.locality;
+                        }
+                        if(!city) {
+                            city = components.administrative_area_level_1;
+                        }
+                        if(components.postal_code) {
+                            postal_code = components.postal_code;
+                        }
+                        if(components.administrative_area_level_1) {
+                            state = components.administrative_area_level_1;
+                        }
+                        if(components.country) {
+                            country = components.country;
+                        }
+                        console.log(city+postal_code+state+country); 
+                        $('input[name="street[0]"]').val(street).keyup();
+                        $('input[name="region"]').val(city).keyup();
+                        $('input[name="postcode"]').val(postal_code).keyup();
+                        $('input[name="city"]').val(state).keyup();
+                        //infowindow.setContent(results[0].formatted_address);
+                        //infowindow.open(map, vMarker);
+                    }
+                        if (results[1]) {
+                            if (results[1].address_components[0].types[0] == 'plus_code') {
+                                var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
+                                var plus_code = str.replace(',', '');
+                                $('input[name="street[]"]').first().val(plus_code).keyup();
+                            } else {
+                                $('input[name="street[]"]').first().val(results[1].formatted_address).keyup();
+                            }
+                        }
+                    }
+                });
+                /*close*/
+                map.panTo(evt.latLng);
+            });
+            // centers the map on markers coords
+            map.setCenter(vMarker.position);
+            // adds the marker on the map
+            vMarker.setMap(map);
+            // Listen for the event fired when the user selects a prediction and retrieve
+            // more details for that place.
+            searchBox.addListener("places_changed", () => {
+                const places = searchBox.getPlaces();
+                if (places.length == 0) {
+                    return;
+                }
+                // Clear out the old markers.
+                markers.forEach((marker) => {
+                    marker.setMap(null);
+                });
+                markers = [];
+
+                // For each place, get the icon, name and location.
+                const bounds = new google.maps.LatLngBounds();
+
+                places.forEach((place) => {
+                    if (!place.geometry || !place.geometry.location) {
+                        console.log("Returned place contains no geometry");
+                        return;
+                    }
+
+                    // Create a marker for each place.
+                    var vMarker = new google.maps.Marker({
+                        position: place.geometry.location,
+                        draggable: true
+                    });
+                    markers.push(vMarker);
+                    var latlng = new google.maps.LatLng(place.geometry.location);
+                    var geocoder = geocoder = new google.maps.Geocoder();
+                    geocoder.geocode({
+                        'latLng': latlng
+                    }, function(results, status) {
+                        if (status == google.maps.GeocoderStatus.OK) {
+                            if (results[1]) {
+                                var inputserchboxval = jQuery("#searchTextField").val();
+                                $('input[name="street[]"]').first().val(inputserchboxval).keyup();
+                            }
+                        }
+                    });
+                    google.maps.event.addListener(vMarker, 'dragend', function(evt) {
+                        $('input[name="latitude"]').val(evt.latLng.lat().toFixed(6)).keyup();
+                        $('input[name="longitude"]').val(evt.latLng.lng().toFixed(6)).keyup();
+                        /*location drage*/
+                        var latlng = new google.maps.LatLng(evt.latLng.lat(), evt.latLng.lng());
+                        var geocoder = geocoder = new google.maps.Geocoder();
+                        geocoder.geocode({
+                            'latLng': latlng
+                        }, function(results, status) {
+                            if (status == google.maps.GeocoderStatus.OK) {
+                                 //alert(results[0].formatted_address);
+                                if (results[1]) {
+                                    if (results[1].address_components[0].types[0] == 'plus_code') {
+                                        var str = results[1].formatted_address.replace(results[1].address_components[0].long_name, '');
+                                        var plus_code = str.replace(',', '');
+                                        $('input[name="street[]"]').first().val(plus_code).keyup();
+                                    } else {
+                                        $('input[name="street[]"]').first().val(results[1].formatted_address).keyup();
+                                    }
+                                }
+                            }
+                        });
+                        /*close*/
+                        map.panTo(evt.latLng);
+                    });
+                    // centers the map on markers coords
+                    map.setCenter(markers.position);
+                    // adds the marker on the map
+                    vMarker.setMap(map);
+                    if (place.geometry.viewport) {
+                        // Only geocodes have viewport.
+                        bounds.union(place.geometry.viewport);
+                    } else {
+                        bounds.extend(place.geometry.location);
+                    }
+                });
+                map.fitBounds(bounds);
+            });
+
+            $(document).on('change', "select[name='governorate']", function() {
+                getAreaCityOptions();
+            });
+
+            $(document).on('change', "select[name='area_city']", function() {
+                $("input[name='city']").val($(this).val());
+            });
+            $(document).on('change', "#primary_shipping", function() {
+                $("#primary_billing").prop('checked', this.checked);
+            });
+       
+    });
+</script>
+<?php } ?>
